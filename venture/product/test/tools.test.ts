@@ -29,9 +29,9 @@ const M = { clientId: CLIENT_1, month: MONTH };
 const SHA = "a".repeat(64);
 
 describe("the chat's tools are defined once", () => {
-  // Step 26 (item 3 of the founder's brief, 19 December 2026): sixteen with send_feedback. Step 32: seventeen with search_documents.
-  it("there are seventeen, each with a name, a description and a schema; who may use each is the role table's", () => {
-    expect(TOOLS.map((t) => t.name).sort()).toEqual(["answer_question", "approval_links", "ask_books", "ask_month", "draft_entry", "explain_balance", "get_workpaper", "list_accounts", "list_breaks", "month_status", "open_document", "reclassify_line", "search_documents", "send_feedback", "sign_workpaper", "start_month", "what_needs_me"]);
+  // Step 26 (item 3 of the founder's brief, 19 December 2026): sixteen with send_feedback. Step 32: seventeen with search_documents. Step 45: twenty with propose_entries, month_entries and read_rules.
+  it("there are twenty, each with a name, a description and a schema; who may use each is the role table's", () => {
+    expect(TOOLS.map((t) => t.name).sort()).toEqual(["answer_question", "approval_links", "ask_books", "ask_month", "draft_entry", "explain_balance", "get_workpaper", "list_accounts", "list_breaks", "month_entries", "month_status", "open_document", "propose_entries", "read_rules", "reclassify_line", "search_documents", "send_feedback", "sign_workpaper", "start_month", "what_needs_me"]);
     for (const t of TOOLS) expect(t.description.length > 20 && typeof t.input.safeParse === "function").toBe(true);
   });
 

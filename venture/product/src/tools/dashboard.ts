@@ -1,6 +1,7 @@
 // show_dashboard (step 38): the AI picks approved parts and data from fixed lists; this checks the choice, refuses the
 // whole screen when it names a client the person is not assigned to, and has every value fetched as that person.
 // A firm tool like my_clients: it may name several clients, so each read is checked again for its own client.
+import { clientsWhere } from "../auth/clients-where";
 import { may } from "../auth/roles";
 import { buildDashboard, type Reads } from "../dashboard/build";
 import { Layout, MAX_CLIENTS, MAX_MONTHS_ACROSS, monthsIn, type PartAsked } from "../dashboard/layout";
@@ -39,7 +40,7 @@ export const showDashboardTool = {
     // The role and the clients come from our own records on this call, never from the sign-in's memory or the model.
     const member = await store.member(person.firmId, person.userId);
     if (!member || member.kind !== "human" || !may(member.roles, "show_dashboard")) return no("This tool is not open to your role.");
-    const mine = [...(await store.clientsOf(person.firmId, person.userId))].sort();
+    const mine = (await clientsWhere(store, person, "show_dashboard")).sort();
     if (!mine.length) return no("You have no client assigned yet. Ask the firm's owner or an admin to assign you.");
     const asked: Array<PartAsked & { on: string[]; more: number }> = [];
     for (const p of args.parts) {

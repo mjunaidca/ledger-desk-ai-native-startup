@@ -4,7 +4,9 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { setUpDatabase } from "../../src/db/dev-setup";
-import { WORKER_ROLE_SQL } from "../../src/db/records-connection";
+import { recordsOver, WORKER_ROLE_SQL } from "../../src/db/records-connection";
+import { clearCloud, cloudStepsOver } from "../../src/deletion/cloud";
+import { filesOfStayingFirms, oldSavesEnd } from "../../src/deletion/open-saves";
 import { finishConversation, runStage, startRun } from "../../src/deletion/delete-firm";
 import { CONTENT_STAGE } from "../../src/deletion/plan";
 import { fillEveryTable } from "./fill-every-table";
@@ -225,6 +227,127 @@ describe("deleting one conversation", () => {
     expect(await finishConversation(db, A, name)).toEqual({ runId: run, finished: false, cloud: null });
     await workerCleared(q, run);
     expect(await finishConversation(db, A, name)).toEqual({ runId: run, finished: true, cloud: "deleted" });
+  });
+});
+
+describe("a save that was under way when the firm's deletion was asked for", () => {
+  it("lands after its table was cleared: the next run clears it, records it as its own line, and only then finishes", async () => {
+    const { q, db, d } = await world();
+    const who = String((await q("SELECT user_id FROM door_members WHERE firm_id = $1 ORDER BY user_id LIMIT 1", [A]))[0]!.user_id);
+    await q("UPDATE door_members SET roles = '{owner}', kind = 'human' WHERE firm_id = $1 AND user_id = $2", [A, who]);
+    const saving = await d.ownerPool.connect();
+    let run: string;
+    try {
+      await saving.query("BEGIN");
+      await saving.query(`SET LOCAL SESSION AUTHORIZATION t_dw_${process.pid}_${open.length}`);
+      await saving.query("SET LOCAL ROLE ledger_app");
+      await saving.query("SELECT set_config('app.firm_id', $1, true)", [A]);
+      await saving.query("SELECT skill_write($1, 'late-rules', NULL, $2::jsonb)", [who, JSON.stringify({ "SKILL.md": "made-up words" })]);
+      run = await startRun(db, { firmId: A, stage: "content", askedBy: "founder", exportGivenAt: "2026-12-22T10:00:00Z" });
+      expect((await runStage(db, A, "content")).finished).toBe(false);
+      await saving.query("COMMIT");
+    } finally { saving.release(); }
+    expect(await rows(q, "firm_skills")).toBe(1);
+    await workerCleared(q, run);
+    const next = await runStage(db, A, "content");
+    expect(next.done).toEqual(["db:sweep:1", "finished"]);
+    expect(await rows(q, "firm_skills")).toBe(0);
+  });
+});
+
+describe("a save still open when the last check is made (Codex)", () => {
+  async function openSave() {
+    const w = await world();
+    const who = String((await w.q("SELECT user_id FROM door_members WHERE firm_id = $1 ORDER BY user_id LIMIT 1", [A]))[0]!.user_id);
+    await w.q("UPDATE door_members SET roles = '{owner}', kind = 'human' WHERE firm_id = $1 AND user_id = $2", [A, who]);
+    const saving = await w.d.ownerPool.connect();
+    await saving.query("BEGIN");
+    await saving.query(`SET LOCAL SESSION AUTHORIZATION t_dw_${process.pid}_${open.length}`);
+    await saving.query("SET LOCAL ROLE ledger_app");
+    await saving.query("SELECT set_config('app.firm_id', $1, true)", [A]);
+    await saving.query("SELECT skill_write($1, 'late-rules', NULL, $2::jsonb)", [who, JSON.stringify({ "SKILL.md": "made-up words" })]);
+    const run = await startRun(w.db, { firmId: A, stage: "content", askedBy: "founder", exportGivenAt: "2026-12-22T10:00:00Z" });
+    await runStage(w.db, A, "content");
+    await workerCleared(w.q, run);
+    return { ...w, saving };
+  }
+  it("the last check waits for it, clears what it saved, and only then finishes", async () => {
+    const { q, db, saving } = await openSave();
+    const last = runStage(db, A, "content");
+    await new Promise((r) => setTimeout(r, 1500));
+    await saving.query("COMMIT");
+    saving.release();
+    const r = await last;
+    expect(await rows(q, "firm_skills")).toBe(0);
+    expect(r).toMatchObject({ finished: true, done: ["db:sweep:1", "finished"] });
+  });
+  it("one that does not end in time: the run is not finished and says why; the next run clears it", async () => {
+    const { q, db, saving } = await openSave();
+    const r = await runStage(db, A, "content", { waitMs: 300 });
+    expect(r.finished).toBe(false);
+    expect(r.waiting).toEqual([expect.stringMatching(/^database: 1 transaction/)]);
+    expect(await q("SELECT 1 FROM deletion_steps WHERE store = 'finished'")).toEqual([]);
+    await saving.query("COMMIT");
+    saving.release();
+    expect((await runStage(db, A, "content")).finished).toBe(true);
+    expect(await rows(q, "firm_skills")).toBe(0);
+  });
+});
+
+describe("a file on its way in when the firm's deletion is asked for (Codex)", () => {
+  async function arriving() {
+    const { q, db, d } = await world();
+    const records = recordsOver(d.connectionStringFor(`t_dw_${process.pid}_${open.length}`));
+    const clearing = recordsOver(d.connectionStringFor(`t_dw_${process.pid}_${open.length}`));
+    const held = new Set<string>();
+    let land!: () => void;
+    const storing = new Promise<void>((r) => (land = r));
+    let begun!: () => void;
+    const started = new Promise<void>((r) => (begun = r));
+    const bucket = { head: async () => null, get: async () => null, put: async (k: string) => { begun(); await storing; held.add(k); return {}; }, list: async ({ prefix = "" }: R2ListOptions) => ({ objects: [...held].filter((k) => k.startsWith(prefix)).map((key) => ({ key })), truncated: false }), delete: async (k: string[]) => { for (const x of k) held.delete(x); } } as unknown as R2Bucket;
+    const files = filesOfStayingFirms(records, bucket);
+    const none = { conversations: async () => [], dropConversation: async () => undefined, forget: async () => ({ left: 0 }) };
+    const clear = (waitMs = 60_000) => clearCloud(cloudStepsOver((fn) => clearing.noFirm(fn)), { oldSavesEnd: () => clearing.noFirm((x) => oldSavesEnd(x, waitMs)), evidence: bucket, workflow: { get: async () => { throw new Error("instance.not_found"); } }, coordinator: () => none, conversation: () => none });
+    const ask = () => startRun(db, { firmId: A, stage: "content", askedBy: "founder", exportGivenAt: "2026-12-22T10:00:00Z" });
+    return { q, db, files, held, land, started, clear, ask, close: async () => { await records.close(); await clearing.close(); } };
+  }
+  const KEY = (firm: string) => `evidence/${firm}/c1/documents/${"a".repeat(64)}`;
+  it("is waited for and deleted; the next one is refused, and another firm's is kept", async () => {
+    const w = await arriving();
+    try {
+      const writing = w.files.put(KEY(A), "made-up words");
+      await w.started;
+      await w.ask();
+      const cleared = w.clear();
+      await new Promise((r) => setTimeout(r, 800));
+      w.land();
+      await writing;
+      await cleared;
+      expect([...w.held]).toEqual([]);
+      await expect(w.files.put(KEY(A), "made-up words")).rejects.toThrow(/leaving/);
+      await w.files.put(KEY(B), "made-up words");
+      expect([...w.held]).toEqual([KEY(B)]);
+      expect((await runStage(w.db, A, "content")).finished).toBe(true);
+    } finally { await w.close(); }
+  });
+  it("one that takes too long: the files are not called cleared, and the deletion does not finish until the next time", async () => {
+    const w = await arriving();
+    try {
+      const writing = w.files.put(KEY(A), "made-up words");
+      await w.started;
+      await w.ask();
+      await w.clear(300);
+      expect((await runStage(w.db, A, "content")).finished).toBe(false);
+      w.land();
+      await writing;
+      await w.clear();
+      expect([...w.held]).toEqual([]);
+      expect((await runStage(w.db, A, "content")).finished).toBe(true);
+    } finally { await w.close(); }
+  });
+  it("a name outside a firm's evidence folder is not written", async () => {
+    const w = await arriving();
+    try { await expect(w.files.put(`elsewhere/${A}/c1/${"a".repeat(64)}`, "x")).rejects.toThrow(/not the name of a kept file/); } finally { await w.close(); }
   });
 });
 

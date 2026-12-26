@@ -17,7 +17,7 @@ const BREAKS = [
   ["an error's message stays out", /without the error's message/i, [[T, "error: errorKind(e)", "error: String((e as Error).message).replace(/[^A-Za-z0-9_]/g, '_').slice(0, 40)"]], "test/trace/span.test.ts"],
   ["another job's lines stay out", /leaves other jobs out/i, [["src/trace/otlp.ts", ' && l.correlation === correlation', '']], "test/trace/span.test.ts"],
   ["a late month is counted", /has not reached the reviewer/i, [[H, "now - Date.parse(movedAt) >= LATE_MS", "false"]], "test/health/health.test.ts"],
-  ["an unknown outcome is counted", /nobody knows arrived/i, [[H, 'if (s.state === "outcome_unknown") n.unknown += 1;\n        else if', "if"]], "test/health/health.test.ts"],
+  ["an unknown outcome is counted", /nobody knows arrived/i, [[H, 'if (s.state === "outcome_unknown") n.unknown += 1;\n      else if', "if"]], "test/health/health.test.ts"],
   ["the firm's own stop is no alarm", /not one the firm itself stopped/i, [[H, "[NOT_PREPARED_SAY, ASKED_SAY].some((say) => s.reason?.startsWith(say))", "s.reason"]], "test/health/health.test.ts"],
   ["never well when it could not look", /never well when it could not look/i, [[H, 'records = "down";', ""]], "test/health/health.test.ts"],
   ["the front door is asked", /front door does not answer/i, [[P, 'front.status === "rejected" || front.value.status !== 401 || ', ""]], "test/health/status-page.test.ts"],

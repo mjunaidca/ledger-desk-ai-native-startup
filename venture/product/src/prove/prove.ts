@@ -80,14 +80,14 @@ export async function proveMonth(
   return { workpapers, breaks, questions };
 }
 
-/** Reads the books again and marks a workpaper whose balance has moved since it was prepared. */
+/** Reads the books again and marks a workpaper whose balance has moved since it was prepared, or whose client moved to other books. */
 export async function recheckWorkpaper(deps: ProveDeps, caller: Caller, req: { workpaperId: string }): Promise<Workpaper> {
   const w = await deps.store.workpaper(caller.firmId, req.workpaperId);
   if (!w) throw new Error("Not found.");
   const read = await deps.door.read(caller, { clientId: w.clientId, month: w.month, what: "trial_balance" });
   if (!read.ok) throw new Error(read.message);
   const now = (read.value.data as AccountBalance[]).find((a) => a.account === w.account)?.balance ?? "0.00";
-  if (now !== w.bookBalance) await deps.store.markBooksMoved(caller.firmId, w.id);
+  if (now !== w.bookBalance || read.value.meta.adapter !== w.bookRead.adapter) await deps.store.markBooksMoved(caller.firmId, w.id);
   return (await deps.store.workpaper(caller.firmId, w.id)) ?? w;
 }
 

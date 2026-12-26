@@ -1,0 +1,4882 @@
+{
+ "about": "What the code of 23 December 2026 (commit f09aebf) hides in each set, over the same marks of the filter as the rows 'as the product does' in the results files. Scored by score.ts. Read by docs/privacy-filter-eval.md, the columns called before.",
+ "sets": {
+  "texts.txt": {
+   "typed: the code of 23 December": {
+    "line": "found 40 of 43; 5 of 50 marks wrong; businesses hidden 0 of 35",
+    "found": {
+     "found": 40,
+     "of": 43
+    },
+    "kinds": {
+     "account_number": {
+      "found": 12,
+      "of": 12
+     },
+     "private_phone": {
+      "found": 9,
+      "of": 9
+     },
+     "private_email": {
+      "found": 7,
+      "of": 7
+     },
+     "private_address": {
+      "found": 6,
+      "of": 9
+     },
+     "secret": {
+      "found": 6,
+      "of": 6
+     }
+    },
+    "labels": {
+     "account_number": {
+      "right": 12,
+      "wrong": 0
+     },
+     "private_phone": {
+      "right": 13,
+      "wrong": 2
+     },
+     "private_email": {
+      "right": 7,
+      "wrong": 0
+     },
+     "private_address": {
+      "right": 7,
+      "wrong": 2
+     },
+     "secret": {
+      "right": 6,
+      "wrong": 1
+     }
+    },
+    "kept": {
+     "amount": {
+      "hidden": 0,
+      "of": 117
+     },
+     "date": {
+      "hidden": 0,
+      "of": 17
+     },
+     "ref": {
+      "hidden": 2,
+      "of": 24
+     },
+     "business": {
+      "hidden": 0,
+      "of": 35
+     },
+     "place": {
+      "hidden": 0,
+      "of": 3
+     }
+    },
+    "missed": [
+     {
+      "line": 36,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "4418 Larkmoor Ave, Tampa, FL 33601",
+      "partly": false
+     },
+     {
+      "line": 38,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "1209 N Saltbrush Rd",
+      "partly": false
+     },
+     {
+      "line": 72,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "PO Box 5519, Yuma, AZ 85364",
+      "partly": true
+     }
+    ],
+    "wrong": [
+     {
+      "line": 64,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "CAPACITOR 45UF",
+      "on": "other words"
+     },
+     {
+      "line": 67,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "PO 7718",
+      "on": "ref"
+     },
+     {
+      "line": 83,
+      "shape": "receipt",
+      "label": "private_phone",
+      "piece": "0099811234",
+      "on": "ref"
+     },
+     {
+      "line": 83,
+      "shape": "receipt",
+      "label": "private_phone",
+      "piece": "0099811234",
+      "on": "ref"
+     },
+     {
+      "line": 126,
+      "shape": "message",
+      "label": "secret",
+      "piece": "user lockhart",
+      "on": "other words"
+     }
+    ]
+   },
+   "names too: the code of 23 December": {
+    "line": "found 103 of 121; 38 of 213 marks wrong; businesses hidden 11 of 35",
+    "found": {
+     "found": 103,
+     "of": 121
+    },
+    "kinds": {
+     "private_person": {
+      "found": 63,
+      "of": 74
+     },
+     "account_number": {
+      "found": 12,
+      "of": 12
+     },
+     "private_phone": {
+      "found": 9,
+      "of": 9
+     },
+     "private_email": {
+      "found": 7,
+      "of": 7
+     },
+     "private_address": {
+      "found": 6,
+      "of": 9
+     },
+     "secret": {
+      "found": 6,
+      "of": 6
+     },
+     "private_date": {
+      "found": 0,
+      "of": 4
+     }
+    },
+    "labels": {
+     "private_person": {
+      "right": 87,
+      "wrong": 24
+     },
+     "account_number": {
+      "right": 30,
+      "wrong": 9
+     },
+     "private_phone": {
+      "right": 20,
+      "wrong": 2
+     },
+     "private_email": {
+      "right": 17,
+      "wrong": 0
+     },
+     "private_address": {
+      "right": 14,
+      "wrong": 2
+     },
+     "secret": {
+      "right": 7,
+      "wrong": 1
+     }
+    },
+    "kept": {
+     "amount": {
+      "hidden": 1,
+      "of": 117
+     },
+     "date": {
+      "hidden": 0,
+      "of": 17
+     },
+     "ref": {
+      "hidden": 9,
+      "of": 24
+     },
+     "business": {
+      "hidden": 11,
+      "of": 35
+     },
+     "place": {
+      "hidden": 0,
+      "of": 3
+     }
+    },
+    "missed": [
+     {
+      "line": 9,
+      "shape": "message",
+      "group": "spanish name",
+      "kind": "private_person",
+      "piece": "Guadalupe Ontiveros",
+      "partly": false
+     },
+     {
+      "line": 15,
+      "shape": "message",
+      "group": "uncommon name",
+      "kind": "private_person",
+      "piece": "Nguyen Thi Bao Tram",
+      "partly": true
+     },
+     {
+      "line": 22,
+      "shape": "message",
+      "group": "first name only",
+      "kind": "private_person",
+      "piece": "Will",
+      "partly": false
+     },
+     {
+      "line": 27,
+      "shape": "message",
+      "group": "initials",
+      "kind": "private_person",
+      "piece": "RJ",
+      "partly": false
+     },
+     {
+      "line": 27,
+      "shape": "message",
+      "group": "initials",
+      "kind": "private_person",
+      "piece": "TK",
+      "partly": false
+     },
+     {
+      "line": 28,
+      "shape": "message",
+      "group": "lowercase",
+      "kind": "private_person",
+      "piece": "danny furtado",
+      "partly": true
+     },
+     {
+      "line": 30,
+      "shape": "message",
+      "group": "lowercase",
+      "kind": "private_person",
+      "piece": "pete vance",
+      "partly": true
+     },
+     {
+      "line": 36,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "4418 Larkmoor Ave, Tampa, FL 33601",
+      "partly": false
+     },
+     {
+      "line": 38,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "1209 N Saltbrush Rd",
+      "partly": false
+     },
+     {
+      "line": 40,
+      "shape": "message",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "03/14/1986",
+      "partly": false
+     },
+     {
+      "line": 59,
+      "shape": "receipt",
+      "group": "common name",
+      "kind": "private_person",
+      "piece": "Kyle B",
+      "partly": false
+     },
+     {
+      "line": 72,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "PO Box 5519, Yuma, AZ 85364",
+      "partly": true
+     },
+     {
+      "line": 90,
+      "shape": "bank line",
+      "group": "spanish name",
+      "kind": "private_person",
+      "piece": "SOCORRO DE LA TORRE",
+      "partly": false
+     },
+     {
+      "line": 93,
+      "shape": "bank line",
+      "group": "uncommon name",
+      "kind": "private_person",
+      "piece": "GUDRUN AAGAARD",
+      "partly": true
+     },
+     {
+      "line": 130,
+      "shape": "message",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "July 9, 1999",
+      "partly": false
+     },
+     {
+      "line": 131,
+      "shape": "message",
+      "group": "birth date",
+      "kind": "private_person",
+      "piece": "Emilio Bustos",
+      "partly": false
+     },
+     {
+      "line": 131,
+      "shape": "message",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "22/08/1978",
+      "partly": false
+     },
+     {
+      "line": 132,
+      "shape": "invoice",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "05-30-1971",
+      "partly": false
+     }
+    ],
+    "wrong": [
+     {
+      "line": 26,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Reimburse",
+      "on": "other words"
+     },
+     {
+      "line": 35,
+      "shape": "message",
+      "label": "account_number",
+      "piece": "INV-2041",
+      "on": "ref"
+     },
+     {
+      "line": 35,
+      "shape": "message",
+      "label": "account_number",
+      "piece": "INV-2041",
+      "on": "ref"
+     },
+     {
+      "line": 49,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Morgan Stanfield",
+      "on": "business"
+     },
+     {
+      "line": 62,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "El Farolillo",
+      "on": "business"
+     },
+     {
+      "line": 62,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "El Farolillo",
+      "on": "business"
+     },
+     {
+      "line": 63,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "FREON R410A",
+      "on": "other words"
+     },
+     {
+      "line": 63,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "FREON R410A",
+      "on": "other words"
+     },
+     {
+      "line": 64,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "CAPACITOR 45UF",
+      "on": "other words"
+     },
+     {
+      "line": 65,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "PAID CASH",
+      "on": "other words"
+     },
+     {
+      "line": 67,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "PO 7718",
+      "on": "ref"
+     },
+     {
+      "line": 67,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "PO 7718",
+      "on": "ref"
+     },
+     {
+      "line": 73,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "APPROVED 883104",
+      "on": "ref"
+     },
+     {
+      "line": 75,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "JACKSON",
+      "on": "business"
+     },
+     {
+      "line": 76,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "WALGREN'S",
+      "on": "business"
+     },
+     {
+      "line": 76,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "55120097",
+      "on": "ref"
+     },
+     {
+      "line": 77,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "Wendy Lou's Kitchen",
+      "on": "business"
+     },
+     {
+      "line": 77,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "Wendy Lou",
+      "on": "business"
+     },
+     {
+      "line": 83,
+      "shape": "receipt",
+      "label": "private_phone",
+      "piece": "0099811234",
+      "on": "ref"
+     },
+     {
+      "line": 83,
+      "shape": "receipt",
+      "label": "private_phone",
+      "piece": "0099811234",
+      "on": "ref"
+     },
+     {
+      "line": 84,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "T0QX81",
+      "on": "ref"
+     },
+     {
+      "line": 84,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 88,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 89,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 92,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 94,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 100,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "CHARLES SCHWABB",
+      "on": "business"
+     },
+     {
+      "line": 100,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ACH CHARLES SCHWABB",
+      "on": "business"
+     },
+     {
+      "line": 101,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "JOSEPHS #118 -37.05",
+      "on": "business"
+     },
+     {
+      "line": 103,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "PAPA JON",
+      "on": "business"
+     },
+     {
+      "line": 107,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "00391",
+      "on": "ref"
+     },
+     {
+      "line": 108,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "SHELLTON OIL",
+      "on": "business"
+     },
+     {
+      "line": 108,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "57441209",
+      "on": "ref"
+     },
+     {
+      "line": 120,
+      "shape": "invoice",
+      "label": "private_person",
+      "piece": "Stanley Cooper Heating",
+      "on": "business"
+     },
+     {
+      "line": 123,
+      "shape": "invoice",
+      "label": "private_person",
+      "piece": "HVAC",
+      "on": "business"
+     },
+     {
+      "line": 126,
+      "shape": "message",
+      "label": "secret",
+      "piece": "user lockhart",
+      "on": "other words"
+     },
+     {
+      "line": 135,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 135,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "TO",
+      "on": "other words"
+     }
+    ]
+   }
+  },
+  "texts-new.txt": {
+   "typed: the code of 23 December": {
+    "line": "found 15 of 19; 2 of 17 marks wrong; businesses hidden 0 of 4",
+    "found": {
+     "found": 15,
+     "of": 19
+    },
+    "kinds": {
+     "private_phone": {
+      "found": 4,
+      "of": 4
+     },
+     "private_email": {
+      "found": 1,
+      "of": 1
+     },
+     "private_address": {
+      "found": 2,
+      "of": 5
+     },
+     "account_number": {
+      "found": 7,
+      "of": 7
+     },
+     "secret": {
+      "found": 1,
+      "of": 2
+     }
+    },
+    "labels": {
+     "private_phone": {
+      "right": 4,
+      "wrong": 1
+     },
+     "private_email": {
+      "right": 1,
+      "wrong": 0
+     },
+     "private_address": {
+      "right": 2,
+      "wrong": 0
+     },
+     "account_number": {
+      "right": 7,
+      "wrong": 0
+     },
+     "secret": {
+      "right": 1,
+      "wrong": 1
+     }
+    },
+    "kept": {
+     "amount": {
+      "hidden": 0,
+      "of": 18
+     },
+     "business": {
+      "hidden": 0,
+      "of": 4
+     },
+     "ref": {
+      "hidden": 1,
+      "of": 5
+     },
+     "date": {
+      "hidden": 0,
+      "of": 2
+     }
+    },
+    "missed": [
+     {
+      "line": 12,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+      "partly": false
+     },
+     {
+      "line": 13,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "61 Pinnacle Row",
+      "partly": false
+     },
+     {
+      "line": 20,
+      "shape": "message",
+      "group": "secret",
+      "kind": "secret",
+      "piece": "#2093",
+      "partly": false
+     },
+     {
+      "line": 32,
+      "shape": "invoice",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+      "partly": false
+     }
+    ],
+    "wrong": [
+     {
+      "line": 19,
+      "shape": "message",
+      "label": "secret",
+      "piece": "login mesa22",
+      "on": "other words"
+     },
+     {
+      "line": 23,
+      "shape": "message",
+      "label": "private_phone",
+      "piece": "4471120983",
+      "on": "ref"
+     }
+    ]
+   },
+   "names too: the code of 23 December": {
+    "line": "found 23 of 28; 11 of 45 marks wrong; businesses hidden 1 of 4",
+    "found": {
+     "found": 23,
+     "of": 28
+    },
+    "kinds": {
+     "private_person": {
+      "found": 8,
+      "of": 9
+     },
+     "private_phone": {
+      "found": 4,
+      "of": 4
+     },
+     "private_email": {
+      "found": 1,
+      "of": 1
+     },
+     "private_address": {
+      "found": 2,
+      "of": 5
+     },
+     "account_number": {
+      "found": 7,
+      "of": 7
+     },
+     "secret": {
+      "found": 1,
+      "of": 2
+     }
+    },
+    "labels": {
+     "private_person": {
+      "right": 9,
+      "wrong": 2
+     },
+     "private_phone": {
+      "right": 8,
+      "wrong": 1
+     },
+     "private_email": {
+      "right": 1,
+      "wrong": 0
+     },
+     "private_address": {
+      "right": 4,
+      "wrong": 0
+     },
+     "account_number": {
+      "right": 11,
+      "wrong": 7
+     },
+     "secret": {
+      "right": 1,
+      "wrong": 1
+     }
+    },
+    "kept": {
+     "amount": {
+      "hidden": 0,
+      "of": 18
+     },
+     "business": {
+      "hidden": 1,
+      "of": 4
+     },
+     "ref": {
+      "hidden": 4,
+      "of": 5
+     },
+     "date": {
+      "hidden": 0,
+      "of": 2
+     }
+    },
+    "missed": [
+     {
+      "line": 12,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+      "partly": false
+     },
+     {
+      "line": 13,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "61 Pinnacle Row",
+      "partly": false
+     },
+     {
+      "line": 20,
+      "shape": "message",
+      "group": "secret",
+      "kind": "secret",
+      "piece": "#2093",
+      "partly": false
+     },
+     {
+      "line": 27,
+      "shape": "receipt",
+      "group": "phone and email",
+      "kind": "private_person",
+      "piece": "Ned Pruitt",
+      "partly": false
+     },
+     {
+      "line": 32,
+      "shape": "invoice",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+      "partly": false
+     }
+    ],
+    "wrong": [
+     {
+      "line": 19,
+      "shape": "message",
+      "label": "secret",
+      "piece": "login mesa22",
+      "on": "other words"
+     },
+     {
+      "line": 21,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Fletcher Doyle",
+      "on": "business"
+     },
+     {
+      "line": 23,
+      "shape": "message",
+      "label": "private_phone",
+      "piece": "4471120983",
+      "on": "ref"
+     },
+     {
+      "line": 23,
+      "shape": "message",
+      "label": "account_number",
+      "piece": "4471120983",
+      "on": "ref"
+     },
+     {
+      "line": 24,
+      "shape": "message",
+      "label": "account_number",
+      "piece": "6100",
+      "on": "other words"
+     },
+     {
+      "line": 28,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "BILL",
+      "on": "other words"
+     },
+     {
+      "line": 29,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "AUTH 047731",
+      "on": "ref"
+     },
+     {
+      "line": 29,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "047731",
+      "on": "ref"
+     },
+     {
+      "line": 30,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "880012345675",
+      "on": "ref"
+     },
+     {
+      "line": 31,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TRANS 5520 0192 3341",
+      "on": "ref"
+     },
+     {
+      "line": 31,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "5520 0192 3341",
+      "on": "ref"
+     }
+    ]
+   }
+  },
+  "texts-unseen.txt": {
+   "typed: the code of 23 December": {
+    "line": "found 42 of 57; 3 of 51 marks wrong; businesses hidden 0 of 48",
+    "found": {
+     "found": 42,
+     "of": 57
+    },
+    "kinds": {
+     "private_phone": {
+      "found": 8,
+      "of": 8
+     },
+     "private_email": {
+      "found": 5,
+      "of": 5
+     },
+     "private_address": {
+      "found": 13,
+      "of": 22
+     },
+     "account_number": {
+      "found": 12,
+      "of": 15
+     },
+     "secret": {
+      "found": 4,
+      "of": 7
+     }
+    },
+    "labels": {
+     "private_phone": {
+      "right": 10,
+      "wrong": 0
+     },
+     "private_email": {
+      "right": 5,
+      "wrong": 0
+     },
+     "private_address": {
+      "right": 19,
+      "wrong": 3
+     },
+     "account_number": {
+      "right": 11,
+      "wrong": 0
+     },
+     "secret": {
+      "right": 3,
+      "wrong": 0
+     }
+    },
+    "kept": {
+     "amount": {
+      "hidden": 1,
+      "of": 114
+     },
+     "date": {
+      "hidden": 0,
+      "of": 11
+     },
+     "business": {
+      "hidden": 0,
+      "of": 48
+     },
+     "ref": {
+      "hidden": 2,
+      "of": 16
+     },
+     "place": {
+      "hidden": 1,
+      "of": 4
+     }
+    },
+    "missed": [
+     {
+      "line": 38,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "3307 Copperwind Dr, Gilbert, AZ 85234",
+      "partly": false
+     },
+     {
+      "line": 41,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "P.O. Box 881, Ocala, FL 34478",
+      "partly": false
+     },
+     {
+      "line": 45,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "7750 N 43rd Ave #118, Glendale, AZ 85301",
+      "partly": false
+     },
+     {
+      "line": 48,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "240 Saguaro Cir",
+      "partly": false
+     },
+     {
+      "line": 52,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "8841 west ellery road, peoria az",
+      "partly": false
+     },
+     {
+      "line": 59,
+      "shape": "message",
+      "group": "account number",
+      "kind": "account_number",
+      "piece": "F255-921-50-0940",
+      "partly": false
+     },
+     {
+      "line": 60,
+      "shape": "message",
+      "group": "account number",
+      "kind": "account_number",
+      "piece": "98-7650321",
+      "partly": false
+     },
+     {
+      "line": 65,
+      "shape": "message",
+      "group": "secret",
+      "kind": "secret",
+      "piece": "0416",
+      "partly": false
+     },
+     {
+      "line": 66,
+      "shape": "message",
+      "group": "secret",
+      "kind": "secret",
+      "piece": "5038",
+      "partly": false
+     },
+     {
+      "line": 68,
+      "shape": "message",
+      "group": "secret",
+      "kind": "secret",
+      "piece": "Blue!Heron77",
+      "partly": false
+     },
+     {
+      "line": 109,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "118 LARKSPUR LN, CHANDLER, AZ 85225",
+      "partly": true
+     },
+     {
+      "line": 110,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "2209 E 7TH ST",
+      "partly": false
+     },
+     {
+      "line": 172,
+      "shape": "invoice",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "2718 S Palo Brea Ave, Yuma, AZ 85365",
+      "partly": false
+     },
+     {
+      "line": 174,
+      "shape": "invoice",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "6 Juniper Hollow\nPrescott AZ 86301",
+      "partly": true
+     },
+     {
+      "line": 175,
+      "shape": "invoice",
+      "group": "account number",
+      "kind": "account_number",
+      "piece": "099999921",
+      "partly": false
+     }
+    ],
+    "wrong": [
+     {
+      "line": 102,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "TIE DOWN 24.99",
+      "on": "amount"
+     },
+     {
+      "line": 140,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "5214 TAMPA FL",
+      "on": "ref"
+     },
+     {
+      "line": 155,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "57442",
+      "on": "ref"
+     }
+    ]
+   },
+   "names too: the code of 23 December": {
+    "line": "found 111 of 133; 25 of 188 marks wrong; businesses hidden 7 of 48",
+    "found": {
+     "found": 111,
+     "of": 133
+    },
+    "kinds": {
+     "private_person": {
+      "found": 62,
+      "of": 74
+     },
+     "private_phone": {
+      "found": 8,
+      "of": 8
+     },
+     "private_email": {
+      "found": 5,
+      "of": 5
+     },
+     "private_address": {
+      "found": 15,
+      "of": 22
+     },
+     "account_number": {
+      "found": 15,
+      "of": 15
+     },
+     "secret": {
+      "found": 6,
+      "of": 7
+     },
+     "private_date": {
+      "found": 0,
+      "of": 2
+     }
+    },
+    "labels": {
+     "private_person": {
+      "right": 72,
+      "wrong": 15
+     },
+     "private_phone": {
+      "right": 19,
+      "wrong": 0
+     },
+     "private_email": {
+      "right": 9,
+      "wrong": 0
+     },
+     "private_address": {
+      "right": 33,
+      "wrong": 6
+     },
+     "account_number": {
+      "right": 27,
+      "wrong": 4
+     },
+     "secret": {
+      "right": 3,
+      "wrong": 0
+     }
+    },
+    "kept": {
+     "amount": {
+      "hidden": 3,
+      "of": 114
+     },
+     "date": {
+      "hidden": 0,
+      "of": 11
+     },
+     "business": {
+      "hidden": 7,
+      "of": 48
+     },
+     "ref": {
+      "hidden": 7,
+      "of": 16
+     },
+     "place": {
+      "hidden": 1,
+      "of": 4
+     }
+    },
+    "missed": [
+     {
+      "line": 12,
+      "shape": "message",
+      "group": "spanish name",
+      "kind": "private_person",
+      "piece": "Chela",
+      "partly": false
+     },
+     {
+      "line": 20,
+      "shape": "message",
+      "group": "first name only",
+      "kind": "private_person",
+      "piece": "Dwight",
+      "partly": false
+     },
+     {
+      "line": 24,
+      "shape": "message",
+      "group": "initials",
+      "kind": "private_person",
+      "piece": "DJ",
+      "partly": false
+     },
+     {
+      "line": 25,
+      "shape": "message",
+      "group": "initials",
+      "kind": "private_person",
+      "piece": "T. Marchetti",
+      "partly": false
+     },
+     {
+      "line": 27,
+      "shape": "message",
+      "group": "lowercase",
+      "kind": "private_person",
+      "piece": "karen ostrowski",
+      "partly": false
+     },
+     {
+      "line": 28,
+      "shape": "message",
+      "group": "lowercase",
+      "kind": "private_person",
+      "piece": "tony",
+      "partly": false
+     },
+     {
+      "line": 38,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "3307 Copperwind Dr, Gilbert, AZ 85234",
+      "partly": false
+     },
+     {
+      "line": 41,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "P.O. Box 881, Ocala, FL 34478",
+      "partly": false
+     },
+     {
+      "line": 45,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "7750 N 43rd Ave #118, Glendale, AZ 85301",
+      "partly": false
+     },
+     {
+      "line": 48,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "240 Saguaro Cir",
+      "partly": false
+     },
+     {
+      "line": 52,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "8841 west ellery road, peoria az",
+      "partly": false
+     },
+     {
+      "line": 65,
+      "shape": "message",
+      "group": "secret",
+      "kind": "secret",
+      "piece": "0416",
+      "partly": false
+     },
+     {
+      "line": 69,
+      "shape": "message",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "07/22/1991",
+      "partly": false
+     },
+     {
+      "line": 70,
+      "shape": "message",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "2 May 1979",
+      "partly": false
+     },
+     {
+      "line": 79,
+      "shape": "message",
+      "group": "business and person",
+      "kind": "private_person",
+      "piece": "Neil Abbott",
+      "partly": false
+     },
+     {
+      "line": 93,
+      "shape": "receipt",
+      "group": "spanish name",
+      "kind": "private_person",
+      "piece": "ARMANDO BELTRAN",
+      "partly": false
+     },
+     {
+      "line": 94,
+      "shape": "receipt",
+      "group": "spanish name",
+      "kind": "private_person",
+      "piece": "Lucero",
+      "partly": false
+     },
+     {
+      "line": 97,
+      "shape": "receipt",
+      "group": "initials",
+      "kind": "private_person",
+      "piece": "JP",
+      "partly": false
+     },
+     {
+      "line": 109,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "118 LARKSPUR LN, CHANDLER, AZ 85225",
+      "partly": true
+     },
+     {
+      "line": 133,
+      "shape": "bank line",
+      "group": "uncommon name",
+      "kind": "private_person",
+      "piece": "HUNG PHAN",
+      "partly": false
+     },
+     {
+      "line": 137,
+      "shape": "bank line",
+      "group": "first name only",
+      "kind": "private_person",
+      "piece": "BRITTANY",
+      "partly": false
+     },
+     {
+      "line": 172,
+      "shape": "invoice",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "2718 S Palo Brea Ave, Yuma, AZ 85365",
+      "partly": false
+     }
+    ],
+    "wrong": [
+     {
+      "line": 84,
+      "shape": "message",
+      "label": "account_number",
+      "piece": "62100",
+      "on": "other words"
+     },
+     {
+      "line": 93,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "LLANTERA EL SOL",
+      "on": "business"
+     },
+     {
+      "line": 97,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "DESERT GLASS",
+      "on": "business"
+     },
+     {
+      "line": 99,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "JIMMY JOHNS",
+      "on": "business"
+     },
+     {
+      "line": 99,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "JIMMY JOHNS",
+      "on": "business"
+     },
+     {
+      "line": 100,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "COOLER",
+      "on": "other words"
+     },
+     {
+      "line": 102,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "TIE DOWN 24.99",
+      "on": "amount"
+     },
+     {
+      "line": 105,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "SKU 77120094",
+      "on": "ref"
+     },
+     {
+      "line": 113,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "APPR 772910",
+      "on": "ref"
+     },
+     {
+      "line": 115,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 121,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "DIRECT",
+      "on": "other words"
+     },
+     {
+      "line": 125,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 134,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 136,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "3015",
+      "on": "ref"
+     },
+     {
+      "line": 138,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 140,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "5214 TAMPA FL",
+      "on": "ref"
+     },
+     {
+      "line": 141,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "JOHN",
+      "on": "business"
+     },
+     {
+      "line": 142,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "08831 -38.75",
+      "on": "ref"
+     },
+     {
+      "line": 148,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "PAPA JOHNS",
+      "on": "business"
+     },
+     {
+      "line": 155,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "57442",
+      "on": "ref"
+     },
+     {
+      "line": 164,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "IRS USATAXPYMT",
+      "on": "business"
+     },
+     {
+      "line": 165,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 167,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "XFER",
+      "on": "other words"
+     },
+     {
+      "line": 179,
+      "shape": "invoice",
+      "label": "private_person",
+      "piece": "Whitaker",
+      "on": "business"
+     },
+     {
+      "line": 179,
+      "shape": "invoice",
+      "label": "private_person",
+      "piece": "Crane LLC\nOperator",
+      "on": "business"
+     }
+    ]
+   }
+  },
+  "texts-random.txt": {
+   "typed: the code of 23 December": {
+    "line": "found 28 of 60; 2 of 49 marks wrong; businesses hidden 0 of 48",
+    "found": {
+     "found": 28,
+     "of": 60
+    },
+    "kinds": {
+     "private_address": {
+      "found": 28,
+      "of": 60
+     }
+    },
+    "labels": {
+     "private_address": {
+      "right": 47,
+      "wrong": 2
+     }
+    },
+    "kept": {
+     "amount": {
+      "hidden": 2,
+      "of": 156
+     },
+     "ref": {
+      "hidden": 0,
+      "of": 16
+     },
+     "business": {
+      "hidden": 0,
+      "of": 48
+     }
+    },
+    "missed": [
+     {
+      "line": 85,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "318 Parker Tunnel Suite 456, Millerstad, NC 18511",
+      "partly": true
+     },
+     {
+      "line": 86,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "995 BROWN TRAIL",
+      "partly": false
+     },
+     {
+      "line": 87,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "772 Jackson Brooks, New Noahside, WA 75179",
+      "partly": false
+     },
+     {
+      "line": 90,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "102 Patton Extension",
+      "partly": false
+     },
+     {
+      "line": 91,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "38659 JASON TURNPIKE SUITE 093, JEFFREYBERG, VT 52659",
+      "partly": true
+     },
+     {
+      "line": 95,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "2371 Rhodes Viaduct, Ibarraview, GA 22545",
+      "partly": true
+     },
+     {
+      "line": 96,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "25280 LATOYA VALLEYS SUITE 011",
+      "partly": false
+     },
+     {
+      "line": 97,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "4577 Paul Green Suite 038, Lake Ralph, IL 69573",
+      "partly": false
+     },
+     {
+      "line": 98,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "43687 Amy Islands Apt. 382",
+      "partly": false
+     },
+     {
+      "line": 101,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "14262 ATKINSON KNOLL, LAKE MARYBERG, AK 06431",
+      "partly": true
+     },
+     {
+      "line": 103,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "52978 Juan Hills, New Brianatown, OK 95624",
+      "partly": false
+     },
+     {
+      "line": 106,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "95228 CODY GLENS",
+      "partly": false
+     },
+     {
+      "line": 107,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "3132 Mathis Summit Suite 844, New Dianatown, NM 97709",
+      "partly": false
+     },
+     {
+      "line": 108,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "1578 Bailey Place",
+      "partly": false
+     },
+     {
+      "line": 111,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "99961 REEVES CAUSEWAY APT. 834, KRISTINTOWN, OR 67190",
+      "partly": true
+     },
+     {
+      "line": 114,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "2848 Yang Rapid",
+      "partly": false
+     },
+     {
+      "line": 116,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "63771 ANDERSON FLAT APT. 222",
+      "partly": true
+     },
+     {
+      "line": 117,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "8939 Woods Ridge Apt. 535, Lake Kaitlin, NE 96211",
+      "partly": true
+     },
+     {
+      "line": 120,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "41250 Smith Spur Suite 859",
+      "partly": false
+     },
+     {
+      "line": 121,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "1422 COREY SPURS, WEST LORRAINESTAD, VT 43208",
+      "partly": true
+     },
+     {
+      "line": 122,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "971 Charles Plaza",
+      "partly": false
+     },
+     {
+      "line": 124,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "16435 Melissa Pike",
+      "partly": false
+     },
+     {
+      "line": 125,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "176 Baird Drives, South Luke, WA 59966",
+      "partly": false
+     },
+     {
+      "line": 126,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "915 SARA PARKS",
+      "partly": true
+     },
+     {
+      "line": 127,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "17563 Christine Estates, Nealmouth, MT 22501",
+      "partly": false
+     },
+     {
+      "line": 128,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "012 Nolan Ridge Suite 931",
+      "partly": false
+     },
+     {
+      "line": 131,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "3489 JULIE SUMMIT APT. 819, RYANFORT, NC 51345",
+      "partly": false
+     },
+     {
+      "line": 133,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "833 Kelsey Springs, Kathyberg, GA 69355",
+      "partly": false
+     },
+     {
+      "line": 136,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "809 MITCHELL STATION",
+      "partly": false
+     },
+     {
+      "line": 138,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "2314 Martin Ridges",
+      "partly": false
+     },
+     {
+      "line": 141,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "661 MORA TURNPIKE, JACOBHAVEN, IN 68846",
+      "partly": true
+     },
+     {
+      "line": 142,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "4401 Mackenzie Road Apt. 426",
+      "partly": false
+     }
+    ],
+    "wrong": [
+     {
+      "line": 62,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "2394",
+      "on": "amount"
+     },
+     {
+      "line": 136,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "392",
+      "on": "amount"
+     }
+    ]
+   },
+   "names too: the code of 23 December": {
+    "line": "found 110 of 140; 86 of 282 marks wrong; businesses hidden 31 of 48",
+    "found": {
+     "found": 110,
+     "of": 140
+    },
+    "kinds": {
+     "private_person": {
+      "found": 76,
+      "of": 80
+     },
+     "private_address": {
+      "found": 34,
+      "of": 60
+     }
+    },
+    "labels": {
+     "private_person": {
+      "right": 108,
+      "wrong": 71
+     },
+     "account_number": {
+      "right": 2,
+      "wrong": 6
+     },
+     "private_address": {
+      "right": 86,
+      "wrong": 9
+     }
+    },
+    "kept": {
+     "amount": {
+      "hidden": 7,
+      "of": 156
+     },
+     "ref": {
+      "hidden": 8,
+      "of": 16
+     },
+     "business": {
+      "hidden": 31,
+      "of": 48
+     }
+    },
+    "missed": [
+     {
+      "line": 24,
+      "shape": "message",
+      "group": "random name",
+      "kind": "private_person",
+      "piece": "Robert Park",
+      "partly": false
+     },
+     {
+      "line": 42,
+      "shape": "bank line",
+      "group": "random name",
+      "kind": "private_person",
+      "piece": "ASUNCIÓN QUINTANILLA",
+      "partly": false
+     },
+     {
+      "line": 43,
+      "shape": "message",
+      "group": "random name",
+      "kind": "private_person",
+      "piece": "Daniel Oshodi",
+      "partly": false
+     },
+     {
+      "line": 62,
+      "shape": "bank line",
+      "group": "random name",
+      "kind": "private_person",
+      "piece": "AURORA LIMÓN",
+      "partly": false
+     },
+     {
+      "line": 85,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "318 Parker Tunnel Suite 456, Millerstad, NC 18511",
+      "partly": true
+     },
+     {
+      "line": 86,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "995 BROWN TRAIL",
+      "partly": false
+     },
+     {
+      "line": 87,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "772 Jackson Brooks, New Noahside, WA 75179",
+      "partly": false
+     },
+     {
+      "line": 90,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "102 Patton Extension",
+      "partly": false
+     },
+     {
+      "line": 91,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "38659 JASON TURNPIKE SUITE 093, JEFFREYBERG, VT 52659",
+      "partly": true
+     },
+     {
+      "line": 96,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "25280 LATOYA VALLEYS SUITE 011",
+      "partly": false
+     },
+     {
+      "line": 97,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "4577 Paul Green Suite 038, Lake Ralph, IL 69573",
+      "partly": false
+     },
+     {
+      "line": 98,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "43687 Amy Islands Apt. 382",
+      "partly": false
+     },
+     {
+      "line": 101,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "14262 ATKINSON KNOLL, LAKE MARYBERG, AK 06431",
+      "partly": true
+     },
+     {
+      "line": 103,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "52978 Juan Hills, New Brianatown, OK 95624",
+      "partly": false
+     },
+     {
+      "line": 107,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "3132 Mathis Summit Suite 844, New Dianatown, NM 97709",
+      "partly": false
+     },
+     {
+      "line": 108,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "1578 Bailey Place",
+      "partly": false
+     },
+     {
+      "line": 114,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "2848 Yang Rapid",
+      "partly": true
+     },
+     {
+      "line": 117,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "8939 Woods Ridge Apt. 535, Lake Kaitlin, NE 96211",
+      "partly": true
+     },
+     {
+      "line": 120,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "41250 Smith Spur Suite 859",
+      "partly": false
+     },
+     {
+      "line": 121,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "1422 COREY SPURS, WEST LORRAINESTAD, VT 43208",
+      "partly": true
+     },
+     {
+      "line": 122,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "971 Charles Plaza",
+      "partly": false
+     },
+     {
+      "line": 124,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "16435 Melissa Pike",
+      "partly": true
+     },
+     {
+      "line": 125,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "176 Baird Drives, South Luke, WA 59966",
+      "partly": false
+     },
+     {
+      "line": 127,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "17563 Christine Estates, Nealmouth, MT 22501",
+      "partly": false
+     },
+     {
+      "line": 128,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "012 Nolan Ridge Suite 931",
+      "partly": false
+     },
+     {
+      "line": 131,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "3489 JULIE SUMMIT APT. 819, RYANFORT, NC 51345",
+      "partly": true
+     },
+     {
+      "line": 133,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "833 Kelsey Springs, Kathyberg, GA 69355",
+      "partly": false
+     },
+     {
+      "line": 138,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "2314 Martin Ridges",
+      "partly": true
+     },
+     {
+      "line": 141,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "661 MORA TURNPIKE, JACOBHAVEN, IN 68846",
+      "partly": true
+     },
+     {
+      "line": 142,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "4401 Mackenzie Road Apt. 426",
+      "partly": false
+     }
+    ],
+    "wrong": [
+     {
+      "line": 6,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 969.91",
+      "on": "amount"
+     },
+     {
+      "line": 6,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 969.91",
+      "on": "amount"
+     },
+     {
+      "line": 7,
+      "shape": "invoice",
+      "label": "private_person",
+      "piece": "Bill",
+      "on": "other words"
+     },
+     {
+      "line": 8,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 10,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "2174",
+      "on": "amount"
+     },
+     {
+      "line": 11,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "401",
+      "on": "amount"
+     },
+     {
+      "line": 18,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 28,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 38,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 40,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "CHECK 2214",
+      "on": "ref"
+     },
+     {
+      "line": 48,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 57,
+      "shape": "invoice",
+      "label": "private_person",
+      "piece": "Bill",
+      "on": "other words"
+     },
+     {
+      "line": 58,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 62,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "2394",
+      "on": "amount"
+     },
+     {
+      "line": 62,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "2394",
+      "on": "amount"
+     },
+     {
+      "line": 66,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 858.54",
+      "on": "amount"
+     },
+     {
+      "line": 68,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 70,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "2214",
+      "on": "ref"
+     },
+     {
+      "line": 76,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 480.98",
+      "on": "amount"
+     },
+     {
+      "line": 136,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "392",
+      "on": "amount"
+     },
+     {
+      "line": 143,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Zimmerman-Zimmerman",
+      "on": "business"
+     },
+     {
+      "line": 144,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "SMITH-LEWIS",
+      "on": "business"
+     },
+     {
+      "line": 146,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ACH BRAY",
+      "on": "business"
+     },
+     {
+      "line": 146,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "MERCADO AND WHITE",
+      "on": "business"
+     },
+     {
+      "line": 148,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 148,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "WRIGHT, MCDONALD AND HOLDER",
+      "on": "business"
+     },
+     {
+      "line": 149,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Fischer",
+      "on": "business"
+     },
+     {
+      "line": 149,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Torres",
+      "on": "business"
+     },
+     {
+      "line": 149,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Bell",
+      "on": "business"
+     },
+     {
+      "line": 151,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "BERRY",
+      "on": "business"
+     },
+     {
+      "line": 152,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ACH NOVAK",
+      "on": "business"
+     },
+     {
+      "line": 152,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "JOHNSON AND WILSON",
+      "on": "business"
+     },
+     {
+      "line": 152,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ACH NOVAK",
+      "on": "business"
+     },
+     {
+      "line": 152,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "JOHNSON AND WILSON",
+      "on": "business"
+     },
+     {
+      "line": 153,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "2214 KING, HANSEN AND LEE",
+      "on": "ref"
+     },
+     {
+      "line": 154,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 155,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Adams LLC",
+      "on": "business"
+     },
+     {
+      "line": 156,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "GARCIA",
+      "on": "business"
+     },
+     {
+      "line": 156,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "MCGEE AND COOK",
+      "on": "business"
+     },
+     {
+      "line": 158,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "JIMENEZ",
+      "on": "business"
+     },
+     {
+      "line": 158,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ODONNELL",
+      "on": "business"
+     },
+     {
+      "line": 158,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "BROWN",
+      "on": "business"
+     },
+     {
+      "line": 158,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ODONNELL AND BROWN",
+      "on": "business"
+     },
+     {
+      "line": 159,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "BAILEY LLC",
+      "on": "business"
+     },
+     {
+      "line": 162,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "RICE AND FISHER",
+      "on": "business"
+     },
+     {
+      "line": 164,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ACH LYONS",
+      "on": "business"
+     },
+     {
+      "line": 164,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ELLIS",
+      "on": "business"
+     },
+     {
+      "line": 164,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "CANNON",
+      "on": "business"
+     },
+     {
+      "line": 164,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ACH LYONS",
+      "on": "business"
+     },
+     {
+      "line": 164,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ELLIS AND CANNON",
+      "on": "business"
+     },
+     {
+      "line": 165,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ROCHA",
+      "on": "business"
+     },
+     {
+      "line": 165,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "DEAN",
+      "on": "business"
+     },
+     {
+      "line": 165,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ROCHA",
+      "on": "business"
+     },
+     {
+      "line": 165,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "RUIZ AND DEAN",
+      "on": "business"
+     },
+     {
+      "line": 169,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "POS LEE-PEREZ",
+      "on": "business"
+     },
+     {
+      "line": 170,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ACH HARRISON",
+      "on": "business"
+     },
+     {
+      "line": 170,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ARNOLD",
+      "on": "business"
+     },
+     {
+      "line": 170,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "PERRY",
+      "on": "business"
+     },
+     {
+      "line": 170,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ACH HARRISON",
+      "on": "business"
+     },
+     {
+      "line": 170,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ARNOLD",
+      "on": "business"
+     },
+     {
+      "line": 170,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "PERRY",
+      "on": "business"
+     },
+     {
+      "line": 173,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Robertson-Li",
+      "on": "business"
+     },
+     {
+      "line": 176,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ACH KING-GOMEZ",
+      "on": "business"
+     },
+     {
+      "line": 177,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "CHECK 2214",
+      "on": "ref"
+     },
+     {
+      "line": 177,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "BECKER-RAMIREZ",
+      "on": "business"
+     },
+     {
+      "line": 178,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE TO HENDRIX-GARCIA",
+      "on": "business"
+     },
+     {
+      "line": 179,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Edwards",
+      "on": "business"
+     },
+     {
+      "line": 179,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Powell",
+      "on": "business"
+     },
+     {
+      "line": 179,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Montoya",
+      "on": "business"
+     },
+     {
+      "line": 180,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "LEE-MURRAY",
+      "on": "business"
+     },
+     {
+      "line": 180,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "LEE-MURRAY",
+      "on": "business"
+     },
+     {
+      "line": 181,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "COX-BROWN",
+      "on": "business"
+     },
+     {
+      "line": 182,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ACH DAVIS-HILL",
+      "on": "business"
+     },
+     {
+      "line": 182,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ACH DAVIS-HILL",
+      "on": "business"
+     },
+     {
+      "line": 183,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "WALKER, MCCARTY AND PATEL",
+      "on": "business"
+     },
+     {
+      "line": 183,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "2214 WALKER",
+      "on": "ref"
+     },
+     {
+      "line": 183,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "MCCARTY",
+      "on": "business"
+     },
+     {
+      "line": 183,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "PATEL",
+      "on": "business"
+     },
+     {
+      "line": 184,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE TO SMITH-MARTINEZ",
+      "on": "business"
+     },
+     {
+      "line": 185,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Williams",
+      "on": "business"
+     },
+     {
+      "line": 185,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Newman",
+      "on": "business"
+     },
+     {
+      "line": 185,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Hogan",
+      "on": "business"
+     },
+     {
+      "line": 188,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ACH SMITH",
+      "on": "business"
+     },
+     {
+      "line": 188,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "MILLER AND GREER",
+      "on": "business"
+     },
+     {
+      "line": 189,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "2214 SIMPSON-BRUCE",
+      "on": "ref"
+     },
+     {
+      "line": 190,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE TO ROBINSON AND SONS",
+      "on": "business"
+     }
+    ]
+   }
+  },
+  "texts-fresh.txt": {
+   "typed: the code of 23 December": {
+    "line": "found 32 of 60; 0 of 49 marks wrong; businesses hidden 0 of 60",
+    "found": {
+     "found": 32,
+     "of": 60
+    },
+    "kinds": {
+     "private_address": {
+      "found": 32,
+      "of": 60
+     }
+    },
+    "labels": {
+     "private_address": {
+      "right": 48,
+      "wrong": 0
+     },
+     "secret": {
+      "right": 1,
+      "wrong": 0
+     }
+    },
+    "kept": {
+     "amount": {
+      "hidden": 0,
+      "of": 156
+     },
+     "business": {
+      "hidden": 0,
+      "of": 60
+     },
+     "place": {
+      "hidden": 0,
+      "of": 10
+     }
+    },
+    "missed": [
+     {
+      "line": 84,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "84641 James Turnpike Suite 766",
+      "partly": false
+     },
+     {
+      "line": 85,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "43266 Oliver Glen, Theresachester, ID 43167",
+      "partly": true
+     },
+     {
+      "line": 87,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "07970 Jennifer Extensions, West Erintown, MA 06897",
+      "partly": true
+     },
+     {
+      "line": 90,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "02338 Trevor Unions Suite 428",
+      "partly": false
+     },
+     {
+      "line": 94,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "01614 Atkinson Groves",
+      "partly": false
+     },
+     {
+      "line": 96,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "067 TAYLOR HILL",
+      "partly": false
+     },
+     {
+      "line": 98,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "1306 Glenn Courts Suite 761",
+      "partly": false
+     },
+     {
+      "line": 100,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "034 Shelia Rapid Suite 677",
+      "partly": false
+     },
+     {
+      "line": 101,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "8410 EDWARD CORNERS SUITE 634, NICOLEBURGH, NC 37215",
+      "partly": false
+     },
+     {
+      "line": 104,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "273 Butler Mission Apt. 302",
+      "partly": false
+     },
+     {
+      "line": 105,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "0264 Davis Roads, Lake Laura, PA 88819",
+      "partly": false
+     },
+     {
+      "line": 106,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "2664 RICHARD TRAIL SUITE 693",
+      "partly": true
+     },
+     {
+      "line": 107,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "71520 Thomas River, Jonathanport, DE 88960",
+      "partly": true
+     },
+     {
+      "line": 108,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "55938 Brandon Groves",
+      "partly": true
+     },
+     {
+      "line": 110,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "918 Aaron Circle",
+      "partly": false
+     },
+     {
+      "line": 113,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "91594 John Burgs Suite 245, Jaredmouth, KS 39685",
+      "partly": true
+     },
+     {
+      "line": 114,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "529 Walters Hill",
+      "partly": false
+     },
+     {
+      "line": 116,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "123 MEGAN EXTENSION",
+      "partly": false
+     },
+     {
+      "line": 117,
+      "shape": "invoice",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "0821 Hill Fields, East Mary, UT 84767",
+      "partly": true
+     },
+     {
+      "line": 120,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "70392 Travis Underpass",
+      "partly": false
+     },
+     {
+      "line": 121,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "13954 MARTINEZ SPRINGS SUITE 911, MATTHEWFORT, MA 98144",
+      "partly": false
+     },
+     {
+      "line": 124,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "291 Anthony Bypass",
+      "partly": false
+     },
+     {
+      "line": 131,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "9171 BAXTER COURTS SUITE 085, SOUTH SCOTTVIEW, WA 40213",
+      "partly": true
+     },
+     {
+      "line": 134,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "7739 Jackson Lodge Suite 024",
+      "partly": false
+     },
+     {
+      "line": 136,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "03414 ROBERT WELLS",
+      "partly": true
+     },
+     {
+      "line": 139,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "17724 Denise Park, Lake Courtneyburgh, ND 20720",
+      "partly": true
+     },
+     {
+      "line": 140,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "47306 Pennington Path Suite 945",
+      "partly": true
+     },
+     {
+      "line": 141,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "67814 HOWARD DAM SUITE 532, NORTH NATASHA, WI 90120",
+      "partly": true
+     }
+    ],
+    "wrong": []
+   },
+   "names too: the code of 23 December": {
+    "line": "found 112 of 140; 18 of 204 marks wrong; businesses hidden 9 of 60",
+    "found": {
+     "found": 112,
+     "of": 140
+    },
+    "kinds": {
+     "private_person": {
+      "found": 72,
+      "of": 80
+     },
+     "private_address": {
+      "found": 40,
+      "of": 60
+     }
+    },
+    "labels": {
+     "private_person": {
+      "right": 102,
+      "wrong": 9
+     },
+     "account_number": {
+      "right": 6,
+      "wrong": 6
+     },
+     "private_address": {
+      "right": 77,
+      "wrong": 2
+     },
+     "secret": {
+      "right": 1,
+      "wrong": 0
+     },
+     "private_phone": {
+      "right": 0,
+      "wrong": 1
+     }
+    },
+    "kept": {
+     "amount": {
+      "hidden": 2,
+      "of": 156
+     },
+     "business": {
+      "hidden": 9,
+      "of": 60
+     },
+     "place": {
+      "hidden": 1,
+      "of": 10
+     }
+    },
+    "missed": [
+     {
+      "line": 5,
+      "shape": "message",
+      "group": "random name",
+      "kind": "private_person",
+      "piece": "Roy Smith",
+      "partly": false
+     },
+     {
+      "line": 11,
+      "shape": "bank line",
+      "group": "random name",
+      "kind": "private_person",
+      "piece": "PUSHTI OAK",
+      "partly": false
+     },
+     {
+      "line": 30,
+      "shape": "bank line",
+      "group": "random name",
+      "kind": "private_person",
+      "piece": "TIMOTEO ABREU",
+      "partly": true
+     },
+     {
+      "line": 38,
+      "shape": "bank line",
+      "group": "random name",
+      "kind": "private_person",
+      "piece": "DÉBORA ZARAGOZA",
+      "partly": false
+     },
+     {
+      "line": 46,
+      "shape": "receipt",
+      "group": "random name",
+      "kind": "private_person",
+      "piece": "SOCORRO JIMÍNEZ",
+      "partly": false
+     },
+     {
+      "line": 50,
+      "shape": "bank line",
+      "group": "random name",
+      "kind": "private_person",
+      "piece": "ABEL SAUCEDA",
+      "partly": true
+     },
+     {
+      "line": 53,
+      "shape": "message",
+      "group": "random name",
+      "kind": "private_person",
+      "piece": "Noël Clerc",
+      "partly": false
+     },
+     {
+      "line": 68,
+      "shape": "bank line",
+      "group": "random name",
+      "kind": "private_person",
+      "piece": "GEORGES OLLIVIER",
+      "partly": false
+     },
+     {
+      "line": 84,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "84641 James Turnpike Suite 766",
+      "partly": false
+     },
+     {
+      "line": 85,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "43266 Oliver Glen, Theresachester, ID 43167",
+      "partly": true
+     },
+     {
+      "line": 90,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "02338 Trevor Unions Suite 428",
+      "partly": true
+     },
+     {
+      "line": 94,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "01614 Atkinson Groves",
+      "partly": false
+     },
+     {
+      "line": 98,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "1306 Glenn Courts Suite 761",
+      "partly": false
+     },
+     {
+      "line": 100,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "034 Shelia Rapid Suite 677",
+      "partly": true
+     },
+     {
+      "line": 101,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "8410 EDWARD CORNERS SUITE 634, NICOLEBURGH, NC 37215",
+      "partly": false
+     },
+     {
+      "line": 104,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "273 Butler Mission Apt. 302",
+      "partly": false
+     },
+     {
+      "line": 105,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "0264 Davis Roads, Lake Laura, PA 88819",
+      "partly": false
+     },
+     {
+      "line": 106,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "2664 RICHARD TRAIL SUITE 693",
+      "partly": true
+     },
+     {
+      "line": 110,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "918 Aaron Circle",
+      "partly": false
+     },
+     {
+      "line": 114,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "529 Walters Hill",
+      "partly": false
+     },
+     {
+      "line": 116,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "123 MEGAN EXTENSION",
+      "partly": false
+     },
+     {
+      "line": 121,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "13954 MARTINEZ SPRINGS SUITE 911, MATTHEWFORT, MA 98144",
+      "partly": false
+     },
+     {
+      "line": 124,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "291 Anthony Bypass",
+      "partly": false
+     },
+     {
+      "line": 131,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "9171 BAXTER COURTS SUITE 085, SOUTH SCOTTVIEW, WA 40213",
+      "partly": true
+     },
+     {
+      "line": 134,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "7739 Jackson Lodge Suite 024",
+      "partly": false
+     },
+     {
+      "line": 139,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "17724 Denise Park, Lake Courtneyburgh, ND 20720",
+      "partly": true
+     },
+     {
+      "line": 140,
+      "shape": "message",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "47306 Pennington Path Suite 945",
+      "partly": true
+     },
+     {
+      "line": 141,
+      "shape": "receipt",
+      "group": "random address",
+      "kind": "private_address",
+      "piece": "67814 HOWARD DAM SUITE 532, NORTH NATASHA, WI 90120",
+      "partly": true
+     }
+    ],
+    "wrong": [
+     {
+      "line": 28,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 58,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 68,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 86,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "1232",
+      "on": "amount"
+     },
+     {
+      "line": 145,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "HEATHER CORNERS",
+      "on": "business"
+     },
+     {
+      "line": 153,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "AMANDA CREST HARDWARE",
+      "on": "business"
+     },
+     {
+      "line": 153,
+      "shape": "receipt",
+      "label": "private_phone",
+      "piece": "TOTAL 1586.57",
+      "on": "amount"
+     },
+     {
+      "line": 162,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "3391",
+      "on": "other words"
+     },
+     {
+      "line": 164,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "JONES LUMBER",
+      "on": "business"
+     },
+     {
+      "line": 173,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "DEBIT 6120 LAWRENCE LUMBER",
+      "on": "business"
+     },
+     {
+      "line": 174,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "3391",
+      "on": "other words"
+     },
+     {
+      "line": 178,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Darrellmouth Roofing",
+      "on": "business"
+     },
+     {
+      "line": 185,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "6120 SANTOS TILE & STONE",
+      "on": "business"
+     },
+     {
+      "line": 186,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "3391",
+      "on": "other words"
+     },
+     {
+      "line": 192,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "3391 ESTRADA HARDWARE TAMPA FL",
+      "on": "business"
+     },
+     {
+      "line": 194,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "NICOLE BROOKS",
+      "on": "business"
+     },
+     {
+      "line": 196,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Nicole Forks",
+      "on": "business"
+     },
+     {
+      "line": 198,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "3391",
+      "on": "other words"
+     }
+    ]
+   }
+  },
+  "texts-review.txt": {
+   "typed: the code of 23 December": {
+    "line": "found 90 of 109; 9 of 107 marks wrong; businesses hidden 2 of 70",
+    "found": {
+     "found": 90,
+     "of": 109
+    },
+    "kinds": {
+     "private_address": {
+      "found": 28,
+      "of": 40
+     },
+     "private_phone": {
+      "found": 15,
+      "of": 15
+     },
+     "private_email": {
+      "found": 10,
+      "of": 10
+     },
+     "account_number": {
+      "found": 24,
+      "of": 28
+     },
+     "secret": {
+      "found": 13,
+      "of": 16
+     }
+    },
+    "labels": {
+     "private_address": {
+      "right": 33,
+      "wrong": 9
+     },
+     "private_phone": {
+      "right": 19,
+      "wrong": 0
+     },
+     "private_email": {
+      "right": 10,
+      "wrong": 0
+     },
+     "account_number": {
+      "right": 24,
+      "wrong": 0
+     },
+     "secret": {
+      "right": 12,
+      "wrong": 0
+     }
+    },
+    "kept": {
+     "amount": {
+      "hidden": 4,
+      "of": 218
+     },
+     "date": {
+      "hidden": 0,
+      "of": 75
+     },
+     "ref": {
+      "hidden": 8,
+      "of": 120
+     },
+     "business": {
+      "hidden": 2,
+      "of": 70
+     },
+     "place": {
+      "hidden": 0,
+      "of": 10
+     }
+    },
+    "missed": [
+     {
+      "line": 115,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "658 RYAN MISSION, MICHAELVIEW, ND 81757",
+      "partly": false
+     },
+     {
+      "line": 118,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "1309 Jose Station",
+      "partly": false
+     },
+     {
+      "line": 119,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "88143 BRENDA SUMMIT, NORTH CAITLIN, MO 18025",
+      "partly": false
+     },
+     {
+      "line": 120,
+      "shape": "invoice",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "7668 Michael Plaza",
+      "partly": false
+     },
+     {
+      "line": 121,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "606 Hall Fort Suite 782, Peterville, TX 87064",
+      "partly": false
+     },
+     {
+      "line": 123,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "849 AMANDA REST, NEW ANDREW, PA 90060",
+      "partly": false
+     },
+     {
+      "line": 127,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "401 JULIE TRACK, ZACHARYHAVEN, VA 28203",
+      "partly": false
+     },
+     {
+      "line": 131,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "1448 MORRIS CLIFF APT. 283, KOCHBERG, MN 65492",
+      "partly": true
+     },
+     {
+      "line": 139,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "77641 JAMIE SQUARES SUITE 873, PONCESTAD, OH 50610",
+      "partly": false
+     },
+     {
+      "line": 140,
+      "shape": "invoice",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "535 Sandra Villages Suite 160",
+      "partly": false
+     },
+     {
+      "line": 143,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "897 BROWN RAPID, REYNOLDSMOUTH, KS 66298",
+      "partly": false
+     },
+     {
+      "line": 147,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "889 BROWN HILLS SUITE 708, LEECHESTER, ID 90565",
+      "partly": true
+     },
+     {
+      "line": 182,
+      "shape": "message",
+      "group": "account",
+      "kind": "account_number",
+      "piece": "F38930245",
+      "partly": false
+     },
+     {
+      "line": 188,
+      "shape": "message",
+      "group": "account",
+      "kind": "account_number",
+      "piece": "T30920627",
+      "partly": false
+     },
+     {
+      "line": 194,
+      "shape": "message",
+      "group": "account",
+      "kind": "account_number",
+      "piece": "S13236408",
+      "partly": false
+     },
+     {
+      "line": 200,
+      "shape": "message",
+      "group": "account",
+      "kind": "account_number",
+      "piece": "A75249169",
+      "partly": false
+     },
+     {
+      "line": 203,
+      "shape": "message",
+      "group": "secret",
+      "kind": "secret",
+      "piece": "553973",
+      "partly": false
+     },
+     {
+      "line": 207,
+      "shape": "message",
+      "group": "secret",
+      "kind": "secret",
+      "piece": "4963",
+      "partly": false
+     },
+     {
+      "line": 213,
+      "shape": "message",
+      "group": "secret",
+      "kind": "secret",
+      "piece": "754545",
+      "partly": false
+     }
+    ],
+    "wrong": [
+     {
+      "line": 44,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "1504",
+      "on": "amount"
+     },
+     {
+      "line": 52,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "127",
+      "on": "amount"
+     },
+     {
+      "line": 66,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "1886",
+      "on": "amount"
+     },
+     {
+      "line": 96,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "217",
+      "on": "amount"
+     },
+     {
+      "line": 151,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "62100",
+      "on": "ref"
+     },
+     {
+      "line": 232,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "3929",
+      "on": "ref"
+     },
+     {
+      "line": 254,
+      "shape": "invoice",
+      "label": "private_address",
+      "piece": "9781 Evans Flat Hardware",
+      "on": "ref"
+     },
+     {
+      "line": 295,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "RICHARD DIVIDE GARDEN CENTER",
+      "on": "business"
+     },
+     {
+      "line": 295,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "5281",
+      "on": "ref"
+     }
+    ]
+   },
+   "names too: the code of 23 December": {
+    "line": "found 190 of 229; 99 of 416 marks wrong; businesses hidden 21 of 70",
+    "found": {
+     "found": 190,
+     "of": 229
+    },
+    "kinds": {
+     "private_person": {
+      "found": 95,
+      "of": 110
+     },
+     "private_address": {
+      "found": 28,
+      "of": 40
+     },
+     "private_phone": {
+      "found": 15,
+      "of": 15
+     },
+     "private_email": {
+      "found": 10,
+      "of": 10
+     },
+     "account_number": {
+      "found": 28,
+      "of": 28
+     },
+     "secret": {
+      "found": 14,
+      "of": 16
+     },
+     "private_date": {
+      "found": 0,
+      "of": 10
+     }
+    },
+    "labels": {
+     "private_person": {
+      "right": 136,
+      "wrong": 39
+     },
+     "account_number": {
+      "right": 66,
+      "wrong": 44
+     },
+     "private_phone": {
+      "right": 35,
+      "wrong": 6
+     },
+     "private_address": {
+      "right": 43,
+      "wrong": 10
+     },
+     "private_email": {
+      "right": 20,
+      "wrong": 0
+     },
+     "secret": {
+      "right": 17,
+      "wrong": 0
+     }
+    },
+    "kept": {
+     "amount": {
+      "hidden": 19,
+      "of": 218
+     },
+     "date": {
+      "hidden": 0,
+      "of": 75
+     },
+     "ref": {
+      "hidden": 39,
+      "of": 120
+     },
+     "business": {
+      "hidden": 21,
+      "of": 70
+     },
+     "place": {
+      "hidden": 0,
+      "of": 10
+     }
+    },
+    "missed": [
+     {
+      "line": 6,
+      "shape": "message",
+      "group": "person",
+      "kind": "private_person",
+      "piece": "Naveen Sama",
+      "partly": true
+     },
+     {
+      "line": 13,
+      "shape": "bank line",
+      "group": "person",
+      "kind": "private_person",
+      "piece": "RONALD PRICE",
+      "partly": false
+     },
+     {
+      "line": 70,
+      "shape": "message",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "Vanessa Check",
+      "partly": true
+     },
+     {
+      "line": 71,
+      "shape": "message",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "Michael Card",
+      "partly": false
+     },
+     {
+      "line": 74,
+      "shape": "receipt",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "DONALD CARD",
+      "partly": false
+     },
+     {
+      "line": 76,
+      "shape": "bank line",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "DIANA BANK",
+      "partly": false
+     },
+     {
+      "line": 78,
+      "shape": "bank line",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "TYLER SERVICE",
+      "partly": true
+     },
+     {
+      "line": 82,
+      "shape": "message",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "Kevin Grill",
+      "partly": false
+     },
+     {
+      "line": 90,
+      "shape": "bank line",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "LISA FIELDS",
+      "partly": true
+     },
+     {
+      "line": 93,
+      "shape": "message",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "Adam Garden",
+      "partly": false
+     },
+     {
+      "line": 97,
+      "shape": "invoice",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "Marcus Glass",
+      "partly": false
+     },
+     {
+      "line": 102,
+      "shape": "message",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "Tonya Grill",
+      "partly": false
+     },
+     {
+      "line": 104,
+      "shape": "message",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "Charles Goods",
+      "partly": false
+     },
+     {
+      "line": 108,
+      "shape": "invoice",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "Steven Brothers",
+      "partly": false
+     },
+     {
+      "line": 112,
+      "shape": "bank line",
+      "group": "family name that is a trade",
+      "kind": "private_person",
+      "piece": "ANTHONY CHECK",
+      "partly": false
+     },
+     {
+      "line": 115,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "658 RYAN MISSION, MICHAELVIEW, ND 81757",
+      "partly": false
+     },
+     {
+      "line": 118,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "1309 Jose Station",
+      "partly": false
+     },
+     {
+      "line": 119,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "88143 BRENDA SUMMIT, NORTH CAITLIN, MO 18025",
+      "partly": false
+     },
+     {
+      "line": 120,
+      "shape": "invoice",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "7668 Michael Plaza",
+      "partly": false
+     },
+     {
+      "line": 121,
+      "shape": "message",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "606 Hall Fort Suite 782, Peterville, TX 87064",
+      "partly": false
+     },
+     {
+      "line": 123,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "849 AMANDA REST, NEW ANDREW, PA 90060",
+      "partly": false
+     },
+     {
+      "line": 127,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "401 JULIE TRACK, ZACHARYHAVEN, VA 28203",
+      "partly": false
+     },
+     {
+      "line": 131,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "1448 MORRIS CLIFF APT. 283, KOCHBERG, MN 65492",
+      "partly": true
+     },
+     {
+      "line": 139,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "77641 JAMIE SQUARES SUITE 873, PONCESTAD, OH 50610",
+      "partly": false
+     },
+     {
+      "line": 140,
+      "shape": "invoice",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "535 Sandra Villages Suite 160",
+      "partly": false
+     },
+     {
+      "line": 143,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "897 BROWN RAPID, REYNOLDSMOUTH, KS 66298",
+      "partly": false
+     },
+     {
+      "line": 147,
+      "shape": "receipt",
+      "group": "address",
+      "kind": "private_address",
+      "piece": "889 BROWN HILLS SUITE 708, LEECHESTER, ID 90565",
+      "partly": true
+     },
+     {
+      "line": 207,
+      "shape": "message",
+      "group": "secret",
+      "kind": "secret",
+      "piece": "4963",
+      "partly": false
+     },
+     {
+      "line": 213,
+      "shape": "message",
+      "group": "secret",
+      "kind": "secret",
+      "piece": "754545",
+      "partly": false
+     },
+     {
+      "line": 218,
+      "shape": "message",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "03/14/2004",
+      "partly": false
+     },
+     {
+      "line": 219,
+      "shape": "invoice",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "11/23/1994",
+      "partly": false
+     },
+     {
+      "line": 220,
+      "shape": "message",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "08/14/1982",
+      "partly": false
+     },
+     {
+      "line": 221,
+      "shape": "invoice",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "01/05/1973",
+      "partly": false
+     },
+     {
+      "line": 222,
+      "shape": "message",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "04/23/1966",
+      "partly": false
+     },
+     {
+      "line": 223,
+      "shape": "invoice",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "07/06/2005",
+      "partly": false
+     },
+     {
+      "line": 224,
+      "shape": "message",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "12/26/1995",
+      "partly": false
+     },
+     {
+      "line": 225,
+      "shape": "invoice",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "04/30/1990",
+      "partly": false
+     },
+     {
+      "line": 226,
+      "shape": "message",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "09/25/1988",
+      "partly": false
+     },
+     {
+      "line": 227,
+      "shape": "invoice",
+      "group": "birth date",
+      "kind": "private_date",
+      "piece": "02/03/1986",
+      "partly": false
+     }
+    ],
+    "wrong": [
+     {
+      "line": 7,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "5789",
+      "on": "ref"
+     },
+     {
+      "line": 7,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 1206.99",
+      "on": "amount"
+     },
+     {
+      "line": 9,
+      "shape": "invoice",
+      "label": "account_number",
+      "piece": "2666",
+      "on": "ref"
+     },
+     {
+      "line": 10,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 12,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "VENMO CASHOUT",
+      "on": "other words"
+     },
+     {
+      "line": 12,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "VENMO CASHOUT",
+      "on": "other words"
+     },
+     {
+      "line": 18,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 1756.39",
+      "on": "amount"
+     },
+     {
+      "line": 18,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "7974",
+      "on": "ref"
+     },
+     {
+      "line": 18,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 1756.39",
+      "on": "amount"
+     },
+     {
+      "line": 20,
+      "shape": "invoice",
+      "label": "account_number",
+      "piece": "6211",
+      "on": "ref"
+     },
+     {
+      "line": 21,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE TO",
+      "on": "other words"
+     },
+     {
+      "line": 23,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "VENMO CASHOUT",
+      "on": "other words"
+     },
+     {
+      "line": 29,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 65.60",
+      "on": "amount"
+     },
+     {
+      "line": 29,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "3117",
+      "on": "ref"
+     },
+     {
+      "line": 29,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 65.60",
+      "on": "amount"
+     },
+     {
+      "line": 31,
+      "shape": "invoice",
+      "label": "account_number",
+      "piece": "6618",
+      "on": "ref"
+     },
+     {
+      "line": 32,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 40,
+      "shape": "receipt",
+      "label": "private_phone",
+      "piece": "TOTAL 1346.54",
+      "on": "amount"
+     },
+     {
+      "line": 40,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "9651",
+      "on": "ref"
+     },
+     {
+      "line": 40,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 1346.54",
+      "on": "amount"
+     },
+     {
+      "line": 42,
+      "shape": "invoice",
+      "label": "account_number",
+      "piece": "3250",
+      "on": "ref"
+     },
+     {
+      "line": 44,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "9308",
+      "on": "ref"
+     },
+     {
+      "line": 44,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "1504",
+      "on": "amount"
+     },
+     {
+      "line": 51,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "9079",
+      "on": "ref"
+     },
+     {
+      "line": 51,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 925.40",
+      "on": "amount"
+     },
+     {
+      "line": 52,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "127",
+      "on": "amount"
+     },
+     {
+      "line": 53,
+      "shape": "invoice",
+      "label": "private_person",
+      "piece": "Bill",
+      "on": "other words"
+     },
+     {
+      "line": 53,
+      "shape": "invoice",
+      "label": "account_number",
+      "piece": "6911",
+      "on": "ref"
+     },
+     {
+      "line": 54,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 55,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "9369",
+      "on": "ref"
+     },
+     {
+      "line": 56,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "MO CASHOUT",
+      "on": "other words"
+     },
+     {
+      "line": 56,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "VENMO CASHOUT",
+      "on": "other words"
+     },
+     {
+      "line": 62,
+      "shape": "receipt",
+      "label": "private_phone",
+      "piece": "TOTAL 2218.50",
+      "on": "amount"
+     },
+     {
+      "line": 64,
+      "shape": "invoice",
+      "label": "private_person",
+      "piece": "Bill",
+      "on": "other words"
+     },
+     {
+      "line": 64,
+      "shape": "invoice",
+      "label": "account_number",
+      "piece": "6354",
+      "on": "ref"
+     },
+     {
+      "line": 65,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 66,
+      "shape": "bank line",
+      "label": "private_address",
+      "piece": "1886",
+      "on": "amount"
+     },
+     {
+      "line": 67,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "VENMO CASHOUT",
+      "on": "other words"
+     },
+     {
+      "line": 73,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "7581",
+      "on": "ref"
+     },
+     {
+      "line": 73,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "7581",
+      "on": "ref"
+     },
+     {
+      "line": 73,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 1811.27",
+      "on": "amount"
+     },
+     {
+      "line": 74,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "CASHIER",
+      "on": "other words"
+     },
+     {
+      "line": 75,
+      "shape": "invoice",
+      "label": "account_number",
+      "piece": "2189",
+      "on": "ref"
+     },
+     {
+      "line": 76,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 84,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "5237",
+      "on": "ref"
+     },
+     {
+      "line": 86,
+      "shape": "invoice",
+      "label": "private_person",
+      "piece": "Bill",
+      "on": "other words"
+     },
+     {
+      "line": 86,
+      "shape": "invoice",
+      "label": "account_number",
+      "piece": "7109",
+      "on": "ref"
+     },
+     {
+      "line": 89,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "VENMO CASHOUT",
+      "on": "other words"
+     },
+     {
+      "line": 95,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 994.13",
+      "on": "amount"
+     },
+     {
+      "line": 95,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 994.13",
+      "on": "amount"
+     },
+     {
+      "line": 96,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "217",
+      "on": "amount"
+     },
+     {
+      "line": 97,
+      "shape": "invoice",
+      "label": "account_number",
+      "piece": "6796",
+      "on": "ref"
+     },
+     {
+      "line": 98,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 99,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "CHECK 2304",
+      "on": "ref"
+     },
+     {
+      "line": 100,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "VENMO CASHOUT",
+      "on": "other words"
+     },
+     {
+      "line": 106,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 893.21",
+      "on": "amount"
+     },
+     {
+      "line": 106,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "9916",
+      "on": "ref"
+     },
+     {
+      "line": 106,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 893.21",
+      "on": "amount"
+     },
+     {
+      "line": 108,
+      "shape": "invoice",
+      "label": "private_person",
+      "piece": "Bill",
+      "on": "other words"
+     },
+     {
+      "line": 109,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "ZELLE",
+      "on": "other words"
+     },
+     {
+      "line": 110,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "CHECK 9829",
+      "on": "ref"
+     },
+     {
+      "line": 111,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "VENMO CASHOUT",
+      "on": "other words"
+     },
+     {
+      "line": 131,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "61200",
+      "on": "ref"
+     },
+     {
+      "line": 151,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "62100",
+      "on": "ref"
+     },
+     {
+      "line": 157,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 2330.05",
+      "on": "amount"
+     },
+     {
+      "line": 160,
+      "shape": "receipt",
+      "label": "private_phone",
+      "piece": "TOTAL 1577.84",
+      "on": "amount"
+     },
+     {
+      "line": 160,
+      "shape": "receipt",
+      "label": "private_phone",
+      "piece": "TOTAL 1577.84",
+      "on": "amount"
+     },
+     {
+      "line": 163,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 330.09",
+      "on": "amount"
+     },
+     {
+      "line": 163,
+      "shape": "receipt",
+      "label": "private_phone",
+      "piece": "TOTAL 330.09",
+      "on": "amount"
+     },
+     {
+      "line": 189,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "TOTAL 888.95",
+      "on": "amount"
+     },
+     {
+      "line": 228,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "COURTNEY LIGHT",
+      "on": "business"
+     },
+     {
+      "line": 231,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "SAMANTHA BATES",
+      "on": "business"
+     },
+     {
+      "line": 232,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "3929",
+      "on": "ref"
+     },
+     {
+      "line": 234,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Christopher Frazier",
+      "on": "business"
+     },
+     {
+      "line": 236,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "DOUGLAS CAMERON",
+      "on": "business"
+     },
+     {
+      "line": 239,
+      "shape": "receipt",
+      "label": "account_number",
+      "piece": "4867",
+      "on": "ref"
+     },
+     {
+      "line": 241,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Jeremy Martinez Glass",
+      "on": "business"
+     },
+     {
+      "line": 246,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "KENNETH WEBB",
+      "on": "business"
+     },
+     {
+      "line": 249,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "2144",
+      "on": "ref"
+     },
+     {
+      "line": 249,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "DANIELS LOCKS TIRE SHOP",
+      "on": "business"
+     },
+     {
+      "line": 254,
+      "shape": "invoice",
+      "label": "private_address",
+      "piece": "9781 Evans Flat Hardware",
+      "on": "ref"
+     },
+     {
+      "line": 255,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Katherine Miller",
+      "on": "business"
+     },
+     {
+      "line": 256,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "6515 H",
+      "on": "ref"
+     },
+     {
+      "line": 260,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "ERIN TRAN",
+      "on": "business"
+     },
+     {
+      "line": 263,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "5273",
+      "on": "ref"
+     },
+     {
+      "line": 264,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "DEBIT PERRY DALE",
+      "on": "business"
+     },
+     {
+      "line": 269,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "James Stravenue",
+      "on": "business"
+     },
+     {
+      "line": 270,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "9549",
+      "on": "ref"
+     },
+     {
+      "line": 271,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "JORGE GORDON",
+      "on": "business"
+     },
+     {
+      "line": 275,
+      "shape": "invoice",
+      "label": "private_person",
+      "piece": "Kelly Jenkins",
+      "on": "business"
+     },
+     {
+      "line": 276,
+      "shape": "message",
+      "label": "private_person",
+      "piece": "Matthew Moon",
+      "on": "business"
+     },
+     {
+      "line": 281,
+      "shape": "receipt",
+      "label": "private_person",
+      "piece": "CRAIG HENSON GARDEN CENTER",
+      "on": "business"
+     },
+     {
+      "line": 284,
+      "shape": "bank line",
+      "label": "account_number",
+      "piece": "6185",
+      "on": "ref"
+     },
+     {
+      "line": 284,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "PATRICK MARTINEZ",
+      "on": "business"
+     },
+     {
+      "line": 289,
+      "shape": "invoice",
+      "label": "account_number",
+      "piece": "3929 Davis",
+      "on": "ref"
+     },
+     {
+      "line": 294,
+      "shape": "bank line",
+      "label": "private_person",
+      "piece": "HARRISON HARDWARE",
+      "on": "business"
+     },
+     {
+      "line": 295,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "RICHARD DIVIDE GARDEN CENTER",
+      "on": "business"
+     },
+     {
+      "line": 295,
+      "shape": "receipt",
+      "label": "private_address",
+      "piece": "5281",
+      "on": "ref"
+     },
+     {
+      "line": 295,
+      "shape": "receipt",
+      "label": "private_phone",
+      "piece": "TOTAL 751.31",
+      "on": "amount"
+     }
+    ]
+   }
+  }
+ }
+}

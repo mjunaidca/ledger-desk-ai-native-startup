@@ -169,7 +169,7 @@ describe("close.ready, from the month's own changes", () => {
     return {
       list: async () => [...at.values()],
       drop: async (_f, id) => void at.delete(id),
-      put: async (_f, h) => void at.set(h.id, h),
+      put: async (_f, h) => Boolean(at.set(h.id, h)),
       advance: async (_f, id, from, to, sent) => {
         const h = at.get(id);
         if (!h || JSON.stringify(h.after) !== JSON.stringify(from)) return false;
@@ -227,3 +227,13 @@ describe("close.ready, from the month's own changes", () => {
 // Assumed by Claude:
 // - "Finished" in the case file is the state after the signature and hand-over, so it is what close.ready tells.
 // - A tool that refuses for its own reason answers 200 with status "refused", as in the connector; 4xx is for the key.
+
+it("a company key's one look: its own client gives its role, another client or another key nothing, and a person's look goes to the firm's records", async () => {
+  const store = memoryStore();
+  await store.seed(firmSeed(FIRM_A));
+  const own = withCompanyKeys(store, async (firmId, keyId) => (firmId === FIRM_A && keyId === "k1" ? { scope: "preparer" as const, clientIds: [CLIENT_1] } : null));
+  expect(await own.memberFor(FIRM_A, "key:k1", CLIENT_1)).toEqual({ roles: ["preparer"], kind: "human" });
+  expect(await own.memberFor(FIRM_A, "key:k1", CLIENT_2)).toBeNull();
+  expect(await own.memberFor(FIRM_A, "key:cancelled", CLIENT_1)).toBeNull();
+  expect(await own.memberFor(FIRM_A, "u-reviewer", CLIENT_1)).toMatchObject({ kind: "human", roles: expect.arrayContaining(["reviewer"]) });
+});

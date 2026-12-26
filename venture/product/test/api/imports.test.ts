@@ -59,7 +59,7 @@ async function setUp() {
     mayBring: async () => approved.yes,
     origin: BASE,
     caller: (h) => resolveCaller(a.auth, h, a.store),
-    assigned: (f, u, c) => a.store.assigned(f, u, c),
+    memberFor: a.store.memberFor,
     coordinator: () => ({ brief: unused, openPages: unused, stop: unused, resume: unused, status: unused }),
     opensOn: async () => ({ month: "2026-11", why: "last" }),
     stopped: async () => [],

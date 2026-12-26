@@ -29,6 +29,12 @@ export function withCompanyKeys(store: DoorStore, find: FindKey): DoorStore {
       const asked = key(firmId, userId);
       return asked ? ((await asked)?.clientIds.includes(clientId) ?? false) : store.assigned(firmId, userId, clientId);
     },
+    async memberFor(firmId, userId, clientId) {
+      const asked = key(firmId, userId);
+      if (!asked) return store.memberFor(firmId, userId, clientId);
+      const k = await asked;
+      return k?.clientIds.includes(clientId) ? { roles: [k.scope], kind: "human" } : null;
+    },
     async clientsOf(firmId, userId) {
       const asked = key(firmId, userId);
       return asked ? [...((await asked)?.clientIds ?? [])] : store.clientsOf(firmId, userId);

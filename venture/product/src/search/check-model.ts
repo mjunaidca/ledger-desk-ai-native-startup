@@ -6,6 +6,7 @@ import { route } from "../platform/router";
 import type { ModelRow } from "../platform/types";
 import { costMicros, type JobKind, logJob, type UsageIn } from "../usage/usage";
 import { type AnswerCheck, askFor, readAnswer } from "./check";
+import { errorKind } from "../privacy/clean";
 
 /** The two things asked of the firm's coordinator. */
 export interface SpendDesk {
@@ -41,8 +42,8 @@ export function checkThroughGateway(o: { ai: AiBinding; gateway: string; key: st
         jobs: [], entries: [],
         calls: [{ callId: `search:${out.id}`, ...job, model, provider: "anthropic", tokensIn: t.input, tokensOut: t.output, cacheRead: t.cacheRead, cacheWrite: t.cacheWrite, costMicros: costMicros(model, t).toString(), currency: "USD", calledAt: o.now().toISOString(), activity: "check_answer", dataClass: "personal" }],
       });
-    } catch {
-      logJob(job.correlationId, { event: "usage_not_counted", firm: firmId, calls: 1, say: "The firm's coordinator did not take the second check's cost." }, "warn");
+    } catch (e) {
+      logJob(job.correlationId, { event: "usage_not_counted", firm: firmId, calls: 1, error: errorKind(e), say: "The firm's coordinator did not take the second check's cost." }, "warn");
     }
     if (out.stop_reason !== "end_turn") throw new Error(`The second check stopped early (${out.stop_reason}).`);
     return readAnswer(out.content.find((c) => c.type === "text")?.text ?? "", lines.length);

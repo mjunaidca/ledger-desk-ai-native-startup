@@ -1,6 +1,6 @@
 // Step 19, from the independent review: a worker with no chat history must really pick a month up from
 // its case file, not only have a briefing built for it. Model answers are recorded; everything is made up.
-import { draftArgs } from "../draft-kit";
+import { proposeArgs } from "../draft-kit";
 import { env, introspectWorkflowInstance, runInDurableObject } from "cloudflare:test";
 import { afterEach, expect, it } from "vitest";
 import { matterIdFor } from "../../src/month/ids";
@@ -26,11 +26,11 @@ const script: CloseScript = {
   ...SCRIPT,
   [ASK]: [
     { toolCall: { name: "what_needs_me", args: { clientId: CLIENT_1, month: MONTH } } },
-    { toolCall: { name: "draft_entry", args: draftArgs({ clientId: CLIENT_1, month: MONTH }, "a".repeat(64), { vendor: "Sample Supply Co", date: "2026-11-21", total: "18.75", currency: "USD", account: "51000" }) } },
+    { toolCall: { name: "propose_entries", args: proposeArgs({ clientId: CLIENT_1, month: MONTH }, "a".repeat(64), { vendor: "Sample Supply Co", date: "2026-11-21", total: "18.75", currency: "USD", account: "51000" }) } },
     { text: "The receipt is drafted and waits for the reviewer." },
   ],
   [ASK_AGAIN]: [
-    { toolCall: { name: "draft_entry", args: draftArgs({ clientId: CLIENT_1, month: MONTH }, "b".repeat(64), { vendor: "Sample Supply Co", date: "2026-11-22", total: "9.75", currency: "USD", account: "51000" }) } },
+    { toolCall: { name: "propose_entries", args: proposeArgs({ clientId: CLIENT_1, month: MONTH }, "b".repeat(64), { vendor: "Sample Supply Co", date: "2026-11-22", total: "9.75", currency: "USD", account: "51000" }) } },
     { text: "I could not record it." },
   ],
   [OTHER]: [{ toolCall: { name: "what_needs_me", args: { clientId: CLIENT_2, month: MONTH } } }, { text: "I cannot see that client." }],
@@ -102,5 +102,5 @@ it("a signed-in reviewer's own chat about a running month shows its approval lin
   const stopped = await chat.askAsIn(reviewer, r.key, { text: ASK_AGAIN, requestId: "q2" });
   expect(JSON.stringify(stopped)).not.toContain("Proposed as");
   const runs = (await chat.record()).toolRuns;
-  expect(runs.filter((t) => t === "draft_entry").length).toBe(1);
+  expect(runs.filter((t) => t === "propose_entries").length).toBe(1);
 });

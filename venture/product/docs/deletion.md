@@ -6,6 +6,8 @@ How Ledger Desk deletes what it holds for a firm, what it keeps and for how long
 
 > When a firm leaves, it first takes an export of its workpapers, case files and approved entries. Within 30 days we delete its clients' figures, documents, chats and names. The record of who approved and signed what is kept, with everything private in it erased, for another 30 days, for the firm's admin; then it is deleted too. We confirm each stage in writing. This covers everything we hold, except the copies listed under "What stays elsewhere" below.
 
+The second 30 days are the shortest time, not the longest: the founder starts the last stage by hand (below), so a late start keeps the record longer. The privacy texts say so since 26 December 2026.
+
 The decision and the founder's first and final picks are in `../../docs/decision-log.md` (step 30 row). The founder's one-line reason is not given yet.
 
 ## The two stages
@@ -90,7 +92,7 @@ From the moment a firm's deletion is asked for, the app can read none of its row
 ## What the worker learned (step 43, 24 December 2026)
 
 - **Deletion covers it.** All eight tables (`experience`, `experience_items`, `dreams`, `lesson_candidates`, `lesson_cases`, `lesson_gate_reports`, `lesson_asks`, `memory`) are deleted at the content stage. The tests fill every one for two firms, delete one firm and find none of its rows left. Who approved a lesson goes at that stage too, not 30 days later with the approvals.
-- **A leaving firm gets a copy of its approved lessons.** The founder accepted this on 25 December 2026. There is no export tool, so the copy is made by hand, as for the rest of the export: for each lesson its client, its sentence, its account, who approved it and when. The promise above, which is the privacy notice's text, doesn't name lessons yet, so the notice should say it before a first real firm learns.
+- **A leaving firm gets a copy of its approved lessons.** The founder accepted this on 25 December 2026. There is no export tool, so the copy is made by hand, as for the rest of the export: for each lesson its client, its sentence, its account, who approved it and when. The privacy notice names the lessons in that copy since 25 December 2026. The promise above keeps its older words, without them.
 - **Not stopped:** the Worker's part stops the firm's running months, not a weekly learning run already going. From the moment the deletion is asked for, the database shows that run none of the firm's rows and takes none from it. It can't ask a model anything new either, because the note it must save before each question is refused. A question already sent is still answered, and the answer is not kept. Until the proof stage, a new run may also start each week for the firm; it finds no clients and does nothing.
 
 ## Billing (step 37, 23 December 2026)

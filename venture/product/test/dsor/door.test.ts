@@ -38,7 +38,7 @@ describe("the command pipeline (section 21)", () => {
     const intent = intents[intents.length - 1];
     expect(intent?.proposalId).toBe(p.id);
     expect(intent?.payloadHash).toBe(p.payloadHash);
-    expect(intent?.adapter).toBe("fake");
+    expect(intent?.adapter).toBe(w.fake.name);
     expect(intent?.outcome).toBe("COMMITTED");
     expect(w.fake.posted()).toHaveLength(1);
   });
@@ -113,7 +113,7 @@ describe("authority (pipeline steps 1 to 5)", () => {
     const w = await world();
     const r = await w.door.read(REVIEWER, { clientId: CLIENT_1, month: MONTH, what: "trial_balance" });
     expect(r.ok).toBe(true);
-    expect(w.portCalls).toEqual([`fake.trialBalance:${FIRM_A}/${CLIENT_1}`]);
+    expect(w.portCalls).toEqual([`${w.fake.name}.trialBalance:${FIRM_A}/${CLIENT_1}`]);
   });
 });
 
@@ -359,7 +359,7 @@ describe("audit (sections 28 to 30)", () => {
     const r = await w.door.read(REVIEWER, { clientId: CLIENT_1, month: MONTH, what: "trial_balance" });
     expect(r.ok).toBe(true);
     if (r.ok) {
-      expect(r.value.meta.adapter).toBe("fake");
+      expect(r.value.meta.adapter).toBe(w.fake.name);
       expect(r.value.meta.observedAt).toBeTruthy();
       expect(r.value.meta.fingerprint).toMatch(/^sha256:/);
       expect(r.value.meta.origin).toBe("observed");
@@ -556,3 +556,5 @@ describe("who reported the fact behind an entry", () => {
     expect(await w.store.proposalsFor(FIRM_A, CLIENT_1, MONTH)).toEqual([]);
   });
 });
+
+// Assumed by Claude (step 45): three tests name the adapter under test in place of "fake", so the same suite runs over QuickBooks.

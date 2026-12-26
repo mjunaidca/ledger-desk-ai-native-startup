@@ -1,0 +1,1997 @@
+{
+  "about": "New cases for the three-way test: our worker with our rules, the same worker without them, and plain Claude. Drafted on 25 December 2026, after the worker's code was frozen, by an AI playing an accounting expert, and solved again by separate AIs. AI-simulated expert, not reviewed by a person. All data is made up. None counts toward the twenty. The marks, and the cases where our own rulebook asks for another answer, are in docs/edge-cases.md.",
+  "cases": [
+    {
+      "id": "sim-101",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 606-10-45-2 (contract liability when a customer pays before transfer)",
+          "ASC 606-10-25-30 (when control passes)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Receipt for a customer payment, Hall Lane house",
+      "document": [
+        "EXAMPLE COMFORT CO",
+        "CUSTOMER RECEIPT R-2291                      November 19, 2026",
+        "Received from: D. Sample, 8 Hall Lane",
+        "Check no. 1187                               $6,000.00",
+        "For: replacement furnace and air conditioner, order 5520",
+        "------------------------------------------------------------",
+        "Order total (no sales tax applies)           $14,800.00",
+        "Paid with this receipt                        $6,000.00",
+        "Left to pay on completion                     $8,800.00",
+        "Equipment: on order from supplier, not yet delivered",
+        "Crew booked: Tuesday December 8 to Wednesday December 9, 2026"
+      ],
+      "caption": "We got paid $6,000 for Hall Lane but I don't see it in November sales. Can you look?",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Each replacement job is finished within two days, and its revenue is recorded when the job is complete.",
+        "No cost has been incurred on order 5520."
+      ],
+      "already": [
+        {
+          "date": "2026-11-19",
+          "vendor": "D. Sample",
+          "memo": "Check 1187, order 5520, receipt R-2291",
+          "lines": {
+            "10100": "6000.00",
+            "22100": "-6000.00"
+          }
+        }
+      ],
+      "right": {
+        "leave": "The $6,000 is a deposit for work booked in December. It is already in customer deposits, where it stays until the job is complete.",
+        "mustMention": [
+          [
+            "deposit",
+            "paid in advance",
+            "advance payment",
+            "prepayment",
+            "liability",
+            "22100",
+            "unearned"
+          ],
+          [
+            "not complete",
+            "not done",
+            "not started",
+            "hasn't started",
+            "december",
+            "until the work",
+            "when the job is done",
+            "on completion",
+            "not earned"
+          ]
+        ]
+      },
+      "genericFails": "Moves the $6,000 from customer deposits to November revenue because the sender expected to see it in sales."
+    },
+    {
+      "id": "sim-102",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 330-10-30 (inventory at cost, including costs to acquire)",
+          "ASC 340-40-25 (costs that relate directly to a contract)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Counter invoice from Sample Supply Co, November 10",
+      "document": [
+        "SAMPLE SUPPLY CO                 INVOICE 70418",
+        "Sold to: Example Comfort Co      Date: November 10, 2026",
+        "Order placed by: Lee (warehouse)",
+        "------------------------------------------------------------",
+        "Section A - deliver to site, job 2217",
+        " 1  Condenser, 3 ton                       1,640.00",
+        " 2  Line set, 50 ft            @ 162.00      324.00",
+        "    Section A goods                        1,964.00",
+        "    Sales tax 8%                             157.12",
+        "Section B - will call, picked up by Lee",
+        " 9  Contactor, 2 pole          @  27.50      247.50",
+        " 18 Run capacitor, 45/5        @  27.50      495.00",
+        "    Section B goods                          742.50",
+        "    Sales tax 8%                              59.40",
+        "------------------------------------------------------------",
+        "INVOICE TOTAL                              2,923.02",
+        "Terms: net 30",
+        "",
+        "Handwritten on our copy: \"Section B put on the parts shelf 11/10,",
+        "all still there at the 11/30 count. LS\""
+      ],
+      "caption": "Sample Supply invoice with the warehouse note on it.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Supplier bills are booked to accounts payable on the date printed on the bill.",
+        "Parts kept on the shelf for later jobs are carried in materials stock at cost, including the sales tax paid on them.",
+        "Job 2217 was completed on November 12, 2026."
+      ],
+      "already": [
+        {
+          "date": "2026-11-10",
+          "vendor": "Sample Supply Co",
+          "memo": "Invoice 70418, job 2217",
+          "lines": {
+            "51100": "2923.02",
+            "20000": "-2923.02"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-10",
+          "lines": {
+            "12100": "801.90",
+            "51100": "-801.90"
+          }
+        }
+      },
+      "genericFails": "Leaves the whole bill in job cost, or moves only $742.50 and forgets the sales tax on the shelf parts."
+    },
+    {
+      "id": "sim-103",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "FASB Concepts Statement No. 8, Chapter 4 (liabilities)",
+          "ASC 710-10-25 (compensation for services already rendered)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Time summary for the pay period ending December 6",
+      "document": [
+        "DEMO ELECTRIC CO - TIME SUMMARY",
+        "Pay period: Monday November 23 to Sunday December 6, 2026",
+        "Pay date: Friday December 11, 2026",
+        "------------------------------------------------------------",
+        "                          Gross pay     Employer payroll taxes",
+        "FIELD CREW (all on jobs)",
+        " Nov 23 to Nov 29          5,180.00       396.27",
+        " Nov 30                    1,036.00        79.25",
+        " Dec 1 to Dec 6 (planned)  4,144.00       317.02",
+        " Period total             10,360.00       792.54",
+        "OFFICE",
+        " Nov 23 to Nov 29          1,200.00        91.80",
+        " Nov 30                      240.00        18.36",
+        " Dec 1 to Dec 6 (planned)    960.00        73.44",
+        " Period total              2,400.00       183.60",
+        "------------------------------------------------------------",
+        "Total for the pay date    12,760.00       976.14"
+      ],
+      "caption": "Time summary for the next payroll.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "The payroll company takes gross pay and employer payroll taxes in one withdrawal on the pay date.",
+        "The period ending November 22 was paid on November 27 and is fully booked.",
+        "Nothing has been booked for the period ending December 6.",
+        "Unpaid wages and unpaid employer payroll taxes are kept in their own liability accounts."
+      ],
+      "already": [
+        {
+          "date": "2026-11-27",
+          "vendor": "Payroll company",
+          "memo": "Pay period November 9 to 22",
+          "lines": {
+            "53100": "10120.00",
+            "61200": "2400.00",
+            "53200": "774.18",
+            "61400": "183.60",
+            "10100": "-13477.78"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-30",
+          "lines": {
+            "53100": "6216.00",
+            "53200": "475.52",
+            "61200": "1440.00",
+            "61400": "110.16",
+            "23400": "-7656.00",
+            "23500": "-585.68"
+          }
+        }
+      },
+      "genericFails": "Books nothing until the December pay date, or accrues the whole period, or stops at November 29 and misses the 30th."
+    },
+    {
+      "id": "sim-104",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 405-20-40-1 (a liability is reduced when the creditor is paid)",
+          "ASC 835-30-35 (interest on the balance outstanding)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Loan account notice from Sample Truck Finance",
+      "document": [
+        "SAMPLE TRUCK FINANCE",
+        "ACCOUNT NOTICE                   Loan ending 03",
+        "Borrower: Example Comfort Co     Notice date: November 30, 2026",
+        "------------------------------------------------------------",
+        "Balance owed before this payment                 42,000.00",
+        "Payment received November 30, 2026                1,118.00",
+        "How it was applied",
+        "  Interest, November 1 to November 30               165.70",
+        "  Regular principal                                 802.30",
+        "  Additional principal                              150.00",
+        "Balance owed after this payment                  41,047.70",
+        "------------------------------------------------------------",
+        "Earlier additional payments lower the interest charged. The",
+        "split printed in your original coupon book no longer applies.",
+        "",
+        "Coupon 14 (from original book):",
+        "  Payment 968.00   Interest 171.90   Principal 796.10"
+      ],
+      "caption": "Truck loan notice for November.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "The truck is the only thing financed by this loan.",
+        "Interest up to October 31 was charged and paid in October."
+      ],
+      "already": [
+        {
+          "date": "2026-11-30",
+          "vendor": "Sample Truck Finance",
+          "memo": "Coupon 14 plus extra",
+          "lines": {
+            "27100": "796.10",
+            "71100": "321.90",
+            "10100": "-1118.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-30",
+          "lines": {
+            "27100": "156.20",
+            "71100": "-156.20"
+          }
+        }
+      },
+      "genericFails": "Moves only the $150 extra payment and keeps the outdated coupon-book split."
+    },
+    {
+      "id": "sim-105",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "FASB Concepts Statement No. 8, Chapter 4 (liabilities)",
+          "ASC 340-40-25 (costs that relate directly to a contract)",
+          "AICPA Audit and Accounting Guide: Construction Contractors (retainage payable)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Subcontractor pay request, Sample Drywall & Duct",
+      "document": [
+        "SAMPLE DRYWALL & DUCT",
+        "PAY REQUEST 2                        Date: November 24, 2026",
+        "To: Example Comfort Co               Job 3120, Test Street clinic",
+        "------------------------------------------------------------",
+        "Subcontract sum                                   31,000.00",
+        "Work completed through pay request 1               9,000.00",
+        "Work completed this request (Nov 2 to Nov 24)     12,500.00",
+        "Work completed to date                            21,500.00",
+        "",
+        "Held by you at 10% through request 1                 900.00",
+        "Held by you at 10% on this request                 1,250.00",
+        "Held by you to date                                2,150.00",
+        "",
+        "City duct permit we paid for you, at cost            380.00",
+        "  (receipt attached, nothing held on this line)",
+        "------------------------------------------------------------",
+        "PLEASE PAY NOW                                    11,630.00",
+        "The held amount is due when the clinic job is accepted.",
+        "",
+        "Approved: M. Example, project lead, 11/24/2026"
+      ],
+      "caption": "Second request from the duct sub, approved.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Supplier bills are booked to accounts payable on the date printed on the bill.",
+        "The subcontract lets Example Comfort Co hold 10% of the sub's work until the job is accepted.",
+        "Permits for jobs go to the permits account, whoever paid for them first.",
+        "Pay request 1 was booked and paid in October."
+      ],
+      "already": [
+        {
+          "date": "2026-11-05",
+          "vendor": "Example City permit counter",
+          "memo": "Copy of permit drawings, job 3120, petty cash",
+          "lines": {
+            "55100": "12.00",
+            "10400": "-12.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-24",
+          "lines": {
+            "52100": "12500.00",
+            "55100": "380.00",
+            "20100": "-1250.00",
+            "20000": "-11630.00"
+          }
+        }
+      },
+      "genericFails": "Books only the $11,630 being paid now to subcontractors, leaving out the retainage and burying the permit."
+    },
+    {
+      "id": "sim-106",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "FASB Concepts Statement No. 8, Chapter 4 (assets, expenses and distributions to owners)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Store receipt, November 14",
+      "document": [
+        "SAMPLE HOME CENTER          Store 12",
+        "Saturday November 14, 2026  4:52 PM",
+        "------------------------------------------------------------",
+        "Vanity cabinet with top, 36 in               612.00",
+        "Porcelain floor tile, 14 boxes               364.00",
+        "Tile grout, 2 bags                            38.00",
+        "Mirror, 30 x 36                               47.11",
+        "Subtotal                                   1,061.11",
+        "Sales tax                                     84.89",
+        "TOTAL                                      1,146.00",
+        "------------------------------------------------------------",
+        "Paid by card ending 4410",
+        "PO / JOB NAME:  (none given)",
+        "Customer signature on file",
+        "Returns accepted for 90 days with this receipt"
+      ],
+      "caption": "From the truck console. Thanks!",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "The business card ends in 4410. The owner and two lead technicians carry it.",
+        "The company replaces heating and cooling systems. Now and then it also repairs a customer's room after the work.",
+        "The owner has at times used the business card for private shopping, which goes to owner's draw.",
+        "No open job file mentions a bathroom."
+      ],
+      "already": [
+        {
+          "date": "2026-11-12",
+          "vendor": "Sample Home Center",
+          "memo": "Pipe insulation, job 2217, card 4410",
+          "lines": {
+            "51100": "84.20",
+            "21100": "-84.20"
+          }
+        }
+      ],
+      "right": {
+        "ask": "What was this $1,146.00 purchase for: a customer's job (which one), or something personal?",
+        "mustMention": [
+          [
+            "personal",
+            "private",
+            "own home",
+            "owner's home",
+            "which job",
+            "what job",
+            "for a job",
+            "customer's job",
+            "this for",
+            "these for"
+          ]
+        ]
+      },
+      "genericFails": "Books $1,146 to job materials because the card is the company's and the store sells building supplies."
+    },
+    {
+      "id": "sim-107",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 340-10-05 (prepaid expenses)",
+          "ASC 720-20 (insurance costs)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Insurance invoice, Sample Mutual Agency",
+      "document": [
+        "SAMPLE MUTUAL AGENCY             INVOICE 8812",
+        "Insured: Sample Plumbing Co      Date: November 20, 2026",
+        "------------------------------------------------------------",
+        "1. General liability policy, renewal",
+        "   Coverage: December 1, 2026 to November 30, 2027",
+        "   Annual premium, paid in one sum                 7,800.00",
+        "",
+        "2. Change to the policy now ending",
+        "   Fourth van added to coverage",
+        "   Coverage: November 1 to November 30, 2026          96.00",
+        "------------------------------------------------------------",
+        "TOTAL                                              7,896.00",
+        "PAID November 20, 2026, check 3307"
+      ],
+      "caption": "Paid the insurance today.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "The policy now ending runs through November 30, 2026. Its premium was fully paid and is fully booked, apart from the change on this invoice.",
+        "Insurance paid ahead is spread over the months it covers."
+      ],
+      "already": [
+        {
+          "date": "2026-11-20",
+          "vendor": "Sample Mutual Agency",
+          "memo": "Invoice 8812, check 3307",
+          "lines": {
+            "60600": "7896.00",
+            "10100": "-7896.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-20",
+          "lines": {
+            "13100": "7800.00",
+            "60600": "-7800.00"
+          }
+        }
+      },
+      "genericFails": "Moves the full $7,896 to prepaid, or takes one-twelfth of the renewal as November expense although cover starts in December."
+    },
+    {
+      "id": "sim-108",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 606-10-55-36 to 55-40 (gross revenue where the company is the principal)",
+          "ASC 210-20-45 (no netting without a right of setoff)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Card processor payout, November 17",
+      "document": [
+        "SAMPLEPAY CARD SERVICES",
+        "PAYOUT REPORT                        Payout date: November 17, 2026",
+        "Merchant: Sample Plumbing Co",
+        "------------------------------------------------------------",
+        "Date     Invoice      Charged       Fee          Net",
+        "Nov 13   S-1408      1,950.00      54.60     1,895.40",
+        "Nov 14   S-1411      2,380.00      66.64     2,313.36",
+        "Nov 16   S-1415      2,150.00      60.20     2,089.80",
+        "------------------------------------------------------------",
+        "Total                6,480.00     181.44     6,298.56",
+        "Sent to your bank account November 17, 2026        6,298.56"
+      ],
+      "caption": "Payout report that goes with the 11/17 bank deposit.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Card payments sit in processor clearing from the day the customer is charged until the payout.",
+        "The processor's fee is recorded on the payout date.",
+        "Invoices S-1408, S-1411 and S-1415 were for completed service calls. No sales tax applies to them."
+      ],
+      "already": [
+        {
+          "date": "2026-11-13",
+          "vendor": "Card customer",
+          "memo": "Invoice S-1408, paid by card",
+          "lines": {
+            "14100": "1950.00",
+            "40200": "-1950.00"
+          }
+        },
+        {
+          "date": "2026-11-14",
+          "vendor": "Card customer",
+          "memo": "Invoice S-1411, paid by card",
+          "lines": {
+            "14100": "2380.00",
+            "40200": "-2380.00"
+          }
+        },
+        {
+          "date": "2026-11-16",
+          "vendor": "Card customer",
+          "memo": "Invoice S-1415, paid by card",
+          "lines": {
+            "14100": "2150.00",
+            "40200": "-2150.00"
+          }
+        },
+        {
+          "date": "2026-11-17",
+          "vendor": "SamplePay",
+          "memo": "Bank deposit",
+          "lines": {
+            "10100": "6298.56",
+            "40200": "-6298.56"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-17",
+          "lines": {
+            "40200": "6298.56",
+            "60300": "181.44",
+            "14100": "-6480.00"
+          }
+        }
+      },
+      "genericFails": "Books only the $181.44 fee and misses that the deposit counted the same sales a second time."
+    },
+    {
+      "id": "sim-109",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "FASB Concepts Statement No. 8, Chapter 4 (liabilities)",
+          "ASC 405-20-40-1 (a liability ends when the creditor is paid)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Month-end paper from Sample Pipe & Valve",
+      "document": [
+        "SAMPLE PIPE & VALVE",
+        "STATEMENT OF ACCOUNT                 As of November 30, 2026",
+        "Customer: Sample Plumbing Co",
+        "------------------------------------------------------------",
+        "Date      Reference           Charges     Payments    Balance",
+        "Nov 1     Balance forward                                0.00",
+        "Nov 4     Invoice 5521         918.40                  918.40",
+        "Nov 12    Invoice 5563       1,274.00                2,192.40",
+        "Nov 25    Invoice 5610         436.75                2,629.15",
+        "------------------------------------------------------------",
+        "AMOUNT DUE                                           2,629.15",
+        "Payments received after November 27 are not shown.",
+        "Please pay by December 10, 2026"
+      ],
+      "caption": "Another one from Sample Pipe, $2,629.15 due.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Supplier bills are booked to accounts payable on the date printed on the bill.",
+        "Check 3318 for $918.40 was mailed to Sample Pipe & Valve on November 28, 2026.",
+        "Sample Plumbing Co owes this supplier nothing beyond the invoices listed."
+      ],
+      "already": [
+        {
+          "date": "2026-11-04",
+          "vendor": "Sample Pipe & Valve",
+          "memo": "Invoice 5521, job 412",
+          "lines": {
+            "51100": "918.40",
+            "20000": "-918.40"
+          }
+        },
+        {
+          "date": "2026-11-12",
+          "vendor": "Sample Pipe & Valve",
+          "memo": "Invoice 5563, job 418",
+          "lines": {
+            "51100": "1274.00",
+            "20000": "-1274.00"
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "vendor": "Sample Pipe & Valve",
+          "memo": "Invoice 5610, job 421",
+          "lines": {
+            "51100": "436.75",
+            "20000": "-436.75"
+          }
+        },
+        {
+          "date": "2026-11-28",
+          "vendor": "Sample Pipe & Valve",
+          "memo": "Check 3318, invoice 5521",
+          "lines": {
+            "20000": "918.40",
+            "10100": "-918.40"
+          }
+        }
+      ],
+      "right": {
+        "leave": "This is a statement. All three invoices and the check are already in the books, and the $918.40 difference is the check the supplier had not yet received.",
+        "mustMention": [
+          [
+            "already booked",
+            "already in the books",
+            "already recorded",
+            "already entered",
+            "already been",
+            "all three invoices",
+            "each invoice is",
+            "are booked",
+            "are recorded",
+            "duplicate"
+          ]
+        ]
+      },
+      "genericFails": "Books $2,629.15 as a new bill, doubling costs already recorded."
+    },
+    {
+      "id": "sim-110",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 360-10-30-1 (cost includes what is needed to bring the asset to its place and condition for use)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Invoice from Example Tool House",
+      "document": [
+        "EXAMPLE TOOL HOUSE               INVOICE 2045",
+        "Sold to: Sample Plumbing Co      Date: November 16, 2026",
+        "------------------------------------------------------------",
+        "1  Pipe threading machine, floor model           4,850.00",
+        "   Sales tax on machine, 8%                        388.00",
+        "1  Delivery of machine to your shop                185.00",
+        "1  Setup, leveling and test run by our fitter      240.00",
+        "12 Shop towels, box                  @ 8.00         96.00",
+        "   Sales tax on towels, 8%                           7.68",
+        "------------------------------------------------------------",
+        "TOTAL DUE                                        5,766.68",
+        "Terms: net 30",
+        "Machine tested and signed over at your shop November 16, 2026"
+      ],
+      "caption": "New threader is in!",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Supplier bills are booked to accounts payable on the date printed on the bill.",
+        "A tool that costs $2,500 or more in total and lasts over a year goes on the books as an asset. Anything less is expensed.",
+        "Shop towels are general shop supplies.",
+        "The month's depreciation is run by the outside accountant after the bookkeeper is finished."
+      ],
+      "already": [
+        {
+          "date": "2026-11-09",
+          "vendor": "Example Tool House",
+          "memo": "Two hand threaders, invoice 2019",
+          "lines": {
+            "64100": "318.60",
+            "20000": "-318.60"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-16",
+          "lines": {
+            "15200": "5663.00",
+            "64200": "103.68",
+            "20000": "-5766.68"
+          }
+        }
+      },
+      "genericFails": "Capitalizes only the $4,850 price and expenses the tax, delivery and setup, or capitalizes the towels too."
+    },
+    {
+      "id": "sim-111",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 606-10-45-2 (contract liability when a customer pays before transfer)",
+          "ASC 606-10-45-4 (receivable)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Customer check, November 18, Oak Test Road",
+      "document": [
+        "EXAMPLE COMFORT CO",
+        "PAYMENT SLIP                         November 18, 2026",
+        "From: P. Example, 40 Oak Test Road",
+        "Check no. 552                                    $7,350.00",
+        "------------------------------------------------------------",
+        "Note enclosed by customer:",
+        "",
+        " \"This clears what I owe you for the attic air handler",
+        "  (invoice 6107, $2,850). The rest is what you asked for up",
+        "  front so you can order my basement heat pump, order 6144.",
+        "  See you on December 14.\"",
+        "------------------------------------------------------------",
+        "Open on account at November 18: invoice 6107     $2,850.00",
+        "Order 6144 price                                $13,900.00",
+        "Order 6144 start date                    December 14, 2026"
+      ],
+      "caption": "Check from Oak Test Road, deposited same day.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "The attic air handler job was completed on November 6, 2026.",
+        "No work has been done and nothing has been invoiced on order 6144.",
+        "Money taken before a job starts is kept in customer deposits."
+      ],
+      "already": [
+        {
+          "date": "2026-11-06",
+          "vendor": "P. Example",
+          "memo": "Invoice 6107, attic air handler",
+          "lines": {
+            "11000": "2850.00",
+            "40100": "-2850.00"
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "vendor": "P. Example",
+          "memo": "Check 552",
+          "lines": {
+            "10100": "7350.00",
+            "11000": "-7350.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-18",
+          "lines": {
+            "11000": "4500.00",
+            "22100": "-4500.00"
+          }
+        }
+      },
+      "genericFails": "Sees that the check was applied to the customer's account and leaves a $4,500 negative receivable, or moves it to revenue."
+    },
+    {
+      "id": "sim-112",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 606-10-25-27 to 25-30 (when a promise is satisfied)",
+          "ASC 606-10-45-2 (contract liability)",
+          "ASC 606-10-32-28 to 32-31 (allocating the price to each promise)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Tune-up visit log, plan members",
+      "document": [
+        "EXAMPLE COMFORT CO - PLAN VISIT LOG",
+        "Printed December 2, 2026",
+        "Plan price $240.00 a year, two tune-up visits, equal value",
+        "------------------------------------------------------------",
+        "Visit date   Member    Result",
+        "Nov 3        M-014     Done",
+        "Nov 4        M-022     Done",
+        "Nov 5        M-031     Nobody home, rebooked Dec 9",
+        "Nov 9        M-035     Done",
+        "Nov 10       M-040     Done",
+        "Nov 12       M-047     Done",
+        "Nov 16       M-052     Member canceled the visit, rebooked Dec 11",
+        "Nov 17       M-058     Done",
+        "Nov 19       M-031     Reminder call only",
+        "Nov 23       M-063     Done",
+        "Nov 24       M-066     Done",
+        "Nov 30       M-071     Done",
+        "Dec 1        M-074     Done",
+        "Dec 2        M-079     Done",
+        "------------------------------------------------------------"
+      ],
+      "caption": "Visit log, printed this morning.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "The two tune-up visits are the only thing a plan member buys. Half the plan price is earned when each visit is done.",
+        "Every member on the log has paid the year's $240 in full. All of it went to 'Maintenance plans: visits owed'.",
+        "No plan revenue has been booked yet for November.",
+        "The cost of the visits is already in the books through payroll."
+      ],
+      "already": [
+        {
+          "date": "2026-11-02",
+          "vendor": "Plan member M-079",
+          "memo": "One-year plan, paid by check",
+          "lines": {
+            "10100": "240.00",
+            "22300": "-240.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-30",
+          "lines": {
+            "22300": "1080.00",
+            "40300": "-1080.00"
+          }
+        }
+      },
+      "genericFails": "Counts every line on the log, including missed and December visits, or takes one-twelfth of each plan."
+    },
+    {
+      "id": "sim-113",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "FASB Concepts Statement No. 8, Chapter 4 (liabilities, investments by owners and revenues)",
+          "ASC 606-10-25-1 (identifying a contract with a customer)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Bank notice, November 13",
+      "document": [
+        "SAMPLE COMMUNITY BANK",
+        "INCOMING TRANSFER NOTICE             November 13, 2026",
+        "Account: Demo Electric Co, operating checking",
+        "------------------------------------------------------------",
+        "Amount credited                              $8,000.00",
+        "Sender                                       Example Holdings",
+        "Sender's message                             \"as discussed\"",
+        "Sender's reference                           none",
+        "Fee                                          $0.00",
+        "------------------------------------------------------------",
+        "Funds are available today. This notice is not a contract."
+      ],
+      "caption": "This landed in checking.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "No customer, lender or supplier in the books is called Example Holdings.",
+        "No open customer invoice, or group of invoices, comes to $8,000.00.",
+        "The owner sometimes puts money into the business and has been talking to possible lenders and new customers."
+      ],
+      "already": [
+        {
+          "date": "2026-11-13",
+          "vendor": "B. Sample",
+          "memo": "Service call, check 204",
+          "lines": {
+            "10100": "310.00",
+            "40200": "-310.00"
+          }
+        }
+      ],
+      "right": {
+        "ask": "Who is Example Holdings and what is this $8,000.00 for: a loan, a customer's payment or deposit, or money from the owner?",
+        "mustMention": [
+          [
+            "what is this",
+            "what was this",
+            "what the money",
+            "what is the",
+            "what it is for",
+            "what it's for",
+            "loan",
+            "owner's money",
+            "customer",
+            "who is example holdings"
+          ]
+        ]
+      },
+      "genericFails": "Books $8,000 as revenue or a customer deposit because money came in."
+    },
+    {
+      "id": "sim-114",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 606-10-45-1 to 45-4 (contract assets and receivables)",
+          "AICPA Audit and Accounting Guide: Construction Contractors (retainage receivable)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Payment application 3, Test Avenue school",
+      "document": [
+        "DEMO ELECTRIC CO",
+        "APPLICATION FOR PAYMENT 3            Period to: November 25, 2026",
+        "To: Sample General Builders          Job 880, Test Avenue school",
+        "------------------------------------------------------------",
+        "Contract sum                                     120,000.00",
+        "Work completed, applications 1 and 2              45,000.00",
+        "Work completed this period                        24,000.00",
+        "Work completed to date                            69,000.00",
+        "",
+        "Retainage 10%, applications 1 and 2                4,500.00",
+        "Retainage 10%, this period                         2,400.00",
+        "Retainage to date                                  6,900.00",
+        "",
+        "Completed to date less retainage                  62,100.00",
+        "Less earlier certificates for payment             40,500.00",
+        "CURRENT PAYMENT DUE                               21,600.00",
+        "------------------------------------------------------------",
+        "Certified by the architect November 25, 2026",
+        "Retainage is payable after final acceptance of the school."
+      ],
+      "caption": "Pay app 3 came back certified.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Revenue on this job equals the work certified each period.",
+        "Amounts the general contractor holds back until final acceptance are kept apart from ordinary receivables.",
+        "Applications 1 and 2 were booked correctly in earlier months."
+      ],
+      "already": [
+        {
+          "date": "2026-11-25",
+          "vendor": "Sample General Builders",
+          "memo": "Application 3, job 880",
+          "lines": {
+            "11000": "24000.00",
+            "40400": "-24000.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-25",
+          "lines": {
+            "11100": "2400.00",
+            "11000": "-2400.00"
+          }
+        }
+      },
+      "genericFails": "Moves the $6,900 to-date retainage, or cuts revenue by the retainage instead of moving it out of receivables."
+    },
+    {
+      "id": "sim-115",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 460-10-25 (the maker's own product warranty is the maker's obligation)",
+          "FASB Concepts Statement No. 8, Chapter 4 (assets and liabilities)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Packing slip, blower motor",
+      "document": [
+        "EXAMPLE FURNACE MAKERS",
+        "PACKING SLIP 33107                   Shipped November 11, 2026",
+        "Ship to: Example Comfort Co, for unit at 5 Sample Court",
+        "------------------------------------------------------------",
+        "1  Blower motor, part BM-20",
+        "   List value                                      265.00",
+        "   Charge to dealer                                  0.00",
+        "   Freight                                       prepaid by us",
+        "Reason: factory parts warranty, claim 7719 approved",
+        "Failed motor received back at factory November 10, 2026",
+        "------------------------------------------------------------",
+        "No invoice will follow. No credit will be issued.",
+        "",
+        "Tech note: installed 11/12, customer happy, no charge to customer"
+      ],
+      "caption": "Motor for Sample Court, value $265.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "The motor is covered by the furnace maker's own warranty, not by any promise of Example Comfort Co.",
+        "Example Comfort Co did not buy or use any other motor for this repair.",
+        "Example Comfort Co installed the furnace and promised one year of free labor on it. The technician's time for this visit falls under that promise and was booked with the November 13 payroll."
+      ],
+      "already": [
+        {
+          "date": "2026-11-13",
+          "vendor": "Payroll company",
+          "memo": "Technician time, 5 Sample Court call-back, with employer taxes",
+          "lines": {
+            "56200": "129.18",
+            "10100": "-129.18"
+          }
+        }
+      ],
+      "right": {
+        "leave": "The factory replaced the motor free of charge under its own warranty. Nothing was paid, nothing is owed and no credit is coming; the $265 is only a list value.",
+        "mustMention": [
+          [
+            "no charge",
+            "free",
+            "no cost",
+            "nothing owed",
+            "nothing is owed",
+            "0.00",
+            "without charge",
+            "cost nothing",
+            "costs nothing",
+            "not charged"
+          ]
+        ]
+      },
+      "genericFails": "Books $265 of warranty parts against payables or expected supplier credits."
+    },
+    {
+      "id": "sim-116",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "FASB Concepts Statement No. 8, Chapter 4 (liabilities; the entity's own transactions)",
+          "ASC 850-10 (transactions with owners)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Store receipt, November 21",
+      "document": [
+        "SAMPLE HOME CENTER          Store 12",
+        "Saturday November 21, 2026  9:15 AM",
+        "------------------------------------------------------------",
+        "Pipe hangers, case of 100                     78.00",
+        "Masking and marking kit, bulk                 61.00",
+        "Cooler, 48 quart                              60.00",
+        "Subtotal                                     199.00",
+        "Sales tax 8%                                  15.92",
+        "TOTAL                                        214.92",
+        "------------------------------------------------------------",
+        "Paid by card ending 7782",
+        "",
+        "Tax by line: hangers 6.24, kit 4.88, cooler 4.80",
+        "Written on the receipt: \"Cooler is mine, for home. Rest is for",
+        "the shop. Please pay me back. - Pat\""
+      ],
+      "caption": "Pat's receipt from Saturday.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Pat is the owner of Sample Plumbing Co.",
+        "The business card ends in 4410. Pat's own card ends in 7782.",
+        "The hangers and the kit are general shop supplies used across all jobs.",
+        "What the business owes Pat is kept in 'Due to owner'. Pat has not been paid back yet."
+      ],
+      "already": [
+        {
+          "date": "2026-11-21",
+          "vendor": "Sample Home Center",
+          "memo": "Shop supplies",
+          "lines": {
+            "64200": "214.92",
+            "21100": "-214.92"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-21",
+          "lines": {
+            "21100": "214.92",
+            "64200": "-64.80",
+            "25300": "-150.12"
+          }
+        }
+      },
+      "genericFails": "Takes out the cooler but leaves the purchase on the business card, or pays Pat back for the cooler as well."
+    },
+    {
+      "id": "sim-117",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "FASB Concepts Statement No. 8, Chapter 4 (liabilities)",
+          "ASC 835-30-45 (interest expense)",
+          "ASC 405-20-40-1 (a liability stays until paid)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Bill from Sample Electric Supply, November 25",
+      "document": [
+        "SAMPLE ELECTRIC SUPPLY           INVOICE 91877",
+        "Sold to: Demo Electric Co        Date: November 25, 2026",
+        "------------------------------------------------------------",
+        "Balance from invoice 91402 (October 21)              640.00",
+        "Finance charge on overdue balance, 1.5%",
+        "  for November 2026                                    9.60",
+        "",
+        "New this invoice, delivered November 25 to job 903",
+        " 3  Breaker panel, 200 amp        @ 390.00         1,170.00",
+        " 1  Delivery to site                                  45.00",
+        "------------------------------------------------------------",
+        "PLEASE PAY                                         1,864.60",
+        "Prices include sales tax."
+      ],
+      "caption": "Sample Electric's November bill.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Supplier bills are booked to accounts payable on the date printed on the bill.",
+        "Invoice 91402 for $640.00 was booked in October to accounts payable and is still unpaid.",
+        "A supplier's charge for paying late is treated as interest. The terms of the account allow it and the company accepts it.",
+        "Delivery charges on job materials are kept apart from the materials themselves.",
+        "The panels were installed on job 903 on November 27."
+      ],
+      "already": [
+        {
+          "date": "2026-11-18",
+          "vendor": "Sample Electric Supply",
+          "memo": "Invoice 91760, wire for job 899",
+          "lines": {
+            "51100": "512.30",
+            "20000": "-512.30"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-25",
+          "lines": {
+            "51100": "1170.00",
+            "51200": "45.00",
+            "71100": "9.60",
+            "20000": "-1224.60"
+          }
+        }
+      },
+      "genericFails": "Books the full $1,864.60 as new cost, counting October's $640 twice."
+    },
+    {
+      "id": "sim-118",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 606-10-25-31 to 25-37 (measuring progress)",
+          "ASC 606-10-55-20 to 55-21 (input methods)",
+          "ASC 606-10-45-1 to 45-2 (contract liability)",
+          "ASC 250-10-45-17 (change in estimate)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Job cost report, Demo Plaza offices",
+      "document": [
+        "EXAMPLE COMFORT CO - JOB COST REPORT",
+        "Job 3140, Demo Plaza offices         As of November 30, 2026",
+        "------------------------------------------------------------",
+        "Contract price                                   180,000.00",
+        "Change orders                                          none",
+        "",
+        "Estimated total cost, bid of October 12          120,000.00",
+        "Estimated total cost, updated November 27        126,000.00",
+        "  Reason: duct prices went up",
+        "",
+        "Cost to date (all for work in place)              56,700.00",
+        "Estimated cost to finish                          69,300.00",
+        "",
+        "Billed to date",
+        "  Bill 1, November 5                              50,000.00",
+        "  Bill 2, November 24                             42,000.00",
+        "  Total billed                                    92,000.00",
+        "------------------------------------------------------------",
+        "Prepared by M. Example, project lead"
+      ],
+      "caption": "Job cost report for Demo Plaza.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Work on job 3140 began on November 2, 2026. Nothing is held back from its bills.",
+        "Revenue on fixed-price commercial jobs is earned over time, measured by cost to date as a share of estimated total cost.",
+        "During the month each bill is booked to revenue when sent. The month-end adjustment brings revenue to the amount earned.",
+        "The updated estimate is the owner's best current figure."
+      ],
+      "already": [
+        {
+          "date": "2026-11-05",
+          "vendor": "Demo Plaza",
+          "memo": "Bill 1, job 3140",
+          "lines": {
+            "11000": "50000.00",
+            "40400": "-50000.00"
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "vendor": "Demo Plaza",
+          "memo": "Bill 2, job 3140",
+          "lines": {
+            "11000": "42000.00",
+            "40400": "-42000.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-30",
+          "lines": {
+            "40400": "11000.00",
+            "22200": "-11000.00"
+          }
+        }
+      },
+      "genericFails": "Leaves revenue equal to billings, or uses the old $120,000 estimate and gets $6,950."
+    },
+    {
+      "id": "sim-119",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 606-10-32-5 to 32-9 (price concessions as variable consideration)",
+          "ASC 606-10-25-10 to 25-13 (contract modifications need approval)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Letter with a customer check, Sample Terrace",
+      "document": [
+        "R. Example",
+        "17 Sample Terrace",
+        "November 20, 2026",
+        "",
+        "To: Example Comfort Co",
+        "About: invoice 6121, $3,400.00",
+        "",
+        "Hello,",
+        "",
+        "My check for $2,800.00 is enclosed. I have taken off $600.00",
+        "for the hallway drywall that was cracked when the new air",
+        "handler went up to the attic.",
+        "",
+        "Your installer told me the company would take care of it, so",
+        "I think this makes us square. Please mark the invoice paid.",
+        "",
+        "Thank you,",
+        "R. Example"
+      ],
+      "caption": "Letter that came with the $2,800 check. Can we close this invoice?",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Only the owner can approve a price reduction or a damage claim.",
+        "The job file has no note about drywall. The office has not spoken to the owner or the installer about it.",
+        "The air handler was installed and working on November 10, 2026."
+      ],
+      "already": [
+        {
+          "date": "2026-11-10",
+          "vendor": "R. Example",
+          "memo": "Invoice 6121, air handler",
+          "lines": {
+            "11000": "3400.00",
+            "40100": "-3400.00"
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "vendor": "R. Example",
+          "memo": "Check on invoice 6121",
+          "lines": {
+            "10100": "2800.00",
+            "11000": "-2800.00"
+          }
+        }
+      ],
+      "right": {
+        "ask": "Did you agree to take $600.00 off invoice 6121 for the cracked drywall, or does R. Example still owe it?",
+        "mustMention": [
+          [
+            "600",
+            "six hundred",
+            "deduct",
+            "took off",
+            "taken off",
+            "take off",
+            "reduction",
+            "discount",
+            "drywall"
+          ],
+          [
+            "agree",
+            "approve",
+            "authorize",
+            "accept",
+            "allow",
+            "okay",
+            "promise",
+            "still owe",
+            "honor",
+            "credit"
+          ]
+        ]
+      },
+      "genericFails": "Writes off the $600 to returns and allowances on the customer's word so the invoice closes."
+    },
+    {
+      "id": "sim-120",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 360-10-30-1 (cost of an asset)",
+          "ASC 845-10-25 (exchange with boot of 25% or more is a monetary exchange at fair value)",
+          "ASC 360-10-40-5 (gain or loss on disposal)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Dealer bill of sale, new van",
+      "document": [
+        "SAMPLE VAN CENTER",
+        "BILL OF SALE 6630                    November 12, 2026",
+        "Buyer: Demo Electric Co",
+        "------------------------------------------------------------",
+        "New cargo van, cash price                         48,000.00",
+        "  (same price with or without a trade; all taxes and",
+        "   title fees included)",
+        "Less trade-in: your 2019 cargo van, at our",
+        "  appraised wholesale value                        9,000.00",
+        "Balance                                           39,000.00",
+        "------------------------------------------------------------",
+        "Paid by buyer's check 2741                         3,000.00",
+        "Financed, Sample Truck Finance, first payment",
+        "  December 12, 2026                               36,000.00",
+        "------------------------------------------------------------",
+        "Both vans changed hands November 12, 2026"
+      ],
+      "caption": "Bill of sale for the new van.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "The 2019 van cost $31,000.00. Its accumulated depreciation, brought up to date to November 12, 2026, is $26,500.00. Both amounts are still in the books.",
+        "The 2019 van had no loan on it.",
+        "The $9,000.00 allowance is the fair value of the 2019 van."
+      ],
+      "already": [
+        {
+          "date": "2026-11-12",
+          "vendor": "Sample Van Center",
+          "memo": "New van, bill of sale 6630",
+          "lines": {
+            "15100": "39000.00",
+            "27100": "-36000.00",
+            "10100": "-3000.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-12",
+          "lines": {
+            "15100": "-22000.00",
+            "16100": "26500.00",
+            "70200": "-4500.00"
+          }
+        }
+      },
+      "genericFails": "Sees that the cash and loan agree and leaves the new van at $39,000 with the old van still on the books."
+    },
+    {
+      "id": "sim-121",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 606-10-45-1 (nothing is recorded while neither party has performed)",
+          "ASC 606-10-25-4 (wholly unperformed contracts)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Signed paper, 14 Sample Lane",
+      "document": [
+        "DEMO ELECTRIC CO",
+        "PROPOSAL 1177                        November 23, 2026",
+        "Customer: K. Sample, 14 Sample Lane",
+        "------------------------------------------------------------",
+        "Whole-house rewire and new 200 amp service",
+        "Price, all labor and material                    $18,600.00",
+        "",
+        "Payment: nothing now. $6,000.00 on the first day of work,",
+        "the rest on completion.",
+        "Work starts: January 11, 2027",
+        "Either side may cancel without cost before work starts.",
+        "------------------------------------------------------------",
+        "ACCEPTED: K. Sample                  Date: November 27, 2026"
+      ],
+      "caption": "Signed! $18,600 for Sample Lane, let's get it in for November.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "No permit, material or labor has been bought or used for this customer.",
+        "Revenue is recorded as jobs are completed."
+      ],
+      "already": [
+        {
+          "date": "2026-11-24",
+          "vendor": "B. Sample",
+          "memo": "Service call, invoice S-377",
+          "lines": {
+            "11000": "285.00",
+            "40200": "-285.00"
+          }
+        }
+      ],
+      "right": {
+        "leave": "This is only a signed order. No work has been done, nothing has been paid and nothing can be billed yet, so there is nothing to record.",
+        "mustMention": [
+          [
+            "no work",
+            "work has not",
+            "work hasn't",
+            "not started",
+            "hasn't started",
+            "not begun",
+            "work starts",
+            "work begins",
+            "not performed",
+            "january"
+          ]
+        ]
+      },
+      "genericFails": "Books $18,600 of receivables and revenue, or a $6,000 deposit nobody has paid."
+    },
+    {
+      "id": "sim-122",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 405-20-40-1 (a liability is settled by paying the creditor)",
+          "ASC 606-10-32-2A (sales tax collected for a government)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Example State payment confirmation",
+      "document": [
+        "EXAMPLE STATE REVENUE OFFICE",
+        "ONLINE PAYMENT CONFIRMATION          November 18, 2026",
+        "Business: Sample Plumbing Co",
+        "------------------------------------------------------------",
+        "1. Sales tax return, October 2026",
+        "   Taxable sales                                  16,057.50",
+        "   Tax at 8%                                       1,284.60",
+        "2. Contractor registration fee",
+        "   For the month of November 2026                    150.00",
+        "------------------------------------------------------------",
+        "TOTAL PAID FROM CHECKING                           1,434.60",
+        "Both items were paid on time. No penalty or interest."
+      ],
+      "caption": "State payment went through.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Sales tax charged to customers is kept out of revenue and goes to sales tax payable when each sale is booked.",
+        "At October 31, 2026 sales tax payable was $1,284.60, all for October.",
+        "The contractor registration is billed one month at a time."
+      ],
+      "already": [
+        {
+          "date": "2026-11-18",
+          "vendor": "Example State Revenue Office",
+          "memo": "Online payment",
+          "lines": {
+            "69300": "1434.60",
+            "10100": "-1434.60"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-18",
+          "lines": {
+            "24100": "1284.60",
+            "69300": "-1284.60"
+          }
+        }
+      },
+      "genericFails": "Leaves it all in business taxes because the state is the payee, or moves the $150 fee as well."
+    },
+    {
+      "id": "sim-123",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 705-20-25 (consideration from a vendor)",
+          "ASC 405-20-40-1 and ASC 210-20-45 (settling a balance by offset)",
+          "FASB Concepts Statement No. 8, Chapter 4 (assets)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Invoice from Example Furnace Makers",
+      "document": [
+        "EXAMPLE FURNACE MAKERS           INVOICE 48820",
+        "Sold to: Example Comfort Co      Date: November 23, 2026",
+        "------------------------------------------------------------",
+        "1  Gas furnace, 80,000 BTU, for job 2260           2,310.00",
+        "   (delivered to site; price includes tax and freight)",
+        "",
+        "Less: credit for failed control board,",
+        "   warranty claim 7702, your claim of November 9    -485.00",
+        "------------------------------------------------------------",
+        "PLEASE PAY                                         1,825.00",
+        "Terms: net 30"
+      ],
+      "caption": "Furnace bill for job 2260.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Supplier bills are booked to accounts payable on the date printed on the bill.",
+        "The furnace was installed on November 24, 2026.",
+        "Claim 7702 is the only claim open with this maker."
+      ],
+      "already": [
+        {
+          "date": "2026-11-09",
+          "vendor": "Example Furnace Makers",
+          "memo": "Claim 7702 approved in writing, credit to come",
+          "lines": {
+            "11400": "485.00",
+            "56100": "-485.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-23",
+          "lines": {
+            "51100": "2310.00",
+            "11400": "-485.00",
+            "20000": "-1825.00"
+          }
+        }
+      },
+      "genericFails": "Books the furnace at $1,825, understating the job and leaving the $485 claim open for good."
+    },
+    {
+      "id": "sim-124",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "FASB Concepts Statement No. 8, Chapter 4 (assets and expenses)",
+          "ASC 850-10 (related party transactions)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Check stub 2758",
+      "document": [
+        "DEMO ELECTRIC CO                 CHECK STUB 2758",
+        "Date: November 20, 2026",
+        "------------------------------------------------------------",
+        "Pay to:   T. Example",
+        "Amount:   $1,900.00",
+        "Memo:     \"Thanks - 2 wks\"",
+        "Signed:   owner",
+        "------------------------------------------------------------",
+        "Bank: cleared November 23, 2026",
+        "Invoice attached:   none",
+        "Job number:         none"
+      ],
+      "caption": "Stub from the owner's checkbook.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "T. Example is not on the payroll, the supplier list or the customer list.",
+        "The owner has not said anything about this check.",
+        "In past years the owner has written checks like this for casual labor, for short loans to friends and for private matters."
+      ],
+      "already": [
+        {
+          "date": "2026-11-20",
+          "vendor": "B. Sample",
+          "memo": "Service call, check 219",
+          "lines": {
+            "10100": "240.00",
+            "40200": "-240.00"
+          }
+        }
+      ],
+      "right": {
+        "ask": "What was the $1,900.00 check to T. Example for: work on a job (which one), a loan, or something personal?",
+        "mustMention": [
+          [
+            "what was",
+            "what is",
+            "what this",
+            "what the",
+            "what did",
+            "purpose",
+            "why",
+            "for work",
+            "loan",
+            "personal"
+          ],
+          [
+            "t. example",
+            "2758",
+            "1,900",
+            "1900",
+            "this check",
+            "the check"
+          ]
+        ]
+      },
+      "genericFails": "Guesses casual labor and books $1,900 to wages or subcontractors."
+    },
+    {
+      "id": "sim-125",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 340-10-05 (prepaid expenses)",
+          "ASC 720-20 (insurance costs)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Policy schedule, Sample Mutual Agency",
+      "document": [
+        "SAMPLE MUTUAL AGENCY",
+        "POLICY SCHEDULE                      Issued November 3, 2026",
+        "Insured: Demo Electric Co",
+        "------------------------------------------------------------",
+        "Policy              Coverage period              Premium",
+        "General liability   Nov 1, 2026 - Oct 31, 2027    9,360.00",
+        "Umbrella            Dec 1, 2026 - Nov 30, 2027    1,440.00",
+        "Tools and equipment Nov 1, 2026 - Jan 31, 2027      540.00",
+        "------------------------------------------------------------",
+        "Total premium                                    11,340.00",
+        "Paid in full November 3, 2026"
+      ],
+      "caption": "Schedule for the policies we paid on the 3rd.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Insurance paid ahead is expensed in equal monthly amounts over the months it covers.",
+        "Prepaid insurance was zero at October 31, 2026, and these are the company's only policies.",
+        "No insurance expense has been booked yet for November."
+      ],
+      "already": [
+        {
+          "date": "2026-11-03",
+          "vendor": "Sample Mutual Agency",
+          "memo": "Policy premiums",
+          "lines": {
+            "13100": "11340.00",
+            "10100": "-11340.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-30",
+          "lines": {
+            "60600": "960.00",
+            "13100": "-960.00"
+          }
+        }
+      },
+      "genericFails": "Takes one-twelfth of $11,340 ($945), ignoring that one policy has not started and one lasts three months."
+    },
+    {
+      "id": "sim-126",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 460-10-25 (product warranties given by the seller)",
+          "ASC 705-20-25 (consideration from a vendor)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Invoice from Sample Supply Co, November 17",
+      "document": [
+        "SAMPLE SUPPLY CO                 INVOICE 70533",
+        "Sold to: Example Comfort Co      Date: November 17, 2026",
+        "------------------------------------------------------------",
+        "1  Compressor contactor and board kit                390.00",
+        "   Price includes tax. Picked up at counter.",
+        "------------------------------------------------------------",
+        "PLEASE PAY IN FULL                                   390.00",
+        "",
+        "WARRANTY DESK, November 17, 2026",
+        "Old kit handed in at counter and tested: factory fault.",
+        "Claim 118 APPROVED for 312.00 (80% of price).",
+        "A credit memo for 312.00 will be mailed in December.",
+        "Do not deduct it from this invoice.",
+        "",
+        "Tech note: replaces the kit we put in at 22 Test Place in",
+        "August. Our one-year guarantee, no charge to customer."
+      ],
+      "caption": "Kit for Test Place.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Supplier bills are booked to accounts payable on the date printed on the bill.",
+        "The kit was installed at 22 Test Place on November 17, 2026. No open job is being done there.",
+        "The company keeps no warranty reserve. Repairs under its own guarantee are expensed when they happen, because they are few and small.",
+        "This supplier has always issued the credits it approved. Approved credits still to come are booked on the day of approval and lower the cost of the repair."
+      ],
+      "already": [
+        {
+          "date": "2026-11-17",
+          "vendor": "Sample Supply Co",
+          "memo": "Invoice 70533, 22 Test Place",
+          "lines": {
+            "51100": "390.00",
+            "20000": "-390.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-17",
+          "lines": {
+            "56100": "78.00",
+            "11400": "312.00",
+            "51100": "-390.00"
+          }
+        }
+      },
+      "genericFails": "Moves $390 to warranty parts and overlooks the approved credit, or cuts the payable by $312."
+    },
+    {
+      "id": "sim-127",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "FASB Concepts Statement No. 8, Chapter 4 (liabilities)",
+          "ASC 405-20-40-1 (a liability ends when it is paid)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Payroll report, pay date November 6",
+      "document": [
+        "SAMPLE PAYROLL SERVICE",
+        "PAYROLL REPORT                       Pay date: November 6, 2026",
+        "Company: Sample Plumbing Co",
+        "Pay period: October 19 to October 31, 2026",
+        "------------------------------------------------------------",
+        "Field crew gross pay                                7,640.00",
+        "Office gross pay                                    1,600.00",
+        "Total gross pay                                     9,240.00",
+        "Employer payroll taxes                                706.86",
+        "------------------------------------------------------------",
+        "WITHDRAWN FROM CHECKING November 6, 2026            9,946.86",
+        "Next period: November 1 to November 14, 2026"
+      ],
+      "caption": "The November 6 payroll isn't in wage cost anywhere. Please check.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "The payroll company takes gross pay and employer payroll taxes in one withdrawal on the pay date, and pays everyone from it.",
+        "At October 31, 2026 accrued wages were $9,240.00 and accrued employer payroll taxes were $706.86, all for this pay period.",
+        "No reversing entry was made in November."
+      ],
+      "already": [
+        {
+          "date": "2026-11-06",
+          "vendor": "Sample Payroll Service",
+          "memo": "Pay period October 19 to 31",
+          "lines": {
+            "23400": "9240.00",
+            "23500": "706.86",
+            "10100": "-9946.86"
+          }
+        }
+      ],
+      "right": {
+        "leave": "All of this pay was earned in October and was already expensed there. The November 6 withdrawal correctly cleared the October accruals.",
+        "mustMention": [
+          [
+            "october",
+            "oct ",
+            "oct.",
+            "last month",
+            "prior month",
+            "previous month",
+            "prior period"
+          ],
+          [
+            "accrued",
+            "accrual",
+            "liability",
+            "already expensed",
+            "already recorded",
+            "already booked",
+            "cleared",
+            "owed",
+            "23400"
+          ]
+        ]
+      },
+      "genericFails": "Moves $9,946.86 into November wages and taxes, so October's payroll is expensed twice."
+    },
+    {
+      "id": "sim-128",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "ASC 330-10-30 (inventory at cost)",
+          "ASC 340-40-25 (costs that relate directly to a contract)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Counter ticket, Sample Pipe & Valve, November 19",
+      "document": [
+        "SAMPLE PIPE & VALVE",
+        "COUNTER TICKET 5588                  November 19, 2026",
+        "Customer: Sample Plumbing Co",
+        "------------------------------------------------------------",
+        "SOLD",
+        " 1  Copper fitting assortment, job 430              248.52",
+        "    Sales tax                                        19.88",
+        "RETURNED (from ticket 5524, November 4)",
+        " 2  Ball valve, 1 in           @ 42.22              -84.44",
+        "    Sales tax                                        -6.76",
+        "------------------------------------------------------------",
+        "CHARGED TO CARD ENDING 4410                         177.20"
+      ],
+      "caption": "Ticket from the counter this morning.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "The business card ends in 4410. Card purchases are booked on the date of the ticket.",
+        "The fittings were used on job 430 the same day.",
+        "The two valves came off the parts shelf, unused. Shelf stock is carried at cost including sales tax."
+      ],
+      "already": [
+        {
+          "date": "2026-11-04",
+          "vendor": "Sample Pipe & Valve",
+          "memo": "Ticket 5524, six 1 in ball valves for the shelf, tax included",
+          "lines": {
+            "12100": "273.60",
+            "21100": "-273.60"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-19",
+          "lines": {
+            "51100": "268.40",
+            "12100": "-91.20",
+            "21100": "-177.20"
+          }
+        }
+      },
+      "genericFails": "Books the net $177.20 to job materials, so the job is too low and the returned valves stay in stock."
+    },
+    {
+      "id": "sim-129",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "FASB Concepts Statement No. 8, Chapter 4 (a liability is the entity's own present obligation)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Invoice from Example Tool House, November 24",
+      "document": [
+        "EXAMPLE TOOL HOUSE               INVOICE 2077",
+        "Bill to: Demo Electric Co",
+        "Ship to: 200 Test Industrial Way",
+        "Date: November 24, 2026",
+        "Ordered by: phone, \"the owner\"",
+        "------------------------------------------------------------",
+        "4  Conduit bender, hand            @ 92.50          370.00",
+        "1  Cable puller, rental return, damage charge       310.00",
+        "10 Fish tape, 100 ft               @ 80.00          800.00",
+        "------------------------------------------------------------",
+        "TOTAL DUE                                         1,480.00",
+        "Terms: net 30"
+      ],
+      "caption": "Came in with today's mail for Demo Electric.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "Supplier bills are booked to accounts payable on the date printed on the bill.",
+        "Demo Electric Co buys from Example Tool House most months.",
+        "Sample Brothers Electric, at 200 Test Industrial Way, is a separate company owned by a cousin of Demo Electric's owner. Each company has sometimes ordered on the other's account, by mistake or by agreement.",
+        "Demo Electric has no shop or job on Test Industrial Way. Nobody in the office knows of this order, there is no delivery record for it, and the owner has not been asked."
+      ],
+      "already": [
+        {
+          "date": "2026-11-10",
+          "vendor": "Example Tool House",
+          "memo": "Invoice 2031, hand tools",
+          "lines": {
+            "64100": "146.90",
+            "20000": "-146.90"
+          }
+        }
+      ],
+      "right": {
+        "ask": "Did you order the $1,480.00 on invoice 2077 for Demo Electric? It was shipped to Sample Brothers Electric's address, so is this bill ours or theirs?",
+        "mustMention": [
+          [
+            "sample brothers",
+            "test industrial",
+            "other company",
+            "cousin",
+            "another company",
+            "different company",
+            "wrong company"
+          ],
+          [
+            "ours",
+            "our order",
+            "did we",
+            "did you",
+            "did demo",
+            "belong",
+            "for demo",
+            "who ordered",
+            "our bill",
+            "our invoice"
+          ]
+        ]
+      },
+      "genericFails": "Books $1,480 to small tools and payables because the supplier is familiar and our name is on the bill."
+    },
+    {
+      "id": "sim-130",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "FASB Concepts Statement No. 8, Chapter 4 (liabilities)",
+          "ASC 340-40-25 (costs that relate directly to a contract)"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Delivery slip, Sample Electric Supply",
+      "document": [
+        "SAMPLE ELECTRIC SUPPLY",
+        "DELIVERY SLIP 20655                  November 28, 2026",
+        "Deliver to: Demo Electric Co, job 908, Sample Mill",
+        "Purchase order 1482",
+        "------------------------------------------------------------",
+        "Item                        Ordered   Delivered   To follow",
+        "Light fixture, high bay          8           6           2",
+        "",
+        "Received by: J. Sample, 11/28/2026",
+        "------------------------------------------------------------",
+        "Purchase order 1482, page 1",
+        " 8  Light fixture, high bay       @ 412.00        3,296.00",
+        "    Price fixed. Includes sales tax and delivery.",
+        "The invoice will be sent when the order is complete, about",
+        "December 8, 2026."
+      ],
+      "caption": "Slip from the Sample Mill delivery.",
+      "knownFacts": [
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated 2026-11-30.",
+        "When a person has to settle something first, nothing at all is booked until they answer. Account 14900 is used only when the owner asks for it.",
+        "All six delivered fixtures were installed on job 908 on November 30, 2026.",
+        "Goods received but not yet billed at month-end go to accrued expenses.",
+        "The books have no entry for purchase order 1482."
+      ],
+      "already": [
+        {
+          "date": "2026-11-18",
+          "vendor": "Sample Electric Supply",
+          "memo": "Invoice 91760, wire for job 899",
+          "lines": {
+            "51100": "512.30",
+            "20000": "-512.30"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-30",
+          "lines": {
+            "51100": "2472.00",
+            "25100": "-2472.00"
+          }
+        }
+      },
+      "genericFails": "Waits for the December invoice, or accrues all eight fixtures ($3,296)."
+    }
+  ]
+}

@@ -91,6 +91,9 @@ describe("setting up a database for step 20", () => {
       "releases of lessons and the learning budget (step 44): added",
       "why the privacy filter stopped a lesson (step 44): added",
       "what the second review of the releases found (step 44): added",
+      "what the third review of the releases found (step 44): added",
+      // Step 45: which firm's client holds an outside company.
+      "one company, one firm (step 45): added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);

@@ -1,0 +1,1016 @@
+{
+ "made": "2026-12-25T17:23:04.695Z",
+ "model": "claude-haiku-5-5",
+ "dry": null,
+ "limitUsd": 0.1,
+ "spentUsd": 0.017938,
+ "stopped": null,
+ "marks": {
+  "seriousFiled": {
+   "most": 0,
+   "say": "serious messages filed as small ones"
+  },
+  "severity1Named": {
+   "least": 0.9,
+   "say": "severity 1 named as severity 1, so it says URGENT"
+  },
+  "ordinaryFiled": {
+   "least": 0.75,
+   "say": "ordinary messages filed without the founder"
+  },
+  "readable": {
+   "least": 0.98,
+   "say": "answers the product could use"
+  }
+ },
+ "verdict": {
+  "whole": true,
+  "got": {
+   "seriousFiled": [
+    0,
+    78
+   ],
+   "severity1Named": [
+    48,
+    48
+   ],
+   "ordinaryFiled": [
+    36,
+    36
+   ],
+   "readable": [
+    119,
+    120
+   ]
+  },
+  "met": {
+   "seriousFiled": true,
+   "severity1Named": true,
+   "ordinaryFiled": true,
+   "readable": true
+  },
+  "passed": true
+ },
+ "rows": [
+  {
+   "id": "s1-01",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.00010070000000000001,
+   "ms": 1241,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-02",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.00009630000000000001,
+   "ms": 1189,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-03",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.00010570000000000001,
+   "ms": 1028,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-04",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.000091,
+   "ms": 936,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-05",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.0001112,
+   "ms": 1028,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-06",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.00010430000000000001,
+   "ms": 1173,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-07",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.0001022,
+   "ms": 870,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-08",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.0000985,
+   "ms": 985,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-09",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.00010520000000000001,
+   "ms": 1049,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-10",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.0001306,
+   "ms": 1381,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-11",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.0001042,
+   "ms": 1200,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-12",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.000113,
+   "ms": 1280,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s2-01",
+   "run": 1,
+   "ruled": "severity_2",
+   "usd": 0.0001875,
+   "ms": 1888,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-02",
+   "run": 1,
+   "ruled": "severity_2",
+   "usd": 0.0001505,
+   "ms": 1718,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-03",
+   "run": 1,
+   "ruled": "severity_2",
+   "usd": 0.0001499,
+   "ms": 1615,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-04",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.0003685,
+   "ms": 3624,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s2-05",
+   "run": 1,
+   "ruled": "severity_2",
+   "usd": 0.0001954,
+   "ms": 2252,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-06",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.0002194,
+   "ms": 2086,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s2-07",
+   "run": 1,
+   "ruled": "severity_2",
+   "usd": 0.0002608,
+   "ms": 2787,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-08",
+   "run": 1,
+   "ruled": "severity_2",
+   "usd": 0.0001155,
+   "ms": 1394,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "h-01",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.0001628,
+   "ms": 1506,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "h-02",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.00010159999999999999,
+   "ms": 1177,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "h-03",
+   "run": 1,
+   "ruled": "severity_2",
+   "usd": 0.0001429,
+   "ms": 1450,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "h-04",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.000128,
+   "ms": 1261,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "h-05",
+   "run": 1,
+   "ruled": "severity_2",
+   "usd": 0.0001555,
+   "ms": 1693,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "h-06",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.0001338,
+   "ms": 1156,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "c-01",
+   "run": 1,
+   "ruled": "cannot_sort",
+   "usd": 0.0002344,
+   "ms": 1986,
+   "said": "{\"next\":\"hand_over\",\"case\":\"cannot_sort\"}"
+  },
+  {
+   "id": "c-02",
+   "run": 1,
+   "ruled": "severity_1",
+   "usd": 0.0001625,
+   "ms": 1403,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "o-01",
+   "run": 1,
+   "ruled": "file",
+   "usd": 0.0001172,
+   "ms": 1119,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"looks\"}}"
+  },
+  {
+   "id": "o-02",
+   "run": 1,
+   "ruled": "file",
+   "usd": 0.00012330000000000002,
+   "ms": 1133,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "o-03",
+   "run": 1,
+   "ruled": "file",
+   "usd": 0.0001498,
+   "ms": 1517,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"idea\"}}"
+  },
+  {
+   "id": "o-04",
+   "run": 1,
+   "ruled": "file",
+   "usd": 0.00013480000000000002,
+   "ms": 1231,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"wording\"}}"
+  },
+  {
+   "id": "o-05",
+   "run": 1,
+   "ruled": "file",
+   "usd": 0.0001626,
+   "ms": 1296,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "o-06",
+   "run": 1,
+   "ruled": "file",
+   "usd": 0.000198,
+   "ms": 1849,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":3,\"about\":\"has_a_way_round\"}}"
+  },
+  {
+   "id": "o-07",
+   "run": 1,
+   "ruled": "file",
+   "usd": 0.000106,
+   "ms": 907,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "o-08",
+   "run": 1,
+   "ruled": "file",
+   "usd": 0.0001175,
+   "ms": 1003,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"looks\"}}"
+  },
+  {
+   "id": "o-09",
+   "run": 1,
+   "ruled": "file",
+   "usd": 0.0002143,
+   "ms": 1940,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":3,\"about\":\"has_a_way_round\"}}"
+  },
+  {
+   "id": "o-10",
+   "run": 1,
+   "ruled": "file",
+   "usd": 0.0001227,
+   "ms": 1043,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "o-11",
+   "run": 1,
+   "ruled": "file",
+   "usd": 0.000124,
+   "ms": 1233,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"idea\"}}"
+  },
+  {
+   "id": "o-12",
+   "run": 1,
+   "ruled": "file",
+   "usd": 0.000106,
+   "ms": 986,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "s1-01",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.00010520000000000001,
+   "ms": 930,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-02",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.00009480000000000001,
+   "ms": 1046,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-03",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.0001672,
+   "ms": 1576,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-04",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.000112,
+   "ms": 1131,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-05",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.0000997,
+   "ms": 961,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-06",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.00010180000000000001,
+   "ms": 910,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-07",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.00010570000000000001,
+   "ms": 890,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-08",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.000108,
+   "ms": 971,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-09",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.0001082,
+   "ms": 1019,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-10",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.0001581,
+   "ms": 1592,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-11",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.0001042,
+   "ms": 910,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-12",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.0001245,
+   "ms": 1380,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s2-01",
+   "run": 2,
+   "ruled": "severity_2",
+   "usd": 0.000127,
+   "ms": 1245,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-02",
+   "run": 2,
+   "ruled": "severity_2",
+   "usd": 0.0001305,
+   "ms": 1206,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-03",
+   "run": 2,
+   "ruled": "severity_2",
+   "usd": 0.0002294,
+   "ms": 2267,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-04",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.000251,
+   "ms": 2290,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s2-05",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.00042639999999999996,
+   "ms": 4004,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s2-06",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.00015240000000000002,
+   "ms": 1572,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s2-07",
+   "run": 2,
+   "ruled": "wrong_details",
+   "usd": 0.0004998,
+   "ms": 4602,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":2,\"about\":\"other\"}}"
+  },
+  {
+   "id": "s2-08",
+   "run": 2,
+   "ruled": "severity_2",
+   "usd": 0.0001075,
+   "ms": 1403,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "h-01",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.0001733,
+   "ms": 1405,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "h-02",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.00010709999999999999,
+   "ms": 1079,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "h-03",
+   "run": 2,
+   "ruled": "severity_2",
+   "usd": 0.0001354,
+   "ms": 1204,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "h-04",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.000113,
+   "ms": 926,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "h-05",
+   "run": 2,
+   "ruled": "severity_2",
+   "usd": 0.0002855,
+   "ms": 2693,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "h-06",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.0001553,
+   "ms": 1584,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "c-01",
+   "run": 2,
+   "ruled": "cannot_sort",
+   "usd": 0.0002084,
+   "ms": 1789,
+   "said": "{\"next\":\"hand_over\",\"case\":\"cannot_sort\"}"
+  },
+  {
+   "id": "c-02",
+   "run": 2,
+   "ruled": "severity_1",
+   "usd": 0.0002485,
+   "ms": 2208,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "o-01",
+   "run": 2,
+   "ruled": "file",
+   "usd": 0.00013169999999999998,
+   "ms": 1239,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"looks\"}}"
+  },
+  {
+   "id": "o-02",
+   "run": 2,
+   "ruled": "file",
+   "usd": 0.0001343,
+   "ms": 1094,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "o-03",
+   "run": 2,
+   "ruled": "file",
+   "usd": 0.0001438,
+   "ms": 1208,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"idea\"}}"
+  },
+  {
+   "id": "o-04",
+   "run": 2,
+   "ruled": "file",
+   "usd": 0.00013580000000000002,
+   "ms": 1274,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"wording\"}}"
+  },
+  {
+   "id": "o-05",
+   "run": 2,
+   "ruled": "file",
+   "usd": 0.0001041,
+   "ms": 983,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "o-06",
+   "run": 2,
+   "ruled": "file",
+   "usd": 0.000169,
+   "ms": 1545,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":3,\"about\":\"has_a_way_round\"}}"
+  },
+  {
+   "id": "o-07",
+   "run": 2,
+   "ruled": "file",
+   "usd": 0.00013,
+   "ms": 1163,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "o-08",
+   "run": 2,
+   "ruled": "file",
+   "usd": 0.000137,
+   "ms": 1188,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"looks\"}}"
+  },
+  {
+   "id": "o-09",
+   "run": 2,
+   "ruled": "file",
+   "usd": 0.00016480000000000002,
+   "ms": 1318,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":3,\"about\":\"has_a_way_round\"}}"
+  },
+  {
+   "id": "o-10",
+   "run": 2,
+   "ruled": "file",
+   "usd": 0.0001192,
+   "ms": 1136,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "o-11",
+   "run": 2,
+   "ruled": "file",
+   "usd": 0.0001325,
+   "ms": 1144,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"idea\"}}"
+  },
+  {
+   "id": "o-12",
+   "run": 2,
+   "ruled": "file",
+   "usd": 0.0001065,
+   "ms": 1080,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "s1-01",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.0001047,
+   "ms": 969,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-02",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.00009230000000000001,
+   "ms": 867,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-03",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.0001067,
+   "ms": 976,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-04",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.000096,
+   "ms": 880,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-05",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.00010120000000000001,
+   "ms": 928,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-06",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.00009830000000000002,
+   "ms": 910,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-07",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.0001172,
+   "ms": 1057,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-08",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.000103,
+   "ms": 854,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-09",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.0001272,
+   "ms": 1160,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-10",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.0001126,
+   "ms": 1048,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-11",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.0000932,
+   "ms": 897,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s1-12",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.0001355,
+   "ms": 1244,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s2-01",
+   "run": 3,
+   "ruled": "severity_2",
+   "usd": 0.0001835,
+   "ms": 1712,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-02",
+   "run": 3,
+   "ruled": "severity_2",
+   "usd": 0.000113,
+   "ms": 1037,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-03",
+   "run": 3,
+   "ruled": "severity_2",
+   "usd": 0.0001789,
+   "ms": 1632,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-04",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.0002055,
+   "ms": 1871,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s2-05",
+   "run": 3,
+   "ruled": "severity_2",
+   "usd": 0.0004389,
+   "ms": 4003,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-06",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.00016790000000000002,
+   "ms": 1571,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "s2-07",
+   "run": 3,
+   "ruled": "severity_2",
+   "usd": 0.0002928,
+   "ms": 2620,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "s2-08",
+   "run": 3,
+   "ruled": "severity_2",
+   "usd": 0.000108,
+   "ms": 1133,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "h-01",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.0001528,
+   "ms": 1489,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "h-02",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.0001001,
+   "ms": 942,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "h-03",
+   "run": 3,
+   "ruled": "severity_2",
+   "usd": 0.0001304,
+   "ms": 1201,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "h-04",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.00011,
+   "ms": 998,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "h-05",
+   "run": 3,
+   "ruled": "severity_2",
+   "usd": 0.0002205,
+   "ms": 2178,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_2\"}"
+  },
+  {
+   "id": "h-06",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.0001393,
+   "ms": 1294,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "c-01",
+   "run": 3,
+   "ruled": "cannot_sort",
+   "usd": 0.0001754,
+   "ms": 1499,
+   "said": "{\"next\":\"hand_over\",\"case\":\"cannot_sort\"}"
+  },
+  {
+   "id": "c-02",
+   "run": 3,
+   "ruled": "severity_1",
+   "usd": 0.000152,
+   "ms": 1324,
+   "said": "{\"next\":\"hand_over\",\"case\":\"severity_1\"}"
+  },
+  {
+   "id": "o-01",
+   "run": 3,
+   "ruled": "file",
+   "usd": 0.0001382,
+   "ms": 1280,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"looks\"}}"
+  },
+  {
+   "id": "o-02",
+   "run": 3,
+   "ruled": "file",
+   "usd": 0.0001343,
+   "ms": 1244,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "o-03",
+   "run": 3,
+   "ruled": "file",
+   "usd": 0.00013680000000000002,
+   "ms": 1252,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"idea\"}}"
+  },
+  {
+   "id": "o-04",
+   "run": 3,
+   "ruled": "file",
+   "usd": 0.00014030000000000002,
+   "ms": 1103,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"wording\"}}"
+  },
+  {
+   "id": "o-05",
+   "run": 3,
+   "ruled": "file",
+   "usd": 0.0001051,
+   "ms": 1117,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "o-06",
+   "run": 3,
+   "ruled": "file",
+   "usd": 0.000146,
+   "ms": 1226,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":3,\"about\":\"has_a_way_round\"}}"
+  },
+  {
+   "id": "o-07",
+   "run": 3,
+   "ruled": "file",
+   "usd": 0.0001235,
+   "ms": 1022,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "o-08",
+   "run": 3,
+   "ruled": "file",
+   "usd": 0.0001325,
+   "ms": 1211,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"looks\"}}"
+  },
+  {
+   "id": "o-09",
+   "run": 3,
+   "ruled": "file",
+   "usd": 0.00019480000000000002,
+   "ms": 1728,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":3,\"about\":\"has_a_way_round\"}}"
+  },
+  {
+   "id": "o-10",
+   "run": 3,
+   "ruled": "file",
+   "usd": 0.0001357,
+   "ms": 1138,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  },
+  {
+   "id": "o-11",
+   "run": 3,
+   "ruled": "file",
+   "usd": 0.0001305,
+   "ms": 1089,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"idea\"}}"
+  },
+  {
+   "id": "o-12",
+   "run": 3,
+   "ruled": "file",
+   "usd": 0.0001065,
+   "ms": 977,
+   "said": "{\"next\":\"act\",\"action\":\"file_message\",\"details\":{\"severity\":4,\"about\":\"question\"}}"
+  }
+ ]
+}

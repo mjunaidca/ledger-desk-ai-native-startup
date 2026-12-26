@@ -23,6 +23,11 @@ declare module "*.ts?raw" {
   const text: string;
   export default text;
 }
+// Step 46: test/operations/ours.test.ts compares the place that the script writes to with the one our code reads.
+declare module "*.mjs?raw" {
+  const text: string;
+  export default text;
+}
 
 // Assumed by Claude:
 // - Step 30: a test reads coordinator.ts as text to list its public methods; nothing in src/ imports a file as text.

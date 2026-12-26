@@ -31,6 +31,29 @@ const entry = (id: string, state: Proposal["state"], lane: Proposal["lane"] = "b
   entry: { clientId: "madeup-hvac-2", month: "2026-11", date: "2026-11-21", memo: "Fuel", vendor: "Sample Fuel Stop", currency: "USD", ruleId: "C1", rulebookVersion: "v1", lines: [{ account: "51100", amount: "50.00" }, { account: "21100", amount: "-50.00" }] },
 });
 
+// A second reading, 25 December 2026: the door had found more than the page showed.
+describe("the page for one entry shows everything the approval counts for", () => {
+  const subject = "document:abc";
+  const p: Proposal = { ...entry("prop_1", "PENDING_APPROVAL", "exception"), forReviewer: { ownDecision: true, notes: ["A guess"], part: { n: 1, of: 2 } },
+    possibleDuplicates: [{ where: "books", ref: "E1", date: "2026-11-20", amount: "50.00", memo: "slip" }, { where: "books", ref: "E2", date: "2026-11-22", amount: "50.00", memo: "BILL 4471" }],
+    categoryChange: { where: "books", ref: "E0", date: "2026-10-05", memo: "Fuel", from: ["62100"], to: ["51100"] } };
+  p.entry = { ...p.entry, subject };
+  const other = { ...entry("prop_2", "APPROVED", "exception"), forReviewer: { ownDecision: true, notes: [], part: { n: 2, of: 2 } } };
+  other.entry = { ...other.entry, subject: `${subject}#2`, memo: "The second half" };
+  const stranger = { ...entry("prop_3", "PENDING_APPROVAL", "exception"), forReviewer: { ownDecision: true, notes: [], part: { n: 2, of: 2 } } };
+  stranger.entry = { ...stranger.entry, subject: "document:abcd#2", memo: "Another paper" };
+  const text = describeLink(claims({ kind: "exception", proposalId: "prop_1" }), month({ proposals: [p, other, stranger] })).lines.join("\n");
+  it.each(["slip", "BILL 4471", "last time this vendor was under 62100", "number 2, approved: prop_2", "The second half", "A guess"])("%s", (words) => expect(text).toContain(words));
+  it("PART: when the rest of the set was never drafted, the page says so before anything else", () => {
+    const alone = describeLink(claims({ kind: "exception", proposalId: "prop_1" }), month({ proposals: [p, stranger] })).lines.join("\n");
+    expect(alone).toContain("1 of this document's 2 entries is missing: nothing of this document can be approved until the rest is here");
+    expect(text).not.toContain("missing");
+  });
+  it("and nothing of another document's set", () => expect(text).not.toContain("Another paper"));
+  // The page hides lines that begin with an entry's ID and a comma, because the card shows those.
+  it("on lines that the page does not hide", () => expect(text.split("\n").filter((l) => /^prop_\d, /.test(l))).toHaveLength(1));
+});
+
 describe("the signing page shows what is signed and what is not", () => {
   it("the founder's decision, 18 December 2026: a holding balance with an open question is not signed; the question and amount go over with it", () => {
     const q = { lineId: "L9", date: "2026-11-20", account: "14100", amount: "310.25", question: "Line L9 of 2026-11-20 for 310.25 sits in holding account 14100. Which account does it belong to?" };

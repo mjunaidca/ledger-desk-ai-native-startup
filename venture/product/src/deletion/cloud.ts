@@ -15,6 +15,8 @@ export interface CloudSteps {
   done(runId: string, store: string, action: "deleted" | "checked" | "could_not", before: number, after: number, note: string | null): Promise<void>;
 }
 export interface CloudStores {
+  /** Waits for the saves and file writes that are open now, and answers how many did not end (src/deletion/open-saves.ts). */
+  oldSavesEnd(): Promise<number>;
   evidence?: Pick<R2Bucket, "list" | "delete">;
   workflow?: { get(id: string): Promise<{ status(): Promise<{ status: string }>; terminate(): Promise<void> }> };
   coordinator(firmId: string): { conversations(firmId: string): Promise<string[]>; dropConversation(firmId: string, name: string): Promise<void>; forget(firmId: string): Promise<{ left: number }> };
@@ -59,7 +61,7 @@ export async function clearCloud(steps: CloudSteps, stores: CloudStores): Promis
       const failed = (store: string, before: number, after: number, note: string) => steps.done(run.runId, `${store}:failed-${Date.now()}`, "could_not", before, after, note);
       // 1. The firm's months still running are stopped first, so none can write a file or a conversation behind us.
       // Only IDs that are the firm's own are touched; a finished Workflow keeps only short answers, and Cloudflare
-      // removes it after its retention (3 days on the Free plan), as deletion.md says.
+      // removes it after its retention (7 days on the Workers Paid plan unless set, 30 at most), as deletion.md says.
       const mine = run.workflowIds.filter((id) => conversationOfFirm(`month:${id}`, run.firmId));
       const foreign = run.workflowIds.length - mine.length;
       if (foreign > 0) await failed("cloud:workflows:not-this-firm", foreign, foreign, "a matter names a Workflow ID that is not this firm's; it was not touched");
@@ -88,6 +90,9 @@ export async function clearCloud(steps: CloudSteps, stores: CloudStores): Promis
       did.push("cloud:workflows");
       // 2. Stored files: everything the firm sent, under evidence/<firm>/.
       if (!stores.evidence) { await failed("cloud:r2", 0, 0, "the evidence bucket is not bound to this Worker"); continue; }
+      // A file let in before the deletion was asked for may still be on its way. Cleared before it lands, it would stay for good.
+      const open = await stores.oldSavesEnd();
+      if (open > 0) { await failed("cloud:open-saves", open, open, "saves that were open had not ended, and may still write a file"); continue; }
       const prefix = firmPrefix(run.firmId);
       const before = await keysUnder(stores.evidence, prefix);
       for (let i = 0; i < before.length; i += 1000) await stores.evidence.delete(before.slice(i, i + 1000));

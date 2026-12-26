@@ -10,6 +10,7 @@ function store(rows: SealedConnection[]): ConnectionStore {
     // As the wall does: a firm's transaction sees only its own rows.
     find: async (firmId, clientId, provider) => rows.find((r) => r.firmId === firmId && r.clientId === clientId && r.provider === provider) ?? null,
     save: async (row) => void rows.push(row),
+    remove: async () => undefined,
   };
 }
 
@@ -42,7 +43,7 @@ describe("each client's own connection", () => {
   it("a store that hands back another firm's row is not believed", async () => {
     const key = await connectionKey(KEY);
     const b = await sealConnection(key, "firm-b", "c1", "quickbooks", "made-up-token-b1");
-    const leaky: ConnectionStore = { find: async () => b, save: async () => undefined };
+    const leaky: ConnectionStore = { find: async () => b, save: async () => undefined, remove: async () => undefined };
     expect(await connectionFor(leaky, key, { firmId: "firm-a", clientId: "c1" }, "quickbooks")).toEqual({ ok: false, reason: "does_not_open" });
   });
 

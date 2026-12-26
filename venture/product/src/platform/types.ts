@@ -1,15 +1,22 @@
 // Step 29: the words of the platform policy (docs/platform-policy.md) as types. The policy decides; this only names.
 export type DataClass = "public" | "customer-financial" | "personal";
 /** One kind of work a model does. Each has its own tests a model must pass before it may do it. */
-export type Activity = "chat" | "prepare_month" | "voice_to_words" | "categorize_bank_line" | "check_answer" | "embed" | "dream" | "judge_lesson";
-/** Where the one worker is working: with a person, or alone in a month. */
-export type Place = "chat" | "month";
+export type Activity = "chat" | "prepare_month" | "voice_to_words" | "categorize_bank_line" | "check_answer" | "embed" | "dream" | "judge_lesson" | "sort_support";
+/** Where a worker is working: with a person, alone in a month, or on our own company's work (step 46, src/operations/). */
+export type Place = "chat" | "month" | "operation";
 export type Lifecycle = "active" | "suspended" | "retired";
 
 export interface WorkerDefinition {
   worker: string;
   version: number;
-  places: Record<Place, { tools: readonly string[]; processes: readonly string[]; /** The most tokens one model request may hold in this place. */ contextTokens: number }>;
+  /** Only our own company's workers have the third place (step 46); they hold no keys in the other two. */
+  places: Record<"chat" | "month", PlaceKeys> & Partial<Record<"operation", PlaceKeys>>;
+}
+export interface PlaceKeys {
+  tools: readonly string[];
+  processes: readonly string[];
+  /** The most tokens one model request may hold in this place. */
+  contextTokens: number;
 }
 /** One piece of work: always one firm, one worker, one version and one correlation ID. */
 export interface Assignment {

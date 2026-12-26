@@ -2,7 +2,10 @@
 // Found in the first live month on staging: the signing page asked a reviewer to sign without showing the
 // balances, the break left out or what the AI preparer said. Pure: the app reads the month, this words it.
 import { handOverItems, itemsToAnswer, type OpenQuestion } from "../month/end-state";
+import { describeDuplicates } from "../dsor/duplicates";
 import type { Proposal } from "../dsor/types";
+import { describeChange } from "../dsor/category";
+import { missingOfSet, othersOfSet } from "../dsor/parts";
 import { NOT_AN_ACCOUNT, otherMonth, type Workpaper } from "../prove/types";
 import { entryItem, type EntryDocument, type EntryItem } from "../needs/view";
 import type { LinkClaims } from "./link";
@@ -40,6 +43,23 @@ export interface MonthRead {
 function reportedLine(p: Proposal, m: MonthRead): string[] {
   if (p.reportedBy === undefined) return [];
   return [`Entry ${p.id}. Reported by ${m.reporters?.[p.reportedBy] ?? "a person whose name was not looked up"}.`];
+}
+
+/** Step 45: what the AI's own accounting gives the reviewer to look at, on lines of their own for the same reason. */
+function lookAt(p: Proposal, m: MonthRead): string[] {
+  const { part, notes = [] } = p.forReviewer ?? {};
+  // The others of the set, with their figures and where each stands: they are decided one at a time, on links of their own.
+  const others = othersOfSet(p, m.proposals);
+  const missing = missingOfSet(p, m.proposals);
+  return [
+    ...(missing > 0 ? [`Entry ${p.id}. ${missing} of this document's ${part!.of} entries ${missing === 1 ? "is" : "are"} missing: nothing of this document can be approved until the rest ${missing === 1 ? "is" : "are"} here. You can reject this one.`] : []),
+    ...(part ? [`Entry ${p.id}. It is ${part.n} of ${part.of} entries from one document: decide them together.`] : []),
+    ...others.map((x) => `Entry ${p.id}. From the same document, number ${x.forReviewer!.part!.n}, ${x.state.toLowerCase().replace(/_/g, " ")}: ${entryLine(x)}`),
+    // Every one the door found, not only the first: the approval counts for all of them.
+    ...(p.possibleDuplicates?.length ? [`Entry ${p.id}. ${describeDuplicates(p.possibleDuplicates)}`] : []),
+    ...(p.categoryChange ? [`Entry ${p.id}. ${describeChange(p.categoryChange)}`] : []),
+    ...notes.map((n) => `Entry ${p.id}. ${n}`),
+  ];
 }
 
 /** The newest workpaper for each balance. */
@@ -174,7 +194,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
     return {
       clientId: c.clientId,
       title: `Approve the month's entries: ${where}`,
-      lines: [`${plural(waiting.length, "entry waits", "entries wait")} in this batch:`, ...waiting.flatMap((p) => [entryLine(p), ...reportedLine(p, m)]), saidLine(m.said)],
+      lines: [`${plural(waiting.length, "entry waits", "entries wait")} in this batch:`, ...waiting.flatMap((p) => [entryLine(p), ...reportedLine(p, m), ...lookAt(p, m)]), saidLine(m.said)],
       entries: waiting.map((p) => evidenced(p, m)),
       said: saidText(m.said),
     };
@@ -184,7 +204,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
   return {
     clientId: c.clientId,
     title: `One entry held back: ${where}`,
-    lines: p ? [entryLine(p), ...reportedLine(p, m), `Held back because: ${p.exceptionReasons.join(", ") || "not given"}.`] : [`Entry ${id} is not in this month's record. Do not approve; tell us.`],
+    lines: p ? [entryLine(p), ...reportedLine(p, m), ...lookAt(p, m), `Held back because: ${p.exceptionReasons.join(", ") || "not given"}.`] : [`Entry ${id} is not in this month's record. Do not approve; tell us.`],
     entries: p ? [evidenced(p, m)] : [],
   };
 }

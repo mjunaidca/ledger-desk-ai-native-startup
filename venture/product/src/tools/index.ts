@@ -32,6 +32,9 @@ import { type Clean, REFUSE_ALL, UNCHECKED } from "../privacy/clean";
 import type { FeedbackStore } from "../feedback/feedback";
 import { sendFeedbackTool } from "./feedback";
 import type { SearchResult } from "../search/search";
+import { monthEntriesTool, proposeEntriesTool, readRulesTool } from "./accounting";
+import { documentReporter, toldMonth } from "./drafting";
+import { keepQuestion, Question } from "./question";
 import { searchDocumentsTool } from "./search";
 
 /** How long a reviewer has to follow an approval link. A draft number: the firm's own rule replaces it. */
@@ -60,6 +63,11 @@ export interface Fact {
   decision?: "approve" | "sign";
   /** Set on a refusal the AI may still put right: the person hears it only when no draft and no question came after it. */
   unlessLater?: boolean;
+  /**
+   * Step 45: what the worker looked up on its way, not what it did. When it finishes a document after this, "for_itself"
+   * (a rule it read) is left out of the reply, and "how_it_stood" (the month before that document) is told as that.
+   */
+  lookedUp?: "for_itself" | "how_it_stood";
 }
 export interface ToolResult {
   /** What the model reads. */
@@ -108,6 +116,15 @@ export interface ToolContext {
    * to the client named; the door still acts as `caller`.
    */
   speaker?: Caller;
+  /** Step 45: moving a booked entry because the speaker asks for it, from our own record of this conversation. Absent where nobody chats. */
+  move?: {
+    /** What the speaker typed last, oldest first. Never a file's words, a voice note's or ours. */
+    said(): string[];
+    /** Puts one exact move to them. False when another one was already put to them in this same answer. */
+    ask(key: string, say: string): boolean;
+    /** Our question and their typed yes, when this message is that yes and to this very move. */
+    agreed(key: string): { asked: string; answer: string } | null;
+  };
   rulebookVersion: string;
   linkSecret: string;
   now(): Date;
@@ -133,6 +150,8 @@ export interface ToolContext {
    * before it starts anything. Absent where no Workflow can be started: then no month starts here.
    */
   startMonth?(clientId: string, month: string): Promise<{ started: true; workflowId: string } | { started: false; reason: string; workflowId?: string }>;
+  /** Step 45: the tool that finishes a document in our own chat. Absent: draft_entry. */
+  finishWith?: "propose_entries";
   /** Step 26, item 3: where feedback items are kept, each in the person's own firm. Absent: send_feedback says it cannot keep one. */
   feedback?: FeedbackStore;
   /** Step 43: approved lessons, shown as a suggestion beside a question about a line. */
@@ -172,7 +191,12 @@ const paper = (w: Workpaper) =>
   `, difference ${w.difference}, ${w.status.replace(/_/g, " ")}${w.draft ? ", draft: built on a reported figure" : ""}${w.booksMoved ? ", the books have moved since" : ""}${w.signedBy ? `, signed by ${w.signedBy}` : ""}`;
 
 /** True when the person being answered may see totals only. Read from our own records; the month's own worker, with nobody to answer, sees all. */
-const seesTotalsOnly = async (ctx: ToolContext) => Boolean(ctx.speaker) && totalsOnly((await ctx.store.member(ctx.speaker!.firmId, ctx.speaker!.userId))?.roles);
+const seesTotalsOnly = async (ctx: ToolContext, clientId: string) => {
+  if (!ctx.speaker) return false;
+  // Their role for this client. Someone who has just lost the client sees no more than totals.
+  const member = await ctx.store.memberFor(ctx.speaker.firmId, ctx.speaker.userId, clientId);
+  return !member || totalsOnly(member.roles);
+};
 
 /** One note for each balance that does not agree or has no document, so the reply always carries it. */
 const breakNotes = (workpapers: Workpaper[]): Fact[] => workpapers.filter((w) => w.status !== "proved").map((w) => ({ kind: "note", say: `Not agreed: ${paper(w)}.` }));
@@ -324,7 +348,7 @@ export const monthStatus = define({
     // Asked only after the door has let this caller see the month.
     const brief = await ctx.brief?.(args.clientId, args.month);
     // The case file's records hold people's words and single amounts: a role that sees totals only gets the product's lines.
-    const file = caseFileText(brief && (await seesTotalsOnly(ctx)) ? { ...brief, facts: [] } : brief);
+    const file = caseFileText(brief && (await seesTotalsOnly(ctx, args.clientId)) ? { ...brief, facts: [] } : brief);
     const { next, ended } = await nextFor(ctx, args, proposals);
     const count = (state: string) => proposals.filter((p) => p.state === state).length;
     return {
@@ -359,7 +383,7 @@ export const listAccounts = define({
     const r = await ctx.door.read(ctx.caller, { clientId: args.clientId, month: args.month, what: "trial_balance" });
     if (!r.ok) return refused(r);
     const all = r.value.data as AccountBalance[];
-    const rows = (await seesTotalsOnly(ctx)) ? withoutPay(all) : all;
+    const rows = (await seesTotalsOnly(ctx, args.clientId)) ? withoutPay(all) : all;
     return { text: rows.map((a) => `${a.account} ${a.name}: ${a.balance} ${a.currency}`).join("\n") || "This client's chart has no accounts.", facts: [] };
   },
 });
@@ -374,7 +398,7 @@ export const getWorkpaper = define({
     if (!view.ok) return refused(view);
     const w = view.value.workpapers.filter((x) => x.recon === args.recon).at(-1);
     if (!w) return { text: `There is no workpaper for ${args.recon} in ${args.month}.`, facts: [] };
-    const items = (await seesTotalsOnly(ctx)) ? (w.reconcilingItems.length ? [`  ${w.reconcilingItems.length} in all. This role sees totals only.`] : []) : w.reconcilingItems.map((i) => `  ${i.date} ${i.amount} ${i.memo}, ${i.ageDays} days old`);
+    const items = (await seesTotalsOnly(ctx, args.clientId)) ? (w.reconcilingItems.length ? [`  ${w.reconcilingItems.length} in all. This role sees totals only.`] : []) : w.reconcilingItems.map((i) => `  ${i.date} ${i.amount} ${i.memo}, ${i.ageDays} days old`);
     return { text: [`Workpaper ${w.id}. ${paper(w)}`, `Rules: ${w.ruleIds.join(", ")} (${w.rulebookVersion}). Prepared by ${w.preparedBy}.`, items.length ? "Reconciling items:" : "No reconciling items.", ...items].join("\n"), facts: [] };
   },
 });
@@ -390,19 +414,19 @@ export const whatNeedsMeTool = define({
     const { proposals, workpapers } = view.value;
     const who = ctx.speaker ?? ctx.caller;
     // Step 24 (founder's decision, 18 December 2026): roles are a list, from our own records.
-    const roles = (await ctx.store.member(who.firmId, who.userId))?.roles ?? [];
+    const roles = (await ctx.store.memberFor(who.firmId, who.userId, args.clientId))?.roles ?? [];
     const brief = await ctx.brief?.(args.clientId, args.month);
     const { state, next, ended } = await nextFor(ctx, args, proposals);
     const stands = `${args.month}: ${stage(proposals, workpapers, Boolean(brief), next, ended)}.${next ? ` ${next.say}` : ""}`;
     // The client's own contact hears where the month stands, and no figure or question of the firm's.
     if (hasRole(roles, "client")) return { text: stands, facts: [{ kind: "note", say: stands }] };
-    const counts = await seesTotalsOnly(ctx);
+    const counts = await seesTotalsOnly(ctx, args.clientId);
     const r = await whatNeedsMe({ door: ctx.door, store: ctx.store, ...(ctx.suggest ? { suggest: ctx.suggest } : {}) }, ctx.caller, args, counts);
     if (!r.ok) return refused(r);
     const month: MonthView = capLists({ view: "month", clientId: args.clientId, month: args.month, stage: stage(proposals, workpapers, Boolean(brief), next, ended), ...(next ? { next: next.say } : {}), land: landOn(roles, r.view.counts), roles: [...roles], totalsOnly: counts, asOf: ctx.now().toISOString(), links: 0, ...r.view });
     // Our own chat has no screen. In another company's AI app the month may also show as a screen, which already says all of it.
     const onScreen = ctx.viaApp ? { next: "If the person can see Ledger Desk's month screen for this month, it already shows all of this: say only where the month stands, in one line. If not, give them the list." } : {};
-    if (counts) return { text: `${stands}\n${r.say}`, facts: [{ kind: "note", say: `${stands}\n${r.say}` }], month, ...onScreen };
+    if (counts) return { text: `${stands}\n${r.say}`, facts: [{ kind: "note", say: `${stands}\n${r.say}`, lookedUp: "how_it_stood" }], month, ...onScreen };
     const links = may(roles, "approval_links") ? await openLinks(ctx, args, proposals) : [];
     const sign = may(roles, "sign") ? await ctx.signLink?.(args.clientId, args.month) : null;
     if (sign) links.push(await theirsOnly(ctx, { kind: "note", say: "The proved balances wait for the reviewer's signature on the approval page.", link: sign, decision: "sign" }));
@@ -410,7 +434,7 @@ export const whatNeedsMeTool = define({
     // Said in code, so the model cannot turn "drafted" into "sent for approval".
     const unsent = (!next || state === "waiting_approval" || state === "waiting_signature") && may(roles, "approval_links") && !links.some((l) => l.kind === "waiting_approval") && proposals.some((p) => p.state === "PENDING_APPROVAL");
     const say = `${stands}\n${r.say}${unsent ? "\n\nNo approval link is open here: the reviewer has not been asked yet, or was asked in another conversation." : ""}`;
-    return { text: `${say}${ctx.viaApp ? "" : caseFileText(brief)}`, facts: [{ kind: "note", say }, ...links], month, ...onScreen };
+    return { text: `${say}${ctx.viaApp ? "" : caseFileText(brief)}`, facts: [{ kind: "note", say, lookedUp: "how_it_stood" }, ...links], month, ...onScreen };
   },
 });
 
@@ -448,8 +472,8 @@ export const answerQuestionTool = define({
     if (args.nothingToBook) return say(`Question ${q.id} is closed: nothing to book.`);
     // The person hears the second sentence only when no draft and no new question followed.
     return {
-      text: `The answer to ${q.id} is kept. Now finish the document: call open_document with sha256 ${q.sha256}, then draft_entry. The question was "${q.ask}" and the person's answer is "${answer.text}".`,
-      next: `Finish the document: call open_document with sha256 ${q.sha256}, then draft_entry.`,
+      text: `The answer to ${q.id} is kept. Now finish the document: call open_document with sha256 ${q.sha256}, then ${ctx.finishWith ?? "draft_entry"}. The question was "${q.ask}" and the person's answer is "${answer.text}".`,
+      next: `Finish the document: call open_document with sha256 ${q.sha256}, then ${ctx.finishWith ?? "draft_entry"}.`,
       facts: [{ kind: "note", say: `Your answer to ${q.id} is kept. No entry is drafted from it yet.`, unlessLater: true }],
     };
   },
@@ -458,7 +482,7 @@ export const answerQuestionTool = define({
 /** A person's answer about a line in a holding account drafts the move itself (D3.16). The reviewer still decides it. */
 async function moveLine(ctx: ToolContext, person: Caller, args: { clientId: string; month: string; questionId: string; answer: string; moveTo: { account: string; sha256: string } | null }): Promise<ToolResult> {
   const say = (text: string, drafted = false): ToolResult => ({ text, facts: [{ kind: drafted ? "drafted" : "note", say: text }] });
-  const roles = (await ctx.store.member(person.firmId, person.userId))?.roles;
+  const roles = (await ctx.store.memberFor(person.firmId, person.userId, args.clientId))?.roles;
   // Step 24 (founder's decision, 18 December 2026): a reviewer may report facts too, so a reviewer's answer moves a line
   // as a preparer's does. The AI drafts the move (the door proposes as ctx.caller) and a reviewer decides it, so rule
   // 0.3.1 holds. A viewer, an owner or admin who is not a reviewer, and a client contact are still refused.
@@ -492,8 +516,8 @@ export const askBooksTool = define({
   async run(ctx, args) {
     // What is shown depends on the role in our own records, never on what the caller claims.
     const who = ctx.speaker ?? ctx.caller;
-    const member = await ctx.store.member(who.firmId, who.userId);
-    if (!member) return { text: "This person is not a member of the firm.", facts: [{ kind: "refused", say: "This person is not a member of the firm." }] };
+    const member = await ctx.store.memberFor(who.firmId, who.userId, args.clientId);
+    if (!member) return { text: "You are not assigned to this client.", facts: [{ kind: "refused", say: "You are not assigned to this client." }] };
     const r = await askBooks({ door: ctx.door, store: ctx.store }, ctx.caller, args, member.roles);
     return { text: r.say, facts: [{ kind: "note", say: r.say }], ...(r.ok ? { books: r.figure } : {}) };
   },
@@ -507,7 +531,7 @@ export const explainBalanceTool = define({
   }),
   readOnly: true,
   async run(ctx, args) {
-    const r = await explainBalance({ door: ctx.door, store: ctx.store }, ctx.caller, args, await seesTotalsOnly(ctx));
+    const r = await explainBalance({ door: ctx.door, store: ctx.store }, ctx.caller, args, await seesTotalsOnly(ctx, args.clientId));
     return { text: r.say, facts: [{ kind: r.ok ? "note" : "refused", say: r.say }] };
   },
 });
@@ -635,37 +659,14 @@ export const draftEntryTool = define({
         confidence: z.number().min(0).max(1).describe("How sure you are that the whole entry is right (rulebook A2.6)"),
       })
       .nullable(),
-    question: z
-      .object({
-        seen: z.string().trim().min(1).max(300).describe("What you could read: the shop, the date, the amount, or what the file is"),
-        ask: z.string().trim().min(1).max(300).describe("The one thing a person must answer"),
-        suggestion: z.string().trim().max(300).nullable().describe("The answer you think is right, and why"),
-      })
-      .nullable(),
+    question: Question.nullable(),
   }),
   readOnly: false,
   async run(ctx, args) {
     const notDrafted = (why: string): ToolResult => ({ text: `Not drafted: ${why}`, facts: [{ kind: "question", say: `Not drafted: ${why}`, unlessLater: true }] });
     const { entry, question: asked } = args;
     if ((entry === null) === (asked === null)) return notDrafted("give either an entry or a question, and leave the other null.");
-    if (asked) {
-      // Step 31: a question can quote a photo or a PDF, which no text check could read. It is kept and read again by the AI later.
-      const question = { ...asked };
-      for (const part of ["ask", "seen", "suggestion"] as const) {
-        const words = question[part];
-        if (words === null) continue;
-        const checked = await (ctx.clean ?? REFUSE_ALL)("typed", words);
-        if (!checked.ok) return { text: checked.say, facts: [{ kind: "refused", say: checked.say }] };
-        Object.assign(question, { [part]: checked.text });
-      }
-      const say = [question.ask, `What I read: ${question.seen}`, ...(question.suggestion ? [`My suggestion: ${question.suggestion}`] : []), "Nothing was drafted."].join("\n");
-      // Kept, so it can be listed and answered later. The door and the document are checked first, as for an entry.
-      const view = await ctx.door.month(ctx.caller, { clientId: args.clientId, month: args.month });
-      if (!view.ok) return notDrafted(view.message);
-      if (!(await ctx.store.receivedDocument(ctx.caller.firmId, args.clientId, args.sha256))) return notDrafted("No document with that fingerprint was received for this client.");
-      const kept = await ctx.store.saveQuestion(ctx.caller.firmId, { clientId: args.clientId, month: args.month, sha256: args.sha256, ...question, askedBy: ctx.caller.userId, at: ctx.now().toISOString() });
-      return { text: `${say}\nKept as question ${kept.id}.`, facts: [{ kind: "question", say }] };
-    }
+    if (asked) return keepQuestion(ctx, args, asked, notDrafted);
     const e = entry as NonNullable<typeof entry>;
     const reportedBy = await documentReporter(ctx, args.clientId, args.sha256);
     const r = await draftEntry({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, { clientId: args.clientId, month: args.month, sha256: args.sha256, ...e, idempotencyKey: `draft:${ctx.attempt.id}`, ...(reportedBy ? { reportedBy } : {}) });
@@ -686,22 +687,6 @@ export const draftEntryTool = define({
     return { text: say, facts: [{ kind: "drafted", say }] };
   },
 });
-
-const toldMonth = async (ctx: ToolContext, proposalId: string | undefined) => (proposalId && (await ctx.drafted?.(proposalId))) || "";
-
-/**
- * Step 24 (founder's decision, 18 December 2026): who reported the fact behind a drafted document, never from the
- * tool's input. In a chat, the person speaking (from the session; runTool has already checked they are a person of
- * this firm, assigned to the client). For the month's own worker, which nobody speaks to, the member who sent the
- * document, if our records say who did and that member is still a person of the firm; the AI never counts. Otherwise
- * nobody. The door checks it again before it keeps it, and the client's wall is the door's, checked before any entry.
- */
-async function documentReporter(ctx: ToolContext, clientId: string, sha256: string): Promise<string | undefined> {
-  if (ctx.speaker) return ctx.speaker.userId;
-  const sender = (await ctx.store.receivedDocument(ctx.caller.firmId, clientId, sha256))?.sentBy;
-  if (!sender) return undefined;
-  return (await ctx.store.member(ctx.caller.firmId, sender))?.kind === "human" ? sender : undefined;
-}
 
 export const reclassifyLineTool = define({
   name: "reclassify_line",
@@ -730,10 +715,12 @@ export const reclassifyLineTool = define({
  * and since step 26 send_feedback (item 3 of the founder's brief, 19 December 2026), and step 32 search_documents. None posts, approves or signs.
  */
 export const PERSON_TOOLS: ToolDef[] = [whatNeedsMeTool, openDocumentTool, draftEntryTool, answerQuestionTool, explainBalanceTool, askBooksTool, startMonth, sendFeedbackTool, searchDocumentsTool] as ToolDef[];
+/** Step 45: our own chat. What a person's assistant has, with propose_entries in draft_entry's place, and the entries and rules to work from. */
+export const CHAT_TOOLS: ToolDef[] = [...PERSON_TOOLS.filter((t) => t.name !== "draft_entry"), monthEntriesTool, readRulesTool, proposeEntriesTool] as ToolDef[];
 /** What the month's own worker is given: reading and drafting, with nobody to ask. */
 export const MONTH_TOOLS: ToolDef[] = [monthStatus, listBreaks, listAccounts, getWorkpaper, explainBalanceTool, openDocumentTool, draftEntryTool, reclassifyLineTool] as ToolDef[];
 /** Every tool there is, for the role table's tests. ask_month, approval_links and sign_workpaper are given to no AI since step 21. */
-export const TOOLS: ToolDef[] = [...new Set([...PERSON_TOOLS, ...MONTH_TOOLS, askMonth, approvalLinks, signWorkpaper] as ToolDef[])];
+export const TOOLS: ToolDef[] = [...new Set([...PERSON_TOOLS, ...CHAT_TOOLS, ...MONTH_TOOLS, askMonth, approvalLinks, signWorkpaper] as ToolDef[])];
 
 /**
  * Runs one tool the same way for every face. Who may use it is checked first (step 20: a person
@@ -745,13 +732,16 @@ export async function runTool(def: ToolDef, ctx: ToolContext, rawArgs: unknown):
   const who = ctx.speaker ?? ctx.caller;
   if (ctx.speaker && ctx.speaker.firmId !== ctx.caller.firmId) return no("You are not a member of this firm.");
   // The one role table (src/auth/roles.ts), against the role in our own records, never the caller's claim.
-  const member = await ctx.store.member(who.firmId, who.userId);
+  const named = (rawArgs as { clientId?: unknown } | null)?.clientId;
+  // A speaker who names a client: their role and that client are read in one look. Two looks can add up to a right they never had.
+  const theirs = ctx.speaker && typeof named === "string" ? await ctx.store.memberFor(who.firmId, who.userId, named) : undefined;
+  // Not theirs: their role alone is read, only to say which of the two is missing. Nothing runs.
+  const member = theirs ?? (await ctx.store.member(who.firmId, who.userId));
   if (!member || (ctx.speaker && member.kind !== "human")) return no("This tool is not open to your role.");
   // Step 24, item 5: say who does it, from the same table.
   if (!may(member.roles, def.name)) return no(`As ${aRoleWords(member.roles)} you cannot do this: ${whoMay(def.name)} does.`);
-  // The speaker must be assigned to the client named, read again on this call. (The door checks the AI's own assignment.)
-  const named = (rawArgs as { clientId?: unknown } | null)?.clientId;
-  if (ctx.speaker && typeof named === "string" && !(await ctx.store.assigned(who.firmId, who.userId, named))) return no("You are not assigned to this client.");
+  // The door checks the AI's own assignment.
+  if (theirs === null) return no("You are not assigned to this client.");
   const parsed = def.input.safeParse(rawArgs);
   if (!parsed.success) return { text: `The input was not valid: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`, facts: [], invalid: true };
   return def.run(ctx, parsed.data);

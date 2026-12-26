@@ -8,6 +8,7 @@
 // - The same mismatch is recorded once. Its record and its announcement are one write (the outbox).
 import { recordsOver } from "../db/records-connection";
 import type { CaseFile, Matter, MatterState, MismatchKind, NewMismatch } from "./contract";
+import { errorKind } from "../privacy/clean";
 
 /** When the check runs, in UTC. Also in cloudflare.config.ts; src/index.ts tells the two schedules apart by it. */
 export const CHECK_CRON = "0 3 * * *";
@@ -81,19 +82,24 @@ export async function checkFirm(deps: CheckDeps): Promise<{ recorded: number }> 
   };
   const months = await deps.months();
   let failed = 0;
+  // Step 28's follow-up (25 December 2026): the kind of each error is kept, name and code only, never its message.
+  const kinds = new Set<string>();
   for (const { matter, movedAt } of months) {
     try {
       const workflow = await deps.workflow(matter.workflowId);
       const waitingEntries = await deps.waitingEntries(matter);
       const found = mismatchesOf({ matter, movedAt, workflow, waitingEntries }, deps.now().getTime());
       if (found.length && (await deps.current(matter))?.state === matter.state) await keep(found);
-    } catch {
+    } catch (e) {
       failed += 1;
+      kinds.add(errorKind(e));
     }
   }
   await keep((await deps.lostEvents()).map(({ eventId, clientId, month }) => ({ clientId, month, what: "event_not_recorded", detail: eventId, key: `event|${eventId}` })));
   await keep(((await deps.neverOpened?.()) ?? []).map(({ clientId, month }) => ({ clientId, month, what: "never_opened", detail: "", key: `never_opened|${clientId}|${month}` })));
-  if (failed > 0) throw new Error(`The check could not finish ${failed} of ${months.length} months. Nothing is recorded about them.`);
+  // The queue logs only this error's name (events.ts), so what kinds they were is logged here.
+  if (failed > 0) console.warn(JSON.stringify({ event: "months_not_checked", failed, months: months.length, error: [...kinds].join("; ") }));
+  if (failed > 0) throw new Error(`The check could not finish ${failed} of ${months.length} months. Nothing is recorded about them. Kinds of error: ${[...kinds].join(", ")}.`);
   return { recorded };
 }
 
@@ -116,15 +122,17 @@ export interface CheckMonths {
 export async function queueChecks(deps: { firmIds(): Promise<string[]>; send(messages: CheckMonths[]): Promise<void> }): Promise<void> {
   const firms = await deps.firmIds();
   let lost = 0;
+  const kinds = new Set<string>();
   for (let i = 0; i < firms.length; i += MOST_AT_ONCE) {
     const messages = firms.slice(i, i + MOST_AT_ONCE).map((firmId): CheckMonths => ({ kind: "check-months", firmId }));
     try {
       await deps.send(messages);
-    } catch {
+    } catch (e) {
       lost += messages.length;
+      kinds.add(errorKind(e));
     }
   }
-  if (lost > 0) throw new Error(`The check of ${lost} of ${firms.length} firms could not be queued. They are checked at the next run.`);
+  if (lost > 0) throw new Error(`The check of ${lost} of ${firms.length} firms could not be queued. They are checked at the next run. Kinds of error: ${[...kinds].join(", ")}.`);
 }
 
 /** The same run with this Worker's own bindings. */

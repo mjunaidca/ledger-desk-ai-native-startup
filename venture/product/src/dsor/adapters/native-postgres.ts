@@ -117,7 +117,7 @@ export function nativeLedgerAdapter(sql: LedgerSql): LedgerPort {
         return read(rows.map((r): AgingRow => ({ party: s(r.party), amount: s(r.amount), ageDays: Number(r.age_days) })));
       }),
 
-    async postEntry(books, entry, idempotencyKey, unless) {
+    async postEntry(books, entry, idempotencyKey, unless, mayStillPost) {
       const hash = await hashOf(entry);
       const again = async (q: Query) => {
         const earlier = await load(q, "idempotency_key = $1", idempotencyKey);
@@ -135,6 +135,8 @@ export function nativeLedgerAdapter(sql: LedgerSql): LedgerPort {
           const kinds = new Map(accounts.map((a) => [s(a.code), a.control_kind as string | null]));
           if (entry.lines.some((l) => !kinds.has(l.account))) throw new AdapterError("NOT_FOUND", "The entry names an account the chart does not have.");
           if (unless) refuseIfRecorded(entry, await linesOf(q, monthsToRead(entry, unless.windowDays)), unless);
+          // Waiting for the locks above can take a while, so the approval is looked at once more here, with only the write left.
+          await mayStillPost?.(q);
           const [row] = await q(
             `INSERT INTO ledger_entries (firm_id, client_id, month, entry_date, memo, currency, vendor, idempotency_key, payload_hash, rule_id, rulebook_version, reverses)
              VALUES ($1, $2, $3, $4::date, $5, $6, $7, $8, $9, $10, $11, $12::uuid) RETURNING entry_id::text`,

@@ -25,6 +25,8 @@ One worker, the **close worker**, and one rulebook. It holds fewer keys when it 
 
 **Everywhere**: a tool outside the list is not shown to the worker, and is refused in code if it is called anyway. A person's role is still checked on every call (`src/auth/roles.ts`); the worker's list never gives a person more than their role does.
 
+**Our own company's workers** (step 46) are other workers, with other keys: none of the tools above. They exist only in our own firm, and each has its own role contract in `internal-workers.md`. Two are registered, support messages and late months, and neither is released. Claude Haiku 5.5 may do the kind of work `sort_support`, since it passed its test on 25 December 2026.
+
 ## 2. The data stamps
 
 | Stamp | What it covers |
@@ -77,11 +79,29 @@ The firm chooses the app, and that app's company sees what our tools return, und
 
 ## 6. Messages a firm's software may subscribe to
 
+**Switched off everywhere we deploy, staging too, by the release of 26 December 2026**, by one setting, `WEBHOOKS` ([what must happen before it goes on](deploy.md#switched-off-until-signed-off-step-45)). While it is off nothing is sent, and adding an address answers 409 and says so. A program with a key can ask how a month stands at any time.
+
 | Event | When |
 | --- | --- |
 | `close.ready` | A client's month is signed and ready to collect |
+| `month.ready_to_sign` (step 45) | A client's month waits for a signature |
 
-It carries the client, the month and a link to fetch it, never an amount or a name. It is signed, retried when it fails, and carries an ID so that receiving it twice does nothing twice. A new address hears only about months signed after it was added.
+It carries the client, the month and a link to fetch it, never an amount or a name. It is signed, retried when it fails, and carries an ID that stays the same when it is sent again, so the receiver can drop a repeat. A new address hears only about months signed after it was added.
+
+### `month.ready_to_sign`, for one client's accountant
+
+The firm's owner adds an address and names the clients it may hear about. It hears of no other client, and gets no `close.ready`.
+
+```json
+{ "type": "month.ready_to_sign", "version": 1, "data": { "clientId": "client-1", "month": "2026-11", "at": "2026-12-05T08:03:00.000Z", "link": "/api/v1/months/client-1/2026-11" } }
+```
+
+- **Adding one:** on the owner's page, or `POST /api/v1/webhooks` with `{ "url": "...", "event": "month.ready_to_sign", "clientIds": ["client-1"] }`. The address must first echo our check. Its secret is shown once. The same address and event a second time answers 409 and adds nothing, so a retry after a lost answer never doubles the messages: if you never saw the secret, remove the address and add it again.
+- **Checking one:** [Standard Webhooks](https://www.standardwebhooks.com/) headers `webhook-id`, `webhook-timestamp` and `webhook-signature`. Act on each ID once.
+- **It may be late.** The month may be signed by the time it arrives, so fetch the link, with a key for that client, before you act.
+- **If a month waits for a signature again,** a new message comes with a new ID.
+- **A client added later is not included.** Add the address again with the new list.
+- **Version:** a change that would break a reader gets a new number.
 
 ## Assumed by Claude
 

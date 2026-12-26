@@ -10,6 +10,7 @@ import { runDream } from "../../src/learning/dream";
 import { runGate } from "../../src/learning/gate";
 import { recordExperience } from "../../src/learning/experience";
 import { learningModel, OverLearningBudget } from "../../src/learning/model";
+import { lessonsFor } from "../../src/learning/in-worker";
 import { checkRelease, lessonsForJob, lessonStates, measure, releaseNow, settleCanary, settleTonight, sharedManifest, tryRelease } from "../../src/learning/releases";
 import { firmReleases, lessonLines } from "../../src/learning/page";
 import { suggesterOver } from "../../src/learning/suggest";
@@ -18,7 +19,7 @@ import { cleaner } from "../../src/privacy/clean";
 import { PLANTED_DETAILS } from "../../src/privacy/planted";
 import { testEmbedder } from "../../src/search/embed";
 import { costMicros } from "../../src/usage/usage";
-import { PLANTED, stoppedClean, testClean } from "../privacy/kit";
+import { PLANTED, standInSpans, stoppedClean, testClean } from "../privacy/kit";
 import { addCaseBy, approveLesson, makeRelease, promote, reportCritical, revokeLesson, rollBack, sign, signIn, signsFor, startCanary } from "./as-person";
 import { facts, printOf, said, type World, world } from "./kit";
 import { end, type End, learn, months, newFirm, past, ready, releaseToAll, settings, tried, useNow } from "./release-kit";
@@ -288,6 +289,58 @@ describe("the comparison and the stop rules", () => {
     expect(await reportCritical(w.sql, f.one, { month: "2101-01", by: f.rev })).toBe("already");
     expect(await releaseNow(w.sql, f.id)).toEqual({ active: one, canary: null });
   });
+  it("in a month whose trial was cancelled the release tried again is never blamed, whatever the month has now", async () => {
+    // Nothing in use now, and then the tried one itself in use for every month: both times the month had others in between.
+    for (const promoted of [false, true]) {
+      const f = await newFirm(w);
+      await settings(w, f.id, { canary_percent: 50 });
+      await past(w, f.one);
+      const old = await learn(w, f.one, "tolvane");
+      const one = await releaseToAll(w, f.id);
+      // So the next release doesn't hold it, and may be tried again.
+      await revokeLesson({ sql: w.sql }, f.one, { memoryId: old, by: f.rev });
+      await learn(w, f.one, "quillmere");
+      const two = await tried(w, f.id, one);
+      const { canary } = await sides(f.one, two, 1);
+      await rollBack(w.sql, f.id, { no: one, by: f.rev });
+      await startCanary(w.sql, f.id, { no: two, over: 0, by: f.rev });
+      if (promoted) await useNow(w, f.id, two);
+      expect(await reportCritical(w.sql, f.one, { month: canary[0]!, by: f.rev })).toBe("more than one");
+      expect(await releaseNow(w.sql, f.id)).toEqual(promoted ? { active: two, canary: null } : { active: 0, canary: two });
+      // The report is kept, and it doesn't count against the new trial.
+      expect(await w.q("SELECT 1 FROM release_critical WHERE firm_id = $1", [f.id])).toHaveLength(1);
+      if (!promoted) expect((await measure(w.sql, f.id, two)).canary.critical).toBe(0);
+    }
+  });
+  it("a second trial of the same release has another number, so a refusal of the first is never told with its counts", async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id, { canary_percent: 50 });
+    await past(w, f.one);
+    const old = await learn(w, f.one, "tolvane");
+    const one = await releaseToAll(w, f.id);
+    await revokeLesson({ sql: w.sql }, f.one, { memoryId: old, by: f.rev });
+    await learn(w, f.one, "quillmere");
+    const two = await tried(w, f.id, one);
+    const first = await firmReleases(w.sql, f.id);
+    await rollBack(w.sql, f.id, { no: one, by: f.rev });
+    await startCanary(w.sql, f.id, { no: two, over: 0, by: f.rev });
+    const second = await firmReleases(w.sql, f.id);
+    expect([first.canary, second.canary]).toEqual([two, two]);
+    expect(second.trial).toBeGreaterThan(first.trial!);
+  });
+  it("with nothing in use and nothing tried, an error in such a month is kept and there is nothing to take back", async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id, { canary_percent: 50 });
+    await past(w, f.one);
+    await learn(w, f.one, "tolvane");
+    const one = await releaseToAll(w, f.id);
+    await learn(w, f.one, "quillmere");
+    const two = await tried(w, f.id, one);
+    const { canary } = await sides(f.one, two, 1);
+    await rollBack(w.sql, f.id, { no: one, by: f.rev });
+    expect(await reportCritical(w.sql, f.one, { month: canary[0]!, by: f.rev })).toBe("not in use");
+    expect(await w.q("SELECT 1 FROM release_critical WHERE firm_id = $1", [f.id])).toHaveLength(1);
+  });
   it("with too few jobs on a side there is no verdict: nothing goes back and nothing can be promoted", async () => {
     const { f, no } = await trial({ corrected: true }, {}, 2);
     expect(await settleCanary(w.sql, f.id)).toBe("waiting");
@@ -486,8 +539,64 @@ describe("step 31's planted details", () => {
   });
 });
 
+describe("a release whose check is from an older privacy filter", () => {
+  /** The page's own two buttons, with a filter beside the Worker that also takes these words for a person's name. */
+  const page = (alsoName?: string, filter = true) => {
+    const fetch = async (_: string, init: { body: string }) => {
+      const { text } = JSON.parse(init.body) as { text: string };
+      const at = alsoName ? text.indexOf(alsoName) : -1;
+      return Response.json({ spans: [...standInSpans(text), ...(at < 0 ? [] : [{ label: "private_person", start: at, end: at + alsoName!.length }])].map((x) => ({ ...x, score: 1 })) });
+    };
+    return lessonsFor((filter ? { PRIVACY_FILTER: { fetch } } : {}) as never, w.sql, () => { throw new Error("nothing is spent"); });
+  };
+  const start = async (p: ReturnType<typeof page>, f: { id: string; rev: string }, no: number) => p.start(f.id, { no, over: 0, yes: await sign(w.sql, f.id, f.rev, { act: "try", no, over: 0 }) });
+  const giveAll = async (p: ReturnType<typeof page>, f: { id: string; rev: string }, no: number) => p.promote(f.id, { no, yes: await sign(w.sql, f.id, f.rev, { act: "promote", no }) });
+  const checked = async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id);
+    await past(w, f.one);
+    await learn(w, f.one, "tolvane");
+    return { f, no: await ready(w, f.id) };
+  };
+  it("it is not tried when today's filter finds a name in a lesson", async () => {
+    const { f, no } = await checked();
+    await expect(start(page("tolvane"), f, no)).rejects.toThrow(/RELEASE_NOT_CLEAN/);
+    expect(await w.q("SELECT kind FROM release_events WHERE firm_id = $1", [f.id])).toEqual([]);
+  });
+  it("it is not given to every job then either", async () => {
+    const { f, no } = await trial({});
+    await expect(giveAll(page("tolvane"), f, no)).rejects.toThrow(/RELEASE_NOT_CLEAN/);
+  });
+  it("when today's filter finds nothing, it is tried and given to every job as before", async () => {
+    const { f, no } = await checked();
+    await start(page(), f, no);
+    expect(await w.q("SELECT kind FROM release_events WHERE firm_id = $1", [f.id])).toEqual([{ kind: "canary" }]);
+    const done = await trial({});
+    await giveAll(page(), done.f, done.no);
+    expect(await w.q("SELECT kind FROM release_events WHERE firm_id = $1 ORDER BY n", [done.f.id])).toEqual([{ kind: "canary" }, { kind: "promote" }]);
+  });
+  it("with no filter to ask, nothing is tried or given to every job", async () => {
+    const { f, no } = await checked();
+    await expect(start(page(undefined, false), f, no)).rejects.toThrow(/RELEASE_NOT_CHECKED/);
+    const down = lessonsFor({ PRIVACY_FILTER: { fetch: async () => new Response("", { status: 500 }) } } as never, w.sql, () => { throw new Error("nothing is spent"); });
+    await expect(start(down, f, no)).rejects.toThrow(/RELEASE_NOT_CHECKED/);
+    await expect(giveAll(down, f, no)).rejects.toThrow(/RELEASE_NOT_CHECKED/);
+    expect(await w.q("SELECT kind FROM release_events WHERE firm_id = $1", [f.id])).toEqual([]);
+  });
+});
+
 describe("a release that passed and then fails on the same cases", () => {
   const leaky = cleaner(async () => []);
+  it("a check that finds something in a thousand lessons is kept, once, and stops the release", async () => {
+    const { f, no } = await trial({});
+    const wrote = () => w.sql.learning.tx("lesson_gate", f.one, (q) => q("INSERT INTO release_checks (firm_id, client_id, release_no, planted, hidden, lessons, unclean, set_version, cases, wrong, unproven, passed, unclean_lessons) SELECT firm_id, client_id, release_no, planted, hidden, 1000, 1000, set_version, cases, wrong, unproven, false, $1::uuid[] FROM release_checks WHERE passed ON CONFLICT DO NOTHING", [ids]));
+    const ids = Array.from({ length: 1000 }, () => crypto.randomUUID());
+    await wrote();
+    ids.reverse();
+    await wrote();
+    expect(await w.q("SELECT passed, cardinality(unclean_lessons) AS n FROM release_checks WHERE firm_id = $1 ORDER BY passed", [f.id])).toEqual([{ passed: false, n: 1000 }, { passed: true, n: 0 }]);
+    await expect(promote(w.sql, f.id, { no, by: f.rev })).rejects.toThrow(/RELEASE_NOT_CLEAN/);
+  });
   it("a privacy filter that lets a planted detail through stops the promotion, and a later pass doesn't undo that", async () => {
     const { f, no } = await trial({});
     expect(await checkRelease({ sql: w.sql, clean: testClean }, f.id, no)).toMatchObject({ passed: true });
@@ -549,6 +658,24 @@ describe("what the reviewer's page shows", () => {
     await checkRelease({ sql: w.sql, clean: testClean }, f.id, no);
     expect((await lessonLines(w.sql, f.one))[1]!.lesson).toBeNull();
   });
+  it("a check that found something and doesn't say in which lesson takes the words of every lesson in that release off the page", async () => {
+    const f = await newFirm(w);
+    await past(w, f.one);
+    await learn(w, f.one, "tolvane");
+    const no = await releaseToAll(w, f.id);
+    // As the version before wrote it: a count, and no list.
+    await w.q("INSERT INTO release_checks (firm_id, client_id, release_no, planted, hidden, lessons, unclean, hidden_why, set_version, cases, wrong, unproven, passed) VALUES ($1, 'client-1', $2, 6, 6, 1, 1, '{name: private_person}', 1, 99, 0, 0, false)", [f.id, no]);
+    const [l] = await lessonLines(w.sql, f.one);
+    // The judge's reason can repeat the word that was found, so it goes with the lesson.
+    expect(l).toMatchObject({ lesson: null, gate: { hidden: ["name: private_person"], judgeWhy: null } });
+    // A lesson that was not in that release keeps its words.
+    await learn(w, f.one, "quillmere");
+    expect((await lessonLines(w.sql, f.one)).map((x) => x.lesson === null)).toEqual([false, true]);
+    // Tried again later, and refused by the filter: its first pass doesn't keep the words there.
+    const k = (await lessonStates(w.sql, f.one)).find((x) => !x.releases.length);
+    await w.q("INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, set_version, cases, targets, targets_right, fixed, broken, proposer_model, result, hidden_why, try) VALUES ($1, 'client-1', $2::uuid, 1, 1, 1, 0, 0, '{}', 'p', 'rejected', '{name: private_person}', 2)", [f.id, k!.candidateId]);
+    expect((await lessonLines(w.sql, f.one)).map((x) => x.lesson === null)).toEqual([true, true]);
+  });
   it("a client's lessons with their months and test, the firm's releases, and nothing of another client or firm", async () => {
     const { f, no } = await trial({ corrected: true });
     const [l, ...more] = await lessonLines(w.sql, f.one);
@@ -558,7 +685,7 @@ describe("what the reviewer's page shows", () => {
     expect(await lessonLines(w.sql, f.two)).toEqual([]);
     expect(await firmReleases(w.sql, f.id)).toMatchObject({ active: 0, canary: no, canTry: true, compared: { canary: { jobs: 3, corrected: 3 }, current: { jobs: 3, corrected: 0 } }, all: [{ no, tried: true, rolledBack: false }] });
     const other = await newFirm(w);
-    expect(await firmReleases(w.sql, other.id)).toEqual({ active: 0, canary: null, compared: null, all: [], canTry: false });
+    expect(await firmReleases(w.sql, other.id)).toEqual({ active: 0, canary: null, trial: null, compared: null, all: [], canTry: false, needs: null });
   });
 });
 

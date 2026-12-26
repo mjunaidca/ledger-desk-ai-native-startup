@@ -8,6 +8,7 @@
 //   GET  /api/v1/clients                                  the clients this person is assigned to
 //   GET  /api/v1/clients/:clientId/month                  the month to open this client on (step 26)
 //   POST /api/v1/clients/:clientId/documents              gives one of the client's documents to the search (step 32)
+//   POST /api/v1/clients/:clientId/documents/upload-id    gives the uploadId to send that document with, and to send it again with
 //   GET  /api/v1/months/:clientId/:month                  where the month stands
 //   POST /api/v1/months/:clientId/:month/start            starts the month's Workflow (C+)
 //   GET  /api/v1/months/:clientId/:month/approval-links   the month's own link, as the page's address
@@ -17,25 +18,29 @@
 //   POST /api/v1/channels/confirm                         shows which number a code is for; with that number, links it to this person
 //   GET  /api/v1/channels                                 this person's own linked numbers (the end of each)
 //   POST /api/v1/channels/unlink                          removes one of this person's own numbers
+import type { Asked } from "../privacy/chat";
 import { NO_REAL_PAPERS, NOT_APPROVED } from "../auth/open-sign-up";
 import { approvalUrl } from "../approval/press-flow";
 import { billingPage, NOT_PAID } from "../billing/gate";
 import type { TouchOptions } from "../channels/link-touch";
+import { clientsWhere } from "../auth/clients-where";
 import { type Action, may } from "../auth/roles";
 import type { Resolved } from "../auth/tenant";
 import type { Caller } from "../dsor/types";
+import type { DoorStore } from "../dsor/store";
 import type { TouchedImports } from "../import/touched";
 import type { MonthBrief, MonthKey } from "../month/contract";
 import type { OpensOn } from "../month/opens-on";
 import type { StoppedMonth } from "../month/stopped-month";
 import type { CloseReply } from "../worker/contract";
-import { MOST_TEXT, type Received, type Upload } from "../search/upload";
+import { MOST_TEXT, newUploadId, type Received, type Upload } from "../search/upload";
 
 export interface ApiDeps {
   /** This Worker's own origin. A press with a cookie from anywhere else is refused. */
   origin: string;
   caller(headers: Headers): Promise<Resolved>;
-  assigned(firmId: string, userId: string, clientId: string): Promise<boolean>;
+  /** The person's role, given only when this client is theirs: one look at our records (DoorStore.memberFor). */
+  memberFor: DoorStore["memberFor"];
   /** The clients this person is assigned to in their own firm, read from the records each time. */
   myClients(firmId: string, userId: string): Promise<string[]>;
   /** Which month to open this client on: the one that waits for a person, if any (src/month/opens-on.ts). */
@@ -64,7 +69,7 @@ export interface ApiDeps {
   /** Links the phone or Telegram account that was sent this code to this person, who was shown its number (src/channels/links.ts). */
   confirmChannel(caller: Caller, channel: "whatsapp" | "telegram", code: string, number: string, touch: unknown): Promise<{ ok: true } | { ok: false; reason: string }>;
   /** The person's own conversation about one client's month (CloseWorker.askAsIn). */
-  chat(caller: Caller, desk: { clientId: string; month: string }, conversation: string, input: { text: string; requestId: string }): Promise<CloseReply>;
+  chat(caller: Caller, desk: { clientId: string; month: string }, conversation: string, input: Asked): Promise<CloseReply>;
   /** Step 26: bringing a client's month in as a package, and confirming it (src/import/touched.ts). Unset: no such route. */
   imports?: Pick<TouchedImports, "bringIn" | "show" | "confirm">;
   /** Step 32: takes one of the client's documents for the search (src/search/upload.ts). Unset: no such route. */
@@ -106,7 +111,11 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
   /** The person, and for a client's month: the role table and the assignment. */
   async function allowed(caller: Caller, action: Action, clientId?: string): Promise<Response | null> {
     if (!may(caller.roles, action)) return refuse(403, "Your role cannot do this.");
-    if (clientId !== undefined && !(await deps.assigned(caller.firmId, caller.userId, clientId))) return refuse(403, "You are not assigned to this client.");
+    if (clientId === undefined) return null;
+    // The role counts as it is read together with the client. The one the session brought was read earlier (Codex, 26 December 2026).
+    const member = await deps.memberFor(caller.firmId, caller.userId, clientId);
+    if (!member) return refuse(403, "You are not assigned to this client.");
+    if (!may(member.roles, action)) return refuse(403, "Your role cannot do this.");
     return null;
   }
 
@@ -137,6 +146,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         : method === "GET" && parts.length === 2 && parts[0] === "imports" && deps.imports ? "import_show"
         : method === "POST" && parts.length === 3 && parts[0] === "imports" && parts[2] === "confirm" && deps.imports ? "import_confirm"
         : method === "POST" && parts.length === 3 && parts[0] === "clients" && parts[2] === "documents" && deps.addDocument ? "add_document"
+        : method === "POST" && parts.length === 4 && parts[0] === "clients" && parts[2] === "documents" && parts[3] === "upload-id" && deps.addDocument ? "upload_id"
         : null;
       if (!route) return refuse(404, "No such route.");
       // A cookie travels with a press from any website; only our own pages may press.
@@ -159,9 +169,10 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
       if (route === "stopped") {
         const no = await allowed(caller, "get_job_status");
         if (no) return no;
-        const mine = await deps.myClients(caller.firmId, caller.userId);
+        const mine = (action: Action) => clientsWhere({ clientsOf: deps.myClients, memberFor: deps.memberFor }, caller, action);
         // The reason can hold amounts and people's words, so it goes to those who work on the month.
-        return json(200, { months: await deps.stopped(caller.firmId, mine, may(caller.roles, "answer_question")) });
+        const working = await mine("answer_question");
+        return json(200, { months: working.length ? await deps.stopped(caller.firmId, working, true) : await deps.stopped(caller.firmId, await mine("get_job_status"), false) });
       }
       if (route === "spending") {
         // The firm's own figure, for the people who run the firm (the same roles that change its settings).
@@ -250,12 +261,13 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         return r.ok ? json(200, { confirmed: true, fingerprint: r.value.fingerprint }) : doorSays(r);
       }
 
-      if (route === "add_document" && deps.addDocument) {
+      if ((route === "add_document" || route === "upload_id") && deps.addDocument) {
         const clientId = decoded(parts[1] ?? "");
         if (!ID.test(clientId)) return refuse(400, "Name a client.");
         const no = await allowed(caller, "add_document", clientId);
         if (no) return no;
         if (!(await deps.mayBring(caller.firmId))) return refuse(403, NO_REAL_PAPERS);
+        if (route === "upload_id") return json(200, { uploadId: newUploadId(new Date()) });
         // JSON writes some characters longer than they are.
         const body = await bodyOf(request, MOST_TEXT * 2);
         if (body instanceof Response) return body;
@@ -276,7 +288,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         const no = await allowed(caller, "month_status", clientId);
         if (no) return no;
         // The conversation is named after the session's firm and person and the client's month: nobody can reach another's by its ID.
-        return json(200, await deps.chat(caller, { clientId, month }, `chat:${caller.firmId}:${caller.userId}:${clientId}:${month}:${conversationId}`, { text, requestId }));
+        return json(200, await deps.chat(caller, { clientId, month }, `chat:${caller.firmId}:${caller.userId}:${clientId}:${month}:${conversationId}`, { text, requestId, typed: text }));
       }
 
       // A client's month.

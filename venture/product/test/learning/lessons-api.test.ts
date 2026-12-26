@@ -2,15 +2,19 @@
 import { describe, expect, it } from "vitest";
 import { lessonPurpose, lessonsApi } from "../../src/api/lessons";
 import type { FirmRole } from "../../src/auth/roles";
+import type { FirmReleases } from "../../src/learning/page";
+import type { Side } from "../../src/learning/releases";
 
 const ORIGIN = "https://ledger.test";
 const ID = "00000000-0000-4000-8000-000000000001";
 const OTHER = "00000000-0000-4000-8000-000000000002";
-function page(o: { roles?: FirmRole[]; keys?: string[]; kind?: string; fails?: string; mask?: (t: string) => string | null } = {}) {
+function page(o: { roles?: FirmRole[]; keys?: string[]; kind?: string; fails?: string; now?: Partial<FirmReleases>; /** What another person does while the database is refusing. */ meanwhile?: Partial<FirmReleases>; mask?: (t: string) => string | null } = {}) {
   const did: unknown[] = [];
   const signed: unknown[] = [];
   const asked = new Map<string, readonly string[] | undefined>();
+  let now = o.now;
   const note = (what: string) => async (...a: unknown[]) => {
+    if (o.meanwhile) now = { ...now, ...o.meanwhile };
     if (o.fails) throw new Error(o.fails);
     did.push([what, ...a]);
     return "done";
@@ -26,7 +30,7 @@ function page(o: { roles?: FirmRole[]; keys?: string[]; kind?: string; fails?: s
     signOff: async (_h, { act, ...x }) => (signed.push([act, x]), `yes-${signed.length}`),
     mask: async (t) => (o.mask ?? ((x) => x))(t), addCase: note("case"),
     lessons: async (b) => { did.push(["read", b.clientId]); return []; },
-    releases: async () => ({ active: 0, canary: null, compared: null, all: [], canTry: false }),
+    releases: async () => ({ active: 0, canary: null, trial: null, compared: null, all: [], canTry: false, needs: null, ...now }),
     approve: note("approve"), revoke: note("revoke"), start: note("try"), promote: note("promote"), back: note("back"), critical: note("critical"),
     release: async (f, yes) => { did.push(["release", f, yes]); return { no: 1, passed: true, hidden: [] }; },
   });
@@ -127,6 +131,36 @@ describe("who and what it reaches", () => {
   it("the database's refusal is said in plain words, and a fault is not called a refusal", async () => {
     expect((await page({ fails: "RELEASE_CHANGED: the release in use changed" }).post("back", { no: 1 })).body.error).toMatch(/Reload it and look again/);
     await expect(page({ fails: "connection lost" }).post("back", { no: 1 })).rejects.toThrow("connection lost");
+  });
+});
+
+describe("why a release can't be used for every month yet", () => {
+  const side = (over: Partial<Side> = {}): Side => ({ jobs: 6, corrected: 0, critical: 0, withMinutes: 6, minutes: 10, cost: 0.04, ...over });
+  // The founder's own press on staging, 25 December 2026: 0 finished months, and the page gave three possible reasons.
+  it.each([
+    ["no month finished yet", "waiting", side({ jobs: 0, withMinutes: 0 }), side({ jobs: 0, withMinutes: 0 }), 1, "Too early: release 1 has 0 ended months, and 1 is needed. Nothing was changed."],
+    ["nothing to compare with", "waiting", side(), side({ jobs: 1, withMinutes: 1 }), 6, "Too early: the others have 1 ended month to compare with, and 6 are needed. Nothing was changed."],
+    ["minutes not known here", "waiting", side({ withMinutes: 4 }), side(), 6, "Too early: release 1 has 4 ended months whose review minutes are known, and 6 are needed. Nothing was changed."],
+    ["minutes not known there", "waiting", side(), side({ withMinutes: 5 }), 6, "Too early: the others have 5 ended months whose review minutes are known, and 6 are needed. Nothing was changed."],
+    ["worse, also where minutes are missing", "worse", side({ corrected: 6, withMinutes: 0 }), side(), 6, "Release 1 did worse than the others: more corrected months, longer reviews or a higher cost. The numbers are below. Nothing was changed."],
+    ["a critical error, also in a trial with too few months", "worse", side({ jobs: 1, critical: 1 }), side(), 6, "A critical error was reported in a month of release 1. Nothing was changed."],
+  ])("%s", async (_what, verdict, canary, current, needs, say) => {
+    const p = page({ fails: `RELEASE_NOT_PROVEN: the canary's verdict is "${verdict}"`, now: { canary: 1, trial: 3, compared: { canary, current }, needs } });
+    await p.post("touch", { act: "promote", no: 1 });
+    const r = await p.post("promote", { no: 1, touch: TOUCH });
+    expect(r).toEqual({ status: 409, body: { error: say } });
+  });
+  it("another trial that began meanwhile is not described as the one that was refused", async () => {
+    const p = page({ fails: 'RELEASE_NOT_PROVEN: the canary\'s verdict is "worse"', now: { canary: 2, compared: { canary: side({ critical: 1 }), current: side() }, needs: 6 } });
+    await p.post("touch", { act: "promote", no: 1 });
+    expect(await p.post("promote", { no: 1, touch: TOUCH })).toEqual({ status: 409, body: { error: "Release 1 is not the one being tried any more. Load the page again. Nothing was changed." } });
+  });
+  // Codex's final look, 26 December 2026, follow-ups 6.
+  it("a second trial of the same release that began meanwhile is not described as the one that was refused", async () => {
+    const compared = { canary: side({ critical: 1 }), current: side() };
+    const p = page({ fails: 'RELEASE_NOT_PROVEN: the canary\'s verdict is "worse"', now: { canary: 1, trial: 3, compared, needs: 6 }, meanwhile: { trial: 5, compared: { canary: side({ jobs: 0 }), current: side() } } });
+    await p.post("touch", { act: "promote", no: 1 });
+    expect(await p.post("promote", { no: 1, touch: TOUCH })).toEqual({ status: 409, body: { error: "The trial of release 1 changed while you asked. Load the page again. Nothing was changed." } });
   });
 });
 

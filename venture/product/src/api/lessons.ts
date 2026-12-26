@@ -60,6 +60,8 @@ const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 const SAYS: Record<string, string> = {
   LESSON_NOT_ALLOWED: "Only a reviewer who works on this client can do this. Nothing was changed.",
   LESSON_NOT_PASSED: "This lesson has not passed its test. Nothing was approved.",
+  LESSON_UNCLEAN: "Our privacy check now finds something in this lesson that it would hide. Nothing was approved.",
+  LESSON_NOT_CHECKED: "We could not check this lesson for personal details just now. Nothing was approved. Try again later.",
   LESSON_REVOKED: "This lesson was taken back, so it can't be approved again.",
   LESSON_EVIDENCE: "A reviewer's newer answer shows the opposite. Nothing was approved.",
   LESSON_STALE: "The test cases or the lessons in use changed while you approved. Nothing was approved. Try again.",
@@ -75,10 +77,29 @@ const SAYS: Record<string, string> = {
   RELEASE_IN_USE: "This release is in use already.",
   RELEASE_NO_SETTINGS: "Ledger Desk has not set your firm's share of jobs and stop rules yet, so no release can be tried.",
   RELEASE_ROLLED_BACK: "This release, or a lesson in it, was taken back before. It can't be tried again.",
+  RELEASE_NOT_CHECKED: "We could not check this release for personal details just now. Nothing was changed. Try again later.",
   RELEASE_NOT_CLEAN: "This release has not passed its check on today's test cases. It is checked again every night. Nothing was changed.",
   RELEASE_NOT_TRIED: "Only the release being tried can be given to every job. Nothing was changed.",
-  RELEASE_NOT_PROVEN: "The trial has too few finished months, or too few whose review minutes are known, or the release did worse. Nothing was changed.",
 };
+
+/** `trial`: the one that was going on just before the promotion was asked for. The one reason that holds, from the same measures the page shows. The database refused release `asked` already; this only says why. */
+export function whyNotProven(r: Pick<FirmReleases, "canary" | "trial" | "compared" | "needs">, asked: number, worse: boolean, trial: number | null): string {
+  const end = "Nothing was changed.";
+  // Someone took it back or began another trial between the refusal and this reading, so these are not its numbers.
+  if (r.canary !== asked) return `Release ${asked} is not the one being tried any more. Load the page again. ${end}`;
+  // The same release, taken back and tried again since the press began: its new trial's numbers are not the refused one's either.
+  if (r.trial !== trial) return `The trial of release ${asked} changed while you asked. Load the page again. ${end}`;
+  if (!r.compared || r.needs === null) return `The trial has not shown yet that this release does no worse. ${end}`;
+  const { canary: a, current: b } = r.compared;
+  if (worse) return a.critical > 0 ? `A critical error was reported in a month of release ${r.canary}. ${end}` : `Release ${r.canary} did worse than the others: more corrected months, longer reviews or a higher cost. The numbers are below. ${end}`;
+  const short = (side: string, have: number, what: string) => `Too early: ${side} ${have} ended month${have === 1 ? "" : "s"}${what}, and ${r.needs} ${r.needs === 1 ? "is" : "are"} needed. ${end}`;
+  if (a.jobs < r.needs) return short(`release ${r.canary} has`, a.jobs, "");
+  if (b.jobs < r.needs) return short("the others have", b.jobs, " to compare with");
+  if (a.withMinutes < r.needs) return short(`release ${r.canary} has`, a.withMinutes, " whose review minutes are known");
+  if (b.withMinutes < r.needs) return short("the others have", b.withMinutes, " whose review minutes are known");
+  // The numbers changed between the refusal and this reading.
+  return `The trial has not shown yet that this release does no worse. Load the page again. ${end}`;
+}
 
 export function lessonsApi(d: LessonsApiDeps): { handle(request: Request): Promise<Response | null> } {
   return {
@@ -115,6 +136,7 @@ export function lessonsApi(d: LessonsApiDeps): { handle(request: Request): Promi
         : asked === "promote" && count(no, 1) ? { act: "promote", no: no as number }
         : null;
 
+      let trial: number | null = null;
       try {
         if (act === "touch" || act === "approve" || act === "try" || act === "promote") {
           if (!a) return refuse(404, "There is no such lesson or release for you. Nothing was changed.");
@@ -129,7 +151,10 @@ export function lessonsApi(d: LessonsApiDeps): { handle(request: Request): Promi
           const said = { yes: await yes(a, String((touch as { id?: unknown } | null)?.id)) };
           if (a.act === "approve") await d.approve({ firmId, clientId: a.clientId }, { candidateId: a.candidateId, ...said });
           else if (a.act === "try") await d.start(firmId, { no: a.no, over: a.over, ...said });
-          else await d.promote(firmId, { no: a.no, ...said });
+          else {
+            trial = (await d.releases(firmId)).trial;
+            await d.promote(firmId, { no: a.no, ...said });
+          }
           return json(200, { done: true });
         }
         if (act === "release") return json(200, await d.release(firmId, await yes({ act: "make" })));
@@ -154,7 +179,8 @@ export function lessonsApi(d: LessonsApiDeps): { handle(request: Request): Promi
         const said = await d.critical({ firmId, clientId }, { month, yes: await yes({ act: "critical", clientId, month }) });
         return said === "unknown job" ? refuse(404, "No lesson could reach that month. Nothing was changed.") : json(200, { said });
       } catch (e) {
-        const say = SAYS[/\b((?:LESSON|RELEASE|CASE|SIGNOFF)_[A-Z_]+)\b/.exec((e as Error).message)?.[1] ?? ""];
+        const code = /\b((?:LESSON|RELEASE|CASE|SIGNOFF)_[A-Z_]+)\b/.exec((e as Error).message)?.[1] ?? "";
+        const say = code === "RELEASE_NOT_PROVEN" ? whyNotProven(await d.releases(firmId), no as number, /"worse"/.test((e as Error).message), trial) : SAYS[code];
         if (!say) throw e;
         return refuse(409, say);
       }

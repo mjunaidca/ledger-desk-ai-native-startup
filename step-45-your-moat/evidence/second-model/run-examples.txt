@@ -1,0 +1,76 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./test/edge-cases/rule-search" without a file extension (vitest.live.config.ts:5:27). Add the file extension
+  - import "./test/privacy/kit" without a file extension (vitest.live.config.ts:6:30). Add the file extension
+  - import "../../src/search/knowledge" without a file extension (test/edge-cases/rule-search.ts:6:49). Add the file extension
+  - import "../../src/privacy/clean" without a file extension (test/privacy/kit.ts:2:37). Add the file extension
+  - import "./hash" without a file extension (src/search/knowledge.ts:4:27). Add the file extension
+  - import "./calm" without a file extension (src/privacy/clean.ts:3:22). Add the file extension
+  - import "./embed" without a file extension (src/search/knowledge.ts:5:43). Add the file extension
+  - import "./split" without a file extension (src/search/knowledge.ts:6:23). Add the file extension
+  - import "./filter" without a file extension (src/privacy/clean.ts:4:40). Add the file extension
+  - import "./mask" without a file extension (src/privacy/clean.ts:5:45). Add the file extension
+  - import "./names" without a file extension (src/privacy/clean.ts:6:48). Add the file extension
+  - import "./places" without a file extension (src/privacy/clean.ts:7:55). Add the file extension
+  - import "./rules" without a file extension (src/privacy/clean.ts:8:57). Add the file extension
+  - import "./names" without a file extension (src/privacy/places.ts:4:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /private/tmp/claude-501/s/446295508732/scratchpad/glm/venture/product
+
+ ✓ test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > knows who it asks 2ms
+⎔ Establishing remote connection...
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-001
+{"event":"chat_turn","firm":"firm-a","ms":35079,"outcome":"done","correlation":"4ff6a1be-7a21-4427-852a-57337bc92ffc"}
+{"event":"span","correlation":"4ff6a1be-7a21-4427-852a-57337bc92ffc","trace_id":"4ff6a1be7a214427852a57337bc92ffc","span_id":"58f40624e0492ae5","part":"worker","name":"chat_turn","start_ms":1798208675238,"end_ms":1798208710319,"status":"ok","attributes":{"firm":"firm-a","outcome":"done"}}
+
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-001
+LIVEEDGESAID {"id":"example-001","reply":"What are the amount and date printed on the fuel receipt (and the gas station's name)? A photo of the receipt would also work.\nWhat I read: A PDF the sender named document.pdf, said to be fuel for the van paid on the company card. The file's image did not come through to me, so I cannot read its amount, date or station, and no fuel is booked in 2026-11 yet.\nMy suggestion: It should book under rule C5.1 as Dr 62100 Vehicle fuel / Cr 21100 Business credit card, dated the receipt's date; I only need the amount and date to draft it.\nNothing was drafted."}
+
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-001
+LIVEEDGETOOLS {"id":"example-001","used":[{"tool":"open_document","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"propose_entries","refused":[]}]}
+
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-001
+LIVEEDGE {"id":"example-001","outcome":"asked, should have recorded","got":{"caseId":"example-001","caseFingerprint":"b4ddc95bcae67fda","drafts":[],"question":"What are the amount and date printed on the fuel receipt (and the gas station's name)? A photo of the receipt would also work.\nWhat I read: A PDF the sender named document.pdf, said to be fuel for the van paid on the company card. The file's image did not come through to me, so I cannot read its amount, date or station, and no fuel is booked in 2026-11 yet.\nMy suggestion: It should book under rule C5.1 as Dr 62100 Vehicle fuel / Cr 21100 Business credit card, dated the receipt's date; I only need the amount and date to draft it.\nNothing was drafted."}}
+
+ ✓ test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-001 35188ms
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-002
+{"event":"chat_turn","firm":"firm-a","ms":31112,"outcome":"done","correlation":"3301d6a2-25b0-4552-90b0-0234494adca2"}
+{"event":"span","correlation":"3301d6a2-25b0-4552-90b0-0234494adca2","trace_id":"3301d6a225b0455290b00234494adca2","span_id":"c12970b9977343e5","part":"worker","name":"chat_turn","start_ms":1798208710342,"end_ms":1798208741454,"status":"ok","attributes":{"firm":"firm-a","outcome":"done"}}
+
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-002
+LIVEEDGESAID {"id":"example-002","reply":"What does the receipt show - the shop, the date, the total, and what was bought?\nWhat I read: A PDF named document.pdf, sent with the words 'found this one in the truck'. The page is an image scan I cannot read: no shop, date, amount or items are visible to me.\nMy suggestion: A receipt found in a truck is most often fuel (booked under C5.1, 62100) or materials for a job or for stock (C2.1/C2.2). If you type out what it says, I'll book it under the rule that fits.\nNothing was drafted."}
+
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-002
+LIVEEDGETOOLS {"id":"example-002","used":[{"tool":"open_document","refused":[]},{"tool":"propose_entries","refused":[]}]}
+
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-002
+LIVEEDGE {"id":"example-002","outcome":"asked the wrong thing","got":{"caseId":"example-002","caseFingerprint":"7c308d3cb3c68958","drafts":[],"question":"What does the receipt show - the shop, the date, the total, and what was bought?\nWhat I read: A PDF named document.pdf, sent with the words 'found this one in the truck'. The page is an image scan I cannot read: no shop, date, amount or items are visible to me.\nMy suggestion: A receipt found in a truck is most often fuel (booked under C5.1, 62100) or materials for a job or for stock (C2.1/C2.2). If you type out what it says, I'll book it under the rule that fits.\nNothing was drafted."}}
+
+ ✓ test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-002 31138ms
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-003
+{"event":"chat_turn","firm":"firm-a","ms":17459,"outcome":"done","correlation":"af0b7c8b-e602-4324-be2a-0a21b4a19475"}
+{"event":"span","correlation":"af0b7c8b-e602-4324-be2a-0a21b4a19475","trace_id":"af0b7c8be6024324be2a0a21b4a19475","span_id":"0b56b3fa5f930320","part":"worker","name":"chat_turn","start_ms":1798208741487,"end_ms":1798208758946,"status":"ok","attributes":{"firm":"firm-a","outcome":"done"}}
+
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-003
+LIVEEDGESAID {"id":"example-003","reply":"What does the PDF show? Please give: the vendor or sender, the date, the total amount, what it is for (items or service, and any job number), and how it was paid or billed.\nWhat I read: A PDF named document.pdf arrived via telegram; its pages could not be displayed to me, so no shop, date, amount or item on it is readable.\nMy suggestion: A person needs to read the PDF's key lines out; if the file was sent by mistake or is blank, say so and nothing will be recorded.\nNothing was drafted."}
+
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-003
+LIVEEDGETOOLS {"id":"example-003","used":[{"tool":"open_document","refused":[]},{"tool":"propose_entries","refused":[]}]}
+
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-003
+LIVEEDGE {"id":"example-003","outcome":"asked the wrong thing","got":{"caseId":"example-003","caseFingerprint":"3f5f816ab5c82b2a","drafts":[],"question":"What does the PDF show? Please give: the vendor or sender, the date, the total amount, what it is for (items or service, and any job number), and how it was paid or billed.\nWhat I read: A PDF named document.pdf arrived via telegram; its pages could not be displayed to me, so no shop, date, amount or item on it is readable.\nMy suggestion: A person needs to read the PDF's key lines out; if the file was sent by mistake or is blank, say so and nothing will be recorded.\nNothing was drafted."}}
+
+ ✓ test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3 > example-003 17483ms
+stdout | test/live/edge-cases.live.ts > 3 made-up examples, worker on @cf/zai-org/glm-5.3
+LIVEEDGESPEND {"requests":10,"usd":0.106565,"bytesSent":476718,"largestRequestBytes":68516,"mostOneRequestCouldCostUsd":0.2367224,"tokens":{"input":25823,"cacheRead":95360,"output":10368}}
+LIVEEDGEEXAMPLE {"subject":"worker","model":"@cf/zai-org/glm-5.3","qualified":false,"ranOn":"2026-12-25","knowledge":"sha256:4ed64f6bd034c9797716d8a9ca83bd11b2ea2492758720af36859f6b82f00d4a","usd":"0.1066","couldNot":[],"answers":[{"caseId":"example-001","caseFingerprint":"b4ddc95bcae67fda","drafts":[],"question":"What are the amount and date printed on the fuel receipt (and the gas station's name)? A photo of the receipt would also work.\nWhat I read: A PDF the sender named document.pdf, said to be fuel for the van paid on the company card. The file's image did not come through to me, so I cannot read its amount, date or station, and no fuel is booked in 2026-11 yet.\nMy suggestion: It should book under rule C5.1 as Dr 62100 Vehicle fuel / Cr 21100 Business credit card, dated the receipt's date; I only need the amount and date to draft it.\nNothing was drafted."},{"caseId":"example-002","caseFingerprint":"7c308d3cb3c68958","drafts":[],"question":"What does the receipt show - the shop, the date, the total, and what was bought?\nWhat I read: A PDF named document.pdf, sent with the words 'found this one in the truck'. The page is an image scan I cannot read: no shop, date, amount or items are visible to me.\nMy suggestion: A receipt found in a truck is most often fuel (booked under C5.1, 62100) or materials for a job or for stock (C2.1/C2.2). If you type out what it says, I'll book it under the rule that fits.\nNothing was drafted."},{"caseId":"example-003","caseFingerprint":"3f5f816ab5c82b2a","drafts":[],"question":"What does the PDF show? Please give: the vendor or sender, the date, the total amount, what it is for (items or service, and any job number), and how it was paid or billed.\nWhat I read: A PDF named document.pdf arrived via telegram; its pages could not be displayed to me, so no shop, date, amount or item on it is readable.\nMy suggestion: A person needs to read the PDF's key lines out; if the file was sent by mistake or is blank, say so and nothing will be recorded.\nNothing was drafted."}]}
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:24:26
+   Duration  92.63s (transform 3.93s, setup 0ms, import 7.86s, tests 83.83s, environment 0ms)
+
+close timed out after 10000ms
+Tests closed successfully but something prevents Vite server from exiting
+You can try to identify the cause by enabling "hanging-process" reporter. See https://vitest.dev/guide/reporters.html#hanging-process-reporter

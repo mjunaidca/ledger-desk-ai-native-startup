@@ -10,6 +10,7 @@ import { workflowIdFor } from "./ids";
 import { deliverWaitingIn, nudgeOutbox } from "./outbox";
 import { deliverHooksIn, deliverReadyIn } from "../mcp/deliver-in";
 import { startMonthIn } from "./start";
+import { errorKind } from "../privacy/clean";
 import { logJob, monthJobId } from "../usage/usage";
 
 export const EVENT_PATH = "/events/export-arrived";
@@ -122,21 +123,13 @@ export async function consumeMonthEvents(batch: MessageBatch<unknown>, env: Env)
       // Step 25: a message about one month carries that month's job ID; a firm's outbox or check is not one job.
       // Step 28 (A3): the line names the kind of error, so a month that keeps failing can be diagnosed. Only the
       // error's name and code are logged: its message can quote a customer's row (PostgreSQL's do).
-      const say = `A month event could not be handled yet (${causeOf(e)}). It will be tried again.`;
+      const say = `A month event could not be handled yet (${errorKind(e)}). It will be tried again.`;
       const about = read.data.kind === "export-arrived" ? read.data.event : read.data.kind === "outbox-waiting" || read.data.kind === "check-months" ? null : read.data;
       if (about) logJob(await monthJobId({ firmId: about.firmId, clientId: about.clientId, month: about.month }), { event: "month_event_retry", firm: about.firmId, say }, "warn");
       else console.warn(say);
       message.retry({ delaySeconds: RETRY_SECONDS });
     }
   }
-}
-
-/** The error's name and code for a log line, such as `NeonDbError 23505`. Never its message. A name or code that is
- *  not one plain word is left out, so nothing from a customer's data can ride along. */
-function causeOf(e: unknown): string {
-  const err = e as { name?: unknown; code?: unknown } | null | undefined;
-  const plain = (v: unknown) => (typeof v === "string" && /^[A-Za-z][A-Za-z0-9_.]{0,59}$|^[0-9A-Z]{5}$/.test(v) ? v : null);
-  return [plain(err?.name) ?? "Error", plain(err?.code)].filter(Boolean).join(" ");
 }
 
 async function arrived(event: ExportArrived, env: Env): Promise<void> {

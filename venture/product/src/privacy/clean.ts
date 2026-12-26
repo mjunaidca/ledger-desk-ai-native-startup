@@ -3,12 +3,14 @@
 import { calm } from "./calm";
 import { type Detect, MAX_CHARS } from "./filter";
 import { type Label, mask, type Span } from "./mask";
-import { fixedFormats, keepsAmounts } from "./rules";
+import { birthDates, payees, wholeNames } from "./names";
+import { codes, keepsReferences, streets, tail, withoutCode } from "./places";
+import { cutsAmounts, fixedFormats, keepsAmounts } from "./rules";
 
 /**
  * typed: words a person typed or said, and text receipts, on their way to Claude. Names and dates stay; phone numbers,
- *   emails and account numbers are found by the rules, addresses and passwords by the filter.
- * names_too: feedback and the search index. Names are hidden as well, and a text with words in capitals is read twice.
+ *   emails and account numbers are found by the rules, addresses and passwords by the rules and the filter.
+ * names_too: feedback and the search index. Names and dates of birth are hidden as well, and a text with words in capitals is read twice.
  * question: a search question (step 32). Names stay; phones, emails and account numbers the filter sees are hidden as well as
  *   those the rules find, because no figure is read from a question.
  */
@@ -29,6 +31,20 @@ export const UNCHECKED: ReadonlySet<string> = new Set([FILTER_DOWN, TOO_LONG]);
 /** Four or five digits alone are a code from the client's chart (51000), as in rules.ts. */
 const chartCode = (text: string, s: Span) => s.label === "account_number" && /^\s*\d{4,5}\s*$/.test(text.slice(s.start, s.end));
 
+/** Every piece to hide: what the rules find, and what the filter saw, finished by the rules where it saw half. Pure, so the measurement scores exactly this. */
+export function toHide(use: Use, given: string, spans: readonly Span[]): Span[] {
+  // A PDF's hard and wide spaces are read as plain ones. One for one, so every place in the text stays the same.
+  const text = given.replace(/[^\S\r\n\t ]/g, " ");
+  const seen = spans.filter((s) => FROM_FILTER[use].has(s.label) && !(use === "question" && chartCode(text, s)));
+  const kept = keepsReferences(text, seen.filter((s) => s.label !== "private_person"));
+  // An "account" with no digit in it is a name or a shop: where names are hidden it is read as one.
+  const wordy = (s: Span) => use === "names_too" && s.label === "account_number" && !/\d/.test(text.slice(s.start, s.end));
+  const others = kept.filter((s) => !wordy(s)).map((s) => (s.label === "private_address" ? { ...s, end: Math.max(s.end, withoutCode(text, s.start, s.end + tail(text, s.end))) } : s));
+  const names = use === "names_too" ? [...wholeNames(text, cutsAmounts(text, [...seen, ...kept.filter(wordy).map((s) => ({ ...s, label: "private_person" as const }))])), ...payees(text, seen), ...birthDates(text)] : [];
+  // Whoever marked it, an amount inside a mark stays in the text, unless the mark is a password.
+  return [...fixedFormats(text), ...codes(text), ...cutsAmounts(text, [...streets(text), ...names, ...keepsAmounts(text, others)])];
+}
+
 export function cleaner(detect: Detect): Clean {
   return async (use, text) => {
     if (!text.trim()) return { ok: true, text };
@@ -37,8 +53,7 @@ export function cleaner(detect: Detect): Clean {
       const spans: Span[] = await detect(text);
       const again = use === "names_too" ? calm(text) : null;
       if (again) spans.push(...(await detect(again)));
-      const seen = spans.filter((s) => FROM_FILTER[use].has(s.label) && !(use === "question" && chartCode(text, s)));
-      return { ok: true, text: mask(text, [...fixedFormats(text), ...keepsAmounts(text, seen)]) };
+      return { ok: true, text: mask(text, toHide(use, text, spans)) };
     } catch {
       // The founder's choice: refused, with the reason. The error itself is dropped, because it could hold the words.
       return { ok: false, say: FILTER_DOWN };
@@ -73,12 +88,25 @@ export async function maskDocument(clean: Clean, text: string): Promise<string> 
   return out;
 }
 
-/** What went wrong, for our log: the error's kind and code, never its message, which could hold a person's words. */
+/** The kinds of error we know, by the names and codes that JavaScript, Cloudflare, Neon, PostgreSQL and our own code give them. */
+const NAMES = new Set(["Error", "TypeError", "RangeError", "SyntaxError", "ReferenceError", "AggregateError", "AbortError", "TimeoutError", "NetworkError", "DataCloneError",
+  "error", "DatabaseError", "NeonDbError", "ZodError", "APIError", "WorkflowTimeoutError", "InferenceUpstreamError",
+  "AdapterError", "StoreUnavailable", "StripeRefused", "NotDelivered", "NotMarkedSent"]);
+const CODES = new Set(["ECONNREFUSED", "ECONNRESET", "ENOTFOUND", "EAI_AGAIN", "ETIMEDOUT", "EPIPE",
+  "08000", "08003", "08006", "22001", "22003", "22007", "22008", "22023", "22P02", "23502", "23503", "23505", "23514", "23P01", "25006", "25P02", "25P03", "28000", "28P01",
+  "40001", "40P01", "42501", "42601", "42703", "42804", "42883", "42P01", "42P10", "53100", "53200", "53300", "53400", "54000", "55000", "55P03", "57014", "57P01", "57P02", "57P03", "57P05",
+  "58000", "58030", "P0001", "P0002", "XX000",
+  "ACCESS_REVOKED", "TIMEOUT", "READ_ONLY", "UNBALANCED", "IMMUTABLE", "PERIOD_CLOSED", "MAPPING_MISMATCH", "WRONG_EXPORT", "NOT_CONNECTED", "SAME_COST", "NOT_FOUND"]);
+
+/** What went wrong, for our log: the error's kind and code, never its message, which could hold a person's words. A name or code
+ *  that is not on our lists could hold one too, so the log says only that it is not. An outer error may carry the inner one's name as its code. */
 export function errorKind(e: unknown): string {
   const { name, code } = (e ?? {}) as { name?: unknown; code?: unknown };
-  const plain = (v: unknown) => (typeof v === "string" && /^[A-Za-z0-9_]{1,40}$/.test(v) ? v : "");
-  return [plain(name) || "Error", plain(code)].filter(Boolean).join(" ");
+  const kind = typeof name !== "string" || !name ? "Error" : NAMES.has(name) ? name : "unlisted error";
+  if (typeof code !== "string" || !code) return kind;
+  return CODES.has(code) || NAMES.has(code) ? `${kind} ${code}` : `${kind}, unlisted code`;
 }
 
 // Assumed by Claude:
 // - The label the filter gives a date or a web address is ignored in both uses: the books need dates, and a web address in a message is nearly always a shop's.
+// - A log line that says "unlisted" is worth less when we look for a fault, and is the price of never logging a word we don't know.

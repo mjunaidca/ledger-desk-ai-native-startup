@@ -30,7 +30,7 @@ export function parse(line: string, n: number): Text {
   if (!rest.length || /[{}]/.test(out.text)) throw new Error(`Line ${n}: cannot be read`);
   return out;
 }
-export const texts = (file: "texts.txt" | "texts-new.txt" = "texts.txt"): Text[] =>
+export const texts = (file: "texts.txt" | "texts-new.txt" | "texts-unseen.txt" | "texts-random.txt" | "texts-fresh.txt" | "texts-review.txt" = "texts.txt"): Text[] =>
   readFileSync(fileURLToPath(new URL(`./${file}`, import.meta.url).href), "utf8").split("\n").flatMap((l, i) => (l && !l.startsWith("#") ? [parse(l, i + 1)] : []));
 
 // Assumed by Claude:

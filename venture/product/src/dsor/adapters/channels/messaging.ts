@@ -134,7 +134,7 @@ export function telegramMedia(c: TelegramConfig) {
 }
 
 /** Keeps a file under its key once. The key holds the file's fingerprint, so a second put would be the same file. */
-export function r2Keep(bucket: R2Bucket) {
+export function r2Keep(bucket: Pick<R2Bucket, "head" | "put">) {
   return async (key: string, bytes: Uint8Array, mimeType: string): Promise<void> => {
     if (await bucket.head(key)) return;
     await bucket.put(key, bytes, { httpMetadata: { contentType: mimeType } });

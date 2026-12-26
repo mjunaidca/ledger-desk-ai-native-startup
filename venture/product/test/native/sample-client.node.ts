@@ -12,6 +12,7 @@ import { nativeLedgerAdapter } from "../../src/dsor/adapters";
 import type { LedgerSql } from "../../src/dsor/adapters/native-postgres";
 import { createDoor } from "../../src/dsor/door";
 import { postgresStore } from "../../src/dsor/records/postgres-store";
+import { correctEntry } from "../../src/draft/correct";
 import { findMisfiled, proposeReclassification } from "../../src/prepare/reclassify";
 import { admittedRules } from "../../src/rules/admitted";
 
@@ -227,6 +228,47 @@ describe("the second sample's month, from the question to the posted move", () =
     expect(await findMisfiled({ door, store }, ai, scope)).toEqual({ lines: [], questions: [] });
     const [held] = await d.ownerPool.query("SELECT coalesce(sum(amount), 0)::text AS total FROM ledger_lines WHERE firm_id = $1 AND client_id = $2 AND account = '14900'", [FIRM, SAMPLE_WORK_CLIENT_ID]).then((x: { rows: Array<Record<string, unknown>> }) => x.rows);
     expect(held?.total).toBe("0.00");
+  });
+});
+
+// Step 45: the staging story of 25 December 2026, on a real Postgres. The charge went to fuel on the wrong receipt, and the
+// preparer says in the chat what it really was.
+describe("the second sample's month, a posted move put right on the preparer's word, with the setting on", () => {
+  it("our code finds the wrong receipt, the reviewer approves, it posts once, and an account the client lacks is refused", async () => {
+    const { d } = await twoFirms();
+    await addSampleClient(d.records, FIRM, "u-owner", DEC, "second");
+    const store = postgresStore(d.records);
+    const rules = admittedRules();
+    const door = createDoor({ store, adapterFor: () => nativeLedgerAdapter(d.sql as LedgerSql), rules, linkSecret: "test-only-link-secret-0123456789abcdef", now: () => DEC, corrections: true });
+    const ai = { userId: "ai-mock_sample_2", firmId: FIRM, roles: ["preparer" as const], kind: "ai" as const };
+    const reviewer = { userId: "u-rev", firmId: FIRM, roles: ["reviewer" as const], kind: "human" as const };
+    const scope = { clientId: SAMPLE_WORK_CLIENT_ID, month: "2026-11" };
+    const approveAndPost = async (p: { id: string; payloadHash: string }) => {
+      expect((await door.decideException(reviewer, { proposalId: p.id, payloadHash: p.payloadHash, decision: "approve", channel: { kind: "screen" } })).ok).toBe(true);
+      const posted = await door.execute(ai, { proposalId: p.id });
+      expect(posted.ok, posted.ok ? "" : posted.message).toBe(true);
+    };
+    const wrong = await proposeReclassification({ door, store, rulebookVersion: rules.version }, ai, { ...scope, lineId: "L4", toAccount: "62100", reason: "Fuel for the service van", document: { name: SAMPLE_RECEIPT.name, mediaType: SAMPLE_RECEIPT.mediaType, sha256: SAMPLE_RECEIPT.sha256 } });
+    await approveAndPost(wrong.proposal!);
+
+    const read = await door.read(ai, { ...scope, what: "ledger_lines" });
+    if (!read.ok) throw new Error(read.message);
+    const booked = (read.value.data as Array<{ account: string; amount: string; date: string; entryId?: string }>).find((l) => l.account === "62100" && l.amount === "87.50")!;
+    const say = (to: string, attemptId: string) => correctEntry({ door, store, rulebookVersion: rules.version, isAdmitted: () => true }, ai, { ...scope, corrects: booked.entryId!, attemptId, reportedBy: "u-prep", said: ["it was pipe for a job, not fuel"], agreed: () => ({ asked: "Is that right?", answer: "yes" }), entry: { date: booked.date, vendor: null, lines: [{ account: "62100", side: "credit", amount: "87.50" }, { account: to, side: "debit", amount: "87.50" }], ruleId: "D3.16", reason: "Pipe for a job, not fuel", working: null, openQuestion: null, confidence: 0.97 } });
+    const none = await say("69200", "a0");
+    expect("say" in none ? none.say : "").toContain("51100 Job materials");
+
+    const two = await Promise.all([say("51100", "a1"), say("51100", "a2")]);
+    const ids = new Set(two.map((r) => (r.ok ? r.proposals[0]!.proposal.id : JSON.stringify(r))));
+    expect(ids.size, [...ids].join(" | ")).toBe(1);
+    const p = two[0]!.ok ? two[0]!.proposals[0]!.proposal : undefined;
+    expect(p).toMatchObject({ lane: "exception", reportedBy: "u-prep" });
+    expect(p!.forReviewer!.notes.join("\n")).toContain(SAMPLE_RECEIPT.name);
+    await approveAndPost(p!);
+    const again = await say("51100", "a3");
+    expect(again.ok && again.proposals[0]!.already).toBe(true);
+    const totals = await d.ownerPool.query("SELECT account, sum(amount)::text AS total FROM ledger_lines l JOIN ledger_entries e USING (entry_id) WHERE l.firm_id = $1 AND l.client_id = $2 AND e.month = '2026-11' AND (e.entry_id = $3::uuid OR e.memo LIKE '%Corrects the entry%') GROUP BY account ORDER BY account", [FIRM, SAMPLE_WORK_CLIENT_ID, booked.entryId]).then((x: { rows: Array<Record<string, unknown>> }) => x.rows);
+    expect(totals).toEqual([{ account: "14900", total: "-87.50" }, { account: "51100", total: "87.50" }, { account: "62100", total: "0.00" }]);
   });
 });
 

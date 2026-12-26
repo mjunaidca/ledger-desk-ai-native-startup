@@ -9,6 +9,7 @@ export interface ConnectionStore {
   /** The row for this firm, client and system, read inside the firm's wall. */
   find(firmId: string, clientId: string, provider: string): Promise<SealedConnection | null>;
   save(row: SealedConnection, madeBy: string): Promise<void>;
+  remove(firmId: string, clientId: string, provider: string): Promise<void>;
 }
 
 const bound = (firmId: string, clientId: string, provider: string) => new TextEncoder().encode(`ledger-desk/connection/v1|${firmId}|${clientId}|${provider}`);
@@ -58,6 +59,7 @@ export function postgresConnections(tx: <T>(firmId: string, fn: (q: (t: string, 
       await q("DELETE FROM door_client_connections WHERE client_id = $1 AND provider = $2", [row.clientId, row.provider]);
       await q("INSERT INTO door_client_connections (firm_id, client_id, provider, sealed, iv, made_by) VALUES ($1, $2, $3, $4, $5, $6)", [row.firmId, row.clientId, row.provider, row.sealed, row.iv, madeBy]);
     }),
+    remove: (firmId, clientId, provider) => tx(firmId, async (q) => void (await q("DELETE FROM door_client_connections WHERE client_id = $1 AND provider = $2", [clientId, provider]))),
   };
 }
 

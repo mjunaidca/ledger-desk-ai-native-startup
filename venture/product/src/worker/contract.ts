@@ -2,6 +2,7 @@
 // Step 18, stage 3 (tests first): the interface the hard tests are written against.
 // The worker itself is built at stage 5; if Pi's API forces a different shape there,
 // this file and test/hard.test.ts change together and the change is shown.
+import type { Asked } from "../privacy/chat";
 import type { BooksSeed, ExportFile } from "../dsor/adapters";
 import type { FirmSeed } from "../dsor/store";
 import type { Caller, EntryInput, PostedEntry, ProposalState } from "../dsor/types";
@@ -71,7 +72,7 @@ export interface CloseWorker {
    * The chat as a signed-in person (step 20): the person comes from the tenant module. The first
    * person to speak owns the conversation; anyone else is refused and nothing runs.
    */
-  askAs(person: Caller, input: { text: string; requestId: string }): Promise<CloseReply>;
+  askAs(person: Caller, input: Asked): Promise<CloseReply>;
   /** Test-only: stands in for the evidence store. */
   keepFile(key: string, bytes: Uint8Array): Promise<void>;
   /** Adds a kept file to the client's documents through the door, as the member (step 20 review fix). */

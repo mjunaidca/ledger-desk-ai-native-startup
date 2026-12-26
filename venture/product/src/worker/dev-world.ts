@@ -99,10 +99,11 @@ export function sharedDevWorld(world: DevWorld, key: MonthKey, shared: Shared, r
   };
   const store = over("store");
   const books = over("books");
-  const facade = (call: typeof store, own: Record<string, unknown>) => new Proxy({}, { get: (_t, prop) => (prop === "then" ? undefined : (own[String(prop)] ?? ((...args: unknown[]) => call(String(prop), args)))) });
+  const facade = (call: typeof store, own: Record<string, unknown>) => new Proxy({}, { get: (_t, prop) => (prop === "then" ? undefined : (String(prop) in own ? own[String(prop)] : (...args: unknown[]) => call(String(prop), args))) });
   // The coordinator opens the books by the client's settings too, so a name given here cannot pick others.
   // Nothing is posted or settled from here, so a post that is not found is never taken for one that failed.
-  const port = (name: AdapterName, canPost: boolean) => facade(books, { name, canPost, landsWithinMs: Number.POSITIVE_INFINITY, posted: () => [] }) as DevState["books"];
+  // Every other name asked for becomes a call, so what these books don't have is said here (step 45).
+  const port = (name: AdapterName, canPost: boolean) => facade(books, { name, canPost, landsWithinMs: Number.POSITIVE_INFINITY, whichBooks: undefined, missProvesNothing: false, posted: () => [] }) as DevState["books"];
   return {
     world,
     recordsInDatabase: !!records,

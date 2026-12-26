@@ -59,16 +59,15 @@ export async function startMonth(deps: StartDeps, key: MonthKey): Promise<StartR
  * and does not come this way.
  */
 export async function startMonthAs(
-  deps: { store: Pick<DoorStore, "member" | "assigned"> & Partial<Pick<DoorStore, "client" | "sourceConfirmed">>; start: (key: MonthKey, by: string) => Promise<StartResult> },
+  deps: { store: Pick<DoorStore, "memberFor"> & Partial<Pick<DoorStore, "client" | "sourceConfirmed">>; start: (key: MonthKey, by: string) => Promise<StartResult> },
   caller: Caller,
   clientId: string,
   month: string,
 ): Promise<StartResult | { started: false; reason: "not_allowed" | "source_not_confirmed" }> {
   const no = { started: false as const, reason: "not_allowed" as const };
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return no;
-  const member = await deps.store.member(caller.firmId, caller.userId);
+  const member = await deps.store.memberFor(caller.firmId, caller.userId, clientId);
   if (!member || !may(member.roles, "workflow_start")) return no;
-  if (!(await deps.store.assigned(caller.firmId, caller.userId, clientId))) return no;
   // Step 26: a month brought in by a package starts only once the reviewer has confirmed that package as the
   // client's books. Until then every figure in it is reported, and nothing built on it could be signed.
   const imported = deps.store.client ? (await deps.store.client(caller.firmId, clientId))?.import : undefined;

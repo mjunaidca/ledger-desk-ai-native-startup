@@ -43,7 +43,7 @@ async function byPhone(clean: Clean, over: { text?: string; kind?: "voice" | "do
     receive: async (_c, _i, doc) => (seen.onRecord.push(doc), { ok: true }),
     clientDocument: async () => ({ answer: "" }),
     send: async (_c, _t, text) => void seen.sent.push(text),
-    clean, appOrigin: "https://ledger.test", now: () => NOW.getTime(),
+    clean, mayBring: async () => true, appOrigin: "https://ledger.test", now: () => NOW.getTime(),
   };
   const ended = await handleInbound(deps, { channel: "whatsapp", id: "wamid.1", from: PHONE, text: over.text ?? "", ...(over.kind ? { media: { kind: over.kind, ref: "m", mimeType: "x/y", ...(over.name ? { name: over.name } : {}) } } : {}) });
   return { ended, ...seen };
@@ -77,6 +77,12 @@ describe("planted details never go on", () => {
     await checkedChat(testClean, async (_p: null, _d: null, _c, i) => (toAi.push(i.text), "ok"))(null, null, "c", { text: NOTE, requestId: "r" });
     expect(toAi).toHaveLength(1);
     none(toAi);
+    // Step 45: what is kept as the person's own typing is the checked words too, and only when it was marked as typed.
+    const got: Array<string | undefined> = [];
+    const keep = checkedChat(testClean, async (_p: null, _d: null, _c, i) => (got.push(i.typed), "ok"));
+    await keep(null, null, "c", { text: NOTE, requestId: "r", typed: NOTE });
+    await keep(null, null, "c", { text: NOTE, requestId: "r2" });
+    expect(got).toEqual([toAi[0], undefined]);
   });
   it("flow 3: a voice note's words", async () => {
     const r = await byPhone(testClean, { kind: "voice" });
@@ -148,6 +154,14 @@ describe("planted details never go on", () => {
     expect(JSON.stringify(lines)).toContain("TypeError");
     none(lines, [PLANTED.person]);
     expect(errorKind(Object.assign(new Error(NOTE), { code: "23505" }))).toBe("Error 23505");
+  });
+  it("flow 12: a word in an error's name or code reaches our log only when it is on our list of kinds", () => {
+    const kind = (name: string, code?: string) => errorKind(Object.assign(new Error(NOTE), { name, code }));
+    expect(kind("NeonDbError", "40001")).toBe("NeonDbError 40001");
+    expect(kind("Quillbeck", "Fennimarsh")).toBe("unlisted error, unlisted code");
+    expect(kind("Error", "OspreyVault5518")).toBe("Error, unlisted code");
+    expect(kind("Quillbeck")).toBe("unlisted error");
+    expect([errorKind("Quillbeck"), errorKind(undefined)]).toEqual(["Error", "Error"]);
   });
 });
 

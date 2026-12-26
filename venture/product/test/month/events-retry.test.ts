@@ -48,6 +48,11 @@ describe("a month event that fails (step 28, A3)", () => {
       expect(logged).not.toContain(CUSTOMER);
     }
   });
+  it("one plain word that is on no list of ours, such as a surname, is not logged either", async () => {
+    const { logged } = await fails(MONTH_DUE, Object.assign(new Error("x"), { name: "Quillbeck", code: "Fennimarsh" }));
+    expect(logged).toMatch(/could not be handled yet \(unlisted error, unlisted code\)/);
+    expect(logged).not.toMatch(/Quillbeck|Fennimarsh/);
+  });
 });
 
 // Assumed by Claude: an error's name and code are set by code (ours, a library's or PostgreSQL's), never from a customer's data.

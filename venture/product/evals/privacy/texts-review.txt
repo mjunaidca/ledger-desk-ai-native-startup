@@ -1,0 +1,297 @@
+# A sixth set, drawn at random by Faker (texts-random.py --review, seed 34) on 25 December 2026, after the last change to a rule and
+# before any run on it. The sentences are ours. Same marks as texts.txt. Never tune a rule on it.
+message | person | {person:Paul Okafor} wants the {!amount:$582.36} back by Friday.
+message | person | Please add {person:Heather Nguyen} to the {!date:12/21/2007} payroll.
+message | person | Did we ever pay {person:Étienne Lombard} for invoice {!ref:7300}?
+message | person | {person:Naveen Sama} fixed the truck, I owe {!amount:$1387.42}.
+receipt | person | CUSTOMER: {person:CARMEN VERDUZCO} / INVOICE: {!ref:5789} / TOTAL {!amount:1206.99}
+receipt | person | CASHIER {person:MARISOL BALDERAS} / {!date:06/20/1999} / {!amount:2354.79}
+invoice | person | Bill to: {person:Michael Ortega} / Invoice no. {!ref:2666} / Balance {!amount:$928.60}
+bank line | person | {!date:07/30/1981} ZELLE TO {person:MADHAV CHAKRABARTI} {!amount:-1618.34}
+bank line | person | {!date:04/07/1997} CHECK {!ref:5326} {person:RENATO CENTENO} {!amount:-1500.20}
+bank line | person | VENMO CASHOUT {person:TIMOTHY SMITH} {!amount:143.91}
+bank line | person | ACH DEBIT {person:RONALD PRICE} {!amount:-2124.00}
+message | person | {person:Nadia Puente} wants the {!amount:$2063.31} back by Friday.
+message | person | Please add {person:Eric Stephenson} to the {!date:04/28/1987} payroll.
+message | person | Did we ever pay {person:Martín Rolón} for invoice {!ref:2219}?
+message | person | {person:Gregory Bryan} fixed the truck, I owe {!amount:$1485.86}.
+receipt | person | CUSTOMER: {person:JORGE MIRANDA} / INVOICE: {!ref:7974} / TOTAL {!amount:1756.39}
+receipt | person | CASHIER {person:VICENTE CARREÓN} / {!date:09/28/1981} / {!amount:338.50}
+invoice | person | Bill to: {person:Nancy Pérez} / Invoice no. {!ref:6211} / Balance {!amount:$808.22}
+bank line | person | {!date:04/03/2021} ZELLE TO {person:CHRISTOPHER COCHRAN} {!amount:-1407.09}
+bank line | person | {!date:07/15/1983} CHECK {!ref:5866} {person:LAURA REYES} {!amount:-1976.88}
+bank line | person | VENMO CASHOUT {person:ANGELA OBASANJO} {!amount:1290.80}
+bank line | person | ACH DEBIT {person:NOAH MANGAL} {!amount:-2220.34}
+message | person | {person:Grace Uche} wants the {!amount:$751.52} back by Friday.
+message | person | Please add {person:Tiffany Rogers} to the {!date:12/04/1976} payroll.
+message | person | Did we ever pay {person:Faris Chadha} for invoice {!ref:1877}?
+message | person | {person:Haley Gomez} fixed the truck, I owe {!amount:$781.55}.
+receipt | person | CUSTOMER: {person:NATHALIE MARTEL} / INVOICE: {!ref:3117} / TOTAL {!amount:65.60}
+receipt | person | CASHIER {person:SAMUEL GOMEZ} / {!date:04/27/1987} / {!amount:1772.01}
+invoice | person | Bill to: {person:Zacarías Quintana} / Invoice no. {!ref:6618} / Balance {!amount:$1154.98}
+bank line | person | {!date:10/08/1993} ZELLE TO {person:BRENDA WATSON} {!amount:-1379.46}
+bank line | person | {!date:11/16/2006} CHECK {!ref:3420} {person:ANDREW JENSEN} {!amount:-2321.55}
+bank line | person | VENMO CASHOUT {person:TODD RODRIGUEZ} {!amount:2368.90}
+bank line | person | ACH DEBIT {person:KATHERINE BROWN} {!amount:-48.68}
+message | person | {person:Crystal Gonzalez} wants the {!amount:$1778.78} back by Friday.
+message | person | Please add {person:Cristobal Zavala} to the {!date:12/10/1978} payroll.
+message | person | Did we ever pay {person:Victor Nath} for invoice {!ref:7435}?
+message | person | {person:Lauren Powers} fixed the truck, I owe {!amount:$769.83}.
+receipt | person | CUSTOMER: {person:STÉPHANIE MOREL} / INVOICE: {!ref:9651} / TOTAL {!amount:1346.54}
+receipt | person | CASHIER {person:EUGENIO CARDONA} / {!date:08/24/1984} / {!amount:2325.88}
+invoice | person | Bill to: {person:Bradley Bush} / Invoice no. {!ref:3250} / Balance {!amount:$274.16}
+bank line | person | {!date:03/23/1975} ZELLE TO {person:ANDREW NNAMANI} {!amount:-124.18}
+bank line | person | {!date:07/25/2015} CHECK {!ref:9308} {person:ÁNGELA GALARZA} {!amount:-1504.21}
+bank line | person | VENMO CASHOUT {person:ANOUK PERROT} {!amount:1338.22}
+bank line | person | ACH DEBIT {person:ANTHONY PRAKASH} {!amount:-2212.28}
+message | person | {person:Dustin Turner} wants the {!amount:$1688.50} back by Friday.
+message | person | Please add {person:Travis Gonzalez} to the {!date:07/23/2002} payroll.
+message | person | Did we ever pay {person:Amy Larson} for invoice {!ref:4818}?
+message | person | {person:Nicholas Curtis} fixed the truck, I owe {!amount:$617.94}.
+receipt | person | CUSTOMER: {person:ALLEN TAYLOR} / INVOICE: {!ref:9079} / TOTAL {!amount:925.40}
+receipt | person | CASHIER {person:SEAN BOOTH} / {!date:03/17/1997} / {!amount:1275.93}
+invoice | person | Bill to: {person:Michael Riley} / Invoice no. {!ref:6911} / Balance {!amount:$1695.53}
+bank line | person | {!date:10/30/2012} ZELLE TO {person:JONATHAN PRASAD} {!amount:-1758.13}
+bank line | person | {!date:07/13/2015} CHECK {!ref:9369} {person:WILLIAM FOX} {!amount:-1105.50}
+bank line | person | VENMO CASHOUT {person:TRISTAN GUILBERT} {!amount:158.12}
+bank line | person | ACH DEBIT {person:KRISTEN WHEELER} {!amount:-46.51}
+message | person | {person:Gerónimo Rolón} wants the {!amount:$325.80} back by Friday.
+message | person | Please add {person:Luis Dominguez} to the {!date:06/20/1972} payroll.
+message | person | Did we ever pay {person:Samuel Uche} for invoice {!ref:3738}?
+message | person | {person:Kathryn Mcdowell} fixed the truck, I owe {!amount:$1979.41}.
+receipt | person | CUSTOMER: {person:DEBORAH EVERETT} / INVOICE: {!ref:2365} / TOTAL {!amount:2218.50}
+receipt | person | CASHIER {person:PATIENCE OLAWALE} / {!date:09/25/2004} / {!amount:333.79}
+invoice | person | Bill to: {person:Kabir Raghavan} / Invoice no. {!ref:6354} / Balance {!amount:$1406.40}
+bank line | person | {!date:07/08/1990} ZELLE TO {person:TAYLOR CALDERON} {!amount:-678.84}
+bank line | person | {!date:10/29/2020} CHECK {!ref:2412} {person:RUTH CHUKWU} {!amount:-1886.03}
+bank line | person | VENMO CASHOUT {person:DANIEL ALVARADO} {!amount:1973.87}
+bank line | person | ACH DEBIT {person:NATHALIE BARRE} {!amount:-445.70}
+message | family name that is a trade | {person:Justin Fields} wants the {!amount:$562.88} back by Friday.
+message | family name that is a trade | Please add {person:Vanessa Check} to the {!date:12/21/1995} payroll.
+message | family name that is a trade | Did we ever pay {person:Michael Card} for invoice {!ref:9008}?
+message | family name that is a trade | {person:Christopher Goods} fixed the truck, I owe {!amount:$404.10}.
+receipt | family name that is a trade | CUSTOMER: {person:LAUREN CARD} / INVOICE: {!ref:7581} / TOTAL {!amount:1811.27}
+receipt | family name that is a trade | CASHIER {person:DONALD CARD} / {!date:10/12/1977} / {!amount:740.84}
+invoice | family name that is a trade | Bill to: {person:Troy Mart} / Invoice no. {!ref:2189} / Balance {!amount:$187.03}
+bank line | family name that is a trade | {!date:04/07/2004} ZELLE TO {person:DIANA BANK} {!amount:-848.36}
+bank line | family name that is a trade | {!date:11/15/1985} CHECK {!ref:3252} {person:LAURIE MILLS} {!amount:-829.52}
+bank line | family name that is a trade | VENMO CASHOUT {person:TYLER SERVICE} {!amount:523.83}
+bank line | family name that is a trade | ACH DEBIT {person:CHRISTOPHER STEEL} {!amount:-1475.10}
+message | family name that is a trade | {person:Colleen Service} wants the {!amount:$346.93} back by Friday.
+message | family name that is a trade | Please add {person:Charles Wells} to the {!date:12/29/1982} payroll.
+message | family name that is a trade | Did we ever pay {person:Kevin Grill} for invoice {!ref:2536}?
+message | family name that is a trade | {person:Eric Banks} fixed the truck, I owe {!amount:$1615.70}.
+receipt | family name that is a trade | CUSTOMER: {person:NATHAN CARD} / INVOICE: {!ref:5237} / TOTAL {!amount:1569.32}
+receipt | family name that is a trade | CASHIER {person:MICHAEL BROTHERS} / {!date:12/13/2012} / {!amount:167.86}
+invoice | family name that is a trade | Bill to: {person:Colin Glass} / Invoice no. {!ref:7109} / Balance {!amount:$220.47}
+bank line | family name that is a trade | {!date:10/30/2020} ZELLE TO {person:RICHARD BANKS} {!amount:-836.51}
+bank line | family name that is a trade | {!date:11/29/2016} CHECK {!ref:7888} {person:CHRISTINE GARDEN} {!amount:-683.98}
+bank line | family name that is a trade | VENMO CASHOUT {person:JENNIFER MILLS} {!amount:2360.91}
+bank line | family name that is a trade | ACH DEBIT {person:LISA FIELDS} {!amount:-697.12}
+message | family name that is a trade | {person:Danny Bank} wants the {!amount:$672.23} back by Friday.
+message | family name that is a trade | Please add {person:David Marsh} to the {!date:03/23/2008} payroll.
+message | family name that is a trade | Did we ever pay {person:Adam Garden} for invoice {!ref:8740}?
+message | family name that is a trade | {person:Jessica Garden} fixed the truck, I owe {!amount:$897.17}.
+receipt | family name that is a trade | CUSTOMER: {person:ELLEN STEEL} / INVOICE: {!ref:2660} / TOTAL {!amount:994.13}
+receipt | family name that is a trade | CASHIER {person:MARY WATERS} / {!date:12/25/2003} / {!amount:217.86}
+invoice | family name that is a trade | Bill to: {person:Marcus Glass} / Invoice no. {!ref:6796} / Balance {!amount:$1720.31}
+bank line | family name that is a trade | {!date:08/04/1979} ZELLE TO {person:RICHARD POWER} {!amount:-587.91}
+bank line | family name that is a trade | {!date:06/26/2022} CHECK {!ref:2304} {person:BLAKE MARSH} {!amount:-923.67}
+bank line | family name that is a trade | VENMO CASHOUT {person:DAVID FEE} {!amount:2313.40}
+bank line | family name that is a trade | ACH DEBIT {person:DANIELLE WATERS} {!amount:-2275.28}
+message | family name that is a trade | {person:Tonya Grill} wants the {!amount:$905.38} back by Friday.
+message | family name that is a trade | Please add {person:John Kitchen} to the {!date:10/17/2009} payroll.
+message | family name that is a trade | Did we ever pay {person:Charles Goods} for invoice {!ref:7507}?
+message | family name that is a trade | {person:Lisa Banks} fixed the truck, I owe {!amount:$30.10}.
+receipt | family name that is a trade | CUSTOMER: {person:BENJAMIN GARDEN} / INVOICE: {!ref:9916} / TOTAL {!amount:893.21}
+receipt | family name that is a trade | CASHIER {person:JENNIFER GARDEN} / {!date:12/03/1986} / {!amount:1325.60}
+invoice | family name that is a trade | Bill to: {person:Steven Brothers} / Invoice no. {!ref:1254} / Balance {!amount:$2350.40}
+bank line | family name that is a trade | {!date:08/22/1972} ZELLE TO {person:KIMBERLY GLASS} {!amount:-787.13}
+bank line | family name that is a trade | {!date:05/02/2002} CHECK {!ref:9829} {person:ASHLEY FIELDS} {!amount:-2249.05}
+bank line | family name that is a trade | VENMO CASHOUT {person:DENNIS MART} {!amount:374.46}
+bank line | family name that is a trade | ACH DEBIT {person:ANTHONY CHECK} {!amount:-845.69}
+message | address | the crew is at {address:87840 Randy Villages Apt. 236, East Lisa, ME 08617} until noon
+message | address | Quote {!ref:2438} is for {address:53883 Castro Ports}, {!amount:$449.89}.
+receipt | address | DELIVERED TO / {address:658 RYAN MISSION, MICHAELVIEW, ND 81757} / {!ref:62100} PARTS {!amount:2331.33}
+invoice | address | Work done at {address:706 Kenneth Ports Apt. 045} / {!ref:51000} Materials / {!amount:$1554.13}
+message | address | the crew is at {address:9283 Christopher Trail Apt. 559, New Michaelshire, MD 16477} until noon
+message | address | Quote {!ref:8465} is for {address:1309 Jose Station}, {!amount:$242.14}.
+receipt | address | DELIVERED TO / {address:88143 BRENDA SUMMIT, NORTH CAITLIN, MO 18025} / {!ref:64900} PARTS {!amount:264.12}
+invoice | address | Work done at {address:7668 Michael Plaza} / {!ref:61200} Materials / {!amount:$1267.26}
+message | address | the crew is at {address:606 Hall Fort Suite 782, Peterville, TX 87064} until noon
+message | address | Quote {!ref:7578} is for {address:904 April Garden}, {!amount:$983.30}.
+receipt | address | DELIVERED TO / {address:849 AMANDA REST, NEW ANDREW, PA 90060} / {!ref:64900} PARTS {!amount:85.32}
+invoice | address | Work done at {address:0532 Bates Centers} / {!ref:61200} Materials / {!amount:$2261.57}
+message | address | the crew is at {address:288 Wolfe Loaf, West Johnhaven, MS 75367} until noon
+message | address | Quote {!ref:2859} is for {address:7394 Irwin Knolls Apt. 882}, {!amount:$2252.82}.
+receipt | address | DELIVERED TO / {address:401 JULIE TRACK, ZACHARYHAVEN, VA 28203} / {!ref:61200} PARTS {!amount:2080.46}
+invoice | address | Work done at {address:55534 Diaz Vista Apt. 889} / {!ref:61200} Materials / {!amount:$2072.79}
+message | address | the crew is at {address:419 Keith Station, Matthewbury, MA 39860} until noon
+message | address | Quote {!ref:5449} is for {address:54451 Victoria Harbors Suite 739}, {!amount:$1181.73}.
+receipt | address | DELIVERED TO / {address:1448 MORRIS CLIFF APT. 283, KOCHBERG, MN 65492} / {!ref:61200} PARTS {!amount:1106.89}
+invoice | address | Work done at {address:26458 Schultz Forge Apt. 832} / {!ref:62100} Materials / {!amount:$497.03}
+message | address | the crew is at {address:32941 Jeremiah Hollow Suite 418, Wyattborough, MI 57184} until noon
+message | address | Quote {!ref:5858} is for {address:99465 Johnson Wall}, {!amount:$2074.56}.
+receipt | address | DELIVERED TO / {address:7921 DOUGLAS GROVES, JOCELYNPORT, AZ 68511} / {!ref:64900} PARTS {!amount:379.59}
+invoice | address | Work done at {address:874 Graham Avenue Apt. 652} / {!ref:61200} Materials / {!amount:$2217.78}
+message | address | the crew is at {address:7077 Stokes Shoals, South Angelastad, DC 50000} until noon
+message | address | Quote {!ref:9800} is for {address:4668 Wright River Suite 472}, {!amount:$1794.56}.
+receipt | address | DELIVERED TO / {address:77641 JAMIE SQUARES SUITE 873, PONCESTAD, OH 50610} / {!ref:64900} PARTS {!amount:2294.29}
+invoice | address | Work done at {address:535 Sandra Villages Suite 160} / {!ref:61200} Materials / {!amount:$1435.11}
+message | address | the crew is at {address:39913 Lin Bridge Apt. 378, Nathanielside, FL 97551} until noon
+message | address | Quote {!ref:6822} is for {address:76848 Keith Union Suite 804}, {!amount:$1604.66}.
+receipt | address | DELIVERED TO / {address:897 BROWN RAPID, REYNOLDSMOUTH, KS 66298} / {!ref:62100} PARTS {!amount:1465.74}
+invoice | address | Work done at {address:6231 Mercado Streets} / {!ref:64900} Materials / {!amount:$1489.55}
+message | address | the crew is at {address:724 Christina Court Apt. 222, Martinezhaven, IN 09885} until noon
+message | address | Quote {!ref:1380} is for {address:81664 Thomas Prairie}, {!amount:$1146.96}.
+receipt | address | DELIVERED TO / {address:889 BROWN HILLS SUITE 708, LEECHESTER, ID 90565} / {!ref:62100} PARTS {!amount:402.48}
+invoice | address | Work done at {address:1284 Todd Parkway} / {!ref:61200} Materials / {!amount:$954.05}
+message | address | the crew is at {address:799 Shaw Ramp, Rubenmouth, OK 85663} until noon
+message | address | Quote {!ref:9408} is for {address:93220 Smith Mountain}, {!amount:$2241.83}.
+receipt | address | DELIVERED TO / {address:956 MARY PLACE APT. 699, PORT ZACHARYBURGH, MS 80776} / {!ref:62100} PARTS {!amount:2390.80}
+invoice | address | Work done at {address:5120 Thomas Estate Suite 446} / {!ref:62100} Materials / {!amount:$2211.50}
+message | phone | You can reach the owner at {phone:221-555-0159}.
+receipt | phone | QUESTIONS? {phone:(892) 555-0133} / TOTAL {!amount:2034.89}
+message | phone | text me on {phone:826-555-0102} when the {!amount:$2099.43} lands
+message | phone | You can reach the owner at {phone:320-555-0158}.
+receipt | phone | QUESTIONS? {phone:573.555.0124} / TOTAL {!amount:2330.05}
+message | phone | text me on {phone:401-555-0193} when the {!amount:$1225.79} lands
+message | phone | You can reach the owner at {phone:+1 774 555 0128}.
+receipt | phone | QUESTIONS? {phone:(763) 555-0193} / TOTAL {!amount:1577.84}
+message | phone | text me on {phone:508.555.0124} when the {!amount:$1357.69} lands
+message | phone | You can reach the owner at {phone:+1 326 555 0173}.
+receipt | phone | QUESTIONS? {phone:731-555-0157} / TOTAL {!amount:330.09}
+message | phone | text me on {phone:549-555-0132} when the {!amount:$1582.57} lands
+message | phone | You can reach the owner at {phone:970.555.0154}.
+receipt | phone | QUESTIONS? {phone:+1 243 555 0160} / TOTAL {!amount:1293.34}
+message | phone | text me on {phone:(507) 555-0126} when the {!amount:$1170.14} lands
+message | email | Send the receipt to {email:piercepatricia@example.org} please.
+invoice | email | Contact: {email:steven50@example.net} / Due {!amount:$183.30}
+message | email | Send the receipt to {email:kharper@example.org} please.
+invoice | email | Contact: {email:scottmelissa@example.org} / Due {!amount:$2074.94}
+message | email | Send the receipt to {email:noahgomez@example.org} please.
+invoice | email | Contact: {email:cadams@example.com} / Due {!amount:$857.54}
+message | email | Send the receipt to {email:daydenise@example.org} please.
+invoice | email | Contact: {email:btaylor@example.net} / Due {!amount:$88.14}
+message | email | Send the receipt to {email:ryan85@example.org} please.
+invoice | email | Contact: {email:lopezshawn@example.com} / Due {!amount:$309.13}
+message | account | Pay it into account {account:77177344652} at the credit union.
+message | account | routing {account:150164696}, checking {account:502847027}
+invoice | account | Bank account no: {account:040935610} / Amount due {!amount:$2313.30}
+message | account | His social is {account:971-73-3090} for the 1099.
+message | account | driver license {account:F38930245}, put it on file
+receipt | account | CARD {account:4242 4242 4242 4242} / TOTAL {!amount:2233.91}
+message | account | Pay it into account {account:944692923} at the credit union.
+message | account | routing {account:506067514}, checking {account:041440840}
+invoice | account | Bank account no: {account:85603943649} / Amount due {!amount:$2041.89}
+message | account | His social is {account:900-85-4753} for the 1099.
+message | account | driver license {account:T30920627}, put it on file
+receipt | account | CARD {account:4242 4242 4242 4242} / TOTAL {!amount:888.95}
+message | account | Pay it into account {account:74546018298} at the credit union.
+message | account | routing {account:065048743}, checking {account:199611258491}
+invoice | account | Bank account no: {account:65414128613} / Amount due {!amount:$410.76}
+message | account | His social is {account:964-27-4800} for the 1099.
+message | account | driver license {account:S13236408}, put it on file
+receipt | account | CARD {account:5555 5555 5555 4444} / TOTAL {!amount:1428.93}
+message | account | Pay it into account {account:021918019006} at the credit union.
+message | account | routing {account:420248015}, checking {account:9809080343}
+invoice | account | Bank account no: {account:981897874767} / Amount due {!amount:$2214.54}
+message | account | His social is {account:918-48-2796} for the 1099.
+message | account | driver license {account:A75249169}, put it on file
+receipt | account | CARD {account:5555 5555 5555 4444} / TOTAL {!amount:2301.89}
+message | secret | the new password is {secret:GvK3fbIg)7}
+message | secret | Gate code for the yard is {secret:553973}.
+message | secret | log in as the office, password {secret:&RGfv5Vi(6}
+message | secret | alarm code: {secret:1811}
+message | secret | the new password is {secret:&jhrJW^*2^O@}
+message | secret | Gate code for the yard is {secret:4963}.
+message | secret | log in as the office, password {secret:)wV0qYHV7b}
+message | secret | alarm code: {secret:56466}
+message | secret | the new password is {secret:)OTnAld@90i8}
+message | secret | Gate code for the yard is {secret:87363}.
+message | secret | log in as the office, password {secret:l$4mGhh5Bk9}
+message | secret | alarm code: {secret:754545}
+message | secret | the new password is {secret:+1Pqs7Oe+29M}
+message | secret | Gate code for the yard is {secret:97282}.
+message | secret | log in as the office, password {secret:IrU1OTzv&}
+message | secret | alarm code: {secret:3360}
+message | birth date | The new hire's date of birth is {birthdate:03/14/2004}, start {!date:12/01/2026}.
+invoice | birth date | DOB: {birthdate:11/23/1994} / Physical exam {!amount:$288.84}
+message | birth date | The new hire's date of birth is {birthdate:08/14/1982}, start {!date:12/01/2026}.
+invoice | birth date | DOB: {birthdate:01/05/1973} / Physical exam {!amount:$784.27}
+message | birth date | The new hire's date of birth is {birthdate:04/23/1966}, start {!date:12/01/2026}.
+invoice | birth date | DOB: {birthdate:07/06/2005} / Physical exam {!amount:$750.84}
+message | birth date | The new hire's date of birth is {birthdate:12/26/1995}, start {!date:12/01/2026}.
+invoice | birth date | DOB: {birthdate:04/30/1990} / Physical exam {!amount:$2022.86}
+message | birth date | The new hire's date of birth is {birthdate:09/25/1988}, start {!date:12/01/2026}.
+invoice | birth date | DOB: {birthdate:02/03/1986} / Physical exam {!amount:$2371.47}
+bank line | shop with a trade | CARD PURCHASE {!ref:3891} {!business:COURTNEY LIGHT SHEET METAL} {!amount:-302.51}
+bank line | shop with a trade | {!date:07/08/1994} POS DEBIT {!business:RAMSEY PARKWAY LUMBER} {!place:OCALA FL} {!amount:-376.08}
+bank line | shop with a trade | {!date:09/24/2022} ACH DEBIT {!business:DRAKE HARBORS PEST CONTROL} {!amount:-1863.62}
+bank line | shop with a trade | CHECK {!ref:1750} {!business:SAMANTHA BATES SIGN COMPANY} {!amount:-245.85}
+receipt | shop with a trade | {!business:AMBER GARRETT AUTO PARTS} / INVOICE: {!ref:3929} / TOTAL {!amount:1036.65}
+invoice | shop with a trade | Invoice: {!ref:3011} {!business:Shannon Martinez Lumber} / Due {!date:06/19/1978} / {!amount:$1389.82}
+message | shop with a trade | Did {!business:Christopher Frazier Electric} refund the {!amount:$166.31} from invoice {!ref:2910}?
+bank line | shop with a trade | CARD PURCHASE {!ref:3811} {!business:PENNINGTON EQUIPMENT RENTAL} {!amount:-1640.12}
+bank line | shop with a trade | {!date:05/25/2001} POS DEBIT {!business:DOUGLAS CAMERON UNIFORM SERVICE} {!place:OCALA FL} {!amount:-1775.36}
+bank line | shop with a trade | {!date:02/22/2011} ACH DEBIT {!business:ELIZABETH BATES OFFICE SUPPLY} {!amount:-79.23}
+bank line | shop with a trade | CHECK {!ref:3539} {!business:ANTHONY PLUMBING SUPPLY} {!amount:-2183.97}
+receipt | shop with a trade | {!business:SMITH TILE & STONE} / INVOICE: {!ref:4867} / TOTAL {!amount:1933.00}
+invoice | shop with a trade | Invoice: {!ref:1082} {!business:Leetown Tile & Stone} / Due {!date:08/04/2010} / {!amount:$1043.43}
+message | shop with a trade | Did {!business:Jeremy Martinez Glass Works} refund the {!amount:$1182.12} from invoice {!ref:1959}?
+bank line | shop with a trade | CARD PURCHASE {!ref:7133} {!business:PRICE OFFICE SUPPLY} {!amount:-785.72}
+bank line | shop with a trade | {!date:12/12/2013} POS DEBIT {!business:RAMSEY GARDEN CENTER} {!place:OCALA FL} {!amount:-2392.93}
+bank line | shop with a trade | {!date:12/20/1971} ACH DEBIT {!business:BLAIR UNIFORM SERVICE} {!amount:-1001.42}
+bank line | shop with a trade | CHECK {!ref:9338} {!business:PRICE OFFICE SUPPLY} {!amount:-933.67}
+receipt | shop with a trade | {!business:KENNETH WEBB PLUMBING SUPPLY} / INVOICE: {!ref:9926} / TOTAL {!amount:1950.01}
+invoice | shop with a trade | Invoice: {!ref:6838} {!business:Griffin Plumbing Supply} / Due {!date:12/21/2013} / {!amount:$446.70}
+message | shop with a trade | Did {!business:Davidson Camp Electric} refund the {!amount:$1360.41} from invoice {!ref:1836}?
+bank line | shop with a trade | CARD PURCHASE {!ref:2144} {!business:DANIELS LOCKS TIRE SHOP} {!amount:-1269.62}
+bank line | shop with a trade | {!date:04/03/1990} POS DEBIT {!business:CONRAD GARDEN CENTER} {!place:OCALA FL} {!amount:-404.93}
+bank line | shop with a trade | {!date:01/04/1982} ACH DEBIT {!business:SOLOMON LAKE PEST CONTROL} {!amount:-1751.95}
+bank line | shop with a trade | CHECK {!ref:4367} {!business:GEOFFREYVIEW GLASS WORKS} {!amount:-1514.94}
+receipt | shop with a trade | {!business:GRANT FORGE SIGN COMPANY} / INVOICE: {!ref:5704} / TOTAL {!amount:90.50}
+invoice | shop with a trade | Invoice: {!ref:9781} {!business:Evans Flat Hardware} / Due {!date:03/08/2025} / {!amount:$919.33}
+message | shop with a trade | Did {!business:Katherine Miller Electric} refund the {!amount:$1697.46} from invoice {!ref:7696}?
+bank line | shop with a trade | CARD PURCHASE {!ref:6515} {!business:HESTERSHIRE ELECTRIC} {!amount:-2184.29}
+bank line | shop with a trade | {!date:08/30/2008} POS DEBIT {!business:AMBER MOUNTAIN PLUMBING SUPPLY} {!place:OCALA FL} {!amount:-460.63}
+bank line | shop with a trade | {!date:04/13/2002} ACH DEBIT {!business:COCHRAN PLUMBING SUPPLY} {!amount:-1832.47}
+bank line | shop with a trade | CHECK {!ref:7112} {!business:FREEMAN FLATS PEST CONTROL} {!amount:-2269.11}
+receipt | shop with a trade | {!business:ERIN TRAN SHEET METAL} / INVOICE: {!ref:2674} / TOTAL {!amount:1913.93}
+invoice | shop with a trade | Invoice: {!ref:7696} {!business:Cole Garcia Roofing} / Due {!date:08/06/1986} / {!amount:$1746.49}
+message | shop with a trade | Did {!business:West Courtney Auto Parts} refund the {!amount:$123.74} from invoice {!ref:1937}?
+bank line | shop with a trade | CARD PURCHASE {!ref:5273} {!business:HALL TILE & STONE} {!amount:-1536.89}
+bank line | shop with a trade | {!date:03/19/1980} POS DEBIT {!business:PERRY DALE HARDWARE} {!place:OCALA FL} {!amount:-434.31}
+bank line | shop with a trade | {!date:10/18/1985} ACH DEBIT {!business:COOPER PEST CONTROL} {!amount:-1989.09}
+bank line | shop with a trade | CHECK {!ref:5497} {!business:HUANG WALKS HARDWARE} {!amount:-1893.46}
+receipt | shop with a trade | {!business:FRIEDMAN CENTERS SIGN COMPANY} / INVOICE: {!ref:7568} / TOTAL {!amount:642.24}
+invoice | shop with a trade | Invoice: {!ref:2701} {!business:Brandonchester Electric} / Due {!date:12/15/2019} / {!amount:$1585.42}
+message | shop with a trade | Did {!business:James Stravenue Plumbing Supply} refund the {!amount:$809.64} from invoice {!ref:8082}?
+bank line | shop with a trade | CARD PURCHASE {!ref:9549} {!business:ANDERSON TILE & STONE} {!amount:-2031.57}
+bank line | shop with a trade | {!date:02/18/1983} POS DEBIT {!business:JORGE GORDON HARDWARE} {!place:OCALA FL} {!amount:-1953.14}
+bank line | shop with a trade | {!date:09/21/1994} ACH DEBIT {!business:MICHELLEVILLE SIGN COMPANY} {!amount:-707.63}
+bank line | shop with a trade | CHECK {!ref:5765} {!business:EAST MARKPORT HARDWARE} {!amount:-2394.37}
+receipt | shop with a trade | {!business:GARY WHITE EQUIPMENT RENTAL} / INVOICE: {!ref:1804} / TOTAL {!amount:998.05}
+invoice | shop with a trade | Invoice: {!ref:3629} {!business:Kelly Jenkins Equipment Rental} / Due {!date:02/12/1990} / {!amount:$33.08}
+message | shop with a trade | Did {!business:Matthew Moon Roofing} refund the {!amount:$1179.08} from invoice {!ref:8425}?
+bank line | shop with a trade | CARD PURCHASE {!ref:7773} {!business:CASTILLO OFFICE SUPPLY} {!amount:-2209.08}
+bank line | shop with a trade | {!date:07/03/1974} POS DEBIT {!business:MILLER PASSAGE PEST CONTROL} {!place:OCALA FL} {!amount:-1382.67}
+bank line | shop with a trade | {!date:10/09/1972} ACH DEBIT {!business:WEST PAUL PLUMBING SUPPLY} {!amount:-422.26}
+bank line | shop with a trade | CHECK {!ref:1666} {!business:RACHEL SHOAL TIRE SHOP} {!amount:-304.26}
+receipt | shop with a trade | {!business:CRAIG HENSON GARDEN CENTER} / INVOICE: {!ref:5480} / TOTAL {!amount:588.90}
+invoice | shop with a trade | Invoice: {!ref:5544} {!business:North Randall Electric} / Due {!date:11/30/2006} / {!amount:$907.35}
+message | shop with a trade | Did {!business:Timothy Lodge Garden Center} refund the {!amount:$2057.38} from invoice {!ref:1413}?
+bank line | shop with a trade | CARD PURCHASE {!ref:6185} {!business:PATRICK MARTINEZ PLUMBING SUPPLY} {!amount:-1860.22}
+bank line | shop with a trade | {!date:07/16/2015} POS DEBIT {!business:TODDSTAD TIRE SHOP} {!place:OCALA FL} {!amount:-2155.98}
+bank line | shop with a trade | {!date:01/07/2000} ACH DEBIT {!business:CRAIG STREET PEST CONTROL} {!amount:-57.11}
+bank line | shop with a trade | CHECK {!ref:8001} {!business:SUSAN ROUTE TILE & STONE} {!amount:-2045.21}
+receipt | shop with a trade | {!business:TRAVIS HAVEN TIRE SHOP} / INVOICE: {!ref:7643} / TOTAL {!amount:50.08}
+invoice | shop with a trade | Invoice: {!ref:3929} {!business:Davis Pest Control} / Due {!date:07/17/2004} / {!amount:$343.80}
+message | shop with a trade | Did {!business:Marissa Unions Tile & Stone} refund the {!amount:$2176.44} from invoice {!ref:8421}?
+bank line | shop with a trade | CARD PURCHASE {!ref:5715} {!business:NORTH JOHNSIDE TILE & STONE} {!amount:-1366.87}
+bank line | shop with a trade | {!date:09/10/2003} POS DEBIT {!business:MORRIS SIGN COMPANY} {!place:OCALA FL} {!amount:-1438.27}
+bank line | shop with a trade | {!date:05/17/1988} ACH DEBIT {!business:PRATT UNIFORM SERVICE} {!amount:-1527.36}
+bank line | shop with a trade | CHECK {!ref:9367} {!business:HARRISON HARDWARE} {!amount:-2221.73}
+receipt | shop with a trade | {!business:RICHARD DIVIDE GARDEN CENTER} / INVOICE: {!ref:5281} / TOTAL {!amount:751.31}
+invoice | shop with a trade | Invoice: {!ref:2095} {!business:White Uniform Service} / Due {!date:05/28/2017} / {!amount:$2016.18}
+message | shop with a trade | Did {!business:Chloe Townsend Garden Center} refund the {!amount:$2325.63} from invoice {!ref:1103}?

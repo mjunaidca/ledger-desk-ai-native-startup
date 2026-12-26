@@ -21,6 +21,7 @@ import { keptOne, requestPool, requestScope } from "./auth/shared-auth";
 import { betterAuthChallenges, betterAuthPasskeys, createStepUp } from "./auth/step-up";
 import { ownersFrom } from "./auth/invite-only";
 import { confirmedPasskeys, reviewerConfirmation } from "./auth/reviewer-check";
+import { clientsWhere } from "./auth/clients-where";
 import { roleWords } from "./auth/roles";
 import { resolveCaller, sessionIdOf } from "./auth/tenant";
 import { connectorRoute } from "./mcp/route";
@@ -35,6 +36,8 @@ import { postgresChannelStore } from "./channels/postgres-store";
 import { channelRoutes } from "./channels/routes";
 import { type AuthPool, authPoolOver } from "./db/auth-connection";
 import { recordsOver } from "./db/records-connection";
+import { filesOfStayingFirms } from "./deletion/open-saves";
+import { withQuickbooks } from "./dsor/adapters/quickbooks/in-worker";
 import { chooseAdapter, nativeLedgerAdapter } from "./dsor/adapters";
 import { voiceToWords } from "./platform/gateway";
 import { r2Keep, telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend } from "./dsor/adapters/channels/messaging";
@@ -42,7 +45,7 @@ import { createDoor } from "./dsor/door";
 import { touchedImports } from "./import/touched";
 import { challengeAnswer, mayBringBooks, openSignUpFrom } from "./auth/open-sign-up";
 import { postgresKeyStore, recordsStore } from "./platform/postgres-api-keys";
-import { checkedChat } from "./privacy/chat";
+import { type Asked, checkedChat } from "./privacy/chat";
 import { cleaner } from "./privacy/clean";
 import { filterFrom } from "./privacy/filter";
 import { postgresFeedback } from "./feedback/postgres-feedback";
@@ -50,11 +53,13 @@ import { lessonsFor, suggesterIn } from "./learning/in-worker";
 import { signOff } from "./learning/signoff";
 import { searchIn } from "./search/in-worker";
 import { maskingFor } from "./search/masking";
-import { receiveDocument, startIngest } from "./search/upload";
+import { olderWork, receiveDocument, startIngest } from "./search/upload";
 import type { AccountBalance, Caller } from "./dsor/types";
 import { billingApi } from "./api/billing";
 import { lessonsApi } from "./api/lessons";
 import { skillsApi } from "./api/skills";
+import { operationsApi } from "./api/operations";
+import { isOurFirm } from "./operations/in-worker";
 import { billingOn, mayBill } from "./billing/in-worker";
 import { billingStore } from "./billing/store";
 import { companyApi } from "./api/company";
@@ -72,7 +77,7 @@ import { stoppedMonths } from "./month/stopped";
 import { postgresCaseFile } from "./ssor/postgres-case-file";
 import { newestOver, transitionsOver } from "./mcp/transitions";
 import { hooksOf, readyHooksOf } from "./mcp/deliver-in";
-import { dropHooksOf } from "./mcp/webhooks";
+import { dropHooksOf, webhooksOn } from "./mcp/webhooks";
 import { admittedRules } from "./rules/admitted";
 import type { CloseReply } from "./worker/contract";
 
@@ -138,7 +143,7 @@ type Coordinator = ReturnType<Env["COORDINATOR"]["get"]>;
 // the kept Better Auth reaches only through the request it is answering.
 const authScope = requestScope<{ pool: AuthPool; env: Env }>("Sign-in's database");
 const keptAuth = keptOne<LedgerAuth>({ ready: (auth) => auth.$context, waitMs: 5_000 });
-type Chat = { askAsIn(person: Caller, key: MonthKey, input: { text: string; requestId: string }): Promise<CloseReply> };
+type Chat = { askAsIn(person: Caller, key: MonthKey, input: Asked): Promise<CloseReply> };
 
 export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Handler | null {
   const origin = originOf(env.APP_ORIGIN);
@@ -175,6 +180,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
       // Opened for this request only, and closed once it is answered (or after, for work the channels finish later).
       const authDb = authScope.current().pool;
       const records = recordsOver(recordsUrl);
+      // Step 30: every file a request keeps is written through this, so none can land behind a firm's deletion.
+      const evidence = env.EVIDENCE && filesOfStayingFirms(records, env.EVIDENCE);
       let later: Promise<unknown> | undefined;
       try {
         const auth: LedgerAuth = await keptAuth.get(authSettings, buildAuth);
@@ -183,13 +190,12 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         const activity = activityLog(records);
         // Pausing or stopping the work is never held up by the log: it is done first, and a failure to keep it is told to us.
         const noteAfter = (firmId: string, n: Noted) => activity.note(firmId, n).catch(() => console.error(JSON.stringify({ event: "activity_not_kept", what: n.what })));
-        const assigned = (firmId: string, userId: string, clientId: string) => store.assigned(firmId, userId, clientId);
         const coordinator = (firmId: string): Coordinator => env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`));
         // Step 43: approved lessons, for a question about a line.
         const lessons = suggesterIn(env, records, (firmId) => coordinator(firmId));
         // A conversation is about one client's month; the worker binds it to that desk on first use (askAsIn).
         // Step 30: the firm's coordinator notes each conversation first, so a firm that leaves can have every one deleted.
-        const chat = async (person: Caller, desk: { clientId: string; month: string }, conversation: string, input: { text: string; requestId: string }) => {
+        const chat = async (person: Caller, desk: { clientId: string; month: string }, conversation: string, input: Asked) => {
           await env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${person.firmId}`)).noteConversation(person.firmId, conversation);
           return (env.CLOSE_WORKER.get(env.CLOSE_WORKER.idFromName(conversation)) as unknown as Chat).askAsIn(person, { firmId: person.firmId, ...desk }, input);
         };
@@ -211,10 +217,11 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         const stepUp = createStepUp({ rpID: new URL(origin).hostname, origin, passkeys, challenges: betterAuthChallenges(auth), now: () => new Date() });
         const linking = touchedLinking({ store: channels, send: sendOn, appOrigin: origin, passkeys, stepUp, now: () => Date.now() });
 
+        const mayBring = (firmId: string) => mayBringBooks(auth, openSignUp, firmId);
         const api = apiV1({
           origin,
           caller,
-          assigned,
+          memberFor: store.memberFor,
           myClients: async (firmId, userId) => {
             const rows = await records.tx(firmId, (q) => q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = $2 ORDER BY client_id", [firmId, userId]));
             return rows.map((r) => String(r.client_id));
@@ -226,7 +233,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: async (by: string) => { await co.stop(by); await noteAfter(firmId, { who: by, what: "stopped" }); }, resume: async (by: string) => { await co.resume(by); await noteAfter(firmId, { who: by, what: "worker_changed", about: "stop switch off, the work goes on" }); }, status: () => co.status() };
           },
           start: (person, clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
-          mayBring: (firmId) => mayBringBooks(auth, openSignUp, firmId),
+          mayBring,
           previewChannel: linking.preview,
           confirmChannel: linking.confirm,
           myChannels: (person) => myLinks(channels, person),
@@ -235,14 +242,15 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           // Step 26: a client's month brought in as one package. The door below is made before any request reaches this.
           // Step 32: a client's document for the search: the file kept first, then the Workflow. The firm is the session's.
           addDocument: async (caller, clientId, upload) => {
-            const { EVIDENCE: bucket, DOCUMENT_INGEST: ingest } = env;
-            if (!bucket || !ingest) return { ok: false, status: 503, say: "Documents can't be taken here. Nothing was kept." };
+            const ingest = env.DOCUMENT_INGEST;
+            if (!evidence || !ingest) return { ok: false, status: 503, say: "Documents can't be taken here. Nothing was kept." };
             return receiveDocument(
               {
                 privacy: maskingFor(env),
                 mayStart: () => coordinator(caller.firmId).mayStart(),
                 now: () => new Date(),
-                keep: async (name, text, meta) => void (await bucket.put(name, text, { httpMetadata: { contentType: "text/plain; charset=utf-8" }, customMetadata: meta })),
+                keep: async (name, text, meta) => void (await evidence.put(name, text, { httpMetadata: { contentType: "text/plain; charset=utf-8" }, customMetadata: meta })),
+                olderWork: (id) => olderWork(ingest, id),
                 start: async (id, params) => startIngest(ingest, id, params),
               },
               { firmId: caller.firmId, clientId, by: caller.userId },
@@ -255,9 +263,9 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             stepUp,
             confirmedKeys: (firmId, userId) => confirmedPasskeys(auth, firmId, userId),
             keep: async (firmId, clientId, files) => {
-              if (!env.EVIDENCE) throw new Error("No evidence store is bound on this Worker.");
+              if (!evidence) throw new Error("No evidence store is bound on this Worker.");
               for (const f of files) {
-                await env.EVIDENCE.put(evidenceKey(firmId, clientId, `imports/${f.sha256}`), f.text, { httpMetadata: { contentType: "text/csv" }, customMetadata: { name: f.name } });
+                await evidence.put(evidenceKey(firmId, clientId, `imports/${f.sha256}`), f.text, { httpMetadata: { contentType: "text/csv" }, customMetadata: { name: f.name } });
               }
             },
           }),
@@ -269,7 +277,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           stepUp,
           linkSecret,
           now: () => Date.now(),
-          assigned,
+          memberFor: store.memberFor,
           confirmed: (firmId, userId) => confirmedPasskeys(auth, firmId, userId),
           // Step 24 (founder's decision, 18 December 2026): a self-confirmed reviewer's press carries the mark to the month.
           confirmation: (firmId, userId) => reviewerConfirmation(auth, firmId, userId),
@@ -323,7 +331,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         // The door for a call that reaches the books from outside our own chat: a channel's document or an AI app's tool.
         const door = createDoor({
           store,
-          adapterFor: chooseAdapter({ "native-postgres": () => nativeLedgerAdapter(records.ledger) }),
+          adapterFor: withQuickbooks(env, records, chooseAdapter({ "native-postgres": () => nativeLedgerAdapter(records.ledger) })),
           rules: admittedRules(),
           linkSecret,
           now: () => new Date(),
@@ -359,6 +367,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         // Step 23: events from the case file's month changes, and webhook subscriptions in the firm's coordinator.
         transitions: transitionsOver(records, person.firmId),
         hooks: hooksOf(coordinator(person.firmId)),
+        webhooks: webhooksOn(env),
         fetch: (url, init) => outboundFetch(url, init),
         log: (line) => console.log(JSON.stringify(line)),
         // Step 25: each tool call is one job in the firm's usage rows, kept by the person's own firm's coordinator.
@@ -375,7 +384,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         addSample: async (which) => {
           const r = await addSampleClient(records, person.firmId, person.userId, new Date(), which);
           // Step 24: the second sample's made-up receipt, kept where every received document is kept; put again on each press (Codex finding 1).
-          if (r.ok && r.receipt) await env.EVIDENCE?.put(evidenceKey(person.firmId, r.clientId, r.receipt.sha256), r.receipt.text, { httpMetadata: { contentType: r.receipt.mediaType } });
+          if (r.ok && r.receipt) await evidence?.put(evidenceKey(person.firmId, r.clientId, r.receipt.sha256), r.receipt.text, { httpMetadata: { contentType: r.receipt.mediaType } });
           return r;
         },
         // Step 22: a reviewer's marks, in the firm's own coordinator; the firm is the object's own name.
@@ -401,6 +410,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           keys,
           clients: async (firmId) => (await records.tx(firmId, (q) => q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId]))).map((r) => String(r.client_id)),
           stepUp,
+          webhooks: webhooksOn(env),
           hooks: (firmId) => {
             const hooks = readyHooksOf(coordinator(firmId));
             return { list: () => hooks.list(firmId), put: (h) => hooks.put(firmId, h), drop: (id) => hooks.drop(firmId, id) };
@@ -438,14 +448,16 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           now: () => new Date(),
         });
         // Step 39: the owner approves the firm's skills and chooses who may connect an AI app.
-        const skills = skillsApi({ origin, caller, store: skillStore(records), connectRule: store.connectRule, stepUp, clients: async (firmId, userId, all) => (all ? (await records.tx(firmId, (q) => q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId]))).map((r) => String(r.client_id)) : store.clientsOf(firmId, userId)) });
+        // Step 46: our own company's cases, for our own firm's people only.
+        const operations = operationsApi({ origin, caller, stepUp, isOurFirm: async (firmId) => isOurFirm(env, firmId) && (await coordinator(firmId).operationOurs(firmId)).ok, desk: (firmId) => ({ cases: () => coordinator(firmId).operationCases(firmId), filed: () => coordinator(firmId).operationFiled(firmId), faults: () => coordinator(firmId).operationFaults(firmId), answer: (userId, n, answer) => coordinator(firmId).operationAnswer(firmId, userId, n, answer) }) });
+        const skills = skillsApi({ origin, caller, store: skillStore(records), stepUp, clients: async (firmId, userId, all) => (all ? (await records.tx(firmId, (q) => q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId]))).map((r) => String(r.client_id)) : store.clientsOf(firmId, userId)) });
         // Step 44: a reviewer approves the lessons the worker proposed, and says which release of them the firm's jobs get.
-        const lessonsPage = lessonsApi({ origin, caller, clientsOf: (firmId, userId) => store.clientsOf(firmId, userId), confirmedKeys: (firmId, userId) => confirmedPasskeys(auth, firmId, userId), stepUp, signOff: async (headers, o) => {
+        const lessonsPage = lessonsApi({ origin, caller, clientsOf: (firmId, userId) => clientsWhere(store, { firmId, userId }, "review_lessons"), confirmedKeys: (firmId, userId) => confirmedPasskeys(auth, firmId, userId), stepUp, signOff: async (headers, o) => {
           const session = await sessionIdOf(auth, headers);
           if (!session) throw new Error("SIGNOFF_NOBODY: there is no session.");
           return signOff((text, params) => authDb.query(text, params), { sessionId: session, ...o });
         }, ...lessonsFor(env, records, (firmId) => coordinator(firmId)) });
-        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? (await billing.handle(request)) ?? (await skills.handle(request)) ?? (await lessonsPage.handle(request)) ?? api.handle(request) };
+        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? (await billing.handle(request)) ?? (await skills.handle(request)) ?? (await lessonsPage.handle(request)) ?? (await operations.handle(request)) ?? api.handle(request) };
 
         let routes: Handler | undefined;
         if (on.whatsapp || on.telegram) {
@@ -462,6 +474,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
                 {
                   store: channels,
                   members: store,
+                  mayBring,
                   clientOf: async (firmId, userId) => {
                     const rows = await records.tx(firmId, (q) => q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = $2 ORDER BY client_id LIMIT 2", [firmId, userId]));
                     // A client's owner is assigned to exactly one client; anything else is not guessed.
@@ -472,7 +485,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
                     if (channel === "telegram" && tg) return telegramMedia(tg)(ref);
                     throw off(channel);
                   },
-                  keep: r2Keep(env.EVIDENCE!),
+                  keep: r2Keep(evidence!),
                   transcribe: voiceToWords(env),
                   chat,
                   clean: cleanForPhone,

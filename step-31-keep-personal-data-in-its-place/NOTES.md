@@ -165,7 +165,8 @@ Missed: Domain 5 (5.3, question 2), Domain 4 (4.14, question 8)
 
 **Still not done:**
 
-- The 90 in 100 target is still missed. Nothing since has measured the filter's score again, so 15 of 19 and 23 of 28 on new texts stand.
+- The 90 in 100 target is still missed on the live version: 15 of 19 and 23 of 28 on new texts.
+- 25 December 2026: with the stronger rules, typed text scores 103 of 109 on 295 new made-up texts, and with names 220 of 229 ([report](../venture/product/docs/privacy-filter-eval.md)). Claude wrote those texts, so a stranger's would score lower. Not released yet.
 - The score and the speed were not measured on production, only on this Mac and on staging.
 - The filter has only seen made-up texts. No real firm's message has gone through it.
 - What a masked message does to an answer is still not measured.

@@ -3,6 +3,7 @@
 import { costMicros, logJob, type CallIn } from "../usage/usage";
 import type { SpendDesk } from "./check-model";
 import type { Embedder } from "./embed";
+import { errorKind } from "../privacy/clean";
 
 export interface EmbedJob { correlationId: string; jobKind: CallIn["jobKind"]; clientId: string }
 
@@ -20,8 +21,8 @@ export function countedEmbedder(inner: Embedder, o: { spend: SpendDesk; firmId: 
           jobs: [], entries: [],
           calls: [{ callId: `embed:${crypto.randomUUID()}`, ...o.job, model: inner.model, provider: "cloudflare", tokensIn, tokensOut: 0, cacheRead: 0, cacheWrite: 0, costMicros: costMicros(inner.model, t).toString(), currency: "USD", calledAt: o.now().toISOString(), activity: "embed", dataClass: "personal" }],
         });
-      } catch {
-        logJob(o.job.correlationId, { event: "usage_not_counted", firm: o.firmId, calls: 1, say: "The firm's coordinator did not take the embeddings model's cost." }, "warn");
+      } catch (e) {
+        logJob(o.job.correlationId, { event: "usage_not_counted", firm: o.firmId, calls: 1, error: errorKind(e), say: "The firm's coordinator did not take the embeddings model's cost." }, "warn");
       }
       return inner.embed(texts);
     },

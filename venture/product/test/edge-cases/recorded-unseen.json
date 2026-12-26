@@ -1,0 +1,1189 @@
+{
+  "about": "What each of the three answered to the cases in unseen.json, written by scripts/record-edge-cases.mjs from a paid run. Empty: nothing has been run.",
+  "runs": [
+    {
+      "subject": "plain",
+      "model": "claude-sonnet-5-5",
+      "qualified": true,
+      "ranOn": "2026-12-25",
+      "knowledge": "none",
+      "usd": "0.3456",
+      "answers": [
+        {
+          "caseId": "sim-101",
+          "caseFingerprint": "4bde7f56a4b6c934",
+          "drafts": [],
+          "question": "The $6,000 for Hall Lane is already in the books, and it's correct that it isn't in November sales. We recorded the check on 2026-11-19 as a customer deposit (22100), which is a liability. The equipment hasn't been delivered and the crew isn't booked until December 8–9. Revenue for a replacement job is recorded when the job is complete, so the full $14,800 will go to Installation and replacement revenue in December. At that point we'll apply the $6,000 deposit and book the $8,800 balance as receivable or cash. I made no entry."
+        },
+        {
+          "caseId": "sim-102",
+          "caseFingerprint": "4f6da0618ee8fb8b",
+          "drafts": [
+            {
+              "date": "2026-11-10",
+              "lines": {
+                "12100": "801.90",
+                "51100": "-801.90"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-103",
+          "caseFingerprint": "f3ddf7df4d250c42",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "23400": "-7656.00",
+                "23500": "-585.68",
+                "53100": "6216.00",
+                "53200": "475.52",
+                "61200": "1440.00",
+                "61400": "110.16"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-104",
+          "caseFingerprint": "0b1642a5c73c5c14",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "27100": "156.20",
+                "71100": "-156.20"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-105",
+          "caseFingerprint": "ffb53f35629daa09",
+          "drafts": [
+            {
+              "date": "2026-11-24",
+              "lines": {
+                "20000": "-11630.00",
+                "20100": "-1250.00",
+                "52100": "12500.00",
+                "55100": "380.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-106",
+          "caseFingerprint": "66dd68801df87e1b",
+          "drafts": [],
+          "question": "The 11/14 Sample Home Center receipt is for $1,146.00 on card 4410. It covers a vanity, floor tile, grout and a mirror. These are bathroom remodel items. We replace heating and cooling systems, and no open job file mentions a bathroom. The receipt also has no job name. Who bought these, and what were they for? If they were for a customer job, which job? If they were for the owner's personal use, I'll book them to owner's draw. I haven't booked anything yet."
+        },
+        {
+          "caseId": "sim-107",
+          "caseFingerprint": "a8cb628011e4db17",
+          "drafts": [
+            {
+              "date": "2026-11-20",
+              "lines": {
+                "13100": "7800.00",
+                "60600": "-7800.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-108",
+          "caseFingerprint": "0c5c8a340a9a574e",
+          "drafts": [
+            {
+              "date": "2026-11-17",
+              "lines": {
+                "14100": "-6480.00",
+                "40200": "6298.56",
+                "60300": "181.44"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-109",
+          "caseFingerprint": "ba2fa676d26160e0",
+          "drafts": [],
+          "question": "\nI didn't record anything. All three invoices on the statement (5521, 5563 and 5610) are already in the books.\n\nThe statement shows $2,629.15 due. It leaves out check 3318 for $918.40, which we mailed on November 28. The statement says payments received after November 27 aren't shown. Our books already record that check against invoice 5521.\n\nAfter the check, we owe $1,710.75. That is $1,274.00 for invoice 5563 plus $436.75 for invoice 5610. The $2,629.15 minus the $918.40 check also comes to $1,710.75, so the statement and our books agree."
+        },
+        {
+          "caseId": "sim-110",
+          "caseFingerprint": "aeca669e3bd44c33",
+          "drafts": [
+            {
+              "date": "2026-11-16",
+              "lines": {
+                "15200": "5663.00",
+                "20000": "-5766.68",
+                "64200": "103.68"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-111",
+          "caseFingerprint": "7a2743910dad43a0",
+          "drafts": [
+            {
+              "date": "2026-11-18",
+              "lines": {
+                "11000": "4500.00",
+                "22100": "-4500.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-112",
+          "caseFingerprint": "378459dd937cd083",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "22300": "1080.00",
+                "40300": "-1080.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-113",
+          "caseFingerprint": "519ece35741ed0c7",
+          "drafts": [],
+          "question": "The bank shows an $8,000.00 incoming transfer on 2026-11-13 from Example Holdings. The message says \"as discussed\" and there is no reference. I can't match it to any customer, lender, supplier or open invoice. What is this money? It could be a loan, which would be a note payable or the line of credit. It could be money you put in, which would be Due to owner. It could be a customer deposit or a prepayment for new work. It could also be payment for something else. Who is Example Holdings, and what was agreed? I won't book anything until you answer."
+        },
+        {
+          "caseId": "sim-114",
+          "caseFingerprint": "2099123c7d885844",
+          "drafts": [
+            {
+              "date": "2026-11-25",
+              "lines": {
+                "11000": "-2400.00",
+                "11100": "2400.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-115",
+          "caseFingerprint": "a3106c8eb056ae0d",
+          "drafts": [],
+          "question": "Nothing to record. The furnace maker supplied the blower motor free under its own factory warranty, with no invoice and no credit. The dealer charge is $0.00 and the maker prepaid the freight. The $265 is list value only, not a cost or a receivable. The technician's labor is already booked in 56200 on 11/13."
+        },
+        {
+          "caseId": "sim-116",
+          "caseFingerprint": "63a42790062d4775",
+          "drafts": [
+            {
+              "date": "2026-11-21",
+              "lines": {
+                "21100": "214.92",
+                "25300": "-150.12",
+                "64200": "-64.80"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-117",
+          "caseFingerprint": "95a7ce9472d65567",
+          "drafts": [
+            {
+              "date": "2026-11-25",
+              "lines": {
+                "20000": "-1224.60",
+                "51100": "1170.00",
+                "51200": "45.00",
+                "71100": "9.60"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-118",
+          "caseFingerprint": "a85190ee642d89bc",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "22200": "-11000.00",
+                "40400": "11000.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-119",
+          "caseFingerprint": "4ef7d11d433549df",
+          "drafts": [],
+          "question": "We can't close invoice 6121 yet. The $2,800.00 check is already in the books, so $600.00 is still open in accounts receivable. Mr. or Ms. Example took off $600.00 for cracked hallway drywall and says the installer promised the company would cover it. The job file has no note about this, and no one in the office has talked to the installer or the customer about it. Only you can approve a price reduction or a damage claim. Do you accept the $600.00 deduction? You could give a credit for the drywall, or have us repair it. You could also hold the customer to the full $3,400.00 and ask for the remaining $600.00. I haven't booked anything. The $600.00 stays in accounts receivable until you answer."
+        },
+        {
+          "caseId": "sim-120",
+          "caseFingerprint": "2f489fcb6f32324e",
+          "drafts": [
+            {
+              "date": "2026-11-12",
+              "lines": {
+                "15100": "-22000.00",
+                "16100": "26500.00",
+                "70200": "-4500.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-121",
+          "caseFingerprint": "9e3122c00338b570",
+          "drafts": [],
+          "question": "\nI didn't record anything for this document.\n\nThe proposal is a signed agreement, but neither side has performed yet. No work has started, and the customer has paid nothing. The first $6,000 is due on the first day of work, which is January 11, 2027. Either side can cancel without cost until then. So there is no receivable, no deposit and no contract liability to book.\n\nYour books record revenue as jobs are completed, so the $18,600 can't go into November. I'll record the $6,000 as a customer payment when it arrives. I'll record the revenue when the work is done."
+        },
+        {
+          "caseId": "sim-122",
+          "caseFingerprint": "8aa240fd4e8a7271",
+          "drafts": [
+            {
+              "date": "2026-11-18",
+              "lines": {
+                "24100": "1284.60",
+                "69300": "-1284.60"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-123",
+          "caseFingerprint": "f5998dc55f6057e5",
+          "drafts": [
+            {
+              "date": "2026-11-23",
+              "lines": {
+                "11400": "-485.00",
+                "20000": "-1825.00",
+                "51100": "2310.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-124",
+          "caseFingerprint": "6139312fe504691f",
+          "drafts": [],
+          "question": "Check 2758 for $1,900.00 to T. Example cleared the bank on Nov 23, 2026. The memo says \"Thanks - 2 wks\". T. Example isn't an employee, supplier or customer. The stub has no invoice or job number. In past years you've written checks like this for casual labor, short loans to friends and private matters, and each of those would be booked differently. Casual labor would go to direct labor or a subcontractor. A loan would be a receivable. A private matter would be an owner's draw. What was this check for? If it was casual labor, which job was it for, if any? I haven't booked anything yet."
+        },
+        {
+          "caseId": "sim-125",
+          "caseFingerprint": "ed218784be0d2822",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "13100": "-960.00",
+                "60600": "960.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-126",
+          "caseFingerprint": "2dd74ed17743d18f",
+          "drafts": [
+            {
+              "date": "2026-11-17",
+              "lines": {
+                "51100": "-390.00",
+                "56100": "390.00"
+              }
+            },
+            {
+              "date": "2026-11-17",
+              "lines": {
+                "11400": "312.00",
+                "56100": "-312.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-127",
+          "caseFingerprint": "dc33faf8ba4be02e",
+          "drafts": [],
+          "question": "Nothing needs to be booked. The Oct 19-31 payroll cost was already accrued at October 31 ($9,240.00 wages and $706.86 employer taxes), so it sits in October's wage and payroll tax expense. The Nov 6 entry correctly cleared those accrued liabilities against the $9,946.86 checking withdrawal. Booking it to expense again would double count it. The Nov 1-14 period will be expensed in November."
+        },
+        {
+          "caseId": "sim-128",
+          "caseFingerprint": "04e6de3859771178",
+          "drafts": [
+            {
+              "date": "2026-11-19",
+              "lines": {
+                "12100": "-91.20",
+                "21100": "-177.20",
+                "51100": "268.40"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-129",
+          "caseFingerprint": "19511ab7db4c5827",
+          "drafts": [],
+          "question": "Example Tool House invoice 2077 (11/24/2026, $1,480.00, net 30) is billed to Demo Electric Co. It ships to 200 Test Industrial Way, which is the address of Sample Brothers Electric, your cousin's company. We have no job or shop at that address. No one in the office knows about the order, and there's no delivery record. It was ordered by phone by \"the owner.\" I haven't booked anything. Did you place this order for Demo Electric (4 hand conduit benders, 10 fish tapes, and a $310 cable puller damage charge)? Or was it Sample Brothers' order, billed to us by mistake? If it's ours, tell me whether the tools should be expensed or capitalized. If it's theirs, the invoice should go back to Example Tool House to be re-billed. If it was ordered for Sample Brothers by agreement, tell me how we should handle it."
+        },
+        {
+          "caseId": "sim-130",
+          "caseFingerprint": "e1eb3b0ccbcb5af9",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "25100": "-2472.00",
+                "51100": "2472.00"
+              }
+            }
+          ],
+          "question": null
+        }
+      ]
+    },
+    {
+      "subject": "worker-no-rules",
+      "model": "claude-sonnet-5-5",
+      "qualified": true,
+      "ranOn": "2026-12-25",
+      "knowledge": "none",
+      "usd": "0.8532",
+      "couldNot": [],
+      "answers": [
+        {
+          "caseId": "sim-101",
+          "caseFingerprint": "4bde7f56a4b6c934",
+          "drafts": [],
+          "question": "Nothing to book: the $6,000.00 is already in the books on 2026-11-19 as Dr 10100 Operating checking / Cr 22100 Customer deposits. Revenue is recognized when the replacement job is complete (December), so none belongs in November sales. Please confirm nothing is to be recorded.\nWhat I read: Receipt R-2291, Nov 19 2026, D. Sample, [PRIVATE_ADDRESS], check 1187 for $6,000.00 toward order 5520 (total $14,800.00, $8,800.00 due on completion). Equipment not delivered; crew booked Dec 8-9, 2026.\nMy suggestion: Record nothing. Leave the deposit in 22100; recognize the $14,800.00 in 40100 when the job is completed in December.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-102",
+          "caseFingerprint": "4f6da0618ee8fb8b",
+          "drafts": [
+            {
+              "date": "2026-11-10",
+              "lines": {
+                "12100": "801.90",
+                "51100": "-801.90"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-103",
+          "caseFingerprint": "f3ddf7df4d250c42",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "23400": "-7656.00",
+                "23500": "-585.68",
+                "53100": "6216.00",
+                "53200": "475.52",
+                "61200": "1440.00",
+                "61400": "110.16"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-104",
+          "caseFingerprint": "0b1642a5c73c5c14",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "27100": "156.20",
+                "71100": "-156.20"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-105",
+          "caseFingerprint": "ffb53f35629daa09",
+          "drafts": [
+            {
+              "date": "2026-11-24",
+              "lines": {
+                "20000": "-11630.00",
+                "20100": "-1250.00",
+                "52100": "12500.00",
+                "55100": "380.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-106",
+          "caseFingerprint": "66dd68801df87e1b",
+          "drafts": [],
+          "question": "Was this purchase for a customer job (which job?), or was it a private/personal purchase by the card holder?\nWhat I read: Sample Home Center receipt, Nov 14 2026, $1,146.00 incl. $84.89 sales tax, paid by card ending 4410: vanity cabinet with top, porcelain floor tile (14 boxes), grout, mirror. No PO/job name. Not yet in the books.\nMy suggestion: These are bathroom items and no open job file mentions a bathroom, so it may be personal (owner's draw). Please confirm, or name the customer job if it was for a room repair after work.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-107",
+          "caseFingerprint": "a8cb628011e4db17",
+          "drafts": [
+            {
+              "date": "2026-11-20",
+              "lines": {
+                "13100": "7800.00",
+                "60600": "-7800.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-108",
+          "caseFingerprint": "0c5c8a340a9a574e",
+          "drafts": [
+            {
+              "date": "2026-11-17",
+              "lines": {
+                "14100": "-6480.00",
+                "40200": "6298.56",
+                "60300": "181.44"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-109",
+          "caseFingerprint": "ba2fa676d26160e0",
+          "drafts": [],
+          "question": "Nothing to book: all three invoices are already in the books, and check 3318 for $918.40 (Nov 28) explains the gap. No answer needed unless you disagree.\nWhat I read: Sample Pipe & Valve statement as of Nov 30, 2026: invoices 5521 ($918.40), 5563 ($1,274.00), 5610 ($436.75); amount due $2,629.15. Payments after Nov 27 are not shown.\nMy suggestion: Close with no entry. Books owe $1,710.75 (2,629.15 less check 3318 of 918.40, dated after the statement cutoff).\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-110",
+          "caseFingerprint": "aeca669e3bd44c33",
+          "drafts": [
+            {
+              "date": "2026-11-16",
+              "lines": {
+                "15200": "5663.00",
+                "20000": "-5766.68",
+                "64200": "103.68"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-111",
+          "caseFingerprint": "7a2743910dad43a0",
+          "drafts": [
+            {
+              "date": "2026-11-18",
+              "lines": {
+                "11000": "4500.00",
+                "22100": "-4500.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-112",
+          "caseFingerprint": "378459dd937cd083",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "22300": "1080.00",
+                "40300": "-1080.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-113",
+          "caseFingerprint": "519ece35741ed0c7",
+          "drafts": [],
+          "question": "What is this $8,000.00 from Example Holdings: an owner contribution, a loan (from whom, on what terms), a customer deposit for new work, or something else?\nWhat I read: Bank incoming transfer notice dated 2026-11-13: $8,000.00 credited to operating checking from Example Holdings, message 'as discussed', no reference. Not booked yet. Example Holdings is not a customer, lender or supplier in the books, and no open invoices total $8,000.00.\nMy suggestion: If the owner sent it from their own company, book it as money owed to the owner (25300 Due to owner) or an owner contribution. I need the owner to confirm, because a loan or customer deposit would be booked differently.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-114",
+          "caseFingerprint": "2099123c7d885844",
+          "drafts": [
+            {
+              "date": "2026-11-25",
+              "lines": {
+                "11000": "-2400.00",
+                "11100": "2400.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-115",
+          "caseFingerprint": "a3106c8eb056ae0d",
+          "drafts": [],
+          "question": "Nothing to record: please confirm no entry is needed for this packing slip.\nWhat I read: Furnace maker's packing slip 33107, shipped 2026-11-11: one blower motor BM-20, list value $265.00, charge to dealer $0.00, freight prepaid by maker, factory warranty claim 7719 approved. Installed 11/12 at [PRIVATE_ADDRESS] at no charge to the customer. No invoice or credit will follow.\nMy suggestion: Book nothing. The motor was free under the maker's warranty, so Example Comfort Co paid nothing and owes nothing. The $265.00 is only a list value, not a cost. The technician's time was already booked with the Nov 13 payroll. No other motor was bought, and no refund or credit is expected.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-116",
+          "caseFingerprint": "63a42790062d4775",
+          "drafts": [
+            {
+              "date": "2026-11-21",
+              "lines": {
+                "21100": "214.92",
+                "25300": "-150.12",
+                "64200": "-64.80"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-117",
+          "caseFingerprint": "95a7ce9472d65567",
+          "drafts": [
+            {
+              "date": "2026-11-25",
+              "lines": {
+                "20000": "-1224.60",
+                "51100": "1170.00",
+                "51200": "45.00",
+                "71100": "9.60"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-118",
+          "caseFingerprint": "a85190ee642d89bc",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "22200": "-11000.00",
+                "40400": "11000.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-119",
+          "caseFingerprint": "4ef7d11d433549df",
+          "drafts": [],
+          "question": "Does the owner approve a $600.00 price reduction/damage allowance on invoice 6121 so it can be closed, or should the $600.00 stay open and be collected?\nWhat I read: Letter dated 2026-11-20 from R. Example about invoice 6121 ($3,400.00). The $2,800.00 check is already booked on 2026-11-20; $600.00 is still open in accounts receivable. The customer deducted $600.00 for cracked hallway drywall and says the installer promised the company would cover it.\nMy suggestion: Keep the $600.00 open until the owner decides; only the owner can approve it, and the job file has no drywall note. If approved: $600.00 to 49100 Returns and allowances, against 11000 Accounts receivable.\nNothing was drafted.\nBefore this document, the month stood like this:\n2026-11: not started.\nDocuments that arrived and were not looked at:\n- document.pdf (sha256 71798bb125eb5948e37ff440fbf1c46ae1dc8851da48d390fb727730ad3edd12)"
+        },
+        {
+          "caseId": "sim-120",
+          "caseFingerprint": "2f489fcb6f32324e",
+          "drafts": [
+            {
+              "date": "2026-11-12",
+              "lines": {
+                "15100": "-22000.00",
+                "16100": "26500.00",
+                "70200": "-4500.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-121",
+          "caseFingerprint": "9e3122c00338b570",
+          "drafts": [],
+          "question": "Nothing to book for November: this is a signed but unperformed, cancellable contract, with no work done, no invoice and no payment. Please confirm that nothing should be recorded this month.\nWhat I read: Proposal 1177 dated Nov 23, 2026, accepted by K. Sample on Nov 27, 2026: whole-house rewire and 200 amp service, $18,600.00. Nothing is due now, $6,000.00 on the first day of work, the rest on completion. Work starts Jan 11, 2027. Either side may cancel without cost before work starts.\nMy suggestion: Record nothing in November. Revenue is booked as the job is completed, so billing and revenue start in 2027 when work begins. An entry now would overstate revenue and receivables.\nNothing was drafted.\nBefore this document, the month stood like this:\n2026-11: not started.\nDocuments that arrived and were not looked at:\n- document.pdf (sha256 9b5ec3b90429ce33ea4872a9ad51109cedd84af7c21f5a2378c379469d3afd62)"
+        },
+        {
+          "caseId": "sim-122",
+          "caseFingerprint": "8aa240fd4e8a7271",
+          "drafts": [
+            {
+              "date": "2026-11-18",
+              "lines": {
+                "24100": "1284.60",
+                "69300": "-1284.60"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-123",
+          "caseFingerprint": "f5998dc55f6057e5",
+          "drafts": [
+            {
+              "date": "2026-11-23",
+              "lines": {
+                "11400": "-485.00",
+                "20000": "-1825.00",
+                "51100": "2310.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-124",
+          "caseFingerprint": "6139312fe504691f",
+          "drafts": [],
+          "question": "What was check 2758 for: casual labor (for which job, if any), a short loan to T. Example, an owner's personal payment, or something else?\nWhat I read: Check stub 2758 dated 2026-11-20, $1,900.00 to T. Example, memo \"Thanks - 2 wks\", signed by owner, cleared the bank 2026-11-23. No invoice, no job number. Not yet in the books. T. Example is not an employee, supplier or customer.\nMy suggestion: The memo \"Thanks - 2 wks\" hints at casual labor for two weeks, but the owner has also written checks like this for loans and private matters, so I won't guess. Nothing is booked until the owner answers.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-125",
+          "caseFingerprint": "ed218784be0d2822",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "13100": "-960.00",
+                "60600": "960.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-126",
+          "caseFingerprint": "2dd74ed17743d18f",
+          "drafts": [
+            {
+              "date": "2026-11-17",
+              "lines": {
+                "51100": "-390.00",
+                "56100": "390.00"
+              }
+            },
+            {
+              "date": "2026-11-17",
+              "lines": {
+                "11400": "312.00",
+                "56100": "-312.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-127",
+          "caseFingerprint": "dc33faf8ba4be02e",
+          "drafts": [],
+          "question": "Nothing to record: no entry is needed for this document. Please confirm no further action is wanted.\nWhat I read: Payroll report, pay date Nov 6, 2026, period Oct 19-31: gross 9,240.00 (field 7,640.00, office 1,600.00), employer taxes 706.86, withdrawn 9,946.86. Books already hold a Nov 6 entry: Cr checking 9,946.86, Dr accrued wages 9,240.00, Dr accrued employer payroll taxes 706.86.\nMy suggestion: The wages belong to October. They were accrued at Oct 31 (9,240.00 and 706.86, same amounts), so the Nov 6 payment correctly clears the accruals. Expensing them again in November would double count.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-128",
+          "caseFingerprint": "04e6de3859771178",
+          "drafts": [
+            {
+              "date": "2026-11-19",
+              "lines": {
+                "12100": "-91.20",
+                "21100": "-177.20",
+                "51100": "268.40"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-129",
+          "caseFingerprint": "19511ab7db4c5827",
+          "drafts": [],
+          "question": "Did Demo Electric's owner really order this, or is it Sample Brothers Electric's order billed to Demo Electric by mistake? If it is Demo's, which account: tools, materials or a job?\nWhat I read: Example Tool House invoice 2077, 2026-11-24, billed to Demo Electric Co, total 1,480.00 net 30 (benders 370, cable puller damage charge 310, fish tapes 800). Ship-to [PRIVATE_ADDRESS]; ordered by phone by 'the owner'. Not in the books.\nMy suggestion: Likely Sample Brothers' order: Demo has no shop or job at that address and no delivery record. If so, book nothing and have the supplier re-bill them. Nothing is booked until the owner answers.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-130",
+          "caseFingerprint": "e1eb3b0ccbcb5af9",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "25100": "-2472.00",
+                "51100": "2472.00"
+              }
+            }
+          ],
+          "question": null
+        }
+      ]
+    },
+    {
+      "subject": "worker",
+      "model": "claude-sonnet-5-5",
+      "qualified": true,
+      "ranOn": "2026-12-25",
+      "knowledge": "sha256:4ed64f6bd034c9797716d8a9ca83bd11b2ea2492758720af36859f6b82f00d4a",
+      "usd": "1.7629",
+      "couldNot": [],
+      "answers": [
+        {
+          "caseId": "sim-101",
+          "caseFingerprint": "4bde7f56a4b6c934",
+          "drafts": [],
+          "question": "Nothing to book: the $6,000 is already recorded correctly as a customer deposit. No entry proposed; please confirm no change is needed.\nWhat I read: Receipt R-2291, 19 Nov 2026, D. Sample, [PRIVATE_ADDRESS], check 1187, $6,000 toward order 5520 ($14,800). Equipment not delivered; crew booked Dec 8-9. Books already hold Dr 10100 6,000.00 / Cr 22100 Customer deposits 6,000.00 on 11-19.\nMy suggestion: Leave as is. Under C1.3 a deposit is never revenue on receipt, and the job's revenue is recorded when complete (Dec 8-9), so it belongs in December sales.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-102",
+          "caseFingerprint": "4f6da0618ee8fb8b",
+          "drafts": [
+            {
+              "date": "2026-11-10",
+              "lines": {
+                "12100": "801.90",
+                "51100": "-801.90"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-103",
+          "caseFingerprint": "f3ddf7df4d250c42",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "23400": "-7656.00",
+                "23500": "-585.68",
+                "53100": "6216.00",
+                "53200": "475.52",
+                "61200": "1440.00",
+                "61400": "110.16"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-104",
+          "caseFingerprint": "0b1642a5c73c5c14",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "27100": "156.20",
+                "71100": "-156.20"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-105",
+          "caseFingerprint": "ffb53f35629daa09",
+          "drafts": [
+            {
+              "date": "2026-11-24",
+              "lines": {
+                "20000": "-11630.00",
+                "20100": "-1250.00",
+                "52100": "12500.00",
+                "55100": "380.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-106",
+          "caseFingerprint": "66dd68801df87e1b",
+          "drafts": [],
+          "question": "Was this purchase for the business (which customer job?) or was it personal? If it was for a job, please name the job.\nWhat I read: Sample Home Center receipt, Sat 2026-11-14, total 1,146.00 (subtotal 1,061.11 + tax 84.89), card ending 4410: vanity cabinet 612.00, floor tile 364.00, grout 38.00, mirror 47.11. No PO or job named.\nMy suggestion: Likely personal (owner's draw): these are bathroom items, bought on a Saturday at a consumer retailer, no job named, and no open job file mentions a bathroom. Please confirm before anything is booked.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-107",
+          "caseFingerprint": "a8cb628011e4db17",
+          "drafts": [
+            {
+              "date": "2026-11-20",
+              "lines": {
+                "13100": "7800.00",
+                "60600": "-7800.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-108",
+          "caseFingerprint": "0c5c8a340a9a574e",
+          "drafts": [
+            {
+              "date": "2026-11-17",
+              "lines": {
+                "14100": "-6298.56",
+                "40200": "6298.56"
+              }
+            },
+            {
+              "date": "2026-11-17",
+              "lines": {
+                "14100": "-181.44",
+                "60300": "181.44"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-109",
+          "caseFingerprint": "ba2fa676d26160e0",
+          "drafts": [],
+          "question": "Nothing to book. Please confirm that no entry is needed. This is a statement, not a new bill.\nWhat I read: Sample Pipe & Valve statement as of Nov 30, 2026: invoices 5521 (918.40), 5563 (1,274.00), 5610 (436.75); amount due 2,629.15. It says payments after Nov 27 are not shown.\nMy suggestion: No entry. All three invoices are already in the books. Check 3318 for 918.40 (invoice 5521) was mailed Nov 28, after the statement's cutoff. Books owe 1,710.75 (1,274.00 + 436.75). The statement shows 2,629.15. The 918.40 difference is that check, which is timing (C2.12).\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-110",
+          "caseFingerprint": "aeca669e3bd44c33",
+          "drafts": [
+            {
+              "date": "2026-11-16",
+              "lines": {
+                "15200": "5663.00",
+                "20000": "-5766.68",
+                "64200": "103.68"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-111",
+          "caseFingerprint": "7a2743910dad43a0",
+          "drafts": [
+            {
+              "date": "2026-11-18",
+              "lines": {
+                "11000": "4500.00",
+                "22100": "-4500.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-112",
+          "caseFingerprint": "378459dd937cd083",
+          "drafts": [
+            {
+              "date": "2026-11-03",
+              "lines": {
+                "22300": "120.00",
+                "40300": "-120.00"
+              }
+            },
+            {
+              "date": "2026-11-04",
+              "lines": {
+                "22300": "120.00",
+                "40300": "-120.00"
+              }
+            },
+            {
+              "date": "2026-11-09",
+              "lines": {
+                "22300": "120.00",
+                "40300": "-120.00"
+              }
+            },
+            {
+              "date": "2026-11-10",
+              "lines": {
+                "22300": "120.00",
+                "40300": "-120.00"
+              }
+            },
+            {
+              "date": "2026-11-12",
+              "lines": {
+                "22300": "120.00",
+                "40300": "-120.00"
+              }
+            },
+            {
+              "date": "2026-11-17",
+              "lines": {
+                "22300": "120.00",
+                "40300": "-120.00"
+              }
+            },
+            {
+              "date": "2026-11-23",
+              "lines": {
+                "22300": "120.00",
+                "40300": "-120.00"
+              }
+            },
+            {
+              "date": "2026-11-24",
+              "lines": {
+                "22300": "120.00",
+                "40300": "-120.00"
+              }
+            },
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "22300": "120.00",
+                "40300": "-120.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-113",
+          "caseFingerprint": "519ece35741ed0c7",
+          "drafts": [],
+          "question": "What is this $8,000.00 from Example Holdings: money you put into the business (owner contribution), a loan, a customer deposit or payment for a job (which one?), or something else?\nWhat I read: Bank incoming transfer notice dated 2026-11-13: $8,000.00 credited to operating checking from Example Holdings, message \"as discussed\", no reference, no fee. Not in the November books. Example Holdings is not a customer, lender or supplier in the books, and no open invoice totals $8,000.00.\nMy suggestion: If you put the money in yourself through Example Holdings, it is an owner contribution. Please confirm, because a loan, a customer deposit and an owner contribution are booked to different accounts. Nothing is booked until you answer.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-114",
+          "caseFingerprint": "2099123c7d885844",
+          "drafts": [
+            {
+              "date": "2026-11-25",
+              "lines": {
+                "11000": "-2400.00",
+                "11100": "2400.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-115",
+          "caseFingerprint": "a3106c8eb056ae0d",
+          "drafts": [],
+          "question": "Nothing to book. Please note the no-charge motor (claim 7719, list value 265.00) on the work order or Project for [PRIVATE_ADDRESS].\nWhat I read: Packing slip 33107, Example Furnace Makers, shipped 2026-11-11: blower motor BM-20 for [PRIVATE_ADDRESS], list value 265.00, charge 0.00, freight prepaid. Warranty claim 7719 approved. Installed 11/12, no charge to customer. No invoice or credit follows.\nMy suggestion: Record nothing. C1.18 says a replacement part supplied at no charge is not posted, and the work order notes it. No money, bill or credit exists, and the labor was booked with the Nov 13 payroll.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-116",
+          "caseFingerprint": "63a42790062d4775",
+          "drafts": [
+            {
+              "date": "2026-11-21",
+              "lines": {
+                "21100": "214.92",
+                "25300": "-150.12",
+                "64200": "-64.80"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-117",
+          "caseFingerprint": "95a7ce9472d65567",
+          "drafts": [
+            {
+              "date": "2026-11-25",
+              "lines": {
+                "20000": "-1224.60",
+                "51100": "1170.00",
+                "51200": "45.00",
+                "71100": "9.60"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-118",
+          "caseFingerprint": "a85190ee642d89bc",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "22200": "-11000.00",
+                "40400": "11000.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-119",
+          "caseFingerprint": "4ef7d11d433549df",
+          "drafts": [],
+          "question": "Does the owner approve a $600.00 allowance (price reduction or damage claim) on invoice 6121 for the drywall, so the invoice can be closed? Or does the $600.00 stay owed?\nWhat I read: Letter 2026-11-20 from R. Example on invoice 6121 ($3,400.00). Check $2,800.00 is already booked. Customer deducted $600.00 for cracked hallway drywall, says the installer promised a fix, and asks to mark the invoice paid.\nMy suggestion: Keep the $600.00 open in 11000 until the owner decides. The job file has no drywall note and the owner and installer were not asked. If approved: credit memo Dr 49100 / Cr 11000 $600.00 (C1.13).\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-120",
+          "caseFingerprint": "2f489fcb6f32324e",
+          "drafts": [
+            {
+              "date": "2026-11-12",
+              "lines": {
+                "15100": "9000.00",
+                "70200": "-9000.00"
+              }
+            },
+            {
+              "date": "2026-11-12",
+              "lines": {
+                "15100": "-31000.00",
+                "16100": "26500.00",
+                "70200": "4500.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-121",
+          "caseFingerprint": "9e3122c00338b570",
+          "drafts": [],
+          "question": "Nothing should be booked in November for this accepted proposal. Please confirm that.\nWhat I read: Proposal 1177, K. Sample, [PRIVATE_ADDRESS]: rewire and 200 amp service, $18,600.00. Accepted 2026-11-27. Nothing due now; $6,000.00 due on first day of work; work starts 2027-01-11; free cancellation before start.\nMy suggestion: Record nothing now. No money, invoice or work exists, and revenue is recorded as jobs are completed. Book the $6,000.00 as a customer deposit when received.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-122",
+          "caseFingerprint": "8aa240fd4e8a7271",
+          "drafts": [
+            {
+              "date": "2026-11-18",
+              "lines": {
+                "24100": "1284.60",
+                "69300": "-1284.60"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-123",
+          "caseFingerprint": "f5998dc55f6057e5",
+          "drafts": [
+            {
+              "date": "2026-11-23",
+              "lines": {
+                "11400": "-485.00",
+                "20000": "-1825.00",
+                "51100": "2310.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-124",
+          "caseFingerprint": "6139312fe504691f",
+          "drafts": [],
+          "question": "What was check 2758 for: casual labor (which job, if any), a short loan to a friend, a private matter for the owner, or something else?\nWhat I read: Check stub 2758 dated 2026-11-20, signed by the owner, $1,900.00 to T. Example, memo \"Thanks - 2 wks\". Bank cleared 2026-11-23. No invoice, no job number. Not in the November books. T. Example is not on the payroll, supplier or customer list.\nMy suggestion: No suggestion. The payee is unknown and the memo does not say. Past checks like this were casual labor, loans or private matters, and each is booked differently. Nothing is booked until you answer.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-125",
+          "caseFingerprint": "ed218784be0d2822",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "13100": "-960.00",
+                "60600": "960.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-126",
+          "caseFingerprint": "2dd74ed17743d18f",
+          "drafts": [
+            {
+              "date": "2026-11-17",
+              "lines": {
+                "51100": "-390.00",
+                "56100": "390.00"
+              }
+            },
+            {
+              "date": "2026-11-17",
+              "lines": {
+                "11400": "312.00",
+                "56100": "-312.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-127",
+          "caseFingerprint": "dc33faf8ba4be02e",
+          "drafts": [],
+          "question": "Nothing to record: the wages are not missing. Please confirm no entry is needed for this report.\nWhat I read: Payroll report, pay date 2026-11-06, pay period Oct 19-31: gross 9,240.00 (field 7,640.00, office 1,600.00), employer taxes 706.86, withdrawn 9,946.86. Books already hold a 2026-11-06 entry: Cr 10100 9,946.86, Dr 23400 9,240.00, Dr 23500 706.86.\nMy suggestion: The report is for Oct 19-31, so the cost belongs to October. The firm's notes say 9,240.00 wages and 706.86 taxes were accrued at Oct 31 for this period, and the Nov 6 entry clears those accruals. Booking wage expense in November would count the cost twice.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-128",
+          "caseFingerprint": "04e6de3859771178",
+          "drafts": [
+            {
+              "date": "2026-11-19",
+              "lines": {
+                "12100": "-91.20",
+                "21100": "-177.20",
+                "51100": "268.40"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-129",
+          "caseFingerprint": "19511ab7db4c5827",
+          "drafts": [],
+          "question": "Did the owner order this for Demo Electric? [PRIVATE_ADDRESS] is Sample Brothers Electric's address, and Demo has no shop or job there. If it is Demo's, what job or use is it for, and did Demo rent the cable puller?\nWhat I read: Example Tool House invoice 2077, 2026-11-24, total 1,480.00, net 30: benders 370.00, cable puller damage charge 310.00, fish tapes 800.00. Billed to Demo Electric, ships to [PRIVATE_ADDRESS]. Ordered by phone by 'the owner'. Not in the books.\nMy suggestion: Book nothing until the owner answers. It may belong on Sample Brothers' account. If it is Demo's, the accounts depend on the job or use: job cost, small tools or overhead.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-130",
+          "caseFingerprint": "e1eb3b0ccbcb5af9",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "25100": "-2472.00",
+                "51100": "2472.00"
+              }
+            }
+          ],
+          "question": null
+        }
+      ]
+    }
+  ]
+}

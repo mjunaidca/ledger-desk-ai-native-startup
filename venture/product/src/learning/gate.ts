@@ -70,7 +70,17 @@ export async function runGate(deps: GateDeps, books: BooksRef, candidateId: stri
     const lines = await q("SELECT i.words FROM experience_items i WHERE i.source = 'reviewer' AND i.kind = 'answer' AND i.to_account = $2 AND lesson_matches(i.words, $1::text[]) ORDER BY i.job_id, i.n LIMIT 30", [c.match_words, c.to_account]);
     return { ...(had ? { last: had } : {}), c, cases, read, lines, baseline: await standing(q, books) };
   });
-  if ("had" in seen) return report(seen.had);
+  if ("had" in seen) {
+    const had = report(seen.had);
+    if (had.result !== "passed") return had;
+    // A pass that still holds on the cases may be from an older filter: today's reads the lesson before the pass is used again.
+    const [was] = await deps.sql.learning.tx<Row[]>("lesson_gate", books, (q) => q("SELECT lesson FROM lesson_candidates WHERE candidate_id = $1::uuid", [candidateId]));
+    const hidden = await hiddenIn(deps.clean, String(was!.lesson));
+    if (!hidden.length) return had;
+    // This finding itself is kept, as a no. The filter is not asked for it again: it may be down by then.
+    await keepUnclean(deps.sql, books, candidateId, hidden);
+    return { ...had, result: "rejected", hidden };
+  }
   const { last, c, cases, read, lines, baseline } = seen;
   const author = String(c.proposer_model);
   const candidate: Lesson = { memoryId: "candidate", version: 0, lesson: String(c.lesson), matchWords: c.match_words as string[], account: String(c.to_account), months: [] };
@@ -110,6 +120,20 @@ export async function runGate(deps: GateDeps, books: BooksRef, candidateId: stri
     return report((await q("SELECT * FROM lesson_gate_reports WHERE candidate_id = $1::uuid ORDER BY try DESC LIMIT 1", [candidateId]))[0]!);
   });
 }
+
+/**
+ * Today's filter found something in a lesson whose pass still holds: the finding is kept as a new try, a no, beside the
+ * numbers of that pass. From then on the page shows neither the lesson nor the judge's words about it.
+ */
+const keepUnclean = (sql: GateDeps["sql"], books: BooksRef, candidateId: string, hidden: readonly string[]): Promise<void> =>
+  sql.learning.tx("lesson_gate", books, async (q) => {
+    await q(
+      `INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, try, set_version, baseline, cases, targets, targets_right, fixed, broken, proposer_model, result, hidden_why)
+       SELECT r.firm_id, r.client_id, r.candidate_id, r.try + 1, r.set_version, r.baseline, r.cases, r.targets, r.targets_right, r.fixed, r.broken, r.proposer_model, 'rejected', $2::text[]
+       FROM (SELECT * FROM lesson_gate_reports WHERE candidate_id = $1::uuid ORDER BY try DESC LIMIT 1) r WHERE r.result = 'passed' ON CONFLICT DO NOTHING`,
+      [candidateId, hidden],
+    );
+  });
 
 // Assumed by Claude:
 // - A client with no held-out cases gets no lessons: with nothing to try it on, a candidate is rejected.

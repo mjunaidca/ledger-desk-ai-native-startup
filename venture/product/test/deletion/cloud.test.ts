@@ -13,6 +13,8 @@ const e = env as unknown as { COORDINATOR: Ns; CLOSE_WORKER: Ns };
 type Co = { noteConversation(f: string, n: string): Promise<void>; dropConversation(f: string, n: string): Promise<void>; conversations(f: string): Promise<string[]>; forget(f: string): Promise<{ left: number }>; readyPut(f: string, h: unknown): Promise<void>; readyList(f: string): Promise<Array<{ id: string }>> };
 type Conv = { forget(f: string): Promise<{ left: number }>; keepFile(k: string, b: Uint8Array): Promise<void> };
 let n = 0;
+/** No save is open: what most of these tests are about. */
+const oldSavesEnd = async () => 0;
 
 function bucket(keys: string[], failDelete = false) {
   const held = new Set(keys);
@@ -58,12 +60,30 @@ function stepsFor(runs: WaitingRun[]) {
 }
 
 describe("clearing a leaving firm's Cloudflare stores", () => {
+  it("a file still on its way in when the clearing begins is waited for, then deleted (Codex)", async () => {
+    const w = await firmsWithData(`t${n++}`);
+    const b = bucket(w.files);
+    const late = `evidence/${w.fa}/c1/documents/${"d".repeat(64)}`;
+    const s = stepsFor([{ runId: "r1", firmId: w.fa, stage: "content", workflowIds: [] }]);
+    await clearCloud(s.steps, { oldSavesEnd: async () => { b.held.add(late); return 0; }, evidence: b, coordinator: (f) => w.co(f), conversation: (x) => w.conv(x) });
+    expect([...b.held].filter((k) => k.startsWith(`evidence/${w.fa}/`))).toEqual([]);
+    expect(s.lines.at(-1)).toMatchObject({ store: "cloud", action: "deleted" });
+  });
+  it("one that does not end in time: no file is called cleared, and the run stays waiting", async () => {
+    const w = await firmsWithData(`t${n++}`);
+    const b = bucket(w.files);
+    const s = stepsFor([{ runId: "r1", firmId: w.fa, stage: "content", workflowIds: [] }]);
+    await clearCloud(s.steps, { oldSavesEnd: async () => 2, evidence: b, coordinator: (f) => w.co(f), conversation: (x) => w.conv(x) });
+    expect(s.lines.map((l) => [l.store.replace(/\d+$/, ""), l.action, l.after])).toEqual([["cloud:workflows", "deleted", 0], ["cloud:open-saves:failed-", "could_not", 2]]);
+    expect(b.held.size).toBe(w.files.length);
+  });
   it("deletes firm A's files, conversations and coordinator, and nothing of firm B or of firm A-B", async () => {
     const t = `t${n++}`;
     const w = await firmsWithData(t);
     const b = bucket(w.files);
     const asked: string[] = [];
     const stores: CloudStores = {
+      oldSavesEnd,
       evidence: b,
       workflow: workflows({}).binding,
       coordinator: (f) => w.co(f),
@@ -89,7 +109,8 @@ describe("clearing a leaving firm's Cloudflare stores", () => {
     const t = `t${n++}`;
     const w = await firmsWithData(t);
     const s = stepsFor([{ runId: "r1", firmId: w.fa, stage: "content", workflowIds: [] }]);
-    const stores: CloudStores = { evidence: bucket(w.files), coordinator: (f) => w.co(f), conversation: (x) => w.conv(x) };
+    const stores: CloudStores = {
+      oldSavesEnd, evidence: bucket(w.files), coordinator: (f) => w.co(f), conversation: (x) => w.conv(x) };
     await clearCloud(s.steps, stores);
     expect(await clearCloud(s.steps, stores)).toEqual([]);
     expect(s.lines).toHaveLength(5);
@@ -99,7 +120,7 @@ describe("clearing a leaving firm's Cloudflare stores", () => {
     const t = `t${n++}`;
     const w = await firmsWithData(t);
     const s = stepsFor([{ runId: "r1", firmId: w.fa, stage: "content", workflowIds: [] }]);
-    await clearCloud(s.steps, { evidence: bucket(w.files, true), coordinator: (f) => w.co(f), conversation: (x) => w.conv(x) });
+    await clearCloud(s.steps, { oldSavesEnd, evidence: bucket(w.files, true), coordinator: (f) => w.co(f), conversation: (x) => w.conv(x) });
     expect(s.lines.map((l) => l.store)).not.toContain("cloud");
     // The firm's coordinator still has its list, so a later run can still find every conversation.
     expect(await w.co(w.fa).conversations(w.fa)).toHaveLength(1);
@@ -142,7 +163,7 @@ describe("the firm's months still running", () => {
     const other = w.wf(w.fab);
     const wf = workflows({ [own]: "running", [other]: "running" });
     const s = stepsFor([run(w.fa, [own, other])]);
-    await clearCloud(s.steps, { evidence: bucket(w.files), workflow: wf.binding, coordinator: (f) => w.co(f), conversation: (x) => w.conv(x) });
+    await clearCloud(s.steps, { oldSavesEnd, evidence: bucket(w.files), workflow: wf.binding, coordinator: (f) => w.co(f), conversation: (x) => w.conv(x) });
     expect(wf.terminated).toEqual([own]);
     expect(s.lines.map((l) => l.store.replace(/-\d+$/, ""))).toEqual(["cloud:workflows:not-this-firm:failed", "cloud:workflows", "cloud:r2", "cloud:conversations", "cloud:coordinator", "cloud"]);
   });
@@ -159,7 +180,7 @@ describe("the firm's months still running", () => {
       const bound = binding && why !== "get" ? workflows({ [id]: "running" }, { statusFails: why === "status", stuck: why === "stuck" }).binding : binding;
       const b = bucket(w.files);
       const s = stepsFor([run(w.fa, [id])]);
-      await clearCloud(s.steps, { evidence: b, workflow: bound, coordinator: (f) => w.co(f), conversation: (x) => w.conv(x) });
+      await clearCloud(s.steps, { oldSavesEnd, evidence: b, workflow: bound, coordinator: (f) => w.co(f), conversation: (x) => w.conv(x) });
       expect(s.lines.map((l) => l.store.replace(/-\d+$/, "")), why).toEqual(["cloud:workflows:failed"]);
       expect(b.held.size, why).toBe(w.files.length);
     }
@@ -168,7 +189,7 @@ describe("the firm's months still running", () => {
     const t = `t${n++}`;
     const w = await firmsWithData(t);
     const s = stepsFor([run(w.fa, [w.wf(w.fa)])]);
-    await clearCloud(s.steps, { evidence: bucket(w.files), workflow: workflows({}).binding, coordinator: (f) => w.co(f), conversation: (x) => w.conv(x) });
+    await clearCloud(s.steps, { oldSavesEnd, evidence: bucket(w.files), workflow: workflows({}).binding, coordinator: (f) => w.co(f), conversation: (x) => w.conv(x) });
     expect(s.lines.at(-1)!.store).toBe("cloud");
   });
 });
@@ -182,7 +203,7 @@ describe("deleting one conversation", () => {
     const asked: string[] = [];
     const s = stepsFor([{ runId: "r1", firmId: w.fa, stage: "conversation", conversation: name, workflowIds: [] }]);
     const b = bucket(w.files);
-    await clearCloud(s.steps, { evidence: b, coordinator: (f) => w.co(f), conversation: (x) => { asked.push(x); return w.conv(x); } });
+    await clearCloud(s.steps, { oldSavesEnd, evidence: b, coordinator: (f) => w.co(f), conversation: (x) => { asked.push(x); return w.conv(x); } });
     expect(asked).toEqual([name]);
     expect(s.lines.map((l) => l.store)).toEqual(["cloud"]);
     expect(await w.co(w.fa).conversations(w.fa)).toEqual([`chat:${w.fa}:u2:c1:2026-11:web`]);
@@ -193,7 +214,7 @@ describe("deleting one conversation", () => {
     const w = await firmsWithData(t);
     const asked: string[] = [];
     const s = stepsFor([{ runId: "r1", firmId: w.fa, stage: "conversation", conversation: `chat:${w.fb}:u1:c1:2026-11:web`, workflowIds: [] }]);
-    await clearCloud(s.steps, { evidence: bucket(w.files), coordinator: (f) => w.co(f), conversation: (x) => { asked.push(x); return w.conv(x); } });
+    await clearCloud(s.steps, { oldSavesEnd, evidence: bucket(w.files), coordinator: (f) => w.co(f), conversation: (x) => { asked.push(x); return w.conv(x); } });
     expect(asked).toEqual([]);
     expect(s.lines).toEqual([{ store: "cloud", action: "could_not", before: 0, after: 0 }]);
   });

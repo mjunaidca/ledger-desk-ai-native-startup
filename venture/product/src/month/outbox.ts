@@ -13,6 +13,7 @@ import { recordsOver } from "../db/records-connection";
 import { postgresCaseFile } from "../ssor/postgres-case-file";
 import type { Announcement, CaseFile } from "./contract";
 import { logJob } from "../usage/usage";
+import { errorKind } from "../privacy/clean";
 
 export interface OutboxWaiting {
   kind: "outbox-waiting";
@@ -24,7 +25,7 @@ export interface DeliveryDeps {
   markSent(outboxId: string): Promise<boolean>;
 }
 
-/** Some rows still wait. The name and code reach the queue's log line, which leaves this message out (causeOf in events.ts). */
+/** Some rows still wait. The name and code reach the queue's log line, which leaves this message out (errorKind in privacy/clean.ts). */
 class StillWaiting extends Error {
   constructor(name: "NotDelivered" | "NotMarkedSent", cause: unknown, message: string) {
     super(message);
@@ -75,9 +76,10 @@ export async function nudgeOutbox(env: Pick<Env, "MONTH_EVENTS">, firmId: string
   try {
     if (!env.MONTH_EVENTS) throw new Error("MONTH_EVENTS is not bound.");
     await env.MONTH_EVENTS.send({ kind: "outbox-waiting", firmId });
-  } catch {
+  } catch (e) {
     // Step 25: with the ID of the job that wrote the announcement (a month's), when there is one.
-    const say = "An announcement could not be queued. It waits for the next scheduled run.";
+    // Step 28's follow-up (25 December 2026): the kind of each error is kept, name and code only, never its message.
+    const say = `An announcement could not be queued (${errorKind(e)}). It waits for the next scheduled run.`;
     if (job) logJob(job, { event: "announcement_waiting", firm: firmId, say }, "warn");
     else console.warn(say);
   }
@@ -87,14 +89,16 @@ export async function nudgeOutbox(env: Pick<Env, "MONTH_EVENTS">, firmId: string
 export async function nudgeWaitingFirms(deps: { firmIds(): Promise<string[]>; waiting(firmId: string): Promise<number>; send(firmId: string): Promise<void> }): Promise<void> {
   const firms = await deps.firmIds();
   let failed = 0;
+  const kinds = new Set<string>();
   for (const firmId of firms) {
     try {
       if ((await deps.waiting(firmId)) > 0) await deps.send(firmId);
-    } catch {
+    } catch (e) {
       failed += 1;
+      kinds.add(errorKind(e));
     }
   }
-  if (failed > 0) throw new Error(`The outbox of ${failed} of ${firms.length} firms could not be checked. The next run tries again.`);
+  if (failed > 0) throw new Error(`The outbox of ${failed} of ${firms.length} firms could not be checked. The next run tries again. Kinds of error: ${[...kinds].join(", ")}.`);
 }
 
 // Assumed by Claude (step 25): a nudge after a month's step carries the month's job ID; the scheduled run's nudge is

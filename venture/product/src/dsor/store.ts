@@ -5,7 +5,7 @@
 import type { ConnectRule } from "../auth/connect-rule";
 import { hasRole, rolesOf } from "../auth/roles";
 import { DEFAULT_MATCH_WINDOW_DAYS, LIVE } from "./duplicates";
-import type { AdapterName, DecisionRecord, DocumentInput, IntentRecord, Proposal, ProposalState, Role } from "./types";
+import type { AdapterName, DecisionRecord, DocumentInput, IntentRecord, OpenTransaction, Proposal, ProposalState, Role } from "./types";
 import type { Workpaper } from "../prove/types";
 import type { ImportLoad, ImportLoaded, ImportedFrom } from "../import/load";
 
@@ -13,6 +13,8 @@ export interface FirmSeed {
   firmId: string;
   /** The largest entry, in the firm's currency, that may ride in the batch approval. */
   exceptionLimit: string;
+  /** Step 26's mark, for a made-up firm in a test. In the database only the founder sets it (src/usage/founder-marks.ts). */
+  rehearsal?: true;
   /** Step 24 (founder's decision, 18 December 2026): roles are a list. The AI is a preparer and nothing else. */
   members: Array<{ userId: string; roles: Role[]; kind: "human" | "ai" }>;
   /** `mappingCheckAccounts`: the cash, receivables and payables accounts a reviewer checks for an export. */
@@ -125,6 +127,9 @@ export interface SavedQuestion {
 
 export type StoredProposal = Proposal & { firmId: string; entryId?: string; file?: { name: string; content: string }; /** The one attempt that is posting it, while EXECUTING. */ attemptId?: string };
 
+/** What the last look before a post reads (whyNotPost in src/dsor/door.ts). */
+export type LastLook = Pick<DoorStore, "preparedInMonth" | "memberFor" | "client" | "proposalsFor">;
+
 export interface DoorStore {
   seed(firm: FirmSeed): Promise<void>;
   // Read-only views for tests and for the audit screen. None of these can change a record.
@@ -150,6 +155,10 @@ export interface DoorStore {
   /** The firm's clients that have a closing day, for the schedule. */
   closeDays(firmId: string): Promise<Array<{ clientId: string; closeDay: number }>>;
   assigned(firmId: string, userId: string, clientId: string): Promise<boolean>;
+  /** The person's roles, if this client is theirs, read in one look. Two looks can add up to a right the person never had. */
+  memberFor(firmId: string, userId: string, clientId: string): Promise<{ roles: Role[]; kind: "human" | "ai" } | null>;
+  /** The reads of the last look before a post, made on a transaction of this firm that is already open. Only where the records are in a database. */
+  inside?(q: OpenTransaction): LastLook;
   recordDecision(d: Omit<DecisionRecord, "id">): Promise<DecisionRecord>;
   /** Atomic: the first caller with this key creates the proposal; the same hash replays it; another hash conflicts. */
   claimProposal(scope: KeyScope, payloadHash: string, make: (id: string) => Proposal): Promise<ClaimResult>;
@@ -275,6 +284,12 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown; mar
     },
     async closeDays(firmId) {
       return (firms.get(firmId)?.clients ?? []).flatMap(({ clientId, closeDay }) => (closeDay === undefined ? [] : [{ clientId, closeDay }]));
+    },
+    async memberFor(firmId, userId, clientId) {
+      const f = firms.get(firmId);
+      if (leaving.has(firmId) || !f?.assignments.some((a) => a.userId === userId && a.clientId === clientId)) return null;
+      const m = f.members.find((x) => x.userId === userId);
+      return m ? { roles: rolesOf(m.roles), kind: m.kind } : null;
     },
     async assigned(firmId, userId, clientId) {
       return Boolean(firms.get(firmId)?.assignments.some((a) => a.userId === userId && a.clientId === clientId));

@@ -14,7 +14,7 @@ import { type Binding, confirmations } from "./confirm";
 import { guideFor, LISTED } from "./listed";
 import { SCREENS } from "./screens.generated";
 import { z } from "zod";
-import { aRoleWords, may, roleWords, yourRole } from "../auth/roles";
+import { type Action, aRoleWords, may, roleWords, yourRole } from "../auth/roles";
 import type { DoorStore } from "../dsor/store";
 import type { Caller, Door } from "../dsor/types";
 import { type EntryLink, monthJobId, type UsageIn } from "../usage/usage";
@@ -33,7 +33,7 @@ import type { SampleResult } from "../sample/add";
 import type { MatterState } from "../month/contract";
 import { workflowIdFor } from "../month/ids";
 import { cursors, EVENT_NAMES, type EventName, eventList, forPerson, mayHear, occurrence, parseArgs, type Position, positionOf, type Transition } from "./events";
-import { grant, type HookStore, hookId, startingPoint, validSecret, validUrl, verifyEndpoint } from "./webhooks";
+import { grant, type HookStore, hookId, startingPoint, validSecret, validUrl, verifyEndpoint, WEBHOOKS_OFF } from "./webhooks";
 import { decidedOf, EVENTS, monthOfHandle, NO_SUCH_TASK, pagesOf, TASKS, type TaskView, taskView, wantsTasks, wireTask } from "./long-work";
 
 export interface Connection {
@@ -74,6 +74,8 @@ export interface Connection {
   transitions?(after: Position | null, limit: number): Promise<Transition[]>;
   /** Step 23: webhook subscriptions, kept in the firm's coordinator. Absent: events by poll only. */
   hooks?: HookStore;
+  /** Step 45: whether webhooks are on here (webhooksOn). Absent: off, so a subscription is refused in words and ending one still works. */
+  webhooks?: boolean;
   /** Step 24 (F-26): whether the person's yes to this app is still there, asked again after a slow call. Required beside `hooks`. */
   stands?(): Promise<boolean>;
   /** Step 23: the outbound fetch, for checking a webhook endpoint before its first event. */
@@ -139,6 +141,11 @@ const Output = z.object({
 type Shown = z.infer<typeof Output>;
 
 const hex = async (text: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+/** Their role for this client, read in one look on this call, and the role this connection was opened with: both must allow it. */
+async function mayNow(c: Connection, action: Action, clientId: string): Promise<boolean> {
+  return may(c.person.roles, action) && may((await c.store.memberFor(c.person.firmId, c.person.userId, clientId))?.roles, action);
+}
 
 /** Runs one shared tool for the person, as the client's own AI preparer, exactly as our chat does. */
 async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, job: JobNote): Promise<ToolResult> {
@@ -340,8 +347,7 @@ async function jobFor(c: Connection, clientId: string, month: string): Promise<T
   } catch {
     return null;
   }
-  if (!key || !c.matter || !may(c.person.roles, "get_job_status")) return null;
-  if (!(await c.store.assigned(c.person.firmId, c.person.userId, clientId))) return null;
+  if (!key || !c.matter || !(await mayNow(c, "get_job_status", clientId))) return null;
   const matter = await c.matter(clientId, month);
   if (!matter) return null;
   const desk = c.desk(clientId, month).desk;
@@ -369,7 +375,7 @@ async function confirmStart(c: Connection, sure: ReturnType<typeof confirmations
   const clientId = String(args.clientId ?? "");
   const month = String(args.month ?? "");
   // Nothing to confirm for a month that is not this person's to start: the tool itself answers that, as before.
-  if (!may(c.person.roles, "start_month") || !(await c.store.assigned(c.person.firmId, c.person.userId, clientId))) return null;
+  if (!(await mayNow(c, "start_month", clientId))) return null;
   if (c.matter && (await c.matter(clientId, month))) return null;
   // Step 37: said before "are you sure?", so nobody says yes to a month that will not start. No price is agreed and nothing
   // is paid in a chat: an app that can open an address for the person is asked to; every app gets the same address in words.
@@ -644,7 +650,7 @@ function registerEvents(server: McpServer, c: Connection, transitions: NonNullab
 
   const cur = cursors(c.linkSecret);
 
-  srv.setRequestHandler("events/list", { params: z.looseObject({}) }, async () => ({ events: eventList(c.person.roles) }));
+  srv.setRequestHandler("events/list", { params: z.looseObject({}) }, async () => ({ events: eventList(c.person.roles, c.webhooks === true) }));
 
   srv.setRequestHandler("events/poll", { params: EventParams }, async (p: z.infer<typeof EventParams>) =>
     logged(c, "events/poll", async () => {
@@ -660,7 +666,10 @@ function registerEvents(server: McpServer, c: Connection, transitions: NonNullab
       }
       const rows = own(await transitions(at, limit + 1));
       const page = rows.slice(0, limit);
-      const heard = forPerson(name, c.person.roles, mine, args, page);
+      const theirs = forPerson(name, c.person.roles, mine, args, page);
+      // Each client is looked at once more together with the role, so that what they lost since the call began is not heard.
+      const now = new Map(await Promise.all([...new Set(theirs.map((t) => t.clientId))].map(async (id) => [id, (await c.store.memberFor(c.person.firmId, c.person.userId, id))?.roles ?? []] as const)));
+      const heard = theirs.filter((t) => mayHear(name, now.get(t.clientId)!));
       const end = page.length ? positionOf(page[page.length - 1]!) : at;
       return { failed: false, events: heard.map((t) => occurrence(name, t)), cursor: await cur.seal(end), truncated: false, hasMore: rows.length > limit, nextPollMs: NEXT_POLL_MS };
     }).then(({ failed: _f, ...out }) => out),
@@ -673,6 +682,7 @@ function registerEvents(server: McpServer, c: Connection, transitions: NonNullab
   srv.setRequestHandler("events/subscribe", { params: SubscribeParams }, async (p: z.infer<typeof SubscribeParams>) =>
     logged(c, "events/subscribe", async () => {
       const { name, args } = checked(p);
+      if (c.webhooks !== true) throw bad(`${WEBHOOKS_OFF} Ask with events/poll instead.`);
       if (!validUrl(p.delivery.url, c.origin)) throw bad("The callback must be a public https address with a name.");
       if (!validSecret(p.delivery.secret)) throw bad("The secret must be whsec_ and 24 to 64 random bytes in base64.");
       const at = await cur.open(p.cursor);

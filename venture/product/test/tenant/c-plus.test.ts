@@ -50,7 +50,7 @@ const refusedByRole = (text: string) => /you cannot do this: (a|an) [a-z ]+ does
 describe("C+: the chat has no tool that writes to the books", () => {
   it("the chat's tools are the ones that read, draft, start a month or hand out a link: no approve_batch, decide_exception or open_approval", () => {
     // Step 26: send_feedback keeps an item for the founder and writes nothing to the books (test/feedback.test.ts).
-    expect(TOOLS.map((t) => t.name).sort()).toEqual(["answer_question", "approval_links", "ask_books", "ask_month", "draft_entry", "explain_balance", "get_workpaper", "list_accounts", "list_breaks", "month_status", "open_document", "reclassify_line", "search_documents", "send_feedback", "sign_workpaper", "start_month", "what_needs_me"]);
+    expect(TOOLS.map((t) => t.name).sort()).toEqual(["answer_question", "approval_links", "ask_books", "ask_month", "draft_entry", "explain_balance", "get_workpaper", "list_accounts", "list_breaks", "month_entries", "month_status", "open_document", "propose_entries", "read_rules", "reclassify_line", "search_documents", "send_feedback", "sign_workpaper", "start_month", "what_needs_me"]);
   });
 
   it("start_month in a chat proves nothing itself: it asks the month's Workflow to start, once, and says so", async () => {
@@ -126,7 +126,7 @@ describe("one role table decides who may use each tool", () => {
       expect(refusedByRole(r.text), name).toBe(false);
     }
     const ctx = ctxFor(w, VIEWER);
-    for (const name of ["answer_question", "start_month", "approval_links", "open_document", "draft_entry", "reclassify_line", "sign_workpaper"]) {
+    for (const name of ["answer_question", "start_month", "approval_links", "open_document", "draft_entry", "propose_entries", "month_entries", "reclassify_line", "sign_workpaper"]) {
       const r = await runTool(tool(name)!, ctx, { ...M, workpaperId: "wp", lineId: "L1", toAccount: "51000", reason: "x", document: { name: "r.jpg", mediaType: "image/jpeg", sha256: SHA }, reading: { vendor: null, date: null, total: null, currency: null, account: null, rawText: "" } });
       expect(refusedByRole(r.text), name).toBe(true);
     }
@@ -144,7 +144,7 @@ describe("one role table decides who may use each tool", () => {
     const w = await firm();
     expect(refusedByRole((await runTool(tool("month_status")!, ctxFor(w, CLIENT_OWNER), M)).text)).toBe(false);
     expect((await runTool(tool("what_needs_me")!, ctxFor(w, CLIENT_OWNER), M)).text).toBe("2026-11: not started.");
-    for (const name of ["explain_balance", "answer_question", "ask_books", "list_breaks", "list_accounts", "ask_month", "get_workpaper", "start_month", "approval_links", "open_document", "draft_entry", "reclassify_line", "sign_workpaper"]) {
+    for (const name of ["explain_balance", "answer_question", "ask_books", "list_breaks", "list_accounts", "ask_month", "get_workpaper", "start_month", "approval_links", "open_document", "draft_entry", "propose_entries", "month_entries", "reclassify_line", "sign_workpaper"]) {
       const r = await runTool(tool(name)!, ctxFor(w, CLIENT_OWNER), { ...M, question: "q", recon: "R01", workpaperId: "wp" });
       expect(refusedByRole(r.text), name).toBe(true);
     }

@@ -81,23 +81,31 @@ describe("an approval is for the books the entry was drafted for", () => {
     expect(d.ledger.posted()).toHaveLength(1);
   });
 
-  it("moved while the entry is going out: it goes to the books that were checked, never to the new ones", async () => {
-    let onRead: (() => Promise<void>) | undefined;
-    const d = await desk("fake", (s) => new Proxy(s, {
-      get: (t, prop) => prop === "client" ? async (...a: Parameters<DoorStore["client"]>) => {
-        const c = await t.client(...a);
-        const then = onRead;
-        onRead = undefined;
-        await then?.();
-        return c;
-      } : Reflect.get(t, prop),
-    }));
-    const p = await d.propose("k");
-    await d.approve(p);
-    d.asked.length = 0;
-    onRead = () => d.moveTo("spreadsheet-export");
-    expect(await d.door.execute(AI, { proposalId: p.id })).toMatchObject({ ok: true, outcome: "COMMITTED" });
-    expect(d.asked).toEqual(["fake"]);
+  it("moved while the entry is going out: it goes to the books it was approved for or nowhere, never to the new ones", async () => {
+    // The settings are read more than once on the way. The move comes right after each of those reads in turn.
+    const ends: string[] = [];
+    for (let nth = 1; ends.at(-1) !== "COMMITTED"; nth++) {
+      let reads = -Infinity;
+      const d = await desk("fake", (s) => new Proxy(s, {
+        get: (t, prop) => prop === "client" ? async (...a: Parameters<DoorStore["client"]>) => {
+          const c = await t.client(...a);
+          if (++reads === nth) await d.moveTo("spreadsheet-export");
+          return c;
+        } : Reflect.get(t, prop),
+      }));
+      const p = await d.propose("k");
+      await d.approve(p);
+      d.asked.length = 0;
+      reads = 0;
+      const r = await d.door.execute(AI, { proposalId: p.id });
+      ends.push(r.ok ? r.outcome : r.code);
+      expect(d.asked).toEqual(["fake"]);
+      expect(d.ledger.posted()).toHaveLength(r.ok ? 1 : 0);
+      expect(await d.stateOf(p)).toBe(r.ok ? "COMMITTED" : "INVALIDATED");
+    }
+    // Only a move after the last look, just before the post, still finds the entry going to the old books.
+    expect(ends).toEqual([...ends.slice(0, -1).map(() => "STALE_STATE"), "COMMITTED"]);
+    expect(ends.length).toBeGreaterThan(1);
   });
 
   it("an entry on record that does not say which books it is for is not sent", async () => {

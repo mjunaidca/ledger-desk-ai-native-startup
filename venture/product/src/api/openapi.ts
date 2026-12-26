@@ -4,6 +4,7 @@
 import { z } from "zod";
 import { KEY_SCOPES } from "../platform/api-keys";
 import { may } from "../auth/roles";
+import { READY_TO_SIGN, READY_TO_SIGN_VERSION } from "../platform/webhook";
 import { API_TOOLS } from "./public";
 
 const Answer = z.object({
@@ -64,8 +65,15 @@ export function openApi() {
     webhooks: {
       "close.ready": {
         post: {
-          description: "Sent when a client's month is signed and handed over. Signed the Standard Webhooks way with the secret shown when the address was added. Sent again until your address answers 2xx, with the same webhook-id: act on each ID once.",
+          description: "Sent only where webhooks are switched on; where they are off, adding an address is refused and says so. Sent when a client's month is signed and handed over. Signed the Standard Webhooks way with the secret shown when the address was added. Sent again until your address answers 2xx, with the same webhook-id: act on each ID once.",
           requestBody: { content: bodyOf(z.object({ type: z.literal("close.ready"), data: z.object({ clientId: z.string(), month: z.string(), link: z.string().describe("Where to fetch the month, with a key") }) })) },
+          responses: { "200": { description: "Taken" } },
+        },
+      },
+      [READY_TO_SIGN]: {
+        post: {
+          description: `Version ${READY_TO_SIGN_VERSION}. Sent only where webhooks are switched on; where they are off, adding an address is refused and says so. Sent when a month of a client this address was added for waits for a signature. Signed the Standard Webhooks way with this address's own secret, and sent again until your address answers 2xx, with the same webhook-id: act on each ID once. The month may have moved on since "at", so fetch the link before you act. A change that would break a reader gets a new version number.`,
+          requestBody: { content: bodyOf(z.object({ type: z.literal(READY_TO_SIGN), version: z.literal(READY_TO_SIGN_VERSION), data: z.object({ clientId: z.string(), month: z.string(), at: z.string().describe("When it began to wait, ISO 8601"), link: z.string().describe("How the month stands now, with a key") }) })) },
           responses: { "200": { description: "Taken" } },
         },
       },

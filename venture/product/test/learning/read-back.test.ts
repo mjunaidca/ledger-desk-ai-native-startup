@@ -32,6 +32,10 @@ describe("what the filter would hide in a lesson", () => {
     expect(await hiddenIn(marking(["secret", "62100"]), says(["tolvane"]))).toEqual(["account: secret"]);
     expect(await hiddenIn(marking(["private_person", "62100"]), says(["tolvane"]))).toEqual(["account: private_person"]);
   });
+  it("3c: a chart code with a word before it, such as PIN:62100, is no door code in our own sentence", async () => {
+    expect(await hiddenIn(testClean, says(["tolvane"], "PIN:62100"))).toEqual([]);
+    expect(await hiddenIn(testClean, "The gate PIN:62100 opens the yard.")).not.toEqual([]);
+  });
   it("4: a mark that begins in the name and runs on is found", async () => {
     expect(await hiddenIn(marking(["private_address", "stop were filed to account 62100"]), says(["fuel", "stop"]))).toEqual(["sentence: private_address"]);
   });

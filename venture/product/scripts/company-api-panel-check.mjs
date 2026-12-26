@@ -42,7 +42,7 @@ async function open(roles) {
     if (path === "/api/v1/keys" && !post) return json(200, { keys, clients: ["made-up-cafe", "made-up-plumber"], touch: { challenge: "AAAA", rpId: "ledger.test", allowCredentials: [], timeout: 60000, userVerification: "required" } });
     if (path === "/api/v1/keys") return keys.unshift({ id: "k1", name: body.name, scope: body.scope, clientIds: body.clientIds, cancelled: false }), json(201, { id: "k1", key: "ldk_made-up-shown-once" });
     if (path === "/api/v1/keys/k1/cancel") return (keys[0].cancelled = true), json(200, { cancelled: true });
-    if (path === "/api/v1/webhooks" && !post) return json(200, { webhooks: hooks });
+    if (path === "/api/v1/webhooks" && !post) return json(200, { sending: true, webhooks: hooks });
     if (path === "/api/v1/webhooks") return hooks.push({ id: "h1", url: body.url, event: "close.ready", madeAt: now }), json(201, { id: "h1", secret: "made-up-signing-secret" });
     if (path === "/api/v1/worker") return post && (month = body.state), json(200, { worker: "active", chat: "active", month });
     if (path.startsWith("/api/")) return json(404, { error: "No such route." });
@@ -68,7 +68,7 @@ const shot = async (page, name) => { if (shots) await page.screenshot({ path: jo
   await shot(page, "owner-key-made");
   await page.getByRole("button", { name: "I have copied it" }).click();
   check("then it is gone from the page", !(await page.content()).includes("ldk_"));
-  await page.getByLabel("Tell a program when a client's month is signed").fill("https://program.example/ledger");
+  await page.getByLabel("Tell a program about your clients' months").fill("https://program.example/ledger");
   await page.getByRole("button", { name: "Add this address" }).click();
   check("an address is added and its signing secret shown once", await page.getByLabel("the signing secret of this address").inputValue({ timeout: 5000 }).then(Boolean, () => false));
   await page.getByRole("button", { name: "Cancel month-end script" }).click();

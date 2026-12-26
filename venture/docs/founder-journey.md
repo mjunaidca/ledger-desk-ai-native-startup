@@ -927,3 +927,42 @@ Claude's view, from this step's files, last changed on 25 December 2026. Not clo
 **In my words:** I learned more from the showing that failed than from all the tests that passed. *(Picked by me from Claude's options, 25 December 2026.)*
 
 Assumed by Claude: the "Before" column is the state at `e19e6c1`, step 43's last commit.
+
+## Step 45: Your Moat (24 December 2026, not finished)
+
+Claude's view, from this step's files and messages; not confirmed by me yet. Nothing is committed or released.
+
+| | Before | After |
+| --- | --- | --- |
+| Where a client's QuickBooks books could be read | Only through Intuit's own tool or an export file | An adapter of our own, tested on our own fake, and by 13 of the same 17 checks in Intuit's sandbox |
+| Who hears that a month is ready to sign | People at the firm, in an AI app | One client's outside accountant too, by a signed message |
+| How we know we beat a general assistant | We believed it | Measured on AI-written cases, and we didn't win. 56 hard cases written by an AI playing a CA, checked by a separate AI, and run against plain Claude. Real cases from a working accountant: 0 of 20. |
+| What our moat is | An open question since step 4 | The evidence is laid out for and against. We scored it 3 of 15 and say plainly that we have no moat today |
+
+**Not changed yet:** 0 customers, no page to connect a QuickBooks company, and no real case.
+
+**In one line (Claude):** what a rival can't copy is not in the code yet; it is in cases and customers we don't have.
+
+**In my words** (chosen from options Claude offered)**:** Before this step I believed what we built was special. Now I ask what a rival couldn't copy, and today the answer is nothing yet.
+
+Assumed by Claude: the "Before" column is the state at `d645ba7`.
+
+## Step 46: The Company Runs on Workers (24 December 2026, still open)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| What stalls if the founder is gone for a week | Known in pieces, from the audit and the runbook | One ranked map, with the cost today and with one firm |
+| Who the workers work for | Customers' firms only | Two also work for our own company: one sorts support messages, one watches for late months |
+| How a message on the support form is noticed | Someone runs a script to look | Once released: within half an hour, and a serious one goes to the founder's phone |
+| What happens when nobody answers | Nothing | An AI reminds, and pauses a worker that went wrong. It can't approve |
+| How we know that a quiet week is really quiet | We don't | One line every day, also when nothing happened |
+
+**Not changed yet:** nothing is in production, the workers have run only on staging, with made-up messages, every hard case still waits for one person, and the week away (11 to 15 January 2027) has not happened.
+
+**In one line (Claude):** the company can now notice without the founder, but it can't yet decide without them.
+
+**In my words:** My company can notice without me, but can't decide without me. *(Picked by the founder from options worded by Claude.)*
+
+Assumed by Claude: the "Before" column is the state after step 43.

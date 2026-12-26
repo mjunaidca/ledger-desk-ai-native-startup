@@ -16,10 +16,12 @@ const day = (date: string) => Date.parse(`${date}T00:00:00Z`);
 /** What the entry is for in all: its debits. One bill split over several accounts still has one total. */
 const total = (entry: EntryInput) => sumCents(entry.lines.map((l) => l.amount).filter((a) => toCents(a) > 0n));
 
-/** The months the window touches, the entry's own first. */
+/** Every month the window touches, the entry's own first. A long window has months between its two ends. */
 export function monthsToRead(entry: EntryInput, windowDays: number): string[] {
   const at = (days: number) => new Date(day(entry.date) + days * DAY_MS).toISOString().slice(0, 7);
-  return [...new Set([entry.month, at(-windowDays), at(windowDays)])];
+  const months = [entry.month];
+  for (let month = at(-windowDays); month <= at(windowDays); month = new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)), 1)).toISOString().slice(0, 7)) months.push(month);
+  return [...new Set(months)];
 }
 
 /** An entry in one of these states is in the books, or may still get there. */

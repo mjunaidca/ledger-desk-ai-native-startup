@@ -84,6 +84,7 @@ describe(`ten made-up receipts on a real model (${E.LIVE_MODEL})`, () => {
         clientDocument: clientDocumentVia(w.door),
         send: async (_c, _to, text) => void replies.push(text),
         clean: testClean,
+        mayBring: async () => true,
         appOrigin: "https://ledger.test",
         now: () => SENT.getTime(),
       };

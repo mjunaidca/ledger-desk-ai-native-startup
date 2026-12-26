@@ -47,7 +47,7 @@ const DOOR: Record<string, string> = {
   reject_batch: "rejected the month's entries", expire_batch: "the wait for approval ran out", expire_exception: "the wait for a decision ran out",
   decide_exception: "decided on one entry", execute: "posted an approved entry", sign_workpaper: "signed a balance", import_month: "brought a month in",
   confirm_source: "confirmed the books' source", mapping_check: "checked the account list", confirm_mapping: "confirmed the account list",
-  attach_document: "gave a document", reconcile_unknown: "checked whether an entry reached the books",
+  attach_document: "gave a document", reconcile_unknown: "checked whether an entry reached the books", settle_by_hand: "looked in the client's books and said what became of an entry",
 };
 
 /** Who a row is about, by name where there is one. */

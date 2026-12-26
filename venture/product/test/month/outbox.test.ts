@@ -170,10 +170,10 @@ describe("who says that something waits", () => {
     const sent: string[] = [];
     const run = nudgeWaitingFirms({
       firmIds: async () => ["firm-a", "firm-b", "firm-c"],
-      waiting: async (f) => { if (f === "firm-a") throw new Error("down"); return f === "firm-c" ? 2 : 0; },
+      waiting: async (f) => { if (f === "firm-a") throw Object.assign(new Error("a customer's row"), { name: "NeonDbError", code: "23505" }); return f === "firm-c" ? 2 : 0; },
       send: async (f) => void sent.push(f),
     });
-    await expect(run).rejects.toThrow(/1 of 3/);
+    await expect(run).rejects.toThrow(/1 of 3.*Kinds of error: NeonDbError 23505\.$/);
     expect(sent).toEqual(["firm-c"]);
   });
 });

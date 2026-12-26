@@ -7,6 +7,7 @@
 // is recorded and does the rest. The run is finished only when every store is checked, including what the Worker
 // clears in Cloudflare, and the check finds nothing left.
 import { conversationOfFirm } from "../month/ids";
+import { oldSavesEnd } from "./open-saves";
 import { type Action, actionFor, deleteOrder, NEVER_DELETED, type Stage } from "./plan";
 
 type Row = Record<string, unknown>;
@@ -90,9 +91,9 @@ export async function finishConversation(db: Db, firmId: string, conversation: s
 
 /**
  * Runs the stage: each table, then sign-in, then the check. `stopAfter` stops after that many stores, as a crash
- * would (the tests use it; the script never does).
+ * would (the tests use it; the script never does). `waitMs` is how long the last check waits for saves still open.
  */
-export async function runStage(db: Db, firmId: string, stage: Stage, opts: { stopAfter?: number } = {}): Promise<Report> {
+export async function runStage(db: Db, firmId: string, stage: Stage, opts: { stopAfter?: number; waitMs?: number } = {}): Promise<Report> {
   const run = await asEraser(db, firmId, async (c) => (await c.query("SELECT run_id FROM deletion_runs WHERE firm_id = $1 AND stage = $2 AND conversation IS NULL", [firmId, stage])).rows[0]);
   if (!run) throw new Error(`No ${stage} run for this firm. Start one first. Nothing was deleted.`);
   const runId = String(run.run_id);
@@ -158,6 +159,16 @@ export async function runStage(db: Db, firmId: string, stage: Stage, opts: { sto
     }))) return report;
   }
 
+  // 2-. Before the sweeps and the check that may finish the run: a save let in before the deletion was asked for may still be
+  // open, and its rows can't be seen until it ends. So it is waited for, and what it saved is swept below.
+  const cleared = (await asEraser(db, firmId, (c) => stepsOf(c, runId))).get("cloud");
+  let stillOpen = 0;
+  if (cleared && cleared.action !== "could_not") {
+    const c = await db.connect();
+    try { stillOpen = await oldSavesEnd(async (t) => (await c.query(t)).rows, opts.waitMs ?? 60_000); } finally { c.release(); }
+  }
+  if (stillOpen) report.waiting.push(`database: ${stillOpen} transaction(s) that were open before the last check have not ended, and may still save something. Run this again`);
+
   // 2a. The same for sign-in, in both stages: a person of two firms can still choose the leaving firm until the proof
   // stage removes it, and their session points at it again. The app refuses them; this clears the pointer. One line a run.
   const waysIn = async (c: Conn) => Number((await c.query("SELECT deletion_sign_in('check:content') AS n")).rows[0]!.n);
@@ -217,7 +228,7 @@ export async function runStage(db: Db, firmId: string, stage: Stage, opts: { sto
   report.left = check.left;
   if (!check.cloud) report.waiting.push("cloud: the Worker has not yet cleared the firm's files, objects and Workflows (it looks at each scheduled run: 03:00, 12:00 and 18:00 UTC)");
   if (check.cloud?.action === "could_not") report.waiting.push(`cloud: the Worker could not clear one store; see the lines starting "cloud:"`);
-  if (check.left.length === 0 && check.cloud && check.cloud.action !== "could_not") {
+  if (check.left.length === 0 && cleared && cleared.action !== "could_not" && !stillOpen) {
     await once("finished", async () => ({ action: "finished", before: 0, after: 0, note: "every store checked: nothing left" }));
     report.finished = true;
   }

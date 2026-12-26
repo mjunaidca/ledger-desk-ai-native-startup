@@ -89,8 +89,9 @@ describe("one run of the schedule", () => {
   });
 
   it("one firm that cannot be read does not hold up the others, and the run is reported as failed", async () => {
-    const d = deps({ due: async (f) => { if (f === "firm-a") throw new Error("down"); return ["client-x"]; } });
-    await expect(queueDueMonths(d.deps)).rejects.toThrow(/1 of 2 firms/);
+    // The kind of error is told, by name and code, and never its message, which can quote a customer's row.
+    const d = deps({ due: async (f) => { if (f === "firm-a") throw Object.assign(new Error("a customer's row"), { name: "NeonDbError", code: "23505" }); return ["client-x"]; } });
+    await expect(queueDueMonths(d.deps)).rejects.toThrow(/1 of 2 firms.*Kinds of error: NeonDbError 23505\.$/);
     expect(d.sent.flat()).toEqual([due({ firmId: "firm-b", clientId: "client-x", month: MONTH })]);
   });
 

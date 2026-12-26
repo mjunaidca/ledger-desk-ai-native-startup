@@ -136,7 +136,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
           if (read > 1) await step.sleep(named("wait-for-the-books", "", times("wait-for-the-books")), SETTLE_AGAIN);
           settled = await run(named("settle-unknown", "", times("settle-unknown")), () => work("settle-unknown"));
         }
-        if (settled.unknown) return { state: "outcome_unknown", reason: "It is not known whether an entry reached the books. It may still arrive, so a person must look." };
+        if (settled.unknown) return { state: "outcome_unknown", reason: "It is not known whether an entry reached the books. It may still arrive, or someone may have changed it in the books, so a person must look." };
         if (settled.halt) return settled.halt;
         if (failed) return { state: "stopped", reason: "The posting step failed. What had been sent is settled; the rest was not sent." };
         if (!settled.left) break;

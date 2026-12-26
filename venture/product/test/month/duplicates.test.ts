@@ -9,6 +9,40 @@ import { startMonthIn, workflowIdFor } from "../../src/month/start";
 import { CLIENT_1, FIRM_A, MONTH } from "../kit";
 import { loaded, monthlyClose } from "../month-kit";
 
+it("a correction that no longer holds, or whose place was taken, is not asked again and doesn't stop the month (step 45)", async () => {
+  const l = await loaded();
+  const instance = await introspectWorkflowInstance(monthlyClose(), workflowIdFor(l.key));
+  try {
+    await startMonthIn(env, l.key);
+    await instance.waitForStepResult({ name: "open-approval" });
+    const first = await l.co.inspect(CLIENT_1, MONTH);
+    const ids = await runInDurableObject(l.co, async (o) => {
+      const { store } = (o as unknown as { standInWorld: { store: DoorStore } }).standInWorld;
+      const model = (await store.proposals())[0]!;
+      const put = async (key: string, over: object, state: "INVALIDATED" | "COMMITTED") => {
+        const entry = { ...model.entry, vendor: undefined, ...over };
+        const r = await store.claimProposal({ firmId: l.key.firmId, clientId: CLIENT_1, callerId: model.preparedBy, operation: "propose", key }, `h-${key}`, (id) => ({ id, clientId: CLIENT_1, month: MONTH, entry, payloadHash: `h-${key}`, state, lane: "exception", exceptionReasons: [], preparedBy: model.preparedBy, books: model.books }) as never);
+        if (r.status === "conflict" || r.status === "taken") throw new Error(r.status);
+        return r.proposal.id;
+      };
+      const gone = await put("gone", { subject: `corrects:${MONTH}:E-gone`, corrects: "E-gone", ruleId: "D3.16" }, "INVALIDATED");
+      const beaten = await put("beaten", { subject: "document:x" }, "INVALIDATED");
+      await put("winner", { subject: "document:x", memo: "the one that stands" }, "COMMITTED");
+      return [gone, beaten];
+    });
+    await l.co.followLink(first.links.batch as string, "approve");
+    let v = await l.co.inspect(CLIENT_1, MONTH);
+    for (let i = 0; i < 100 && !["waiting_signature", "stopped"].includes(v.matter?.state ?? ""); i++) {
+      await new Promise((done) => setTimeout(done, 50));
+      v = await l.co.inspect(CLIENT_1, MONTH);
+    }
+    expect(v.matter?.state).toBe("waiting_signature");
+    expect(v.proposals.filter((p) => ids.includes(p.id)).map((p) => p.state)).toEqual(["INVALIDATED", "INVALIDATED"]);
+  } finally {
+    await instance.dispose();
+  }
+});
+
 it("the entry is held back, the others post, and the reviewer is asked about that one by its own link", async () => {
   const l = await loaded();
   const instance = await introspectWorkflowInstance(monthlyClose(), workflowIdFor(l.key));

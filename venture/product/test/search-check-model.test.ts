@@ -1,6 +1,6 @@
 // Step 32: the model behind the second check, inside the Worker: through our gateway only, chosen by the register, counted
 // in the firm's budget before the answer is used. No key, no call: a stand-in for the binding. Written before the code.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MODEL_REGISTRY } from "../src/platform/models";
 import { checkThroughGateway, type SpendDesk } from "../src/search/check-model";
 import type { UsageIn } from "../src/usage/usage";
@@ -57,6 +57,10 @@ describe("the second check's model", () => {
     await expect(setUp({ status: 529 }).ask()).rejects.toThrow(/529/);
   });
   it("a cost that could not be counted does not lose the answer", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     expect(await setUp({ recordFails: true }).ask()).toEqual([false, true]);
+    // The line that says so names the kind of error.
+    expect(warn.mock.calls.flat().join(" ")).toMatch(/"event":"usage_not_counted".*"error":"Error"/);
+    warn.mockRestore();
   });
 });

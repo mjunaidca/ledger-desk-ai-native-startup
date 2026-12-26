@@ -3,15 +3,17 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { testEmbedder } from "../../src/search/embed";
 import { runDream, type DreamDeps, type Item, weigh } from "../../src/learning/dream";
-import { recordExperience } from "../../src/learning/experience";
+import { keepMonth, recordExperience } from "../../src/learning/experience";
 import { runGate, type GateDeps } from "../../src/learning/gate";
 import { approveLesson, revokeLesson } from "./as-person";
 import { type Clean, cleaner } from "../../src/privacy/clean";
 import { findLessons, suggest } from "../../src/learning/memory";
+import { lessonLines } from "../../src/learning/page";
 import { learnThisWeek, waitingForGate } from "../../src/learning/week";
 import { matches, wordsOf } from "../../src/learning/words";
 import { PLANTED, stoppedClean, testClean } from "../privacy/kit";
 import { A, A2, addCase, B, facts, keep, MONTHS, printOf, said, type World, world } from "./kit";
+import { newFirm, settings } from "./release-kit";
 
 let w: World;
 beforeAll(async () => { w = await world(); }, 120_000);
@@ -72,6 +74,28 @@ describe("experience: what happened in every finished job", () => {
       await expect(w.sql.ledger.tx(A, (q) => q(change)), change).rejects.toThrow(new RegExp(`permission denied for table ${t}$`));
       await expect(w.q(change), `the owner: ${change}`).rejects.toThrow(/IMMUTABLE/);
     }
+  });
+});
+
+// Codex's final look, 26 December 2026, follow-ups 2: a firm's answers were kept before its learning was switched on.
+describe("nothing is collected from a firm until its learning is on", () => {
+  it("the month is not even read; once it is on, the same month is kept, and the other firm's is still not", async () => {
+    let read = 0;
+    const month = (books = A, clean = testClean) => keepMonth({ sql: w.sql, clean: async (use, text) => { read += 1; return clean(use, text); }, facts: async () => { read += 1; return facts(books, "2026-06", [said("Tolvane Fuel stop", "52000")]); } }, books);
+    expect(await month()).toBe("off");
+    expect([read, await count("experience"), await count("experience_items")]).toEqual([0, 0, 0]);
+    // Settings are never deleted, so this test has a firm of its own to switch on.
+    const f = await newFirm(w);
+    expect(await month(f.one)).toBe("off");
+    await settings(w, f.id);
+    expect(await month(f.one)).toBe("kept");
+    expect(await month()).toBe("off");
+    expect((await w.q("SELECT DISTINCT firm_id FROM experience")).map((r) => r.firm_id)).toEqual([f.id]);
+  });
+  it("a month that is not over is not kept", async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id);
+    expect(await keepMonth({ sql: w.sql, clean: testClean, facts: async () => null }, f.one)).toBe("not_over");
   });
 });
 
@@ -289,13 +313,13 @@ describe("the gate: held-out cases, code first, then a judge that is not the aut
       dream: (c) => dream({ firmId: "learn-a", clientId: c }, c === "client-1" ? undefined : proposes({ match: ["brindle"], account: "53000" }), id),
       waiting: (c) => waitingForGate({ sql: w.sql }, { firmId: "learn-a", clientId: c }),
       gate: (c, x) => gate(x, judge, { firmId: "learn-a", clientId: c }),
-      failed: (what) => void failed.push(what),
+      failed: (what, error) => void failed.push(`${what} ${error}`),
     }, ["client-1", "client-2"]);
     await week("week-1", async (p) => { if (p.user.includes("tolvane")) throw new Error("The judge is down."); return yes(p); });
-    expect(failed).toEqual(["gate"]);
+    expect(failed).toEqual(["gate Error"]);
     expect((await w.q("SELECT client_id FROM lesson_gate_reports")).map((r) => r.client_id)).toEqual(["client-2"]);
     await week("week-2", yes);
-    expect(failed).toEqual(["gate"]);
+    expect(failed).toEqual(["gate Error"]);
     expect((await w.q("SELECT client_id, result FROM lesson_gate_reports ORDER BY client_id"))).toEqual([{ client_id: "client-1", result: "passed" }, { client_id: "client-2", result: "passed" }]);
     expect(await count("lesson_candidates")).toBe(2);
   });
@@ -360,6 +384,106 @@ describe("memory: only what passed and a reviewer of that client approved", () =
     await keep(w, A, facts(A, MONTHS[3], [said("Tolvane Fuel", "61000")]));
     await expect(approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidates[0]!, by: "rev-learn-a" })).rejects.toThrow(/now shows the opposite/);
     expect(await count("memory")).toBe(0);
+  });
+  // Codex's second look, 25 December 2026: the yes was refused, but only after the lesson's words had gone to the embeddings model.
+  describe("a lesson that may not be kept is never sent to the embeddings model", () => {
+    const sees: Clean = cleaner(async (text) => { const start = text.startsWith("Lines that name") ? text.indexOf("tolvane") : -1; return start < 0 ? [] : [{ label: "private_person", start, end: start + 7 }]; });
+    const watched = () => {
+      const sent: string[] = [];
+      const approve = (candidateId: string, clean = testClean) => approveLesson({ sql: w.sql, clean, embedder: { ...testEmbedder(), embed: async (t) => { sent.push(...t); return testEmbedder().embed(t); } } }, A, { candidateId, by: "rev-learn-a" });
+      return { sent, approve };
+    };
+    const passed = async () => {
+      await fuelMonths();
+      await heldOut();
+      const id = (await dream()).candidates[0]!;
+      expect((await gate(id)).result).toBe("passed");
+      return id;
+    };
+    it("the test before the yes finds a name in it", async () => {
+      const { sent, approve } = watched();
+      const id = await passed();
+      await addCase(w, A, "h9", "held_out", "other", "Quillmere Paper 2", null);
+      await expect(approve(id, sees)).rejects.toThrow(/LESSON_UNCLEAN/);
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    it("its pass still holds, and today's filter finds a name the older one missed", async () => {
+      const { sent, approve } = watched();
+      const id = await passed();
+      const line = async () => (await lessonLines(w.sql as never, A)).find((l) => l.candidateId === id)!;
+      expect((await line()).lesson).toContain("tolvane");
+      await expect(approve(id, sees)).rejects.toThrow(/LESSON_UNCLEAN/);
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+      // The page no longer shows the lesson, the judge's words or a button, also when the filter changes its mind.
+      expect(await line()).toMatchObject({ state: "rejected", lesson: null, gate: { result: "rejected", judgeWhy: null, hidden: ["name: private_person"] } });
+      await expect(approve(id)).rejects.toThrow(/LESSON_UNCLEAN/);
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    // Codex's final look, 26 December 2026, follow-ups 1: the filter was asked a second time before the finding was kept.
+    it("the filter finds a name once and then goes down: the first finding is kept, and the page shows nothing of the lesson", async () => {
+      const { sent, approve } = watched();
+      const id = await passed();
+      let found = 0;
+      const once: Clean = async (use, text) => {
+        if (found) return stoppedClean(use, text);
+        const c = await sees(use, text);
+        if (c.ok && c.text !== text) found += 1;
+        return c;
+      };
+      await expect(approve(id, once)).rejects.toThrow(/LESSON_UNCLEAN/);
+      expect((await lessonLines(w.sql as never, A)).find((l) => l.candidateId === id)).toMatchObject({ state: "rejected", lesson: null, gate: { result: "rejected", judgeWhy: null, hidden: ["name: private_person"] } });
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    // Follow-ups 4: what the database would refuse anyway was found out only after the lesson had been sent.
+    it("a reviewer's newer answer shows the opposite", async () => {
+      const { sent, approve } = watched();
+      const id = await passed();
+      await keep(w, A, facts(A, MONTHS[3], [said("Tolvane Fuel", "61000")]));
+      await expect(approve(id)).rejects.toThrow(/LESSON_EVIDENCE/);
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    it("the person may not approve for this client", async () => {
+      const { sent } = watched();
+      const id = await passed();
+      const embedder = { ...testEmbedder(), embed: async (t: string[]) => { sent.push(...t); return testEmbedder().embed(t); } };
+      for (const by of ["prep-learn-a", "away-learn-a"]) await expect(approveLesson({ sql: w.sql, clean: testClean, embedder }, A, { candidateId: id, by }), by).rejects.toThrow(/LESSON_NOT_ALLOWED/);
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    it("the week's gate asks today's filter too: an older pass that finds a name becomes a no, and one that finds nothing is used again", async () => {
+      const id = await passed();
+      const again = (clean: Clean) => runGate({ sql: w.sql, clean, judge: () => Promise.reject(new Error("no judge")) }, A, id, "week-2");
+      expect(await again(testClean)).toMatchObject({ result: "passed", hidden: [] });
+      expect(await count("lesson_gate_reports")).toBe(1);
+      expect(await again(sees)).toMatchObject({ result: "rejected", hidden: ["name: private_person"] });
+      expect(await count("lesson_gate_reports")).toBe(2);
+      // The no stands, also when a later filter finds nothing.
+      expect(await again(testClean)).toMatchObject({ result: "rejected" });
+    });
+    it("the filter is down", async () => {
+      const { sent, approve } = watched();
+      const id = await passed();
+      await expect(approve(id, stoppedClean)).rejects.toThrow(/LESSON_NOT_CHECKED/);
+      await addCase(w, A, "h9", "held_out", "other", "Quillmere Paper 2", null);
+      await expect(approve(id, stoppedClean)).rejects.toThrow(/LESSON_NOT_CHECKED/);
+      expect(await count("lesson_gate_reports")).toBe(1);
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    it("it was never tested, or it is known already, also when it was taken back", async () => {
+      const { sent, approve } = watched();
+      await fuelMonths();
+      await expect(approve((await dream()).candidates[0]!)).rejects.toThrow(/LESSON_NOT_PASSED/);
+      await heldOut();
+      const id = (await w.q("SELECT candidate_id::text AS id FROM lesson_candidates"))[0]!.id as string;
+      expect((await gate(id)).result).toBe("passed");
+      const memoryId = await approve(id);
+      expect(sent).toHaveLength(1);
+      expect(await approve(id)).toBe(memoryId);
+      // It is in use, so it is not tried again beside itself either.
+      expect(await count("lesson_gate_reports")).toBe(1);
+      await revokeLesson({ sql: w.sql }, A, { memoryId, by: "rev-learn-a" });
+      await expect(approve(id)).rejects.toThrow(/LESSON_REVOKED/);
+      expect(sent).toHaveLength(1);
+    });
   });
   it("a lesson stops by itself when a reviewer later answers the opposite", async () => {
     await learnt();

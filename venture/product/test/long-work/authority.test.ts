@@ -8,13 +8,14 @@ import { AI, approved, REVIEWER, world } from "../kit";
 function changingStore() {
   const inner = memoryStore();
   let now: "member" | "removed" | "demoted" = "member";
+  const changed = <M extends Awaited<ReturnType<DoorStore["member"]>>>(userId: string, m: M) => {
+    if (userId !== REVIEWER.userId || now === "member" || !m) return m;
+    return now === "removed" ? null : { ...m, roles: ["preparer" as const] };
+  };
   const store: DoorStore = {
     ...inner,
-    member: async (firmId, userId) => {
-      const m = await inner.member(firmId, userId);
-      if (userId !== REVIEWER.userId || now === "member" || !m) return m;
-      return now === "removed" ? null : { ...m, roles: ["preparer" as const] };
-    },
+    member: async (firmId, userId) => changed(userId, await inner.member(firmId, userId)),
+    memberFor: async (firmId, userId, clientId) => changed(userId, await inner.memberFor(firmId, userId, clientId)),
   };
   return { store, inner, set: (s: typeof now) => (now = s) };
 }

@@ -17,6 +17,13 @@ export function evidenceKeyOrNull(firmId: string, clientId: string, name: string
   try { return evidenceKey(firmId, clientId, name); } catch { return null; }
 }
 
+/** The firm whose folder a key is in. A key outside the evidence folder is refused. */
+export function firmOfKey(key: string): string {
+  const [root, firmId = "", clientId = "", ...name] = key.split("/");
+  if (root !== "evidence" || evidenceKeyOrNull(firmId, clientId, name.join("/")) === null) throw new Error("This is not the name of a kept file.");
+  return firmId;
+}
+
 /** Everything one firm ever sent us: the prefix deletion lists and removes. */
 export function firmPrefix(firmId: string): string {
   if (!PART.test(firmId)) throw new Error("A firm ID may hold only letters, digits, - and _.");

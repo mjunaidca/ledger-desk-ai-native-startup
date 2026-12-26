@@ -6,9 +6,9 @@ import type { Caller } from "../../src/dsor/types";
 import { workflowIdFor } from "../../src/month/ids";
 import { startMonthIn } from "../../src/month/start";
 import { DEFINITIONS } from "../../src/platform/definitions";
-import { MONTH_TOOLS, PERSON_TOOLS } from "../../src/tools/index";
+import { CHAT_TOOLS, MONTH_TOOLS } from "../../src/tools/index";
 import type { CloseWorker } from "../../src/worker/close-worker";
-import { REVIEWER } from "../kit";
+import { NOW, REVIEWER } from "../kit";
 import { coordinator, loaded } from "../month-kit";
 
 type Loaded = Awaited<ReturnType<typeof loaded>>;
@@ -45,7 +45,7 @@ async function month(l: Loaded) {
 describe("the register", () => {
   it("gives the worker exactly the tools each place had before", () => {
     const { places } = DEFINITIONS.at(-1)!;
-    expect([...places.chat.tools].sort()).toEqual(PERSON_TOOLS.map((t) => t.name).sort());
+    expect([...places.chat.tools].sort()).toEqual(CHAT_TOOLS.map((t) => t.name).sort());
     expect([...places.month.tools].sort()).toEqual(MONTH_TOOLS.map((t) => t.name).sort());
   });
 });
@@ -103,7 +103,7 @@ describe("the contract on every tool call", () => {
     await script(m.stub, "peek", "month_status", { clientId: "client-2", month: l.key.month });
     expect(await m.ask("peek", "q1")).toContain("another client");
     expect(await m.runs()).toEqual([]);
-    expect(await l.co.refusals()).toMatchObject([{ worker: "close", version: 2, place: "month", action: "month_status", reason: expect.stringContaining("another client") }]);
+    expect(await l.co.refusals()).toMatchObject([{ worker: "close", version: 3, place: "month", action: "month_status", reason: expect.stringContaining("another client") }]);
   });
   it("a tool on the list runs and leaves no refusal", async () => {
     const l = await loaded();
@@ -128,6 +128,40 @@ describe("the contract on every tool call", () => {
   });
 });
 
+describe("the person who started the month", () => {
+  async function toolOfAMonthStartedBy(who: string, meanwhile?: (firm: Loaded["co"]) => Promise<unknown>) {
+    const l = await loaded();
+    const m = await month(l);
+    // The case file as startMonth leaves it (src/month/start.ts), without the Workflow, so only the tool call is tested.
+    const { matter } = await l.co.standIn("openMatter", [l.key, NOW.toISOString()]);
+    await l.co.standIn("append", [l.key.firmId, { matterId: matter.id, kind: "episode", source: "door", occurredAt: NOW.toISOString(), idempotencyKey: `started-by:${who}`, body: { action: "started-by", by: who } }]);
+    await script(m.stub, "status", "month_status", on(l));
+    // Something that happens while the starter is being looked up, before the tool may run.
+    if (meanwhile) {
+      await runInDurableObject(coordinator(l.key.firmId) as unknown as DurableObjectStub, async (o) => {
+        const c = o as unknown as { atDesk(...a: unknown[]): Promise<unknown> };
+        const real = c.atDesk.bind(o);
+        c.atDesk = async (...a) => { const answer = await real(...a); await meanwhile(o as unknown as Loaded["co"]); return answer; };
+      });
+    }
+    const said = await m.ask("status", "q1");
+    return { said, runs: await m.runs(), refusals: await l.co.refusals() };
+  }
+  it("removed from the firm while the AI works on it: the AI's next tool is refused, and the refusal is kept", async () => {
+    const r = await toolOfAMonthStartedBy("u-left-the-firm");
+    expect(r.runs).toEqual([]);
+    expect(r.refusals).toMatchObject([{ place: "month", action: "month_status", reason: expect.stringContaining("started this month") }]);
+  });
+  it("still in the firm: the AI's tools run", async () => {
+    expect((await toolOfAMonthStartedBy("u-preparer")).runs).toEqual(["month_status"]);
+  });
+  it("months paused while the person is being looked up: the AI's next tool is refused", async () => {
+    const r = await toolOfAMonthStartedBy("u-preparer", (firm) => firm.setWorker("u-reviewer", "suspended", "month"));
+    expect(r.runs).toEqual([]);
+    expect(r.refusals).toMatchObject([{ place: "month", action: "month_status", reason: expect.stringContaining("suspended") }]);
+  });
+});
+
 describe("whose work and whose cost", () => {
   it("each request is one assignment of its own firm, and its model calls carry the worker and the kind of work", async () => {
     const l = await loaded();
@@ -136,7 +170,7 @@ describe("whose work and whose cost", () => {
     await c.ask("needs", "q1");
     const { calls, jobs } = await l.co.usageRows();
     expect(calls.length).toBeGreaterThan(0);
-    for (const call of calls) expect(call).toMatchObject({ worker: "close", workerVersion: 2, activity: "chat", dataClass: "personal" });
+    for (const call of calls) expect(call).toMatchObject({ worker: "close", workerVersion: 3, activity: "chat", dataClass: "personal" });
     const given = await l.co.assignmentsGiven();
     expect(given.map((a) => a.correlationId).sort()).toEqual(jobs.map((j) => j.correlationId).sort());
     expect(new Set(given.map((a) => a.firmId))).toEqual(new Set([l.key.firmId]));

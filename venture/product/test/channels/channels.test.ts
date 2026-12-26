@@ -2,7 +2,8 @@
 // numbers, the people, the firms, the receipts. The platforms, the media download, the file store (R2)
 // and the speech-to-text model are stand-ins that record what they were asked; no network, no key.
 import { testClean } from "../privacy/kit";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { NO_REAL_PAPERS } from "../../src/auth/open-sign-up";
 import { type ChannelDeps, handleInbound } from "../../src/channels/handle";
 import { type Inbound, parseTelegram, parseWhatsApp, verifyTelegram, verifyWhatsApp } from "../../src/channels/inbound";
 import { confirmLink as confirmNumber, linkAndTell, memoryChannelStore, previewLink } from "../../src/channels/links";
@@ -29,13 +30,14 @@ const waText = (id: string, text: string, from = PHONE) => ({ from, id, timestam
 
 async function setUp() {
   const w = await world();
+  const firm = { approved: true };
   const base = firmSeed(FIRM_A);
   await w.store.seed({ ...base, members: [...base.members, { userId: CLIENT_OWNER.userId, roles: ["client"], kind: "human" }, { userId: VIEWER.userId, roles: ["viewer"], kind: "human" }], assignments: [...base.assignments, { userId: CLIENT_OWNER.userId, clientId: CLIENT_1 }, { userId: VIEWER.userId, clientId: CLIENT_1 }] });
   const store = memoryChannelStore();
   let now = NOW;
   const sent: Array<{ channel: string; to: string; text: string }> = [];
   const kept = new Map<string, { bytes: Uint8Array; mimeType: string }>();
-  const chats: Array<{ caller: Caller; desk: { clientId: string; month: string }; conversation: string; text: string; requestId: string }> = [];
+  const chats: Array<{ caller: Caller; desk: { clientId: string; month: string }; conversation: string; text: string; requestId: string; typed?: string }> = [];
   const documents: Array<{ caller: Caller; clientId: string; doc: Record<string, unknown> }> = [];
   const received: Array<{ caller: Caller; clientId: string; sha256: string }> = [];
   const media = new Map<string, { bytes: Uint8Array; mimeType: string }>([
@@ -69,6 +71,7 @@ async function setUp() {
     },
     send: async (channel, to, text) => void sent.push({ channel, to, text }),
     clean: testClean,
+    mayBring: async (firmId) => firmId === FIRM_A && firm.approved,
     appOrigin: ORIGIN,
     now: () => now,
   };
@@ -82,7 +85,7 @@ async function setUp() {
     sent.length = 0;
     return r;
   };
-  return { w, deps, store, sent, kept, chats, documents, received, inbound, linkAs, later: (ms: number) => void (now += ms) };
+  return { w, firm, deps, store, sent, kept, chats, documents, received, inbound, linkAs, later: (ms: number) => void (now += ms) };
 }
 
 describe("signatures: a call the platform did not sign is refused", () => {
@@ -147,6 +150,8 @@ describe("a number not linked to a member", () => {
     // Found live on staging, 14 December 2026: the worker asked the sender which client; the message now names the desk.
     expect(s.chats[0]?.text.split("\n")[0]).toBe(`This conversation is about client ${CLIENT_1}, month 2026-12 (from the sender's own assignment).`);
     expect(s.chats[0]?.conversation).toBe(`chat:${FIRM_A}:${PREPARER.userId}:${CLIENT_1}:2026-12:whatsapp`);
+    // Step 45: only the person's own words are kept as theirs, without the lines our server writes round them.
+    expect(s.chats[0]?.typed).toBe("Where does November stand?");
     expect(s.sent.at(-1)).toMatchObject({ channel: "whatsapp", to: PHONE, text: "Proposed as prop_1, in the batch." });
   });
 
@@ -319,6 +324,17 @@ describe("what a linked number can and cannot do", () => {
     expect(await handleInbound(s.deps, s.inbound())).toBe("refused");
     expect(s.chats).toEqual([]);
   });
+
+  it("a phone linked before the firm's approval was taken back brings in nothing: no file, no words, no entry", async () => {
+    const s = await setUp();
+    await s.linkAs(PREPARER);
+    s.firm.approved = false;
+    for (const over of [{}, { media: { kind: "photo", ref: "media-photo", mimeType: "image/jpeg" } }] as Array<Partial<Inbound>>) expect(await handleInbound(s.deps, s.inbound(over))).toBe("refused");
+    expect([s.kept.size, s.chats, s.received, s.documents]).toEqual([0, [], [], []]);
+    expect(s.sent.map((m) => m.text)).toEqual([NO_REAL_PAPERS, NO_REAL_PAPERS]);
+    s.firm.approved = true;
+    expect(await handleInbound(s.deps, s.inbound())).toBe("handled");
+  });
 });
 
 describe("photos, PDFs and voice notes", () => {
@@ -331,6 +347,7 @@ describe("photos, PDFs and voice notes", () => {
     const sha = key!.split("/").at(-1)!;
     expect(s.chats[0]?.text).toContain(sha);
     expect(s.chats[0]?.text).toContain("image/jpeg");
+    expect(s.chats[0]?.typed).toBeUndefined();
     // Step 20 review fix: the kept file is added to the client's documents, as the member, before the
     // worker hears of it, so only a file we really received can back an expense.
     expect(s.received).toEqual([{ caller: expect.objectContaining({ userId: PREPARER.userId, firmId: FIRM_A }), clientId: CLIENT_1, sha256: sha }]);
@@ -350,7 +367,11 @@ describe("photos, PDFs and voice notes", () => {
     const s = await setUp();
     await s.linkAs(PREPARER);
     const m = s.inbound({ text: "receipt", media: { kind: "photo", ref: "no-such-media", mimeType: "image/jpeg" } });
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     expect(await handleInbound(s.deps, m)).toBe("failed");
+    // Our own log says that it failed and what kind of error it was.
+    expect(warn.mock.calls.flat().join(" ")).toMatch(/"event":"channel_message_failed","channel":"[a-z]+","error":"[A-Za-z0-9_ ]+"/);
+    warn.mockRestore();
     expect(s.sent.at(-1)?.text).toMatch(/Please send it again/);
     expect(s.chats).toEqual([]);
     // The platform's own redelivery of the same message is still handled once.
@@ -363,7 +384,12 @@ describe("photos, PDFs and voice notes", () => {
     const send = s.deps.send;
     let broken = true;
     s.deps.send = async (...a) => { if (broken) { broken = false; throw new Error("the platform said no"); } return send(...a); };
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     expect(await handleInbound(s.deps, s.inbound({ text: "fuel", media: { kind: "photo", ref: "media-photo", mimeType: "image/jpeg" } }))).toBe("failed");
+    const logged = warn.mock.calls.flat().join(" ");
+    warn.mockRestore();
+    expect(logged).toContain('"event":"channel_answer_lost"');
+    expect(logged).not.toContain("the platform said no");
     expect(s.chats).toHaveLength(1);
     expect(s.sent).toHaveLength(1);
     expect(s.sent[0]!.text).toMatch(/was handled/);
@@ -388,6 +414,7 @@ describe("photos, PDFs and voice notes", () => {
     expect(keys[1]).toBe(`${keys[0]}.txt`);
     expect(new TextDecoder().decode(s.kept.get(keys[1]!)!.bytes)).toContain("Fuel for the van");
     expect(s.chats[0]?.text).toContain("Fuel for the van");
+    expect(s.chats[0]?.typed).toBeUndefined();
   });
 
   it("the client's own owner sends a bill: it goes to their one client, as a document; their words reach no tool", async () => {

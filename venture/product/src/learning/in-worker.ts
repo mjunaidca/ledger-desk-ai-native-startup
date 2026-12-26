@@ -12,10 +12,11 @@ import type { SpendDesk } from "../search/check-model";
 import { countedEmbedder } from "../search/embed-spend";
 import { postgresCaseFile } from "../ssor/postgres-case-file";
 import { approveLesson, revokeLesson } from "./approve";
+import { learningOn } from "./budget";
 import { mayDream } from "./model";
 import { dreamIdFor, learnTonight } from "./nightly";
 import { firmReleases, lessonLines } from "./page";
-import { checkRelease, makeRelease, promote, reportCritical, rollBack, settleTonight, startCanary } from "./releases";
+import { checkRelease, makeRelease, promote, readToday, reportCritical, rollBack, settleTonight, startCanary } from "./releases";
 import { addCase } from "./signoff";
 import { type Suggester, suggesterOver } from "./suggest";
 
@@ -33,6 +34,10 @@ export function suggesterIn(env: Pick<Env, "AI" | "AI_GATEWAY" | "PRIVACY_FILTER
 
 /** What the reviewer's page does (src/api/lessons.ts). Approving needs the embeddings model and the filter, and a test case or a release's check needs the filter; without them each is refused, and taking back still works. */
 export function lessonsFor(env: Pick<Env, "AI" | "AI_GATEWAY" | "PRIVACY_FILTER" | "PRIVACY_FILTER_CONTAINER" | "PRIVACY_FILTER_URL">, sql: RecordsConnection, spend: (firmId: string) => SpendDesk): Pick<LessonsApiDeps, "lessons" | "releases" | "mask" | "approve" | "revoke" | "addCase" | "release" | "start" | "promote" | "back" | "critical"> {
+  const today = (firmId: string, no: number) => {
+    if (!hasFilter(env)) throw new Error("RELEASE_NOT_CHECKED: there is no privacy filter here");
+    return readToday({ sql, clean: cleaner(filterFrom(env)) }, firmId, no);
+  };
   return {
     lessons: (books) => lessonLines(sql, books),
     releases: (firmId) => firmReleases(sql, firmId),
@@ -56,8 +61,14 @@ export function lessonsFor(env: Pick<Env, "AI" | "AI_GATEWAY" | "PRIVACY_FILTER"
       const { passed, hidden } = await checkRelease({ sql, clean: cleaner(filterFrom(env)) }, firmId, no);
       return { no, passed, hidden };
     },
-    start: (firmId, o) => startCanary(sql, firmId, o),
-    promote: (firmId, o) => promote(sql, firmId, o),
+    start: async (firmId, o) => {
+      await today(firmId, o.no);
+      return startCanary(sql, firmId, o);
+    },
+    promote: async (firmId, o) => {
+      await today(firmId, o.no);
+      return promote(sql, firmId, o);
+    },
     back: (firmId, o) => rollBack(sql, firmId, o),
     critical: (books, o) => reportCritical(sql, books, o),
   };
@@ -71,8 +82,9 @@ export async function runLearning(env: Env): Promise<void> {
   try {
     await learnTonight({
       firmIds: () => sql.firmIds(),
+      isOn: (firmId) => learningOn(sql, firmId),
       notKept: async (firmId) => {
-        // Every month that ended, however long ago; those of each client that have a row are then left out.
+        // Every month that ended, however long ago, also before learning was switched on; those of each client that have a row are then left out.
         const ended = (await postgresCaseFile(sql).monthsToCheck(firmId, "2000-01-01T00:00:00Z")).filter(({ matter: m }) => m.state === "finished" || m.state === "rejected" || m.state === "expired").map(({ matter: m }) => m);
         const out: Array<{ clientId: string; month: string }> = [];
         for (const clientId of new Set(ended.map((m) => m.clientId))) {

@@ -31,9 +31,9 @@ const sorted = [...times].sort((a, b) => a - b);
 if (times.length) console.log(`20 messages of 77 characters, one at a time, there and back: middle ${sorted[10]} ms, slowest ${sorted[19]} ms, all: ${times.join(", ")}. The made-up detail was missed ${wrong} times.`);
 
 // 2. Company A's documents to one client, company B's to the other.
-const day = new Date().toISOString().slice(0, 10);
 for (const [client, co] of [["mock_sample", "a"], ["mock_sample_2", "b"]]) for (const [name, title] of [["expense-policy", "Expense policy"], ["past-answers", "The accountant's past answers"]]) {
-  const r = await send(client, { uploadId: `staging-${day}`, name, title, text: readFileSync(new URL(`../evals/retrieval-documents/${co}-${name}.md`, import.meta.url), "utf8") });
+  const { uploadId } = await (await me.post(`/api/v1/clients/${client}/documents/upload-id`, {})).json();
+  const r = await send(client, { uploadId, name, title, text: readFileSync(new URL(`../evals/retrieval-documents/${co}-${name}.md`, import.meta.url), "utf8") });
   console.log(`upload ${co}-${name} to ${client}: ${r.status} in ${r.ms} ms ${r.body.slice(0, 200)}`);
 }
 

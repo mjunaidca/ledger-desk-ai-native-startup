@@ -45,6 +45,7 @@ export const CONTENT_STAGE: Record<string, Action> = {
   door_imports: "delete",
   door_import_files: "delete",
   door_client_connections: "delete",
+  door_company_claims: "delete",
   door_api_keys: "delete",
   door_api_key_clients: "delete",
   door_api_key_ends: "delete",

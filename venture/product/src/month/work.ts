@@ -74,9 +74,13 @@ const unsure = (p: Proposal) => p.state === "EXECUTING" || p.state === "OUTCOME_
  * 18 December 2026): it keeps who reported the fact, while that person is still a member of the firm; someone
  * who has left is not named again, so the door does not refuse the month's own work.
  */
-export async function againRequest(p: Pick<Proposal, "id" | "entry" | "reportedBy">, stillMember: (userId: string) => Promise<boolean>) {
+const ASKED_AGAIN = "It was approved before, and that approval no longer holds, so nothing was posted. Look at it as new.";
+/** What the reviewer was told beside the entry goes with it, and so does the need for a decision of its own (a second reading, 25 December 2026). */
+export async function againRequest(p: Pick<Proposal, "id" | "entry" | "reportedBy" | "forReviewer">, stillMember: (userId: string) => Promise<boolean>) {
   const keep = p.reportedBy !== undefined && (await stillMember(p.reportedBy));
-  return { entry: p.entry, idempotencyKey: `again:${p.id}`, ...(keep ? { reportedBy: p.reportedBy } : {}) };
+  const { ownDecision = false, notes = [], part } = p.forReviewer ?? {};
+  const forReviewer = { ownDecision, notes: [ASKED_AGAIN, ...notes.filter((n) => n !== ASKED_AGAIN)], ...(part ? { part } : {}) };
+  return { entry: p.entry, idempotencyKey: `again:${p.id}`, forReviewer, ...(keep ? { reportedBy: p.reportedBy } : {}) };
 }
 
 export class MonthDesk {
@@ -133,12 +137,12 @@ export class MonthDesk {
   private records() {
     return this.d.caseFile.records(this.key.firmId, this.matterId);
   }
-  /** The same two questions as at the start (startMonthAs), read from the firm's own records on every such step. A month that the schedule started has nobody to check. */
-  private async starterMayStill(): Promise<boolean> {
+  /** The same two questions as at the start (startMonthAs), asked in one look from the firm's own records on every such step, and before each tool the month's AI asks for (coordinator.mayAct). A month that the schedule started has nobody to check. */
+  async starterMayStill(): Promise<boolean> {
     const by = (await this.records()).findLast((r) => r.body.action === "started-by" || r.body.action === "resumed")?.body.by;
     if (typeof by !== "string") return true;
-    const member = await this.d.store.member(this.key.firmId, by);
-    return !!member && may(member.roles, "workflow_start") && (await this.d.store.assigned(this.key.firmId, by, this.key.clientId));
+    const member = await this.d.store.memberFor(this.key.firmId, by, this.key.clientId);
+    return !!member && may(member.roles, "workflow_start");
   }
   private async noted(step: WorkStep) {
     return (await this.records()).some((r) => r.body.step === step);
@@ -401,6 +405,12 @@ export class MonthDesk {
   private async askAgain(): Promise<Told> {
     for (const p of (await this.view()).proposals.filter((x) => x.state === "INVALIDATED")) {
       const r = await this.d.door.propose(this.d.ai, await againRequest(p, async (userId) => (await this.d.store.member(this.key.firmId, userId))?.kind === "human"));
+      // Step 45: another entry stands for the same item or correction, or the entry it corrects has changed. It isn't asked
+      // again, and the month's other work goes on.
+      if (!r.ok && (r.code === "IDEMPOTENCY_CONFLICT" || (p.entry.corrects !== undefined && r.code === "POLICY_DENIED"))) {
+        await this.note(`not-again:${p.id}`, { kind: "episode", source: "door", body: { action: "held-back", proposalId: p.id, why: r.message }, evidence: [r.decisionId] });
+        continue;
+      }
       if (!r.ok) return this.refused(r);
       await this.note(`held-back:${p.id}`, { kind: "episode", source: "door", body: { action: "held-back", proposalId: p.id, proposedAgainAs: r.value.id, looksLike: r.value.possibleDuplicates ?? [] }, evidence: [r.decisionId] });
     }
@@ -652,7 +662,8 @@ export class MonthDesk {
       : decision === "approve"
         ? await door.approveBatch(reviewer, batch)
         : await door.rejectBatch(reviewer, batch);
-    if (!r.ok) return { ok: false, reason: r.code };
+    // The door's only reason of this kind for one entry: others of its document are not there.
+    if (!r.ok) return { ok: false, reason: link.proposalId && r.code === "POLICY_DENIED" ? "part_missing" : r.code };
     await this.noteDecision(link, decision === "approve" ? "approved" : "rejected", r.decisionId, marks);
     return { ok: true, wake: true };
   }

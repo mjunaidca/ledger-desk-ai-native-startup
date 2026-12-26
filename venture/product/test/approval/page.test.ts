@@ -53,7 +53,7 @@ async function setUp(over: Partial<ApprovalPageDeps> = {}) {
     stepUp: createStepUp({ rpID: new URL(BASE).hostname, origin: BASE, passkeys: betterAuthPasskeys(a.auth), challenges: betterAuthChallenges(a.auth), now: () => new Date(now) }),
     linkSecret: LINK_SECRET,
     now: () => now,
-    assigned: (firmId, userId, clientId) => a.store.assigned(firmId, userId, clientId),
+    memberFor: a.store.memberFor,
     confirmed: async (_firmId, userId) => [keys.get(userId)!.credentialID],
     document: async (firmId, clientId, sha256) => {
       read.push([firmId, clientId, sha256].join("/"));

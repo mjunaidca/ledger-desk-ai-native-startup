@@ -109,6 +109,11 @@ export default defineConfig(({ mode }) => {
               // gateway must exist before this is deployed: without it a real firm's call is refused, never sent around it.
               // Step 37: said out loud in every place. "on" also needs Stripe's two test secrets (docs/deploy.md).
               BILLING: bindings.text("off"),
+              // Step 45: moving a booked entry by chat, with no document. Built and tried, and off: rule D3.16 asks for evidence.
+              CHAT_CORRECTION: bindings.text("off"),
+              // Step 45: posts to webhook addresses, an AI app's (step 23) and a firm's own (steps 29 and 45). Off on
+              // staging and production until the founder signs it off by name (docs/deploy.md, "Switched off until signed off").
+              WEBHOOKS: bindings.text("off"),
               // Step 42: anywhere but production, the founder's weekly brief says that its firms are made up.
               BRIEF_FROM: bindings.text(production ? "production" : "staging"),
               // Step 40: "on" lets anyone open an account and one firm, for the made-up client only (src/auth/open-sign-up.ts).
@@ -118,9 +123,9 @@ export default defineConfig(({ mode }) => {
             }
           : {}),
       },
-      // On Cloudflare's Free plan a message is kept for 24 hours and 10,000 operations a day are included, about
-      // three for each message (developers.cloudflare.com/queues/platform/, checked 13 December 2026). A message
-      // that fails every try goes to the second queue, where it also lasts 24 hours.
+      // No retention is set here, so Cloudflare's own applies: 4 days on the Workers Paid plan the account is on
+      // (14 at most; it was 24 hours on Free), opened 25 December 2026 at developers.cloudflare.com/queues/platform/limits/.
+      // A message that fails every try goes to the second queue, kept as long. docs/deletion.md lists both.
       triggers: [
         triggers.queue({ name: queue, deadLetterQueue: `${queue}-failed`, maxRetries: 10, maxBatchTimeout: 1 }),
         // Twice a day, in UTC: each client's month starts on its own day, and the second run makes up for a first

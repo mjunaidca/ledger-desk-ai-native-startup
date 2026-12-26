@@ -12,8 +12,10 @@ const no = (reason: string): Decision => ({ allow: false, reason });
 
 export function authorize(a: Assignment, d: WorkerDefinition, action: Action): Decision {
   if (d.worker !== a.worker || d.version !== a.version) return no("this work was given to another worker or version");
-  const list = action.kind === "tool" ? d.places[a.place].tools : d.places[a.place].processes;
-  if (!list.includes(action.name)) return no(a.place === "month" ? `${action.name} is not open to the worker when it works alone in a month` : `${action.name} is not open to the worker in a chat`);
+  const keys = d.places[a.place];
+  if (!keys) return no("this worker does not do this kind of work");
+  const list = action.kind === "tool" ? keys.tools : keys.processes;
+  if (!list.includes(action.name)) return no(a.place === "operation" ? `${action.name} is not in this worker's contract` : a.place === "month" ? `${action.name} is not open to the worker when it works alone in a month` : `${action.name} is not open to the worker in a chat`);
   // Alone in a month there is nobody to ask, so the client and month must be the ones it was started for.
   if (a.place === "month") {
     if (action.clientId !== undefined && action.clientId !== a.clientId) return no("this work is about another client");

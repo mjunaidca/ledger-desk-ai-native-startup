@@ -3,12 +3,14 @@
 // dream never proposes the same lesson on the same evidence again, so a candidate left behind here would be lost.
 import type { RecordsConnection } from "../db/records-connection";
 import type { BooksRef } from "../dsor/types";
+import { errorKind } from "../privacy/clean";
 
 export interface WeekDeps {
   dream(clientId: string): Promise<unknown>;
   waiting(clientId: string): Promise<string[]>;
   gate(clientId: string, candidateId: string): Promise<unknown>;
-  failed(what: "dream" | "gate"): void;
+  /** `error` is the error's name and code, never its message. */
+  failed(what: "dream" | "gate", error: string): void;
 }
 
 /** The candidates of one client that the gate has not answered, the oldest first. */
@@ -20,11 +22,11 @@ export async function waitingForGate(deps: { sql: Pick<RecordsConnection, "learn
 /** One failure, of a dream or of one candidate's gate, leaves everything else its turn. */
 export async function learnThisWeek(d: WeekDeps, clientIds: readonly string[]): Promise<void> {
   for (const clientId of clientIds) {
-    try { await d.dream(clientId); } catch { d.failed("dream"); }
+    try { await d.dream(clientId); } catch (e) { d.failed("dream", errorKind(e)); }
     let ids: string[] = [];
-    try { ids = await d.waiting(clientId); } catch { d.failed("gate"); }
+    try { ids = await d.waiting(clientId); } catch (e) { d.failed("gate", errorKind(e)); }
     for (const id of ids) {
-      try { await d.gate(clientId, id); } catch { d.failed("gate"); }
+      try { await d.gate(clientId, id); } catch (e) { d.failed("gate", errorKind(e)); }
     }
   }
 }

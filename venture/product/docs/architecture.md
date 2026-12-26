@@ -201,7 +201,7 @@ Every command, in this order (DSoR specification, section 21): identity; firm fr
 
 | Adapter | What it is | Slice or later |
 | --- | --- | --- |
-| `quickbooks-online` | A client's QuickBooks company through our own developer app, signed in per client; Intuit's sandbox first | Later, at step 45 (my decision, 12 December 2026). Until then a client on QuickBooks comes in through Intuit's own connector in Claude or an export file, read by `spreadsheet-export`, and the reviewer confirms the source |
+| `quickbooks-online` | A client's QuickBooks company through our own developer app, signed in per client; Intuit's sandbox first | Written in step 45 (24 December 2026) and tested against our own fake. **In Intuit's sandbox all 17 shared checks passed (the last 4 on 26 December 2026, before one later check was added). It is switched off** until four settings and a connect page exist. Until then a client on QuickBooks comes in through Intuit's own connector in Claude or an export file, read by `spreadsheet-export`, and the reviewer confirms the source |
 | `fake` | In memory, for tests; can fail after the side effect on purpose | Slice |
 | `spreadsheet-export` | Reads an export of a client's spreadsheet books. Read and prove only: `post` is refused, and the approved entries are returned as a file for the firm to enter. Added on 12 December 2026 as a deliberate exception to my evidence rule (`decision-log.md`); it replaces the tests-only CSV loader, and tests load the made-up client through it | Slice |
 | `native-postgres` | Our own ledger in Postgres (Neon in production), for a client with no books system. Back in the slice by my step 18 Done when (12 December 2026). For these clients we hold the master copy of the books | Slice |
@@ -272,7 +272,7 @@ The door's own records (decisions, proposals, approvals, intents, documents, wor
 | Receivables and payables aging | AgedReceivables and AgedPayables reports with a report date | Read |
 | Post an entry | Create a JournalEntry with debit and credit lines; each object carries a `SyncToken` that makes a stale update fail | Read |
 | One company per sign-in | Every call is addressed to one company's `realmID` | Read |
-| A repeat-safe create | Not found in this lookup; our own idempotency key and a read-back stand in until it is checked | Not found |
+| A repeat-safe create | Yes: the `requestid` parameter, at most 50 characters. The same one again returns the first answer (read 24 December 2026) | [Basic field definitions](https://developer.intuit.com/app/developer/qbo/docs/learn/learn-basic-field-definitions) |
 | Mark items reconciled, read the closing date, the sales tax liability report | Not looked up | Not checked |
 
 Intuit's own QuickBooks Online MCP server (open source, runs locally) lists 142 tools, including the trial balance, general ledger and aging reports and creating a journal entry, with switches that turn off writes, updates and deletes. That is what the draft-only skill would lean on if the connector inside Claude exposes the same tools, which is not checked.
@@ -303,6 +303,7 @@ Intuit's own QuickBooks Online MCP server (open source, runs locally) lists 142 
 ## The connector, as built in step 21 (15 December 2026, used on staging from Claude and ChatGPT)
 
 - **One set of nine tools** for our own chat and for an AI app: `what_needs_me`, `open_document`, `draft_entry`, `answer_question`, `explain_balance`, `ask_books`, `start_month`, `send_feedback` (step 26: a bug, request, praise or confusion kept with the signed-in person's own firm, never a name or contact), and `search_documents` (step 32: the lines of the client's own documents and of our approved rules that answer a question, each with document, version and line, or that they don't answer). They are defined once in `src/tools/`. None approves, posts or signs.
+- **Since step 45 our own chat has three more,** and no `draft_entry`: `month_entries`, `read_rules` and `propose_entries`, which takes any entry that balances. The code checks safety only and a person approves each entry ([what it refuses](../../../step-45-your-moat/evidence/freed-worker/README.md)). An AI app's tools are unchanged.
 - **Signing in.** The AI app names itself with a public document; nobody can register one with us. The person signs in on our own page and allows one app for one firm. Sign-in refuses the answer when the firm on the screen is not the firm of the session.
 - **On every call** the token gives the person and the firm; the membership, the role and the client assignment are read again from our records. Nothing is kept between calls.
 - **What comes back is data.** Words from documents and people sit inside a fence with a random name. Links go only to our own approval page.
@@ -324,12 +325,80 @@ The rules are in `platform-policy.md`; this says where each lives.
 | Company keys | `src/platform/api-keys.ts`, `api-keys.sql` | Made by the owner with a passkey touch, stored as a hash, for named clients. The database refuses a key made by anyone else, or widened later |
 | Public API | `src/api/public.ts`, `docs/openapi.json` | The same tools as the chat and the connector, with a key in place of a person |
 | `close.ready` | `src/platform/webhook.ts` | Signed, retried with the same ID, looks back ten minutes for a change saved late |
+| `month.ready_to_sign` (step 45) | The same file | Tells one client's accountant that a month waits for a signature. Only the clients its owner named. Kept under a key of its own, so going back a release sends it nothing |
 | A stopped month is told | `src/month/stopped.ts`, `GET /api/v1/stopped` | The home page names it to the staff assigned to that client; a viewer is not given the reason |
 | Routing report | `src/usage/routing-report.ts` | `scripts/weekly-report.sh --routing` |
+| Our own company's workers (step 46, two registered, not released) | `src/operations/`, `src/api/operations.ts` | A role contract checked in code, each action at most once, and cases that reach a person by role in a stated time ([internal-workers.md](internal-workers.md)) |
 
 **Order of a deploy:** the two database parts (`src/usage/routing.sql`, `src/platform/api-keys.sql`) and the gateway first, then the Worker. Without the gateway a real firm's worker says no model is available.
 
+**When an event may be sent (the rule, 26 December 2026):** the person's role and clients are read directly before each post, and that check is what allows it. Someone who loses access after the check can still get that one event, because no check covers the time until it arrives. It holds the client's ID, the month and one sentence, and its link asks for sign-in again. The next event is not sent. `test/long-work/events.test.ts` takes a person away in the middle of a round to show it.
+
 **Known and left alone:** step 23's webhooks for AI apps read changes by position in the same way `close.ready` first did, so a month change saved late can be missed there.
+
+## The QuickBooks adapter, and what we keep of a client's books (step 45)
+
+*24 December 2026. Written by Claude. Every Intuit fact here was read on Intuit's own pages that day; none has been tried on Intuit's servers. The only QuickBooks it has met is our own fake (`test/quickbooks/fake-quickbooks.ts`).*
+
+### What we read live, and what we keep
+
+**The rule: QuickBooks is the truth. We read it when we need it, and again just before every post, because the client's accountant works there directly.**
+
+| Kept by us | Where it came from | How old it may be |
+| --- | --- | --- |
+| The log of every decision, approval, intent and post | Us | Never stale: it says what we did |
+| A figure a workpaper was built on, with the time it was read and a fingerprint | QuickBooks | Evidence of that moment. Never used as today's figure; proving again reads again |
+| Documents the firm uploaded, and their search passages | The firm | Not a copy of QuickBooks |
+| The sealed sign-in to the client's company | Intuit | Refreshed before it runs out |
+
+**We mirror nothing of QuickBooks today.** Search covers uploaded documents and the rulebook, never ledger lines. So there is no copy to go stale, and no webhook receiver or nightly check was built. When QuickBooks can't be reached, the answer is "not now", never an old figure.
+
+**If we ever copy records** (for search, say), these come first, before the copy is used:
+
+1. Each row carries QuickBooks' ID and a "last synced" time.
+2. Intuit's [webhooks](https://developer.intuit.com/app/developer/qbo/docs/develop/webhooks/best-practices) refresh it. They can come late, twice or out of order, so they only say "read this again".
+3. A nightly run of its [change feed](https://developer.intuit.com/app/developer/qbo/docs/api/accounting/all-entities/changedatacapture) catches what they missed, deletions too. The feed goes back 30 days.
+4. A row not checked for 24 hours is marked stale and is not used in an answer.
+
+### Whose company it is
+
+Row-level security can't guard books that are not in our database. These do:
+
+| Guard | Where |
+| --- | --- |
+| Each client's sign-in is sealed for that firm and client, and found from the books the door named, never from input | `src/dsor/connections.ts` |
+| Every call first asks which company answers, and stops unless it is the one the owner confirmed | `quickbooks/api.ts` |
+| One company serves one client of one firm at a time, also when two firms connect at the same moment (the founder's decision, 25 December 2026). The key of `door_company_claims` holds it, across firms | `src/dsor/one-firm.sql`, `quickbooks/connection.ts` |
+| A client that changes firms disconnects the old one first. Its sign-in here is deleted, and no new token is asked for without holding the company | `quickbooks/connection.ts` |
+| The cross-tenant suite runs against it | `test/cross-tenant/quickbooks.test.ts` |
+
+### Never twice
+
+The entry's key becomes Intuit's `requestid` and the entry's number. If no answer comes, the outcome is unknown. Nothing is sent again; after three minutes a person or the schedule looks the entry up by its number, and checks the whole key in its note. If it is there as approved, it is recorded as posted. **If it isn't found, it stays unknown**, because someone may have renumbered it. A reviewer then looks in QuickBooks and says which entry it is, or that it isn't there (`settleByHand` in the door). The AI can't settle it.
+
+The company is part of the approval. Which QuickBooks company answered is kept with the draft and with the record made before sending, and every call checks it. If the owner connects another company in between, nothing is read from it or sent to it for that entry, and the entry must be proposed again. An unknown outcome waits for the first company to be connected again.
+
+The approval, its end date and the reviewer's standing are checked twice: before the books are read, and again after the last read, right before the entry is sent.
+
+### What it can't do
+
+Declared in code (`quickbooks/declared.ts`) and held by tests. The two that matter most:
+
+- **Someone typing the same cost in QuickBooks in the second before our post is not stopped.** We look just before; QuickBooks has no way to look and post in one step.
+- **A deleted or renumbered entry looks like one that never landed.** So a miss is never recorded as "not posted" without a person.
+
+It also needs numbered accounts, one currency, and a vendor that already exists for a bill. It can't post to receivables.
+
+**Known cost:** each proposed entry looks for duplicates over the client's whole window, up to 13 monthly reports. Each is read with the company and its accounts, so about 40 calls to draft an entry with the longest window, and more to post it. That is fine for one client's month and slow for many at once. Measure it in the sandbox.
+
+### Before a real client
+
+| Left | Who |
+| --- | --- |
+| The page where an owner connects a company. The sign-in functions exist; the page doesn't | Claude, after the app exists |
+| The page where a reviewer says what became of an entry that can't be found. The door's part exists and is tested; the page doesn't | Claude, with the page above |
+| The 17 shared checks at Intuit once more, with the adapter's newest version. They passed on 26 December 2026, before one later check was added. By hand: `QUICKBOOKS_SANDBOX_STEP=setup` once, then `QUICKBOOKS_SANDBOX_STEP=whole npx vitest run --config vitest.sandbox.config.ts` | Claude, with the founder |
+| Intuit's app assessment, which production keys need | The founder. Ask Intuit by 5 January 2027 whether a founder in this country may apply; if yes, start by 30 January 2027 |
 
 ## Boundaries the code must keep
 
@@ -355,7 +424,7 @@ My requirement (9 December 2026, `NOTES.md`): the product must grow towards a fu
 | Setting | In the slice | Later |
 | --- | --- | --- |
 | Rule set | Rulebook v1 (a US contractor on QuickBooks) | Other approved rule sets, each written and approved by a qualified person first |
-| Ledger adapter | `native-postgres` or `spreadsheet-export` | `quickbooks-online` at step 45; others on evidence |
+| Ledger adapter | `native-postgres` or `spreadsheet-export` | `quickbooks-online` (step 45: all 17 shared checks passed in the sandbox, off); others on evidence |
 | Currency | `USD` | A client's home currency; foreign-currency lines need an approved rule first |
 | Rulebook version | The admitted build | Pinned per client, so a new version is adopted on purpose |
 | The firm's limit for exceptions | One figure per firm | Per client |
@@ -378,8 +447,9 @@ The expensive part of growing is approved rules and golden cases, not code.
 - "Twelve balances" means the seven statement tie-outs and five own-list tie-outs named above; I agreed the number, and Claude chose which rows from D2.2.
 - The firm roles `admin`, `reviewer` and `preparer` are Claude's naming; step 20 names three roles for a different product.
 - The second wall can be built with row-level security on an assignments table. Tested in plain Postgres on 12 December 2026. On 13 December 2026 one month ran under it on Neon's dev branch; the cross-client tests were not run there.
-- QuickBooks' API can do what the door's operations need. Intuit's documentation was read on 12 December 2026 for five of them (table above); nothing was run against a sandbox, and three operations are not checked.
+- QuickBooks' API can do what the door's operations need. Intuit's documentation was read on 12 December 2026 for five of them (table above). On 25 December 2026 the reads, a post and its reversal worked in Intuit's sandbox, on Intuit's sample books.
 - The skill over Intuit's connector can run the method with what that connector exposes. Not tried.
 - Plain Postgres 16 behaves like Neon for the guards; Neon's driver was not tested.
 - Step numbers are the academy's December 2026 numbering.
 - 25 December 2026: the two dated notes under "Open questions" (0 and 7) are read from the spec and from step 18's notes; nothing was run again.
+- Step 45: 24 hours as the limit for a stale copy, and three minutes before a missing entry is believed missing, are Claude's figures.

@@ -183,6 +183,30 @@ describe("events by webhook", () => {
     expect(f.hook.got.at(-1)!.body.type).toBe("terminated");
     expect(f.hooks.all.size).toBe(0);
   });
+
+  /** Two clients' events wait, and `after` is what our records say about the person once the first is posted. */
+  async function changedMidRound(after: { roles: ["reviewer"]; clients: string[] } | null) {
+    const f = await longWorkFirm();
+    await sub(f);
+    change(f.months, FIRM_A, CLIENT_1, MONTH, "waiting_approval", T1);
+    change(f.months, FIRM_A, CLIENT_2, MONTH, "waiting_approval", T2);
+    const told = () => f.hook.got.filter((g) => !g.body.type).map((g) => g.body.data.clientId);
+    const r = await deliverHooks(FIRM_A, deps(f, async () => (told().length ? after : { roles: ["reviewer" as const], clients: [CLIENT_1, CLIENT_2] })));
+    return { f, r, told };
+  }
+  it("removed from the firm in the middle of a round: the next event is not posted, and the subscription ends", async () => {
+    const { f, r, told } = await changedMidRound(null);
+    expect(told()).toEqual([CLIENT_1]);
+    expect(r).toMatchObject({ posted: 1, ended: 1 });
+    expect(f.hook.got.at(-1)!.body.type).toBe("terminated");
+    expect(f.hooks.all.size).toBe(0);
+  });
+  it("taken off a client in the middle of a round: that client's event is not posted, and the subscription stays", async () => {
+    const { f, r, told } = await changedMidRound({ roles: ["reviewer"], clients: [CLIENT_1] });
+    expect(told()).toEqual([CLIENT_1]);
+    expect(r).toMatchObject({ posted: 1, ended: 0 });
+    expect(f.hooks.all.size).toBe(1);
+  });
 });
 
 // Assumed by Claude:
@@ -191,9 +215,9 @@ describe("events by webhook", () => {
 // Step 24 (founder's decision, 18 December 2026): roles are a list. A person hears an event when any of their roles does.
 describe("who hears an event, with several roles", () => {
   it("an owner who is also the reviewer hears what a reviewer hears; an owner alone hears nothing", () => {
-    expect(eventList(["owner", "reviewer"]).map((e) => e.name)).toEqual(eventList(["reviewer"]).map((e) => e.name));
-    expect(eventList(["owner", "reviewer"]).length).toBeGreaterThan(0);
-    expect(eventList(["owner"])).toEqual([]);
+    expect(eventList(["owner", "reviewer"], true).map((e) => e.name)).toEqual(eventList(["reviewer"], true).map((e) => e.name));
+    expect(eventList(["owner", "reviewer"], true).length).toBeGreaterThan(0);
+    expect(eventList(["owner"], true)).toEqual([]);
     expect(mayHear("close.ready_to_approve", ["viewer", "reviewer"])).toBe(true);
     expect(mayHear("close.ready_to_approve", ["viewer", "preparer"])).toBe(false);
     expect(mayHear("close.waiting_for_you", ["viewer", "preparer"])).toBe(true);

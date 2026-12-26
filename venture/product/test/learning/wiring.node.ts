@@ -80,6 +80,7 @@ it("the night keeps each ended month and starts one dream a firm a week; one fir
   vi.spyOn(console, "warn").mockImplementation(() => undefined);
   const n = await learnTonight({
     firmIds: async () => ["f1", "bad", "f2"],
+    isOn: async () => true,
     notKept: async (f) => { if (f === "bad") throw new Error("down"); return [{ clientId: "c", month: "2026-10" }, { clientId: "c", month: "2026-11" }]; },
     keep: async (k) => { if (k.firmId === "f1" && k.month === "2026-10") throw new Error("filter stopped"); kept.push(`${k.firmId} ${k.month}`); },
     settle: async (f) => void settled.push(f),
@@ -92,11 +93,23 @@ it("the night keeps each ended month and starts one dream a firm a week; one fir
   expect([weekOf(new Date("2026-12-27T23:59:00Z")), weekOf(new Date("2026-12-28T00:00:00Z"))]).toEqual(["2026-12-21", "2026-12-28"]);
 });
 
+it("a firm whose learning is off is left alone the whole night: no month is looked for or kept, and no dream starts", async () => {
+  const asked: string[] = [];
+  const note = (what: string) => async (f: string | { firmId: string }) => { asked.push(`${what} ${typeof f === "string" ? f : f.firmId}`); };
+  const n = await learnTonight({
+    firmIds: async () => ["off", "on"], isOn: async (f) => f === "on",
+    notKept: async (f) => { await note("look")(f); return [{ clientId: "c", month: "2026-10" }]; },
+    keep: note("keep"), settle: note("settle"), startDream: note("dream"),
+  }, new Date("2026-12-24T03:00:00Z"));
+  expect(asked).toEqual(["look on", "keep on", "settle on", "dream on"]);
+  expect(n).toEqual({ kept: 1, started: 1, failed: 0 });
+});
+
 it("more than a night's worth of months: the ones that always fail don't hold up the others for good", async () => {
   vi.spyOn(console, "warn").mockImplementation(() => undefined);
   const left = new Set(Array.from({ length: 45 }, (_, i) => `m${i}`));
   for (let night = 0; night < 12; night += 1) {
-    await learnTonight({ settle: async () => undefined,
+    await learnTonight({ settle: async () => undefined, isOn: async () => true,
       firmIds: async () => ["f1"], notKept: async () => [...left].map((month) => ({ clientId: "c", month })),
       keep: async (k) => { if (Number(k.month.slice(1)) < 20) throw new Error("the books can't be read"); left.delete(k.month); },
     }, new Date(Date.UTC(2026, 11, 1 + night, 3)));

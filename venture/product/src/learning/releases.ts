@@ -11,7 +11,7 @@ import { PLANTED_DETAILS, PLANTED_NOTE } from "../privacy/planted";
 import { admittedRules } from "../rules/admitted";
 import { sha256Hex } from "../search/hash";
 import { TYPED_TOOLS } from "../typed-tools/contract";
-import { CLOSE_INSTRUCTIONS } from "../worker/instructions";
+import { CHAT_INSTRUCTIONS, CLOSE_INSTRUCTIONS } from "../worker/instructions";
 import { type Lesson, standing, suggest } from "./memory";
 import { hiddenIn } from "./read-back";
 import { matches } from "./words";
@@ -24,7 +24,7 @@ export async function sharedManifest(): Promise<string> {
   const worker = DEFINITIONS.at(-1)!;
   return JSON.stringify({
     worker: `${worker.worker}@${worker.version}`,
-    instructions: await sha256Hex(CLOSE_INSTRUCTIONS),
+    instructions: await sha256Hex(CLOSE_INSTRUCTIONS + CHAT_INSTRUCTIONS),
     rulebook: admittedRules().version,
     models: MODEL_REGISTRY.filter((m) => m.status === "active").map((m) => `${m.id}: ${[...m.passed].sort().join(" ")}`).sort(),
     typedTools: TYPED_TOOLS.map((t) => `${t.name}@${t.version}`).sort(),
@@ -108,6 +108,11 @@ export async function checkRelease(deps: { sql: Pick<RecordsConnection, "tx" | "
   return { passed: out.passed && out.clients > 0, clients: out.clients, hidden: [...out.hidden].sort() };
 }
 
+/** Before a release is tried or given to every job: a pass it has may be from an older privacy filter, so today's reads its lessons
+ *  first. A no is kept, and the database then refuses the release (RELEASE_NOT_CLEAN). */
+export async function readToday(deps: { sql: Pick<RecordsConnection, "tx" | "learning">; clean: Clean }, firmId: string, no: number): Promise<void> {
+  await checkRelease(deps, firmId, no).catch(() => { throw new Error("RELEASE_NOT_CHECKED: the privacy filter could not read this release's lessons"); });
+}
 /** `over`: the release in use that the person was looking at. */
 export const startCanary = (sql: Sql, firmId: string, o: { no: number; over: number; yes: string }) => sql.tx<string>(firmId, async (q) => String(await one(q, "SELECT release_canary($1::uuid, $2, $3) AS out", [o.yes, o.no, o.over])));
 export const promote = (sql: Sql, firmId: string, o: { no: number; yes: string }) => sql.tx<string>(firmId, async (q) => String(await one(q, "SELECT release_promote($1::uuid, $2) AS out", [o.yes, o.no])));

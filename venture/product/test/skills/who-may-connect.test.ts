@@ -1,11 +1,10 @@
 // Step 39, instruction 3: a firm's owner decides who may connect an AI app. Written before the code. Made-up firm.
 // `connectRule` is what the firm's owner chose: the roles that may connect. The name is a proposal.
-import { mayStillHear } from "../../src/mcp/deliver-in";
 import { describe, expect, it } from "vitest";
 import { createAuth } from "../../src/auth/auth";
 import { resolveConnector } from "../../src/auth/connector";
 import type { FirmRole } from "../../src/auth/roles";
-import { APP_ID, clientDocument, connect, consent, follow } from "../mcp/connect";
+import { APP_ID, clientDocument, connect, consent, follow, token } from "../mcp/connect";
 import { authWorld, BASE, SECRET } from "../tenant/auth-kit";
 
 const rule = (roles: FirmRole[]) => ({ connectRule: async (_firmId: string) => ({ roles }) });
@@ -40,14 +39,14 @@ describe("the firm's owner decides who may connect", () => {
     expect(r.ok).toBe(false);
     if (!r.ok) expect(await r.response.text()).toMatch(/owner/i);
   });
-});
-
-it("an AI app that already listens for a firm's months stops hearing them when its person's role is taken out", async () => {
-  const store = (roles: FirmRole[] | null, kind = "human") => ({ member: async () => ({ roles: ["preparer"], kind }), connectRule: async () => (roles ? { roles } : null) }) as never;
-  expect(await mayStillHear(store(null), "firm-a", "u")).not.toBeNull();
-  expect(await mayStillHear(store(["preparer"]), "firm-a", "u")).not.toBeNull();
-  expect(await mayStillHear(store(["reviewer"]), "firm-a", "u")).toBeNull();
-  expect(await mayStillHear(store(null, "service"), "firm-a", "u")).toBeNull();
+  it("their app may still renew its sign-in, and the renewed one opens nothing", async () => {
+    const { w, prep } = await firm();
+    const { refresh } = await connect(w, prep.headers);
+    const next = await token(w, { grant_type: "refresh_token", refresh_token: refresh });
+    expect(next.status).toBe(200);
+    const r = await resolveConnector(w.auth, call(String(next.body.access_token)), { ...w.store, ...rule(["reviewer"]) });
+    expect(r.ok).toBe(false);
+  });
 });
 
 // Assumed by Claude:

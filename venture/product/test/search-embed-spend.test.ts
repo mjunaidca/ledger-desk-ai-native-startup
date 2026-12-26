@@ -1,5 +1,5 @@
 // Step 32 (Codex, round 1): turning words into numbers costs money too, so the firm's stop switch and budget come first.
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import type { SpendDesk } from "../src/search/check-model";
 import { countedEmbedder } from "../src/search/embed-spend";
 import type { UsageIn } from "../src/usage/usage";
@@ -33,5 +33,9 @@ it.each(["stopped" as const, "over_budget" as const])("a firm that is %s: nothin
   expect(s.order).toEqual(["may"]);
 });
 it("a cost that could not be counted does not stop the work", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
   expect(await setUp({ recordFails: true }).e.embed(["fuel?"])).toEqual([[1]]);
+  // The line that says so names the kind of error.
+  expect(warn.mock.calls.flat().join(" ")).toMatch(/"event":"usage_not_counted".*"error":"Error"/);
+  warn.mockRestore();
 });

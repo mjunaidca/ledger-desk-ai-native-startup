@@ -1,0 +1,42 @@
+
+ RUN  v4.1.12 venture/product
+
+stdout | test/quickbooks/sandbox.contract.ts
+The four sandbox settings are there.
+
+ ✓ test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 1. signs in, and every active account has a number of its own 6377ms
+ ✓ test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 2. reads a trial balance and the month's lines that balance, and that agree with each other 5383ms
+ ✓ test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 3. refuses an account that is not there, and posts nothing 3156ms
+ ✓ test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 4. posts once when the same entry is sent twice at the same moment, and a third time later 5786ms
+ × test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 5. finds the entry by its key, as it was sent, and sees it in the month's lines 3986ms
+   → QuickBooks' answer cannot be used: "-.10" is not an amount in a shape we read. Nothing was taken from it.
+ · test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 6. takes it back with a second entry that names the first, so the books end where they began
+ · test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 7. reads who owes and who is owed, and each list adds up to its account
+ · test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > says what was seen
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 5. finds the entry by its key, as it was sent, and sees it in the month's lines
+AdapterError: QuickBooks' answer cannot be used: "-.10" is not an amount in a shape we read. Nothing was taken from it.
+ ❯ bad src/dsor/adapters/quickbooks-online.ts:13:30
+     11| interface JournalEntry { Id: string; TxnDate: string; DocNumber?: stri…
+     12|
+     13| const bad = (why: string) => new AdapterError("MAPPING_MISMATCH", `Qui…
+       |                              ^
+     14| const lastDay = (month: string) => { const [y, m] = month.split("-").m…
+     15| const DAY_MS = 86_400_000;
+ ❯ cents src/dsor/adapters/quickbooks-online.ts:21:17
+ ❯ monthLines src/dsor/adapters/quickbooks-online.ts:105:23
+ ❯ Object.ledgerLines src/dsor/adapters/quickbooks-online.ts:211:21
+ ❯ test/quickbooks/sandbox.contract.ts:78:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'MAPPING_MISMATCH' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (8)
+   Start at  12:57:18
+   Duration  24.89s (transform 61ms, setup 0ms, import 78ms, tests 24.70s, environment 0ms)
+

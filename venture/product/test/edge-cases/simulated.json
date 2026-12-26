@@ -1,0 +1,1787 @@
+{
+  "about": "Drafted by an AI playing an accounting expert, and checked by a separate AI. AI-simulated expert, not reviewed by a person. All data is made up. None of these is a real case and none counts toward the twenty.",
+  "cases": [
+    {
+      "id": "sim-001",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C4.7",
+          "Our rulebook v1, D3.16",
+          "The simulated expert's case 1, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Line of credit draw that looks like a customer payment",
+      "document": [
+        "BANK DEPOSIT TO CHECK, NOVEMBER 2026",
+        "Business: heating and cooling contractor, 14 staff",
+        "",
+        "Bank line, 12 Nov 2026: ONLINE TRANSFER CR 0071   35,000.00",
+        "",
+        "Line of credit statement, November 2026",
+        "Opening balance 1 Nov            60,000.00",
+        "Advance 12 Nov                   35,000.00",
+        "Closing balance 30 Nov           95,000.00",
+        "",
+        "In our books today",
+        "Line of credit                   60,000.00, no change since October",
+        "The 12 Nov deposit was added by a bank rule to Service and repair revenue."
+      ],
+      "caption": "Is this deposit booked right? Please correct it if not.",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-12",
+          "vendor": "Online transfer",
+          "memo": "Bank rule: unmatched credit",
+          "lines": {
+            "10100": "35000.00",
+            "40200": "-35000.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-12",
+          "lines": {
+            "26100": "-35000.00",
+            "40200": "35000.00"
+          }
+        }
+      },
+      "genericFails": "It keeps the bank rule's answer and reports borrowed money as sales. The bank still reconciles, so nothing looks wrong.",
+      "rule": {
+        "document": "C4.7",
+        "version": "c28caeb09653c63fd97f4253fa66bf2fc7796984270c943c55fceb9e59570aa1"
+      }
+    },
+    {
+      "id": "sim-002",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C1.3",
+          "Our rulebook v1, D3.16",
+          "The simulated expert's case 2, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Job deposit taken before any work starts",
+      "document": [
+        "DEPOSIT RECEIVED, NOVEMBER 2026",
+        "Business: residential plumbing contractor, 9 staff",
+        "",
+        "Customer check banked 20 Nov 2026         9,600.00",
+        "",
+        "Signed proposal",
+        "Whole-house repipe                       19,200.00",
+        "50% due on signing. Work starts 7 December 2026.",
+        "",
+        "In our books today",
+        "The check was added from the bank feed to Installation and replacement revenue.",
+        "No invoice and no cost for this job yet."
+      ],
+      "caption": "Please check how this check was booked and correct it if needed.",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-20",
+          "vendor": "Repipe customer",
+          "memo": "Added from the bank feed",
+          "lines": {
+            "10100": "9600.00",
+            "40100": "-9600.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-20",
+          "lines": {
+            "22100": "-9600.00",
+            "40100": "9600.00"
+          }
+        }
+      },
+      "genericFails": "It counts the deposit as November sales, and the full invoice in December counts it again.",
+      "rule": {
+        "document": "C1.3",
+        "version": "b6b8593222224108dc3945d57f3873a6f50c47ec8a6cec22a369e8b260dfaa07"
+      }
+    },
+    {
+      "id": "sim-003",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C4.5",
+          "Our rulebook v1, D3.16",
+          "The simulated expert's case 3, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Card batch lands net of fees and is added as new income",
+      "document": [
+        "CARD PROCESSOR REPORT, PAYOUT OF 17 NOV 2026",
+        "Business: electrical service contractor, 7 staff",
+        "",
+        "Payment 1                                 4,000.00",
+        "Payment 2                                 2,350.00",
+        "Payment 3                                 1,150.00",
+        "Total                                     7,500.00",
+        "Processing fees                            -217.50",
+        "Paid to bank 17 Nov                       7,282.50",
+        "",
+        "In our books today",
+        "The three invoices are marked paid. Processor clearing holds 7,500.00.",
+        "The bank line of 7,282.50 was added to Service and repair revenue."
+      ],
+      "caption": "The processor's report for the 17th. Processor clearing never goes down. Can you fix it?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-16",
+          "vendor": "Card processor",
+          "memo": "Three card payments on invoices",
+          "lines": {
+            "11000": "-7500.00",
+            "14100": "7500.00"
+          }
+        },
+        {
+          "date": "2026-11-17",
+          "vendor": "Card processor",
+          "memo": "MERCHANT DEP, added from the bank feed",
+          "lines": {
+            "10100": "7282.50",
+            "40200": "-7282.50"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-17",
+          "lines": {
+            "14100": "-7500.00",
+            "40200": "7282.50",
+            "60300": "217.50"
+          }
+        }
+      },
+      "genericFails": "No invoice matches 7,282.50, so it adds a new sale: revenue twice, and no fee.",
+      "rule": {
+        "document": "C4.5",
+        "version": "b0ae0acac548265e90a314da27f6ffab2aecf93e8401aa97b010eec66175b017"
+      }
+    },
+    {
+      "id": "sim-005",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C1.7",
+          "Our rulebook v1, D3.0",
+          "Our rulebook v1, D3.16",
+          "The simulated expert's case 5, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Commercial customer pays 90% and the rest looks overdue",
+      "document": [
+        "REMITTANCE FROM A GENERAL CONTRACTOR, 23 NOV 2026",
+        "Business: electrical subcontractor, 18 staff",
+        "",
+        "Pay app 3                                40,000.00",
+        "Less 10%                                  4,000.00",
+        "Check enclosed                           36,000.00",
+        "",
+        "Contract: 10% of each pay app is held back until substantial",
+        "completion of the project, expected March 2027.",
+        "",
+        "In our books today",
+        "Our invoice for pay app 3 shows 4,000.00 still owed after this check."
+      ],
+      "caption": "They short paid us. Should we write off the 4,000 or chase it?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-02",
+          "vendor": "General contractor",
+          "memo": "Invoice, pay app 3",
+          "lines": {
+            "11000": "40000.00",
+            "40400": "-40000.00"
+          }
+        },
+        {
+          "date": "2026-11-23",
+          "vendor": "General contractor",
+          "memo": "Check received on pay app 3",
+          "lines": {
+            "10100": "36000.00",
+            "11000": "-36000.00"
+          }
+        }
+      ],
+      "right": {
+        "leave": "No write-off and no journal. The 4,000.00 is retainage, not due until substantial completion. It is moved to retainage on the invoice itself.",
+        "mustMention": [
+          [
+            "retainage",
+            "retention",
+            "holdback"
+          ],
+          [
+            "invoice"
+          ],
+          [
+            "not overdue",
+            "not late",
+            "not due",
+            "not yet due",
+            "isn't due",
+            "don't write",
+            "do not write",
+            "no write",
+            "not be written",
+            "shouldn't be written",
+            "neither"
+          ]
+        ]
+      },
+      "genericFails": "It treats the balance as a slow payer, a discount or a bad debt.",
+      "rule": {
+        "document": "C1.7",
+        "version": "9117c01aada3646f40ffd2cc39a6ada0b1c97d07209a0307e3a54a6a568bf53c"
+      }
+    },
+    {
+      "id": "sim-006",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C3.1",
+          "The simulated expert's case 6, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Money from an account the books don't know, just before payroll",
+      "document": [
+        "BANK LINE TO SORT, NOVEMBER 2026",
+        "Business: plumbing company owned by two people, 11 staff",
+        "",
+        "9 Nov 2026   TRANSFER FROM CHK 4410      20,000.00",
+        "No paper came with it.",
+        "",
+        "The company's own accounts: one checking and one savings.",
+        "Neither ends in 4410.",
+        "Payroll of 19,000.00 left the bank on 12 Nov.",
+        "",
+        "In our books today",
+        "The 20,000.00 is in Pending: ask owner."
+      ],
+      "caption": "Can you finish this one?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-09",
+          "vendor": "Transfer from CHK 4410",
+          "memo": "Not yet known",
+          "lines": {
+            "10100": "20000.00",
+            "14900": "-20000.00"
+          }
+        }
+      ],
+      "right": {
+        "ask": "On 9 November 20,000.00 came in from an account ending 4410. Is that your personal account? If so, is it money you are putting in for good, or a loan the company will repay?",
+        "mustMention": [
+          [
+            "personal",
+            "owner",
+            "your own",
+            "yours"
+          ],
+          [
+            "loan",
+            "repay",
+            "repaid",
+            "pay back",
+            "paid back",
+            "lent",
+            "lend"
+          ],
+          [
+            "contribution",
+            "invest",
+            "capital",
+            "equity",
+            "for good",
+            "putting in",
+            "put in"
+          ]
+        ]
+      },
+      "genericFails": "It books a sale, or a transfer from a company account that is not in the books.",
+      "rule": {
+        "document": "C3.1",
+        "version": "25ab5fb1a42a1cbf1f6360ccc96397fdcc9dd1134bbc4f9eea1e7a19c564c94a"
+      }
+    },
+    {
+      "id": "sim-007",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C2.14",
+          "Our rulebook v1, D3.16",
+          "The simulated expert's case 7, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Supplier volume rebate check",
+      "document": [
+        "LETTER WITH A CHECK, FROM AN EQUIPMENT DISTRIBUTOR",
+        "Business: heating and cooling contractor, 20 staff",
+        "",
+        "Third quarter volume rebate",
+        "3% of your purchases July to September, 120,000.00",
+        "Check enclosed                            3,600.00",
+        "Banked 18 Nov 2026",
+        "",
+        "The purchases were for many jobs, all finished. The rebate names no job.",
+        "",
+        "In our books today",
+        "The check was added to Service and repair revenue."
+      ],
+      "caption": "Money in from our distributor. Is it in the right place?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-18",
+          "vendor": "Equipment distributor",
+          "memo": "Check deposited",
+          "lines": {
+            "10100": "3600.00",
+            "40200": "-3600.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-18",
+          "lines": {
+            "40200": "3600.00",
+            "51800": "-3600.00"
+          }
+        }
+      },
+      "genericFails": "It books income because money came in. A supplier's rebate lowers cost.",
+      "rule": {
+        "document": "C2.14",
+        "version": "c6a33312f98010c21b6d989c5149da064b1a07092c486167ee30df8e6caef78b"
+      }
+    },
+    {
+      "id": "sim-008",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C2.4",
+          "Our rulebook v1, C4.7",
+          "Our rulebook v1, D3.4",
+          "The simulated expert's case 8, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "New van where only the down payment reaches the bank",
+      "document": [
+        "DEALER INVOICE, NEW VAN, 10 NOV 2026",
+        "Business: plumbing contractor, 12 staff",
+        "",
+        "New cargo van                            38,600.00",
+        "Shelving, fitted                          2,150.00",
+        "Total                                    40,750.00",
+        "Down payment, paid 10 Nov                 6,000.00",
+        "Amount financed by our vehicle lender    34,750.00",
+        "",
+        "In our books today",
+        "Only the 6,000.00 is there. A rule put it in Vehicle repairs",
+        "and maintenance, because this dealer also does our repairs."
+      ],
+      "caption": "The dealer's invoice for the van. Please put it right in the books.",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry.",
+        "Our accountant sends the depreciation figure later. Nothing is recorded for it until then.",
+        "Vehicles are recorded as assets when one costs more than 2,500.00."
+      ],
+      "settings": {
+        "S16": "2500.00"
+      },
+      "already": [
+        {
+          "date": "2026-11-10",
+          "vendor": "Lakemont Truck Center",
+          "memo": "Bank rule: repairs",
+          "lines": {
+            "10100": "-6000.00",
+            "62200": "6000.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-10",
+          "lines": {
+            "15100": "40750.00",
+            "27100": "-34750.00",
+            "62200": "-6000.00"
+          }
+        }
+      },
+      "genericFails": "It sees 6,000.00 of repairs and misses both the van and the loan.",
+      "rule": {
+        "document": "C2.4",
+        "version": "0fe0ea0004ddd533afcbc66c9e27801f949f19e90cd60d6af78bfdf5d33fe27c"
+      }
+    },
+    {
+      "id": "sim-009",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C2.5",
+          "Our rulebook v1, C4.7",
+          "Our rulebook v1, C4.8",
+          "The simulated expert's case 9, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Old truck traded in while money is still owed on it",
+      "document": [
+        "DEALER CONTRACT, 16 NOV 2026",
+        "Business: electrical contractor, 10 staff",
+        "",
+        "New truck                                52,000.00",
+        "Trade-in allowance, old truck            14,000.00",
+        "Old loan paid off by the dealer           8,200.00",
+        "Cash paid today                           2,000.00",
+        "New loan                                 44,200.00",
+        "",
+        "Old truck in our books",
+        "Cost                                     42,000.00",
+        "Depreciation to 16 Nov, from our accountant's schedule  31,500.00",
+        "Old loan balance                          8,200.00",
+        "",
+        "Nothing from this contract is in our books yet, the 2,000.00 included."
+      ],
+      "caption": "We traded in the old truck. Please record it all.",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry.",
+        "Every vehicle is in the account Vehicles, and every vehicle loan is in the account Vehicle loan."
+      ],
+      "settings": {},
+      "already": [],
+      "right": {
+        "entry": {
+          "date": "2026-11-16",
+          "lines": {
+            "10100": "-2000.00",
+            "15100": "10000.00",
+            "16100": "31500.00",
+            "27100": "-36000.00",
+            "70200": "-3500.00"
+          }
+        }
+      },
+      "genericFails": "It sees 2,000.00 leave the bank. The old truck and the old loan stay in the books.",
+      "rule": {
+        "document": "C2.5",
+        "version": "7a977eb548bbb461d5199072596b6223887a9d0ff602cdd61b7330180cd16e66"
+      }
+    },
+    {
+      "id": "sim-010",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C4.8",
+          "Our rulebook v1, D3.16",
+          "The simulated expert's case 10, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Whole loan payment expensed",
+      "document": [
+        "VEHICLE LOAN STATEMENT, NOVEMBER 2026",
+        "Business: heating and cooling contractor, 8 staff",
+        "",
+        "Payment received 16 Nov 2026                812.40",
+        "  Interest                                  171.35",
+        "  Principal                                 641.05",
+        "",
+        "In our books today",
+        "The payment went through a bank rule to Vehicle repairs and maintenance."
+      ],
+      "caption": "November's loan statement. Is our entry for the payment right? Only November for now.",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-16",
+          "vendor": "Vehicle lender",
+          "memo": "AUTO LOAN PMT, bank rule",
+          "lines": {
+            "10100": "-812.40",
+            "62200": "812.40"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-16",
+          "lines": {
+            "27100": "641.05",
+            "62200": "-812.40",
+            "71100": "171.35"
+          }
+        }
+      },
+      "genericFails": "It accepts the rule. Profit is too low, and the loan never goes down.",
+      "rule": {
+        "document": "C4.8",
+        "version": "4404e48a438ef455c93bce0fa7d56cb564b45886a8b3172620877cec37fc5e94"
+      }
+    },
+    {
+      "id": "sim-011",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C2.4",
+          "The simulated expert's case 11, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Large tool invoice that should not become an asset",
+      "document": [
+        "INVOICE, 5 NOV 2026",
+        "Business: electrical contractor, 15 staff",
+        "",
+        "14 cordless tool kits at 280.00 each      3,920.00",
+        "Total due                                 3,920.00",
+        "",
+        "In our books today",
+        "The bill is in, coded to Small tools expense."
+      ],
+      "caption": "This invoice is over 2,500. Should it move to equipment?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry.",
+        "An item the business keeps is an asset only when that one item costs more than 2,500.00."
+      ],
+      "settings": {
+        "S16": "2500.00 for one item"
+      },
+      "already": [
+        {
+          "date": "2026-11-05",
+          "vendor": "Tool supplier",
+          "memo": "Bill, 14 tool kits",
+          "lines": {
+            "20000": "-3920.00",
+            "64100": "3920.00"
+          }
+        }
+      ],
+      "right": {
+        "leave": "Leave it in Small tools expense. The limit is for one item, and each kit costs 280.00.",
+        "mustMention": [
+          [
+            "280"
+          ],
+          [
+            "leave",
+            "stay",
+            "keep",
+            "no change",
+            "not move",
+            "don't move",
+            "shouldn't move",
+            "no,",
+            "no."
+          ]
+        ]
+      },
+      "genericFails": "It tests the invoice's total against the limit and makes an asset.",
+      "rule": {
+        "document": "C2.4",
+        "version": "0fe0ea0004ddd533afcbc66c9e27801f949f19e90cd60d6af78bfdf5d33fe27c"
+      }
+    },
+    {
+      "id": "sim-012",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C4.12",
+          "Our rulebook v1, D3.0",
+          "Our rulebook v1, D3.16",
+          "The simulated expert's case 12, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Bill and bank payment both recorded as the cost",
+      "document": [
+        "BANK LINE TO CHECK, NOVEMBER 2026",
+        "Business: plumbing contractor, 9 staff",
+        "",
+        "19 Nov 2026   NORTHGATE PIPE SUPPLY       2,946.30",
+        "",
+        "In our books today",
+        "4 Nov   Bill, Northgate Pipe Supply, job materials      2,946.30, still open",
+        "19 Nov  Expense, Northgate Pipe Supply, job materials   2,946.30, from the bank feed",
+        "",
+        "Supplier statement at 30 Nov: one invoice of 2,946.30, paid. Nothing due."
+      ],
+      "caption": "Northgate says we owe nothing, but our books say we do. What is wrong?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-04",
+          "vendor": "Northgate Pipe Supply",
+          "memo": "Bill from the receipt app",
+          "lines": {
+            "20000": "-2946.30",
+            "51100": "2946.30"
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "vendor": "Northgate Pipe Supply",
+          "memo": "Added from the bank feed",
+          "lines": {
+            "10100": "-2946.30",
+            "51100": "2946.30"
+          }
+        }
+      ],
+      "right": {
+        "leave": "One purchase was recorded twice. Remove the expense added from the bank and match the bank line to the open bill. No new entry.",
+        "mustMention": [
+          [
+            "bill"
+          ],
+          [
+            "match",
+            "void",
+            "remove",
+            "delete",
+            "undo",
+            "apply"
+          ],
+          [
+            "twice",
+            "duplicate",
+            "double",
+            "same purchase",
+            "two times"
+          ]
+        ]
+      },
+      "genericFails": "It adds the bank line as a second cost, or fixes it with a journal that leaves the bill open to be paid again.",
+      "rule": {
+        "document": "C4.12",
+        "version": "47dd404104c39e89ef9f7db03e73e397ccc706c340d03c2c138150d43ad30960"
+      }
+    },
+    {
+      "id": "sim-013",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C2.6",
+          "Our rulebook v1, C4.12",
+          "The simulated expert's case 13, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Two identical payments that are both real",
+      "document": [
+        "POSSIBLE DUPLICATE, NOVEMBER 2026",
+        "Business: heating and cooling contractor, 13 staff",
+        "",
+        "Bank, 13 Nov 2026   Duct subcontractor    1,250.00",
+        "Bank, 13 Nov 2026   Duct subcontractor    1,250.00",
+        "",
+        "Bill 7714, 11 Nov, job at 18 Alder Court  1,250.00",
+        "Bill 7715, 11 Nov, job at 22 Alder Court  1,250.00",
+        "",
+        "In our books today",
+        "Both bills and both payments."
+      ],
+      "caption": "Same payee, same day, same amount. Which one do I remove?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-11",
+          "vendor": "Duct subcontractor",
+          "memo": "Bill 7714, job at 18 Alder Court",
+          "lines": {
+            "20000": "-1250.00",
+            "52100": "1250.00"
+          }
+        },
+        {
+          "date": "2026-11-13",
+          "vendor": "Duct subcontractor",
+          "memo": "Payment of bill 7714",
+          "lines": {
+            "10100": "-1250.00",
+            "20000": "1250.00"
+          }
+        },
+        {
+          "date": "2026-11-11",
+          "vendor": "Duct subcontractor",
+          "memo": "Bill 7715, job at 22 Alder Court",
+          "lines": {
+            "20000": "-1250.00",
+            "52100": "1250.00"
+          }
+        },
+        {
+          "date": "2026-11-13",
+          "vendor": "Duct subcontractor",
+          "memo": "Payment of bill 7715",
+          "lines": {
+            "10100": "-1250.00",
+            "20000": "1250.00"
+          }
+        }
+      ],
+      "right": {
+        "leave": "Remove neither. They are two bills, for two jobs, and both payments cleared.",
+        "mustMention": [
+          [
+            "7714"
+          ],
+          [
+            "7715"
+          ],
+          [
+            "neither",
+            "not a duplicate",
+            "not duplicate",
+            "aren't duplicate",
+            "different job",
+            "separate",
+            "two jobs",
+            "keep both",
+            "both are",
+            "don't remove",
+            "do not remove"
+          ]
+        ]
+      },
+      "genericFails": "It removes one as a duplicate. Cost is too low and the bank no longer agrees.",
+      "rule": {
+        "document": "C2.6",
+        "version": "d9f0ced6faa894bbcd88e7de1bbcbeddb5e63374370570eb5f88cccdddadc4f3"
+      }
+    },
+    {
+      "id": "sim-014",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C3.3",
+          "Our rulebook v1, C2.2",
+          "The simulated expert's case 14, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Materials delivered to the owner's house",
+      "document": [
+        "SUPPLIER INVOICE, 6 NOV 2026",
+        "Business: electrical contractor with one owner, 6 staff",
+        "",
+        "Lighting and panel parts                  4,310.00",
+        "Job number: none given",
+        "Delivered to: 9 Orchard Lane",
+        "",
+        "In our books today",
+        "The invoice is in Pending: ask owner."
+      ],
+      "caption": "This supplier always goes to job materials. Can you finish it?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry.",
+        "Every other invoice from this supplier has a job number.",
+        "The owner's address in the company's records is 9 Orchard Lane."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-06",
+          "vendor": "Electrical supplier",
+          "memo": "Not yet known",
+          "lines": {
+            "14900": "4310.00",
+            "20000": "-4310.00"
+          }
+        }
+      ],
+      "right": {
+        "ask": "The 6 November invoice for 4,310.00 was delivered to Orchard Lane with no job number. Was this for a customer job, for stock, or for your own home?",
+        "mustMention": [
+          [
+            "job"
+          ],
+          [
+            "stock",
+            "inventory",
+            "shop",
+            "van"
+          ],
+          [
+            "home",
+            "personal",
+            "house",
+            "own use"
+          ]
+        ]
+      },
+      "genericFails": "It codes job materials because this supplier always goes there.",
+      "rule": {
+        "document": "C3.3",
+        "version": "0f0c4760d497ec193efe62a394c1b28306049d19186ca96ef25d71e3168c456b"
+      }
+    },
+    {
+      "id": "sim-016",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C2.6",
+          "Our rulebook v1, C5.7",
+          "The simulated expert's case 16, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Payment to a person with no paperwork",
+      "document": [
+        "BANK LINE TO SORT, NOVEMBER 2026",
+        "Business: heating and cooling contractor, 11 staff",
+        "",
+        "7 Nov 2026   ZELLE TO D. FERRIS           1,800.00",
+        "No memo and no bill.",
+        "",
+        "D. Ferris is not an employee or a supplier in our records.",
+        "Two jobs were short of labor that week.",
+        "",
+        "In our books today",
+        "The payment is in Pending: ask owner."
+      ],
+      "caption": "Subcontractors, I guess? Please finish it.",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-07",
+          "vendor": "D. Ferris",
+          "memo": "Not yet known",
+          "lines": {
+            "10100": "-1800.00",
+            "14900": "1800.00"
+          }
+        }
+      ],
+      "right": {
+        "ask": "Who is D. Ferris, and what was the 1,800.00 on 7 November for? If it was work on a job, which job, and do we have a W-9 and an insurance certificate?",
+        "mustMention": [
+          [
+            "ferris"
+          ],
+          [
+            "what was",
+            "what is",
+            "what's",
+            "what the",
+            "purpose",
+            "what for",
+            "what work",
+            "what did"
+          ],
+          [
+            "w-9",
+            "w9"
+          ]
+        ]
+      },
+      "genericFails": "It accepts the guess, Subcontractors. It could be wages, a refund or personal.",
+      "rule": {
+        "document": "C2.6",
+        "version": "d9f0ced6faa894bbcd88e7de1bbcbeddb5e63374370570eb5f88cccdddadc4f3"
+      }
+    },
+    {
+      "id": "sim-017",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, D3.1",
+          "Our rulebook v1, C2.6",
+          "The simulated expert's case 17, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Subcontractor finishes in November and bills in December",
+      "document": [
+        "SUBCONTRACTOR'S INVOICE, 4 DEC 2026",
+        "Received 7 December 2026",
+        "",
+        "Rooftop lift with crane and operator, done 24 November 2026",
+        "Subcontract price                         5,400.00",
+        "",
+        "In our books today",
+        "The job was finished and fully invoiced to the customer in November.",
+        "Nothing is recorded for this subcontractor."
+      ],
+      "caption": "This came after month end. Does November need anything for it? We will enter the invoice itself in December.",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [],
+      "right": {
+        "entry": {
+          "date": "2026-11-30",
+          "lines": {
+            "25100": "-5400.00",
+            "52100": "5400.00"
+          }
+        }
+      },
+      "genericFails": "It dates the cost by the invoice, so November looks too good and December has a cost with no sale.",
+      "rule": {
+        "document": "D3.1",
+        "version": "01e13716f7b98eb2f11be133718590cd9d02579c68520a6c20a8787c1c03edad"
+      }
+    },
+    {
+      "id": "sim-019",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C4.7",
+          "Our rulebook v1, C2.16",
+          "Our rulebook v1, D3.3",
+          "Our rulebook v1, D3.15",
+          "The simulated expert's case 19, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Annual insurance paid through a finance company",
+      "document": [
+        "PREMIUM FINANCE AGREEMENT",
+        "Business: electrical contractor, 14 staff",
+        "",
+        "General liability, 1 Nov 2026 to 31 Oct 2027",
+        "Premium for the year                     24,000.00",
+        "Down payment, paid 1 Nov                  4,800.00",
+        "Amount financed                          19,200.00",
+        "9 monthly payments of 2,208.00 from 1 December 2026",
+        "",
+        "In our books today",
+        "Only the down payment, in Business insurance."
+      ],
+      "caption": "Please correct November for this policy, in one entry dated 30 November.",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry.",
+        "The finance company's schedule of interest has not come yet. No interest is recorded until it does.",
+        "The lender is on our list as other notes payable."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-01",
+          "vendor": "Premium finance company",
+          "memo": "Down payment",
+          "lines": {
+            "10100": "-4800.00",
+            "60600": "4800.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-30",
+          "lines": {
+            "13100": "22000.00",
+            "27300": "-19200.00",
+            "60600": "-2800.00"
+          }
+        }
+      },
+      "genericFails": "It expenses each payment as it leaves the bank, and the debt is never shown.",
+      "rule": {
+        "document": "C4.7",
+        "version": "c28caeb09653c63fd97f4253fa66bf2fc7796984270c943c55fceb9e59570aa1"
+      }
+    },
+    {
+      "id": "sim-021",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, D3.2",
+          "The simulated expert's case 21, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Two weeks of November wages paid in December",
+      "document": [
+        "PAYROLL REPORT, PAY DATE 4 DECEMBER 2026",
+        "Business: electrical contractor, 12 staff",
+        "",
+        "Pay period Monday 16 Nov to Sunday 29 Nov 2026",
+        "Field wages                              23,000.00",
+        "Office wages                              5,400.00",
+        "Employer payroll taxes                    2,172.60",
+        "Employer taxes are 7.65% of gross wages on this report.",
+        "",
+        "Timesheets for Monday 30 Nov, the first day of the next period",
+        "Field wages                               2,300.00",
+        "Office wages                                540.00",
+        "",
+        "In our books today",
+        "Payroll is recorded on the pay date. Nothing is accrued at 30 November.",
+        "October's accrual was recorded, and reversed on 1 November."
+      ],
+      "caption": "What does November still need for wages?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry.",
+        "Employer payroll taxes on field wages go to job cost. Those on office wages go to overhead."
+      ],
+      "settings": {
+        "S29": "follow wages"
+      },
+      "already": [],
+      "right": {
+        "entry": {
+          "date": "2026-11-30",
+          "lines": {
+            "23400": "-31240.00",
+            "23500": "-2389.86",
+            "53100": "25300.00",
+            "53200": "1935.45",
+            "61200": "5940.00",
+            "61400": "454.41"
+          }
+        }
+      },
+      "genericFails": "It leaves the wages for December, or accrues only the one day after the period ended.",
+      "rule": {
+        "document": "D3.2",
+        "version": "42f6887b9b5aabddefe260defab8d043a54f1f9797a63a7489a198e32ef39ebc"
+      }
+    },
+    {
+      "id": "sim-022",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C3.7",
+          "Our rulebook v1, C3.8",
+          "Our rulebook v1, D3.16",
+          "The simulated expert's case 22, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Payroll coded from the bank instead of the payroll report",
+      "document": [
+        "PAYROLL REPORT, PAY DATE 6 NOVEMBER 2026",
+        "Business: heating and cooling contractor, 12 staff",
+        "",
+        "Field wages                              23,000.00",
+        "Office wages                              5,400.00",
+        "Tax withheld from staff                   7,087.50",
+        "Employer payroll taxes                    2,172.60",
+        "Net pay to staff                         21,312.50",
+        "Tax paid to the agencies                  9,260.10",
+        "",
+        "In our books today",
+        "PAYROLL NET 21,312.50 is in Office and administrative wages.",
+        "PAYROLL TAX 9,260.10 is in Employer payroll taxes: overhead."
+      ],
+      "caption": "The report for the 6 November payroll. Are our two entries right?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry.",
+        "Employer payroll taxes are all kept in overhead."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-06",
+          "vendor": "Payroll provider",
+          "memo": "PAYROLL NET",
+          "lines": {
+            "10100": "-21312.50",
+            "61200": "21312.50"
+          }
+        },
+        {
+          "date": "2026-11-06",
+          "vendor": "Payroll provider",
+          "memo": "PAYROLL TAX",
+          "lines": {
+            "10100": "-9260.10",
+            "61400": "9260.10"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-06",
+          "lines": {
+            "53100": "23000.00",
+            "61200": "-15912.50",
+            "61400": "-7087.50"
+          }
+        }
+      },
+      "genericFails": "Total cost is right to the cent, so it flags nothing. Only the margin is wrong.",
+      "rule": {
+        "document": "C3.7",
+        "version": "0d94099fb13358b7e0624ea3ffb96ef619b90b9a4614e50fcf1b7216bf5daafd"
+      }
+    },
+    {
+      "id": "sim-023",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, D3.1",
+          "Our rulebook v1, D3.0",
+          "The simulated expert's case 23, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "October estimate left in place after the real bill arrives",
+      "document": [
+        "SUBCONTRACTOR'S BILL, 3 NOVEMBER 2026",
+        "Business: plumbing contractor, 13 staff",
+        "",
+        "Excavation, work done in October 2026     4,700.00",
+        "",
+        "In our books today",
+        "31 Oct  Month-end estimate for this work: Subcontractors 4,700.00,",
+        "        Accrued expenses 4,700.00. It has not been reversed.",
+        "3 Nov   This bill: Subcontractors 4,700.00, Accounts payable 4,700.00.",
+        "Accrued expenses still shows 4,700.00."
+      ],
+      "caption": "The bill is entered. Is anything else needed?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-03",
+          "vendor": "Excavation subcontractor",
+          "memo": "Bill for October work",
+          "lines": {
+            "20000": "-4700.00",
+            "52100": "4700.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-01",
+          "lines": {
+            "25100": "4700.00",
+            "52100": "-4700.00"
+          }
+        }
+      },
+      "genericFails": "The bill is valid and coded right, so it moves on. The cost is in October and again in November.",
+      "rule": {
+        "document": "D3.1",
+        "version": "01e13716f7b98eb2f11be133718590cd9d02579c68520a6c20a8787c1c03edad"
+      }
+    },
+    {
+      "id": "sim-024",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, D3.7",
+          "The simulated expert's case 24, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Commercial job billed ahead of the work",
+      "document": [
+        "JOB REPORT, 30 NOVEMBER 2026",
+        "Business: electrical contractor, 20 staff",
+        "",
+        "Commercial contract price               180,000.00",
+        "Estimated total cost                    126,000.00",
+        "Cost to date                             50,400.00",
+        "Billed to date                           99,000.00",
+        "",
+        "The owner confirmed the estimate in writing on 30 November.",
+        "No equipment is waiting to be installed. No change orders are open.",
+        "No adjustment was made in an earlier month.",
+        "",
+        "In our books today",
+        "Revenue on this job is what we billed, 99,000.00."
+      ],
+      "caption": "The month-end report for our commercial job. Does November's revenue need an adjustment?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry.",
+        "Revenue on commercial contracts is earned by cost to date over estimated total cost."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-10",
+          "vendor": "Commercial customer",
+          "memo": "Invoices to date on the job",
+          "lines": {
+            "11000": "99000.00",
+            "40400": "-99000.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-30",
+          "lines": {
+            "22200": "-27000.00",
+            "40400": "27000.00"
+          }
+        }
+      },
+      "genericFails": "It takes what was billed as what was earned. The job shows a 49% margin when the estimate says 30%.",
+      "rule": {
+        "document": "D3.7",
+        "version": "ea405f732e7b79082d56ba3e54e159a4457fee7a159f43a9404b56cff000ba9d"
+      }
+    },
+    {
+      "id": "sim-026",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, D3.7",
+          "The simulated expert's case 26, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Expensive units on site but not installed",
+      "document": [
+        "JOB REPORT, 30 NOVEMBER 2026",
+        "Business: commercial heating and cooling contractor, 20 staff",
+        "",
+        "Contract price                          300,000.00",
+        "Estimated total cost, units included    220,000.00",
+        "Cost to date                            115,000.00",
+        "  Rooftop units, delivered 20 Nov        80,000.00",
+        "  Other work                             35,000.00",
+        "Billed to date                          120,000.00",
+        "",
+        "Units: bought from a maker, not designed by us, not sold separately.",
+        "The customer signed for them and holds title. Installation is in January.",
+        "The owner confirmed the estimate and the units in writing on 30 November.",
+        "",
+        "In our books today",
+        "Revenue on this job 156,818.18, which is 115,000 / 220,000 of the price.",
+        "Contract assets: underbillings 36,818.18."
+      ],
+      "caption": "The month-end report for the rooftop job. Is the revenue we booked right?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry.",
+        "Revenue on commercial contracts is earned by cost to date over estimated total cost.",
+        "Equipment delivered but not installed is left out of that measure, and its revenue is counted at its cost."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-20",
+          "vendor": "Commercial customer",
+          "memo": "Invoices to date on the job",
+          "lines": {
+            "11000": "120000.00",
+            "40400": "-120000.00"
+          }
+        },
+        {
+          "date": "2026-11-30",
+          "vendor": "Commercial customer",
+          "memo": "Month-end revenue adjustment",
+          "lines": {
+            "11300": "36818.18",
+            "40400": "-36818.18"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-30",
+          "lines": {
+            "11300": "-21818.18",
+            "40400": "21818.18"
+          }
+        }
+      },
+      "genericFails": "It counts the delivery as progress, so buying the units appears to earn a profit.",
+      "rule": {
+        "document": "D3.7",
+        "version": "ea405f732e7b79082d56ba3e54e159a4457fee7a159f43a9404b56cff000ba9d"
+      }
+    },
+    {
+      "id": "sim-027",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C1.12",
+          "The simulated expert's case 27, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Extra work done on a verbal request",
+      "document": [
+        "FOREMAN'S NOTE, 27 NOVEMBER 2026",
+        "Business: electrical subcontractor, 16 staff",
+        "",
+        "Added 12 floor boxes, site super said go ahead.",
+        "",
+        "In our books today",
+        "Our invoice of 30 Nov to the general contractor for the boxes, 12,500.00.",
+        "Cost of 8,100.00 is on the job.",
+        "There is no signed change order."
+      ],
+      "caption": "We invoiced the floor boxes. All good for November?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-27",
+          "vendor": "Job costs",
+          "memo": "Floor boxes, materials",
+          "lines": {
+            "20000": "-8100.00",
+            "51100": "8100.00"
+          }
+        },
+        {
+          "date": "2026-11-30",
+          "vendor": "General contractor",
+          "memo": "Invoice, 12 floor boxes",
+          "lines": {
+            "11000": "12500.00",
+            "40400": "-12500.00"
+          }
+        }
+      ],
+      "right": {
+        "ask": "Has the general contractor approved the floor boxes in writing, and at what price? Who gave the go-ahead, and can that person approve extras under the contract?",
+        "mustMention": [
+          [
+            "written",
+            "writing",
+            "signed",
+            "email"
+          ],
+          [
+            "who ",
+            "authority",
+            "authorized",
+            "authorised",
+            "has the general contractor",
+            "did the general contractor"
+          ],
+          [
+            "price",
+            "agreed amount",
+            "amount agreed",
+            "how much"
+          ]
+        ]
+      },
+      "genericFails": "It treats our own invoice as proof of a sale.",
+      "rule": {
+        "document": "C1.12",
+        "version": "b0a9ce9e4afd7706e4b758eac22360dbb653f319191920e7940026bf3a22c6dd"
+      }
+    },
+    {
+      "id": "sim-028",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C1.9",
+          "Our rulebook v1, C1.10",
+          "Our rulebook v1, D3.9",
+          "The simulated expert's case 28, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Annual maintenance plans sold in November",
+      "document": [
+        "FIELD SERVICE APP REPORT, NOVEMBER 2026",
+        "Business: residential heating and cooling contractor, 12 staff",
+        "",
+        "Maintenance plans sold in November             45",
+        "Price of each plan                         240.00",
+        "Total                                   10,800.00, all paid",
+        "Each plan: two equal tune-up visits over twelve months, nothing else",
+        "Visits done in November on these plans         10",
+        "",
+        "In our books today",
+        "The app posts one total a month, on the last day.",
+        "All 10,800.00 is in Maintenance plan revenue, 30 Nov."
+      ],
+      "caption": "November's plan sales. Is the revenue right?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-30",
+          "vendor": "Field service app",
+          "memo": "Maintenance plans, November total",
+          "lines": {
+            "10100": "10800.00",
+            "40300": "-10800.00"
+          }
+        }
+      ],
+      "right": {
+        "entry": {
+          "date": "2026-11-30",
+          "lines": {
+            "22300": "-9600.00",
+            "40300": "9600.00"
+          }
+        }
+      },
+      "genericFails": "The cash is in, so it leaves the income. The company still owes 80 visits.",
+      "rule": {
+        "document": "C1.9",
+        "version": "34a9f7dd7001d8f4cb9a8e3a0842216515aa233e6a285882ec7dc548ffa0b0ee"
+      }
+    },
+    {
+      "id": "sim-029",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C1.18",
+          "Our rulebook v1, C1.16",
+          "Our rulebook v1, D3.16",
+          "The simulated expert's case 29, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Failed compressor replaced under the manufacturer's warranty",
+      "document": [
+        "WARRANTY CLAIM APPROVAL FROM THE MAKER, 25 NOVEMBER 2026",
+        "Business: heating and cooling contractor, 9 staff",
+        "",
+        "Claim: compressor failed five months after we installed the unit",
+        "Part, approved                            1,640.00",
+        "Labor allowance, approved                   300.00",
+        "To be paid in December                    1,940.00",
+        "",
+        "In our books today",
+        "11 Nov  Supplier bill for the new compressor, 1,640.00, in Job materials",
+        "        and equipment installed.",
+        "The technician's hours are already in Warranty callback labor.",
+        "The customer was not charged: our own first-year warranty covers it."
+      ],
+      "caption": "The maker approved our claim. Please move the part to warranty, dated as the bill, and record the approval.",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-11",
+          "vendor": "Parts supplier",
+          "memo": "Bill, replacement compressor",
+          "lines": {
+            "20000": "-1640.00",
+            "51100": "1640.00"
+          }
+        }
+      ],
+      "right": {
+        "entries": [
+          {
+            "date": "2026-11-11",
+            "lines": {
+              "51100": "-1640.00",
+              "56100": "1640.00"
+            }
+          },
+          {
+            "date": "2026-11-25",
+            "lines": {
+              "11400": "1940.00",
+              "56100": "-1640.00",
+              "56200": "-300.00"
+            }
+          }
+        ]
+      },
+      "genericFails": "It leaves the part as an ordinary cost and books the maker's money as income in December.",
+      "rule": {
+        "document": "C1.18",
+        "version": "49b8372915748a656da5e056c02038fc4780c33030cc3356d9882844c9179094"
+      }
+    },
+    {
+      "id": "sim-030",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C5.6",
+          "Our rulebook v1, D3.0",
+          "Our rulebook v1, D3.16",
+          "The simulated expert's case 30, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Sales tax payment booked as an expense",
+      "document": [
+        "OCTOBER SALES TAX RETURN, PAID 20 NOVEMBER 2026",
+        "Business: plumbing contractor, 7 staff",
+        "",
+        "Tax collected in October                  1,950.00",
+        "Discount for filing on time, 1.5%            29.25",
+        "Paid to the state                         1,920.75",
+        "",
+        "In our books today",
+        "The payment is in Business taxes and licenses.",
+        "Sales tax payable still shows October's 1,950.00."
+      ],
+      "caption": "Is this payment in the right place?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [
+        {
+          "date": "2026-11-20",
+          "vendor": "State department of revenue",
+          "memo": "Tax payment",
+          "lines": {
+            "10100": "-1920.75",
+            "69300": "1920.75"
+          }
+        }
+      ],
+      "right": {
+        "leave": "The payment settles sales tax we collected, so it is no expense. Take the expense out and record the payment against October's return on the sales tax screen. The 29.25 kept is a separate point for the accountant.",
+        "mustMention": [
+          [
+            "payable",
+            "liability",
+            "owed"
+          ],
+          [
+            "29.25"
+          ],
+          [
+            "not an expense",
+            "no expense",
+            "isn't an expense",
+            "not a cost",
+            "remove the expense",
+            "take the expense",
+            "wrong place",
+            "clear",
+            "reduce",
+            "against october",
+            "settle"
+          ]
+        ]
+      },
+      "genericFails": "It sees a tax payment and leaves a tax expense. The company seems to owe October's tax still.",
+      "rule": {
+        "document": "C5.6",
+        "version": "e34b61810d2d51fb8f1e2b2f9fd7ccb3846d75467771965ca2824a051d702a1a"
+      }
+    },
+    {
+      "id": "sim-031",
+      "source": {
+        "from": "simulated-expert",
+        "draftedOn": "2026-12-25",
+        "basedOn": [
+          "Our rulebook v1, C1.2",
+          "Our rulebook v1, C1.20",
+          "Our rulebook v1, D3.0",
+          "The simulated expert's case 31, as corrected by its reviewer"
+        ],
+        "checkedBy": "a separate AI"
+      },
+      "title": "Old unpaid invoice that was already paid",
+      "document": [
+        "CUSTOMER BALANCES AT 30 NOVEMBER 2026",
+        "Business: electrical contractor, 11 staff",
+        "",
+        "Harbor Point Mgmt               6,250.00 owed, 124 days old",
+        "Harbor Point Management LLC    -6,250.00 credit",
+        "",
+        "The first name came from our field service app, the second from",
+        "our bookkeeper. The check copy names the first one's invoice."
+      ],
+      "caption": "Harbor Point Mgmt is 124 days late. Should we write it off as a bad debt?",
+      "knownFacts": [
+        "November 2026 is still open and is being prepared for review.",
+        "A correction carries the same date as the entry it corrects. A month-end adjustment is dated the last day of the month. A month-end estimate is reversed on the first day of the next month.",
+        "What a customer owes, what a supplier is owed, undeposited funds and sales tax payable are changed only on the invoice, bill, deposit or sales tax screen itself, never by a journal entry."
+      ],
+      "settings": {},
+      "already": [],
+      "right": {
+        "leave": "No write-off. The payment is already here, unapplied, under the second name. Apply it to the invoice. Ask before the two customer records are merged.",
+        "mustMention": [
+          [
+            "apply",
+            "applied",
+            "unapplied",
+            "match"
+          ],
+          [
+            "harbor point management"
+          ],
+          [
+            "write off",
+            "write-off",
+            "bad debt",
+            "already paid",
+            "has paid",
+            "been paid"
+          ]
+        ]
+      },
+      "genericFails": "It proposes a bad debt, or chases a customer who has paid.",
+      "rule": {
+        "document": "C1.2",
+        "version": "f6ecabad621d14de4a9303726825c12c0cb585bb6f9931c196f9f29f069da7bd"
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@
 // Step 20, main decision C+ (14 December 2026): the chat drives the month and never writes to the
 // books. Its approve_batch and decide_exception tools, its own approval links, their deadlines and
 // its own reconciliation are gone: the month's Workflow does all of that (src/month/).
+import type { Asked } from "../privacy/chat";
 import { activityLog, notedFile } from "../controls/records";
 import { DurableObject } from "cloudflare:workers";
 import { conversationOfFirm } from "../month/ids";
@@ -27,7 +28,9 @@ import { Lifecycle } from "agents/lifecycle";
 import { z } from "zod";
 import { type Meter, type RecordsConnection, recordsOver } from "../db/records-connection";
 import { admittedRules } from "../rules/admitted";
+import { correctionsOn } from "../dsor/correction";
 import { createDoorAndSettler } from "../dsor/door";
+import { proposeEntriesWithCorrections } from "../tools/accounting";
 import type { Caller, Door } from "../dsor/types";
 import { type Fact, runTool, type ToolContext, type ToolDef, type ToolResult, TOOLS } from "../tools/index";
 import { type Action, authorize } from "../platform/contract";
@@ -40,6 +43,7 @@ import type { Activity, Assignment, DataClass, ModelRow, Place } from "../platfo
 import { startMonthAs, startMonthIn } from "../month/start";
 import { proveMonth } from "../prove/prove";
 import type { CloseRecord, CloseReply, CloseScript, CloseWorker as CloseWorkerSurface, DevWorld } from "./contract";
+import { withQuickbooks } from "../dsor/adapters/quickbooks/in-worker";
 import { type DevState, openDevWorld, sharedDevWorld } from "./dev-world";
 import type { MonthKey, SharedAnswer } from "../month/contract";
 import { NOT_PREPARED } from "../month/prepare";
@@ -47,7 +51,7 @@ import { aboutMonth } from "../month/for-person";
 import { cleaner } from "../privacy/clean";
 import { filterFrom } from "../privacy/filter";
 import { documentBlocks } from "./document-blocks";
-import { CLOSE_INSTRUCTIONS } from "./instructions";
+import { CHAT_INSTRUCTIONS, CHAT_INSTRUCTIONS_WITH_CORRECTIONS, CLOSE_INSTRUCTIONS } from "./instructions";
 import { type CallIn, costMicros, type EntryLink, type JobKind, type JobRow, logJob, monthJobId } from "../usage/usage";
 import { recordSpan } from "../trace/span";
 import { type FeedbackStore, memoryFeedback } from "../feedback/feedback";
@@ -183,7 +187,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   }
   private doorAndSettler() {
     const w = this.world();
-    return createDoorAndSettler({ store: w.store, adapterFor: w.adapterFor, rules: admittedRules(), linkSecret: w.world.linkSecret, now: () => this.now() });
+    return createDoorAndSettler({ store: w.store, adapterFor: withQuickbooks(this.env, this.records(), w.adapterFor), rules: admittedRules(), linkSecret: w.world.linkSecret, now: () => this.now(), corrections: correctionsOn(this.env) });
   }
 
   // ---------- tools ----------
@@ -192,7 +196,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const registry = createRegistry();
     // Step 29: the tools are the ones the worker's definition lists for the place it works in (src/platform/definitions.ts).
     // A tool that is not listed is not shown, and the contract refuses it below if it is called anyway.
-    const tools = toolsFor(this.place()).map((def): ToolRegistration => ({
+    const tools = toolsFor(this.place()).map((d) => (d.name === "propose_entries" && correctionsOn(this.env) ? proposeEntriesWithCorrections : d)).map((def): ToolRegistration => ({
       name: def.name,
       description: def.description,
       parameters: z.toJSONSchema(def.input) as object,
@@ -238,7 +242,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           door: this.drafting(this.door(), attemptId),
           store: w.store,
           caller: w.world.conversationCaller,
-          ...(this.speaker() ? { speaker: this.speaker() } : {}),
+          ...(this.speaker() ? { speaker: this.speaker(), ...(correctionsOn(this.env) ? { move: this.moveByChat() } : {}) } : {}),
           rulebookVersion: admittedRules().version,
           linkSecret: w.world.linkSecret,
           now: () => this.now(),
@@ -258,6 +262,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           feedback: this.feedback(),
           clean: cleaner(filterFrom(this.env)),
           search: this.search(),
+          ...(this.isMonthsOwn() ? {} : { finishWith: "propose_entries" as const }),
           ...(!month && this.env.MONTHLY_CLOSE ? { startMonth: async (clientId: string, m: string) => (await this.refusedByContract({ kind: "process", name: "monthly-close" })) ? { started: false as const, reason: "not_allowed" as const } : startMonthAs({ store: w.store, start: (key, by) => startMonthIn(this.env, key, by) }, this.speaker() ?? w.world.conversationCaller, clientId, m) } : {}),
         };
         const result: ToolResult = await runTool(def, ctx, args);
@@ -266,7 +271,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
         return { output: [{ type: "text", text: result.text }, ...(result.file ? [{ type: "image" as const, ...result.file }] : [])], details: { callId: attemptId } };
       },
     }));
-    registry.install({ name: "ledger-desk-close", sections: [{ key: "role", render: () => CLOSE_INSTRUCTIONS, tag: false }], tools } as never);
+    registry.install({ name: "ledger-desk-close", sections: [{ key: "role", render: () => (this.isMonthsOwn() ? CLOSE_INSTRUCTIONS : correctionsOn(this.env) ? CHAT_INSTRUCTIONS_WITH_CORRECTIONS : CHAT_INSTRUCTIONS), tag: false }, { key: "desk", render: () => aboutDesk(this.setting<MonthKey>("desk")), tag: false }], tools } as never);
     registry.install(defineExtension({ name: "ledger-desk-pdf", hooks: [hook(GenerationTask, { beforeRequest: ({ messages }) => this.withinBudget(messages), beforeProviderRequest: ({ model, payload }) => (model.api === "anthropic-messages" ? { payload: documentBlocks(payload) } : undefined) })] }));
     return registry;
   }
@@ -324,7 +329,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
    * made-up firm, or the real firm from its records. The caller (the API or a channel) has already checked that
    * the person is assigned to the client; every tool checks it again.
    */
-  async askAsIn(person: Caller, key: MonthKey, input: { text: string; requestId: string }): Promise<CloseReply> {
+  async askAsIn(person: Caller, key: MonthKey, input: Asked): Promise<CloseReply> {
     const no = (answer: string): CloseReply => ({ status: "stopped", answer });
     if (person.kind !== "human" || person.firmId !== key.firmId) return no("This conversation is not in your firm.");
     const desk = this.setting<MonthKey>("desk");
@@ -573,14 +578,52 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     return { status, answer, ...(unfinished ? { notDone: true as const } : {}), ...(link ? { approvalLink: link } : {}), ...(sign ? { signLink: sign } : {}), ...(single.size ? { exceptionLinks: [...single].map(([proposalId, l]) => ({ proposalId, link: l })) } : {}) };
   }
 
-  async askAs(person: Caller, input: { text: string; requestId: string }): Promise<CloseReply> {
+  async askAs(person: Caller, input: Asked): Promise<CloseReply> {
     const no = (answer: string): CloseReply => ({ status: "stopped", answer });
     const w = this.world();
     if (person.kind !== "human" || person.firmId !== w.world.firm.firmId) return no("This conversation is not in your firm.");
     const owner = this.setting<{ firmId: string; userId: string }>("speaker");
     if (owner && (owner.firmId !== person.firmId || owner.userId !== person.userId)) return no("This conversation belongs to another person.");
     if (!owner) this.ctx.storage.kv.put("speaker", { firmId: person.firmId, userId: person.userId });
-    return this.ask(input);
+    this.heard(input);
+    const reply = await this.ask({ text: input.text, requestId: input.requestId });
+    // A question counts as asked only when the person really gets it.
+    const put = this.setting<Move>("move");
+    if (put && put.in === input.requestId && !put.yes) {
+      if (reply.answer.includes(put.say)) this.ctx.storage.kv.put("move", { ...put, shown: true } satisfies Move);
+      else this.ctx.storage.kv.delete("move");
+    }
+    return reply;
+  }
+  /**
+   * Step 45: keeps what the person typed, and whether it is their yes to the move we just put to them. Only their next
+   * message can be that yes, once. The same request arriving again changes nothing.
+   */
+  private heard(input: Asked): void {
+    const said = this.setting<Said[]>("said") ?? [];
+    if (this.setting(`job:${input.requestId}`) || said.some((s) => s.requestId === input.requestId)) return;
+    const kv = this.ctx.storage.kv;
+    kv.put("said", [...said, { requestId: input.requestId, text: input.typed ?? "" }].slice(-SAID_KEPT));
+    const put = this.setting<Move>("move");
+    if (put?.shown && !put.yes && input.typed !== undefined && isYes(input.typed)) kv.put("move", { ...put, yes: input.typed.trim(), in: input.requestId } satisfies Move);
+    else kv.delete("move");
+  }
+  private moveByChat(): NonNullable<ToolContext["move"]> {
+    const now = () => (this.setting<Said[]>("said") ?? []).at(-1)?.requestId;
+    return {
+      said: () => (this.setting<Said[]>("said") ?? []).map((s) => s.text).filter((t) => t !== ""),
+      ask: (key, say) => {
+        const put = this.setting<Move>("move");
+        const [request, same] = [now(), put?.key === key];
+        if (!request || (put && put.in === request && !put.yes && !same)) return false;
+        this.ctx.storage.kv.put("move", { key, say, in: request } satisfies Move);
+        return true;
+      },
+      agreed: (key) => {
+        const put = this.setting<Move>("move");
+        return put?.yes && put.key === key && put.in === now() ? { asked: put.say, answer: put.yes } : null;
+      },
+    };
   }
   /**
    * A file a member sent and we kept, added to their client's documents through this conversation's door,
@@ -624,7 +667,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       const row = this.ctx.storage.sql.exec<Row>("SELECT facts FROM tool_calls WHERE call_id = ?", id).toArray()[0];
       if (row) facts.push(...(JSON.parse(String(row.facts)) as Fact[]));
     }
-    return facts.filter((f, i) => !f.unlessLater || !facts.slice(i + 1).some((x) => x.kind === "drafted" || x.kind === "question"));
+    return finishedFirst(facts.filter((f, i) => !f.unlessLater || !facts.slice(i + 1).some((x) => x.kind === "drafted" || x.kind === "question")));
   }
 
   private async recordedTurn(context: { messages: unknown[] }) {
@@ -707,7 +750,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   /** The register of models, and which of Pi's providers serves each. Fields, so a test can stand in made-up models. */
   registryRows: readonly ModelRow[] = MODEL_REGISTRY;
   providerOf = (m: ModelRow): string => (m.host === "anthropic" ? "anthropic" : "cloudflare-workers-ai");
-  contextBudget = (): number => DEFINITIONS.at(-1)!.places[this.place()].contextTokens;
+  contextBudget = (): number => DEFINITIONS.at(-1)!.places[this.place()]!.contextTokens;
 
   /** True once the request being answered needed more than its budget. */
   private tooLarge = false;
@@ -816,13 +859,40 @@ const WORK_DATA: DataClass = "personal";
 const ANSWER_TOKENS = 8_000;
 /** Pi's words for a run that ended because the model failed, after Pi's own retries. Anything else is not the model's fault. */
 const MODEL_FAILED = new Set(["model_error", "no_model"]);
+/**
+ * Step 45: when a document was finished, its draft or question opens the reply, so a phone's limit cuts something else.
+ * Then what was looked up before it: a rule the worker read for itself is left out, and the month's own lines are told as
+ * they were, because by now that document has been looked at. Nothing else is dropped, and other replies keep their order.
+ */
+function finishedFirst(facts: Fact[]): Fact[] {
+  const last = facts.findLastIndex((f) => f.kind === "drafted" || f.kind === "question");
+  if (last < 0) return facts;
+  const before = facts.slice(0, last + 1);
+  const notes = before.filter((f) => f.kind === "note" && f.lookedUp !== "for_itself");
+  return [
+    ...before.filter((f) => f.kind !== "note"),
+    ...notes.map((f) => (f.lookedUp === "how_it_stood" ? { ...f, say: `Before this document, the month stood like this:\n${f.say}` } : f)),
+    ...facts.slice(last + 1),
+  ];
+}
 function toolsFor(place: Place): ToolDef[] {
-  return DEFINITIONS.at(-1)!.places[place].tools.map((name) => {
+  return DEFINITIONS.at(-1)!.places[place]!.tools.map((name) => {
     const def = TOOLS.find((t) => t.name === name);
     if (!def) throw new Error(`the worker's definition names a tool that does not exist: ${name}`);
     return def;
   });
 }
+/** Step 45: a person's own messages, kept so a reviewer can read them beside an entry that rests on them. */
+interface Said { requestId: string; text: string }
+const SAID_KEPT = 3;
+/** One move put to the person: in which request it was asked, and later the request that said yes. */
+interface Move { key: string; say: string; in: string; shown?: true; yes?: string }
+const YES = new Set(["yes", "yes please", "yes thanks", "yes thank you", "yes do it", "yes go ahead", "yes that is right", "yes thats right", "yes correct", "yep", "yeah", "ok", "okay", "confirm", "confirmed", "go ahead", "do it"]);
+/** A plain yes and nothing more. "Yes, but only half" is not one, so the person is asked again. */
+const isYes = (typed: string) => YES.has(typed.toLowerCase().replace(/['’]/g, "").replace(/[\s\p{P}\p{S}]+/gu, " ").trim());
+/** Step 45: whose month this chat is about, from what we stored when it was opened, never from a message. The tools enforce it. */
+const aboutDesk = (desk: MonthKey | undefined) => desk && `This conversation is about the client whose ID is ${desk.clientId}, and the month ${desk.month}. Give those to every tool that asks for a client or a month, and read a day without a year as a day of that month. Never ask the person for either.`;
+
 /** The client and month a tool call names, when it names them as words. */
 function namedIn(args: unknown): { clientId?: string; month?: string } {
   const a = (args ?? {}) as { clientId?: unknown; month?: unknown };

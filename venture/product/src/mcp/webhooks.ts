@@ -35,6 +35,14 @@ export interface HookStore {
   release(firmId: string, id: string, holder: string): Promise<void>;
 }
 
+/**
+ * Step 45: the one switch for every webhook we send, to an AI app (this file) and to a firm's own software or an accountant
+ * (src/platform/webhook.ts). Anything but "on" is off: nothing is posted and no address is taken. What is kept stays kept,
+ * so an address can still be seen and removed.
+ */
+export const webhooksOn = (env: { WEBHOOKS?: string }) => env.WEBHOOKS === "on";
+export const WEBHOOKS_OFF = "Ledger Desk's webhooks are not switched on yet, so this address was not added and nothing will be sent to it.";
+
 /** Ends every subscription made in one person's name (step 24, F-21: they disconnected their AI apps). */
 export async function dropHooksOf(hooks: Pick<HookStore, "list" | "drop">, firmId: string, userId: string): Promise<void> {
   for (const h of await hooks.list(firmId)) if (h.userId === userId) await hooks.drop(firmId, h.id);
@@ -166,13 +174,17 @@ export async function deliverHooks(firmId: string, d: DeliverDeps): Promise<{ po
 
 async function deliverOne(firmId: string, hook: Hook, d: DeliverDeps, n: { posted: number; failed: number; ended: number; busy: number }, hold: () => Promise<boolean>): Promise<void> {
   if (hook.refreshBefore <= d.now()) return d.hooks.drop(firmId, hook.id);
-  const who = await d.person(hook.userId);
-  if (!who || !mayHear(hook.name, who.roles)) {
+  const allowed = async () => {
+    const who = await d.person(hook.userId);
+    return who && mayHear(hook.name, who.roles) ? who : null;
+  };
+  const end = async () => {
     await post(d.fetch, hook, `end_${hook.id}`, { type: "terminated", error: { code: -32003, message: "Forbidden: you may no longer hear this event.", data: { reason: "access_revoked" } } }, d.now());
     await d.hooks.drop(firmId, hook.id);
     n.ended += 1;
-    return;
-  }
+  };
+  let who = await allowed();
+  if (!who) return end();
   const rows = await d.transitions(hook.after);
   const mine = forPerson(hook.name, who.roles, who.clients, hook.args, rows);
   let after = hook.after;
@@ -181,6 +193,13 @@ async function deliverOne(firmId: string, hook: Hook, d: DeliverDeps, n: { poste
       if (!(await hold())) {
         n.busy += 1;
         break;
+      }
+      // A round can take minutes. The person is read again before each post, so one removed meanwhile hears nothing more.
+      who = await allowed();
+      if (!who) return end();
+      if (!forPerson(hook.name, who.roles, who.clients, hook.args, [t]).length) {
+        after = positionOf(t);
+        continue;
       }
       const o = occurrence(hook.name, t);
       const res = await post(d.fetch, hook, o.eventId, { ...o, cursor: encodeCursor(positionOf(t)) }, d.now());
@@ -203,3 +222,4 @@ export const startingPoint = (rows: Transition[]): Position | null => (rows.leng
 // - Each delivery round stops at the first refused post and tries again on the next nudge or scheduled run, so
 //   events arrive in order; the specification allows either.
 // - A refused or failed endpoint check refuses the subscription; we never post to an endpoint that did not echo.
+// - Reading the person again before each post costs one small database read a post, and a round posts few events.

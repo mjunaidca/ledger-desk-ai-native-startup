@@ -44,6 +44,11 @@ interface LedgerDeskEnv {
   BRIEF_TELEGRAM_CHAT?: string;
   /** Step 42: "production" only there. Anywhere else the brief says that its firms are made up. */
   BRIEF_FROM?: string;
+  /** Step 46: the firm ID of our own company, whose workers do our own work (src/operations/). Without it there are none. */
+  COMPANY_FIRM?: string;
+  /** Step 46: the helper's and the expert's chats with the bot, Worker secrets. The founder's is BRIEF_TELEGRAM_CHAT. */
+  COMPANY_HELPER_CHAT?: string;
+  COMPANY_EXPERT_CHAT?: string;
   /** Where every received file is kept as evidence (R2). */
   EVIDENCE?: R2Bucket;
   /** Workers AI, for a voice note's words (Whisper). */
@@ -69,6 +74,10 @@ interface LedgerDeskEnv {
   PRIVACY_FILTER_URL?: string;
   /** Step 37: "on" turns on the paid check, the daily bills and Stripe's messages. "off" or not set: nothing is charged or checked. Anything else is an error. */
   BILLING?: string;
+  /** Step 45: only the exact word "on" lets a person have a booked entry moved by chat with no document (src/dsor/correction.ts). It is off everywhere: a typed yes is not the evidence rule D3.16 asks for. */
+  CHAT_CORRECTION?: string;
+  /** Step 45: only the exact word "on" lets the product post to a webhook address or keep a new one (src/mcp/webhooks.ts). Off on staging and production until the founder signs it off (docs/deploy.md). */
+  WEBHOOKS?: string;
   /** Step 37: Stripe's test key (sk_test_ or rk_test_; any other is refused) and its webhook's secret. Worker secrets. */
   STRIPE_SECRET_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;

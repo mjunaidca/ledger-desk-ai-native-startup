@@ -88,7 +88,7 @@ export async function draftEntry(deps: DraftDeps, caller: Caller, r: DraftReques
   const standing = async (): Promise<DraftResult | null> => {
     const before = (await deps.store.documentBySha(caller.firmId, r.clientId, r.sha256))?.usedBy;
     const month = await deps.door.month(caller, { clientId: r.clientId, month: r.month });
-    const inMonth = month.ok ? month.value.proposals.find((p) => LIVE.has(p.state) && (p.entry.subject === subject || p.id === before)) : undefined;
+    const inMonth = month.ok ? month.value.proposals.find((p) => LIVE.has(p.state) && (p.entry.subject === subject || p.entry.subject?.startsWith(`${subject}#`) || p.id === before)) : undefined;
     const held = inMonth ?? (before ? await deps.store.proposal(caller.firmId, before) : null);
     if (!held || held.clientId !== r.clientId || !LIVE.has(held.state)) return null;
     const { firmId: _f, ...proposal } = held as typeof held & { firmId?: string };

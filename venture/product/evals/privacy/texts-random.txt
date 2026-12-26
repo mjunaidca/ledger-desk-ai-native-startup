@@ -1,0 +1,190 @@
+# A fourth set: names, addresses and companies drawn at random by Faker (texts-random.py, seed 31), written on 25 December 2026
+# before any rule was changed and before any run on it. Same marks as texts.txt. Never tune a rule on it.
+message | random name | {person:Tracy Weiss} did the gutters, {!amount:$1943.14}.
+message | random name | Paid {person:Dolores Archuleta} {!amount:$596.87} by check.
+message | random name | Did {person:Gary Porter} send the form?
+receipt | random name | CUSTOMER {person:AURÉLIE GUICHARD} / TOTAL {!amount:969.91}
+invoice | random name | Bill to: {person:Sabrina Bowman} / Labor {!amount:$623.94}
+bank line | random name | ZELLE TO {person:KEVIN WILLIAMS} {!amount:-268.17}
+bank line | random name | PAYROLL {person:APRIL BISHOP} {!amount:-2214.93}
+bank line | random name | CHECK {!ref:2214} {person:SAUMYA NAIR} {!amount:-2174.52}
+bank line | random name | ACH {person:PAMELA MATTHEWS} {!amount:-401.15}
+bank line | random name | VENMO {person:SHANNON NEWMAN} {!amount:-1670.43}
+message | random name | {person:Shawn Gutierrez} did the gutters, {!amount:$863.42}.
+message | random name | Paid {person:Judith Naranjo} {!amount:$1514.76} by check.
+message | random name | Did {person:Douglas Beltran} send the form?
+receipt | random name | CUSTOMER {person:CAROLINE SMITH} / TOTAL {!amount:1725.74}
+invoice | random name | Bill to: {person:Benoît Allard} / Labor {!amount:$265.06}
+bank line | random name | ZELLE TO {person:SARAH CANTRELL} {!amount:-1476.17}
+bank line | random name | PAYROLL {person:LUIS SELLERS} {!amount:-624.48}
+bank line | random name | CHECK {!ref:2214} {person:ADAM MARTINEZ} {!amount:-372.94}
+bank line | random name | ACH {person:SUSANNE MERCIER} {!amount:-1816.83}
+bank line | random name | VENMO {person:LAURA REED} {!amount:-870.55}
+message | random name | {person:Israel Juárez} did the gutters, {!amount:$813.42}.
+message | random name | Paid {person:Robert Park} {!amount:$1994.05} by check.
+message | random name | Did {person:Christine Barton} send the form?
+receipt | random name | CUSTOMER {person:AURORA GALLEGOS} / TOTAL {!amount:2362.50}
+invoice | random name | Bill to: {person:Pratyush Aggarwal} / Labor {!amount:$1315.27}
+bank line | random name | ZELLE TO {person:ASHLEY JOHNSON} {!amount:-1274.22}
+bank line | random name | PAYROLL {person:ADÈLE FERRAND} {!amount:-2255.86}
+bank line | random name | CHECK {!ref:2214} {person:VICTORIA HOLDEN} {!amount:-403.22}
+bank line | random name | ACH {person:CRAIG WISE} {!amount:-137.76}
+bank line | random name | VENMO {person:NAYELI FELICIANO} {!amount:-411.85}
+message | random name | {person:Arcelia Aranda} did the gutters, {!amount:$1186.39}.
+message | random name | Paid {person:Daniel Hernandez} {!amount:$486.58} by check.
+message | random name | Did {person:Heather Mason} send the form?
+receipt | random name | CUSTOMER {person:SANTIAGO SOLORZANO} / TOTAL {!amount:218.71}
+invoice | random name | Bill to: {person:Brandi Escobar} / Labor {!amount:$1116.12}
+bank line | random name | ZELLE TO {person:RICKEY HOWELL} {!amount:-815.25}
+bank line | random name | PAYROLL {person:ESTELA SANTILLÁN} {!amount:-684.91}
+bank line | random name | CHECK {!ref:2214} {person:PETER BROWN} {!amount:-1968.07}
+bank line | random name | ACH {person:GOPAL PATEL} {!amount:-2117.35}
+bank line | random name | VENMO {person:ASUNCIÓN QUINTANILLA} {!amount:-2028.81}
+message | random name | {person:Daniel Oshodi} did the gutters, {!amount:$175.14}.
+message | random name | Paid {person:Baljiwan Goswami} {!amount:$584.92} by check.
+message | random name | Did {person:Patience Adetokunbo} send the form?
+receipt | random name | CUSTOMER {person:JAMIE MENDEZ} / TOTAL {!amount:1063.62}
+invoice | random name | Bill to: {person:Vedika Grover} / Labor {!amount:$1448.30}
+bank line | random name | ZELLE TO {person:JULIE COHEN} {!amount:-416.48}
+bank line | random name | PAYROLL {person:JOSEPH UCHE} {!amount:-1177.57}
+bank line | random name | CHECK {!ref:2214} {person:NICOLE BENDER} {!amount:-204.16}
+bank line | random name | ACH {person:CHARLES FISHER} {!amount:-2343.78}
+bank line | random name | VENMO {person:CYNTHIA CLARK} {!amount:-865.24}
+message | random name | {person:Christopher Mitchell} did the gutters, {!amount:$772.70}.
+message | random name | Paid {person:Shivansh Grewal} {!amount:$2307.88} by check.
+message | random name | Did {person:Mathilde Voisin} send the form?
+receipt | random name | CUSTOMER {person:COLETTE LEDOUX} / TOTAL {!amount:1664.29}
+invoice | random name | Bill to: {person:Marie Breton} / Labor {!amount:$817.91}
+bank line | random name | ZELLE TO {person:FAITH AKINWALE} {!amount:-1910.39}
+bank line | random name | PAYROLL {person:UCCHAL YADAV} {!amount:-1355.17}
+bank line | random name | CHECK {!ref:2214} {person:ALFONSO VALDÉS} {!amount:-525.66}
+bank line | random name | ACH {person:BEATRIZ RUBIO} {!amount:-804.37}
+bank line | random name | VENMO {person:AURORA LIMÓN} {!amount:-2394.98}
+message | random name | {person:Kenneth Burch} did the gutters, {!amount:$192.85}.
+message | random name | Paid {person:Laurie Flores} {!amount:$1760.26} by check.
+message | random name | Did {person:John Morris} send the form?
+receipt | random name | CUSTOMER {person:APRIL DUNN} / TOTAL {!amount:858.54}
+invoice | random name | Bill to: {person:Paul Hopkins} / Labor {!amount:$2238.75}
+bank line | random name | ZELLE TO {person:SARAH MCCONNELL} {!amount:-1123.94}
+bank line | random name | PAYROLL {person:DAVID MOSES} {!amount:-155.60}
+bank line | random name | CHECK {!ref:2214} {person:NATHANIEL OGUNLEYE} {!amount:-1142.33}
+bank line | random name | ACH {person:RICHARD PICARD} {!amount:-848.55}
+bank line | random name | VENMO {person:SANDRA BARRIENTOS} {!amount:-882.51}
+message | random name | {person:Jesse Tanner} did the gutters, {!amount:$1836.49}.
+message | random name | Paid {person:Anna Jensen} {!amount:$1003.27} by check.
+message | random name | Did {person:Elisa Vázquez} send the form?
+receipt | random name | CUSTOMER {person:MAYTE VELÁSQUEZ} / TOTAL {!amount:480.98}
+invoice | random name | Bill to: {person:Renee Hernandez} / Labor {!amount:$290.31}
+bank line | random name | ZELLE TO {person:JAMES ABIOLA} {!amount:-1984.63}
+bank line | random name | PAYROLL {person:URISHILLA TARA} {!amount:-1156.84}
+bank line | random name | CHECK {!ref:2214} {person:MELISSA CRUZ} {!amount:-1731.04}
+bank line | random name | ACH {person:CHAD MILLER} {!amount:-1996.19}
+bank line | random name | VENMO {person:KIM CRAWFORD} {!amount:-1960.00}
+message | random address | Job at {address:55605 Cassandra Crossing Apt. 021, South Heather, AZ 05688} is finished.
+message | random address | send it to {address:0694 Cheryl River Apt. 811} please
+message | random address | We were at {address:318 Parker Tunnel Suite 456, Millerstad, NC 18511}, {!amount:$1184.38}.
+receipt | random address | DELIVER TO {address:995 BROWN TRAIL} / {!amount:1027.74}
+invoice | random address | Job site: {address:772 Jackson Brooks, New Noahside, WA 75179} / Compressor {!amount:$1279.51}
+message | random address | Job at {address:261 Vargas Trace Apt. 094} is finished.
+message | random address | send it to {address:9439 Soto Fields, Lake Michaelborough, LA 50089} please
+message | random address | We were at {address:102 Patton Extension}, {!amount:$2235.98}.
+receipt | random address | DELIVER TO {address:38659 JASON TURNPIKE SUITE 093, JEFFREYBERG, VT 52659} / {!amount:1329.12}
+invoice | random address | Job site: {address:548 Terri Oval} / Compressor {!amount:$2371.90}
+message | random address | Job at {address:0926 Allen Ports Suite 741, Lake Dianaland, IA 44341} is finished.
+message | random address | send it to {address:423 Shannon Cove Suite 355} please
+message | random address | We were at {address:2371 Rhodes Viaduct, Ibarraview, GA 22545}, {!amount:$2037.39}.
+receipt | random address | DELIVER TO {address:25280 LATOYA VALLEYS SUITE 011} / {!amount:1940.66}
+invoice | random address | Job site: {address:4577 Paul Green Suite 038, Lake Ralph, IL 69573} / Compressor {!amount:$1083.39}
+message | random address | Job at {address:43687 Amy Islands Apt. 382} is finished.
+message | random address | send it to {address:880 James Lodge Apt. 125, East Jasonfort, KS 22569} please
+message | random address | We were at {address:782 Hall Road Suite 433}, {!amount:$927.98}.
+receipt | random address | DELIVER TO {address:14262 ATKINSON KNOLL, LAKE MARYBERG, AK 06431} / {!amount:1702.06}
+invoice | random address | Job site: {address:26449 Andrea Haven Apt. 172} / Compressor {!amount:$2357.31}
+message | random address | Job at {address:52978 Juan Hills, New Brianatown, OK 95624} is finished.
+message | random address | send it to {address:80255 Andrew Prairie Suite 169} please
+message | random address | We were at {address:419 Sandra Parkways, Stephenschester, MD 96015}, {!amount:$1345.34}.
+receipt | random address | DELIVER TO {address:95228 CODY GLENS} / {!amount:462.70}
+invoice | random address | Job site: {address:3132 Mathis Summit Suite 844, New Dianatown, NM 97709} / Compressor {!amount:$272.41}
+message | random address | Job at {address:1578 Bailey Place} is finished.
+message | random address | send it to {address:05756 Ryan Place, Nicholsmouth, MN 30269} please
+message | random address | We were at {address:7705 Mary Trail Apt. 972}, {!amount:$1771.18}.
+receipt | random address | DELIVER TO {address:99961 REEVES CAUSEWAY APT. 834, KRISTINTOWN, OR 67190} / {!amount:215.39}
+invoice | random address | Job site: {address:8198 Barnes Pike Apt. 227} / Compressor {!amount:$1300.05}
+message | random address | Job at {address:518 James Trafficway Apt. 138, Bakerview, IA 31398} is finished.
+message | random address | send it to {address:2848 Yang Rapid} please
+message | random address | We were at {address:6351 Bullock Shores Suite 538, South Joann, OR 53727}, {!amount:$2256.18}.
+receipt | random address | DELIVER TO {address:63771 ANDERSON FLAT APT. 222} / {!amount:333.02}
+invoice | random address | Job site: {address:8939 Woods Ridge Apt. 535, Lake Kaitlin, NE 96211} / Compressor {!amount:$2041.60}
+message | random address | Job at {address:1807 Susan Grove Apt. 445} is finished.
+message | random address | send it to {address:010 Rachel Shoal Apt. 236, North Tonychester, AZ 08280} please
+message | random address | We were at {address:41250 Smith Spur Suite 859}, {!amount:$1978.85}.
+receipt | random address | DELIVER TO {address:1422 COREY SPURS, WEST LORRAINESTAD, VT 43208} / {!amount:33.86}
+invoice | random address | Job site: {address:971 Charles Plaza} / Compressor {!amount:$1408.30}
+message | random address | Job at {address:608 Chapman Station Apt. 315, Laneshire, OK 65422} is finished.
+message | random address | send it to {address:16435 Melissa Pike} please
+message | random address | We were at {address:176 Baird Drives, South Luke, WA 59966}, {!amount:$253.72}.
+receipt | random address | DELIVER TO {address:915 SARA PARKS} / {!amount:1625.41}
+invoice | random address | Job site: {address:17563 Christine Estates, Nealmouth, MT 22501} / Compressor {!amount:$1613.25}
+message | random address | Job at {address:012 Nolan Ridge Suite 931} is finished.
+message | random address | send it to {address:182 Raymond Causeway Apt. 088, Solomonshire, OR 97891} please
+message | random address | We were at {address:027 Nancy Run Apt. 062}, {!amount:$1847.04}.
+receipt | random address | DELIVER TO {address:3489 JULIE SUMMIT APT. 819, RYANFORT, NC 51345} / {!amount:1708.57}
+invoice | random address | Job site: {address:610 Keith Mountains Apt. 493} / Compressor {!amount:$1664.17}
+message | random address | Job at {address:833 Kelsey Springs, Kathyberg, GA 69355} is finished.
+message | random address | send it to {address:55286 Small Throughway} please
+message | random address | We were at {address:4269 Elizabeth Ridge Suite 731, Jeffreyshire, MS 13276}, {!amount:$2297.32}.
+receipt | random address | DELIVER TO {address:809 MITCHELL STATION} / {!amount:392.58}
+invoice | random address | Job site: {address:6086 Julia Glen Apt. 057, Lake Joseph, ME 88887} / Compressor {!amount:$248.17}
+message | random address | Job at {address:2314 Martin Ridges} is finished.
+message | random address | send it to {address:95303 Flores Way, Lake Christine, AK 96913} please
+message | random address | We were at {address:41915 Hanna Radial Suite 005}, {!amount:$1580.59}.
+receipt | random address | DELIVER TO {address:661 MORA TURNPIKE, JACOBHAVEN, IN 68846} / {!amount:956.35}
+invoice | random address | Job site: {address:4401 Mackenzie Road Apt. 426} / Compressor {!amount:$1416.43}
+message | random company | {!business:Zimmerman-Zimmerman} sent the wrong part, {!amount:$1744.99}.
+receipt | random company | {!business:SMITH-LEWIS} / TOTAL {!amount:1302.34}
+bank line | random company | POS {!business:BRYANT LLC} {!amount:-1823.85}
+bank line | random company | ACH {!business:BRAY, MERCADO AND WHITE} {!amount:-1741.43}
+bank line | random company | CHECK {!ref:2214} {!business:HICKS-SERRANO} {!amount:-303.23}
+bank line | random company | ZELLE TO {!business:WRIGHT, MCDONALD AND HOLDER} {!amount:-946.33}
+message | random company | {!business:Fischer, Torres and Bell} sent the wrong part, {!amount:$714.14}.
+receipt | random company | {!business:FLOWERS-WILLIS} / TOTAL {!amount:463.90}
+bank line | random company | POS {!business:BERRY AND SONS} {!amount:-1290.34}
+bank line | random company | ACH {!business:NOVAK, JOHNSON AND WILSON} {!amount:-1865.55}
+bank line | random company | CHECK {!ref:2214} {!business:KING, HANSEN AND LEE} {!amount:-825.10}
+bank line | random company | ZELLE TO {!business:SHARP INC} {!amount:-2106.12}
+message | random company | {!business:Adams LLC} sent the wrong part, {!amount:$1386.69}.
+receipt | random company | {!business:GARCIA, MCGEE AND COOK} / TOTAL {!amount:2010.61}
+bank line | random company | POS {!business:MILLER LLC} {!amount:-1462.18}
+bank line | random company | ACH {!business:JIMENEZ, ODONNELL AND BROWN} {!amount:-1806.61}
+bank line | random company | CHECK {!ref:2214} {!business:BAILEY LLC} {!amount:-658.07}
+bank line | random company | ZELLE TO {!business:HARRELL INC} {!amount:-1066.76}
+message | random company | {!business:Meyer, Pope and Ingram} sent the wrong part, {!amount:$1336.40}.
+receipt | random company | {!business:SCHMIDT, RICE AND FISHER} / TOTAL {!amount:1281.70}
+bank line | random company | POS {!business:COX, HUNT AND WOOD} {!amount:-262.99}
+bank line | random company | ACH {!business:LYONS, ELLIS AND CANNON} {!amount:-1350.15}
+bank line | random company | CHECK {!ref:2214} {!business:ROCHA, RUIZ AND DEAN} {!amount:-954.70}
+bank line | random company | ZELLE TO {!business:HARPER INC} {!amount:-2108.75}
+message | random company | {!business:Brown Group} sent the wrong part, {!amount:$748.33}.
+receipt | random company | {!business:HORTON LTD} / TOTAL {!amount:594.69}
+bank line | random company | POS {!business:LEE-PEREZ} {!amount:-1265.49}
+bank line | random company | ACH {!business:HARRISON, ARNOLD AND PERRY} {!amount:-1827.69}
+bank line | random company | CHECK {!ref:2214} {!business:ORTIZ LTD} {!amount:-1321.77}
+bank line | random company | ZELLE TO {!business:MOORE-FOX} {!amount:-1080.95}
+message | random company | {!business:Robertson-Li} sent the wrong part, {!amount:$326.82}.
+receipt | random company | {!business:OCONNOR GROUP} / TOTAL {!amount:708.19}
+bank line | random company | POS {!business:HARDY-TATE} {!amount:-605.60}
+bank line | random company | ACH {!business:KING-GOMEZ} {!amount:-2207.92}
+bank line | random company | CHECK {!ref:2214} {!business:BECKER-RAMIREZ} {!amount:-602.54}
+bank line | random company | ZELLE TO {!business:HENDRIX-GARCIA} {!amount:-1877.23}
+message | random company | {!business:Edwards, Powell and Montoya} sent the wrong part, {!amount:$725.58}.
+receipt | random company | {!business:LEE-MURRAY} / TOTAL {!amount:2118.17}
+bank line | random company | POS {!business:COX-BROWN} {!amount:-1477.49}
+bank line | random company | ACH {!business:DAVIS-HILL} {!amount:-2018.25}
+bank line | random company | CHECK {!ref:2214} {!business:WALKER, MCCARTY AND PATEL} {!amount:-1994.43}
+bank line | random company | ZELLE TO {!business:SMITH-MARTINEZ} {!amount:-73.63}
+message | random company | {!business:Williams, Newman and Hogan} sent the wrong part, {!amount:$1543.84}.
+receipt | random company | {!business:JACKSON INC} / TOTAL {!amount:789.92}
+bank line | random company | POS {!business:BROWN LTD} {!amount:-577.61}
+bank line | random company | ACH {!business:SMITH, MILLER AND GREER} {!amount:-1281.20}
+bank line | random company | CHECK {!ref:2214} {!business:SIMPSON-BRUCE} {!amount:-868.90}
+bank line | random company | ZELLE TO {!business:ROBINSON AND SONS} {!amount:-411.94}

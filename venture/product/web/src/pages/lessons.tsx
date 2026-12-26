@@ -22,6 +22,7 @@ const HIDES = (hidden: string[]) => (hidden.every((h) => h.startsWith("name:")) 
 /** Step 44: a reviewer approves each lesson, then says which release of them the firm's months get. */
 export function LessonsPage() {
   const session = auth.useSession();
+  const firms = auth.useListOrganizations();
   const [got, setGot] = useState<Got | null>(null);
   const [note, setNote] = useState<{ text: string; tone: "info" | "error" } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -52,6 +53,9 @@ export function LessonsPage() {
         touch = { touch: await answerWithPasskey(t.data.touch) };
       }
       const r = await api<T>(`/api/v1/lessons/${act}`, { method: "POST", body: { firmId: got.firmId, ...body, ...touch } }).catch(() => null);
+      // A yes that was refused, or whose answer was lost: the reason may be a private detail in that lesson. So it leaves the page now, and
+      // comes back only as the server shows it, if the page can be read again.
+      if (act === "approve" && !r?.ok) setGot({ ...got, clients: got.clients.map((c) => ({ ...c, lessons: c.lessons.filter((l) => l.candidateId !== body.candidateId) })) });
       if (!r) throw new Error("We could not tell whether that worked. Reload this page to see.");
       if (!r.ok) throw new Error(r.error);
       setNote({ text: typeof done === "string" ? done : done(r.data), tone: "info" });
@@ -69,7 +73,7 @@ export function LessonsPage() {
   const newest = all[0];
   const waiting = got.clients.some((c) => c.lessons.some((l) => l.state === "approved"));
   return (
-    <Shell title={TITLE} description="The worker proposes a lesson when you filed the same kind of line the same way in at least three months. A lesson only adds a suggestion to a question. It never files anything.">
+    <Shell title={TITLE} description={`Firm: ${firms.data?.find((f) => f.id === got.firmId)?.name ?? got.firmId}. The worker proposes a lesson when you filed the same kind of line the same way in at least three months. A lesson only adds a suggestion to a question. It never files anything.`}>
       <Note text={note?.text ?? null} tone={note?.tone} />
       {got.clients.map((c) => (
         <div key={c.clientId} className="space-y-2 rounded-md border p-3 text-sm">
@@ -77,7 +81,7 @@ export function LessonsPage() {
           {c.lessons.length === 0 ? <p className="text-muted-foreground">No lessons yet.</p> : null}
           {c.lessons.map((l) => (
             <div key={l.candidateId} className="space-y-1 border-t pt-2">
-              <p>{l.lesson ?? `A lesson from ${l.months.join(", ")}. Its words are not shown${l.gate?.hidden.length ? "" : ", because our privacy check has not read them"}.`}</p>
+              <p>{l.lesson ?? `A lesson from ${l.months.join(", ")}. Its words are not shown${l.gate?.hidden.length ? "" : ", because our privacy check has not cleared them"}.`}</p>
               <p className="text-muted-foreground">{STATES[l.state]}{l.releases.length ? `. In release ${l.releases.join(", ")}` : ""}.</p>
               {l.gate ? <p className="text-muted-foreground">Tried on {l.gate.cases} test cases: {l.gate.targetsRight} of {l.gate.targets} about this supplier right, {l.gate.broken} made worse.{l.gate.hidden.length ? ` ${HIDES(l.gate.hidden)}` : ""}{l.gate.judgeWhy ? ` The second model said: "${l.gate.judgeWhy}"` : ""}</p> : null}
               {l.state === "gated" ? <Button className="w-full" disabled={busy} onClick={() => void send("approve", { clientId: c.clientId, candidateId: l.candidateId }, "Approved. It is used once it is in a release.", true)}>Approve this lesson (touch your passkey)</Button> : null}
@@ -118,7 +122,7 @@ export function LessonsPage() {
         <p>{active ? `Release ${active} is in use.` : canary ? "" : "No release is in use, so the worker suggests nothing."}{canary ? ` Release ${canary} is being tried.` : ""}{canary && !active ? " Until it is promoted, only the months in its trial get suggestions." : ""}</p>
         {compared ? (
           <table className="w-full text-left">
-            <thead><tr><th className="font-normal text-muted-foreground">Finished months</th><th className="font-normal">Release {canary}</th><th className="font-normal">The others</th></tr></thead>
+            <thead><tr><th className="font-normal text-muted-foreground">Months that ended</th><th className="font-normal">Release {canary}</th><th className="font-normal">The others</th></tr></thead>
             <tbody>
               {([["Months", "jobs"], ["Corrected by a reviewer", "corrected"], ["Critical errors", "critical"], ["With known review minutes", "withMinutes"], ["Average review minutes", "minutes"], ["Average model cost, USD", "cost"]] as const).map(([say, k]) => (
                 <tr key={k}><td>{say}</td><td>{compared.canary[k] ?? "Not known"}</td><td>{compared.current[k] ?? "Not known"}</td></tr>

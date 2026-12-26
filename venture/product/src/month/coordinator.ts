@@ -11,7 +11,7 @@
 // Until sign-in exists (step 20), only tests load a firm.
 import type { Hook } from "../mcp/webhooks";
 import { conversationOfFirm } from "./ids";
-import type { ReadyHook } from "../platform/webhook";
+import { addressOf, type ReadyHook } from "../platform/webhook";
 import type { Position } from "../mcp/events";
 import { applyChange, draftKey, type Mark, type Marks } from "../needs/drafts";
 import type { ApprovalRequest } from "../tools/index";
@@ -19,8 +19,10 @@ import { DurableObject } from "cloudflare:workers";
 import { paidEntries } from "../billing/gate";
 import { billingOn, mayBill } from "../billing/in-worker";
 import { recordsOver } from "../db/records-connection";
+import { withQuickbooks } from "../dsor/adapters/quickbooks/in-worker";
 import { recordsStore } from "../platform/postgres-api-keys";
 import { nativeLedgerAdapter } from "../dsor/adapters";
+import { correctionsOn } from "../dsor/correction";
 import { createDoorAndSettler } from "../dsor/door";
 import type { BooksRef, LedgerPort } from "../dsor/types";
 import { fingerprintOf } from "../dsor/money";
@@ -39,7 +41,7 @@ import { eventFrom, signedBy } from "./events";
 import { monthBefore } from "./schedule";
 import { eventOf, type MonthLink, MonthLinks } from "./links";
 import { MonthDesk } from "./work";
-import { recordExperience } from "../learning/experience";
+import { keepMonth } from "../learning/experience";
 import { suggesterIn } from "../learning/in-worker";
 import { cleaner } from "../privacy/clean";
 import { filterFrom, hasFilter } from "../privacy/filter";
@@ -50,6 +52,12 @@ import { type AssignAsk, controlPlane } from "../platform/control-plane";
 import { coordinatorPlaneStore, type Refusal } from "../platform/coordinator-store";
 import { DEFINITIONS } from "../platform/definitions";
 import type { Assignment, Decision, Lifecycle, Place } from "../platform/types";
+import { companyDefinitions, companyDesk, isOurFirm } from "../operations/in-worker";
+import { CUT_OFF } from "../operations/notes";
+import { checkOurs, type Facts, factsFrom, type Ours } from "../operations/ours";
+import type { Answer, Answered, Case, Filed, Taken } from "../operations/case";
+import { runDesk } from "../operations/look";
+import type { OperationsDesk } from "../operations/desk";
 import { type CallRow, isSampleClient, logJob, microsToDecimal, monthJobId, type MonthSignedRow, type UsageBatch, type UsageIn } from "../usage/usage";
 import { inSpan, recordSpan } from "../trace/span";
 
@@ -177,23 +185,33 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     return [...this.ctx.storage.kv.list<Hook>({ prefix: "hook:" })].map(([, h]) => h);
   }
   // ----- Step 29: the firm's own software: webhook addresses for close.ready, and each key's calls this minute -----
-  async readyPut(firmId: string, hook: ReadyHook): Promise<void> {
+  /** Step 45: looked for and kept with nothing awaited between, so the same address sent twice at once is kept once. */
+  async readyPut(firmId: string, hook: ReadyHook): Promise<boolean> {
     this.own(firmId);
-    this.ctx.storage.kv.put(`ready:${hook.id}`, hook);
+    if (this.readyAll().some((h) => h.id !== hook.id && addressOf(h) === addressOf(hook))) return false;
+    this.ctx.storage.kv.put(`${hook.tells ? "readysign" : "ready"}:${hook.id}`, hook);
+    return true;
   }
   async readyList(firmId: string): Promise<ReadyHook[]> {
     this.own(firmId);
-    return [...this.ctx.storage.kv.list<ReadyHook>({ prefix: "ready:" })].map(([, h]) => h);
+    return this.readyAll();
+  }
+  private readyAll(): ReadyHook[] {
+    // Step 45: an accountant's address has a key of its own, which the release before this one never reads. Going back a
+    // release then tells it nothing, instead of every client's months.
+    return ["ready:", "readysign:"].flatMap((prefix) => [...this.ctx.storage.kv.list<ReadyHook>({ prefix })].map(([, h]) => h));
   }
   async readyDrop(firmId: string, id: string): Promise<void> {
     this.own(firmId);
     this.ctx.storage.kv.delete(`ready:${id}`);
+    this.ctx.storage.kv.delete(`readysign:${id}`);
   }
   async readyAdvance(firmId: string, id: string, from: Position | null, to: Position, sent: string[]): Promise<boolean> {
     this.own(firmId);
-    const now = this.ctx.storage.kv.get<ReadyHook>(`ready:${id}`);
+    const key = this.ctx.storage.kv.get(`readysign:${id}`) ? `readysign:${id}` : `ready:${id}`;
+    const now = this.ctx.storage.kv.get<ReadyHook>(key);
     if (!now || JSON.stringify(now.after ?? null) !== JSON.stringify(from ?? null)) return false;
-    this.ctx.storage.kv.put(`ready:${id}`, { ...now, after: to, sent });
+    this.ctx.storage.kv.put(key, { ...now, after: to, sent });
     return true;
   }
   // ----- Step 30: the firm's conversations, so that a firm that leaves can have every one deleted -----
@@ -240,7 +258,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   }
 
   /** The firm's people and clients, from the database when it is bound and from the loaded set-up otherwise. */
-  private async firm<T>(read: (s: Pick<DoorStore, "member" | "client" | "closeDays" | "assigned">, firmId: string) => Promise<T>): Promise<T> {
+  private async firm<T>(read: (s: Pick<DoorStore, "member" | "memberFor" | "client" | "closeDays" | "assigned">, firmId: string) => Promise<T>): Promise<T> {
     const url = this.env.RECORDS_DB?.connectionString;
     if (url) {
       const sql = recordsOver(url);
@@ -254,6 +272,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     return read(
       {
         member: async (_f, userId) => seed?.members.find((m) => m.userId === userId) ?? null,
+        memberFor: async (_f, userId, clientId) => (seed?.assignments.some((x) => x.userId === userId && x.clientId === clientId) ? (seed.members.find((m) => m.userId === userId) ?? null) : null),
         client: async (_f, clientId) => (seed?.clients.find((c) => c.clientId === clientId) ?? null) as Awaited<ReturnType<DoorStore["client"]>>,
         closeDays: async () => (seed?.clients ?? []).flatMap(({ clientId, closeDay }) => (closeDay === undefined ? [] : [{ clientId, closeDay }])),
         assigned: async (_f, userId, clientId) => Boolean(seed?.assignments.some((x) => x.userId === userId && x.clientId === clientId)),
@@ -303,7 +322,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   // ----- step 29: the control plane (src/platform/control-plane.ts) -----
 
   private plane() {
-    return controlPlane(this.planeStore, DEFINITIONS);
+    return controlPlane(this.planeStore, [...DEFINITIONS, ...(this.oursNow ? companyDefinitions(this.env, this.firmId()) : [])]);
   }
   /**
    * Pauses the worker, or only its month work, lets it go on, or retires it. As with the stop switch: whoever may stop
@@ -315,6 +334,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     const { roles } = m;
     const allowed = state === "suspended" ? may(roles, "stop_switch_on") : state === "active" ? hasRole(roles, "reviewer") : hasRole(roles, "owner");
     if (!allowed) return { allow: false, reason: state === "active" ? "Only a reviewer can let the worker go on." : state === "retired" ? "Only the firm's owner can retire the worker." : "Your role cannot pause the worker." };
+    if (isOurFirm(this.env, this.firmId())) await this.ours();
     const d = this.plane().setState(this.firmId(), worker, state, place);
     if (d.allow) this.planeStore.log(worker, place, state, by, this.now());
     return d;
@@ -334,6 +354,12 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     if (a.firmId !== this.firmId()) return { allow: false, reason: "this work belongs to another firm" };
     const given = this.planeStore.assignment(a.firmId, a.id);
     if (!given || JSON.stringify(given) !== JSON.stringify(a)) return { allow: false, reason: "this work was not given out by this firm" };
+    const now = this.plane().mayRun(given, { firmId: this.firmId() });
+    // The AI alone in a month works on its starter's word. A model run can last minutes, so the starter is asked about again.
+    if (!now.allow || given.place !== "month" || !given.clientId || !given.month) return now;
+    const key = { firmId: given.firmId, clientId: given.clientId, month: given.month };
+    if (!(await this.atDesk(key, (desk) => desk.starterMayStill()))) return { allow: false, reason: "the person who started this month can no longer do that in this firm" };
+    // The worker may have been paused while the starter was looked up, so that question is asked last.
     return this.plane().mayRun(given, { firmId: this.firmId() });
   }
   async refuseAction(a: Assignment, action: string, reason: string): Promise<void> {
@@ -345,6 +371,113 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   }
   async assignmentsGiven(): Promise<Assignment[]> {
     return this.planeStore.given();
+  }
+  // ----- step 46: our own company's workers, in our own firm's object only (src/operations/) -----
+
+  /** The last answer of ours(). False until it was asked, so the platform knows no worker of ours before that. */
+  private oursNow = false;
+  /** Is this firm really our own? Asked before every use of the desk. The setting alone never opens it (src/operations/ours.ts).
+   *  With `late`, a yes of the last day counts while the check can't be made: only so that reminders go on. Nobody sees the desk on it. */
+  private async ours(late = false): Promise<Ours> {
+    const [firmId, kv] = [this.firmId(), this.ctx.storage.kv];
+    if (!isOurFirm(this.env, firmId)) return (this.oursNow = false), { ok: false, why: "no_setting" };
+    let r: Ours;
+    try {
+      r = await checkOurs(firmId, await this.ourFacts(firmId), this.env.EVIDENCE);
+      if (r.ok) kv.put("operations:ours", this.now());
+      else kv.delete("operations:ours");
+    } catch {
+      // The database or the store is down.
+      r = late && this.now() - (kv.get<number>("operations:ours") ?? -Infinity) < 24 * 60 * 60_000 ? { ok: true } : { ok: false, why: "not_checked" };
+    }
+    this.oursNow = r.ok;
+    return r;
+  }
+  private async ourFacts(firmId: string): Promise<Facts> {
+    const url = this.env.RECORDS_DB?.connectionString;
+    if (!url) {
+      const seed = this.world()?.firm;
+      return seed ? { marked: seed.rehearsal === true, clients: seed.clients.length } : null;
+    }
+    const sql = recordsOver(url);
+    try {
+      return await factsFrom(sql, firmId);
+    } finally {
+      await sql.close();
+    }
+  }
+  /** For the page, and with `late` for the scheduled check. */
+  async operationOurs(firmId: string, late = false): Promise<Ours> {
+    this.own(firmId);
+    return this.ours(late);
+  }
+  private async openDesk(firmId: string, late = false): Promise<OperationsDesk> {
+    this.own(firmId);
+    if (!(await this.ours(late)).ok) throw new Error("This firm has no company workers.");
+    return this.desk(firmId);
+  }
+  /** Only through openDesk. */
+  private desk(firmId: string): OperationsDesk {
+    return companyDesk(this.env, firmId, {
+      sql: this.ctx.storage.sql,
+      together: (change) => this.ctx.storage.transactionSync(change),
+      now: () => this.now(),
+      assign: (ask) => this.plane().assign(firmId, ask),
+      assignment: (id) => this.planeStore.assignment(firmId, id),
+      mayAct: (a) => (this.stopped() ? { allow: false, reason: "the firm's work is stopped" } : this.plane().mayRun(a, { firmId })),
+      refused: (a, action, reason) => this.planeStore.refuse({ at: new Date(this.now()).toISOString(), correlationId: a.correlationId, worker: a.worker, version: a.version, place: a.place, action, reason }),
+      // The assistant's one power, and its end when a person has answered. Neither touches a worker of a customer's firm.
+      pause: (worker) => this.planeStore.state(firmId, worker, "operation") === "active" && this.setOperation(worker, "suspended", "assistant"),
+      goOn: (worker, by) => void this.setOperation(worker, "active", by),
+    });
+  }
+  private setOperation(worker: string, state: Lifecycle, by: string): boolean {
+    const d = this.plane().setState(this.firmId(), worker, state, "operation");
+    if (d.allow) this.planeStore.log(worker, "operation", state, by, this.now());
+    return d.allow;
+  }
+  /** Runs one thing at the desk, and wakes this object when the next deadline comes, also when that one thing failed. */
+  private async atOperations<T>(firmId: string, use: (desk: OperationsDesk) => T | Promise<T>, late = false): Promise<T> {
+    const desk = await this.openDesk(firmId, late);
+    try {
+      return await use(desk);
+    } finally {
+      const next = desk.next();
+      if (next !== null) await this.ctx.storage.setAlarm(Date.now() + Math.max(1_000, next - this.now()));
+    }
+  }
+  /** One item and the worker's answer to it. Called by our own code only: no route leads here. */
+  async operationTake(firmId: string, worker: string, item: string, answer: string): Promise<Taken> {
+    return this.atOperations(firmId, (desk) => desk.take(worker, item, answer));
+  }
+  async operationCases(firmId: string): Promise<Case[]> {
+    const desk = await this.openDesk(firmId);
+    // Opening the page starts the half-hourly looks, so nobody waits for the daily check. A wake-up already set is left as it is.
+    if ((await this.ctx.storage.getAlarm()) === null) await this.ctx.storage.setAlarm(Date.now() + 1_000);
+    return desk.cases();
+  }
+  /** What our workers did alone, for the page. */
+  async operationFiled(firmId: string): Promise<Filed[]> {
+    return (await this.openDesk(firmId)).filed();
+  }
+  /** Why a worker of ours can take no work, such as a person with no address. */
+  async operationFaults(firmId: string): Promise<string[]> {
+    return (await this.openDesk(firmId)).faults();
+  }
+  async operationAnswer(firmId: string, userId: string, n: number, answer: Answer): Promise<Answered> {
+    this.own(firmId);
+    const m = await this.firm((s, f) => s.member(f, userId));
+    if (!m) return { ok: false, status: 403, reason: "This case is not yours to answer." };
+    return this.atOperations(firmId, (desk) => desk.answer(n, answer, { userId, kind: m.kind, roles: m.roles }));
+  }
+  /** Only our own firm's object ever sets an alarm. One that is no longer ours stops waking itself. */
+  override async alarm(): Promise<void> {
+    if (!isOurFirm(this.env, this.firmId())) return;
+    // First of all, because a wake-up that the platform cuts off never reaches the end of atOperations, where the next one is
+    // set. Without this, nobody would be told of anything until the next daily check.
+    await this.ctx.storage.setAlarm(Date.now() + CUT_OFF);
+    if (!(await this.ours(true)).ok) await this.ctx.storage.deleteAlarm();
+    else await this.atOperations(this.firmId(), (desk) => runDesk(this.env, desk, { firmId: this.firmId(), now: () => this.now(), spend: this }), true);
   }
   /** Whether the worker's month work is paused or retired in this firm. */
   private monthsPaused(): boolean {
@@ -359,9 +492,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     this.own(key.firmId);
     return this.inTurn(async () => {
       // Who may: read from the firm's records on this call, never taken from the caller.
-      const person = await this.firm((s, f) => s.member(f, by));
+      const person = await this.firm((s, f) => s.memberFor(f, by, key.clientId));
       if (person?.kind !== "human" || !may(person.roles, "resume_month")) return { ok: false, reason: "not_allowed" };
-      if (!(await this.firm((s, f) => s.assigned(f, by, key.clientId)))) return { ok: false, reason: "not_allowed" };
       if (this.stopped()) return { ok: false, reason: "firm_stopped" };
       return this.withCaseFile(async (c): Promise<ResumeAnswer> => {
         const matter = await c.matter(key);
@@ -670,6 +802,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     const firmId = this.firmId();
     // Step 25: usage rows that could not reach the database before go now, once a day at least.
     await this.sendUsage();
+    // Step 46: a deadline whose alarm was lost is caught up here. It never stops the check of the months.
+    await this.alarm().catch((e: unknown) => console.error(JSON.stringify({ event: "operations_tick_failed", error: e instanceof Error ? e.name : "unknown" })));
     const url = this.env.RECORDS_DB?.connectionString;
     const sql = url ? recordsOver(url) : undefined;
     const caseFile = sql ? postgresCaseFile(sql) : this.standInCaseFile();
@@ -717,16 +851,14 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       await this.monthOutcomes(key, await monthJobId(key));
     }
   }
-  /** Step 43: the 03:00 run keeps an ended month's experience. Its words pass the privacy filter first, or nothing is kept. */
-  async keepExperience(key: MonthKey): Promise<"kept" | "already" | "not_over"> {
+  /** Step 43: the 03:00 run keeps an ended month's experience, once the firm's learning is on. Its words pass the privacy filter first, or nothing is kept. */
+  async keepExperience(key: MonthKey): Promise<"kept" | "already" | "not_over" | "off"> {
     this.own(key.firmId);
     const url = this.env.RECORDS_DB?.connectionString;
     if (!url || !hasFilter(this.env)) throw new Error("Experience needs the records database and the privacy filter.");
-    const facts = await this.atDesk(key, (desk) => desk.experienceFacts());
-    if (!facts) return "not_over";
     const sql = recordsOver(url);
     try {
-      return await recordExperience({ sql: sql.ledger, clean: cleaner(filterFrom(this.env)) }, key, facts);
+      return await keepMonth({ sql, clean: cleaner(filterFrom(this.env)), facts: () => this.atDesk(key, (desk) => desk.experienceFacts()) }, key);
     } finally {
       await sql.close();
     }
@@ -812,7 +944,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     try {
       return await use(
         new MonthDesk(key, {
-          ...createDoorAndSettler({ store, adapterFor: (b, name) => (sql && name === "native-postgres" ? nativeLedgerAdapter(sql.ledger) : standIn.adapterFor(b, name)), rules, linkSecret: world.linkSecret, now }),
+          ...createDoorAndSettler({ store, adapterFor: withQuickbooks(this.env, sql, (b, name) => (sql && name === "native-postgres" ? nativeLedgerAdapter(sql.ledger) : standIn.adapterFor(b, name))), rules, linkSecret: world.linkSecret, now, corrections: correctionsOn(this.env) }),
           store, caseFile, links: this.links, ai: world.ai, reviewer: world.reviewer, rulebookVersion: rules.version, linkSecret: world.linkSecret, now,
           documents: world.documents[key.clientId] ?? [],
           prepared: world.prepared[key.clientId] ?? [],
