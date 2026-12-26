@@ -16,13 +16,15 @@
 | 06:28 | The second was filed as severity 4, "looks", without a case | Picture |
 | 06:29 | "I have dealt with it" was pressed, and the case closed | [Picture](first-case-handled.jpg) |
 
-The pictures show Karachi time, five hours ahead. "Told" is written only when Telegram has accepted the message ([code](../../../venture/product/src/operations/desk.ts)). It doesn't prove that the phone showed it.
+The pictures show Karachi time, five hours ahead.
+
+**What "told" proves.** Our code writes it only when Telegram answered "ok" to that one message ([sending](../../../venture/product/src/dsor/adapters/channels/messaging.ts), [desk](../../../venture/product/src/operations/desk.ts)). A refusal is written as "refused", and an answer that got lost as "unknown". Case 1 has one "told" and nothing else, so Telegram accepted it, once, at 06:28 UTC. That is read from the picture and the code; Telegram itself was not asked. It doesn't prove that the phone showed the message, or that the chat is the one the founder looks at.
 
 **The founder looked at all three messages themselves**, with `scripts/support-inbox.mjs production` on the Mac, and sent the output on 26 December 2026, 07:49 UTC. The one of 24 December says "Made-up test message after the release", from a made-up address (`@example.test`). By its words and address it is a test, not a stranger. Who sent it was not said. The founder has not yet told the script that they have read them, so the daily line should still name the two filed ones.
 
 ## Not confirmed yet
 
-- That the URGENT message arrived on the founder's phone, and only once.
+- That the URGENT message arrived on the founder's phone, and only once. The founder's pictures of 07:54 UTC show staging's messages only. The one at the end of the chat was taken while Telegram said "Connecting...". It also lacks the daily line of that morning, which the founder had confirmed, so it isn't the whole chat.
 - The daily line of 27 December 2026, at about 8:02 AM in Karachi. It should name the two filed messages.
 
 ## Assumed by Claude
