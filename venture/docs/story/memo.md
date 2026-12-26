@@ -59,8 +59,8 @@ On 30 other cases written by an AI [the result was unclear](../../../step-45-you
 | Cost to win a customer (CAC) | None: no customer won. Cold email took about $25 of the founder's time | [Funnel](../funnel.md) |
 | Lifetime value (LTV) and payback | None: no customer has stayed or left | [Unit economics](../unit-economics.md) |
 | Break-even, estimated | 7 client files a month to cover the bills once a first firm has started ($134.55, with the founder's Claude plan left out). 17 with the plan ($354.55). 103 to pay the expert and the founder too ($2,219.88). It takes half the files to be $25 ones and half $37 ones | [Fleet and price](../finance/fleet-and-price.md) (draft) |
-| A year with no customer | It costs $780.56 beyond the Claude plan, and $3,420.56 with it. Of the first figure, $500.00 is an assumed lawyer's fee | [Plan](../finance/plan.md) (draft) |
-| Runway | The founder has $500 for the year, beyond the Claude plan. It covers the running bills for a whole year with no firm ($280.56). It does not also cover the lawyer, and it does not cover the month a first firm starts ($651.80, of which $500 is forming a company). Both one-off figures are unchecked guesses | [Plan](../finance/plan.md#the-working-plan) (draft) |
+| A year with no customer | It costs $280.56 beyond the Claude plan, and $2,920.56 with it. No lawyer is paid in that year: the founder decided on 26 December 2026 that the lawyer waits until a firm is close to signing | [Plan](../finance/plan.md) (draft) |
+| Runway | The founder has $500 for the year, beyond the Claude plan. It covers the running bills for a whole year with no firm ($280.56). It does not cover the month a first firm starts ($1,151.80, of which $500 is forming a company and $500 a lawyer reading the terms). Both one-off figures are unchecked guesses | [Plan](../finance/plan.md#the-working-plan) (draft) |
 
 ## The moat
 

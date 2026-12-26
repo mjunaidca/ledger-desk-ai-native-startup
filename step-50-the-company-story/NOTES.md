@@ -19,7 +19,7 @@ Claude drafted the five story files from evidence already in the repository. **N
 - [Where next](../venture/docs/story/next.md): the options, without a recommendation
 - [Three hard questions](evidence/sceptic-questions.md) for the pitch talk
 
-**What was checked:** every local link opens, and 41 claims, 38 of them in the memo, say what the file they link to says ([check](evidence/check-story.mjs), [result](evidence/check-result.txt)). A number in the memo that has no source fails the check. It compares figures and a few key words. It can't tell whether a sentence is fair. The story was broken on purpose in 24 ways and the check noticed each ([record](evidence/guards-broken.txt)). The programmes' pages were opened again on 25 December, and [what each said](evidence/programme-pages-2026-12-25.md) is kept. GitHub's own pages could not be opened from the cloud machine.
+**What was checked:** every local link opens, and 40 claims, 37 of them in the memo, say what the file they link to says ([check](evidence/check-story.mjs), [result](evidence/check-result.txt)). A number in the memo that has no source fails the check. It compares figures and a few key words. It can't tell whether a sentence is fair. The story was broken on purpose in 24 ways and the check noticed each ([record](evidence/guards-broken.txt)). The programmes' pages were opened again on 25 December, and [what each said](evidence/programme-pages-2026-12-25.md) is kept. GitHub's own pages could not be opened from the cloud machine.
 
 ## Where this differs from the step
 
@@ -41,11 +41,19 @@ Which claims does our evidence support? The memo keeps the ones below. Strike ou
 | 6 | Proving balances takes an hour or more per client | None yet: the memo calls it a belief |
 | 7 | A firm would pay for a month its reviewer can check | None yet: the memo calls it a bet |
 
-**My first pick, and why:**
+**My first pick, and why:** claims 1, 2 and 3 (26 December 2026, in the project chat, before Claude argued). My reasons, picked from options Claude wrote: I can show each of them live, right now; and they are what a firm worries about first: does it work, is it safe, does it catch mistakes.
 
-**Claude's argument against it:** *(written after the pick)*
+**Claude's argument against it** (written by Claude after the pick, 26 December 2026): All three say the product works, and none says anyone wants it, so a partner hears "a working demo" and asks the question that was left out. They are also the three safest claims: each was tested on made-up books by our own tests. The claims that cost something to say are the ones that make the memo believable: 0 customers, the loss to plain Claude on 26 cases (5 right against 20), and money that covers the running bills only. Claude would swap one of the three for one of those.
 
 **My final pick:**
+
+## Where I go next
+
+**My first pick:** the academy's Part II, "Build Serverless Ambient AI Workers" (26 December 2026, my words: "I wil move to part II right after this"). My reason:
+
+**Claude's argument against it** (written by Claude after the pick, 26 December 2026): Part II teaches ambient workers and changing the model, and it holds the full practice exams, so it makes me a better builder and gets me ready for the certificate. It does not put the product in front of one accounting firm, and the memo's biggest gap is that nobody has used it on a real month. I already chose to go back if nothing works by 30 January, and Part II would use up that window. If I pick it, I should name the hours a week it gets and the hours the first real firm gets.
+
+**My final pick, with a first action and a date:**
 
 ## Three things that could go wrong
 
@@ -92,7 +100,7 @@ Claude graded the memo in three rounds. These are Claude's own grades, from befo
 | The options page drops a fee that was for another city, and says what no programme pays for | Codex's finding 8, and the new plan's weak point |
 | The portfolio lists the six linked defences as they are labelled | They were linked on 25 December |
 
-**My answers of 26 December 2026** (four letters in the project chat): the finance pages may be public; the money is $500 for the year, on top of the Claude plan at $220 a month; the firm's own reviewer signs a real pilot's month; the public links about me are fine. All four are in the files now, and the memo's money rows follow step 49's run of 26 December.
+**My answers of 26 December 2026** (four letters in the project chat): the finance pages may be public; the money is $500 for the year, on top of the Claude plan at $220 a month; the firm's own reviewer signs a real pilot's month; the public links about me are fine. All four are in the files now, and the memo's money rows follow step 49's run of 26 December. Later that day I decided in step 49 that the lawyer waits until a firm is close to signing, so the memo's year with no customer is $280.56 and the first firm's month is $1,151.80.
 
 **Claude's grade after these answers: about 7 out of 10**, with safety, privacy and spend at 2. Codex has not looked again, and my own lines are still empty.
 

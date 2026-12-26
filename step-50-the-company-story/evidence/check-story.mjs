@@ -41,11 +41,10 @@ const memo = [
   { says: /(\d+) to pay the expert and the founder too \((\$[\d.,]+)\)/, from: fleet, has: /^\| All bills, the expert and the founder \| (\S+) \| (\d+) \|/, read: ([cost, files]) => [files, cost] },
   { says: /It takes half the files to be \$25 ones and (half) \$37 ones/, from: fleet, has: /if (half) are small and half are bigger/ },
   { says: /It costs (\$[\d,.]+\d) beyond the Claude plan, and (\$[\d,.]+\d) with it/, from: plan, has: /puts that year at (\$[\d,.]+\d) beyond the Claude plan[^\n]*it is (\$[\d,.]+\d)\./ },
-  { says: /Of the first figure, (\$[\d,.]+) is an (assumed) lawyer's fee/, from: plan, has: /and (\$[\d,.]+) (assumed) \(the lawyer\)/ },
   { says: /The founder has (\$\d+) for the year, beyond the Claude plan/, from: plan, has: /and \*\*(\$\d+)\*\* can be committed for the whole year on top of it/ },
   { says: /It (covers) the running bills for a whole year with no firm \((\$[\d.]+)\)/, from: plan, has: /^\| The running bills for a whole year with no firm \| (\$[\d.]+) \| (Yes), with/, read: ([cost, yes]) => [yes === "yes" ? "covers" : "does not cover", cost] },
-  { says: /It (does not) also cover the lawyer/, from: plan, has: /^\| A lawyer reading the terms by 10 January \| \S+ assumed \| \*\*(No), not together with the bills/, read: ([no]) => [no === "no" ? "does not" : "does"] },
-  { says: /it (does not) cover the month a first firm starts \((\$[\d.]+), of which (\$\d+) is forming a company\)/, from: plan, has: /^\| The month the first firm starts \| (\$[\d.]+) in the expected case, of which (\$\d+) is forming a company \| \*\*(No)\*\*/, read: ([cost, company, no]) => [no === "no" ? "does not" : "does", cost, company] },
+  { says: /It (does not) cover the month a first firm starts \((\$[\d,.]+), of which (\$\d+) is forming a company and (\$\d+) a lawyer reading the terms\)/, from: plan, has: /^\| The month the first firm starts \| (\$[\d,.]+), of which (\$\d+) is forming a company and (\$\d+) a lawyer reading the terms, both assumed \| \*\*(No)\.\*\*/, read: ([cost, company, lawyer, no]) => [String(no).toLowerCase() === "no" ? "does not" : "does", cost, company, lawyer] },
+  { says: /the (lawyer waits until a firm is close to signing)/, from: plan, has: /and that the (lawyer waits until a firm is close to signing)/ },
   { says: /\[(\d+) rule documents\]/, from: `${docs}/founders.md`, has: /Now: the (\d+) rule documents of Ledger Desk Rulebook v1 carry the expert's approval/ },
   { says: /\[(\d+) of the (\d+) real cases\]/, from: `${docs}/moat.md`, has: /Real cases from a working accountant: (\d+) of (\d+)\./ },
   { says: /On (\d+) made-up cases written by an AI \[it did worse\]\S+ \(draft\): (\d+) right, against (\d+) for plain Claude/, from: "step-45-your-moat/evidence/hard-cases/README.md", has: /^\*\*Our worker loses to plain Claude: (\d+) right of (\d+), against (\d+)\.\*\*/, read: ([ours, all, plain]) => [all, ours, plain] },
@@ -75,7 +74,7 @@ for (const [name, claims] of Object.entries({ "memo.md": memo, ...others })) {
   problems.push(...linkProblems(page, text), ...privacyProblems(page, text), ...claimProblems(page, text, claims));
   if (name === "memo.md") problems.push(...looseNumbers(page, text, claims, known));
   // Figures from the model before 25 December 2026, when the founder corrected the Claude plan's cost.
-  if (name === "memo.md") problems.push(...["$123.38", "$234.55", "$583.21", "$2,099.88", "$1,980.56", "$2,600", "$1,151.80", "more than 12 months", "$334.55", "$2,199.88", "$3,180.56", "lasts 8 months"].filter((old) => text.includes(old)).map((old) => `${page}: "${old}" is a figure from before the model was run again`));
+  if (name === "memo.md") problems.push(...["$123.38", "$234.55", "$583.21", "$2,099.88", "$1,980.56", "$2,600", "$780.56", "$3,420.56", "$651.80", "more than 12 months", "$334.55", "$2,199.88", "$3,180.56", "lasts 8 months"].filter((old) => text.includes(old)).map((old) => `${page}: "${old}" is a figure from before the model was run again`));
   if (!text.includes("## Assumed by Claude")) problems.push(`${page}: no list of assumptions`);
   figures += claims.length;
 }

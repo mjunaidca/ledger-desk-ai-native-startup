@@ -16,7 +16,7 @@ breakChecks("step-50-the-company-story/evidence/check-story.mjs", [
   ["a figure changes in the source only", "venture/docs/finance/fleet-and-price.md", "| $17.55 | 70.2% |", "| $17.65 | 70.2% |", 'says "17.65"'],
   ["a new figure with no source", memo, "**Nobody replied.**", "**Nobody replied.** Our reviewers save 40% of their time.", '"40%" has no source'],
   ["somebody replied after all", "venture/docs/funnel.md", "| Replied | 0 | 0% | 0 |", "| Replied | 0 | 0% | 1 |", 'says "somebody"'],
-  ["the money is said to cover the lawyer too", memo, "It does not also cover the lawyer", "It does also cover the lawyer", "found 0 times"],
+  ["the money is said to cover a first firm's month", memo, "It does not cover the month a first firm starts", "It does cover the month a first firm starts", "found 0 times"],
   ["the plan stops covering the running bills", "venture/docs/finance/plan.md", "| $280.56 | Yes, with", "| $280.56 | No, with", "found 0 times"],
   ["the money available grows", memo, "The founder has $500 for the year", "The founder has $700 for the year", 'says "700"'],
   ["our worker is said to beat plain Claude", memo, "5 right, against 20 for plain Claude", "20 right, against 5 for plain Claude", 'says "20"'],

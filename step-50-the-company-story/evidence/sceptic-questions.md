@@ -20,7 +20,7 @@ None of these is in the memo. Watch for them when speaking.
 | "It is better than plain Claude" | On 26 AI-written cases it did worse, 5 right against 20. On 30 others the result was unclear. No real cases yet |
 | "It is secure" or "SOC 2 ready" | Our own tests and our own review only |
 | "We make 70 percent on each month" | An estimate on assumptions, and nobody has paid |
-| "We have a year of runway" | Only for the running bills, and only with no customer. The lawyer, a company and a first firm's month are not covered |
+| "We have a year of runway" | Only for the running bills, and only with no customer. The month a first firm starts, with a company and a lawyer, is not covered |
 | "Our accountant stands behind every month" | The accountant approved the rules. No monthly reviewer has been found |
 
 ## Assumed by Claude
