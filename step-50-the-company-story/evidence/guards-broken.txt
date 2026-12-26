@@ -1,0 +1,28 @@
+Broken on purpose, 26 December 2026.
+Command: node step-50-the-company-story/evidence/break-story.mjs
+
+noticed: the $37 price becomes $370 (venture/docs/story/memo.md: says "370", but venture/docs/pricing.md says "37" (^\| Price \| (\$\d+) for a signed client month up to (\d+) transactions)
+noticed: an old bill comes back (venture/docs/story/memo.md: "$234.55" is a figure from before the model was run again)
+noticed: the prices link to another file (venture/docs/story/memo.md: "| Price | $25 for a signed client month up to 200 transactions, $37 above" does not link to venture/docs/pricing.md)
+noticed: the isolation result is turned round (venture/docs/story/memo.md: says "84", but venture/evidence/production/cross-tenant-2026-12-24.txt says "0" (\[(\d+) checks\]\S+ that one firm can't r)
+noticed: one rehearsal found 2 of 3 (venture/docs/story/memo.md: says "3 of 3", but venture/evidence/pilots/week-01.md says "2 of 3" (found \[(\d of \d) planted))
+noticed: an ordinary phone number (venture/docs/story/portfolio.md: a phone number)
+noticed: the case study is gone (venture/docs/story/case-study.md is missing)
+noticed: a figure changes in the source only (venture/docs/story/memo.md: says "17.55", but venture/docs/finance/fleet-and-price.md says "17.65" ((\$[\d.]+) of a (\$\d+) month \((\d+) transactions)
+noticed: a new figure with no source (venture/docs/story/memo.md: "40%" has no source in this check, near "Our reviewers save 40% of their time. ## The product The")
+noticed: somebody replied after all (venture/docs/story/memo.md: says "nobody", but venture/docs/funnel.md says "somebody" (\*\*(\w+) replied\.\*\*))
+noticed: the money is said to cover a first firm's month (venture/docs/story/memo.md: found 0 times, not once: It (does not) cover the month a first firm starts \((\$[\d,.]+), of which (\$\d+) is forming a co)
+noticed: the plan stops covering the running bills (venture/docs/finance/plan.md: found 0 times, not once: ^\| The running bills for a whole year with no firm \| (\$[\d.]+) \| (Yes), with)
+noticed: the money available grows (venture/docs/story/memo.md: says "700", but venture/docs/finance/plan.md says "500" (The founder has (\$\d+) for the year, beyond the Claude plan))
+noticed: our worker is said to beat plain Claude (venture/docs/story/memo.md: says "20", but step-45-your-moat/evidence/hard-cases/README.md says "5" (On (\d+) made-up cases written by an AI \[it did )
+noticed: the unclear test becomes a win for our rules (venture/docs/story/memo.md: says "30", but step-45-your-moat/evidence/three-way-test/README.md says "29" (On (\d+) other cases written by an AI \[the )
+noticed: the break-even changes in the source only (venture/docs/story/memo.md: says "103", but venture/docs/finance/fleet-and-price.md says "104" ((\d+) to pay the expert and the founder too \((\$[\d.,)
+noticed: a staging run is quoted as production's (venture/docs/story/memo.md: "[40 of 40](../../../step-34-every-client-every-release/evidence/connector-eval-2026-12-23-third.md) test requests handled)
+noticed: the source file is gone (venture/docs/story/memo.md: step-34-every-client-every-release/evidence/production/connector-eval-2026-12-23.md does not exist, and "[40 of 40](../../)
+noticed: a link to a heading that isn't there (venture/docs/story/case-study.md: no such heading: memo.md#the-reviewer)
+noticed: a link that does not open (venture/docs/story/memo.md: link does not open: ../pmf-verdicts.md)
+noticed: an email address (venture/docs/story/memo.md: an email address)
+noticed: no list of assumptions (venture/docs/story/next.md: no list of assumptions)
+noticed: the data room counts other firms (venture/docs/story/data-room.md: says "150", but venture/docs/funnel.md says "132" (\| (\d+) firms sent a first message, (\d+) replies))
+noticed: December's bill grows (venture/docs/story/next.md: says "81.87", but venture/docs/unit-economics.md says "18.87" (the bills were \[(\$[\d.]+)\]\S+ (\$[\d.]+) for the AI and )
+24 of 24 noticed.

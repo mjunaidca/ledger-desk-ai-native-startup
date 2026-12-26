@@ -28,13 +28,13 @@ import type { BooksRef, LedgerPort } from "../dsor/types";
 import { fingerprintOf } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
 import { admittedRules } from "../rules/admitted";
-import { briefFor, memoryCaseFile } from "../ssor/case-file";
+import { briefOrNull, memoryCaseFile } from "../ssor/case-file";
 import { postgresCaseFile } from "../ssor/postgres-case-file";
 import type { DevWorld } from "../worker/contract";
 import { openStandIn, type StandIn } from "../worker/dev-world";
 import { DEFAULT_BUDGET_USD, fromMicros, toMicros } from "./budget";
 import { checkFirm, LOOK_BACK_MS, SETTLED_MS, statusOf, type WaitingEntry } from "./check";
-import type { Announcement, CaseFile, Coordinator, PressMarks, EventAnswer, ExportArrived, MatterState, MonthBrief, MonthKey, MonthView, MonthWorld, Notice, ResumeAnswer, SharedAnswer, Told, WorkInput, WorkStep } from "./contract";
+import type { Announcement, CaseFile, Coordinator, PressMarks, EventAnswer, ExportArrived, MatterState, MonthBrief, MonthKey, MonthPages, MonthView, MonthWorld, Notice, ResumeAnswer, SharedAnswer, Told, WorkInput, WorkStep } from "./contract";
 import { matterIdFor, workflowIdFor } from "./ids";
 import { hasRole, may } from "../auth/roles";
 import { eventFrom, signedBy } from "./events";
@@ -1084,11 +1084,22 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       .map((l) => ({ decision: l.kind === "workpapers" ? ("sign" as const) : ("approve" as const), token: l.token, status: l.status }));
   }
 
+  /** The four answers above and the person's own marks, in one call: a board asked for them one by one (26 December 2026). */
+  async monthPages(key: MonthKey, userId: string): Promise<MonthPages> {
+    this.own(key.firmId);
+    const byEntry: MonthPages["byEntry"] = {};
+    for (const id of new Set(this.links.all(key.clientId, key.month).flatMap((l) => (l.proposalId ? [l.proposalId] : [])))) {
+      const link = await this.openLink(key, id);
+      if (link) byEntry[id] = link;
+    }
+    return { batch: await this.openLink(key), byEntry, open: await this.openPages(key), decided: await this.decidedPages(key), marks: await this.draftGet(key.firmId, userId, key.clientId, key.month) };
+  }
+
   // ----- an entry drafted in a chat -----
 
   async brief(key: MonthKey): Promise<MonthBrief | null> {
     this.own(key.firmId);
-    return this.withCaseFile(async (c) => ((await c.matter(key)) ? briefFor(c, key) : null));
+    return this.withCaseFile((c) => briefOrNull(c, key));
   }
   /** On its own so a test can give each of its answers. */
   protected draftBill(sql: ReturnType<typeof recordsOver> | undefined, key: MonthKey) {

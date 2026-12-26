@@ -1,6 +1,7 @@
 // Better Auth's own browser client, talking to /api/auth/* on this same Worker.
 import { passkeyClient } from "@better-auth/passkey/client";
 import { organizationClient } from "better-auth/client/plugins";
+import { isOwnPath } from "../../../src/auth/own-path";
 import { createAuthClient } from "better-auth/react";
 
 export const auth = createAuthClient({ plugins: [organizationClient(), passkeyClient()] });
@@ -8,7 +9,7 @@ export const auth = createAuthClient({ plugins: [organizationClient(), passkeyCl
 /** Where to go after signing in: only a path on this site, never another address. */
 export function nextPath(search = location.search): string {
   const next = new URLSearchParams(search).get("next") ?? "/";
-  return next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/";
+  return isOwnPath(next) ? next : "/";
 }
 
 /** Calls our own API on this Worker; the browser adds the Origin header the API checks on POST. */

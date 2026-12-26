@@ -21,6 +21,8 @@ import { inviteOnly } from "./invite-only";
 import { type Asked, passkeyGuard } from "./passkey-guard";
 import { reviewerCheck } from "./reviewer-check";
 import { signInLimit } from "./sign-in-limit";
+import { firmSignOn } from "./sso";
+import { sandboxVisits } from "../sandbox/enter";
 import { FIRM_ROLES, type FirmRole, rolesOf } from "./roles";
 
 /**
@@ -144,6 +146,10 @@ export function createAuth(o: AuthOptions) {
       // The approval page builds its own step-up on these same passkey records (src/auth/step-up.ts).
       passkey({ rpName: "Ledger Desk" }),
       signInLimit(),
+      // Step 47: a firm's own identity provider, for that firm's people only. The passkey guard below asks for the touch.
+      ...firmSignOn(o.baseURL),
+      // Step 47: the sandbox firm's door, shut unless its nightly reset made one (src/sandbox/).
+      sandboxVisits(),
       // Step 24 (F-17, F-23): no open sign-up, and the owner confirms each reviewer before they decide anything.
       inviteOnly(o.firmOwners ?? [], o.openSignUp),
       reviewerCheck(o.baseURL, changed),

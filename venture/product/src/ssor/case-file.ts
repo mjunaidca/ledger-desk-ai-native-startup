@@ -73,6 +73,12 @@ export async function briefFor(caseFile: Pick<CaseFile, "matter" | "standing">, 
   return { matter, waitingFor, facts, instructions };
 }
 
+/** The same, or null when the month has no case file. The month's row is read once and used for both. */
+export async function briefOrNull(caseFile: Pick<CaseFile, "matter" | "standing">, key: MonthKey): Promise<MonthBrief | null> {
+  const matter = await caseFile.matter(key);
+  return matter ? briefFor({ matter: async () => matter, standing: (firmId, id) => caseFile.standing(firmId, id) }, key) : null;
+}
+
 type ClaimedEvent = MonthKey & { eventId: string; bodyHash: string; at: string };
 type KeptMismatch = Mismatch & { firmId: string; key: string };
 

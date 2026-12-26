@@ -94,6 +94,9 @@ describe("setting up a database for step 20", () => {
       "what the third review of the releases found (step 44): added",
       // Step 45: which firm's client holds an outside company.
       "one company, one firm (step 45): added",
+      "single sign-on's table (Better Auth, step 47): added",
+      "the walls around single sign-on (step 47): added",
+      "the sandbox firm (step 47): added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);

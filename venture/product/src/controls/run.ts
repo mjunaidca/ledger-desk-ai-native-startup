@@ -2,6 +2,7 @@
 // clean-up of expired data. Both can run twice with no harm: a list is made once a month, and what is gone is gone.
 import { recordsOver } from "../db/records-connection";
 import { errorKind } from "../privacy/clean";
+import { nightlySandbox } from "../sandbox/reset";
 import { accessReviews, cleanUp } from "./records";
 
 export interface ControlsDeps {
@@ -42,6 +43,8 @@ export async function runControls(env: Pick<Env, "RECORDS_DB">): Promise<void> {
   const sql = recordsOver(url);
   try {
     await controlsFor({ firmIds: () => sql.firmIds(), make: accessReviews(sql).make, clean: () => cleanUp(sql) });
+    // Step 47: a new sandbox firm each night, only where the founder turned it on.
+    await nightlySandbox(sql, new Date());
   } finally {
     await sql.close();
   }

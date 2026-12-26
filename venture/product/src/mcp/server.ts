@@ -15,6 +15,8 @@ import { guideFor, LISTED } from "./listed";
 import { SCREENS } from "./screens.generated";
 import { z } from "zod";
 import { type Action, aRoleWords, may, roleWords, yourRole } from "../auth/roles";
+import type { Meter } from "../db/records-connection";
+import { isVisitor, visitorMay } from "../sandbox/enter";
 import type { DoorStore } from "../dsor/store";
 import type { Caller, Door } from "../dsor/types";
 import { type EntryLink, monthJobId, type UsageIn } from "../usage/usage";
@@ -28,10 +30,11 @@ import { askBooksTool, listAccounts, listBreaks, PERSON_TOOLS, runTool, type Too
 import { FIRM_TOOLS, type FirmView } from "../tools/firm";
 import { showDashboardTool } from "../tools/dashboard";
 import type { DashboardView } from "../dashboard/view";
+import { type DeskCost, deskOnce } from "./desk-once";
 import { boardLines } from "./lines";
 import { type DraftStore, keepable } from "../needs/drafts";
 import type { SampleResult } from "../sample/add";
-import type { MatterState } from "../month/contract";
+import type { MatterState, MonthBrief, MonthPages } from "../month/contract";
 import { workflowIdFor } from "../month/ids";
 import { cursors, EVENT_NAMES, type EventName, eventList, forPerson, mayHear, occurrence, parseArgs, type Position, positionOf, type Transition } from "./events";
 import { grant, type HookStore, hookId, startingPoint, validSecret, validUrl, verifyEndpoint, WEBHOOKS_OFF } from "./webhooks";
@@ -71,6 +74,14 @@ export interface Connection {
   drafts?: DraftStore;
   /** Step 23: the case file's row for one month of the person's firm, the task's status. Absent: no task is answered. */
   matter?(clientId: string, month: string): Promise<{ state: MatterState; startedAt: string } | null>;
+  /** The month as its case file tells it, read over this request's own database connection. Absent: the coordinator is asked. */
+  brief?(clientId: string, month: string): Promise<MonthBrief | null>;
+  /** What this request's database connections have done so far, for the board's log line. Absent: not counted. */
+  meter?: Readonly<Meter>;
+  /** Set by deskOnce (desk-once.ts): the coordinator is asked once for each month in this request. */
+  deskIsOnce?: true;
+  /** Set by deskOnce: the month's pages asked for now, not the ones kept in this request. Null where they can't be asked together. */
+  pagesNow?(clientId: string, month: string): Promise<MonthPages | null>;
   /** Step 23: the firm's month changes after a position, oldest first, at most `limit`. Absent: no events are offered. */
   transitions?(after: Position | null, limit: number): Promise<Transition[]>;
   /** Step 23: webhook subscriptions, kept in the firm's coordinator. Absent: events by poll only. */
@@ -147,13 +158,17 @@ type Shown = z.infer<typeof Output>;
 
 const hex = async (text: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
+/** The role table, and for a sandbox visitor the shorter list of what costs nothing and keeps nothing (step 47). */
+const allows = (c: Connection, tool: Parameters<typeof may>[1]) => may(c.person.roles, tool) && visitorMay(c.person.userId, tool);
 /** Their role for this client, read in one look on this call, and the role this connection was opened with: both must allow it. */
 async function mayNow(c: Connection, action: Action, clientId: string): Promise<boolean> {
-  return may(c.person.roles, action) && may((await c.store.memberFor(c.person.firmId, c.person.userId, clientId))?.roles, action);
+  return allows(c, action) && may((await c.store.memberFor(c.person.firmId, c.person.userId, clientId))?.roles, action);
 }
 
 /** Runs one shared tool for the person, as the client's own AI preparer, exactly as our chat does. */
-async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, job: JobNote): Promise<ToolResult> {
+async function run(own: Connection, def: ToolDef, args: Record<string, unknown>, job: JobNote): Promise<ToolResult> {
+  // A tool that only reads asks the firm's coordinator once for each month. One that writes asks each time, as before.
+  const c = def.readOnly ? deskOnce(own) : own;
   // Step 26: a tool that names no client (send_feedback) runs as the signed-in person, with no client's AI or month.
   if (def.firmWide) return runTool(def, { ...personOnly(c), ...(c.feedback ? { feedback: c.feedback } : {}), ...(c.clean ? { clean: c.clean } : {}) }, args);
   const clientId = String(args.clientId ?? "");
@@ -164,7 +179,7 @@ async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, j
     job.month = /^\d{4}-\d{2}$/.test(month) ? month : null;
   }
   const { desk, about } = c.desk(clientId, month);
-  const running = aboutMonth(desk, about, job.correlationId);
+  const running = aboutMonth({ ...desk, brief: briefOver(c, desk, def.readOnly === true) }, about, job.correlationId);
   const ais = await c.store.assistantsFor(c.person.firmId, clientId);
   const ai: Caller | null = ais.length === 1 ? { ...c.person, userId: ais[0]!, roles: ["preparer"], kind: "ai" } : null;
   const stop = (say: string): ToolResult => ({ text: say, facts: [{ kind: "stopped", say }] });
@@ -197,7 +212,8 @@ async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, j
     ...(c.search ? { search: (f: string, cl: string, q: string, by: string) => c.search!(f, cl, q, { correlationId: job.correlationId, jobKind: "mcp_call" }, by) } : {}),
     viaApp: true,
     ...(c.clean ? { clean: c.clean } : {}),
-    ...(c.suggest ? { suggest: c.suggest } : {}),
+    // Looking a lesson up gives the month its release, which is a row kept: a visitor to the sandbox only looks (step 47).
+    ...(c.suggest && !isVisitor(c.person.userId) ? { suggest: c.suggest } : {}),
     // The same call sent twice is one call: an AI app may send it again when an answer is lost.
     attempt: { id: `mcp-${await hex(JSON.stringify([c.person.userId, def.name, args]))}`, resumed: false },
   }, args);
@@ -209,6 +225,19 @@ async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, j
   const mine = await c.store.clientsOf(c.person.firmId, c.person.userId);
   if (!result.facts.some((f) => f.kind === "refused") || mine.includes(clientId)) return result;
   return { ...result, text: `${result.text} ${mine.length ? `Your clients are: ${mine.join(", ")}. Use one of these IDs.` : "The firm has not assigned you to a client yet. Ask its admin."}` };
+}
+
+/**
+ * The month's brief from the case file, over the request's own database connection where it has one: the same rows, read
+ * in the person's own firm. The coordinator opened a connection of its own for each one. `once`: a tool that only reads
+ * asks for it two to four times and is given one answer.
+ */
+function briefOver(c: Connection, desk: MonthDesk, once: boolean): MonthDesk["brief"] {
+  let kept: Promise<MonthBrief | null> | undefined;
+  return (key) => {
+    const read = () => (c.brief && key.firmId === c.person.firmId ? c.brief(key.clientId, key.month) : desk.brief(key));
+    return once ? (kept ??= read()) : read();
+  };
 }
 
 /** Step 26: the context of a tool that names no client: the person is both the caller and the speaker; no desk, no link. */
@@ -356,12 +385,14 @@ async function jobFor(c: Connection, clientId: string, month: string): Promise<T
   const matter = await c.matter(clientId, month);
   if (!matter) return null;
   const desk = c.desk(clientId, month).desk;
+  const waits = matter.state === "waiting_approval" || matter.state === "waiting_signature";
+  const now = waits ? await c.pagesNow?.(clientId, month) : null;
   // The founder's item 6 (19 December 2026): each page with the one reviewer its link is made out to, so only they are asked.
-  const pages = await pagesOf(await desk.openPages(key), c.origin, c.linkSecret);
+  const pages = await pagesOf(now?.open ?? (await desk.openPages(key)), c.origin, c.linkSecret);
   // 19 December 2026: a page already decided on, so the task says what was done there, not that a question vanished.
-  const decided = desk.decidedPages ? await decidedOf(await desk.decidedPages(key), c.linkSecret) : [];
+  const decided = now || desk.decidedPages ? await decidedOf(now?.decided ?? (await desk.decidedPages!(key)), c.linkSecret) : [];
   // An ended month says how many items it handed over open (the founder's decision, 18 December 2026).
-  const brief = matter.state === "finished" ? await desk.brief(key) : null;
+  const brief = matter.state === "finished" ? await briefOver(c, desk, false)(key) : null;
   return taskView(key, matter, pages, brief ? openItemsOf(brief.facts) : null, brief ? selfSignedOf(brief.facts) : false, c.person.userId, decided);
 }
 async function jobOfHandle(c: Connection, taskId: unknown): Promise<TaskView | null> {
@@ -430,7 +461,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
         `The person is ${aRoleWords(c.person.roles)}. ${mine.length ? `Their clients, by ID: ${mine.join(", ")}.` : "They have no client assigned yet."}`,
         "Every figure about a client comes from a tool. Never add, convert or guess one. When a tool says it does not know, say so. A question that is not about a client's books, a plain sum included, needs no tool: just answer it.",
         "A month runs for minutes or days. start_month gives a handle at once; get_job_status with that handle says how it stands.",
-        guideFor((tool) => may(c.person.roles, tool as never)),
+        guideFor((tool) => allows(c, tool as never)),
       ].join("\n"),
       // Step 23: the Tasks and Events extensions, for the apps that say they know them.
       capabilities: { extensions: { [TASKS]: {}, [EVENTS]: {} } } as never,
@@ -440,7 +471,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
   );
 
   // A person sees only the tools their role may use. The role is checked again when one is called.
-  for (const def of PERSON_TOOLS.filter((t) => may(c.person.roles, t.name))) {
+  for (const def of PERSON_TOOLS.filter((t) => allows(c, t.name))) {
     server.registerTool(
       def.name,
       { title: TITLES[def.name] ?? def.name, description: LISTED[def.name] ?? def.description, inputSchema: def.input as z.ZodObject, outputSchema: Output, annotations: { title: TITLES[def.name] ?? def.name, readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...(SCREEN_OF[def.name] ? { _meta: { ui: { resourceUri: SCREEN_OF[def.name] }, "ui/resourceUri": SCREEN_OF[def.name] } } : {}) },
@@ -467,7 +498,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
   }
 
   // Step 22: the firm's front page. These two name no client; the person and firm are the sign-in's.
-  for (const def of FIRM_TOOLS.filter((t) => may(c.person.roles, t.name))) {
+  for (const def of FIRM_TOOLS.filter((t) => allows(c, t.name))) {
     server.registerTool(
       def.name,
       // Step 24: the sample button names which sample; the other firm tool takes nothing.
@@ -483,7 +514,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
 
   // Step 38: a screen the AI lays out from approved parts. Each read below is the shared tool, run for one client as the
   // person, so its role, assignment and pay checks are the tool's own.
-  if (may(c.person.roles, "show_dashboard")) {
+  if (allows(c, "show_dashboard")) {
     const def = showDashboardTool;
     server.registerTool(
       def.name,
@@ -492,9 +523,13 @@ async function serverFor(c: Connection): Promise<McpServer> {
         logged(c, def.name, async (correlation, job) => {
           // The usage row names a client only when the whole screen is about one.
           const about = new Set<string | null>();
-          const one = (tool: ToolDef, clientId: string, a: Record<string, unknown>, over = c) => { about.add(clientId); return run(over, tool, a, { ...job, entries: [] }); };
+          const one = (tool: ToolDef, clientId: string, a: Record<string, unknown>, over = board) => { about.add(clientId); return run(over, tool, a, { ...job, entries: [] }); };
+          // Each month's links, pages and marks are asked of the firm's coordinator once, and shared by the month and its job.
+          const desk: DeskCost = { calls: 0, ms: 0, slowest: 0 };
+          const from = { at: Date.now(), transactions: 0, queries: 0, ms: 0, connections: 0, ...c.meter };
+          const board = deskOnce(c, desk);
           // Up to three clients' months are read side by side, each over its own database connection.
-          const onLine = boardLines(c, correlation);
+          const onLine = boardLines(board, correlation);
           const r = await def.run({
             person: c.person, store: c.store,
             reads: {
@@ -505,6 +540,13 @@ async function serverFor(c: Connection): Promise<McpServer> {
             },
           }, args);
           if (about.size === 1) job.clientId = [...about][0]!;
+          // Where a board's time goes: counts and thousandths of a second only, never a client or a figure. Times of reads
+          // that ran side by side are added together, so they can come to more than `ms`.
+          c.log({
+            event: "board_cost", firm: c.person.firmId, correlation, clients: about.size, ms: Date.now() - from.at,
+            ...(c.meter ? { db_transactions: c.meter.transactions - from.transactions, db_statements: c.meter.queries - from.queries, db_ms: c.meter.ms - from.ms, db_connections_opened: (c.meter.connections ?? 0) - from.connections } : {}),
+            desk_calls: desk.calls, desk_ms: desk.ms, desk_slowest_ms: desk.slowest,
+          });
           const s = shown(c, r);
           return { failed: failed(r), content: [{ type: "text" as const, text: asText(s) }], structuredContent: s, isError: failed(r), _meta: { "ledger-desk/correlation": correlation } };
         }).then(({ failed: _f, ...out }) => out),
@@ -513,7 +555,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
 
   // Step 22: the month screen keeps a reviewer's marks. For the screen only: the model is not shown this tool.
   // The firm and the person come from the session; the client is checked at the door like every other call.
-  if (c.drafts && may(c.person.roles, "save_review_marks")) {
+  if (c.drafts && allows(c, "save_review_marks")) {
     const drafts = c.drafts;
     server.registerTool(
       "save_review_marks",
@@ -552,7 +594,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
   registerAppResource(server, "Dashboard", DASHBOARD_SCREEN, { description: "Approved parts, laid out for the person's question." }, async () => ({ contents: [{ uri: DASHBOARD_SCREEN, mimeType: RESOURCE_MIME_TYPE, text: SCREENS.dashboard ?? "" }] }));
 
   const read = (name: string, title: string, description: string, role: "list_accounts" | "what_needs_me", parts: ToolDef[]) => {
-    if (!may(c.person.roles, role)) return;
+    if (!allows(c, role)) return;
     server.registerResource(
       name,
       new ResourceTemplate(`ledger://clients/{clientId}/{month}/${name}`, { list: async () => ({ resources: mine.map((id) => ({ uri: `ledger://clients/${encodeURIComponent(id)}/${month}/${name}`, name: `${title}: ${id}, ${month}`, mimeType: "text/plain" })) }) }),
@@ -561,7 +603,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
         logged(c, `resource:${name}`, async (_id, job) => {
           const args = { clientId: decodeURIComponent(String(v.clientId)), month: String(v.month) };
           const out: ToolResult[] = [];
-          for (const def of parts) if (may(c.person.roles, def.name)) out.push(await run(c, def, args, job));
+          for (const def of parts) if (allows(c, def.name)) out.push(await run(c, def, args, job));
           const text = out.map((r) => r.text).join("\n\n");
           return { failed: out.some(failed), contents: [{ uri: uri.href, mimeType: "text/plain", text: `${DATA}\n\n${text}` }] };
         }).then(({ failed: _f, ...rest }) => rest),
@@ -570,7 +612,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
   read("accounts", "Chart of accounts", "One client's accounts, with each balance in the month.", "list_accounts", [listAccounts] as ToolDef[]);
   read("report", "Month's report", "Where one client's month stands, what waits for a person, and each balance that does not agree.", "what_needs_me", [whatNeedsMeTool, listBreaks] as ToolDef[]);
 
-  if (may(c.person.roles, "draft_entry")) {
+  if (allows(c, "draft_entry")) {
     server.registerPrompt(
       "prepare_month_close",
       { title: "Prepare this month's close", description: "Works through everything in one client's month that the AI can finish, and lists what only a person can.", argsSchema: z.object({ clientId: z.string().describe("The client's ID"), month: z.string().describe("The month, as YYYY-MM") }) },
@@ -580,7 +622,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
     );
   }
   // Step 23: the job's status, for every app; tasks/get gives the same answer to apps that know tasks.
-  if (c.matter && may(c.person.roles, "get_job_status")) {
+  if (c.matter && allows(c, "get_job_status")) {
     server.registerTool(
       "get_job_status",
       {
@@ -682,7 +724,8 @@ function registerEvents(server: McpServer, c: Connection, transitions: NonNullab
     }).then(({ failed: _f, ...out }) => out),
   );
 
-  if (!c.hooks || !c.fetch || !c.stands) return;
+  // Step 47: a visitor leaves no address of theirs with us, and has us call none.
+  if (!c.hooks || !c.fetch || !c.stands || isVisitor(c.person.userId)) return;
   const stands = c.stands;
   const hooks = c.hooks;
   const fetch = c.fetch;

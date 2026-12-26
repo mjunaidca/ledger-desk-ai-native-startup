@@ -48,11 +48,22 @@ it("measures the three promises, and a month that never reached a person is a br
     VALUES ('firm-a', 'c1', $1, 'month_close', 'rosa', 'm', 'p', 1, 1, 0, 0, 0.75, 'USD', '2026-12', true, now()), ('firm-a', 'c2', $1, 'month_close', 'rosa', 'm', 'p', 1, 1, 0, 0, 0.5, 'USD', '2026-12', true, now())`, [job]);
   await c.query("INSERT INTO usage_outcomes (firm_id, correlation_id, client_id, outcome, entries, corrected_entries, decided_at, rule, outcome_key) VALUES ('firm-a', $1, 'rosa', 'corrected', 5, 2, now(), 'r', 'k1')", [job]);
   // Firm A's third month waits for approval since the moment it was started; this one took five hours.
-  await c.query("INSERT INTO matters (matter_id, firm_id, client_id, month, workflow_id, state, started_at) VALUES ('late', 'firm-b', 'rosa', '2026-05', 'wf-late', 'starting', now() - interval '6 hours'), ('never', 'firm-b', 'rosa', '2026-06', 'wf-never', 'starting', now() - interval '6 hours'), ('ours', 'firm-b', 'mock_sample_2', '2026-06', 'wf-ours', 'starting', now() - interval '1 minute')");
+  await c.query("INSERT INTO matters (matter_id, firm_id, client_id, month, workflow_id, state, started_at) VALUES ('late', 'firm-b', 'rosa', '2026-05', 'wf-late', 'starting', now() - interval '6 hours'), ('never', 'firm-b', 'rosa', '2026-06', 'wf-never', 'starting', now() - interval '6 hours')");
   await c.query("INSERT INTO matter_transitions (matter_id, step, firm_id, from_state, to_state, at) VALUES ('late', 1, 'firm-b', 'started', 'waiting_approval', now() - interval '1 hour')");
+  // All of these in the middle of last month, whatever day the test runs; then one of firm A's and one sample from this month.
+  const back = "now() - (date_trunc('month', now()) - interval '17 days')";
+  await c.query(`UPDATE matter_transitions SET at = at - (${back})`);
+  await c.query(`UPDATE matters SET started_at = started_at - (${back})`);
+  await c.query("INSERT INTO matters (matter_id, firm_id, client_id, month, workflow_id, state, started_at) VALUES ('fresh', 'firm-a', 'rosa', '2026-06', 'wf-fresh', 'starting', now()), ('ours', 'firm-b', 'mock_sample_2', '2026-06', 'wf-ours', 'starting', now())");
   const { rows } = await c.query(read("docs/service-levels.sql"));
+  const d0 = new Date();
+  const [last, now] = [-1, 0].map((n) => new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + n, 1)).toISOString().slice(0, 7));
+  const none = { entries_decided: null, accepted_as_proposed: null, dearest_month_ai_usd: "0.0000", months_over_1_usd: "0" };
+  // A line for each firm and calendar month, because each firm is sent its own; our samples stand apart and last.
   expect(rows).toEqual([
-    { whose: "firms' clients", months_started: "7", entries_decided: "5", accepted_as_proposed: "3", dearest_month_ai_usd: "1.2500", months_over_1_usd: "1", with_a_person_in_4_hours: "1", later_or_never: "2", slowest_minutes: "300.0" },
-    { whose: "our own samples", months_started: "1", entries_decided: null, accepted_as_proposed: null, dearest_month_ai_usd: "0.0000", months_over_1_usd: "0", with_a_person_in_4_hours: "0", later_or_never: "0", slowest_minutes: null },
+    { whose: "Made-up Firm A", firm_id: "firm-a", started_in: last, months_started: "3", entries_decided: "5", accepted_as_proposed: "3", dearest_month_ai_usd: "1.2500", months_over_1_usd: "1", with_a_person_in_4_hours: "1", later_or_never: "2", slowest_minutes: "0.0" },
+    { whose: "Made-up Firm A", firm_id: "firm-a", started_in: now, months_started: "1", ...none, with_a_person_in_4_hours: "0", later_or_never: "0", slowest_minutes: null },
+    { whose: "Made-up Firm B", firm_id: "firm-b", started_in: last, months_started: "4", ...none, with_a_person_in_4_hours: "0", later_or_never: "4", slowest_minutes: "300.0" },
+    { whose: "our own samples", firm_id: null, started_in: now, months_started: "1", ...none, with_a_person_in_4_hours: "0", later_or_never: "0", slowest_minutes: null },
   ]);
 });

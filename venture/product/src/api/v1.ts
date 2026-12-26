@@ -32,6 +32,7 @@ import type { TouchedImports } from "../import/touched";
 import type { MonthBrief, MonthKey } from "../month/contract";
 import type { OpensOn } from "../month/opens-on";
 import type { StoppedMonth } from "../month/stopped-month";
+import { isVisitor, VISITOR_ONLY_LOOKS, visitorMayOpen } from "../sandbox/enter";
 import type { CloseReply } from "../worker/contract";
 import { MOST_TEXT, newUploadId, type Received, type Upload } from "../search/upload";
 
@@ -155,6 +156,8 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
       const who = await deps.caller(request.headers);
       if (!who.ok) return refuse(who.status, who.reason);
       const caller = who.caller;
+      // Step 47: a sandbox visitor looks. Our chat costs us money, and a linked phone would keep a real person's number.
+      if (isVisitor(caller.userId) && !visitorMayOpen(route)) return refuse(403, VISITOR_ONLY_LOOKS);
 
       // Step 24 (founder's decision, 18 December 2026): roles are a list, as the tenant module read them.
       if (route === "me") return json(200, { userId: caller.userId, firmId: caller.firmId, roles: caller.roles });

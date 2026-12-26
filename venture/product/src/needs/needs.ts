@@ -31,6 +31,8 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?
     // The same read goes on, so one answer reads the month once (status board, 25 December 2026).
     holdingCheck(deps, caller, on, { by: caller, on, result: month }),
   ]);
+  // The database was lost at that moment: a list without the holding accounts would look whole, so none is given.
+  if (holding.notRead?.code === "EVIDENCE_STORE_UNAVAILABLE") return holding.notRead;
   const used = new Set(documents.filter((d) => d.usedBy).map((d) => d.sha256));
   const open = openQuestions(questions, used);
   const waiting = proposals.filter((p) => p.state === "PENDING_APPROVAL");
@@ -43,6 +45,10 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?
   const apart = papers.filter((w) => w.status !== "proved" || otherMonth(w));
   // Codex finding 4 (18 December 2026): a balance held by the signing decision does not wait for a signature.
   const misfiled = holding.found;
+  // What could not be checked is said and counted, so the month does not look finished: the lines, or else the balances, where
+  // an amount left from an earlier month would show (Codex, 26 December 2026). Whoever may not see this client learns nothing.
+  const mayNotSee = holding.notRead?.code === "RESOURCE_NOT_FOUND" || holding.notRead?.code === "AUTHORIZATION_DENIED";
+  const unchecked = misfiled.lines.length === 0 && misfiled.questions.length > 0 ? misfiled.questions : holding.notChecked && !mayNotSee ? [`${holding.notChecked}.`] : [];
   const heldBack = papers.filter((w) => !w.signedBy && holding.held.has(w.account));
   const toSign = papers.filter((w) => signable(w) && !w.signedBy && !holding.held.has(w.account));
   const heldAccounts = [...new Set(heldBack.map((w) => w.account))];
@@ -55,7 +61,7 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?
     ...part("Questions to answer:", [
       ...open.filter((q) => !q.answer).map((q) => `${q.id}: ${q.ask} Read from the document: ${q.seen}${q.suggestion ? ` Suggested: ${q.suggestion}` : ""}`),
       ...misfiled.lines.filter((l) => !moving.has(l.lineId)).map((l) => `line:${l.lineId}: the line of ${l.date} for ${l.amount} ("${l.memo}") sits in holding account ${l.account}, which must be empty before the month can close. Which account does it belong to, and which document shows it?${l.suggestion ? ` ${l.suggestion}` : ""}`),
-      ...(misfiled.lines.length ? [] : misfiled.questions),
+      ...unchecked,
     ]),
     ...part("Answered, but not drafted yet:", open.filter((q) => q.answer).map((q) => `${q.id}: ${q.ask} Answer${q.answer?.viaApp ? ", as written down by an AI app" : ""}: "${q.answer?.text}". The document's sha256 is ${q.sha256}.`)),
     ...part(`${many(waiting.length, "entry waits", "entries wait")} for the reviewer's approval:`, waiting.map((p) => `${entry(p)}${p.lane === "exception" ? ` (decided on its own: ${p.exceptionReasons.join(", ").replace(/_/g, " ")})` : ""}${p.possibleDuplicates ? ` ${describeDuplicates(p.possibleDuplicates)}` : ""}`)),
@@ -72,6 +78,8 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?
   const asked = [
     ...open.filter((q) => !q.answer).map((q) => ({ id: q.id, ask: q.ask, seen: q.seen, suggestion: q.suggestion })),
     ...misfiled.lines.filter((l) => !moving.has(l.lineId)).map((l) => ({ id: `line:${l.lineId}`, ask: `The line of ${l.date} for ${l.amount} sits in holding account ${l.account}. Which account does it belong to?`, seen: l.memo, suggestion: l.suggestion?.replace(/^Suggestion from past months: /, "") ?? null })),
+    // No answer is taken to this one ("line:").
+    ...unchecked.map((ask) => ({ id: "line:not-read", ask, seen: "", suggestion: null })),
   ];
   const view = {
     counts: { questions: asked.length, untouched: untouched.length, waiting: waiting.length, breaks: apart.length, toSign: toSign.length, unsure: unsure.length },

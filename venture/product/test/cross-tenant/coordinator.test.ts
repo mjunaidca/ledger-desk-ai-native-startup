@@ -47,6 +47,7 @@ const NAMING_A_FIRM: Record<string, unknown[]> = {
   openLink: [KEY_B],
   openPages: [KEY_B],
   decidedPages: [KEY_B],
+  monthPages: [KEY_B, "u-1"],
   brief: [KEY_B],
   takesEntries: [KEY_B],
   entryArrived: [KEY_B, "p-1"],

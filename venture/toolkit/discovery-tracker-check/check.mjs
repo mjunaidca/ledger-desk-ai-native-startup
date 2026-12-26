@@ -103,7 +103,7 @@ export function check(text) {
     if (warm && (r.first_sent_date !== '' || r.booked_date !== '' || r.follow_ups !== '0')) errors.push(`row ${row}: a warm_intro row has no first_sent_date, booked_date or follow_ups (it is not cold outreach)`);
 
     for (const col of ['first_sent_date', 'booked_date', 'held_date']) {
-      if (!realDate(r[col])) errors.push(`row ${row}, ${col}: ${r[col]} is not a real calendar date`);
+      if (!realDate(r[col])) errors.push(`row ${row}, ${col}: not a real calendar date (value hidden)`);
     }
 
     // Dates must be in order: the first message, then the day a time was agreed, then the conversation.
@@ -120,7 +120,8 @@ export function check(text) {
     if (needsBooking && !warm && r.booked_date === '') errors.push(`row ${row}: status ${r.status} needs booked_date`);
     if (r.status === 'held' && r.consent_notes === '') errors.push(`row ${row}: status held needs consent_notes (yes or no)`);
     if (r.status === 'held' && r.held_date === '' && !warm) errors.push(`row ${row}: status held needs held_date (only a warm_intro talk may leave it empty, when its day is not remembered)`);
-    if (r.status !== 'held' && r.held_date !== '') errors.push(`row ${row}: held_date is set but status is ${r.status}`);
+    // Changed 24 December 2026 (step 48): a firm that says no after a talk keeps the date of its talk.
+    if (!['held', 'replied_no', 'opted_out'].includes(r.status) && r.held_date !== '') errors.push(`row ${row}: held_date is set but status is ${r.status}`);
   });
   return errors;
 }

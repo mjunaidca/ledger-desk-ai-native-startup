@@ -966,3 +966,100 @@ Claude's view, from this step's files and messages.
 **In my words:** My company can notice without me, but can't decide without me. *(Picked by the founder from options worded by Claude.)*
 
 Assumed by Claude: the "Before" column is the state after step 43.
+
+## Step 47: Enterprise ready (24 December 2026)
+
+Claude's view, from this step's files. Built and tested on Claude's cloud machine; on staging since 26 December, not on production.
+
+| | Before | After |
+| --- | --- | --- |
+| How a larger firm's people sign in | Our passwords and passkeys only | Also their firm's own sign-in, for people the owner invited; the owner may then switch passwords off |
+| How a prospect tries it | A call, or an account of their own | Also a shared sandbox with made-up books and no account, off until I turn it on |
+| What we may promise | Service levels in an internal file | A page saying what we can offer, and what we must refuse |
+| What a customer's team can read | Notes written for me | Eight pages for them |
+| What stops a larger sale | A list of security gaps | The same gaps by kind of buyer, in order |
+
+**Not changed yet:** no larger firm has been talked to, no real identity provider has been tried, there is no second person for support, and no lawyer has read a contract.
+
+**In one line (Claude):** the code was the smaller half; most of what a larger buyer asks for is a person, a lawyer or a measurement.
+
+## Step 48: Build Go-To-Market (24 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| Who we sell to | Written in several files, with trades owners and firms mixed | Three segments compared, and an order: firms near the founder first |
+| What we may claim | Decided message by message | One list: what we can say, what we can say only about made-up books, and what we can't |
+| How we sound | Corrections spread over December's experiments | Eleven rules with right and wrong lines, and a skill Claude can follow |
+| How a stranger would sell it | Only the founder could | A playbook with stages, questions and objections |
+| Where every firm stands | A tracker that stops at the first talk | A report by segment and stage, up to the first payment |
+
+**Not changed yet:** no message is approved or sent, the first segment hasn't been contacted, and there is still no customer.
+
+**In one line (Claude):** the machine for selling is drafted; whether anybody wants to buy is still the open question.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at `d645ba7`.
+
+## Step 49: The Financial Model (24 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| How many client files pay for everyone | Not known | 103, on labelled assumptions. We have 0 |
+| What a year with no customer costs | Not worked out | $280.56 beyond the Claude plan, and $2,920.56 with it |
+| What is left of $37 | $25.99 | $25.84, with an invoicing fee we had missed |
+| What an investor's money costs us | Not worked out | On round numbers, the founder goes from 100 to 70 percent in one round, and to 42.3 after three |
+| What the worker can't do | Spread over many files | One page |
+
+**Not changed yet:** no customer, no way yet to pay for the month a first firm starts (about $1,150) out of the $500 I can commit for the year, and both main decisions are Claude's suggestions the founder accepted, with reasons picked from options.
+
+**In one line (Claude):** the plan rests on firms coming, bringing several files and staying, and none of the three is known.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at `d645ba7`.
+
+## Step 50: The Company Story (24 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| Our story | Spread over many files, written for ourselves | Two pages a partner firm can read, with a link behind each claim |
+| Case study | Not mentioned | Marked "not done yet", with what one real firm would have to do |
+| What a buyer or investor could ask for | Never listed | An index of what exists, who may see it, and what is missing |
+| What a stranger can check about the founder | A bio written for US shops | A list of links opened that day, and the ones that need a look |
+| Where to go next | No list | Programmes, partners and paths from their own pages, waiting for a pick |
+
+**Not changed yet:** there is still no customer, nothing has been sent, and the founder has not approved a word of the memo.
+
+**In one line (Claude):** the story is honest and ready to read, and its weakest page is the empty case study.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at `d645ba7`.
+
+## Step 51: Capstone Demo Day (24 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| The three parts of the Scale gate | Spread over ten steps | On one page, with evidence for and against each |
+| How we got here | Four gates in four files | One page: believed, evidence, changed |
+| Traction | Zeros in several files | One table that says zero plainly |
+| The slow status board | "About 6 seconds for 3 clients", cause unknown | 43 database transactions for each client, one after another, and a month read three times. Not fixed |
+| Demo Day | No plan | Ten minutes planned, with made-up firms only |
+| The Scale gate | Not asked | Parked until Part II is done, chosen on 26 December after Claude argued against it |
+
+**Not changed yet:** no customer, no revenue, no week away and no recording.
+
+**In one line (Claude):** the page that decides is ready, and it shows a working product that no firm has used.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is main at `e982f06` plus the drafts in the project folder.

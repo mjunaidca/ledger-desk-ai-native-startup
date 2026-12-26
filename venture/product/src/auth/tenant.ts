@@ -9,6 +9,7 @@
 import type { DoorStore } from "../dsor/store";
 import type { Caller } from "../dsor/types";
 import type { LedgerAuth } from "./auth";
+import { isVisitor, SANDBOX_SHUT } from "../sandbox/enter";
 import { rolesOf, sameRoles } from "./roles";
 
 export type Resolved = { ok: true; caller: Caller } | { ok: false; status: 401 | 403 | 503; reason: string };
@@ -67,6 +68,8 @@ export async function resolveCaller(auth: LedgerAuth, headers: Headers, store: D
   const door = await store.member(firmId, userId);
   // Step 30: a firm whose deletion was asked for has its rows hidden from the app, so say so, truthfully.
   if (!door && (await store.leaving(firmId))) return no(403, "This firm has left Ledger Desk and its records are being deleted. Choose another firm.");
+  // Step 47: the sandbox was turned off, or their day is over. The database hides them from that moment.
+  if (!door && isVisitor(userId)) return no(403, SANDBOX_SHUT);
   if (!door || door.kind !== "human" || !sameRoles(door.roles, roles)) return no(403, "Your membership is being updated. Try again in a moment.");
 
   return { ok: true, caller: { userId, firmId, roles, kind: "human" } };

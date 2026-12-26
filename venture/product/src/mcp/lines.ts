@@ -6,6 +6,7 @@ import { type RecordsConnection, recordsOver } from "../db/records-connection";
 import type { Door } from "../dsor/types";
 import { type DoorStore, StoreUnavailable } from "../dsor/store";
 import type { Suggester } from "../learning/suggest";
+import { briefOrNull } from "../ssor/case-file";
 import { postgresCaseFile } from "../ssor/postgres-case-file";
 import type { Connection } from "./server";
 
@@ -94,6 +95,7 @@ export function extraLines(url: string, parts: LineParts, connect: typeof record
           const m = await postgresCaseFile(sql).matter({ firmId: c.person.firmId, clientId, month });
           return m ? { state: m.state, startedAt: m.startedAt } : null;
         } } : {}),
+        ...(c.brief ? { brief: (clientId: string, month: string) => briefOrNull(postgresCaseFile(sql), { firmId: c.person.firmId, clientId, month }) } : {}),
       };
     },
     async close() {

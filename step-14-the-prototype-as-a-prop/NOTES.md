@@ -95,6 +95,16 @@ Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. W
 
 **Against my Done when:** it asks for five HVAC owners or office managers on the Monday cash note. None of the five is one; I chose to count these five (decision log, 11 December 2026). The change from watching is in [`solution-concept.md`](../venture/docs/solution-concept.md) version 2: the accountant prop becomes a side-by-side comparison.
 
+## Closing the step (written by Claude, 26 December 2026)
+
+I asked on 26 December to close this step now. Claude offered one other way, two more real people trying the note the same day, and I chose to close it as it is. This is what it closes with:
+
+- **Only one of the five sessions was on the page we built.** That is S-01, a manager who is not an owner, on the Monday cash note. The other four saw a different page and didn't use it.
+- **No session was with the buyer the page was made for,** and none is counted as watched live.
+- **So the prototype tested little.** It didn't test whether an HVAC owner would use the note or choose the way it assumes. What changed the plan was mostly what four accountants said about the other page.
+- **What did not happen:** the two watched sessions that would raise the grade. The last grade stands at Claude's 6.5 of 10, below the pass mark of 7. Nothing in this section raises it.
+- **No session was made up or role-played to fill the gap.** The rehearsal of 7 December stays marked as practice.
+
 ## My predictions against what happened (worked out together, 11 December 2026)
 
 | Before the sessions | What happened (`prototype-sessions.md`) |

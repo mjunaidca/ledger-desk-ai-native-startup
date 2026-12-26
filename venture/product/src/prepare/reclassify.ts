@@ -8,7 +8,7 @@
 import { LIVE } from "../dsor/duplicates";
 import { fromCents, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
-import type { AccountBalance, Caller, DocumentInput, Door, EntryInput, LedgerLine, Proposal } from "../dsor/types";
+import type { AccountBalance, Caller, DocumentInput, Door, DoorErr, EntryInput, LedgerLine, Proposal } from "../dsor/types";
 import type { Suggester } from "../learning/suggest";
 import { type MonthRead, monthOnce } from "../needs/month-read";
 import { type OpenQuestion, openQuestionsOf } from "../month/end-state";
@@ -67,19 +67,21 @@ export function alsoNamed(line: LedgerLine, lines: LedgerLine[]): string {
 /** Step 43: a line's words for a lesson: the supplier the books name, and the memo. */
 export const wordsOfLine = (l: Pick<LedgerLine, "vendor" | "memo">) => [l.vendor, l.memo].filter(Boolean).join(" ").trim();
 
-/** A move that may be posted at any moment, so the ledger lines may already hold it when the month read says it is not. */
-const ON_ITS_WAY: ReadonlySet<string> = new Set(["APPROVED", "EXECUTING", "OUTCOME_UNKNOWN"]);
+/** A move that may be posted at any moment (one that waits can be approved between two reads), so the ledger lines may already hold it when the month read says it is not. */
+const ON_ITS_WAY: ReadonlySet<string> = new Set(["PENDING_APPROVAL", "APPROVED", "EXECUTING", "OUTCOME_UNKNOWN"]);
 
 /**
  * The month's lines that sit in one of this client's holding accounts, and a question for a person about each.
  * `monthRead` is this answer's own read of the month, when it has one. Whoever signs or posts passes none, so it is read again.
  */
-export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store" | "suggest">, caller: Caller, req: { clientId: string; month: string }, monthRead?: MonthRead): Promise<{ lines: MisfiledLine[]; questions: string[] }> {
+export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store" | "suggest">, caller: Caller, req: { clientId: string; month: string }, monthRead?: MonthRead): Promise<{ lines: MisfiledLine[]; questions: string[]; notRead?: DoorErr }> {
   const holding = (await deps.store.client(caller.firmId, req.clientId))?.holdingAccounts ?? [];
   if (holding.length === 0) return { lines: [], questions: [] };
   // The door checks the caller's assignment to this client before anything is read.
   const read = await deps.door.read(caller, { clientId: req.clientId, month: req.month, what: "ledger_lines" });
-  if (!read.ok) return { lines: [], questions: read.code === "RESOURCE_NOT_FOUND" || read.code === "AUTHORIZATION_DENIED" ? [] : [`The month's ledger lines could not be read, so holding accounts were not checked: ${read.message}`] };
+  // Whoever may not see this client learns nothing about it, not even that something was not read.
+  if (!read.ok && (read.code === "RESOURCE_NOT_FOUND" || read.code === "AUTHORIZATION_DENIED")) return { lines: [], questions: [] };
+  if (!read.ok) return { lines: [], notRead: read, questions: [`The month's ledger lines could not be read, so holding accounts were not checked: ${read.message}`] };
   // Found on staging, 18 December 2026: a line already moved (its move waiting or posted) is not asked about again,
   // and neither is the posted move's own line in the holding account (same memo, the opposite amount, from a real move).
   const month = await monthOnce(deps.door, caller, req, monthRead);
@@ -111,6 +113,8 @@ export interface HoldingCheck {
   /** Why the holding accounts could not be checked. Then every one of them is held (Codex finding 2). */
   notChecked?: string;
   held: Set<string>;
+  /** The door's own refusal behind `notChecked`. */
+  notRead?: DoorErr;
   /** findMisfiled's own answer, for the month screen's questions. */
   found: { lines: MisfiledLine[]; questions: string[] };
 }
@@ -134,7 +138,10 @@ export async function holdingCheck(deps: Pick<ReclassifyDeps, "door" | "store" |
     : [];
   const balancesNotRead = read.ok ? undefined : `The balances could not be read, so holding accounts were not checked: ${read.message.replace(/\.$/, "")}`;
   const notChecked = linesNotRead ?? balancesNotRead;
-  return { questions, notEmpty, ...(notChecked ? { notChecked } : {}), held: notChecked ? new Set(holding) : new Set([...asked, ...notEmpty.map((a) => a.account)]), found };
+  // A lost database is told before the books' own refusal: it is the one that makes the whole answer useless.
+  const refusals = [found.notRead, read.ok ? undefined : read].filter((r): r is DoorErr => r !== undefined);
+  const notRead = refusals.find((r) => r.code === "EVIDENCE_STORE_UNAVAILABLE") ?? refusals[0];
+  return { questions, notEmpty, ...(notChecked ? { notChecked } : {}), ...(notRead ? { notRead } : {}), held: notChecked ? new Set(holding) : new Set([...asked, ...notEmpty.map((a) => a.account)]), found };
 }
 
 export interface ReclassifyResult {

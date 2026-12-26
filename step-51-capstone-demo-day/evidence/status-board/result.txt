@@ -1,0 +1,21 @@
+Status board: database trips, counted locally on 24 December 2026, 12:27 UTC.
+The product's own code at main e982f06, in a throwaway copy, against a throwaway PostgreSQL 16 with made-up, empty months.
+Left out: the month's job, its links and its case file. Local times say nothing about staging's times.
+
+clients  added trip ms  connections  transactions  statements  took ms
+      1              0            1            45         142      426
+      2              0            1            88         278      755
+      3              0            1           131         414     1141
+      8              0            1           346        1094     2852
+      1             10            1            45         142     1547
+      3             10            1           131         414     4498
+      3             10            3           131         414     1547
+
+For one client the board calls the door 5 times: the month 3 times, the ledger lines once, the trial balance once.
+
+one call                 transactions  statements
+door.month                          8          25
+door.read ledger_lines              7          23
+door.read trial_balance             7          23
+
+Assumed by Claude: a delay added in both directions of a local connection stands in for a distant database.

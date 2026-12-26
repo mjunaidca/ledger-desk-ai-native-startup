@@ -1,0 +1,34 @@
+# Step 48: the weekly pipeline report, by segment and stage. Accepted by the founder on 24 December 2026.
+# It holds no key, calls no AI, sends nothing and changes no file. The report is on the run's page, as counts only.
+name: weekly pipeline report
+
+on:
+  schedule:
+    # Monday 07:30 in Karachi (02:30 UTC), before step 42's morning brief at 08:00.
+    - cron: "30 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      # The order matters, because this log is public. The report checks the three files first and, if one is wrong,
+      # says which part without repeating what was typed. Only then do the tests run. The report is shown last.
+      - name: Check the three files and make this week's report
+        run: node venture/toolkit/gtm-pipeline/report.mjs > report.md
+      - name: Test the report
+        run: node --test venture/toolkit/gtm-pipeline/report.test.mjs
+      - name: Show the report
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+# Assumed by Claude:
+# - The runner's own Node (version 20 or later) is enough.
+# - GitHub may start a scheduled run late, and turns the schedule off after 60 days without activity in a public repository
+#   (from the note in status-watch.yml, 23 December 2026).
+# - The repository is public, so anyone can read the report and this log. The report has only counts.
+# - The tests themselves never print a value from the committed files either, so the order is a second guard, not the only one.

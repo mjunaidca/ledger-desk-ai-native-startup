@@ -14,6 +14,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 3 * * 1" # Mondays, 03:00 UTC
+    - cron: "37 11 26 12 *" # One extra run, to see the schedule work before Monday. Remove with the next change, or it runs again on 26 December next year.
 
 permissions:
   contents: read

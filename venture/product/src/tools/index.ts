@@ -30,6 +30,7 @@ import { proveMonth } from "../prove/prove";
 import { otherMonth, SLICE_RECONS, type SourceDocument, type Workpaper } from "../prove/types";
 import type { Suggester } from "../learning/suggest";
 import { type Clean, REFUSE_ALL, UNCHECKED } from "../privacy/clean";
+import { VISITOR_ONLY_LOOKS, visitorMay } from "../sandbox/enter";
 import type { FeedbackStore } from "../feedback/feedback";
 import { sendFeedbackTool } from "./feedback";
 import type { SearchResult } from "../search/search";
@@ -744,6 +745,8 @@ export async function runTool(def: ToolDef, ctx: ToolContext, rawArgs: unknown):
   if (!member || (ctx.speaker && member.kind !== "human")) return no("This tool is not open to your role.");
   // Step 24, item 5: say who does it, from the same table.
   if (!may(member.roles, def.name)) return no(`As ${aRoleWords(member.roles)} you cannot do this: ${whoMay(def.name)} does.`);
+  // Step 47: a sandbox visitor is a viewer, and may do less than one.
+  if (!visitorMay(who.userId, def.name)) return no(VISITOR_ONLY_LOOKS);
   // The door checks the AI's own assignment.
   if (theirs === null) return no("You are not assigned to this client.");
   const parsed = def.input.safeParse(rawArgs);

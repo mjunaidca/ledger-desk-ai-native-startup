@@ -1,0 +1,43 @@
+# The next ninety days
+
+*Step 51, 24 December 2026, brought up to date on 26 December. **The three things are the founder's to choose, and are empty.** Claude has listed only what is already promised and what is open.*
+
+Ninety days from 26 December 2026 end on 26 March 2027.
+
+## My three things
+
+| | What | Why it matters most | How I will know it worked (a number and a date) |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+## Dates that already bind
+
+| Date | What | Source |
+| --- | --- | --- |
+| 27 December | Look again at the speed of the slow screens. The fix is due before a firm with more than eight clients starts, not on this day | [decision log](decision-log.md), 24 December; [plan](../../step-51-capstone-demo-day/status-board-speed-plan.md) |
+| 28 December | Production's first weekly brief is due | [deploy page](../product/docs/deploy.md) |
+| 31 December | The test about proving balances ends. Its log has no rows | [test log](../evidence/tie-out-test-log.md) |
+| 10 January | Part II is done and the company starts again, or the founder looks at the gate again | [scale gate](scale-gate.md#the-decision) |
+| 11 to 15 January | The week away. Its log is due by 18 January | [week away](operations/week-away.md) |
+| 22 January | The first firm has been asked | [parked](operations/parked.md) |
+| 31 January | The PMF targets end. 0 signed months sends the company back to step 26 or 15 | [PMF verdict](pmf-verdict.md) |
+| 31 January | 10 people have been asked for an introduction (10 January before) | [pipeline](gtm/pipeline.md) |
+| 28 February | Back to Launch if no real firm has started a month (30 January before) | [launch gate](launch-gate.md) |
+
+## What is open, to choose from
+
+In no order. Claude recommends none before the founder picks.
+
+- **Selling:** ask firms for a first month; submit the directory listing; phone ten firms
+- **Proof:** collect 20 real hard cases with the accountant; time one reviewer's month; ask firms what waiting for the client costs them, which three of three named as the slow part ([synthesis](../evidence/interviews/synthesis-2.md))
+- **Running without me:** the week away; answer one case myself; a second person with access
+- **Product:** the slow status board, on staging; a page to connect QuickBooks
+- **Protection:** a lawyer reads the terms; an outsider tests the security
+
+**One test for each pick:** would it still matter if no firm says yes by 28 February?
+
+## Assumed by Claude
+
+- The ninety days start on 26 December. Move them if Demo Day is later.

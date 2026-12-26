@@ -294,3 +294,10 @@ test('a city in the state column is refused, and the error does not repeat it', 
   assert.deepEqual(errors, ['row 2, state: value not allowed (value hidden in case it is personal)']);
   assert.doesNotMatch(errors[0], /Springfield/);
 });
+
+// Step 48: what happens to a firm's talk when the firm later says no.
+test('a firm that says no after a talk keeps the date of the talk; a firm that never got that far has none', () => {
+  const talked = { first_sent_date: '2026-12-07', booked_date: '2026-12-08', consent_notes: 'yes', held_date: '2026-12-10' };
+  for (const status of ['replied_no', 'opted_out']) assert.deepEqual(check(file(row({ ...talked, status }))), [], status);
+  for (const status of ['sent', 'booked', 'no_show']) assert.match(check(file(row({ ...talked, status }))).join(), /held_date is set/, status);
+});

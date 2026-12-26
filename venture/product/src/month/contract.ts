@@ -2,6 +2,8 @@
 // Types only. Nothing here runs. The Workflow, the coordinator, the case file and the outbox are
 // built after the tests are shown failing; if Cloudflare's API forces a different shape there,
 // this file and the tests change together and the change is shown.
+import type { Marks } from "../needs/drafts";
+import type { ApprovalRequest } from "../tools/index";
 import type { BooksSeed, ExportFile } from "../dsor/adapters";
 import type { FirmSeed } from "../dsor/store";
 import type { Caller, EntryInput, PostedEntry, ProposalState } from "../dsor/types";
@@ -308,6 +310,17 @@ export type WorkStep =
 /** An answer from the stand-in. An error's own class is lost between two objects, so its name and code travel as data. */
 export type SharedAnswer = { ok: true; value: unknown } | { ok: false; name: string; code?: string; message: string };
 
+/** What the firm's coordinator holds about one month for one person, as it stood at one moment. */
+export interface MonthPages {
+  batch: ApprovalRequest | null;
+  /** The newest link of each entry that has one, by the entry's ID. */
+  byEntry: Record<string, ApprovalRequest>;
+  open: Array<{ decision: "approve" | "sign"; token: string; proposalId?: string }>;
+  decided: Array<{ decision: "approve" | "sign"; token: string; status: "approved" | "rejected" | "signed" }>;
+  /** This person's own marks on the month screen, and nobody else's. */
+  marks: Marks;
+}
+
 /** The coordinator: one Durable Object per firm, named `firm:<firmId>`. */
 export interface Coordinator {
   acquire(clientId: string, month: string, holder: string): Promise<{ granted: boolean; holder: string }>;
@@ -360,6 +373,11 @@ export interface Coordinator {
   devWorld(key: MonthKey): Promise<{ world: DevWorld; script: CloseScript }>;
   /** The month as its case file tells it, for a worker with no chat history. Null when there is no case file. */
   brief(key: MonthKey): Promise<MonthBrief | null>;
+  /**
+   * Everything the status board and the month screen ask this object about one month, in one call (26 December 2026):
+   * the answers of `openLink`, `openPages`, `decidedPages` and `draftGet` for this person. Read-only.
+   */
+  monthPages(key: MonthKey, userId: string): Promise<MonthPages>;
   /** Whether a new entry may still be drafted for this month. When it may not, `say` is the reason in plain words. */
   takesEntries(key: MonthKey): Promise<{ ok: true } | { ok: false; say: string }>;
   /**
