@@ -32,7 +32,7 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | Second review (Codex) | Three readings, 5/10 each, the last on 26 December. Each time Claude fixed what was found afterwards; the last fixes haven't been read. See below |
 | Security review of the sign-in code (a separate Claude, not Codex) | Done, on the version before the fixes: not safe to release. See below |
 | On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). The repaired version, `667f0eaf`, since about 10:10 UTC: its looks passed too. The repaired sign-in itself was only tested, because staging has no real identity provider |
-| On the main branch and on production | Live since 10:46 UTC on 26 December, commit `510d970c`, version `eed0394b`: [production, 26 December](evidence/production-26-dec.md). **The 84 cross-tenant checks on this version are not done yet** |
+| On the main branch and on production | Live since 10:46 UTC on 26 December, commit `510d970c`, version `eed0394b`: [production, 26 December](evidence/production-26-dec.md). The 84 cross-tenant checks on this version [all passed](evidence/cross-tenant-production-2026-12-26.txt) |
 | Tagged | Not done yet |
 | The status board under 3 seconds for three clients | **Met on staging:** 1.8, 1.6 and 1.8 seconds, three runs on 26 December; 6.1 just before ([measurements](evidence/status-board-staging.md)). The repaired version: 2.0, 1.4 and 1.3. A screen with four parts at once took 3.0 to 3.6 |
 | The sandbox renewing itself every night on staging | **Shown once, with the clock moved. A real night not seen yet.** On version `0e501586`, before the last fixes, which don't touch it: [the test](evidence/sandbox-renewal-staging.md) |
@@ -133,7 +133,7 @@ The order: the design release first, then this step on staging, then production 
 2. Deploy to staging: done on 26 December with the version before Codex's third reading. The repaired version went on after it the same day, with no new database part. Still open: try sign-on with one real identity provider's free plan.
 3. The sandbox renewed by a scheduled run on staging: done on 26 December, with yesterday's date set by hand ([the record](evidence/sandbox-renewal-staging.md)). Look again after a real night. On production it stays off until I say yes.
 4. Measure the status board for three clients on staging: done on 26 December, **1.6 to 1.8 seconds** ([the measurements](evidence/status-board-staging.md)). The repaired version: 1.3 to 2.0 seconds. Still to measure: a board with a month that waits for a person.
-5. Production: done on 26 December ([the record](evidence/production-26-dec.md)), with the sandbox off. Still open: the 84 cross-tenant checks on this version.
+5. Production: done on 26 December ([the record](evidence/production-26-dec.md)), with the sandbox off. The 84 cross-tenant checks passed on it, over an older kind of connection than usual, because the Mac's network reset the usual one.
 
 ## What this step cost
 
@@ -162,7 +162,7 @@ Score: **6 of 10**, 26 December 2026. All four misses (questions 3, 4, 8 and 10)
 | Honest reasoning | 1 | 1 | The main decision, the argument against it and the final pick are logged; what can't be promised is named |
 | Safety, isolation, privacy, spend | 2 | 1.5 | Codex's third reading found a way into another person's account inside one firm, and a lockout. Both are fixed; nobody but Claude has read those fixes |
 | Notes in my own words | 1 | 0.5 | It was 0.25 while the reflection was empty. It is filled in now, drafted together and confirmed, but not typed by me |
-| **Total** | 10 | **7** | On the pass mark, with nothing to spare. A stricter reader could give 6.5 to 6.75, for the notes' words or for having no larger buyer. A failed cross-tenant check would fail the step |
+| **Total** | 10 | **7** | On the pass mark, with nothing to spare. A stricter reader could give 6.5 to 6.75, for the notes' words or for having no larger buyer. |
 
 Codex: 5 of 10, three times, each time before the fixes that followed.
 
