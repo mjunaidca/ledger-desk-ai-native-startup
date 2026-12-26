@@ -4,11 +4,11 @@
 
 ## Before the numbers: the milestone and the share
 
-*(I did not write these first. I asked Claude for its recommendation and to use it, 24 December 2026. They are in [`raising.md`](../venture/docs/finance/raising.md): no raise now, and at most 20 percent to an investor in one round. The lines stay open for my own answer.)*
+*(I did not write these first. I asked Claude for its recommendation and to use it, 24 December 2026. They are in [`raising.md`](../venture/docs/finance/raising.md): no raise now, and at most 20 percent to an investor in one round. Below, the same two answers as a draft I confirmed.)*
 
-The milestone I would raise money for, if any:
+The milestone I would raise money for, if any: three firms have paid for a second month. *(Drafted and picked by Claude, confirmed by Muhammad on 26 December 2026. Not my own words.)*
 
-The share of the company I would accept giving up for it:
+The share of the company I would accept giving up for it: up to 20 percent. *(Drafted and picked by Claude, confirmed by Muhammad on 26 December 2026. Not my own words.)*
 
 ## What we did
 
@@ -93,11 +93,39 @@ Claude's own grade, on the drafts only, before my part and before Codex's review
 - Six assumptions typed by hand in the printed list, the three rounds among them, which no test ties to the numbers the model uses
 - Codex's findings 2, 4, 6, 7 and 11, open or partly open: no local scenario, the $0.50 and $0.30 counted for each file, the seller's cost, one assembled demo, and the report script writing one shared file
 - A lawyer's real quote, asked for once a firm is close to signing. Step 48's date of 10 January no longer holds
-- The co-founder interview
+- In the interview below: for how many months the expert and I can each go on unpaid. Not answered yet
+
+## The co-founder interview
+
+*(Drafted and picked by Claude, confirmed by Muhammad on 26 December 2026. Not my own words.)* Claude asked five questions about the money side. Claude drafted the answers from what I had already decided and from what the product does today.
+
+| | Claude asked | The answer |
+| --- | --- | --- |
+| The problem | The first firm costs about $1,150 in its first month and the limit is $500 for the year. What will you do on the day a firm says yes? | I say yes to starting, but not to real books that day. A lawyer reads the terms first. That passes my $500, so I delay the start until I can pay for it |
+| Who has it | Who is carrying this plan's cost today, and for how many more months can each of you keep doing that unpaid? | I pay the Claude plan and the running bills, and our expert and I work unpaid. For how many months each of us can do that: **not answered yet**. The expert has not been asked |
+| Why me | With 0 customers and $500, why are you the one to build this, using only things you can show? | I can show a working product that is live, five talks with accountants that are on record, and accounting rules checked by a qualified accountant. I can't show a customer yet |
+| What I don't know yet | Which number in the model would you most want replaced by a real one, and who do you have to ask? | How long one client file really takes me. Only a first firm's real month can tell me |
+| What scares me | Which line of the plan would you least like a firm or an investor to read? | That the first firm alone takes me past my limit for the year. It shows how small the budget is |
+
+**Where Claude pushed back:** "delay the start until I can pay for it" has no amount and no date. On this plan's guesses it means finding about $650 more than the $500, or real quotes that bring the $1,000 for a company and a lawyer down. And a firm that has said yes may not wait.
+
+**What we agree on, in five lines (Claude's summary):**
+
+1. There is no customer, so every number of firms and files is a guess with a label.
+2. $500 for the year pays the running bills while we search, and nothing else.
+3. The first firm takes us past the limit, so the start waits for money or for lower quotes.
+4. No real books before a lawyer has read the terms.
+5. No investor now. The question comes back when three firms have paid for a second month.
+
+**The three biggest unknowns:**
+
+1. Whether any firm will pay, and how many client files it would give us.
+2. What a lawyer and a company really cost. Both are $500 guesses.
+3. How long the expert and I can go on unpaid, and how long one file really takes us.
 
 ## What I would do differently
 
-*(Mine.)*
+Time my own work on one file before guessing the hours. *(Drafted and picked by Claude, confirmed by Muhammad on 26 December 2026. Not my own words.)*
 
 ## Practice questions
 
