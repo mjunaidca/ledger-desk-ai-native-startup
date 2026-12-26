@@ -1,6 +1,6 @@
 # The sandbox renews itself: with the clock moved, on staging
 
-*Written by Claude, 26 December 2026. **State: prepared and tried on a local database. Not run on staging yet.***
+*Written by Claude, 26 December 2026. **State: prepared on staging at 09:23 UTC. The scheduled run that must renew it, at 12:00 UTC, has not been reported yet.***
 
 "Done when" says "every night". A night is not waited for here: the founder decided on 26 December 2026 to close the step with the time adjusted.
 
@@ -28,7 +28,7 @@ A test does the same with the product's own run (`venture/product/test/native/sa
 
 | What | Result |
 | --- | --- |
-| Before the run: sandbox, visitor, time | Not done yet |
+| Before the run: sandbox, visitor, time | 26 December, 09:23:53 UTC: `sandbox-2026-12-25` made by the script, with a made-at time 21 hours back. 09:23:58 UTC: `visitor-2026-12-25-1` came in as a viewer (answer 200) |
 | The scheduled run's log line, `sandbox_reset` | Not done yet |
 | After the run: new sandbox, balances checked, old visit | Not done yet |
 | **A real night:** the sandbox of the next day, after 8 AM in Karachi, with nothing moved | Not seen yet |

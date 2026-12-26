@@ -22,16 +22,17 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | Customer documentation | [Eight pages](../venture/docs/product/README.md), drafted, each claim checked by Claude against the code or an earlier record |
 | Support playbook | [Drafted](../venture/docs/enterprise/support-playbook.md). I agreed the hours: weekdays, 7 to 11 PM in Karachi. Answer times are still proposals. No second person yet |
 | Service levels backed by step 35 | [Drafted](../venture/docs/enterprise/service-levels.md). Three can be offered. Uptime and "99.5% of closes on time" can't be backed, and it says so |
-| Single sign-on per company | Built with Better Auth's plugin, OpenID Connect and SAML. **Not deployed. Not tried with a real identity provider** |
-| The owner may switch passwords off | Built on 26 December, after I agreed it. Owners keep their password, so a broken provider locks no firm out. **Not deployed** |
-| Sandbox, reset nightly, and a demo | Built, off by default. [Demo script](../venture/docs/enterprise/demo.md) written. **Not deployed, and shown to nobody** |
+| Single sign-on per company | Built with Better Auth's plugin, OpenID Connect and SAML. On staging since 26 December, not on production. **Not tried with a real identity provider** |
+| The owner may switch passwords off | Built on 26 December, after I agreed it. Owners keep their password, so a broken provider locks no firm out. On staging since 26 December, where nobody could try it: it needs a real provider first |
+| Sandbox, reset nightly, and a demo | Built, off by default. [Demo script](../venture/docs/enterprise/demo.md) written. On staging since 26 December. **Shown to nobody** |
 | Tenant isolation | A provider can only sign people in to its own firm, and a sandbox visitor reaches no other firm: [sign-on tests](../venture/product/test/native/sso.node.ts), [sandbox tests](../venture/product/test/native/sandbox.node.ts), and the [every-table test](../venture/product/test/cross-tenant/every-table.node.ts) |
 | Mock procurement call | Not done yet: it needs me |
 | Second review (Codex) | Done, on the version before the fixes: 5/10. See below |
 | Security review of the sign-in code (a separate Claude, not Codex) | Done, on the version before the fixes: not safe to release. See below |
-| On the main branch, on staging, tagged | Not done yet |
-| The status board under 3 seconds for three clients | **Not met:** 5.8 and 5.4 seconds on staging ([measurements](evidence/status-board-staging.md)). A faster board is in this release and has not been measured on staging yet |
-| The sandbox renewing itself every night on staging | **Not shown yet.** First with the clock moved, then by a real night: [the test and its state](evidence/sandbox-renewal-staging.md) |
+| On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md) |
+| On the main branch, on production, tagged | Not done yet |
+| The status board under 3 seconds for three clients | **Met on staging:** 1.8, 1.6 and 1.8 seconds, three runs on 26 December; 6.1 just before ([measurements](evidence/status-board-staging.md)) |
+| The sandbox renewing itself every night on staging | **Under way.** A sandbox with yesterday's date is on staging and a visitor is in it; the run at 12:00 UTC has to renew it. Then a real night: [the test and its state](evidence/sandbox-renewal-staging.md) |
 
 **Tests, on Claude's cloud machine with a local database only:** [results](evidence/tests.txt). **Guards broken on purpose:** [each one](evidence/guards-broken.txt).
 
@@ -39,7 +40,7 @@ The options, as they were shown without a recommendation, are in [options-for-th
 
 ## Two reviews, and what was done about them
 
-Both read this step on 24 December 2026, before the fixes below. Nothing they found was ever live: sign-on and the sandbox are not deployed. Claude made one round of fixes the same day. Codex read it again on 25 December; that is the last part of this section.
+Both read this step on 24 December 2026, before the fixes below. Nothing they found was ever live: sign-on and the sandbox were not deployed then. Claude made one round of fixes the same day. Codex read it again on 25 December; that is the last part of this section.
 
 **Codex** graded the step **5 out of 10**. **A separate Claude**, given the sign-in code and not the earlier answers, reviewed only its security and said it must not be released as it was. A review by Claude of Claude's work isn't independent in the way Codex's is.
 
@@ -105,9 +106,9 @@ Sandbox visitors can look and ask, not prepare a month. That keeps strangers fro
 The order: the design release first, then this step on staging, then production only with my own yes.
 
 1. Run the new database parts before the new code, in this order: `src/auth/sso-schema.generated.sql`, `src/auth/sso.sql`, `src/sandbox/schema.sql`.
-2. Deploy to staging. Try sign-on with one real identity provider's free plan.
+2. Deploy to staging: done on 26 December. Still open: try sign-on with one real identity provider's free plan.
 3. On staging, turn the sandbox on with yesterday's date, and let the next scheduled run renew it ([the steps](evidence/sandbox-renewal-staging.md)). Look again after a real night. On production it stays off until I say yes.
-4. Measure the status board for three clients on staging. **5.8 and 5.4 seconds on 26 December 2026** with the design release ([the measurements](evidence/status-board-staging.md)). Until it is under 3, this step is not done.
+4. Measure the status board for three clients on staging: done on 26 December, **1.6 to 1.8 seconds** ([the measurements](evidence/status-board-staging.md)).
 
 ## What this step cost
 
@@ -116,7 +117,7 @@ The order: the design release first, then this step on staging, then production 
 | What | Cost | Source |
 | --- | --- | --- |
 | Calls to AI models by the product | $0.00 | None was made: every test uses recorded answers ([tests](evidence/tests.txt)) |
-| Hosting and database | $0.00 so far | Nothing of this step is deployed; the tests ran on a throwaway local database |
+| Hosting and database | No cost of its own recorded | It runs on staging, inside the plans already paid for; the tests ran on a throwaway local database |
 | Building with Claude, and Codex's two readings | Not recorded | Done inside my subscriptions |
 | Later, if used: a firm's identity provider | Not known | A free plan is to be tried on staging |
 
@@ -126,17 +127,17 @@ Score: **6 of 10**, 26 December 2026. All four misses (questions 3, 4, 8 and 10)
 
 ## Grades
 
-*(Claude's grade of the work before staging, 26 December 2026, against the rubric in `SUBMITTING.md`. A grade by the one who built it.)*
+*(Claude's grade after the first day on staging, 26 December 2026, before the sandbox's renewal, against the rubric in `SUBMITTING.md`. A grade by the one who built it.)*
 
 | Part | Of | Grade | Why |
 | --- | --- | --- | --- |
 | Real evidence | 2 | 0.75 | Public rules and one public buyer's requirements. No talk with a larger prospect, and no mock procurement call yet |
-| Builds what the step asks | 2 | 1.5 | All built. Nothing of it runs on staging yet |
-| Tested and measured | 2 | 1.25 | Full tests, each guard broken on purpose. No real identity provider; the board not measured with the faster code |
+| Builds what the step asks | 2 | 1.75 | All built and on staging, not on production |
+| Tested and measured | 2 | 1.5 | Full tests, each guard broken on purpose, the board measured on staging. No real identity provider |
 | Honest reasoning | 1 | 1 | The main decision, the argument against it and the final pick are logged; what can't be promised is named |
 | Safety, isolation, privacy, spend | 2 | 1.5 | Codex hasn't read the fixes since its second reading, nor the passwords switch |
 | Notes in my own words | 1 | 0.25 | My lines below are empty |
-| **Total** | 10 | **6.25** | Below the pass mark of 7 until staging, the call and my own lines are done |
+| **Total** | 10 | **6.75** | Below the pass mark of 7 until the call and my own lines are done |
 
 Codex: 5 of 10, twice, each time before the fixes that followed.
 

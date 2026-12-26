@@ -31,6 +31,7 @@ Connector eval and release gate tests: 28 passed.
 On main after the design was merged (bf35f210), the same day: the code that is deployed is the same, byte for byte (build stamp 8e43d8c773f02bded243d662dd737d44).
 New: a staging script that gives the sandbox yesterday's date, with 2 tests. On that version: product 3,266 of 3,266; database 1,275 passed, 1 skipped, of 1,276. Typecheck and architecture check: clean.
 
-Not run: anything on Cloudflare itself, a real identity provider, the paid model tests.
+On staging, the same day: staging-26-dec.md.
+Not run: a real identity provider, the paid model tests.
 
 Assumed by Claude: None

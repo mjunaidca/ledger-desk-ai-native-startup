@@ -8,6 +8,8 @@ import { addPasskey, BASE, closeBrowser, FIRM_NAME, PEOPLE, person, signInOrUp }
 
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const fail = (why) => { throw new Error(why); };
+/** Since the design of 26 December 2026 the home page shows the clients; people and invitations are one page further. */
+const SETTINGS = `${BASE}/?view=settings`;
 
 try {
   const owner = await person(PEOPLE.owner);
@@ -25,6 +27,8 @@ try {
     await owner.page.goto(`${BASE}/`);
     await owner.page.getByPlaceholder("Firm name (made up while we test)").fill(FIRM_NAME);
     await owner.page.getByRole("button", { name: "Create firm (you become its owner)" }).click();
+    // The page reloads as the new firm's daily view, and only then is the firm there.
+    if (await owner.sees("Settings and account", 20000)) await owner.page.goto(SETTINGS);
     if (!(await owner.sees("Invite someone to this firm", 20000))) fail(`The firm was not made. Is ${PEOPLE.owner} in staging's FIRM_OWNERS? The page says: ${(await owner.page.locator("main").innerText()).slice(0, 300)}`);
     firm = JSON.parse((await owner.api("/api/auth/organization/list")).body).find((f) => f.name === FIRM_NAME) ?? fail("The firm is not listed after making it.");
     log("firm: made");
@@ -40,7 +44,7 @@ try {
     const pending = JSON.parse((await owner.api(`/api/auth/organization/list-invitations?organizationId=${firm.id}`)).body);
     let id = Array.isArray(pending) ? pending.find((i) => i.email === email && i.status === "pending" && i.role === role)?.id : undefined;
     if (!id) {
-      await owner.page.goto(`${BASE}/`);
+      await owner.page.goto(SETTINGS);
       await owner.page.getByLabel("Invite someone to this firm").fill(email);
       await owner.page.getByRole("radio", { name: role, exact: true }).click();
       await owner.page.getByRole("button", { name: `Invite as ${role} (touch your passkey)` }).click();
@@ -52,7 +56,7 @@ try {
     log(`${role}:`, await signInOrUp(them, { invitation: id }));
     if (!new URL(them.page.url()).pathname.startsWith("/accept-invitation")) await them.page.goto(`${BASE}/accept-invitation?id=${encodeURIComponent(id)}`);
     await them.page.getByRole("button", { name: "Accept invitation" }).click();
-    await them.page.waitForURL((u) => u.pathname === "/", { timeout: 20000 }).catch(() => fail(`The ${role} could not accept.`));
+    await them.page.waitForURL((u) => u.pathname === (role === "reviewer" ? "/start" : "/"), { timeout: 20000 }).catch(() => fail(`The ${role} could not accept.`));
     log(`${role}: joined`);
     await them.close();
   }
@@ -62,7 +66,7 @@ try {
   log("reviewer passkey:", await addPasskey(reviewer));
   await reviewer.close();
 
-  await owner.page.goto(`${BASE}/`);
+  await owner.page.goto(SETTINGS);
   await owner.page.getByText("Your reviewers").waitFor({ timeout: 20000 });
   // The list loads after the heading: wait for either the button or the word "confirmed".
   await owner.page.getByText(/: (not )?confirmed/).first().waitFor({ timeout: 20000 }).catch(() => fail("The owner's page lists no reviewer."));
