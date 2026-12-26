@@ -88,9 +88,11 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 
 **My final decision, and why:** "E) Park the company until Part II is done." "We will be better positioned to reach firms after the next bootcamp, as it's all connected."
 
-*(26 December 2026. The first sentence is option E, worded by Claude and picked by the founder after the argument. The day the search for customers starts again isn't named yet. How the company is kept while it is parked is [Claude's proposal](operations/parked.md).)*
+*(26 December 2026. The first sentence is option E, worded by Claude and picked by the founder after the argument. How the company is kept while it is parked was proposed by Claude and agreed by the founder the same day ([parked](operations/parked.md)).)*
 
-**What would change my mind, with a date:**
+**What would change my mind, with a date:** "My guess is 10 days, so Jan 10th is right."
+
+*(26 December 2026, spelling fixed only: the founder's date for Part II to be done. If it isn't done by 10 January 2027, the founder looks at this gate again that day. That second part is from Claude's question, and Claude reads "rest looks ok" as a yes to it.)*
 
 *Two dates already bind this: "going back if nothing works till 30th Jan" (the founder's words, 24 December; "works" means one real firm starts a month, [launch gate](launch-gate.md)), and 31 January, when the [PMF targets](pmf-verdict.md) end.*
 

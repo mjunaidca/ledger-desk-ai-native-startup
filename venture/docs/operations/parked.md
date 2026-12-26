@@ -1,6 +1,6 @@
 # While the company is parked
 
-*Step 51, 26 December 2026. The decision to park is the founder's ([scale gate](../scale-gate.md#the-decision)). **Everything below is Claude's proposal of how, and the founder has not confirmed it.***
+*Step 51, 26 December 2026. The decision to park is the founder's ([scale gate](../scale-gate.md#the-decision)). How it is done was proposed by Claude, and the founder agreed the same day: "rest looks ok" (spelling fixed only).*
 
 **Parked means that nobody looks for customers. It doesn't mean switched off.** Nothing live is deleted, moved to a smaller plan or taken down.
 
@@ -35,12 +35,14 @@
 
 ## What starts it again
 
-- **Part II is done.** That is the founder's condition. No date is set yet.
-- *Proposed:* on that day the founder asks the first firm within a week, starting with people already met, and asks each what waiting for a client's papers costs them.
-- *Proposed:* if Part II isn't done by a date the founder names, the founder decides again and doesn't let the park go on by itself.
+- **Part II is done, by 10 January 2027.** Both are the founder's: "My guess is 10 days, so Jan 10th is right."
+- Within a week after that, the founder asks the first firm, starting with people already met, and asks each what waiting for a client's papers costs them.
+- If Part II isn't done by 10 January, the founder looks at the gate again that day. The park doesn't go on by itself.
+- **To settle:** the week away starts on 11 January, so the first firm can't be asked before 18 January without breaking it.
 
 ## Assumed by Claude
 
 - "Done" means that Part II's last step is tagged.
 - "Next bootcamp" is the academy's Part II, Build Serverless Ambient AI Workers.
+- "Rest looks ok" covers everything on this page except the $7, which the founder asked about.
 - The Monday check goes on costing what its last run cost.

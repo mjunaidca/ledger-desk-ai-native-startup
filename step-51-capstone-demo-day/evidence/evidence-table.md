@@ -6,7 +6,7 @@
 
 | The step asks for | State | Evidence | What is missing, and who does it |
 | --- | --- | --- | --- |
-| `scale-gate.md`, three parts, with a second AI's review | Drafted | [scale-gate](../../venture/docs/scale-gate.md) | Decided: park until Part II is done. The restart date (founder). Codex reviewed the page before the fixes |
+| `scale-gate.md`, three parts, with a second AI's review | Drafted | [scale-gate](../../venture/docs/scale-gate.md) | Decided: park until Part II is done, by 10 January. Codex reviewed the page before the fixes |
 | `evidence-trail.md`, step 9 to now | Drafted | [evidence-trail](../../venture/docs/evidence-trail.md) | One cell in the last row (founder) |
 | `three-questions.md` | Drafted | [three-questions](../../venture/docs/three-questions.md) | The founder reads and corrects it |
 | `universal-ai-application.md`, five tests | Drafted | [five tests](../../venture/docs/universal-ai-application.md) | The founder reads and corrects it. One made-up month recorded from start to signature in Claude, and one in ChatGPT |

@@ -19,6 +19,7 @@ Ninety days from 26 December 2026 end on 26 March 2027.
 | 27 December | Look again at the speed of the slow screens. The fix is due before a firm with more than eight clients starts, not on this day | [decision log](decision-log.md), 24 December; [plan](../../step-51-capstone-demo-day/status-board-speed-plan.md) |
 | 28 December | Production's first weekly brief is due | [deploy page](../product/docs/deploy.md) |
 | 31 December | The test about proving balances ends. Its log has no rows | [test log](../evidence/tie-out-test-log.md) |
+| 10 January | Part II is done and the company starts again, or the founder looks at the gate again | [scale gate](scale-gate.md#the-decision) |
 | 11 to 15 January | The week away. Its log is due by 18 January | [week away](operations/week-away.md) |
 | 30 January | Back to Launch if no real firm has started a month | [launch gate](launch-gate.md) |
 | 31 January | The PMF targets end. 0 signed months sends the company back to step 26 or 15 | [PMF verdict](pmf-verdict.md) |

@@ -99,7 +99,7 @@ const elsewhere = [
 ];
 // Phrases a person has read whose numbers are dates, step numbers, counts of parts, or the founder's own.
 const known = {
-  [gate]: ["**Ledger Desk has 0 customers and has earned $0.**", "0 of 20 real hard cases, 0 integrations used", "3 of 15 on the five moats", "is planned for 11 to", "**0 customers use any of them.**", "4.5 out of 10 for the step and 8.5 out of 20 for the capstone"],
+  [gate]: ["My guess is 10 days, so Jan 10th is right.", "**Ledger Desk has 0 customers and has earned $0.**", "0 of 20 real hard cases, 0 integrations used", "3 of 15 on the five moats", "is planned for 11 to", "**0 customers use any of them.**", "4.5 out of 10 for the step and 8.5 out of 20 for the capstone"],
   [traction]: ["accounting firms | **0** |", "trades owners | **0** (no longer", "started a month | **0** |", "letters of intent | **0** |", "| Revenue | **$0** |", "without its founder | **0**;", "five days are planned for 11 to", "([synthesis 1", "[synthesis 2", "Of the 5 written up on", "8 of the 10 count toward", "| Prototype sessions | 5 |", '"Signed pilots: 0"'],
 };
 
