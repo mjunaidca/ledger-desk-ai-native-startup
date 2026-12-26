@@ -13,12 +13,20 @@ export const PASSKEY_PROOF = "x-passkey-proof";
 export const reviewMyselfPurpose = (firmId: string) => `review-myself:${firmId}`;
 /** What a touch is for. One given for passkeys does not change people, nor the other way round. */
 const ACTS = { passkeys: "change-passkeys", people: "change-people" } as const;
-const GUARDED = new Map<string, keyof typeof ACTS>([
+/** Step 47: a touch for a firm's own sign-in is for that firm and that one change, so none given for another counts. */
+const firmSignInPurpose = (what: string, firmId: string) => `firm-sign-in:${what}:${firmId}`;
+const GUARDED = new Map<string, keyof typeof ACTS | "firm-sign-in">([
   ["/passkey/verify-registration", "passkeys"],
   ["/passkey/delete-passkey", "passkeys"],
   ["/organization/invite-member", "people"],
   ["/organization/update-member-role", "people"],
   ["/organization/remove-member", "people"],
+  // Step 47: whoever sets the firm's identity provider decides who can sign in as its people.
+  ["/sso/register", "firm-sign-in"],
+  ["/sso/verify-domain", "firm-sign-in"],
+  ["/sso/delete-provider", "firm-sign-in"],
+  ["/sso/passwords-off", "firm-sign-in"],
+  ["/sso/passwords-on", "firm-sign-in"],
 ]);
 
 /** Step 33: who pressed to change a role or remove a person, kept before sign-in does it (src/controls/schema.sql, activity_asked). */
@@ -42,6 +50,8 @@ export function proofOf(header: string | null | undefined): unknown {
 }
 const Begin = z.union([
   z.object({ for: z.enum(["passkeys", "people"]) }),
+  // The firm is the one the page shows; it must still be the one the person is working in.
+  z.object({ for: z.literal("firm-sign-in"), what: z.enum(["register", "verify-domain", "delete-provider", "passwords-off", "passwords-on"]), firmId: z.string().min(1).max(100) }),
   z.object({ for: z.literal("confirm-reviewer"), memberId: z.string().min(1).max(100) }),
   // Step 24 (founder's decision, 18 December 2026): "I also review and sign", for the firm the person is working in.
   z.object({ for: z.literal("review-myself") }),
@@ -53,7 +63,8 @@ export function passkeyGuard(baseURL: string, asked?: Asked) {
     endpoints: {
       beginPasskeyChange: createAuthEndpoint("/passkey-guard/begin", { method: "POST", body: Begin, use: [sessionMiddleware] }, async (ctx) => {
         const firm = (ctx.context.session.session as { activeOrganizationId?: string | null }).activeOrganizationId ?? "";
-        const purpose = ctx.body.for === "confirm-reviewer" ? `confirm-reviewer:${ctx.body.memberId}` : ctx.body.for === "review-myself" ? reviewMyselfPurpose(firm) : ACTS[ctx.body.for];
+        const purpose = ctx.body.for === "confirm-reviewer" ? `confirm-reviewer:${ctx.body.memberId}` : ctx.body.for === "review-myself" ? reviewMyselfPurpose(firm) : ctx.body.for === "firm-sign-in" ? firmSignInPurpose(ctx.body.what, ctx.body.firmId) : ACTS[ctx.body.for];
+        if (ctx.body.for === "firm-sign-in" && ctx.body.firmId !== firm) throw new APIError("CONFLICT", { code: "FIRM_CHANGED", message: "The firm on the screen is not the firm you are working in now. Nothing was changed. Open the page again." });
         const began = await stepUpOf(ctx.context, baseURL).stepUp.begin(ctx.context.session.user.id, purpose);
         if (!began.ok) throw new APIError("CONFLICT", { code: "NO_PASSKEY", message: "You have no passkey yet. Add your first one on the passkeys page." });
         return ctx.json(began.options);
@@ -72,8 +83,9 @@ export function passkeyGuard(baseURL: string, asked?: Asked) {
             const { passkeys, stepUp } = stepUpOf(ctx.context, baseURL);
             // The first passkey has none before it to touch; the plugin still asks for a session less than a day old.
             if (act === "passkeys" && (await passkeys.forUser(session.user.id)).length === 0) return;
+            const purpose = act === "firm-sign-in" ? firmSignInPurpose((ctx.path ?? "").slice("/sso/".length), (session.session as { activeOrganizationId?: string | null }).activeOrganizationId ?? "") : ACTS[act];
             const proof = proofOf(ctx.headers?.get(PASSKEY_PROOF));
-            if (!proof || !(await stepUp.finish(session.user.id, ACTS[act], proof)).ok) {
+            if (!proof || !(await stepUp.finish(session.user.id, purpose, proof)).ok) {
               throw new APIError("FORBIDDEN", { code: "PASSKEY_TOUCH_NEEDED", message: "Touch a passkey you already have first. Nothing was changed." });
             }
             // If this cannot be kept it throws, and the change does not happen.

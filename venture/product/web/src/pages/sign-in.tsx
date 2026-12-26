@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { auth, nextPath } from "@/lib/auth-client";
+import { refusalFor } from "../../../src/auth/sso-refusals";
 import { isConnecting, requestAgain } from "@/lib/connect";
 
 /** The invitation a person was on their way to accept, if any: an account needs one (step 24, F-17). */
@@ -15,7 +16,9 @@ export function SignIn() {
   // "Create an account" on the public pages opens this page on the right form.
   const [mode, setMode] = useState<"in" | "up">(() => (new URLSearchParams(location.search).has("new") ? "up" : "in"));
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  // A firm's own sign-in that said no sends the person back here with a code; the words are ours (step 47).
+  const [error, setError] = useState<string | null>(() => { const q = new URLSearchParams(location.search); return q.has("error") ? refusalFor(q.get("error")) : null; });
+  const [email, setEmail] = useState("");
   // A new account with nowhere else to go starts at the setup page; an invitation or a link keeps its own way.
   const done = () => location.assign(isConnecting(location.search) ? requestAgain(location.search) : mode === "up" && nextPath() === "/" ? "/start" : nextPath());
 
@@ -41,6 +44,28 @@ export function SignIn() {
     done();
   }
 
+  /** Step 47: off to the person's own firm, found by their email's domain. */
+  async function withFirm() {
+    if (!email.trim()) return setError("Type your work email first.");
+    setBusy(true);
+    setError(null);
+    const back = isConnecting(location.search) ? requestAgain(location.search) : nextPath();
+    const res = await fetch("/api/auth/sign-in/sso", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email.trim(), callbackURL: back }) }).catch(() => null);
+    const out = ((await res?.json().catch(() => null)) ?? {}) as { url?: string; message?: string };
+    if (res?.ok && out.url) return location.assign(out.url);
+    setBusy(false);
+    setError(out.message ?? "Your firm's sign-in could not be reached. Try again.");
+  }
+  /** Step 47: the made-up firm anyone may look round. */
+  async function visit() {
+    setBusy(true);
+    setError(null);
+    const res = await fetch("/api/auth/sandbox/enter", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: "{}" }).catch(() => null);
+    if (res?.ok) return done();
+    setBusy(false);
+    setError(((await res?.json().catch(() => null)) as { message?: string } | null)?.message ?? "The sandbox could not be opened. Try again.");
+  }
+
   return (
     <Shell title={mode === "in" ? "Sign in" : "Create your account"} description={mode === "in" ? "For accounting firms, their staff and the client owners they invite." : invitation() ? "Use the email your invitation was sent to." : "If your firm invited you, open its invitation link first. Without one, you can open a firm and try the made-up client while sign-up is open."}>
       {mode === "in" ? (
@@ -60,7 +85,7 @@ export function SignIn() {
         ) : null}
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" autoComplete={mode === "in" ? "username webauthn" : "email"} required />
+          <Input id="email" name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete={mode === "in" ? "username webauthn" : "email"} required />
         </div>
         <div className="space-y-2">
           <Label htmlFor="password">Password</Label>
@@ -73,6 +98,8 @@ export function SignIn() {
           {mode === "in" ? "Sign in" : "Create account"}
         </Button>
       </form>
+      {mode === "in" ? <Button variant="outline" className="w-full" disabled={busy} onClick={() => void withFirm()}>Sign in with your firm</Button> : null}
+      {mode === "in" && new URLSearchParams(location.search).has("sandbox") ? <Button variant="ghost" className="w-full" disabled={busy} onClick={() => void visit()}>Look round the sandbox (made-up books, no account)</Button> : null}
       <Button variant="link" className="w-full" onClick={() => { setMode(mode === "in" ? "up" : "in"); setError(null); }}>
         {mode === "in" ? "New here? Create an account" : "Have an account? Sign in"}
       </Button>

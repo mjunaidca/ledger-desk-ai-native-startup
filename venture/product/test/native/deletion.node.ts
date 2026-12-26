@@ -185,6 +185,8 @@ describe("the guards still hold for everyone else", () => {
     expect(await asEraser(B, "WITH d AS (DELETE FROM door_approvals WHERE firm_id = $1 RETURNING 1) SELECT CASE WHEN count(*) > 0 THEN 1/(count(*) - count(*)) END FROM d")).toBe("done");
     expect(await asEraser(B, `DELETE FROM "organization" WHERE id = $1`)).toMatch(/permission denied/);
     expect(await asEraser(B, "SELECT deletion_sign_in('auth:organization') WHERE $1::text IS NOT NULL")).toMatch(/NO_OPEN_RUN/);
+    // Single sign-on's provider is deleted by step 47's own part of the function, which has a check of its own.
+    expect(await asEraser(B, "SELECT deletion_sign_in('auth:ssoProvider') WHERE $1::text IS NOT NULL")).toMatch(/NO_OPEN_RUN/);
     const run = await startRun(db, { firmId: A, stage: "content", askedBy: "founder", exportGivenAt: "2026-12-22T10:00:00Z" });
     expect(await asEraser(A, "TRUNCATE case_records")).not.toBe("done");
     // The second wall, under the table policies: with runs open for both firms, erasing A opens no guard of B's.

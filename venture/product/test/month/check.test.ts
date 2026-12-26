@@ -228,8 +228,8 @@ describe("the schedule of the check", () => {
     const run = app.scheduled(createScheduledController({ scheduledTime: NOW, cron: CHECK_CRON }), bindings, createExecutionContext());
     // The check, the deletion, the access lists, the brief and step 43's learning each reached the broken binding; the bills are off.
     await expect(run).rejects.toThrow(/5 scheduled jobs failed/);
-    // Step 43: the learning runs once a day only. At every other time just the month's start and the deletion do.
+    // Step 43: the learning runs once a day only. At every other time the month's start, the deletion and step 47's sandbox do.
     const other = app.scheduled(createScheduledController({ scheduledTime: NOW, cron: "0 12,18 * * *" }), bindings, createExecutionContext());
-    await expect(other).rejects.toThrow(/2 scheduled jobs failed/);
+    await expect(other).rejects.toThrow(/3 scheduled jobs failed/);
   });
 });

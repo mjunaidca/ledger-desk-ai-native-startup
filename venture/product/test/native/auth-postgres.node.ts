@@ -29,6 +29,7 @@ const path = (p: string) => decodeURIComponent(new URL(p, import.meta.url).pathn
 const CONNECTOR = path("../../src/auth/connector-schema.generated.sql");
 const CONNECTOR_WALLS = readFileSync(path("../../src/auth/connector.sql"), "utf8");
 const LIMITS = path("../../src/auth/step24-schema.generated.sql");
+const SSO = path("../../src/auth/sso-schema.generated.sql");
 const LIMITS_WALLS = readFileSync(path("../../src/auth/step24.sql"), "utf8");
 const GENERATED = decodeURIComponent(new URL("../../src/auth/schema.generated.sql", import.meta.url).pathname);
 
@@ -36,11 +37,12 @@ const GENERATED = decodeURIComponent(new URL("../../src/auth/schema.generated.sq
 async function withSignIn() {
   const db = await freshLedger();
   const owner = db.ownerPool;
-  // Step 20's and 21's tables as staging has them, then what Better Auth's own migration plan says is still missing.
+  // Steps 20's, 21's and 24's tables as staging has them, then what Better Auth's own migration plan says is still missing.
   await owner.query(readFileSync(GENERATED, "utf8"));
   await owner.query(AUTH_SQL);
   await owner.query(readFileSync(CONNECTOR, "utf8"));
   await owner.query(CONNECTOR_WALLS);
+  await owner.query(readFileSync(LIMITS, "utf8"));
   const plan = await getMigrations(createAuth({ database: owner, secret: SECRET, baseURL: BASE }).options);
   const sql = await plan.compileMigrations();
   await owner.query(sql);
@@ -91,10 +93,10 @@ await import("../mcp/sign-in.test");
 describe("sign-in's tables in Postgres", () => {
   it("the committed files are what Better Auth itself makes, and nothing is missing after them", async () => {
     const { sql, db } = await withSignIn();
-    const made = `-- Made by Better Auth's own migration plan (better-auth, mcp and cimd 1.7.30) over step 20's and 21's tables. Never edit by hand: test/native/auth-postgres.node.ts checks it.\n${sql}`.trim() + "\n";
+    const made = `-- Made by Better Auth's own migration plan (better-auth and sso 1.7.30) over step 20's, 21's and 24's tables. Never edit by hand: test/native/auth-postgres.node.ts checks it.\n${sql}`.trim() + "\n";
     // After a Better Auth upgrade: WRITE_AUTH_SCHEMA=1 npm run test:ledger rewrites the file, and the diff shows what changed.
-    if (process.env.WRITE_AUTH_SCHEMA === "1") writeFileSync(LIMITS, made);
-    const committed = (() => { try { return readFileSync(LIMITS, "utf8"); } catch { return ""; } })();
+    if (process.env.WRITE_AUTH_SCHEMA === "1") writeFileSync(SSO, made);
+    const committed = (() => { try { return readFileSync(SSO, "utf8"); } catch { return ""; } })();
     expect(committed).toBe(made);
     const left = await getMigrations(createAuth({ database: db.ownerPool, secret: SECRET, baseURL: BASE }).options);
     expect([left.toBeCreated, left.toBeAdded]).toEqual([[], []]);

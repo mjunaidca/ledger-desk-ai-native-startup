@@ -1,0 +1,36 @@
+Step 47: test results. Claude's cloud machine, Node 24, a throwaway local PostgreSQL 17. 24 December 2026.
+Code: main at d645ba7 plus this step's patch. Nothing was run against staging, production or Neon.
+
+Product's own tests (vitest run), in two halves:        1,990 passed (1,043 + 947)
+Database tests (vitest.native.config.ts), in two halves:  904. In the first run 902 passed and 2 failed:
+  the every-table test wanted a reason for two new tables, and the screens file was older than the web pages.
+  Both were fixed and their files run again: 44 passed.
+Sandbox tests again after the last change (a 15th test was added, seen failing first): 15 passed.
+Architecture check: passed.   Typecheck: clean.   Web pages: built.
+
+After the fixes that followed the two reviews, the same day: the sign-in, dev-setup and every-table database tests, 149 passed;
+tenant, connector, feedback and public API tests, 267 passed (one failed first, and was put right); sign-in and sandbox tests, 55 passed.
+Typecheck: clean. Guards broken on purpose: 65 of 65 as they should be (guards-broken.txt).
+
+After Codex's second reading, 25 December 2026, on the version joined with steps 44 to 46:
+17 new or changed tests failed before the fixes (13 database, 4 product). After them:
+product's own tests, 2,591 run: 2,590 passed and 1 failed (a person who may not see a client must learn nothing about it). Fixed; its file, the dashboard tests and the schedule tests then passed: 143.
+Database tests, 1,077 run: 1,075 passed, 1 skipped and 1 failed, and 3 files could not start, because the web pages' packages and the screens file were not built on that machine.
+Built, those four files and the sandbox tests passed: 108. Typecheck and architecture check: clean.
+The full suites were not run again after that one repair. The thread that joins the steps runs them on the joined version.
+
+The version that is handed over, 26 December 2026: main 1a615913, the design release 04dec47d, the faster status board, and this step on top.
+The passwords switch: 6 tests failed before the code, and pass with it.
+Product's own tests, 3,266 run: all passed. Database tests, 1,274 run: 1,273 passed, 1 skipped. Typecheck: clean.
+Architecture check: passed, with its 1 known exception. Guards broken on purpose: 81 of 81 noticed (guards-broken.txt).
+Just before the faster board and one changed date on the privacy page were added, and not run again:
+database parts: a database with every part main has took this step's three in order; a second run added nothing, and the sandbox was off.
+Page checks in a real browser: setup 37, home table 47, home panel 18, step 24's pages 25, company API 11, skills 8, lessons 16, and the month and dashboard screens: all passed.
+Connector eval and release gate tests: 28 passed.
+
+On main after the design was merged (bf35f210), the same day: the code that is deployed is the same, byte for byte (build stamp 8e43d8c773f02bded243d662dd737d44).
+New: a staging script that gives the sandbox yesterday's date, with 2 tests. On that version: product 3,266 of 3,266; database 1,275 passed, 1 skipped, of 1,276. Typecheck and architecture check: clean.
+
+Not run: anything on Cloudflare itself, a real identity provider, the paid model tests.
+
+Assumed by Claude: None

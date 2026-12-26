@@ -16,6 +16,7 @@ import { SCREENS } from "./screens.generated";
 import { z } from "zod";
 import { type Action, aRoleWords, may, roleWords, yourRole } from "../auth/roles";
 import type { Meter } from "../db/records-connection";
+import { isVisitor, visitorMay } from "../sandbox/enter";
 import type { DoorStore } from "../dsor/store";
 import type { Caller, Door } from "../dsor/types";
 import { type EntryLink, monthJobId, type UsageIn } from "../usage/usage";
@@ -155,9 +156,11 @@ type Shown = z.infer<typeof Output>;
 
 const hex = async (text: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
+/** The role table, and for a sandbox visitor the shorter list of what costs nothing and keeps nothing (step 47). */
+const allows = (c: Connection, tool: Parameters<typeof may>[1]) => may(c.person.roles, tool) && visitorMay(c.person.userId, tool);
 /** Their role for this client, read in one look on this call, and the role this connection was opened with: both must allow it. */
 async function mayNow(c: Connection, action: Action, clientId: string): Promise<boolean> {
-  return may(c.person.roles, action) && may((await c.store.memberFor(c.person.firmId, c.person.userId, clientId))?.roles, action);
+  return allows(c, action) && may((await c.store.memberFor(c.person.firmId, c.person.userId, clientId))?.roles, action);
 }
 
 /** Runs one shared tool for the person, as the client's own AI preparer, exactly as our chat does. */
@@ -207,7 +210,8 @@ async function run(own: Connection, def: ToolDef, args: Record<string, unknown>,
     ...(c.search ? { search: (f: string, cl: string, q: string, by: string) => c.search!(f, cl, q, { correlationId: job.correlationId, jobKind: "mcp_call" }, by) } : {}),
     viaApp: true,
     ...(c.clean ? { clean: c.clean } : {}),
-    ...(c.suggest ? { suggest: c.suggest } : {}),
+    // Looking a lesson up gives the month its release, which is a row kept: a visitor to the sandbox only looks (step 47).
+    ...(c.suggest && !isVisitor(c.person.userId) ? { suggest: c.suggest } : {}),
     // The same call sent twice is one call: an AI app may send it again when an answer is lost.
     attempt: { id: `mcp-${await hex(JSON.stringify([c.person.userId, def.name, args]))}`, resumed: false },
   }, args);
@@ -453,7 +457,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
         `The person is ${aRoleWords(c.person.roles)}. ${mine.length ? `Their clients, by ID: ${mine.join(", ")}.` : "They have no client assigned yet."}`,
         "Every figure about a client comes from a tool. Never add, convert or guess one. When a tool says it does not know, say so. A question that is not about a client's books, a plain sum included, needs no tool: just answer it.",
         "A month runs for minutes or days. start_month gives a handle at once; get_job_status with that handle says how it stands.",
-        guideFor((tool) => may(c.person.roles, tool as never)),
+        guideFor((tool) => allows(c, tool as never)),
       ].join("\n"),
       // Step 23: the Tasks and Events extensions, for the apps that say they know them.
       capabilities: { extensions: { [TASKS]: {}, [EVENTS]: {} } } as never,
@@ -463,7 +467,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
   );
 
   // A person sees only the tools their role may use. The role is checked again when one is called.
-  for (const def of PERSON_TOOLS.filter((t) => may(c.person.roles, t.name))) {
+  for (const def of PERSON_TOOLS.filter((t) => allows(c, t.name))) {
     server.registerTool(
       def.name,
       { title: TITLES[def.name] ?? def.name, description: LISTED[def.name] ?? def.description, inputSchema: def.input as z.ZodObject, outputSchema: Output, annotations: { title: TITLES[def.name] ?? def.name, readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...(SCREEN_OF[def.name] ? { _meta: { ui: { resourceUri: SCREEN_OF[def.name] }, "ui/resourceUri": SCREEN_OF[def.name] } } : {}) },
@@ -490,7 +494,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
   }
 
   // Step 22: the firm's front page. These two name no client; the person and firm are the sign-in's.
-  for (const def of FIRM_TOOLS.filter((t) => may(c.person.roles, t.name))) {
+  for (const def of FIRM_TOOLS.filter((t) => allows(c, t.name))) {
     server.registerTool(
       def.name,
       // Step 24: the sample button names which sample; the other firm tool takes nothing.
@@ -506,7 +510,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
 
   // Step 38: a screen the AI lays out from approved parts. Each read below is the shared tool, run for one client as the
   // person, so its role, assignment and pay checks are the tool's own.
-  if (may(c.person.roles, "show_dashboard")) {
+  if (allows(c, "show_dashboard")) {
     const def = showDashboardTool;
     server.registerTool(
       def.name,
@@ -547,7 +551,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
 
   // Step 22: the month screen keeps a reviewer's marks. For the screen only: the model is not shown this tool.
   // The firm and the person come from the session; the client is checked at the door like every other call.
-  if (c.drafts && may(c.person.roles, "save_review_marks")) {
+  if (c.drafts && allows(c, "save_review_marks")) {
     const drafts = c.drafts;
     server.registerTool(
       "save_review_marks",
@@ -586,7 +590,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
   registerAppResource(server, "Dashboard", DASHBOARD_SCREEN, { description: "Approved parts, laid out for the person's question." }, async () => ({ contents: [{ uri: DASHBOARD_SCREEN, mimeType: RESOURCE_MIME_TYPE, text: SCREENS.dashboard ?? "" }] }));
 
   const read = (name: string, title: string, description: string, role: "list_accounts" | "what_needs_me", parts: ToolDef[]) => {
-    if (!may(c.person.roles, role)) return;
+    if (!allows(c, role)) return;
     server.registerResource(
       name,
       new ResourceTemplate(`ledger://clients/{clientId}/{month}/${name}`, { list: async () => ({ resources: mine.map((id) => ({ uri: `ledger://clients/${encodeURIComponent(id)}/${month}/${name}`, name: `${title}: ${id}, ${month}`, mimeType: "text/plain" })) }) }),
@@ -595,7 +599,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
         logged(c, `resource:${name}`, async (_id, job) => {
           const args = { clientId: decodeURIComponent(String(v.clientId)), month: String(v.month) };
           const out: ToolResult[] = [];
-          for (const def of parts) if (may(c.person.roles, def.name)) out.push(await run(c, def, args, job));
+          for (const def of parts) if (allows(c, def.name)) out.push(await run(c, def, args, job));
           const text = out.map((r) => r.text).join("\n\n");
           return { failed: out.some(failed), contents: [{ uri: uri.href, mimeType: "text/plain", text: `${DATA}\n\n${text}` }] };
         }).then(({ failed: _f, ...rest }) => rest),
@@ -604,7 +608,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
   read("accounts", "Chart of accounts", "One client's accounts, with each balance in the month.", "list_accounts", [listAccounts] as ToolDef[]);
   read("report", "Month's report", "Where one client's month stands, what waits for a person, and each balance that does not agree.", "what_needs_me", [whatNeedsMeTool, listBreaks] as ToolDef[]);
 
-  if (may(c.person.roles, "draft_entry")) {
+  if (allows(c, "draft_entry")) {
     server.registerPrompt(
       "prepare_month_close",
       { title: "Prepare this month's close", description: "Works through everything in one client's month that the AI can finish, and lists what only a person can.", argsSchema: z.object({ clientId: z.string().describe("The client's ID"), month: z.string().describe("The month, as YYYY-MM") }) },
@@ -614,7 +618,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
     );
   }
   // Step 23: the job's status, for every app; tasks/get gives the same answer to apps that know tasks.
-  if (c.matter && may(c.person.roles, "get_job_status")) {
+  if (c.matter && allows(c, "get_job_status")) {
     server.registerTool(
       "get_job_status",
       {
@@ -716,7 +720,8 @@ function registerEvents(server: McpServer, c: Connection, transitions: NonNullab
     }).then(({ failed: _f, ...out }) => out),
   );
 
-  if (!c.hooks || !c.fetch || !c.stands) return;
+  // Step 47: a visitor leaves no address of theirs with us, and has us call none.
+  if (!c.hooks || !c.fetch || !c.stands || isVisitor(c.person.userId)) return;
   const stands = c.stands;
   const hooks = c.hooks;
   const fetch = c.fetch;

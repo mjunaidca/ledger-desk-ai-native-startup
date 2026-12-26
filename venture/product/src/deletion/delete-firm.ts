@@ -148,7 +148,7 @@ export async function runStage(db: Db, firmId: string, stage: Stage, opts: { sto
 
   // 2. Sign-in, through the one database function that may touch it (deletion_sign_in): the fixed statements live
   // there, with the rule that a person who also belongs to another firm keeps every way in to that firm.
-  const CONTENT_SIGN_IN = ["auth:invitation", "auth:session", "auth:oauthConsent", "auth:oauthAccessToken", "auth:oauthRefreshToken", "auth:passkey", "auth:account"];
+  const CONTENT_SIGN_IN = ["auth:invitation", "auth:ssoProvider", "auth:session", "auth:oauthConsent", "auth:oauthAccessToken", "auth:oauthRefreshToken", "auth:passkey", "auth:account"];
   const signIn = stage === "content"
     ? CONTENT_SIGN_IN
     : ["auth:reviewerCheck", "auth:user", "auth:member", "auth:organization"];

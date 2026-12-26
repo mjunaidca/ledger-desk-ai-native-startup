@@ -19,7 +19,9 @@ export function screenSources() {
     // Imported by a screen too, directly or through one above (found 19 December 2026; test/native/screens.node.ts
     // now fails when a screen reaches a file under src/ that is not listed here).
     path.join(product, "src/approval/signing.ts"),
+    path.join(product, "src/auth/own-path.ts"),
     path.join(product, "src/auth/roles.ts"),
+    path.join(product, "src/auth/sso-refusals.ts"),
     path.join(product, "src/billing/types.ts"),
     path.join(product, "src/controls/types.ts"),
     path.join(product, "src/controls/words.ts"),

@@ -6,6 +6,7 @@ import type { DoorStore } from "../dsor/store";
 import type { Caller } from "../dsor/types";
 import type { LedgerAuth } from "./auth";
 import { mayConnect, NOT_LET_IN } from "./connect-rule";
+import { isVisitor, SANDBOX_SHUT } from "../sandbox/enter";
 import { rolesOf, sameRoles } from "./roles";
 
 /** The token's own name for the firm. Written when the person presses Allow. */
@@ -55,6 +56,7 @@ export async function resolveConnector(auth: LedgerAuth, request: Request, store
   const door = await store.member(firmId, userId);
   // Step 30: a firm whose deletion was asked for has its rows hidden from the app, so say so, truthfully.
   if (!door && (await store.leaving(firmId))) return refuse("This firm has left Ledger Desk and its records are being deleted. Connect again with another firm.");
+  if (!door && isVisitor(userId)) return refuse(SANDBOX_SHUT);
   if (!door || door.kind !== "human" || !sameRoles(door.roles, roles)) return refuse("Your membership is being updated. Try again in a moment.");
   // Step 39: asked on every call, so a change counts at once for someone already connected.
   if (!mayConnect(await store.connectRule(firmId), roles)) return refuse(NOT_LET_IN);

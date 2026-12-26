@@ -76,6 +76,9 @@ export const PARTS = [
   { name: "what the third review of the releases found (step 44)", file: "src/learning/release-fixes-2.sql", marker: "SELECT to_regprocedure('public.lesson_list_print(uuid[])') IS NOT NULL AS there" },
   // Step 45: one outside company serves one firm's client at a time. After the deletion part, whose rules it carries itself. Its marker is its last grant.
   { name: "one company, one firm (step 45)", file: "src/dsor/one-firm.sql", marker: "SELECT CASE WHEN to_regclass('public.door_company_claims') IS NULL THEN false ELSE has_table_privilege('ledger_app', 'public.door_company_claims', 'INSERT') END AS there" },
+  { name: "single sign-on's table (Better Auth, step 47)", file: "src/auth/sso-schema.generated.sql", marker: `SELECT to_regclass('public."ssoProvider"') IS NOT NULL AS there` },
+  { name: "the walls around single sign-on (step 47)", file: "src/auth/sso.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'deletion_sign_in_before_sso') AS there" },
+  { name: "the sandbox firm (step 47)", file: "src/sandbox/schema.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'sandbox_reset') AS there" },
 ] as const;
 
 /** Step 43: the Worker's login may step into the dream's and the gate's roles too, one at a time, as into the app's. */

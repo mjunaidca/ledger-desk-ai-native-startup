@@ -55,7 +55,7 @@ const backend = (): (() => Promise<AuthBackend>) | undefined => (globalThis as {
 export async function authWorld(o: { openSignUp?: { on: boolean } } = {}): Promise<AuthWorld> {
   const make = backend();
   if (make) return overBackend(await make(), o);
-  const db: Record<string, Row[]> = { user: [], session: [], account: [], verification: [], organization: [], member: [], invitation: [], passkey: [], rateLimit: [], reviewerCheck: [], jwks: [], oauthClient: [], oauthAccessToken: [], oauthRefreshToken: [], oauthConsent: [], oauthResource: [], oauthClientResource: [], oauthClientAssertion: [] };
+  const db: Record<string, Row[]> = { user: [], session: [], account: [], verification: [], organization: [], member: [], invitation: [], passkey: [], rateLimit: [], reviewerCheck: [], ssoProvider: [], ssoTie: [], ssoOnly: [], jwks: [], oauthClient: [], oauthAccessToken: [], oauthRefreshToken: [], oauthConsent: [], oauthResource: [], oauthClientResource: [], oauthClientAssertion: [] };
   const store = memoryStore();
   const invitations: AuthWorld["invitations"] = [];
   const extra = new Map<string, Pick<FirmSeed, "clients" | "assignments">>();

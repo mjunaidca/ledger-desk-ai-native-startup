@@ -966,3 +966,23 @@ Claude's view, from this step's files and messages.
 **In my words:** My company can notice without me, but can't decide without me. *(Picked by the founder from options worded by Claude.)*
 
 Assumed by Claude: the "Before" column is the state after step 43.
+
+## Step 47: Enterprise ready (24 December 2026)
+
+Claude's view, from this step's files. Built and tested on Claude's cloud machine; not committed, not deployed.
+
+| | Before | After |
+| --- | --- | --- |
+| How a larger firm's people sign in | Our passwords and passkeys only | Also their firm's own sign-in, for people the owner invited; the owner may then switch passwords off |
+| How a prospect tries it | A call, or an account of their own | Also a shared sandbox with made-up books and no account, off until I turn it on |
+| What we may promise | Service levels in an internal file | A page saying what we can offer, and what we must refuse |
+| What a customer's team can read | Notes written for me | Eight pages for them |
+| What stops a larger sale | A list of security gaps | The same gaps by kind of buyer, in order |
+
+**Not changed yet:** no larger firm has been talked to, no real identity provider has been tried, there is no second person for support, and no lawyer has read a contract.
+
+**In one line (Claude):** the code was the smaller half; most of what a larger buyer asks for is a person, a lawyer or a measurement.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at `d645ba7`.

@@ -1,0 +1,154 @@
+**Done when:** no firm's sign-on lets anyone into another firm, the sandbox renews itself every night on staging, every service promise links to a measurement, and the status board opens in under 3 seconds for three clients. *(Picked by me on 26 December 2026, a and b together, from options worded by Claude.)*
+
+*(Beside the words "every night", by Claude: no real night has been seen yet. On 26 December I decided to close the step with the time adjusted, so on staging the sandbox is given yesterday's date and the next real scheduled run has to renew it. What that shows and what it doesn't: [the test](evidence/sandbox-renewal-staging.md).)*
+
+# Step 47 notes
+
+*Drafted by Claude on 24 December 2026 while the founder was away. Updated on 26 December. My own lines are empty until I write them.*
+
+## Before the build (mine)
+
+**Main decision:** A, the growing practice. My reason: accounting firms are already our buyer. *(The pick is mine, 25 December 2026. The reason was picked on 26 December, after the build, from options worded by Claude.)* My first words, Claude's argument against it and my final pick are in the [decision log](../venture/docs/decision-log.md).
+
+**Things that could go wrong:** nobody that size comes. *(Picked by me on 26 December 2026, after the build, from options worded by Claude. The step asks for three; I named one.)*
+
+The options, as they were shown without a recommendation, are in [options-for-the-founder.md](../venture/docs/enterprise/options-for-the-founder.md).
+
+## Where it stands (Claude's log, 24 December 2026)
+
+| The step asks | Now |
+| --- | --- |
+| Gap analysis for three accounts, no names | [Drafted](../venture/docs/enterprise/gap-analysis.md) from public rules and one public buyer's requirements. **It should also rest on talks with larger prospects. There have been none** |
+| Customer documentation | [Eight pages](../venture/docs/product/README.md), drafted, each claim checked by Claude against the code or an earlier record |
+| Support playbook | [Drafted](../venture/docs/enterprise/support-playbook.md). I agreed the hours: weekdays, 7 to 11 PM in Karachi. Answer times are still proposals. No second person yet |
+| Service levels backed by step 35 | [Drafted](../venture/docs/enterprise/service-levels.md). Three can be offered. Uptime and "99.5% of closes on time" can't be backed, and it says so |
+| Single sign-on per company | Built with Better Auth's plugin, OpenID Connect and SAML. **Not deployed. Not tried with a real identity provider** |
+| The owner may switch passwords off | Built on 26 December, after I agreed it. Owners keep their password, so a broken provider locks no firm out. **Not deployed** |
+| Sandbox, reset nightly, and a demo | Built, off by default. [Demo script](../venture/docs/enterprise/demo.md) written. **Not deployed, and shown to nobody** |
+| Tenant isolation | A provider can only sign people in to its own firm, and a sandbox visitor reaches no other firm: [sign-on tests](../venture/product/test/native/sso.node.ts), [sandbox tests](../venture/product/test/native/sandbox.node.ts), and the [every-table test](../venture/product/test/cross-tenant/every-table.node.ts) |
+| Mock procurement call | Not done yet: it needs me |
+| Second review (Codex) | Done, on the version before the fixes: 5/10. See below |
+| Security review of the sign-in code (a separate Claude, not Codex) | Done, on the version before the fixes: not safe to release. See below |
+| On the main branch, on staging, tagged | Not done yet |
+| The status board under 3 seconds for three clients | **Not met:** 5.8 and 5.4 seconds on staging ([measurements](evidence/status-board-staging.md)). A faster board is in this release and has not been measured on staging yet |
+| The sandbox renewing itself every night on staging | **Not shown yet.** First with the clock moved, then by a real night: [the test and its state](evidence/sandbox-renewal-staging.md) |
+
+**Tests, on Claude's cloud machine with a local database only:** [results](evidence/tests.txt). **Guards broken on purpose:** [each one](evidence/guards-broken.txt).
+
+**The pages, with made-up answers in place of the server:** [sign-in](evidence/sign-in-sandbox.png), [proving the domain](evidence/firm-sign-in-prove.png), [SAML set-up](evidence/firm-sign-in-saml.png), [the passwords switch](evidence/passwords-switch.png).
+
+## Two reviews, and what was done about them
+
+Both read this step on 24 December 2026, before the fixes below. Nothing they found was ever live: sign-on and the sandbox are not deployed. Claude made one round of fixes the same day. Codex read it again on 25 December; that is the last part of this section.
+
+**Codex** graded the step **5 out of 10**. **A separate Claude**, given the sign-in code and not the earlier answers, reviewed only its security and said it must not be released as it was. A review by Claude of Claude's work isn't independent in the way Codex's is.
+
+| Found by | What was wrong | What was done |
+| --- | --- | --- |
+| Both | **The one-firm wall could be taken down.** Once a person's link to a provider was removed, they could join a second firm, and whoever ran the first firm's provider could follow them in. This is one of the step's automatic fails | **Fixed.** The tie to a firm is kept apart from the link, written only by the database, and never removed while the account exists. The link can't be removed by its owner, and removing a provider ends every session and app connection it gave |
+| Codex | A replaced provider could open an old person's account by reusing a number | **Fixed.** Removing a provider removes its links |
+| Both | An address given to a new person: the advice on the page didn't help, and with SAML the new person got the old account | **Fixed.** Remove the old member and invite the address again: the new person gets a new account, and the old one's ways in stop |
+| Claude | A stranger's page could sign you in to their account with SAML | **Fixed.** Only the browser that started the sign-in can finish it |
+| Codex | The passkey touch named neither the firm nor the action | **Fixed.** It is for one firm and one change |
+| Both | Sandbox visitors could use tools that cost money, or leave typed words and a phone number | **Fixed.** A short list of what they may use, checked again at every call |
+| Both | Turning the sandbox off left it open for up to 27 hours | **Fixed.** Off is at once, visits included |
+| Claude | One address could use up the day's visits; someone's firm or email could block the nightly run | **Fixed** |
+| Codex | A night that stopped half way was never finished; two gaps when a firm is deleted | **Fixed** |
+| Claude | A crafted link could send a person to another site after sign-in, or show words of the sender's choice | **Fixed** |
+| Codex | The redirect test passed without its guard; `faq.md` promised 4 hours; `demo.md` left out a database file | **Fixed.** The 4 hours stand only in `service-levels.md`; I agreed them on 26 December |
+| Claude | The set-up answer repeated the client secret | **Fixed** |
+
+Not fixed, and why:
+
+| What | Why it stays |
+| --- | --- |
+| Client secrets and tokens are not encrypted by us | It needs a key and a way to change it. To be done before a firm asks for it in a contract |
+| A domain is proved once, and not checked again | A firm that loses its domain is rare. To be done before the tenth firm |
+| Someone who opens an account with a firm's address before they are invited must accept the invitation with that password first | Handing the account over would be worse |
+| A passkey added while a provider was in the wrong hands still works after the provider is removed | It opens that one firm only. The owner removes the member to end it |
+| If a firm changes provider and has not removed a person who left, the new holder of that address gets the old account | We can't tell the two apart. [The customer page](../venture/docs/product/roles-and-permissions.md#when-someone-leaves) says to remove leavers first |
+
+**Codex, second reading, 25 December 2026: 5 out of 10**, on the version joined with steps 44 to 46. Claude checked each finding against the code. All seven held, at least in part. Each code fault has a test that failed before the fix.
+
+| What was wrong | What was done |
+| --- | --- |
+| **One firm's deletion could remove another firm's sign-on.** The provider belonged to the person who set it up. If they left that firm and were later deleted with another, it went too, and its people were signed out | **Fixed.** The provider belongs to the firm. The same fault in invitations, found on the way, is fixed too |
+| A new provider can hand a leaver's account to a new person | **Not fixed**, for the reason in the table above. The page's warning stays |
+| Two changes at once could pass the one-firm wall, in a mode of the database we don't use | **Fixed** |
+| A sandbox visitor's look added two rows for step 44's releases | **Fixed.** A look adds only the door's record that it happened |
+| When the database or the books didn't answer, a month's counts looked complete | **Fixed.** A lost database: "could not be read". Books that don't answer: counted as an open question |
+| The sandbox opened before its balances were checked, a half-finished night waited a day, and old visits came back when it was switched off and on | **Fixed** |
+| Promises ran ahead: telling a firm within the hour, a monthly report for each firm, deletion dates | **Fixed.** The hour is gone, the report has a line for each firm and month, and the page says deletion is started by hand and was practised on made-up firms only |
+
+One small thing stays: if a connection drops while the status board reads a client, that client is read again, and a lesson may be looked up twice. That costs a fraction of a cent and changes nothing.
+
+## Deviations
+
+The step says the gap analysis comes from conversations with larger prospects. I have had none, so it uses public sources, says so at the top, and lists what is still only believed. It must be corrected after the first real talk.
+
+The passwords switch leaves the owners' own passwords working. The sheet I agreed to said only "the owner may switch passwords off"; Claude left owners out, because a provider that breaks would otherwise lock the whole firm out with nobody able to switch it back.
+
+Sandbox visitors can look and ask, not prepare a month. That keeps strangers from spending AI money and from reading each other's typed words. The demo call shows the rest.
+
+"Done when" says the sandbox renews itself every night on staging. For the closing I had the time adjusted instead of waiting for a night: the sandbox is made with yesterday's date, by a script that touches staging's database only, and a real scheduled run then renews it. The product's rule and the run's clock are unchanged. That shows one renewal, not a night, and not "every night". The run at 8 AM in Karachi goes through a longer list of jobs first, and only a real morning shows that.
+
+## What sign-on does not do yet
+
+- One provider and one email domain a firm.
+- Passwords work beside it until the owner switches them off. That works for people with an address at the firm's domain, not for owners, clients or anyone at another address, and it ends no open session.
+- Someone switched off at the provider can't sign in that way again, but an open session lasts up to seven days. The owner removes them to end it at once.
+- The provider's client secret sits in our database without encryption of our own.
+- SAML signatures and the domain check were tested in Node against Postgres, not on Cloudflare.
+
+## Before it is released
+
+The order: the design release first, then this step on staging, then production only with my own yes.
+
+1. Run the new database parts before the new code, in this order: `src/auth/sso-schema.generated.sql`, `src/auth/sso.sql`, `src/sandbox/schema.sql`.
+2. Deploy to staging. Try sign-on with one real identity provider's free plan.
+3. On staging, turn the sandbox on with yesterday's date, and let the next scheduled run renew it ([the steps](evidence/sandbox-renewal-staging.md)). Look again after a real night. On production it stays off until I say yes.
+4. Measure the status board for three clients on staging. **5.8 and 5.4 seconds on 26 December 2026** with the design release ([the measurements](evidence/status-board-staging.md)). Until it is under 3, this step is not done.
+
+## What this step cost
+
+*(Written by Claude, 26 December 2026. US dollars.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models by the product | $0.00 | None was made: every test uses recorded answers ([tests](evidence/tests.txt)) |
+| Hosting and database | $0.00 so far | Nothing of this step is deployed; the tests ran on a throwaway local database |
+| Building with Claude, and Codex's two readings | Not recorded | Done inside my subscriptions |
+| Later, if used: a firm's identity provider | Not known | A free plan is to be tried on staging |
+
+## Practice
+
+Score: **6 of 10**, 26 December 2026. All four misses (questions 3, 4, 8 and 10) are in Domain 5, Trust, so that is the domain to read again.
+
+## Grades
+
+*(Claude's grade of the work before staging, 26 December 2026, against the rubric in `SUBMITTING.md`. A grade by the one who built it.)*
+
+| Part | Of | Grade | Why |
+| --- | --- | --- | --- |
+| Real evidence | 2 | 0.75 | Public rules and one public buyer's requirements. No talk with a larger prospect, and no mock procurement call yet |
+| Builds what the step asks | 2 | 1.5 | All built. Nothing of it runs on staging yet |
+| Tested and measured | 2 | 1.25 | Full tests, each guard broken on purpose. No real identity provider; the board not measured with the faster code |
+| Honest reasoning | 1 | 1 | The main decision, the argument against it and the final pick are logged; what can't be promised is named |
+| Safety, isolation, privacy, spend | 2 | 1.5 | Codex hasn't read the fixes since its second reading, nor the passwords switch |
+| Notes in my own words | 1 | 0.25 | My lines below are empty |
+| **Total** | 10 | **6.25** | Below the pass mark of 7 until staging, the call and my own lines are done |
+
+Codex: 5 of 10, twice, each time before the fixes that followed.
+
+## Reflection (mine)
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next on my own:
+
+## Assumed by Claude
+
+- The three accounts, their sizes and what is "must" or "nice" for each.
+- 100 visitors a day and 10 a day from one address are Claude's numbers.
+- "The board" in "Done when" is the status board in the AI apps, all clients, measured on staging for a person with three clients.
+- The founder's answer "2a 3a 4a + b 5 looks ok" is recorded as picks; nothing was added to the one risk.

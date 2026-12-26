@@ -31,6 +31,8 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?
     // The same read goes on, so one answer reads the month once (status board, 25 December 2026).
     holdingCheck(deps, caller, on, { by: caller, on, result: month }),
   ]);
+  // The database was lost at that moment: a list without the holding accounts would look whole, so none is given.
+  if (holding.notRead?.code === "EVIDENCE_STORE_UNAVAILABLE") return holding.notRead;
   const used = new Set(documents.filter((d) => d.usedBy).map((d) => d.sha256));
   const open = openQuestions(questions, used);
   const waiting = proposals.filter((p) => p.state === "PENDING_APPROVAL");
@@ -72,6 +74,8 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?
   const asked = [
     ...open.filter((q) => !q.answer).map((q) => ({ id: q.id, ask: q.ask, seen: q.seen, suggestion: q.suggestion })),
     ...misfiled.lines.filter((l) => !moving.has(l.lineId)).map((l) => ({ id: `line:${l.lineId}`, ask: `The line of ${l.date} for ${l.amount} sits in holding account ${l.account}. Which account does it belong to?`, seen: l.memo, suggestion: l.suggestion?.replace(/^Suggestion from past months: /, "") ?? null })),
+    // The books did not answer: said and counted, so the month does not look finished. No answer is taken to it ("line:").
+    ...(misfiled.lines.length ? [] : misfiled.questions.map((ask) => ({ id: "line:not-read", ask, seen: "", suggestion: null }))),
   ];
   const view = {
     counts: { questions: asked.length, untouched: untouched.length, waiting: waiting.length, breaks: apart.length, toSign: toSign.length, unsure: unsure.length },

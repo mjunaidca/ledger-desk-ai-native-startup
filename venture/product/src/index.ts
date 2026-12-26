@@ -28,6 +28,7 @@ import { runControls } from "./controls/run";
 import { runDeletions } from "./deletion/run";
 import { runCompanyCheck } from "./operations/in-worker";
 import { runLearning } from "./learning/in-worker";
+import { runSandbox } from "./sandbox/reset";
 
 /** Runs every job in turn, whatever the ones before it did, and then fails with every failure named (step 42). */
 async function everyJob(jobs: Array<() => Promise<unknown>>): Promise<void> {
@@ -54,7 +55,9 @@ export default {
       () => runDeletions(env),
       // Once a day: step 33's access lists and clean-up of expired data, step 37's bills, step 42's weekly brief for the founder,
       // step 43's experience from ended months and each firm's dream for the week.
-      ...(daily ? [() => runControls(env), () => runBilling(env), () => runWeeklyBrief(env, at), () => runLearning(env)] : []),
+      ...(daily ? [() => runControls(env), () => runBilling(env), () => runWeeklyBrief(env, at), () => runLearning(env)]
+        // Step 47: the 03:00 run makes the sandbox (in runControls); the others finish one that failed or stopped.
+        : [() => runSandbox(env)]),
       // Step 46: says once a day when our own workers are off. Every run asks, so a message that Telegram refused goes out at the next one.
       () => runCompanyCheck(env, at),
     ]);
