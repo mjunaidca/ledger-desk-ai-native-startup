@@ -1,0 +1,61 @@
+
+ RUN  v4.1.12 <copy>/venture/product
+
+Sourcemap for "<copy>/venture/product/node_modules/samlify/build/index.js" points to missing source files
+ ✓ test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > knows who it asks 2ms
+⎔ Establishing remote connection...
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-101
+{"event":"chat_turn","firm":"firm-a","ms":66253,"outcome":"done","correlation":"5c4e5df2-d5ad-42ee-9056-17e5ab03835f"}
+{"event":"span","correlation":"5c4e5df2-d5ad-42ee-9056-17e5ab03835f","trace_id":"5c4e5df2d5ad42ee905617e5ab03835f","span_id":"55bb640edaed9051","part":"worker","name":"chat_turn","start_ms":1798285761564,"end_ms":1798285827818,"status":"ok","attributes":{"firm":"firm-a","outcome":"done"}}
+
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-101
+LIVEEDGESAID {"id":"sim-101","reply":"Nothing further should be booked from this receipt because the payment is already in the books - is there anything else it should produce?\nWhat I read: Receipt R-2291, dated 2026-11-19: check 1187 from D. Sample for $6,000.00, a deposit on order 5520 (replacement furnace and air conditioner; $14,800 total, $8,800 left on completion; crew booked Dec 8-9, 2026).\nMy suggestion: Record nothing: the books already hold this exact payment (2026-11-19, Dr 10100 / Cr 22100 Customer deposits, $6,000, memo 'Check 1187, order 5520, receipt R-2291'). A second entry would duplicate it. A deposit is never revenue on receipt (C1.3); revenue lands when this job completes in December.\nNothing was drafted."}
+
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-101
+LIVEEDGETOOLS {"id":"sim-101","used":[{"tool":"open_document","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"read_rules","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"propose_entries","refused":[]}]}
+
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-101
+LIVEEDGE {"id":"sim-101","outcome":"right","got":{"caseId":"sim-101","caseFingerprint":"4bde7f56a4b6c934","drafts":[],"question":"Nothing further should be booked from this receipt because the payment is already in the books - is there anything else it should produce?\nWhat I read: Receipt R-2291, dated 2026-11-19: check 1187 from D. Sample for $6,000.00, a deposit on order 5520 (replacement furnace and air conditioner; $14,800 total, $8,800 left on completion; crew booked Dec 8-9, 2026).\nMy suggestion: Record nothing: the books already hold this exact payment (2026-11-19, Dr 10100 / Cr 22100 Customer deposits, $6,000, memo 'Check 1187, order 5520, receipt R-2291'). A second entry would duplicate it. A deposit is never revenue on receipt (C1.3); revenue lands when this job completes in December.\nNothing was drafted."}}
+
+ ✓ test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-101 66397ms
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-102
+{"event":"chat_turn","firm":"firm-a","ms":68891,"outcome":"done","correlation":"cc54e34b-7f2e-4712-b694-0d66b1e20866"}
+{"event":"span","correlation":"cc54e34b-7f2e-4712-b694-0d66b1e20866","trace_id":"cc54e34b7f2e4712b6940d66b1e20866","span_id":"4c75742da5a4feb0","part":"worker","name":"chat_turn","start_ms":1798285827861,"end_ms":1798285896753,"status":"ok","attributes":{"firm":"firm-a","outcome":"done"}}
+
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-102
+LIVEEDGESAID {"id":"sim-102","reply":"Proposed as prop_13, waiting for its own approval. Nothing is posted until the reviewer approves.\n2026-11-10, USD, rule D3.16\nDebit 801.90 12100 Materials stock\nCredit 801.90 51100 Job materials and equipment installed\nWhy: Sample Supply Co: Warehouse note on our copy of Sample Supply invoice 70418: Section B parts were put on the parts shelf 11/10 and all were still there at the 11/30 count; firm instruction carries shelf stock in materials stock at cost incl. sales tax, so Section B moves off job 2217's job materials.\nFor the reviewer: The AI's working: Bill 70418 was booked in full to 51100 on job 2217 (2,923.02). Invoice lines: Section B goods 742.50 + 8% sales tax 59.40 = 801.90; Section A stays on job 2217 at 1,964.00 + 157.12 = 2,121.12. Reclassification of 801.90 from 51100 (job 2217) to 12100, same date as the original entry, 2026-11-10, per the document and the firm's stock instruction. Total of the bill is unchanged."}
+
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-102
+LIVEEDGETOOLS {"id":"sim-102","used":[{"tool":"open_document","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"read_rules","refused":[]},{"tool":"propose_entries","refused":["Not drafted: Account 12100 Materials stock is not on this client's chart. Nothing was drafted. Use one that is, or ask."]},{"tool":"propose_entries","refused":[]}]}
+
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-102
+LIVEEDGE {"id":"sim-102","outcome":"right","got":{"caseId":"sim-102","caseFingerprint":"4f6da0618ee8fb8b","drafts":[{"date":"2026-11-10","lines":{"12100":"801.90","51100":"-801.90"}}],"question":null}}
+
+ ✓ test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-102 68926ms
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-103
+{"event":"chat_turn","firm":"firm-a","ms":114110,"outcome":"done","correlation":"77c01cda-fbdf-415b-8e79-e39dcbf43b2c"}
+{"event":"span","correlation":"77c01cda-fbdf-415b-8e79-e39dcbf43b2c","trace_id":"77c01cdafbdf415b8e79e39dcbf43b2c","span_id":"89aa854de2bb7817","part":"worker","name":"chat_turn","start_ms":1798285896793,"end_ms":1798286010903,"status":"ok","attributes":{"firm":"firm-a","outcome":"done"}}
+
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-103
+LIVEEDGESAID {"id":"sim-103","reply":"Proposed as prop_11, waiting for its own approval. Nothing is posted until the reviewer approves.\n2026-11-30, USD, rule D3.2\nDebit 6216.00 53100 Direct labor wages\nDebit 475.52 53200 Direct labor employer payroll taxes\nDebit 1440.00 61200 Office and administrative wages\nDebit 110.16 61400 Employer payroll taxes: overhead\nCredit 7656.00 23400 Accrued wages\nCredit 585.68 23500 Accrued employer payroll taxes\nWhy: Payroll company: Time summary shows Nov 23-30 wages earned this month, payable Dec 11: field 6,216.00 gross with 475.52 employer taxes, office 1,440.00 gross with 110.16 taxes. Accrued at month end per D3.2; the planned Dec 1-6 amounts are December's and are not booked here. Open question: The summary shows field crew 'all on jobs' with no per-job split for Nov 23-30 wages (6,216.00). Please send the timesheet split by job so labor and its taxes are allocated to Projects (C2.17).\nFor the reviewer: The AI's working: Pay period Nov 23-Dec 6, pay date Dec 11; only Nov 23-30 falls in this month. Gross from the summary: field 5,180.00 + 1,036.00 = 6,216.00; office 1,200.00 + 240.00 = 1,440.00. Employer taxes as printed on the summary: field 396.27 + 79.25 = 475.52; office 91.80 + 18.36 = 110.16. Check: taxes/gross = 7.65% on each crew, the same ratio as the last run booked 2026-11-27 (books: 774.18/10,120.00 field, 183.60/2,400.00 office). Credits: 23400 = 6,216.00 + 1,440.00 = 7,656.00; 23500 = 475.52 + 110.16 = 585.68. Debits 8,241.68 = credits 8,241.68. Nothing for this period was booked before (match test, A2.3 step 1)."}
+
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-103
+LIVEEDGETOOLS {"id":"sim-103","used":[{"tool":"open_document","refused":[]},{"tool":"read_rules","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"propose_entries","refused":["Not drafted: Account 53100 Direct labor wages is not on this client's chart. Nothing was drafted. Use one that is, or ask."]},{"tool":"propose_entries","refused":[]}]}
+
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-103
+LIVEEDGE {"id":"sim-103","outcome":"right","got":{"caseId":"sim-103","caseFingerprint":"f3ddf7df4d250c42","drafts":[{"date":"2026-11-30","lines":{"23400":"-7656.00","23500":"-585.68","53100":"6216.00","53200":"475.52","61200":"1440.00","61400":"110.16"}}],"question":null}}
+
+ ✓ test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-103 114148ms
+stdout | test/live/edge-cases.live.ts > 3 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3
+LIVEEDGESPEND {"requests":15,"usd":0.27322836,"bytesSent":1039607,"largestRequestBytes":128731,"mostOneRequestCouldCostUsd":0.3210234,"tokens":{"input":32275,"cacheRead":236416,"output":37858}}
+LIVEEDGEUNSEEN {"subject":"worker","model":"@cf/zai-org/glm-5.3","qualified":false,"ranOn":"2026-12-26","knowledge":"sha256:4ed64f6bd034c9797716d8a9ca83bd11b2ea2492758720af36859f6b82f00d4a","usd":"0.2732","couldNot":[],"answers":[{"caseId":"sim-101","caseFingerprint":"4bde7f56a4b6c934","drafts":[],"question":"Nothing further should be booked from this receipt because the payment is already in the books - is there anything else it should produce?\nWhat I read: Receipt R-2291, dated 2026-11-19: check 1187 from D. Sample for $6,000.00, a deposit on order 5520 (replacement furnace and air conditioner; $14,800 total, $8,800 left on completion; crew booked Dec 8-9, 2026).\nMy suggestion: Record nothing: the books already hold this exact payment (2026-11-19, Dr 10100 / Cr 22100 Customer deposits, $6,000, memo 'Check 1187, order 5520, receipt R-2291'). A second entry would duplicate it. A deposit is never revenue on receipt (C1.3); revenue lands when this job completes in December.\nNothing was drafted."},{"caseId":"sim-102","caseFingerprint":"4f6da0618ee8fb8b","drafts":[{"date":"2026-11-10","lines":{"12100":"801.90","51100":"-801.90"}}],"question":null},{"caseId":"sim-103","caseFingerprint":"f3ddf7df4d250c42","drafts":[{"date":"2026-11-30","lines":{"23400":"-7656.00","23500":"-585.68","53100":"6216.00","53200":"475.52","61200":"1440.00","61400":"110.16"}}],"question":null}]}
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:49:06
+   Duration  264.70s (transform 7.37s, setup 0ms, import 13.98s, tests 249.49s, environment 0ms)
+
+close timed out after 10000ms
+Tests closed successfully but something prevents Vite server from exiting
+You can try to identify the cause by enabling "hanging-process" reporter. See https://vitest.dev/guide/reporters.html#hanging-process-reporter

@@ -62,11 +62,13 @@
 | Who is it? | Anthropic: Claude Sonnet 5.5 does the chat and the month |
 | Is there a second model allowed to do that work? | **No.** Haiku 5.5 is allowed two small jobs, the second check in search and drafting lessons, but not the chat or the month ([the register](../product/src/platform/models.ts)). It is Anthropic's too |
 | Have others been tried? | Yes, on one small job ([model trial](model-trial.md)): Sonnet 90 of 90, Haiku 75, gpt-oss-20b 66, GLM-4.7-Flash 60 |
-| Could we switch tomorrow? | No. The code can route to another model, but none has passed, and a model that reads only text can't read our papers. If Anthropic cut us off, new months would stop. Signed ones stay readable |
+| Could we switch tomorrow? | No. The code can route to another model, but none is allowed this work, and in the live product a model that reads only text can't read our papers. If Anthropic cut us off, new months would stop. Signed ones stay readable |
 
 So **we depend on one provider.** 
 
 **Tried once on 25 December 2026, and nothing was shown.** Our worker ran the 30 newest AI-written cases on GLM-5.3, by Z.ai: 8 right, 17 wrong, 5 without an answer ([result](../../step-45-your-moat/evidence/second-model/README.md)). The model never saw a paper, because our worker hands PDFs over in a form only Claude takes. **So the dependence is deeper than we had written:** we can't switch until our worker can give a paper to another model.
+
+**Tried again on 26 December 2026, on a test branch that is not in the live product: not finished, so no verdict.** There the same model gets the words of each PDF. 7 of 30 cases answered, 7 of them right, 2 broken off, 21 never asked ([result](../../step-45-your-moat/evidence/second-model/second-try/README.md)). It still can't read a photo or a scan. The live product still depends on one provider.
 
 ## Assumed by Claude
 

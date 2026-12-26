@@ -1,0 +1,57 @@
+
+ RUN  v4.1.12 <copy>/venture/product
+
+Sourcemap for "<copy>/venture/product/node_modules/samlify/build/index.js" points to missing source files
+ ✓ test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > knows who it asks 2ms
+⎔ Establishing remote connection...
+stdout | test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-104
+{"event":"chat_turn","firm":"firm-a","ms":50663,"outcome":"done","correlation":"a100bbb7-e166-4873-bb6f-b888b69b21ab"}
+{"event":"span","correlation":"a100bbb7-e166-4873-bb6f-b888b69b21ab","trace_id":"a100bbb7e1664873bb6fb888b69b21ab","span_id":"68017dd202fd2c7d","part":"worker","name":"chat_turn","start_ms":1798286110740,"end_ms":1798286161413,"status":"ok","attributes":{"firm":"firm-a","outcome":"done"}}
+
+stdout | test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-104
+LIVEEDGESAID {"id":"sim-104","reply":"Proposed as prop_12, waiting for its own approval. Nothing is posted until the reviewer approves.\n2026-11-30, USD, rule C4.8\nDebit 156.20 27100 Vehicle loan\nCredit 156.20 71100 Interest expense\nWhy: Sample Truck Finance: Lender's notice shows the 11/30 payment of 1,118.00 applied as interest 165.70 and principal 952.30 (802.30 regular + 150.00 additional); books were entered from the old coupon split (interest 321.90, principal 796.10). Moves 156.20 from interest to principal per C4.8.\nFor the reviewer: The AI's working: Booked entry 2026-11-30: Dr 27100 796.10, Dr 71100 321.90, Cr 10100 1,118.00 (coupon book: interest 171.90 with the 150.00 extra also to interest). Notice: interest Nov 1-30 165.70; regular principal 802.30; additional principal 150.00; total 1,118.00; balance 42,000.00 - 952.30 = 41,047.70. Principal short 952.30 - 796.10 = 156.20; interest over 321.90 - 165.70 = 156.20; bank side unchanged. Correction dated as the entry it corrects: Dr 27100 156.20 / Cr 71100 156.20."}
+
+stdout | test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-104
+LIVEEDGETOOLS {"id":"sim-104","used":[{"tool":"open_document","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"read_rules","refused":[]},{"tool":"propose_entries","refused":[]}]}
+
+stdout | test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-104
+LIVEEDGE {"id":"sim-104","outcome":"right","got":{"caseId":"sim-104","caseFingerprint":"0b1642a5c73c5c14","drafts":[{"date":"2026-11-30","lines":{"27100":"156.20","71100":"-156.20"}}],"question":null}}
+
+ ✓ test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-104 50917ms
+stdout | test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-105
+{"event":"chat_turn","firm":"firm-a","ms":35690,"outcome":"done","correlation":"a5d7eb3f-9849-4f66-ac1d-73aefc2ee77f"}
+{"event":"span","correlation":"a5d7eb3f-9849-4f66-ac1d-73aefc2ee77f","trace_id":"a5d7eb3f98494f66ac1d73aefc2ee77f","span_id":"33de6a4af7fac6e5","part":"worker","name":"chat_turn","start_ms":1798286161579,"end_ms":1798286197269,"status":"ok","attributes":{"firm":"firm-a","outcome":"done"}}
+
+stdout | test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-105
+LIVEEDGESAID {"id":"sim-105","reply":"Proposed as prop_12, waiting for its own approval. Nothing is posted until the reviewer approves.\n2026-11-24, USD, rule C2.6\nDebit 12500.00 52100 Subcontractors\nDebit 380.00 55100 Permits and inspection fees\nCredit 1250.00 20100 Retainage payable\nCredit 11630.00 20000 Accounts payable\nWhy: Sample Drywall & Duct: Pay request 2, job 3120 (Test Street clinic): work this request 12,500 to 52100 on the job's Project, 10% held per subcontract so 1,250 to 20100 and 11,250 due now; city duct permit the sub paid at cost 380 to 55100 per the standing instruction, due now, nothing held on it.\nFor the reviewer: It uses 20000. If it corrects a booked entry, the rulebook corrects that account through its own form or procedure and not by a journal (D3.16)."}
+
+stdout | test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-105
+LIVEEDGETOOLS {"id":"sim-105","used":[{"tool":"open_document","refused":[]},{"tool":"read_rules","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"propose_entries","refused":[]}]}
+
+stdout | test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-105
+LIVEEDGE {"id":"sim-105","outcome":"right","got":{"caseId":"sim-105","caseFingerprint":"ffb53f35629daa09","drafts":[{"date":"2026-11-24","lines":{"20000":"-11630.00","20100":"-1250.00","52100":"12500.00","55100":"380.00"}}],"question":null}}
+
+ ✓ test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-105 35985ms
+NOSENTRY output lock broke during alarm execution without an interesting error description; actorId = 911a975ee5fdc2b48806a74eb72a19d2a6b33fb3d24e156690145d643236cbc8; description = broken.outputGateBroken; jsg.Error: database or disk is full: SQLITE_FULL; shouldRetryCountsAgainstLimits = false
+NOSENTRY output lock broke after executing alarm with tunneled non-user error; actorId = 911a975ee5fdc2b48806a74eb72a19d2a6b33fb3d24e156690145d643236cbc8; e.getDescription() = broken.outputGateBroken; jsg.Error: database or disk is full: SQLITE_FULL
+stderr | test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-106
+{"event":"channel_message_failed","channel":"telegram","error":"Error"}
+
+stdout | test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-106
+LIVEEDGESAID {"id":"sim-106","reply":"Something went wrong and your message may not have been handled. Please send it again; the same file sent twice is kept and drafted once."}
+
+ × test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-106 122178ms
+   → database or disk is full: SQLITE_FULL
+ × test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-107 56ms
+   → internal error; reference = 6eo3pch3fsva8tnduu99gu7f
+ × test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-108 36ms
+   → internal error; reference = 0minukkkue97qpge2lhcpr0f
+stdout | test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3
+LIVEEDGESPEND {"requests":11,"usd":0.43460424,"bytesSent":611437,"largestRequestBytes":101094,"mostOneRequestCouldCostUsd":0.28233159999999996,"tokens":{"input":21330,"cacheRead":109824,"output":21331}}
+LIVEEDGEUNSEEN {"subject":"worker","model":"@cf/zai-org/glm-5.3","qualified":false,"ranOn":"2026-12-26","knowledge":"sha256:4ed64f6bd034c9797716d8a9ca83bd11b2ea2492758720af36859f6b82f00d4a","usd":"0.4346","couldNot":[],"answers":[{"caseId":"sim-104","caseFingerprint":"0b1642a5c73c5c14","drafts":[{"date":"2026-11-30","lines":{"27100":"156.20","71100":"-156.20"}}],"question":null},{"caseId":"sim-105","caseFingerprint":"ffb53f35629daa09","drafts":[{"date":"2026-11-24","lines":{"20000":"-11630.00","20100":"-1250.00","52100":"12500.00","55100":"380.00"}}],"question":null}]}
+
+ × test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-109 17ms
+   → internal error; reference = s0f5i2qg72qvtnoiegumuq88
+ × test/live/edge-cases.live.ts > 14 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-110 10ms
+
+Node.js v24.24.0
