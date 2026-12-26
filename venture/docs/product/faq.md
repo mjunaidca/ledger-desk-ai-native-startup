@@ -12,7 +12,7 @@
 
 **What does it cost?** Our practice price is $25 for each client month your reviewer signs, $37 above 200 transactions, and $0.25 for each one above 400. Your first signed month is free. Everyone at your firm uses it free. [Pricing](../pricing.md).
 
-**Can we use our own single sign-on?** Built for OpenID Connect and SAML, not released yet. [How it works](roles-and-permissions.md#single-sign-on).
+**Can we use our own single sign-on?** Yes, with OpenID Connect or SAML. No firm has used it with a real provider yet. [How it works](roles-and-permissions.md#single-sign-on).
 
 **Do you have a SOC 2 report?** No. We have [checked ourselves against it](../security/framework-review.md) and list what is missing.
 

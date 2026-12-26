@@ -30,8 +30,8 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | One customer kept from another | must | must | must | **Have** | [Questionnaire, 1](../security/questionnaire.md) |
 | 2 | Nothing posted without a person | must | must | must | **Have** | [Questionnaire, 13](../security/questionnaire.md) |
-| 3 | Single sign-on | nice | must | must | **Have, not released.** OpenID Connect and SAML, one provider and one email domain a firm. Never tried with a real identity provider | [`sso.ts`](../../product/src/auth/sso.ts), [tests](../../product/test/native/sso.node.ts) |
-| 4 | Multi-factor sign-in for everyone | must | must | must | **Part.** With single sign-on the firm's own provider can require it. The owner can then switch passwords off for everyone who has come in through it; owners, clients, people of two firms and members who haven't used it yet keep theirs, and the owner sees who. Without single sign-on, a password alone still signs a person in. **Not released** | [Questionnaire, 3](../security/questionnaire.md) |
+| 3 | Single sign-on | nice | must | must | **Have, live since 26 December.** OpenID Connect and SAML, one provider and one email domain a firm. Never tried with a real identity provider | [`sso.ts`](../../product/src/auth/sso.ts), [tests](../../product/test/native/sso.node.ts) |
+| 4 | Multi-factor sign-in for everyone | must | must | must | **Part.** With single sign-on the firm's own provider can require it. The owner can then switch passwords off for everyone who has come in through it; owners, clients, people of two firms and members who haven't used it yet keep theirs, and the owner sees who. Without single sign-on, a password alone still signs a person in. Live since 26 December | [Questionnaire, 3](../security/questionnaire.md) |
 | 4a | Encryption held and in transit | must | must | must | **Part.** Our suppliers say so for what is held; what travels is expected, never tested and recorded | [Questionnaire, 9 and 10](../security/questionnaire.md) |
 | 4b | A log of what people do | must | must | nice | **Part.** Built for the firm's people. Our own founder's access is **not** logged, and failed sign-ins aren't | [Questionnaire, 4 and 6](../security/questionnaire.md) |
 | 5 | Leavers lose access by themselves | – | must | nice | **Gap.** A leaver can't sign in again through the provider, but an open session lasts up to seven days and a password they have here still works unless the owner switched passwords off and they had come in through the firm, until the owner removes them | [Roles](../product/roles-and-permissions.md) |
@@ -42,9 +42,9 @@
 | 9 | Service levels with a remedy | nice | must | nice | **Part.** What the measurements allow, which is little | [Service levels](service-levels.md) |
 | 10 | A named support contact, in their hours | must | must | must | **Part.** One founder, a contact form, and no second person | [Support playbook](support-playbook.md) |
 | 11 | Documentation for their team | must | must | must | **Have** (draft) | [Documentation](../product/README.md) |
-| 12 | Try it safely first | must | nice | nice | **Have, not released.** A sandbox replaced each night | [Demo](demo.md) |
+| 12 | Try it safely first | must | nice | nice | **Have, switched off on the live service.** A sandbox replaced each night | [Demo](demo.md) |
 | 13 | All their data back when they leave | must | must | must | **Gap.** By hand; no export button | [Data and deletion](../product/data-and-deletion.md) |
-| 14 | Speed at their size | must | must | nice | **Gap.** The status board took 1.6 to 1.8 seconds for three clients on staging on 26 December (6 before; the live service still has the slower one). For twenty or forty clients nobody has measured it | Measure before any firm with more than eight clients |
+| 14 | Speed at their size | must | must | nice | **Gap.** The status board took 1.3 to 2.0 seconds for three clients on staging on 26 December (6 before); the same version is live, not timed there. For twenty or forty clients nobody has measured it | Measure before any firm with more than eight clients |
 | 15 | QuickBooks connection | must | must | must | **Gap.** Books come in as a package of files, one month for a new client | Step 45 |
 | 16 | One view across several companies | – | – | must | **Part.** A dashboard across one firm's clients. No separate rights by company group | [Connector](../product/connector-and-plugin.md) |
 | 17 | Insurance, references, a business that will last | nice | must | must | **Gap.** None recorded; no customer yet | |
