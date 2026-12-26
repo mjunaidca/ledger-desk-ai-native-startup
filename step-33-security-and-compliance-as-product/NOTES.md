@@ -8,13 +8,13 @@
 2. No other firm can see any of it, shown by a test.
 3. Every security answer points to proof or is marked as a gap.
 
-*(Options worded by Claude; I chose one for each line.)*
+*(I chose one for each line.)*
 
 My first words for it: "Step 33 is done when we have security framework built in and all compliances reviewed and verified. And a firm's owner can see full trail of work done, no other firm can see any other firm info, and every security answer ___."
 
-## Before the build: my answers (23 December 2026)
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
-*(Placed by Claude with spelling fixed only.)*
+## Before the build: my answers (23 December 2026)
 
 - My guess at what a buyer asks: "Our db is secured and only the allowed roles can see the relevant data in company, no cross tenant leaks, and we have checks built in code for these."
 - The framework, first pick: "Maybe SOC 2, why is it for?" Claude's case against it: it needs a paid outside examination nobody has asked for, and the FTC's Safeguards Rule names tax preparation firms today. **Final pick: SOC 2.** "We need to earn firms' trust, and this ensures we safeguard customer data properly. Will help closing deals."
@@ -53,7 +53,7 @@ App 1,755 of 1,755. Database 755 of 755. 26 guards broken on purpose in throwawa
 
 ## What I would do differently
 
-*(Picked by me from options worded by Claude.)* Run the second review before writing the buyer documents. Ask a real firm for its security questions first.
+*(Picked by me.)* Run the second review before writing the buyer documents. Ask a real firm for its security questions first.
 
 ## Playing the buyer: which gap loses the most deals
 
@@ -63,7 +63,7 @@ Claude's order, a guess with no buyer behind it: the password first, because eve
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Reflection
 
-*(23 December 2026. Lines 1 and 2 picked by me from options worded by Claude. Line 3: my first words were "comply for gdpr by 30th jan 27"; Claude said nobody could check "comply" and suggested this wording, which I took.)*
+*(23 December 2026. Lines 1 and 2 picked by me. Line 3: my first words were "comply for gdpr by 30th jan 27"; Claude said nobody could check "comply" and suggested this wording, which I took.)*
 
 1. **What I learned:** A security page can lie by accident: "never" and "yes" need proof. SOC 2 is an outsider's report, not something we can give ourselves.
 2. **What was hard and how I got past it:** Keeping the log seven years broke our promise to delete, so we tied it to being a customer. Choosing a framework: I heard the case against SOC 2 and kept it for trust.

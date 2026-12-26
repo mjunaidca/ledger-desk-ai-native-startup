@@ -4,7 +4,7 @@
 
 **Added on 25 December 2026:** change A below is built, and not yet released. On a local database it takes three clients from 156 transactions to 108. Staging has not been measured with it.
 
-**Added on 26 December 2026:** with the new design and change A on staging, three clients took 5.4 to 5.8 seconds, so the target is not met ([runs](../step-47-enterprise-ready/evidence/status-board-staging.md)). A second fix is built and comes with step 47's release. Its author expects 1.5 to 2 seconds. That is an estimate, not a measurement.
+**Added on 26 December 2026:** with the new design and change A on staging, three clients took 5.4 to 5.8 seconds, so the target is not met ([runs](../step-47-enterprise-ready/evidence/status-board-staging.md)). A second fix came with step 47's release, live on production since 26 December. On staging the board took 1.3 to 2.0 seconds for three clients ([looks](../step-47-enterprise-ready/evidence/staging-26-dec.md)). It has not been timed on production.
 
 ## The problem
 

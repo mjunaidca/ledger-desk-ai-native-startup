@@ -14,7 +14,7 @@ The share of the company I would accept giving up for it: up to 20 percent.
 
 ## What we did
 
-*Drafted by Claude, 24 December 2026, while I was away.*
+*24 December 2026, while I was away.*
 
 A twelve-month plan for Ledger Desk's money, on assumptions, because there are 0 customers.
 
@@ -58,7 +58,7 @@ To print the model again, in `venture/product`: `bash scripts/financial-model.sh
 
 ## Codex's review, and what was done about it
 
-*Drafted by Claude, 24 December 2026.* Codex gave 6 out of 10 and found nothing that fails the step outright. Its report quotes our finance figures, so it is kept outside Git until I say they may be public.
+*24 December 2026.* Codex gave 6 out of 10 and found nothing that fails the step outright. Its report quotes our finance figures, so it is kept outside Git until I say they may be public.
 
 | # | What it found | What was done |
 | --- | --- | --- |

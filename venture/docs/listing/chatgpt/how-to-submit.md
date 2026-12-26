@@ -1,6 +1,6 @@
 # How to submit Ledger Desk to ChatGPT
 
-*Written by Claude, 24 December 2026, from OpenAI's [submission guide](https://developers.openai.com/plugins/deploy/submission), opened that day. Nobody here has walked these screens yet, so a button may read differently. The founder chose Claude only for now; this page is for when that changes. Texts to paste: [listing.md](listing.md). Rules: [rules.md](rules.md).*
+*24 December 2026, from OpenAI's [submission guide](https://developers.openai.com/plugins/deploy/submission), opened that day. Nobody here has walked these screens yet, so a button may read differently. The founder chose Claude only for now; this page is for when that changes. Texts to paste: [listing.md](listing.md). Rules: [rules.md](rules.md).*
 
 One directory serves ChatGPT and Codex. You submit on **platform.openai.com**, OpenAI's site for developers, not inside ChatGPT.
 

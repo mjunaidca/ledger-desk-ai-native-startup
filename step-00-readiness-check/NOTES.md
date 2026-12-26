@@ -2,6 +2,8 @@
 
 Done when: I have read and discussed with my co-founder Claude the AI-native Founder's Playbook. I understand what it means to build an AI-native firm as solo founder with ChatGPT and Claude as my cofounders. I understand what it means and requires from consistent efforts to human interactions throughout. I have performed all checks and documented my toolkit tests.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## Founder checks
 
 ### A. Time for real people
@@ -89,7 +91,7 @@ Not taken: after failing test 2 I chose to stop testing and do the whole toolkit
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |

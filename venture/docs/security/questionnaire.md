@@ -1,6 +1,6 @@
 # Security questionnaire: our answers
 
-*Drafted by Claude, confirmed by the founder on 23 December 2026; what it says about learning (step 43) was added by Claude on 24 December 2026; the lines about the first daily run were corrected by Claude on 25 December 2026. The questions are Claude's own list of what a buyer commonly asks, not a published questionnaire. No firm has sent us one yet. This is preparation, not a certification or a legal opinion.*
+*Drafted by Claude, confirmed by the founder on 23 December 2026; what it says about learning (step 43) was added 24 December 2026; the lines about the first daily run were corrected by Claude on 25 December 2026. The questions are Claude's own list of what a buyer commonly asks, not a published questionnaire. No firm has sent us one yet. This is preparation, not a certification or a legal opinion.*
 
 **Yes:** in the live service, with evidence. **Built:** passes its tests and runs on our test service; in the live service it is not there, or has not yet been seen to run. **Part:** some of it. **Gap:** we can't say yes.
 

@@ -1,6 +1,6 @@
 # Roles and permissions
 
-*Drafted by Claude, 24 December 2026, from the one table the product checks on every request (`product/src/auth/roles.ts`).*
+*24 December 2026, from the one table the product checks on every request (`product/src/auth/roles.ts`).*
 
 | | Owner | Admin | Reviewer | Preparer | Viewer | Client contact |
 | --- | --- | --- | --- | --- | --- | --- |

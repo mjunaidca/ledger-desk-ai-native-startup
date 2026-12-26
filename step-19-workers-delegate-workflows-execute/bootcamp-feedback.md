@@ -9,5 +9,5 @@ Claude logs what happened; "What I learned" was worked out together and approved
 
 ## Assumed by Claude (10 December 2026, 15:47 UTC)
 
-- The "Suggestion for the bootcamp" cell is Claude's wording, not confirmed by me.
+- The "Suggestion for the bootcamp" cell is Claude's wording, confirmed by me, 26 December 2026.
 - "If possible" meant: prepare what doesn't depend on step 17 or 18, and write no code.

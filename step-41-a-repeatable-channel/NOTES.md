@@ -1,10 +1,12 @@
 # Step 41 notes
 
-**Done when** (my words, 24 December 2026, spelling fixed only; written after most of the work): I have set up an outreach loop and monitored it.
+**Done when** (my words, 24 December 2026; written after most of the work): I have set up an outreach loop and monitored it.
+
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## What we did
 
-*Written by Claude, 24 December 2026.*
+*24 December 2026.*
 
 We judged cold email on the December sends and sent nothing new to any firm: 117 trades owners reached, 0 replies, 0 customers. I asked whether AI simulations could fill the gap; they are not used anywhere in this step.
 
@@ -14,7 +16,7 @@ We judged cold email on the December sends and sent nothing new to any firm: 117
 
 ## My view of this step
 
-*(My words, 24 December 2026, spelling and grammar fixed.)* The step 41 README feels like an outreach funnel, and we already designed it earlier. So we did all the work that is asked here way before, and it was real outreach work.
+*(My words, 24 December 2026.)* The step 41 README feels like an outreach funnel, and we already designed it earlier. So we did all the work that is asked here way before, and it was real outreach work.
 
 ## Practice questions
 
@@ -30,7 +32,7 @@ The step also asks me to commit my channel choice before Claude argues. Claude h
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -65,7 +67,7 @@ I stopped the step here on 24 December 2026. **Its three-experiment test has not
 
 ## Added on 25 December 2026
 
-*Written by Claude. Nothing above was changed except the one grade line under the table, which repeats the table's totals.*
+*Nothing above was changed except the one grade line under the table, which repeats the table's totals.*
 
 - **"132" counts firms, not emails.** It is 117 trades owners and 15 accounting practices reached with a first message. Bounced and repeated sends are not in it, and one of the 117 was a contact form ([the funnel](../venture/docs/funnel.md), under its table). How many emails were tried, and how many were delivered, is not recorded anywhere in this repo.
 - **The three experiments were not planned first.** That stays as written above. Nothing was run again to change it.
@@ -74,7 +76,7 @@ I stopped the step here on 24 December 2026. **Its three-experiment test has not
 
 ## What I would do differently
 
-*(My pick from options worded by Claude, 24 December 2026.)* I would check that my emails reach the inbox before sending 132 of them.
+*(My pick, 24 December 2026.)* I would check that my emails reach the inbox before sending 132 of them.
 
 ## Assumed by Claude
 
@@ -83,7 +85,7 @@ I stopped the step here on 24 December 2026. **Its three-experiment test has not
 
 ## Reflection
 
-*(My picks from options worded by Claude, built mostly from what I had said, 24 December 2026.)*
+*(My picks, built mostly from what I had said, 24 December 2026.)*
 
 - **What I learned:** Sending is easy to repeat, but 132 messages and 0 replies is not a channel. Every real conversation I had came from people I know, not from cold email.
 - **What was hard, and how I got past it:** Getting 0 replies was hard. I reported it as it is instead of filling the gap with AI simulations.

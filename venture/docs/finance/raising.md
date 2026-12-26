@@ -1,6 +1,6 @@
 # Raising: what it would cost, and when not to
 
-*Step 49, 24 December 2026. Drafted by Claude. The sums are printed by `venture/product/scripts/financial-model.sh` ([output](model-output.md)) and tested in `test/reports/financial-model.test.ts`. **This is not legal or tax advice.** ⚖️ marks where a qualified adviser is needed.*
+*Step 49, 24 December 2026. The sums are printed by `venture/product/scripts/financial-model.sh` ([output](model-output.md)) and tested in `test/reports/financial-model.test.ts`. **This is not legal or tax advice.** ⚖️ marks where a qualified adviser is needed.*
 
 > Nobody has offered us money, and we have asked nobody. The rounds below are round numbers that show the sums. They are not offers or market rates.
 

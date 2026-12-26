@@ -15,7 +15,7 @@ const pages = [
 const gate = `${docs}/scale-gate.md`, trail = `${docs}/evidence-trail.md`, traction = `${docs}/traction.md`, tests = `${docs}/universal-ai-application.md`;
 const questions = `${docs}/three-questions.md`, ninety = `${docs}/next-90-days.md`, notes = `${step}/NOTES.md`, plan = `${step}/status-board-speed-plan.md`, demo = `${step}/evidence/demo-plan.md`;
 const funnel = `${docs}/funnel.md`, fleet = `${docs}/finance/fleet-and-price.md`, pricing = `${docs}/pricing.md`, costs = `${docs}/unit-economics.md`, launch = `${docs}/launch-gate.md`;
-const pilots = "venture/evidence/pilots/week-01.md", isolation = "step-46-the-company-runs-on-workers/evidence/release/production-cross-tenant.txt";
+const pilots = "venture/evidence/pilots/week-01.md", isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt";
 const rehearsal = "step-29-the-worker-platform/evidence/staging/month-2026-12-21.txt", counted = `${step}/evidence/status-board/result.txt`;
 
 const sent = /^\| Reached with a first message \| (\d+) \| \| (\d+) \|\n(?:\|[^\n]*\n)?\| Replied \| (\d+) \| \S+ \| (\d+) \|/;
@@ -49,7 +49,7 @@ const claims = {
     { says: /beat our worker (\d+) to (\d+) on one set/, from: "step-45-your-moat/evidence/hard-cases/README.md", has: /^\*\*Our worker loses to plain Claude: (\d+) right of \d+, against (\d+)\.\*\*/, read: swap },
     { says: /and got (\d+) to our (\d+) on the next/, from: `${docs}/moat.md`, has: /our worker got (\d+) right with our rules and \d+ without them, and plain Claude got (\d+)/, read: swap },
     { says: /became a case after about (\d+) minutes/, from: "step-46-the-company-runs-on-workers/evidence/production/README.md", has: /About (\d+) minutes after it was sent/ },
-    { says: /^\| \[Launch\]\(launch-gate\.md\), (\d+) December \| (Go on to Scale, with growth not met) \|/, from: launch, has: /^\*\*(Go on to Scale, with growth not met)\.\*\*[\s\S]*?options worded by Claude, (\d+) December/, read: swap },
+    { says: /^\| \[Launch\]\(launch-gate\.md\), (\d+) December \| (Go on to Scale, with growth not met) \|/, from: launch, has: /^\*\*(Go on to Scale, with growth not met)\.\*\*[\s\S]*?Picked by the founder, (\d+) December/, read: swap },
   ],
   [trail]: [
     { says: /cash gaps of about (\$[\d,]+)/, from: `${docs}/problem.md`, has: /a cash gap of about (\$[\d,]+) with a credit card/ },

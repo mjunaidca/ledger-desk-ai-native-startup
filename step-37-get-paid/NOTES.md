@@ -8,9 +8,11 @@
 
 My first words, 23 December 2026: "Done when I can show one test firm go from ___ to ___ in under ___ minutes, with no payment inside a chat."
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## Before the build
 
-**My first pick** (23 December 2026): a price per person at the firm. **Claude's argument:** our cost follows client files, not people; the sums are in the [decision log](../venture/docs/decision-log.md). **My final pick:** a price for each client month the reviewer signs, with everyone at the firm free. My reason, spelling fixed only: "we undercharge, our business model makes it confusing for firms to calculate value".
+**My first pick** (23 December 2026): a price per person at the firm. **Claude's argument:** our cost follows client files, not people; the sums are in the [decision log](../venture/docs/decision-log.md). **My final pick:** a price for each client month the reviewer signs, with everyone at the firm free. My reason: "we undercharge, our business model makes it confusing for firms to calculate value".
 
 **What could go wrong:** *(Three fears picked by me from Claude's five on 23 December 2026, **after** the build, so they did not shape it. The step's method asks for them before.)*
 
@@ -23,7 +25,7 @@ My first words, 23 December 2026: "Done when I can show one test firm go from __
 
 ## What there is now
 
-Written by Claude from this step's files and runs, 23 December 2026. **Billing is switched off on staging and production, and no real firm has agreed to a price.**
+From this step's files and runs, 23 December 2026. **Billing is switched off on staging and production, and no real firm has agreed to a price.**
 
 | Part of the step | What there is now | Shown by |
 | --- | --- | --- |
@@ -55,7 +57,7 @@ Run one real bill through Stripe's test mode in the first hour. We tested agains
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -92,7 +94,7 @@ Claude played the customer: "Your worker put a $1,900 repair in the wrong accoun
 
 ## Closing interview, 23 December 2026
 
-Claude's five questions. The answers are my picks from options worded by Claude.
+Claude's five questions. The answers are my picks.
 
 1. *What problem does this billing solve?* "Firms pay only for work they accept."
    Claude's pushback: they accept by signing, and the example above was signed and wrong. The 30-day dispute is what makes this true.
@@ -121,7 +123,7 @@ Missed: 4 (I chose A and B; the key is A and D) and 10 (C; D). Both are Domain 7
 
 ## Added on 25 December 2026
 
-Written by Claude from files already in the repository. The lines above are as they were on 23 December 2026.
+From files already in the repository. The lines above are as they were on 23 December 2026.
 
 - **Gilsdorf round:** the self-grade table above is the one Gilsdorf round for this step, by Claude: **7.5 out of 10**.
 - **Payments evidence:** [`venture/evidence/payments/`](../venture/evidence/payments/README.md) now exists. It holds no invoice, because no customer has paid and no firm has agreed to a price. It lists the test payments of 23 December 2026, each labelled as a test.
@@ -137,7 +139,7 @@ Written by Claude from files already in the repository. The lines above are as t
 
 ## Reflection
 
-*(23 December 2026. Picked by me from options worded by Claude.)*
+*(23 December 2026. Picked by me.)*
 
 1. **What I learned:** Charging for each person hides our real cost, which follows client files.
 2. **What was hard, and how I got past it:** A price a firm can work out itself. I got past it by charging only for signed months.

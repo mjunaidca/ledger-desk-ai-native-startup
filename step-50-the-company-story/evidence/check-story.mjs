@@ -60,7 +60,7 @@ const known = ["got 36, 38 and", "**We have 0 customers.", "for 20 minutes", "- 
 const others = {
   "data-room.md": [
     { says: /\| (\d+) firms sent a first message, (\d+) replies/, from: funnel, has: /^\| Reached with a first message \| (\d+) \| \| (\d+) \|\n(?:\|[^\n]*\n)?\| Replied \| (\d+) \| \S+ \| (\d+) \|/, read: ([a, b, c, d]) => [Number(a) + Number(b), Number(c) + Number(d)] },
-    { says: /\| (Go on to Scale, with growth not met), (\d+) December/, from: `${docs}/launch-gate.md`, has: /^\*\*(Go on to Scale, with growth not met)\.\*\*[\s\S]*?options worded by Claude, (\d+) December/ },
+    { says: /\| (Go on to Scale, with growth not met), (\d+) December/, from: `${docs}/launch-gate.md`, has: /^\*\*(Go on to Scale, with growth not met)\.\*\*[\s\S]*?Picked by the founder, (\d+) December/ },
   ],
   "next.md": [{ says: /the bills were \[(\$[\d.]+)\]\S+ (\$[\d.]+) for the AI and (\$[\d.]+) for Cloudflare/, from: `${docs}/unit-economics.md`, has: /^\| Anthropic \| (\S+) \|[^\n]*\n\| Cloudflare \| (\S+) \|/, read: ([ai, cloud]) => [(Number(ai) + Number(cloud)).toFixed(2), ai, cloud] }],
   "case-study.md": [],

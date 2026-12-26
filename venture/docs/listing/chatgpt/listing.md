@@ -1,6 +1,6 @@
 # ChatGPT listing package
 
-*Drafted by Claude, 24 December 2026, not yet confirmed by the founder. Rules and gaps: [rules.md](rules.md). **On hold: the founder chose Claude only for now (24 December 2026).** The steps are in [how-to-submit.md](how-to-submit.md). Not submitted, and no test below has been run in ChatGPT with the reviewer account.*
+*24 December 2026, not yet confirmed by the founder. Rules and gaps: [rules.md](rules.md). **On hold: the founder chose Claude only for now (24 December 2026).** The steps are in [how-to-submit.md](how-to-submit.md). Not submitted, and no test below has been run in ChatGPT with the reviewer account.*
 
 ## Texts
 

@@ -1,7 +1,7 @@
 $ node step-51-capstone-demo-day/evidence/check-capstone.mjs
-Run on 26 December 2026, on the joined branch rest47, with steps 47 to 50 in place.
+Run on 26 December 2026, on main `e76f8b1` with the notes on the run against production `eed0394b`.
 
-15 pages. 56 claims compared with the file each one comes from. 2 of the founder's lines, or things to finish, are open.
+15 pages. 56 claims compared with the file each one comes from. 1 of the founder's lines, or things to finish, are open.
 No problems found.
 
 Assumed by Claude: None

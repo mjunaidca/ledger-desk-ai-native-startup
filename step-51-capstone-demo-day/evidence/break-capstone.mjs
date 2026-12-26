@@ -6,7 +6,7 @@ import { breakChecks } from "../../step-50-the-company-story/evidence/break-chec
 
 const check = "step-51-capstone-demo-day/evidence/check-capstone.mjs", docs = "venture/docs";
 const gate = `${docs}/scale-gate.md`, trail = `${docs}/evidence-trail.md`, tests = `${docs}/universal-ai-application.md`;
-const isolation = "step-46-the-company-runs-on-workers/evidence/release/production-cross-tenant.txt", demo = "step-51-capstone-demo-day/evidence/demo-plan.md";
+const isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt", demo = "step-51-capstone-demo-day/evidence/demo-plan.md";
 breakChecks(check, [
   ["the $37 price becomes $370", gate, "$37 above", "$370 above", 'says "'],
   ["a figure changes in the source only", `${docs}/finance/fleet-and-price.md`, "| $2,219.88 | 103 |", "| $2,219.88 | 104 |", 'says "104"'],

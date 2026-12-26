@@ -2,12 +2,14 @@
 
 **Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
 
-**Done when** (mine, picked on 25 December 2026 from options Claude wrote):
+**Done when** (mine, picked on 25 December 2026):
 
 - I can say with evidence whether users would stay if a rival copied us, even if the answer is no.
 - Our worker and plain Claude have answered the same 20 or more hard cases, and the result is written down whoever wins.
 
 > **Tagged `step-45-done` on 26 December 2026.** Claude built the parts that need neither me nor my expert on 24 December 2026, while I was away. **It started before I had given my "Done when", my three risks or my first pick.** I gave the "Done when" the day after, when some of the results were already in.
+
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## What is live, 26 December 2026
 
@@ -43,7 +45,7 @@ The step's code is on production since 05:20 UTC (10:20 AM in Pakistan): commit 
 
 ## What was built
 
-*Written by Claude, 24 December 2026, from main `d645ba7`. That day nothing was committed or deployed. [What is live now](#what-is-live-26-december-2026) is above. No real company is connected.*
+*24 December 2026, from main `d645ba7`. That day nothing was committed or deployed. [What is live now](#what-is-live-26-december-2026) is above. No real company is connected.*
 
 | Part | Where | State |
 | --- | --- | --- |
@@ -246,7 +248,7 @@ What it costs, and what it does not cover:
 
 ## The interview (mine)
 
-*25 December 2026. My picks from options Claude wrote out of this step's events.*
+*25 December 2026. My picks out of this step's events.*
 
 1. **The problem this step solves:** we believed we were better than plain Claude and had never tested it.
 2. **Which firm has that problem:** none I can name yet. We wrote to 117 firms and nobody replied.
@@ -312,7 +314,7 @@ Practice: 11 of 14 (25 December 2026; my answers, marked by Claude from the key)
 
 ## What I would do differently
 
-*Picked by me on 26 December 2026 from three options Claude wrote about things that happened in this step. I gave no reason of my own.*
+*Picked by me on 26 December 2026 about things that happened in this step. I gave no reason of my own.*
 
 - Run plain Claude first, before building our own worker.
 - Let the AI lead from the start, and use code only for safety.

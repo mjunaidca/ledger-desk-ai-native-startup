@@ -1,6 +1,6 @@
 # Ledger Desk: data permission
 
-*Version 3, 12 December 2026, worked out together for the slice I chose that day. The retention choice is mine ("B, while a customer"); the wording is Claude's draft, not confirmed by me yet. No firm has agreed to anything, so no permission has been asked for or given, and every test uses made-up data. Version 2 is in `step-17-architecture-scope-and-claude-md/evidence/drafts-v2/`.*
+*Version 3, 12 December 2026, worked out together for the slice I chose that day. The retention choice is mine ("B, while a customer"); the wording is Claude's draft, confirmed by me, 26 December 2026. No firm has agreed to anything, so no permission has been asked for or given, and every test uses made-up data. Version 2 is in `step-17-architecture-scope-and-claude-md/evidence/drafts-v2/`.*
 
 ## What data the slice touches, and why
 
@@ -39,7 +39,7 @@ No firm's or client's name, and no detail that identifies them, goes in this tab
 - The 30 days after a firm leaves was a draft figure until 16 December 2026, when I set it: "its 30 days to data del".
 - The request asks for the client's agreement as well as the firm's. That is the stricter default until a local adviser says what is required.
 - Two gates stand before any real data: written permission, and the deletion path of step 30 built and tested. (22 December 2026: built and tested in the code, `venture/product/docs/deletion.md`; not yet run on staging or production, so the gate is not passed yet.)
-- (22 December 2026) The founder's retention choice of 21 December keeps the record of who approved and signed for 30 days more, with private content erased; the table and the request say so since 26 December 2026, in Claude's words, which the founder has not confirmed yet.
+- (22 December 2026) The founder's retention choice of 21 December keeps the record of who approved and signed for 30 days more, with private content erased; the table and the request say so since 26 December 2026, in Claude's words, which the founder confirmed on 26 December 2026.
 - A firm's own duty to keep working papers may be longer than our retention; the export is how it keeps them. That duty differs by country and professional body and is not stated here.
 - The provider's terms are not read here.
 - (25 December 2026) The lines on Cloudflare's models and on what the worker learns were added by Claude from the privacy notice and `venture/product/docs/personal-data-flows.md`. "Only after a person at the firm approves it" is how step 44 builds it. It is on production since 25 December 2026, and no real firm has learning switched on.

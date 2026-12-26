@@ -1,6 +1,6 @@
 # Questions people ask
 
-*Drafted by Claude, 24 December 2026. No customer has asked these yet: Claude chose them from the procurement sources in the [gap analysis](../enterprise/gap-analysis.md).*
+*24 December 2026. No customer has asked these yet: Claude chose them from the procurement sources in the [gap analysis](../enterprise/gap-analysis.md).*
 
 **Can the AI post to my client's books by itself?** No. A reviewer at your firm approves each entry with a passkey.
 

@@ -4,9 +4,11 @@
 
 **Done when:** we have designed a threat model and reviewed everything to find the security problems and fixed them.
 
-*(My words of 16 December 2026, placed by Claude; only the spelling "thread" to "threat" was fixed.)*
+*(My words of 16 December 2026; only the spelling "thread" to "threat" was fixed.)*
 
 **Where the product runs:** staging https://ledger-desk-staging.mr-junaid-ca.workers.dev. Production came later, in step 26: https://ledger-desk-prod.mr-junaid-ca.workers.dev.
+
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## The worst thing an attacker could do to a firm (mine)
 
@@ -20,7 +22,7 @@
 2. We find and don't fix.
 3. We spend too much time on irrelevant findings.
 
-*(My words of 16 December 2026, placed by Claude with typo fixes only.)*
+*(My words of 16 December 2026.)*
 
 ## Practice questions
 
@@ -43,7 +45,7 @@ Second try, 18 December 2026, after seeing the answers to the first: 9 of 11. Re
 | 2 | A | D | 5 (5.1 Security Review and Threats); the same miss as the first try |
 | 6 | B, C | A, C | 5 (5.1 Security Review and Threats) |
 
-## What was done (Claude's log, 16 December 2026)
+## What was done (16 December 2026)
 
 - The cloud thread's drafts copied in after I said yes, with corrections from reading the code: the threat model and findings, the privacy notice, the pilot terms and the red-team config (not run).
 - F-01 shown by a failing test, then fixed: once a person has a passkey, adding or deleting one needs a touch of a passkey they already have (`venture/product/src/auth/passkey-guard.ts`, `test/tenant/passkey-guard.test.ts`). The guard was broken on purpose three ways and its tests failed each time. Not deployed, and not tried in a real browser yet.
@@ -86,7 +88,7 @@ Seen by me in ChatGPT for madeup-hvac-4, December 2026. Claude checked staging b
 - **Fix, my pick A (18 December 2026): "one true sentence about who acts next and when. B later. C would block the main thing owners do."** The heading now says a short true word ("The month is still open") and, under it on every view and in what the AI is told, one sentence worked out in code from the month's state and the client's close day. For staging's December: "December 2026 is still open. 4 entries are recorded, and the reviewer is asked about them when December 2026 is closed, from [the close day] January 2027." Where the conversation cannot see the month's state, the old words stay and nothing new is claimed. 12 tests written first and seen failing (`test/next-step.test.ts`); 7 guards broken on purpose, all caught; 1157 Workers and 469 database tests, typecheck and architecture check pass. Deployed to staging at 05:47 UTC on 18 December 2026 (version `0889bf0a-e920-4113-8ea9-90ec4186f100`, my yes: "deploy"). Read live as the made-up preparer: "The month is still open", then "December 2026 is still open. 4 entries are recorded. No close day is set for this client, so nobody is asked about them until a preparer or reviewer starts the close on Ledger Desk's page." So the old screen hid a second fact: madeup-hvac-4 has no close day, and nothing would ever start its December by itself (`evidence/staging-deploy/next-step-live.txt`).
 
 
-## Deviation: step 24 does more than its README (Claude's log, 18 December 2026)
+## Deviation: step 24 does more than its README (18 December 2026)
 
 After the live test on 18 December I chose to fix, before the tag, what would confuse or block a real firm (items 1, 2, 5, 6 and 7 of the brief "fix everything before step 26"). The README asks for a security review; these are usability and testing fixes found while checking the review's work live. Done so far, with tests written first and guards broken on purpose:
 
@@ -114,7 +116,7 @@ After the live test on 18 December I chose to fix, before the tag, what would co
 - **Last walkthrough, on the last version (`75f6e3a2`, "Made-up Test Firm 6", 10:13 UTC, free: no model calls):** all 17 checks passed as owner, reviewer, preparer and client; every person's answers and pages say "2026-11: signed with 2 open items." (`evidence/walkthrough/`).
 - Staging deploys today, in order: `09489255`, `a5b66e07`, `302f5289`, `808c6f14` (the Start button), `8582f66b` (the home page's "Working as <role> at <firm>" and Codex's six fixes), `7622da43` (signing with an open holding-account question, "signed with N open items"), `75f6e3a2` (Codex's four fixes to it).
 
-## A firm of one (Claude's log, 18 December 2026)
+## A firm of one (18 December 2026)
 
 What I decided is in the decision log (18 December 2026): one membership may hold several roles, a reviewer in any firm may report facts while the AI still prepares, every entry says who reported it, an owner who also reviews confirms themselves with a passkey touch, and it is built on staging with no production guard yet ("No guard needed yet"; checked again before step 26). Before the build I raised two things that could go wrong. Here is what answers each:
 
@@ -152,13 +154,13 @@ What I decided is in the decision log (18 December 2026): one membership may hol
 | ~~Two design fixes seen in my 19 December screenshots~~ **Done 19 December 2026, with four more from the same live test; on staging as version `ae8fe307` (see "Fixes from the 19 December live test" below).** Still to do: look at the new signing page and the start_month wording in Claude and ChatGPT myself | Me, before step 26 |
 | ~~The needs screen shows the signing link to every reviewer~~ and ~~the AI's note is not folded on the batch page~~ **Both done 19 December 2026; on staging as `fae93aa2`** (see below) | Claude |
 
-**Where these rows stand on 25 December 2026** (added by Claude from the files named; the table above is left as it was):
+**Where these rows stand on 25 December 2026** (added from the files named; the table above is left as it was):
 
 - Privacy notice and pilot terms: revision 2 of both was written on 19 December 2026 for the AI legal review's findings ([step 26 notes, "Still open"](../step-26-first-users/NOTES.md)). A qualified lawyer has not read them.
 - My real passkey: I confirmed a package and signed a month on production on 20 December 2026 ([cycle 1](../venture/evidence/pilots/cycle-1-run-1-2026-12-20.txt)). That month had no entry, so approving an entry with it is still not done, and neither is the second device ([learn-next tracker](../venture/docs/learn-next-tracker.md), step 24's row).
 - Still not done, by the same step 26 table: someone who knows security reading the code; the two files with hidden instructions sent from a real phone; my own look at the signing page and the start_month wording in Claude and ChatGPT.
 
-## Fixes from the 19 December live test (Claude's log, 19 December 2026)
+## Fixes from the 19 December live test (19 December 2026)
 
 My list, sent from the live test. Each fix: a test seen failing first, the fix, then the guard broken on purpose and caught. Three helper agents did the work in separate files; Claude checked their reports, applied the signing screen, rebuilt the screens and ran the whole suite.
 
@@ -209,7 +211,7 @@ Defences 1, 2 and 3 were linked on 25 December 2026, each at the top of its step
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -238,7 +240,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 Gilsdorf round 1 (Claude's, 16 December 2026): 8.5 out of 10.
 
-*(Added by Claude on 25 December 2026; the grade above is left as given on 16 December.)* Two lines in the table were true that day and have moved since. "Passkey approval is not yet seen in a real browser on staging": I signed on staging with my real passkey on 19 December 2026 (`evidence/staging-deploy/live-2026-12-19/`), and approving an entry with it is still not done. "A milestone step also needs its spoken Defence": Defence 3 is linked at the top of this file.
+*(Added 25 December 2026; the grade above is left as given on 16 December.)* Two lines in the table were true that day and have moved since. "Passkey approval is not yet seen in a real browser on staging": I signed on staging with my real passkey on 19 December 2026 (`evidence/staging-deploy/live-2026-12-19/`), and approving an entry with it is still not done. "A milestone step also needs its spoken Defence": Defence 3 is linked at the top of this file.
 
 ## Assumed by Claude
 

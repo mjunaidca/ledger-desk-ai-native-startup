@@ -15,7 +15,7 @@
 | Scale exit test answered in NOTES | Done, 26 December: no, not shown, no | [NOTES](../NOTES.md) | Nothing |
 | Required-reading paragraph | Done, 26 December | [NOTES](../NOTES.md) | Nothing |
 | Defence 7, up to ten minutes | Not done yet | [cues](../defence-7-cues.md), [plan](demo-plan.md) | Founder |
-| Cross-tenant suite on the tagged commit | Not done yet. The run of 26 December covers the release up to step 46: 84 checks, none wrong | [last run](../../step-46-the-company-runs-on-workers/evidence/release/production-cross-tenant.txt) | Claude, on production, once every step is released |
+| Cross-tenant suite on the tagged commit | Done on 26 December, on the version now on production (`eed0394b`, up to step 47): 84 checks, none wrong | [the run](production-cross-tenant-eed0394b.txt) | Nothing, unless the product changes before the tag. The test browser on the Mac used TLS 1.2 without QUIC, because of that Mac's network. Nothing else was different |
 | "Done when", grades, practice, reflection | "Done when", practice score (8 of 10) and reflection done, 26 December | [NOTES](../NOTES.md) | Grades (Claude, after the recording) |
 | Main decision in the log | Done, 26 December | [Decision log](../../venture/docs/decision-log.md) | |
 
@@ -32,7 +32,7 @@ Pass is 14, with at least 7 of the first 10.
 | Moat and week away | 2 | [Moat](../../venture/docs/moat.md), [week away](../../venture/docs/operations/week-away.md) planned for 11 to 15 January | 3 of 15, scores proposed by Claude and agreed by the founder. No real cases. The week's result can stay open: `SUBMITTING.md`, section 9, takes no marks off for that wait |
 | Demo Day recording | 1 | [Plan](demo-plan.md) | The recording |
 
-Claude gives no score yet: the recording and the test on the final version are still missing.
+Claude gives no score yet: the recording is still missing.
 
 ## Earlier steps this one stands on
 
@@ -41,7 +41,7 @@ Claude gives no score yet: the recording and the test on the final version are s
 | Defences 1 to 6 | All six links are at the top of their steps' notes. They were planned and reviewed by the founder and presented by Claude | Nothing new. The academy's rule asks for a screen recording "with your voice", and a grader decides whether these meet it |
 | 43, 44, 45 | Merged, tagged, and on production since 25 and 26 December. Learning, QuickBooks, messages and corrections by chat are off there | Nothing here |
 | 46 | Merged. Its two workers run on production since 26 December, 05:52 UTC | Its tag. The week away is planned for 11 to 15 January 2027 |
-| 47 | Merged and on production since 26 December, with the faster status board (1.3 to 2.0 seconds for three clients on staging) | The cross-firm checks on production, then the tag |
+| 47 | Merged and on production since 26 December, with the faster status board (1.3 to 2.0 seconds for three clients on staging) | Its tag. The cross-firm checks passed on production |
 | 48, 49, 50 | Merged on 26 December, with the founder's answers | Their tags |
 
 ## Assumed by Claude

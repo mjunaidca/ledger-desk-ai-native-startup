@@ -1,6 +1,6 @@
 # The API
 
-*Drafted by Claude, 24 December 2026. The full description is [`openapi.json`](../../product/docs/openapi.json), made from the code.*
+*24 December 2026. The full description is [`openapi.json`](../../product/docs/openapi.json), made from the code.*
 
 For your firm's own software: practice management, a dashboard, a bot.
 

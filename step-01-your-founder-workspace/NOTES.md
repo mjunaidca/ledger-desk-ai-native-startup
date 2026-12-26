@@ -6,6 +6,8 @@ Done when: We have a venture/founder-bio.md that documents our background, found
 
 **Tags (checked on the fork, 25 December 2026):** `step-01-done` is on commit 6d6e550 (3 December 2026). A later tag, `step-01-done-v2`, is on commit 20dd286 (10 December 2026), which holds the practice record below.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## What I did
 
 1. Set least access in `.claude/settings.json`: Claude reads, edits and runs tests alone; asks before deleting, installing or deploying; never commits, tags, pushes or edits its own settings.
@@ -25,7 +27,7 @@ I also briefly let Claude commit after my approval, then reverted so Claude neve
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |

@@ -2,9 +2,11 @@
 
 **Done when:** we have interactive review screens in Claude and ChatGPT rendered by our MCP app. It will include a review screen, open tasks, monthly progress. Same page will be rendered on main and for approvals as passkeys cannot work from screen so user can get a link to open and approve.
 
-*(My words of 15 December 2026, 05:03 UTC, placed by Claude with typo fixes only.)*
+*(My words of 15 December 2026, 05:03 UTC.)*
 
 **Where the product runs:** staging https://ledger-desk-staging.mr-junaid-ca.workers.dev. Production came later, in step 26: https://ledger-desk-prod.mr-junaid-ca.workers.dev.
+
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## What could go wrong (mine, before building, 06:29 UTC)
 
@@ -12,7 +14,7 @@
 2. It's too generic theme making it more bad. Each screen must have a well thought and designed user journey and they flow together.
 3. We spend too much time thinking and don't test live early.
 
-*(My words, placed by Claude with typo fixes only. Compared with the review's findings at the close.)*
+*(My words. Compared with the review's findings at the close.)*
 
 ## Practice questions
 
@@ -24,7 +26,7 @@ Missed: Q4 and Q6, both Domain 4, Building Universal AI Applications (4.9 MCP Ap
 
 *(The two lines above repeat the paragraph before them in the layout the academy's checker reads; no new fact. Claude's log, 25 December 2026.)*
 
-## Where it stands (Claude's log, 15 December 2026, 09:35 UTC)
+## Where it stands (15 December 2026, 09:35 UTC)
 
 | Part of "Done when" | Now |
 | --- | --- |
@@ -33,7 +35,7 @@ Missed: Q4 and Q6, both Domain 4, Building Universal AI Applications (4.9 MCP Ap
 | Open tasks, review, monthly progress | Done: one month screen that opens on my next decision (my pick B), with a strip that counts every open item |
 | The same page on our own site for approvals, because passkeys cannot work inside the screen | Done: the approval page is now drawn with the chat screen's own entry card (`web/screens/shared/EntryCard.tsx`), and live it refuses a made-up link in words. A real link with entries has not been opened live: none was open |
 
-## What was done (Claude's log)
+## What was done
 
 - A live spike first, then a clickable prototype of the whole journey, before any real screen (my risks 1 and 3).
 - The front page: my clients, and for an owner or admin "Try Ledger Desk with a sample client" (last month's made-up books, one click).
@@ -43,7 +45,7 @@ Missed: Q4 and Q6, both Domain 4, Building Universal AI Applications (4.9 MCP Ap
 - Fixes from the Codex review, each test first (below).
 - Tests: 998 Workers and 407 database tests pass, typecheck and architecture check clean, on 15 December 2026 at 09:28 UTC. Every new guard was broken on purpose and its test seen failing, then restored (27 breaks this step; 2 were not caught at first, and their tests were tightened until they were).
 
-## Deviation: where the review marks live (Claude's log)
+## Deviation: where the review marks live
 
 The step asks for the half-finished review to be kept in a Durable Object named `org:<orgId>:user:<userId>`. Ledger Desk keeps it in the firm's existing coordinator object (`firm:<firmId>`), under a key made of the person, the client and the month. A new Durable Object class needs a remote migration, and remote migrations wait for my approval, which was not asked for in this step. The firm still comes only from the object's own name, and another firm's ID is refused (`venture/product/test/month/drafts.test.ts`). What would change it: I approve the migration, or marks must outlive the firm's coordinator. Logged in the decision log for me to confirm.
 
@@ -61,7 +63,7 @@ The step asks for the half-finished review to be kept in a Durable Object named 
 | The sample function trusts the user ID its database caller passes | Medium | Not done yet. Reaching it needs the Worker's own database role; no path from tool input was found |
 | Some screen tests read source rather than render | Low | Partly done: the shared card is now rendered with a hostile memo; the approval page is still not pressed in a browser test |
 
-**Later (Claude's log, 25 December 2026, read on main at `f09aebf`):** the two rows marked "Not done yet" were true on 15 December and were both closed the next day, in step 24.
+**Later (25 December 2026, read on main at `f09aebf`):** the two rows marked "Not done yet" were true on 15 December and were both closed the next day, in step 24.
 
 - *The sample card's month.* The front page and a second press now read the month from the sample's own books, not from today's date (`venture/product/src/sample/add.ts`, `sampleMonth`; `venture/product/src/tools/firm.ts`). Tests: "F-16 (step 24): the sample keeps the month its books are for when the calendar turns" in `venture/product/test/native/sample-client.node.ts`, and the front-page tests in `venture/product/test/mcp/server.test.ts`. Record: row F-16 of `venture/docs/security-review.md` ("Fixed in code 16 Dec 2026, on staging since 15:35 UTC").
 - *The sample function's trust in a passed user ID.* The function the app may call no longer takes a user ID: the person is the one set on the transaction, like the firm, and the old function is closed to the app's role (`venture/product/src/sample/signed-in-user.sql`, `second-sample.sql`). Tests in `venture/product/test/native/sample-client.node.ts`. Record: row F-08 of `venture/docs/security-review.md`. Left over, as that row says: the database still trusts our Worker to set the right person, as it does for the firm.
@@ -78,7 +80,7 @@ None of my three risks named the money risk Codex found first: a reviewer approv
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -108,7 +110,7 @@ Gilsdorf round 1: 9 out of 10 (the same grade as the line above, in the layout t
 
 From now we will slow down to be fully clear on value props and then ship.
 
-*(My words of 15 December 2026, 09:34 UTC, placed by Claude with typo fixes only.)*
+*(My words of 15 December 2026, 09:34 UTC.)*
 
 ## Co-founder interview (15 December 2026, 09:37 UTC)
 
@@ -122,7 +124,7 @@ From now we will slow down to be fully clear on value props and then ship.
 
 **Claude's push-back:** "Why me" says why I can build it, not why a firm would trust me with its approvals. That answer needs a real firm, not this step.
 
-**What we agree on (five lines, Claude's summary for me to confirm):**
+**What we agree on (five lines, Claude's summary, confirmed by me, 26 December 2026):**
 1. The screen shows the work; approving and signing stay on our page, behind the reviewer's passkey.
 2. The reviewer carries the risk, so the screen must show every line they approve, never only a total.
 3. One month screen that opens on the next decision, tested for who lands where.
@@ -139,10 +141,10 @@ From now we will slow down to be fully clear on value props and then ship.
 - 25 December 2026: the two closed Codex findings were read in the code and tests on main at `f09aebf`; the tests were not run again for this note, and "on staging since 15:35 UTC" is the security review's line, not checked live today.
 - The 26 breaks add this step's rounds from the thread: landing 2, screens 5, scenarios 3, approval page 4, note first 1, marks 5, Codex fixes 6, dark-theme chips 1.
 
-## Reflection (my words, typo fixes only)
+## Reflection (my words)
 
 - **What I learned:** How to design and plan what UIs to design, as we are designing headless apps and everything is in Claude. For this we brainstormed together and defined the value-driven flows and implemented them.
 - **What was hard and how I got past it:** It was difficult to pause first and think before we start building. The learning from the previous step help us pause and think.
 - **What I will learn next on my own:** By 19th of Dec we will revisit UIs as get to gen UI step. 1 gen UI screen.
 
-*(My words of 15 December 2026, 09:34 UTC, placed by Claude with typo fixes only: "brainstomed", "togather", "vlaue", "implelnted", "dififcult", "ause", "buildiing", "leanring", "puase", "propes". Words unchanged.)*
+*(My words of 15 December 2026, 09:34 UTC: "brainstomed", "togather", "vlaue", "implelnted", "dififcult", "ause", "buildiing", "leanring", "puase", "propes". Words unchanged.)*

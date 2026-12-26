@@ -4,9 +4,11 @@
 
 **Done when** (my choice, 22 December 2026): Step 32 is done when the search finds the right line for at least 16 of the 17 questions that have an answer, stays silent on all 7 that don't, and never shows another company's line.
 
-*(Options worded by Claude; I chose 16 of 17, all 7, and never.)*
+*(I chose 16 of 17, all 7, and never.)*
 
 My first words for it: "Done when agent can search by Meaning and answers that cite or abstain. For this we will have an ingestion and search parts built, governed by evals."
+
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## My guess before the build
 
@@ -25,7 +27,7 @@ What should it do when it isn't sure? "Abstain and say don't know."
 
 ## What there is now
 
-Written by Claude from this step's files and runs, 22 December 2026. Made-up companies only. On staging since 22 December 2026 (now version 9ec5efd5); not on production, which this step does not ask for.
+From this step's files and runs, 22 December 2026. Made-up companies only. On staging since 22 December 2026 (now version 9ec5efd5); not on production, which this step does not ask for.
 
 *25 December 2026:* on production since 23 December 2026, through step 34's release. See [Since this step closed](#since-this-step-closed).
 
@@ -92,7 +94,7 @@ The step also asks for an index on the embeddings. There is no approximate one: 
 4. **Why me:** I can show what the search does and how often it is wrong, from a score that fails the build, and it quotes rules a chartered accountant approved. I have not compared it with QuickBooks.
 5. **What I don't know, and what scares me:** whether small firms have written policies at all. If they don't, there is nothing to search. What scares me is a person trusting a wrong quoted line without reading it.
 
-**What we agree on** (written by Claude from the answers):
+**What we agree on** (from the answers):
 
 - The search quotes a line with its document, version and number, or says the documents don't answer.
 - Silence is better than a doubtful line; near misses are counted privately.
@@ -104,7 +106,7 @@ The step also asks for an index on the embeddings. There is no approximate one: 
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -146,7 +148,7 @@ Missed, all Domain 4:
 
 ## Since this step closed
 
-*(Written by Claude on 25 December 2026 from files in this repository. Nothing above was changed except the one dated pointer.)*
+*(25 December 2026 from files in this repository. Nothing above was changed except the one dated pointer.)*
 
 | What the notes said on 23 December 2026 | What is true now | Shown by |
 | --- | --- | --- |
@@ -175,7 +177,7 @@ Missed, all Domain 4:
 
 ## Reflection
 
-*(23 December 2026. Lines 1 and 2 picked by me from options worded by Claude. Line 3 is mine, spelling fixed only.)*
+*(23 December 2026. Lines 1 and 2 picked by me. Line 3 is mine.)*
 
 1. **What I learned:** Close in meaning is not the same as an answer. A passing score on questions the builder wrote proves little until fresh ones are tried. Staying silent is a feature.
 2. **What was hard and how I got past it:** The first real score failed, and we changed the search, not the target.

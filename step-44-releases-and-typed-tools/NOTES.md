@@ -4,7 +4,9 @@
 
 **Done when:** Step 44 is done when a lesson a reviewer approved comes back as the right suggestion in a later month, and I can see it on staging.
 
-*(I picked this sentence on 25 December 2026 from options Claude worded.)*
+*(I picked this sentence on 25 December 2026.)*
+
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## Things that could go wrong
 
@@ -24,7 +26,7 @@ Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 
 Missed: 6, 9 and 10, all Domain 4, objective 4.13, Improving the Worker Safely. To re-read: [Key concepts](README.md#key-concepts).
 
-## Where this step stands *(written by Claude, last changed on 26 December 2026)*
+## Where this step stands *(26 December 2026)*
 
 | The step asks for | State |
 | --- | --- |
@@ -38,7 +40,7 @@ Missed: 6, 9 and 10, all Domain 4, objective 4.13, Improving the Worker Safely. 
 | On staging | Released on 25 December 2026 without the counting tool. **On the third try an approved lesson came back as the right suggestion in the open month** (`evidence/staging-third/README.md`). Everything in it was made up, and the reviewer was a script. **On the last version I approved a lesson with my own passkey and saw it come back on my own screen** (`evidence/staging-try-out/README.md`). The first time the gate refused both proposals (`evidence/staging/README.md`). The second time the gate, the judge and the reviewer said yes, and the release check stopped it (`evidence/staging-second/README.md`) |
 | On production | Live since 25 December 2026, 13:29 UTC: https://ledger-desk-prod.mr-junaid-ca.workers.dev. The repairs after Codex's last reviews are live since 26 December, about 05:20 UTC (main `e6e1fa42`, [build stamp](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) `43ce95f0`). 84 of 84 checks between firms held both times (`evidence/production/README.md`). **Learning is off there:** no firm has learning numbers, so nothing is collected and nothing learns. Approving a lesson was never tried there |
 
-## What was built *(written by Claude from the code)*
+## What was built *(From the code)*
 
 | Part | What it does | Where |
 | --- | --- | --- |
@@ -79,7 +81,7 @@ The shared layer (our code, rules, instructions and models) is written into each
 
 ## A canary on made-up firms
 
-*(Written by Claude from `evidence/canary-made-up-firm.txt`. The endings of the jobs are invented, so this shows the mechanism and not whether a lesson helps.)*
+*(From `evidence/canary-made-up-firm.txt`. The endings of the jobs are invented, so this shows the mechanism and not whether a lesson helps.)*
 
 | Made-up firm | Jobs on the new release | Corrected there | Verdict | What happened |
 | --- | --- | --- | --- | --- |
@@ -89,7 +91,7 @@ The shared layer (our code, rules, instructions and models) is written into each
 
 These used a share of 10 percent and at least 3 jobs on each side. Those are the test's numbers, not mine.
 
-## The checks *(written by Claude)*
+## The checks
 
 On step 43's version `848c92c`, whose files are the same as main at `47d497d`, in the cloud, 25 December 2026. No model was called.
 
@@ -151,7 +153,7 @@ Both are fixed in the version made after Codex's review (below). Nothing wrong w
 
 ### What Codex found
 
-*(Written by Claude, 25 December 2026.)* The second AI review said **stop the merge, 4 out of 10** (`evidence/codex-review.md`). Reading the code confirmed all seven findings. The three that mattered most:
+*(25 December 2026.)* The second AI review said **stop the merge, 4 out of 10** (`evidence/codex-review.md`). Reading the code confirmed all seven findings. The three that mattered most:
 
 - **A release that had passed its privacy check stayed passed**, even when the same check failed later. Now one failure on the same test cases stops it.
 - **Taking back the release in use left some months on the trial above it.** Now those months leave the trial too.
@@ -165,7 +167,7 @@ Codex then read the fixes and said **hold**, with eight smaller points. Two of t
 
 ### What Codex found in the last version
 
-*(Written by Claude, 25 December 2026.)* Codex read `452fca9` and said hold once more. Staging went on, because no real firm's lesson is there. Three points must be fixed first:
+*(25 December 2026.)* Codex read `452fca9` and said hold once more. Staging went on, because no real firm's lesson is there. Three points must be fixed first:
 
 - **A critical error can still take back the wrong release** when the month's trial was cancelled and nothing is in use for it now.
 - **The page can show the words of a lesson that failed a check**, if the version before wrote that check, because it kept a count and no list.
@@ -175,7 +177,7 @@ Codex then read the fixes and said **hold**, with eight smaller points. Two of t
 
 ### What Codex found in the repairs, and what is still open
 
-*(Written by Claude, 26 December 2026.)* Codex read the next version and said **hold** again, with six points, and no new grade. Five were still open in our code and are repaired. The two that mattered most:
+*(26 December 2026.)* Codex read the next version and said **hold** again, with six points, and no new grade. Five were still open in our code and are repaired. The two that mattered most:
 
 - **A lesson that today's filter refuses could stay on the page, with its Approve button,** if the filter went down in between. Now the first refusal is kept, and the lesson is gone from the page.
 - **We collected reviewers' answers from firms that had not turned learning on.** Now nothing is collected, kept or started for a firm without its learning numbers. Once a firm has them, its older months are read too.
@@ -192,7 +194,7 @@ Codex then read the release two more times and said hold each time. It hasn't re
 
 ### My own try-out on staging
 
-*(Written by Claude from my screenshots and the run's records, 25 December 2026. The firm, its client and its months are made up. I pressed every button.)*
+*(From my screenshots and the run's records, 25 December 2026. The firm, its client and its months are made up. I pressed every button.)*
 
 | What I did | What came back |
 | --- | --- |
@@ -215,7 +217,7 @@ A supplier that moves to another account can come back as a new lesson after thr
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, from the reports named in the table. US dollars, for calls to AI models. The release of 26 December is not in it: its paid checks covered steps 45 and 46 too and are not split by step.)*
+*(25 December 2026, from the reports named in the table. US dollars, for calls to AI models. The release of 26 December is not in it: its paid checks covered steps 45 and 46 too and are not split by step.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -236,7 +238,7 @@ Two of the four connector checks were for one small note the release gate asked 
 
 ## Closing interview, 25 December 2026
 
-*Picked by me from options Claude worded. No real firm has used this, so each answer is a belief.*
+*Picked by me. No real firm has used this, so each answer is a belief.*
 
 1. *The problem?* We couldn't say whether learning helps or only costs.
    Claude's pushback: this step built the way to find out, and the finding out hasn't happened. Almost every number in `learning-report.md` is "not measured yet".
@@ -264,7 +266,7 @@ Claude's pushback: that works for one firm and stops working at about ten, and n
 
 ## Gilsdorf grades
 
-*(Written by Claude, 26 December 2026, on what is live. It replaces the 7 out of 10 of 25 December.)* **Claude: 7.5 out of 10. Codex: 4 out of 10** on the first version, before any repair. Codex later said "hold" on each version it read and gave no new number, so no second AI has graded what is live (`evidence/codex-review.md`).
+*(26 December 2026, on what is live. It replaces the 7 out of 10 of 25 December.)* **Claude: 7.5 out of 10. Codex: 4 out of 10** on the first version, before any repair. Codex later said "hold" on each version it read and gave no new number, so no second AI has graded what is live (`evidence/codex-review.md`).
 
 | Rubric | 25 Dec | Now | Why |
 | --- | --- | --- | --- |

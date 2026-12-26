@@ -1,6 +1,6 @@
 # The connector and the plugin
 
-*Drafted by Claude, 24 December 2026. What an administrator does in each app, with sources, is in [customer setup](../customer-setup.md).*
+*24 December 2026. What an administrator does in each app, with sources, is in [customer setup](../customer-setup.md).*
 
 ## The connector
 

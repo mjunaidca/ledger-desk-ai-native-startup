@@ -16,7 +16,9 @@
 | Switching passwords off without signing in | 401: refused |
 | The sandbox | Off, as it is by default. It needs a yes of its own |
 
-**Not done yet: the 84 checks that one firm can't reach another's data, on this version.** The first try stopped before any check, because the Mac's connection was reset. A second was running when this was written. Until its result is here, only the tests before the release show the walls for this version.
+**One firm can't reach another's data: 84 checks on this version, 11:09 to 11:12 UTC, all as they should be.** No answer of 500 or more, and nothing had to be asked twice: [every check](cross-tenant-production-2026-12-26.txt). The people in it sign in with our own passwords, so it doesn't try a firm's own sign-in.
+
+**What was different this time:** the test browser used TLS 1.2 without QUIC. The Mac's network reset Chrome's usual connection to both sites, and the first try stopped there, before any check. The suite's code and the site's settings are unchanged. The checks are about what the server answers to whom, and that doesn't depend on the kind of connection.
 
 **Not checked on production:** a firm's own sign-in with a real identity provider, a signed-in person's pages on this version, and the status board's time. The board was measured on [staging](status-board-staging.md#the-repaired-version-26-december-2026-1012-to-1013-utc).
 

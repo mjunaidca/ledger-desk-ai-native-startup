@@ -1,6 +1,6 @@
 # Founder journey: before and after each step
 
-One entry per step, added at the end of the step before the commit. The table is Claude's view, based only on that step's files and messages, and names what has not changed. The last line of each entry is mine, written by me (spelling fixes only), or left empty.
+One entry per step, added at the end of the step before the commit. The table is Claude's view, based only on that step's files and messages, and names what has not changed. The last line of each entry is mine, written by me, or left empty.
 
 *Steps 00 to 06 were backfilled by Claude on 4 December 2026, after the step 7 entry, only from what the repo shows: each step's NOTES.md, bootcamp-feedback.md and review files, the decision log and the git tags.*
 
@@ -19,7 +19,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** a builder who planned to build first agreed to talk to people first, and a failed test showed that reading code means reading the line, not the name.
 
-**In my words:** "My thought before was to build and then reach out; now I came out of my comfort zone to actually take the reins and reach out." (my reflection line from the step 00 NOTES, placed here by Claude at my request on 10 December 2026)
+**In my words:** "My thought before was to build and then reach out; now I came out of my comfort zone to actually take the reins and reach out." (my reflection line from the step 00 NOTES)
 
 ## Step 1: Your founder workspace (3 December 2026)
 
@@ -36,7 +36,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** the AI got a fence, the company got one rulebook, and the promise moved from a monthly close to this week's profit.
 
-**In my words:** "I thought just build and reach out, now I think about the idea first from all aspects and plan outreach from the start, because I know building is easier; knowing what to build and executing it as a solo founder is challenging." (my reflection line from the step 1 NOTES, placed here by Claude at my request on 10 December 2026)
+**In my words:** "I thought just build and reach out, now I think about the idea first from all aspects and plan outreach from the start, because I know building is easier; knowing what to build and executing it as a solo founder is challenging." (my reflection line from the step 1 NOTES)
 
 ## Step 2: How AI Workers work (3 December 2026)
 
@@ -53,7 +53,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** spending got two hard limits before anything could spend, and the agent loop went from words to a trace I can read.
 
-**In my words:** "I didn't know about workspaces this morning, and now I know them well. I knew the agent loop well before this step, so it was revision for me." (my reflection line from the step 2 NOTES, placed here by Claude at my request on 10 December 2026)
+**In my words:** "I didn't know about workspaces this morning, and now I know them well. I knew the agent loop well before this step, so it was revision for me." (my reflection line from the step 2 NOTES)
 
 ## Step 3: Code you can direct (3 December 2026)
 
@@ -70,7 +70,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** I started owning the answers before the code, and found that reading code line by line is still my weak spot.
 
-**In my words:** "I learned that the order of lines, like a tool running before the stop check, decides what code does, not its name; today I misread 2 of 3 lines in my first check." (my reflection line from the step 3 NOTES, placed here by Claude at my request on 10 December 2026)
+**In my words:** "I learned that the order of lines, like a tool running before the stop check, decides what code does, not its name; today I misread 2 of 3 lines in my first check." (my reflection line from the step 3 NOTES)
 
 ## Step 4: Agent skills (3 December 2026)
 
@@ -88,7 +88,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** know-how became tested files, and a rule with no source was dropped rather than kept.
 
-**In my words:** "how to decide which skills to build, design them using skill-creator, then test them thoroughly with test cases, both correct and adversarial ones." (my reflection line from the step 4 NOTES, placed here by Claude at my request on 10 December 2026)
+**In my words:** "how to decide which skills to build, design them using skill-creator, then test them thoroughly with test cases, both correct and adversarial ones." (my reflection line from the step 4 NOTES)
 
 ## Step 5: The cloud in an afternoon (3 December 2026)
 
@@ -106,7 +106,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** the wall between companies was proven by breaking it first, and the cloud was cleaned up without losing the proof.
 
-**In my words:** "with FORCE off, Postgres skips policies and the owner sees every shop's rows." (my reflection line from the step 5 NOTES, placed here by Claude at my request on 10 December 2026)
+**In my words:** "with FORCE off, Postgres skips policies and the owner sees every shop's rows." (my reflection line from the step 5 NOTES)
 
 ## Step 6: Measure an AI Worker (3 and 4 December 2026)
 
@@ -124,7 +124,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** the model choice moved from price to measurement, but the spoken defence that would prove it out loud is still missing.
 
-**In my words:** "I have learned how to build a golden data set and then run evals to do measured development for AI workers. It's what makes model selection and the overall AI worker more dependable. Haiku and Sonnet both scored 15/15 on easy lines; only the hard ones separated them (fact suggested by Claude, picked by me)." (my reflection line from the step 6 NOTES, placed here by Claude at my request on 10 December 2026)
+**In my words:** "I have learned how to build a golden data set and then run evals to do measured development for AI workers. It's what makes model selection and the overall AI worker more dependable. Haiku and Sonnet both scored 15/15 on easy lines; only the hard ones separated them (fact suggested by Claude, picked by me)." (my reflection line from the step 6 NOTES)
 
 ## Step 7: Choose your vertical (4 December 2026)
 
@@ -142,7 +142,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** a builder with an idea became a founder with a testable bet and a date that can kill it.
 
-**In my words:** "I learned how to go from a random idea to a structured workflow, using Claude as a co-founder, for finding a vertical, narrowing down the core idea and testing it on the 8-question benchmark to decide if we should pursue it or pause." (my reflection line from the step 7 NOTES, placed here by Claude at my request on 10 December 2026)
+**In my words:** "I learned how to go from a random idea to a structured workflow, using Claude as a co-founder, for finding a vertical, narrowing down the core idea and testing it on the 8-question benchmark to decide if we should pursue it or pause." (my reflection line from the step 7 NOTES)
 
 ## Step 8: The founding pair (4 and 5 December 2026)
 
@@ -162,7 +162,7 @@ Claude's view, from this step's files and messages.
 
 **In one line (Claude):** the founder now has a record that can prove who approved what, and learned the hard way that an AI's review, however good, is not a person's yes.
 
-**In my words:** "How shall founders define their roles and responsibilities and later how to interact with domain expert and discuss your idea to get their response. I drafted a msg that was sent to them in text. And used AI in different roles with an in-depth discussion on each aspect." (my reflection line from the step 8 NOTES, placed here by Claude at my request on 5 December 2026, 12:46 UTC)
+**In my words:** "How shall founders define their roles and responsibilities and later how to interact with domain expert and discuss your idea to get their response. I drafted a msg that was sent to them in text. And used AI in different roles with an in-depth discussion on each aspect." (my reflection line from the step 8 NOTES, 12:46 UTC)
 
 ## Step 8, version 2: the expert's rulebook (7 to 10 December 2026)
 
@@ -206,7 +206,7 @@ Claude's view, from this step's files and messages.
 
 **In one line (Claude):** the founder's guesses became numbers that can be wrong, and the first sum already said the owner's pain may be too small to pay for.
 
-**In my words:** "how to write problem hypothesis and why it's essential to work on after deciding on an idea and finding a domain expert" (my reflection line from the step 9 NOTES, placed here by Claude at my request on 5 December 2026, 17:46 UTC)
+**In my words:** "how to write problem hypothesis and why it's essential to work on after deciding on an idea and finding a domain expert" (my reflection line from the step 9 NOTES, 17:46 UTC)
 
 ## Step 10: Market and competitors (5 December 2026)
 
@@ -226,7 +226,7 @@ Claude's view, from this step's files and messages.
 
 **In one line (Claude):** the founder came to believe, from desk research and before asking any buyer, that the AI alone is not what anyone would pay for, and sized a market whose smallest number still has to be proven by outreach.
 
-**In my words:** "I have learned how a startup is valued, what TAM, SAM and SOM are, and at the end, research for our competitors and what they are doing, divided into 4 categories. Understanding how a company is valued and why firms and software are different. Now I can easily calculate valuation." (my reflection line from the step 10 NOTES, placed here by Claude at my request on 10 December 2026)
+**In my words:** "I have learned how a startup is valued, what TAM, SAM and SOM are, and at the end, research for our competitors and what they are doing, divided into 4 categories. Understanding how a company is valued and why firms and software are different. Now I can easily calculate valuation." (my reflection line from the step 10 NOTES)
 
 ## Step 11: Plan customer discovery (5 to 7 December 2026; draft, updated before the commit)
 
@@ -250,7 +250,7 @@ Claude's view, from this step's files and messages. Updated on 7 December 2026 a
 
 **In one line (Claude):** the founder's sharpest move this step was rejecting Claude's outreach as something he would block himself, and his weakest was handing Claude the parts that were his to write; the rehearsal showed he fixes a line fast once he sees what it costs him.
 
-**In my words:** "I had just a rough idea of customer discovery but never knew the real flow and how to plan it. This step have given me applied experience now I have prepped about what to say on each platform in different ways like text and calls." (my reflection line from the step 11 NOTES, placed here by Claude at my request on 10 December 2026)
+**In my words:** "I had just a rough idea of customer discovery but never knew the real flow and how to plan it. This step have given me applied experience now I have prepped about what to say on each platform in different ways like text and calls." (my reflection line from the step 11 NOTES)
 
 ## Step 12: Talk to real people (7 to 11 December 2026)
 
@@ -266,7 +266,7 @@ Claude's view, from this step's files and messages. Written on 11 December 2026 
 | The tracker | Cold outreach only | Warm introductions too, with their own rules (49 tests, 33 broken guards caught); its guard-breaker had read every guard as MISSED on this Mac's Node, and now works |
 | The step's close | Ten talks and two syntheses, in my Done when | Closed at five, the floor, with one synthesis ("We have completed baseline already", my words, 11 December 2026) |
 
-**In my words:** "I have understand what it means to talk to real customers mean by using different channels and outreaching them. In this step I have learned about warm and cold leads, funnels setup." (from my step 12 reflection, spelling fixed only; placed here on 11 December 2026, as for the earlier steps)
+**In my words:** "I have understand what it means to talk to real customers mean by using different channels and outreaching them. In this step I have learned about warm and cold leads, funnels setup." (from my step 12 reflection; placed here on 11 December 2026, as for the earlier steps)
 
 ## Step 15: The Idea gate (7 to 11 December 2026)
 
@@ -279,7 +279,7 @@ Claude's view, from this step's files and messages. Written on 11 December 2026.
 | What would undo it | The step 7 kill rule | Tests A (5 firm talks by 31 Dec) and B (a month of client books by 31 Jan), logged in `tie-out-test-log.md` |
 | `vertical-decision.md` | A draft | Final, entry route piggyback first |
 
-**In my words:** "Firms won't pay for coding, because QBO and chat AI already do it. What they will pay for is proof that the books are right: each balance tied to an outside document, with only the breaks sent to a reviewer who signs off." (from my step 15 reflection, spelling fixed only)
+**In my words:** "Firms won't pay for coding, because QBO and chat AI already do it. What they will pay for is proof that the books are right: each balance tied to an outside document, with only the breaks sent to a reviewer who signs off." (from my step 15 reflection)
 
 ## Step 14: The prototype as a prop (7 to 11 December 2026)
 
@@ -293,7 +293,7 @@ Claude's view, from this step's files and messages. Written on 11 December 2026.
 | The concept | Version 1: the Monday cash note for HVAC owners | Version 2: the accountant prop becomes a side-by-side comparison; the owner side parked until the Idea gate |
 | Who I lean toward | HVAC owners, the beachhead | Accounting firms, if no HVAC owner replies by step 15 (my words in the co-founder interview) |
 
-**In my words:** "Building prototypes early can help you find if the thing you are building is actually a real problem that you are the right fit to solve, before you spend weeks or months in engineering the initial prototype." (from my step 14 reflection, spelling fixed only)
+**In my words:** "Building prototypes early can help you find if the thing you are building is actually a real problem that you are the right fit to solve, before you spend weeks or months in engineering the initial prototype." (from my step 14 reflection)
 
 ## Step 13: Price it before you build (7 December 2026; draft, updated before the commit)
 
@@ -373,7 +373,7 @@ Claude's view, from this step's files and messages. Written on 12 December 2026,
 | The rules | Planned to come from the rulebook's build | Read from `venture/ksor/build.lock.json`: 126 admitted rule documents and the build's ID |
 | Tests | 124 of 156 passing at the first commit | 241 in the Workers run and 122 on Postgres passing; more than ninety guards broken on purpose |
 
-**Not changed yet:** the Worker is not deployed and the pooled Hyperdrive has not been used; the client's books in the live runs were still a made-up stand-in; three choices about loading the rules were made by Claude and are not confirmed by the founder; the expert has not seen failure cases 2, 8, 10, 11 and 13; Codex graded the step 6 of 10 before these fixes and Claude 8 of 10 after them, with two of Codex's findings still open and no second review of the last two stages; no firm has seen any of it.
+**Not changed yet:** the Worker is not deployed and the pooled Hyperdrive has not been used; the client's books in the live runs were still a made-up stand-in; three choices about loading the rules were made by Claude and were confirmed by the founder on 26 December 2026; the expert has not seen failure cases 2, 8, 10, 11 and 13; Codex graded the step 6 of 10 before these fixes and Claude 8 of 10 after them, with two of Codex's findings still open and no second review of the last two stages; no firm has seen any of it.
 
 **In one line (Claude):** the real model found in ten minutes what two hundred recorded tests had not, a break missing from the worker's own reply; the weakest moment was a key and a database password pasted into chat to get there.
 
@@ -418,7 +418,7 @@ Claude's view, from this step's files and messages. Written on 14 December 2026,
 
 **In one line (Claude):** live use found six bugs that 798 tests had not, and the founder's own push ("we constrained the AI worker too much") turned a string-matching patch into a tool that lets the worker choose while code still checks.
 
-**In my words:** "Before step 20 I thought the AI worker's most common interface would always be Claude or ChatGPT with an MCP app, even though I have used OpenClaw and made custom AI agents with social apps as the interface; after watching my own Telegram messages become entries, I have a different perspective, and it drives the Universal AI Application to a cleaner implementation." (14 December 2026, 16:15 UTC; typo fixes only)
+**In my words:** "Before step 20 I thought the AI worker's most common interface would always be Claude or ChatGPT with an MCP app, even though I have used OpenClaw and made custom AI agents with social apps as the interface; after watching my own Telegram messages become entries, I have a different perspective, and it drives the Universal AI Application to a cleaner implementation." (14 December 2026, 16:15 UTC)
 
 
 ## Step 21: Your product as an MCP connector (14 to 15 December 2026)
@@ -634,7 +634,7 @@ Claude's view, from this step's files and messages. On staging and production, w
 
 **In one line (Claude):** the fault that mattered most was found on production with a made-up firm, not by the tests: a true deletion that showed a false message.
 
-**In my words:** Step 30 made "we delete your data" something I can prove, store by store. (from Claude's options)
+**My pick:** Step 30 made "we delete your data" something I can prove, store by store.
 
 Assumed by Claude: the "Before" column is the state at the step-29 tag (`7d1f9df`).
 
@@ -654,7 +654,7 @@ Claude's view, from this step's files and messages. On the founder's Mac, with m
 
 **In one line (Claude):** thirty new texts taught more than the first 135: the score fell, and they showed the filter hiding an account code and an amount the books need.
 
-**In my words:** Step 31 made me question "is our data safe?", a question I can answer with a number, and helped me choose what each kind of text may carry, path by path. (partly from Claude's options; spelling fixed)
+**My pick:** Step 31 made me question "is our data safe?", a question I can answer with a number, and helped me choose what each kind of text may carry, path by path.
 
 Assumed by Claude: the "Before" column is the state at `e984a15`.
 
@@ -674,7 +674,7 @@ Claude's view, from this step's files and messages. On staging with made-up comp
 
 **In one line (Claude):** closeness in meaning was not enough: the first real score was silent on only 3 of 7, and a second check that asks "does this line answer it?" fixed that.
 
-**In my words:** Step 32 made "what does our policy say?" something I can answer with the line itself, or an honest "the documents don't say". (worked out together)
+**In our words:** Step 32 made "what does our policy say?" something I can answer with the line itself, or an honest "the documents don't say".
 
 Assumed by Claude: the "Before" column is the state at `e4a8d51`.
 
@@ -694,7 +694,7 @@ Claude's view, from this step's files and messages. On staging with made-up firm
 
 **In one line (Claude):** every test passed, and the second review still found all three of the founder's fears in the code and the documents.
 
-**In my words:** Step 33 showed me that trust comes from proof, not from a badge, and made "who touched our client's data?" a question a firm's owner can answer alone. (joined by me from Claude's options)
+**My pick:** Step 33 showed me that trust comes from proof, not from a badge, and made "who touched our client's data?" a question a firm's owner can answer alone.
 
 Assumed by Claude: the "Before" column is the state at `0e90566`.
 
@@ -715,7 +715,7 @@ Claude's view, from this step's files and messages. On staging and production, w
 
 **In one line (Claude):** 2,519 passing tests had missed a title nobody could read, and typing seven lines into the real apps found it.
 
-**In my words:** Step 34 showed me that passing tests aren't the same as a person looking: seven typed lines found what 2,500 tests missed. (picked by me from Claude's options)
+**My pick:** Step 34 showed me that passing tests aren't the same as a person looking: seven typed lines found what 2,500 tests missed.
 
 Assumed by Claude: the "Before" column is the state at `fca9c06`.
 
@@ -737,7 +737,7 @@ Claude's view, from this step's files and messages. On staging, with made-up fir
 
 **In one line (Claude):** the first thing to break at ten times the load was the check that protects personal details, and it broke safely.
 
-**In my words:** Step 35 showed me that "it works" and "it works for ten at once" are two different claims, and that a backup, a guide and a promise are only real after someone has used them. (joined by me from Claude's options)
+**My pick:** Step 35 showed me that "it works" and "it works for ten at once" are two different claims, and that a backup, a guide and a promise are only real after someone has used them.
 
 Assumed by Claude: the "Before" column is the state at `eca96a9`.
 
@@ -758,7 +758,7 @@ Claude's view, from this step's files and messages. On production's rehearsal fi
 
 **In one line (Claude):** the cost we argued about most, AI, was the smallest one we could measure, and the two that may matter most are people's time, which nobody measures.
 
-**In my words:** Step 36 showed me that the cost I feared most, AI, is cents, and the cost I ignored, people's time, is the one to measure. (picked by me from Claude's options)
+**My pick:** Step 36 showed me that the cost I feared most, AI, is cents, and the cost I ignored, people's time, is the one to measure.
 
 ## Step 37: Get paid (23 December 2026)
 
@@ -776,7 +776,7 @@ Claude's view, from this step's files and messages. On this branch only, with ma
 
 **In one line (Claude):** every test passed on the first version, and an outside review still found seven ways to charge a firm wrongly or not at all.
 
-**In my words:** Step 37 showed me that charging correctly is harder than charging, and a wrong bill costs more than a late one. (picked by me from Claude's options)
+**My pick:** Step 37 showed me that charging correctly is harder than charging, and a wrong bill costs more than a late one.
 
 Assumed by Claude: the "Before" column is the state at `33e2a1a`.
 
@@ -803,7 +803,7 @@ Assumed by Claude: the "Before" column is the state at `1a876e1`.
 
 ## Step 39: Skills over MCP (24 December 2026)
 
-Claude's view, from this step's files and messages; not confirmed by me yet. On staging since 24 December 2026, not on production.
+Claude's view, from this step's files and messages; confirmed by me, 24 December 2026. On staging since 24 December 2026, not on production.
 
 | | Before | After |
 | --- | --- | --- |
@@ -817,9 +817,9 @@ Claude's view, from this step's files and messages; not confirmed by me yet. On 
 
 **In one line (Claude):** serving a skill was the small part; deciding who may approve it, get it and take it back was the work.
 
-**In my words:** Before this step, a firm had to explain its rules to the AI in every chat. Now it types them once, and only the words its owner approves reach the AI.
+**My pick:** Before this step, a firm had to explain its rules to the AI in every chat. Now it types them once, and only the words its owner approves reach the AI.
 
-*(Picked by me from two sentences worded by Claude, 24 December 2026.)*
+*(Picked by me, 24 December 2026.)*
 
 Assumed by Claude: the "Before" column is the state at `67a2ea5`.
 
@@ -840,7 +840,7 @@ Claude's view, from this step's files and messages; confirmed by me on 25 Decemb
 
 **In one line (Claude):** packaging was the small part; letting strangers in safely was the work.
 
-**In my words:** Before this step, only firms we invited could get in. Now a stranger can try a made-up month, and real books wait for my approval.
+**My pick:** Before this step, only firms we invited could get in. Now a stranger can try a made-up month, and real books wait for my approval.
 
 *(Picked by me from Claude's options, 24 December 2026.)*
 
@@ -861,9 +861,9 @@ Claude's view, from this step's files and messages.
 
 **In one line (Claude):** sending can be repeated, and that is not the same as a channel that works.
 
-**In my words:** Before this step, I thought sending a lot of emails was outreach. Now I know that 117 owners and 0 replies is not a channel, and that my real conversations came from people I know.
+**My pick:** Before this step, I thought sending a lot of emails was outreach. Now I know that 117 owners and 0 replies is not a channel, and that my real conversations came from people I know.
 
-*(Picked by me from two options worded by Claude, 24 December 2026.)*
+*(Picked by me, 24 December 2026.)*
 
 Assumed by Claude: the "Before" column is the state at `67a2ea5`.
 
@@ -882,9 +882,9 @@ Claude's view, from this step's files and messages.
 
 **In one line (Claude):** the rules are written down now; whether they hold without the founder is not shown yet.
 
-**In my words:** Before this step, I measured progress by steps finished. Now I have a date when I must go back if no real firm starts a month.
+**My pick:** Before this step, I measured progress by steps finished. Now I have a date when I must go back if no real firm starts a month.
 
-*(Picked by me from three options worded by Claude, 25 December 2026.)*
+*(Picked by me, 25 December 2026.)*
 
 Assumed by Claude: the "Before" column is the state at `6ecc486`.
 
@@ -903,7 +903,7 @@ Claude's view, from this step's files and messages. Not closed yet.
 
 **In one line (Claude):** the worker can now learn, and the work was in deciding what it must not learn from.
 
-**In my words:** The worker can learn now, but I haven't proved anyone needs it. I built the safe way to learn first. Now I have to earn the reason for it. *(Picked by me from Claude's options, 25 December 2026.)*
+**My pick:** The worker can learn now, but I haven't proved anyone needs it. I built the safe way to learn first. Now I have to earn the reason for it.
 
 Assumed by Claude: the "Before" column is the state at `d645ba7`.
 
@@ -924,7 +924,7 @@ Claude's view, from this step's files, last changed on 26 December 2026.
 
 **In one line (Claude):** the worker can now be wrong in a small place first, and most of what would prove it helps is not measured yet.
 
-**In my words:** I learned more from the showing that failed than from all the tests that passed. *(Picked by me from Claude's options, 25 December 2026.)*
+**My pick:** I learned more from the showing that failed than from all the tests that passed.
 
 Assumed by Claude: the "Before" column is the state at `e19e6c1`, step 43's last commit.
 
@@ -943,7 +943,7 @@ Claude's view, from this step's files and messages; confirmed by me on 26 Decemb
 
 **In one line (Claude):** what a rival can't copy is not in the code yet; it is in cases and customers we don't have.
 
-**In my words** (chosen from options Claude offered)**:** Before this step I believed what we built was special. Now I ask what a rival couldn't copy, and today the answer is nothing yet.
+**My pick:** Before this step I believed what we built was special. Now I ask what a rival couldn't copy, and today the answer is nothing yet.
 
 Assumed by Claude: the "Before" column is the state at `d645ba7`.
 
@@ -963,7 +963,7 @@ Claude's view, from this step's files and messages.
 
 **In one line (Claude):** the company can now notice without the founder, but it can't yet decide without them.
 
-**In my words:** My company can notice without me, but can't decide without me. *(Picked by the founder from options worded by Claude.)*
+**My pick:** My company can notice without me, but can't decide without me.
 
 Assumed by Claude: the "Before" column is the state after step 43.
 

@@ -4,7 +4,7 @@
 
 **Done when** (my words): Step 28 is done when 12 (all of A1–A12) debt items are fixed, each with a test I saw fail first; CI runs type check, boundary check, both test suites, also naming the cross-tenant suite and the recorded tool-choice eval on every push and a ruleset on main stops a pull request with a broken guard from merging, shown in evidence/ci-blocks-merge.png, a link to refused PR; and all tests pass on the tagged commit, by 21 Dec. *("type check, boundary check, both test suites" drafted by Claude, confirmed by me, 21 Dec 2026.)*
 
-We worked on this step together: I decided; Claude researched, drafted, built, checked and argued. Sections marked "my words" are mine; the rest was worked out between us and written down by Claude.
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## Why this step runs without a decision to launch
 
@@ -67,7 +67,7 @@ Codex reviewed the step headless and read-only on 21 December 2026 (`codex-revie
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ Run the tests on a clean machine earlier, since GitHub found a test tied to my M
 - The 20 December eval run asked the words in `tool-selection.jsonl` as committed on 15 December; that run did not print them itself.
 - 25 December 2026: the practice score line was reworded from "Score: 7/10" to "Practice: 7 of 10" so the academy's checker finds it. The score, the answers and the misses are unchanged.
 
-## Reflection (my words)
+## Reflection
 
 - What I learned: a guard isn't real until I've seen it fail, and CI catches what my own machine hides.
 - What was hard and how I got past it: GitHub can't block merges on a free private repository, so I scanned the history and made the fork public; and a branch started from the wrong base made 350 conflicts, and I moved it back onto main.

@@ -1,6 +1,6 @@
 # The demo and the sandbox
 
-*Step 47, 24 December 2026. Drafted by Claude. The words to say are suggestions for the founder. **Neither part has been shown to a prospect**, and the sandbox is switched off on the live service.*
+*Step 47, 24 December 2026. The words to say are suggestions for the founder. **Neither part has been shown to a prospect**, and the sandbox is switched off on the live service.*
 
 | | The demo | The sandbox |
 | --- | --- | --- |

@@ -4,6 +4,8 @@
 
 **Status (9 December 2026):** tagged `step-03-done` (commit 282858f, 3 December 2026). Tests were committed failing before any code (commit 8081fff); 17 of 17 pass, run again on 9 December 2026. The terminal output of every run is pasted in [test-runs.md](test-runs.md). Tests 1 to 12 are unchanged since 8081fff. `REVIEW.md` line numbers match `match.ts` as it is now. Practice questions: 9 of 10, answered after the tag. No defence is due in this step. Open: review findings 1, 3 to 5 and 7 to 9, listed in `REVIEW.md` and in `SPEC.md` under "Open questions"; three have briefs in [briefs.md](briefs.md).
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## Tests first
 
 - 3 December 2026, on my Mac, before any match.ts existed: `npm test` failed with "Cannot find module './match.ts'" (Test Files 1 failed, no tests ran).
@@ -32,7 +34,7 @@ Full terminal output for each run: [test-runs.md](test-runs.md). The only later 
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -71,7 +73,7 @@ Missed: Q6 (I was sure). Domain 1 (1.2)
 
 - [`screenshots/npm-test-17-of-17.png`](screenshots/npm-test-17-of-17.png): `npm test` in `venture/toolkit/match-bank-line`, run by Claude on my Mac on 5 December 2026 at 23:37 UTC: 17 of 17 pass. Added after `step-03-done` was tagged, so the tag doesn't contain it.
 
-## Later evidence (added by Claude on 25 December 2026, from files in this fork)
+## Later evidence (added 25 December 2026, from files in this fork)
 
 - The third reflection line below set a task for 10 December 2026. [`venture/docs/learn-next-tracker.md`](../venture/docs/learn-next-tracker.md), row 03, records it as missed by my choice on 4 December 2026: 2 of the 5 questions were answered, 0.5 of 2 right. The line itself is left as I wrote it.
 - The status line's "17 of 17 pass, run again on 9 December 2026" was not run again for this note.

@@ -1,12 +1,12 @@
 # Step 12 notes
 
-**Done when** (my words, second draft, 7 December 2026, 06:32 UTC; spelling fixed only): "Done when I have held 10 real interviews by 19 Dec 2026 (at least 5, with the reason in NOTES if fewer than 10), each with an INT file and a same-day debrief from interview-debrief skill, two syntheses, and venture/evidence/interviews/synthesis-1.md and synthesis-2.md, after every five and tracker is updated after each conversation."
+**Done when** (my words, second draft, 7 December 2026, 06:32 UTC): "Done when I have held 10 real interviews by 19 Dec 2026 (at least 5, with the reason in NOTES if fewer than 10), each with an INT file and a same-day debrief from interview-debrief skill, two syntheses, and venture/evidence/interviews/synthesis-1.md and synthesis-2.md, after every five and tracker is updated after each conversation."
 
 *First draft (06:20 UTC) was the README's "What you will build" list; Claude graded it 6/10 (no date, no own measure).*
 
-**How we worked on this step:** Claude and I worked on it together as co-founders. I made the decisions; Claude researched, drafted, built, checked and argued against my picks. Sections marked "my words" are mine, with only spelling fixed. Everything else was worked out between us and written down by Claude.
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
-## Three things that could go wrong (my words, 7 December 2026, 06:36 UTC; spelling fixed only)
+## Three things that could go wrong (my words, 7 December 2026, 06:36 UTC)
 
 1. I don't start outreaching and defer it.
 2. Avoid to make calls.
@@ -20,7 +20,7 @@ Practice: 7 of 10. None marked as a guess.
 
 Missed: questions 3 (choose two; one answer given, one of the two right), 4 and 6, all Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes). Re-read: this step's README, "Key concepts".
 
-## Five more talks (written by Claude, 26 December 2026; not yet confirmed by me)
+## Five more talks (26 December 2026; confirmed by me, 26 December 2026)
 
 This part is newer than everything below it. Where the sections of 11 December say "five talks" or "no synthesis 2", they describe that day.
 
@@ -31,7 +31,7 @@ This part is newer than everything below it. Where the sections of 11 December s
 - **Still missing:** the day of each talk isn't stated, so a same-day debrief can't be shown. No guess was written down before a talk. How I know each person isn't stated. That the talks were real and agreed to rests on my short answers in chat, quoted in each file.
 - **The grades below are from 11 December.** The step hasn't been graded again since these talks.
 
-### Closing at 8 of 10 (written by Claude, 26 December 2026)
+### Closing at 8 of 10 (26 December 2026)
 
 I asked on 26 December to close this step now. It closes with **8 interviews of the 10** the step asks for. Five is the floor for a pass, with the reason written here.
 
@@ -39,7 +39,7 @@ I asked on 26 December to close this step now. It closes with **8 interviews of 
 - **Not met, and it stays that way:** ten interviews by 19 December, and a same-day debrief for each. Nothing has been added to make up the difference: no made-up or practice talk is counted.
 - **Now there:** an interview file for each talk, and both syntheses.
 
-**Why I stopped at 8** (my pick on 26 December 2026, "both", from two options worded by Claude):
+**Why I stopped at 8** (my pick on 26 December 2026, "both"):
 
 1. None of the 132 firms I wrote to replied, so I spoke to people I could reach.
 2. I chose to ship the product instead of holding two more talks.
@@ -48,9 +48,9 @@ I asked on 26 December to close this step now. It closes with **8 interviews of 
 
 None of the 132 firms I sent a first message to (117 owners in Florida and Arizona, 15 US practices) has replied in the tracker, so all five interviews came from people I reached directly: four at local accounting firms and one manager of a small US remodeling company.
 
-Four of the five meet the local firm profile, which asks for someone who did or reviewed a client's close in the last 3 months, with their role written down: a CA partner, a CA intern and a qualified CA in a job, all active in client closes ("yes they are all active", my answer on 11 December 2026), and an employed CA who works on client closes ([INT-01](../venture/evidence/interviews/INT-01.md) to [INT-04](../venture/evidence/interviews/INT-04.md)). [INT-05](../venture/evidence/interviews/INT-05.md) fits no written profile and counts by my decision after the talk ([decision log](../venture/docs/decision-log.md), 11 December). All five are people I know personally. INT-04's talk was on 9 December and the other four on 10 December; all five were written up on 11 December. On the timing, my words (11:23 UTC; spelling fixed only): "overall half were within 24 hours i.e. it is 10 Dec evening and reported before 24 hours".
+Four of the five meet the local firm profile, which asks for someone who did or reviewed a client's close in the last 3 months, with their role written down: a CA partner, a CA intern and a qualified CA in a job, all active in client closes ("yes they are all active", my answer on 11 December 2026), and an employed CA who works on client closes ([INT-01](../venture/evidence/interviews/INT-01.md) to [INT-04](../venture/evidence/interviews/INT-04.md)). [INT-05](../venture/evidence/interviews/INT-05.md) fits no written profile and counts by my decision after the talk ([decision log](../venture/docs/decision-log.md), 11 December). All five are people I know personally. INT-04's talk was on 9 December and the other four on 10 December; all five were written up on 11 December. On the timing, my words (11:23 UTC): "overall half were within 24 hours i.e. it is 10 Dec evening and reported before 24 hours".
 
-On 11 December I stopped at five: "We have completed baseline already" (my words, 10:11 UTC; [decision log](../venture/docs/decision-log.md)). Why, in my words (11:23 UTC; spelling fixed only): "We paused at 5 as we have spent 7 days build a complete outreach loop researched on AI driven and AI native sales and setup auto sales loop. Now we have decided to focus on shipping in next steps rather than making this a blocker". So there is no synthesis 2: with five talks there is nothing for it to cover, though the checklist asks for two syntheses; that conflict is in [bootcamp-feedback.md](bootcamp-feedback.md).
+On 11 December I stopped at five: "We have completed baseline already" (my words, 10:11 UTC; [decision log](../venture/docs/decision-log.md)). Why, in my words (11:23 UTC): "We paused at 5 as we have spent 7 days build a complete outreach loop researched on AI driven and AI native sales and setup auto sales loop. Now we have decided to focus on shipping in next steps rather than making this a blocker". So there is no synthesis 2: with five talks there is nothing for it to cover, though the checklist asks for two syntheses; that conflict is in [bootcamp-feedback.md](bootcamp-feedback.md).
 
 Against my Done when: five talks with the reason in these notes, an INT file for each and a tracker row for each: met. A same-day debrief for each, and two syntheses: not met.
 
@@ -76,13 +76,13 @@ The academy's rule is that the AI co-founder never contacts a real person. On 7 
 | 8 December, from 14:00 | 39 owner emails, 37 recorded as sent in the tracker | The card "Send 39 at 7 pm, hold 2" (04:15), naming these rows only |
 | 8 December, after the owner emails | 15 practice emails | The card "I press Save first, then send" (13:13), naming these rows only |
 
-That is the 132 in the tracker: 80 on 7 December and 52 on 8 December. Every one went out on my approval ("all went on send on my approval", my words, 11 December 2026; spelling fixed only). Since 10 December, sends go only on my "send" ([decision log](../venture/docs/decision-log.md), 10 December). Against sending twice: each tracker row is marked `sent` just before its send, so a rerun skips it, and a bounced row is put back with `mark_sent.py revert` ([runbook](../venture/toolkit/outreach-pipeline/runbook.md)); no test covers this yet. My own paragraph on this departure, promised in the decision log on 7 December, isn't written yet.
+That is the 132 in the tracker: 80 on 7 December and 52 on 8 December. Every one went out on my approval ("all went on send on my approval", my words, 11 December 2026). Since 10 December, sends go only on my "send" ([decision log](../venture/docs/decision-log.md), 10 December). Against sending twice: each tracker row is marked `sent` just before its send, so a rerun skips it, and a bounced row is put back with `mark_sent.py revert` ([runbook](../venture/toolkit/outreach-pipeline/runbook.md)); no test covers this yet. My own paragraph on this departure, promised in the decision log on 7 December, isn't written yet.
 
 The outreach sheet's own view on 11 December ([screenshot](evidence/lead-status-dashboard-2026-12-11.webp), a claude.ai artifact in my project): 89 of 200 heating and air firms reached, 132 sent, 0 replies and 0 calls booked. It counts the outreach sheet only. The five talks came by warm introduction and are in the repo tracker (L-001 to L-004 and C-001), so its "Interviews held" shows 0. `#REF!` in its next-step column is a formula error in the sheet. Every email sent has its Gmail message ID in the sheet, and the outreach is paused, not stopped: on restart it continues from where it paused (as I reported on 11 December 2026).
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ Codex's regrade found synthesis 1 fixed and the flagged details made general. It
 - In the Reflection below, the two bold labels ("What I learned" and "What was hard and how I got past it") were placed by Claude in front of my own lines, so the three reflection lines can be found. Which line goes under which label is Claude's reading; the words after each label are mine and unchanged.
 - "Practice: 7 of 10" is the same score that this section recorded as "Score: 7 of 10".
 
-## Reflection (my words, 11 December 2026, 07:58 UTC; spelling fixed only)
+## Reflection (my words, 11 December 2026, 07:58 UTC)
 
 **What I learned:** What I did: I have understand what it means to talk to real customers mean by using different channels and outreaching them. In this step I have learned about warm and cold leads, funnels setup. A complete lead gen funnel running 24/7 in claude.ai targeting US practices, HVACs and industry. At end. I used warm introductions here in market to understand the thinking and perspective about people on what I have planned to build.
 
@@ -128,4 +128,4 @@ Next time I will use warm intro more quickly and make phone calls and go more ou
 
 Next I will make phone calls in our lead gen list and start with 10 by 19th Dec
 
-What I will learn next on my own (my words, 11 December 2026, 10:11 UTC; spelling fixed only): Next I will make a habit to ask questions and get domain knowledge and understand business how to apply there. For this I will do practical rehearsals starting from 19th of Dec with Claude
+What I will learn next on my own (my words, 11 December 2026, 10:11 UTC): Next I will make a habit to ask questions and get domain knowledge and understand business how to apply there. For this I will do practical rehearsals starting from 19th of Dec with Claude

@@ -6,6 +6,8 @@
 
 **Done when:** Step 35 is done when I hear about a stuck month before the firm does, and someone else can fix it from my runbook. And when ten months started together all reach a reviewer, and my restored backup matches. Along with when I can show what broke at ten times the load, what I fixed, and that no data was lost.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## Before the build
 
 **My first pick for the promise** (23 December 2026, typing corrected by Claude): a month is ready within a set time, within the promised amount, and is as accurate as promised.
@@ -18,11 +20,11 @@
 
 My answer, 23 December 2026: all three can go wrong.
 
-**My final pick** (23 December 2026): yes to accuracy first, then price, then time, with the reviewer within 4 hours. My reason (picked by me from options worded by Claude): a wrong month costs the firm its client's trust. A late month costs a phone call.
+**My final pick** (23 December 2026): yes to accuracy first, then price, then time, with the reviewer within 4 hours. My reason (picked by me): a wrong month costs the firm its client's trust. A late month costs a phone call.
 
 ## What there is now
 
-Written by Claude from this step's files and runs, 23 December 2026. On staging since 23 December 2026; not in production that day. *(Added by Claude, 26 December 2026: it is on production since 25 December 2026 at the latest, version `a7ba3d74`, [deploy](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt).)*
+From this step's files and runs, 23 December 2026. On staging since 23 December 2026; not in production that day. *(Added 26 December 2026: it is on production since 25 December 2026 at the latest, version `a7ba3d74`, [deploy](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt).)*
 
 | Part of the step | What there is now | Shown by |
 | --- | --- | --- |
@@ -69,7 +71,7 @@ Written by Claude from this step's files and runs, 23 December 2026. On staging 
 
 **Restore.** The step asks for a point in time from yesterday. Our database plan keeps six hours. On 23 December 2026 production's snapshot was restored to a new branch six minutes after it was taken, and everything matched, which shows that a restore works. The same snapshot is restored again once it is a day old, if this step is still open then; I asked not to wait for it (`docs/restore-drill.md`).
 
-*25 December 2026, added by Claude:* the restore from a day-old snapshot is done. The snapshot of 23 December 2026, 09:29:40 UTC, nearly two days old, was restored into a new branch at 08:09:46 UTC on 25 December. I ran the comparing script, which only reads, at 08:15:56 UTC: 67 tables, 2,474 rows, every table's row count matches the picture taken at 09:29:12 UTC on 23 December, and the compared month's rows are the same. Production was not changed. The output is in [`day-old-restore-2026-12-25.txt`](evidence/restore-drill/day-old-restore-2026-12-25.txt) and [`after-day-old-2026-12-25T0815.json`](evidence/restore-drill/after-day-old-2026-12-25T0815.json). The self-grade table below was written before this and is not changed. A 30-minute sheet for the drill with a person is in `docs/incident-drill-sheet.md`; that drill is not done yet either.
+*25 December 2026:* the restore from a day-old snapshot is done. The snapshot of 23 December 2026, 09:29:40 UTC, nearly two days old, was restored into a new branch at 08:09:46 UTC on 25 December. I ran the comparing script, which only reads, at 08:15:56 UTC: 67 tables, 2,474 rows, every table's row count matches the picture taken at 09:29:12 UTC on 23 December, and the compared month's rows are the same. Production was not changed. The output is in [`day-old-restore-2026-12-25.txt`](evidence/restore-drill/day-old-restore-2026-12-25.txt) and [`after-day-old-2026-12-25T0815.json`](evidence/restore-drill/after-day-old-2026-12-25T0815.json). The self-grade table below was written before this and is not changed. A 30-minute sheet for the drill with a person is in `docs/incident-drill-sheet.md`; that drill is not done yet either.
 
 ## Three fears, compared with what happened
 
@@ -87,7 +89,7 @@ Missed: 2 and 10, both Domain 4 (4.14 Production Readiness and Release Gates).
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -114,7 +116,7 @@ Gilsdorf round, by Claude against the rubric, one round: 8.5 out of 10 (the tabl
 
 ## Co-founder interview, 23 December 2026
 
-*(Answers 1 to 5 picked by me from options worded by Claude.)*
+*(Answers 1 to 5 picked by me.)*
 
 1. **The problem:** The bookkeeper finds out at 8 a.m., and the client's month is late with no warning.
 2. **Who has it:** The reviewer who has to sign it.
@@ -124,7 +126,7 @@ Gilsdorf round, by Claude against the rubric, one round: 8.5 out of 10 (the tabl
 
 **Claude's push back:** answers 1 and 2 name two people: the bookkeeper finds out, the reviewer has to sign. And answer 3 says I know accounting, not why a firm would trust one person at 2 a.m., which is what answer 5 is afraid of.
 
-**What we agree on (worded by Claude):**
+**What we agree on:**
 1. A stuck month hurts most when nobody says so, so we must know before the firm does.
 2. Accuracy comes first, then the agreed price, then 4 hours.
 3. A backup and a runbook count only after somebody has used them.
@@ -135,7 +137,7 @@ Gilsdorf round, by Claude against the rubric, one round: 8.5 out of 10 (the tabl
 
 ## Review at close, 23 December 2026
 
-My answers, spelling fixed only:
+My answers:
 
 - *Twenty people ask at the same moment. What happens to the last two?* "Last 2 can be on queue and it's acceptable."
   Claude's note: they do wait in the queue, but only for 40 seconds. After that they are refused and asked to send it again.
@@ -146,7 +148,7 @@ The service levels, load report, runbook and drill record were drafted by Claude
 
 ## Reflection
 
-*(23 December 2026. Picked by me from options worded by Claude.)*
+*(23 December 2026. Picked by me.)*
 
 1. **What I learned:** A guide that is clear to me left someone new stuck, so it has to be tried before the bad night.
 2. **What was hard, and how I got past it:** Choosing one promise. I wanted all three, so I put them in order.

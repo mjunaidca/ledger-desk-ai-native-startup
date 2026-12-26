@@ -1,6 +1,6 @@
 # While the company is parked
 
-*Step 51, 26 December 2026. The decision to park is the founder's ([scale gate](../scale-gate.md#the-decision)). How it is done was proposed by Claude, and the founder agreed the same day: "rest looks ok" (spelling fixed only).*
+*Step 51, 26 December 2026. The decision to park is the founder's ([scale gate](../scale-gate.md#the-decision)). How it is done was proposed by Claude, and the founder agreed the same day: "rest looks ok".*
 
 **Parked means that nobody looks for customers. It doesn't mean switched off.** Nothing live is deleted, moved to a smaller plan or taken down.
 

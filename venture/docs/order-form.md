@@ -1,6 +1,6 @@
 # Ledger Desk: order form (template)
 
-*Drafted by Claude, 23 December 2026, from [pricing.md](pricing.md) and [contract-of-success.md](contract-of-success.md). Confirmed by the founder the same day ("approved"). **A lawyer reviews this before any firm signs it.** Not legal advice. Keep signed copies outside Git.*
+*23 December 2026, from [pricing.md](pricing.md) and [contract-of-success.md](contract-of-success.md). Confirmed by the founder the same day ("approved"). **A lawyer reviews this before any firm signs it.** Not legal advice. Keep signed copies outside Git.*
 
 **Between:** ____________ (Ledger Desk's company: not registered yet) and ____________ (the firm)
 

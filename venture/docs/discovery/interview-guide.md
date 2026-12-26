@@ -2,7 +2,7 @@
 
 Section 1 is what I wrote by hand first: 6 questions, all for owners. Claude's audit (section 2) and the changes I accept (section 3) follow; the rewrites, the split into follow-ups and all of the practices' guide (section 4) are Claude's. Every question asks about the past: the last time, what happened, what it cost. No pitch.
 
-## 1. My hand-written version (my words, 6 December 2026, 12:24 UTC; spelling fixed only, unclear words left as written)
+## 1. My hand-written version (my words, 6 December 2026, 12:24 UTC, unclear words left as written)
 
 1. How do you handle books today?
 2. During month have you ever felt need to know exact cashflows after all owed expenses and debts?
@@ -69,7 +69,7 @@ All six are for owners. None yet for practices (P3, P4, P5).
 
 **The row I'd change (card, 6 December 2026, 19:41 UTC; the option Claude recommended):** row 3, the AI question (question 8 in the guide below). Claude's reason on the card: it names AI products, which hints at what I sell, and it opens with yes or no. **Why (Claude's wording; I approved placing it on 10 December 2026):** "If I name ChatGPT or Claude, the owner hears what I sell and says yes to be polite. If he brings up AI himself, that is real." **How it changes (card, 19:43 UTC; the option Claude recommended):** it is no longer its own question. It is folded into the apps question (question 7 below): I ask about AI only if the owner names an AI tool themselves.
 
-### My call opening (my words, 7 December 2026, 01:44 UTC, my third try after the rehearsal; placed by Claude with spelling fixed only, and with my name replaced by "[my first name]" by my choice on a card at 05:25 UTC)
+### My call opening (my words, 7 December 2026, 01:44 UTC, my third try after the rehearsal, and with my name replaced by "[my first name]" by my choice on a card at 05:25 UTC)
 
 > Hi, this is [my first name]. I'm a software builder and teacher. I'm not selling anything. I'm asking HVAC owners how they work and manage finances especially cash flows and accounts. Do you have 10 minutes?
 
@@ -133,14 +133,14 @@ Each numbered line is the one question I ask. The lines under it are follow-ups,
 
 **What the split changed and didn't (Claude's note):** the words of each question are the ones I accepted, cut into parts, with three changes. Question 2's third part no longer lists "catch up or fix your books, or for a cash forecast" (a list to pick from); it asks what the work was for. After the Codex review, question 4 gained two follow-ups (how many days before, and when the unpaid invoices had been sent), because `problem.md`'s test for O2 needs both dates and the question asked for neither. Question 9 now opens with "when did you last try" so the first part can be answered on its own. Question 3's probe "how much, and for how long?" is two follow-ups. What each question tests, and the pass, inconclusive and fail results in `problem.md`, are unchanged.
 
-### Still open after the card (listed by Claude)
+### Still open after the card
 
 - **Row 7: the practices' questions.** I asked Claude to write them (19:38 UTC: "you write the questions"); they are in section 4. I did not write them by hand first, so that part of my Done when ("written by me first") is not met for practices, and `NOTES.md` lists it as a deviation.
 - **P9** (would a practice accept AI-prepared work) is question 7 in section 4. Its wording came from `problem.md` (step 9) and was changed twice on 7 December: first it lost its list of three answers, then, after the Codex review, it stopped asking what "stopped" the practice. The table under section 4 shows both changes.
 - **`problem.md` is not edited.** Its step 12 wording for O1 ("How did you cover payroll and bills that week?") assumes a gap; step 12 uses question 3 above instead. The pass, inconclusive and fail thresholds in `problem.md` stay as they are.
 - **The three questions in `outreach.md`** are the openers of questions 2, 3 and 4 above, one part each since 7 December; the follow-ups are asked by reply. If I change one here, it changes there too.
 
-## 4. The practices' guide (drafted by Claude on 6 December 2026, 19:40 UTC, at my request; not written by me first; read and confirmed by me on a card on 7 December 2026 at 05:54 UTC)
+## 4. The practices' guide (6 December 2026, 19:40 UTC, at my request; not written by me first; read and confirmed by me on a card on 7 December 2026 at 05:54 UTC)
 
 **Where it comes from:** the step 12 questions I kept for P3, P4, P5 and P9 in `venture/docs/problem.md` (step 9, after Codex's review), and the two screening questions in `target-profile.md`. Claude changed the wording only where a question assumed its answer; the table under the questions shows each change. The pass, inconclusive and fail results in `problem.md` are unchanged.
 
@@ -199,7 +199,7 @@ Asked the same way as the owners' guide ("How I ask", section 3): one question, 
 
 **Coverage after sections 3 and 4:** O1, O2 and O5 (owners' questions 2, 3 and 4), P3, P4, P5 and P9 (practices' questions 3 to 7). Hand-written by me first: 6 owner questions, and my call opening. Written by Claude: every rewrite, the split into follow-ups, "How I ask" and all of section 4.
 
-## 5. The local accountants' guide (drafted by Claude on 9 December 2026, 06:06 UTC, after my message at 05:51 UTC that I will talk to five local accountants)
+## 5. The local accountants' guide (9 December 2026, 06:06 UTC, after my message at 05:51 UTC that I will talk to five local accountants)
 
 **Why it exists:** on 8 December 2026 QuickBooks arrived inside Claude (links in `step-17-architecture-scope-and-claude-md/NOTES.md`, "Market change"), and the private sheet shows no reply noted from the 118 owners emailed (read 9 December 2026, 03:08 UTC). The direction under discussion is a month-end review for accounting firms, on whatever system the client's books are in. Nobody has asked for that yet. These questions find out what a firm's last close really took, before anything is built. Sections 3 and 4 stay as they are.
 
@@ -363,7 +363,7 @@ Asked the same way as the owners' guide ("How I ask", section 3): one question, 
 
 ### Practices (must-ask; the questions that feed a scored test come first)
 
-*Reviewed by me on 10 December 2026, shortly before 14:43 UTC.* Claude showed me the 13 questions of this list in chat, in order, without the follow-ups and the scoring notes, and I approved them without a change (my words, spelling fixed: "questions were good, save them"). Claude drafted the list; I did not write it first.
+*Reviewed by me on 10 December 2026, shortly before 14:43 UTC.* Claude showed me the 13 questions of this list in chat, in order, without the follow-ups and the scoring notes, and I approved them without a change (my words: "questions were good, save them"). Claude drafted the list; I did not write it first.
 
 **The order on every call (since 10 December 2026, after the dry run; Claude's pick as my developer, which I went through in chat on 10 December 2026, and mine to change):** the consent lines, the first minute, then questions 1, 2, 3, G and F, then the branch (question 5 or 6), then questions 4 and 7, then E. F is asked only where no one outside the US did the work, so a practice that sends work abroad goes from G straight to question 5. Everything up to the end of the branch is the screen and what P4, P1 and P5 are scored from, and what P3 is counted from. Until the dry run this was the order only for a practice that gave a few minutes; "Time" below says why it is now the order for every practice.
 

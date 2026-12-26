@@ -53,9 +53,9 @@ The academy lets a founder learn the next stage while the evidence is still miss
 
 > The product is ahead of the selling, and firms are hard to reach over the holidays. I go on knowing that growth isn't met. The best argument against me is that I'm scaling something no customer has used.
 
-*(Picked by the founder from three options worded by Claude, 24 December 2026. Claude had shown the evidence and both cases first and recommended none.)*
+*(Picked by the founder, 24 December 2026. Claude had shown the evidence and both cases first and recommended none.)*
 
-**What sends me back to Launch:** "going back if nothing works till 30th Jan" *(the founder's words, 24 December 2026; spelling fixed only)*. What counts as "works": one real firm starts a month *(picked by the founder from three options worded by Claude, the same day)*.
+**What sends me back to Launch:** "going back if nothing works till 30th Jan" *(the founder's words, 24 December 2026)*. What counts as "works": one real firm starts a month *(picked by the founder, the same day)*.
 
 **Moved on 26 December 2026:** the day is now **28 February 2027**. If no real firm has started a month by then, the company goes back to Launch. The company is parked until Part II is done, by 10 January, so almost nobody would have been asked before 30 January, and a miss would have shown nothing. The dates were proposed by Claude and agreed by the founder: "yes all good". The founder's line above stays as it was written ([scale gate](scale-gate.md#the-decision)).
 

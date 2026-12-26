@@ -6,6 +6,8 @@ Scope list: Postgres through Hyperdrive; a role check on every tool and every Wo
 
 **Where the product runs:** staging https://ledger-desk-staging.mr-junaid-ca.workers.dev. Production came later, in step 26: https://ledger-desk-prod.mr-junaid-ca.workers.dev.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## Main decision (14 December 2026)
 
 My first pick was D (both routes post). Claude argued for C (in the decision log). I chose **C+: the chat and GenUI buttons drive the month; only the Workflow writes to the books**. Full row in `venture/docs/decision-log.md`.
@@ -169,7 +171,7 @@ Still open (leftovers): the cash voice note credits accounts payable (20000), th
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -194,11 +196,11 @@ Gilsdorf round (Claude's grade after the fixes, for me to confirm or change): ev
 
 Tests after the fixes: 799 Workers and 284 database tests in the cloud copy.
 
-*Added 25 December 2026 (Claude's log):* no Codex review was run on step 20 at its close; the reviewer above was a second Claude agent, which is a deviation from my standing rule. Codex first read this code the next day, in step 21's review of the connector: its findings 1 (sign-in, switching firm) and 10 (the channel's reply) are on code built here, and both were fixed test first ([step 21's Codex review](../step-21-your-product-as-an-mcp-connector/evidence/codex-review/README.md)). That review was of step 21's work, so it does not stand in for a Codex pass on the whole of step 20.
+*Added 25 December 2026:* no Codex review was run on step 20 at its close; the reviewer above was a second Claude agent, which is a deviation from my standing rule. Codex first read this code the next day, in step 21's review of the connector: its findings 1 (sign-in, switching firm) and 10 (the channel's reply) are on code built here, and both were fixed test first ([step 21's Codex review](../step-21-your-product-as-an-mcp-connector/evidence/codex-review/README.md)). That review was of step 21's work, so it does not stand in for a Codex pass on the whole of step 20.
 
 **My Mac, 14 December 2026, 16:03 UTC (Node 24.24.0):** 799 Workers tests, 284 database tests, typecheck clean, architecture check passed with one known exception (`src/tools/get-spend.ts` skips the door, marked "allowed until step 18", now overdue: a leftover for step 21). Output: `evidence/stage-09-final-mac-run/mac-run.txt`. Claude's scratch copies were moved out of `.wrangler/tmp` first, because the test runner picked them up.
 
-*Added 25 December 2026 (Claude's log):* that exception is gone. `get_spend` and its file were deleted in step 21 (15 December 2026, 04:09 UTC, [step 21 NOTES](../step-21-your-product-as-an-mcp-connector/NOTES.md), "Founder decisions at close"); `venture/product/src/tools/get-spend.ts` no longer exists.
+*Added 25 December 2026:* that exception is gone. `get_spend` and its file were deleted in step 21 (15 December 2026, 04:09 UTC, [step 21 NOTES](../step-21-your-product-as-an-mcp-connector/NOTES.md), "Founder decisions at close"); `venture/product/src/tools/get-spend.ts` no longer exists.
 
 ## Assumed by Claude
 
@@ -218,7 +220,7 @@ Tests after the fixes: 799 Workers and 284 database tests in the cloud copy.
 - The reviewer was a separate Claude agent given the code and files, not my answers; it is not Codex. My standing rule asks for Codex; that is a deviation.
 - 25 December 2026: the `Practice: 9 of 10` line repeats my own score line and adds nothing new. That step 21's Codex findings 1 and 10 are on step 20's code is Claude's reading of the files each fix touched (`test/mcp/sign-in.test.ts`, `test/channels/channels.test.ts`).
 
-## Reflection (my words, 14 December 2026, 10:56 UTC; typo fixes only)
+## Reflection (my words, 14 December 2026, 10:56 UTC)
 
 - What I learned: Learned how to multi-tenant startup setup and applied to firms while testing cross-company leaks. Now we can invite members and in firms and generate approval links at end of workflow and get it signed.
 - What was hard and how I got past it: It was hard to understand the overall sequence and how validation will work. Once it is properly specced and tested after build now I know how it works.

@@ -1,6 +1,6 @@
 # Claude listing package
 
-*Drafted by Claude, confirmed by me on 24 December 2026. Rules and gaps: [rules.md](rules.md). Submitted on 25 December 2026, now in review ([screenshot](../../../../step-40-plugins-and-the-directories/evidence/claude-submission-2026-12-25.png)).*
+*Confirmed by me on 24 December 2026. Rules and gaps: [rules.md](rules.md). Submitted on 25 December 2026, now in review ([screenshot](../../../../step-40-plugins-and-the-directories/evidence/claude-submission-2026-12-25.png)).*
 
 ## What goes in the form
 

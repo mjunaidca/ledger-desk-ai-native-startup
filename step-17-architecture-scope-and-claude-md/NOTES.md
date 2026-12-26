@@ -13,31 +13,31 @@
 
 *Item 4 changed on 12 December 2026, at my decision ("Yes, change it"): it first read "sent to the expert and awaiting reply". Claude's note: the README's testing target asks for failure cases "checked by your expert"; its submission checklist does not mention the expert. Of the thirteen cases, three stand on rules the expert approved on 10 December 2026 (1, 6, 9), five are system behaviour outside accounting (3, 4, 5, 7, 12), and five are new accounting choices no expert has looked at (2, 8, 10, 11, 13). The expert has not checked these cases as a set. The note for the expert is kept, undated, for when I want those five answers; they carry into step 18 as open questions.*
 
-**How we worked on this step:** Claude and I worked on it together as co-founders. I make the decisions; Claude researches, drafts, checks and argues against my picks. Sections marked "my words" are mine, with only spelling fixed. Everything else was worked out between us and written down by Claude.
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
-## Where the step stands (Claude, updated 12 December 2026)
+## Where the step stands (updated 12 December 2026)
 
 **Restarted from scratch on 12 December 2026**, after the Idea gate. On 11 December I pivoted to a tie-out layer for accounting firms ([idea-gate.md](../venture/docs/idea-gate.md), section 3), so this step is planned again for that product. `step-15-done` and `step-16-done` exist, so my tag guard is cleared.
 
-How we work on it (my words, 12 December 2026; spelling fixed only): "For each section you share facts from previous steps and your suggestions and we work together. Ask questions as needed."
+How we work on it (my words, 12 December 2026): "For each section you share facts from previous steps and your suggestions and we work together. Ask questions as needed."
 
 | Stage | State |
 | --- | --- |
 | 1. The slice | Chosen on 12 December 2026 (see "My candidate slices" below and the decision log). Approval is by exception (my choice of 12 December 2026, on Claude's suggestion) |
 | 2. Done when and three risks | Done on 12 December 2026 |
-| 3. Architecture (`venture/product/docs/architecture.md`, `venture/product/AGENTS.md`) | My sketch done on 12 December 2026, five lines agreed one at a time. Version 3 of the architecture drafted by Claude from it the same day, not confirmed by me yet; it is 291 lines; I decided on 12 December 2026 that the sketch at its top counts as the one page of my Done when ("Sketch counts"). `AGENTS.md` rewritten for version 3 the same day (92 lines, under the README's 120), also not confirmed by me yet |
+| 3. Architecture (`venture/product/docs/architecture.md`, `venture/product/AGENTS.md`) | My sketch done on 12 December 2026, five lines agreed one at a time. Version 3 of the architecture drafted by Claude from it the same day, confirmed by me, 26 December 2026; it is 291 lines; I decided on 12 December 2026 that the sketch at its top counts as the one page of my Done when ("Sketch counts"). `AGENTS.md` rewritten for version 3 the same day (92 lines, under the README's 120), also confirmed by me, 26 December 2026 |
 | 4. Scope (`venture/docs/scope.md`) | Rewritten on 12 December 2026. The evidence rule was accepted, then replaced the same day by "a real engagement needs it"; financial statements refused under both and logged; spreadsheets added as read and prove only |
 | 5. Spec (`venture/product/spec.md`) and its failure cases, checked by the expert | Worked out together on 12 December 2026 and confirmed by me as ours ("it's made by us"); thirteen failure cases. `expert-check-failure-cases.md` has the cases and seven questions; not sent yet |
-| 6. Sessions and data permission (`venture/docs/data-permission.md`) | Done on 12 December 2026: the request rewritten for a firm, ready to send (retention while a customer, my choice); a session entry added to `venture/product/docs/sessions/log.md`. Wording not confirmed by me yet |
+| 6. Sessions and data permission (`venture/docs/data-permission.md`) | Done on 12 December 2026: the request rewritten for a firm, ready to send (retention while a customer, my choice); a session entry added to `venture/product/docs/sessions/log.md`. Wording confirmed by me, 26 December 2026 |
 | 7. Scope defence, Codex review, grades, close | Scope defence held on 12 December 2026 (three challenges, see below); practice questions 10 of 11. Codex graded it 4 of 10 before the fixes; Claude 8 of 10 after them and the version 3 guard tests (below). Deviation paragraphs added on 12 December 2026 at 06:28 UTC, written by Claude at my request (see "Deviations from the README") |
 
 **What exists from before the pivot** (Claude's drafts of 8 to 10 December 2026, written for the README's placeholder slice, a month of books kept and closed for one shop; never confirmed by me): the architecture, spec (19 failure cases), scope, data permission, the boundary check (`npm run check:architecture`, 9 break-on-purpose tests), `research-and-unknowns.md`, `expert-check-failure-cases.md` (never sent) and the experiments in `evidence/` (tenant guards 8 of 8 held; core guards 11 of 11 held). Version 1 is in `evidence/drafts-v1/`. Each draft is kept until its stage is redone, then replaced; the experiments stay as evidence.
 
-### Update, 25 December 2026 (listed by Claude from the repo's files; the 12 December lines are kept as they were written)
+### Update, 25 December 2026 (from the repo's files; the 12 December lines are kept as they were written)
 
 | 12 December line | Today | Where to look |
 | --- | --- | --- |
-| "Not confirmed by me yet" on the architecture, `AGENTS.md` and the permission wording | Claude finds no later line in the repo where I confirm them; listed as missing | This table |
+| The architecture, `AGENTS.md` and the permission wording | Listed as missing until I confirmed them on 26 December 2026 | This table |
 | Tests on Neon "belong to step 18" | Done in step 18: both walls hold on Neon, and one contract suite runs on `fake`, `spreadsheet-export` and `native-neon` | [Step 18 NOTES](../step-18-build-the-durable-worker/NOTES.md), row U3 and the test table |
 | Tests against QuickBooks itself | Not done yet. The product has no QuickBooks adapter: `venture/product/src/dsor/adapters/` holds the fake, our own ledger and the spreadsheet export | `venture/product/spec.md`, "The job, in one line" |
 | Five failure cases need the expert (2, 8, 10, 11, 13); the sheet is not sent | Not done yet. Two more questions were added for the expert on 18 December 2026 | `venture/product/spec.md`, "Still open" |
@@ -50,7 +50,7 @@ Codex's 12 December findings, checked one by one against today's files, are in `
 
 ## Deviations from the README
 
-*I picked the first two at 06:13 UTC on 12 December 2026 and asked for the other three at 06:28 UTC, after Claude suggested them. At my request ("place them"), Claude wrote these paragraphs from the facts listed below; they are not in my own words.*
+*I picked the first two at 06:13 UTC on 12 December 2026 and asked for the other three at 06:28 UTC, after Claude suggested them. At my request ("place them"), Claude wrote these paragraphs from the facts listed below.*
 
 **The spec was worked out with Claude, not written by hand.** The README asks for `spec.md` in my own hand. On 12 December 2026 I chose the failure cases from a list Claude drew from the rulebook, so that each case traces to an approved rule or a rail, and confirmed the spec as ours. The effect: the thirteen cases are my choices but not my drafting, and five of them still need the expert's answer.
 
@@ -62,7 +62,7 @@ Codex's 12 December findings, checked one by one against today's files, are in `
 
 **No permission request has been sent.** The README asks for pilot customers' written permission, or the pending requests. No firm has agreed to try Ledger Desk, so there is no one to send it to yet; the request is written and ready in `venture/docs/data-permission.md`. The effect: no real client's data is taken until there is written permission and the deletion path of step 30 is built and tested.
 
-## Facts for my deviation paragraph (listed by Claude; the paragraph is mine to write)
+## Facts for my deviation paragraph (the paragraph is mine to write)
 
 - Step 17's prerequisite is step 16, tagged `step-16-done` on 12 December 2026. The drafts of 8 to 10 December were written before that tag and before the gate.
 - On 4 December 2026 I chose "no production code until evidence justifies it". On 8 December 2026 Claude's review in this step's thread said that building steps 17 to 24 before the gate breaks that rule, and that the honest label is "building the reference product to learn the stack, on made-up data". I answered "go" at 12:37 UTC. Whether I change the rule, and why, is mine to write (decision log).
@@ -75,7 +75,7 @@ Codex's 12 December findings, checked one by one against today's files, are in `
 - The slice in the 8 to 10 December drafts is the README's Ledger Desk slice. From 12 December the slice is chosen again for the firm product.
 - The README puts the architecture in `venture/product/CLAUDE.md`. By my rule (8 December 2026, 04:15 UTC) it goes in `venture/product/AGENTS.md`, and `CLAUDE.md` is only `@AGENTS.md`.
 
-## Market change on the day this step started (listed by Claude, 8 December 2026, 17:26 UTC; both pages opened that day)
+## Market change on the day this step started (8 December 2026, 17:26 UTC; both pages opened that day)
 
 Intuit and Anthropic announced QuickBooks in Claude on 8 December 2026 ([Intuit's press release](https://investors.intuit.com/news-events/press-releases/detail/1336/intuit-and-anthropic-announce-quickbooks-in-claude-frontier-ai-meets-the-trusted-financial-platform-behind-millions-of-businesses), [Claude's article](https://claude.com/resources/articles/intuit-quickbooks-in-claude)). I sent the announcement to Claude at 17:24 UTC.
 
@@ -87,7 +87,7 @@ Intuit and Anthropic announced QuickBooks in Claude on 8 December 2026 ([Intuit'
 
 ## My candidate slices (worked out together, 12 December 2026)
 
-The README asks me to write three candidates before Claude shows any. I did not: I asked Claude to show the full plate and suggest slices first ("Before slice show the full plate and suggest slices and which to pick", my words, spelling fixed). So the candidates below came out of our discussion, not from me alone.
+The README asks me to write three candidates before Claude shows any. I did not: I asked Claude to show the full plate and suggest slices first ("Before slice show the full plate and suggest slices and which to pick", my words). So the candidates below came out of our discussion, not from me alone.
 
 | Candidate | What it is | Outcome |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ The README asks me to write three candidates before Claude shows any. I did not:
 
 **How the reviewer approves (by exception):** one batch approval covers entries that follow an approved rule and tie out. Each break, each new vendor and each entry above a limit the firm sets needs its own approval. The limit and which rules count as approved need the expert.
 
-**Two workpaper requirements I brought (12 December 2026, as "also maybe"; spelling fixed only):**
+**Two workpaper requirements I brought (12 December 2026, as "also maybe"):**
 
 - "Each workpaper needs: the source document and the date it was pulled, the balance per the books against the balance per the document, the reconciling items, the open items carried from last month, and a preparer field and a reviewer field that the firm signs."
 - "Store what you read as it was read: the exact figures pulled from QuickBooks, plus a fingerprint, so the workpaper can be reproduced when the books change later."
@@ -108,13 +108,13 @@ Claude's check against the rulebook (D2.1.1, approved 10 December 2026): the acc
 
 **Not checked yet:** whether a firm would pay for this; whether firms' clients here use QuickBooks; Intuit's terms for real writes (its app assessment) and whether one firm login covers many client companies; whether the worker's categorizing meets my step 6 quality bar.
 
-## Tempting additions I named (my words, 9 December 2026, 05:55 UTC; spelling fixed only; placed by Claude at 9 December 2026, 05:55 UTC)
+## Tempting additions I named (my words, 9 December 2026, 05:55 UTC)
 
 "Scope will be definitely more than accounting. It may want forecasting and financial planning, or financial statements, or maybe the lead outreach system we have designed in step 12."
 
 Claude's note: these are four of the "tempting features that wait" that `scope.md` must list (the README asks for at least five, each with why it waits). None has been asked for by a buyer yet.
 
-## My design requirements (my words, project chat, 9 December 2026, 07:09 UTC; spelling fixed only; placed by Claude at 9 December 2026, 07:10 UTC)
+## My design requirements (my words, project chat, 9 December 2026, 07:09 UTC)
 
 Written about option b of three I was weighing in the project chat (a signed monthly close as a service). I have not picked an option yet.
 
@@ -159,7 +159,7 @@ Claude plays a partner at a firm; I answer; Claude gives feedback and never writ
 
 **Claude's feedback.** It gives the partner what they asked for, so the scope is not defended. Against my evidence rule of the same day it fails: this would be one firm, not two; no data has been handed over; and the partner here is Claude playing a role, which is no evidence at all. It also reverses my choice of a few hours earlier to keep the CSV loader tests-only. Claude disagreed plainly and asked me to choose between holding the line and changing the slice on purpose; my choice is recorded below.
 
-**What I chose (12 December 2026):** Claude laid out A (hold the line; run a firm's export by hand through the test loader; Claude's suggestion), B (full spreadsheet support) and C (read and prove only). My words: "While A feels good at end of 2026, B feels more personalized and doable", then "C, read and prove" (spelling fixed). So this challenge did not end as a defence: it ended as a scope change, logged as a deliberate exception to my evidence rule on the day I accepted it. The scope, architecture, `AGENTS.md`, spec (case 13), the expert sheet (question G) and the permission request were updated by Claude the same day.
+**What I chose (12 December 2026):** Claude laid out A (hold the line; run a firm's export by hand through the test loader; Claude's suggestion), B (full spreadsheet support) and C (read and prove only). My words: "While A feels good at end of 2026, B feels more personalized and doable", then "C, read and prove". So this challenge did not end as a defence: it ended as a scope change, logged as a deliberate exception to my evidence rule on the day I accepted it. The scope, architecture, `AGENTS.md`, spec (case 13), the expert sheet (question G) and the permission request were updated by Claude the same day.
 
 **Challenge 3 (Claude as the partner):** "Proving balances is half a job. What my clients' owners actually ask me for every month is the profit and loss and the balance sheet. You already have the proved books, so produce the statements. Otherwise I still need a second tool."
 
@@ -175,7 +175,7 @@ My reflection says I build features during engagements. Claude pointed out that 
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -223,7 +223,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 - That 80 rows marked sent in the tracker means 80 owners reached. Replies are kept in the outreach sheet, which Claude did not read for this file; "0 replies" comes from the outreach thread's count on 8 December 2026 at 11:21 UTC.
 - That the two launch pages say what Claude's fetch tool reported. It read stored copies (taken at 13:08 and 15:38 UTC on 8 December 2026) and summarised them; Claude saw my screenshot of the post, not the post itself. "Not mentioned" is judged from those summaries.
 - That in my sentence under "Tempting additions" I meant "forecasting and financial planning" and "the lead outreach system we have designed". Claude fixed the spelling from a hurried message and may have guessed a word wrong.
-- That in "My design requirements" the spelling fixes kept my meaning, and that "decomposed like the Claude ecosystem" means built from skills, a connector with tools, screens and a plugin. I have not confirmed that reading.
+- That in "My design requirements" the spelling fixes kept my meaning, and that "decomposed like the Claude ecosystem" means built from skills, a connector with tools, screens and a plugin. I confirmed that reading on 26 December 2026.
 - That none of the four tempting additions has been asked for by a buyer. Claude has not seen notes of my three conversations with local accountants.
 
 - That "everything till 16 ... is done and committed locally" means the step 8 to 16 work in progress is committed, not that steps 12, 14, 15 and 16 are finished: their tags don't exist yet.
@@ -241,9 +241,9 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 "Write mine first"
 
-*Context, added by Claude: I said this when Claude asked what I would change about this step. Among the prompts was that I asked Claude for slices before writing my own three candidates, which the README asks for first.*
+*Context: I said this when Claude asked what I would change about this step. Among the prompts was that I asked Claude for slices before writing my own three candidates, which the README asks for first.*
 
-## Reflection (my words, 12 December 2026; spelling fixed only)
+## Reflection (my words, 12 December 2026)
 
 - **What I learned:** How to decide the slice, what to build first now. The slice went from read-only tie-outs to the full loop once I said "build ledger" means maintain it.
 - **What was hard and how I got past it:** Choosing between holding my evidence rule and adding spreadsheets on the day I set it. I decided to take a different approach by building features during engagements.

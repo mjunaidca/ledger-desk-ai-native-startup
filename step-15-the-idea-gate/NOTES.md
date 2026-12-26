@@ -2,44 +2,44 @@
 
 **Defence 2:** https://youtu.be/6yUb7ibKL7o
 
-**Done when** (my words, first draft, 7 December 2026, 18:21 UTC; spelling fixed only): "Done when 9000 owners reached and 20 signals counted by 19 Dec 2026, and I have chosen one exit in idea-gate.md with what would reverse it."
+**Done when** (my words, first draft, 7 December 2026, 18:21 UTC): "Done when 9000 owners reached and 20 signals counted by 19 Dec 2026, and I have chosen one exit in idea-gate.md with what would reverse it."
 
 *Graded 4/10 by Claude: the last part (one exit chosen, with what would reverse it) is checkable and right. "9000 owners" is almost three times all the heating, air and plumbing firms in Florida and Arizona together (3,278, `venture/docs/market.md`, section 3), and "20 signals" makes being done depend on the idea succeeding: the gate passes at 2 signals, and a "not passed" gate is still a finished step. Second draft asked for.*
 
-**Done when, final** (my words, second draft, 7 December 2026, 18:41 UTC, from Claude's frame with blanks; spelling fixed only): "Done when I have sent first messages to at least 200 owners, and to every owner on the list, by 19 Dec 2026; counted the signals as a number against the pass mark in idea-gate.md; and chosen one exit with what would reverse it, by 19 Dec 2026."
+**Done when, final** (my words, second draft, 7 December 2026, 18:41 UTC, from Claude's frame with blanks): "Done when I have sent first messages to at least 200 owners, and to every owner on the list, by 19 Dec 2026; counted the signals as a number against the pass mark in idea-gate.md; and chosen one exit with what would reverse it, by 19 Dec 2026."
 
 *Graded 8.5/10 by Claude: checkable, and it can be met whatever owners say. Two things to know: 200 first messages needs more owners than today's list has with a working email or form, so it depends on calls or new leads; and choosing on 19 December means step 14's demo sessions (due 23 December) may not all be in, so gate 2 may be marked on fewer sessions.*
 
 **Done when, third version** (11 December 2026; my change, typed in chat: "we can change outreach to say at least 130 and continues"; only the number and the continuing part changed, the rest is my final version above): "Done when I have sent first messages to at least 130 firms, with the outreach continuing after the pause, by 19 Dec 2026; counted the signals as a number against the pass mark in idea-gate.md; and chosen one exit with what would reverse it, by 19 Dec 2026."
 
-*Claude's note:* the old sentence said "owners". 132 firms have had a first message, but 117 of them are owners and 15 are US practices (step 12 `NOTES.md`), so "at least 130" is met only if it counts firms. I wrote "firms", and I confirmed it: "I meant 130 total not a particular" (my words, 11 December 2026; spelling fixed only). Met: 132.
+*Claude's note:* the old sentence said "owners". 132 firms have had a first message, but 117 of them are owners and 15 are US practices (step 12 `NOTES.md`), so "at least 130" is met only if it counts firms. I wrote "firms", and I confirmed it: "I meant 130 total not a particular" (my words, 11 December 2026). Met: 132.
 
-**How we worked on this step:** Claude and I worked on it together as co-founders. I make the decisions; Claude researches, drafts, checks and argues against my picks. Sections marked "my words" are mine, with only spelling fixed. Everything else was worked out between us and written down by Claude.
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
-## Where the step stands (Claude, 7 December 2026, 13:00 UTC)
+## Where the step stands (7 December 2026, 13:00 UTC)
 
-> *Superseded, kept as the record of that day (note added by Claude, 20 December 2026):* I decided the gate on 11 December 2026: pivot (`venture/docs/idea-gate.md`, section 3).
+> *Superseded, kept as the record of that day (note added 20 December 2026):* I decided the gate on 11 December 2026: pivot (`venture/docs/idea-gate.md`, section 3).
 
 The gate is drafted, not decided. On 7 December 2026 at 18:09 UTC there were 0 interviews, 39 first messages sent (1 contact form, 38 emails) with 0 replies, and 0 prototype sessions. SUBMITTING.md, section 4, lets a learner start a gate step while waiting on people but not tag it until its evidence is in, so this step stays open until step 12's interviews and step 14's sessions are in (step 14's Done when: 23 December 2026).
 
 What exists now: `venture/docs/idea-gate.md` with the four gates, each marked "not passed yet (no evidence from buyers)", the desk evidence for and against each, and the pass marks set before any evidence comes in.
 
-## Three things that could go wrong (my words, 7 December 2026, 18:42 UTC; spelling fixed only)
+## Three things that could go wrong (my words, 7 December 2026, 18:42 UTC)
 
 1. We get owners' responses but no review on the cash note.
 2. We find owners don't want the cash note and are willing to try an AI bookkeeper, but we are unsure what their pain problem is.
 3. Both firms and HVACs skip it.
 
-*Where each one lands in the gate (Claude, 18:43 UTC):* 1 leaves gate 2 marked on interviews alone, without demo sessions. 2 is the "different pain" case: gate 1 fails for the cash gap, and the honest exit is a small pivot to a new problem statement (step 9), found by asking "what did the last month of books cost you, and what went wrong?" in follow-ups. 3 is the step 7 kill rule (fewer than 5 conversations from 200 by 19 December): go back or park, both of which pass. To compare with the Codex review at the close.
+*Where each one lands in the gate (18:43 UTC):* 1 leaves gate 2 marked on interviews alone, without demo sessions. 2 is the "different pain" case: gate 1 fails for the cash gap, and the honest exit is a small pivot to a new problem statement (step 9), found by asking "what did the last month of books cost you, and what went wrong?" in follow-ups. 3 is the step 7 kill rule (fewer than 5 conversations from 200 by 19 December): go back or park, both of which pass. To compare with the Codex review at the close.
 
 ## What I did
 
 - Set every gate's pass mark before any owner replied (`venture/docs/idea-gate.md`, section 1; decision log, step 15). Gate 3 is mine; gates 1 and 4 come from my step 9 tests; gate 2 and gate 4's price part are Claude's proposals that I kept.
 - Wrote my Done when and three risks (above).
 
-## Where we stopped (Claude, 7 December 2026, 18:47 UTC)
+## Where we stopped (7 December 2026, 18:47 UTC)
 
-> *Superseded, kept as the record of that day (note added by Claude, 20 December 2026):* the gate is decided and the step is tagged. It was tagged without Defence 2, which was linked at the top of this file on 25 December 2026.
+> *Superseded, kept as the record of that day (note added 20 December 2026):* the gate is decided and the step is tagged. It was tagged without Defence 2, which was linked at the top of this file on 25 December 2026.
 
 Saved as work in progress, not tagged. To do before 19 December 2026:
 
@@ -49,9 +49,9 @@ Saved as work in progress, not tagged. To do before 19 December 2026:
 4. Then: `vertical-decision.md` marked final with its entry route checked; one thing Claude found that I missed; Gilsdorf round; Codex review (compare with my three risks); investor talk-through; practice questions; founder-journey entry; confirm-all card.
 5. Defence 2: my plan is to record it with Defences 1 and 3 at step 24. The step can't be tagged until its defence link is at the top of this file.
 
-*Update (Claude, 11 December 2026):* items 1 to 4 are done, except the investor talk-through and the practice questions; the gate was marked on 11 December, not 19 December, because the step 14 sessions came in early. My reason, practice questions and reflection are in (11 December 2026). Still open that day: Defence 2 ("Will do later", my words; plan: step 24). *Linked on 25 December 2026.*
+*Update (11 December 2026):* items 1 to 4 are done, except the investor talk-through and the practice questions; the gate was marked on 11 December, not 19 December, because the step 14 sessions came in early. My reason, practice questions and reflection are in (11 December 2026). Still open that day: Defence 2 ("Will do later", my words; plan: step 24). *Linked on 25 December 2026.*
 
-## Three risks against what happened (Claude, 11 December 2026)
+## Three risks against what happened (11 December 2026)
 
 | My risk (7 December) | What happened |
 | --- | --- |
@@ -63,7 +63,7 @@ Codex found two things none of my risks covered: targets moving after the result
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ None. The only change that day was the word "Practice:" put in front of the scor
 
 ## Reflection
 
-(My words, 11 December 2026; spelling fixed only.)
+(My words, 11 December 2026.)
 
 1. What I learned: Firms won't pay for coding, because QBO and chat AI already do it. What they will pay for is proof that the books are right: each balance tied to an outside document, with only the breaks sent to a reviewer who signs off.
 2. What was hard and how I got past it: Deciding to pick from different options was difficult. At last I brainstormed. I got to the good point.

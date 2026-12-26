@@ -10,6 +10,8 @@
 
 **Where the product runs:** production https://ledger-desk-prod.mr-junaid-ca.workers.dev, staging https://ledger-desk-staging.mr-junaid-ca.workers.dev.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## My main decision (19 December 2026, before Claude argued the other side)
 
 In my words: "I am thinking to do ai rehearsals be honest and tag them while i am talking but won't wait for them to complete this bootcamp?" Then my pick: **"Rehearse now; tag without waiting"**. Claude's other side, given after: rehearsals alone likely score about 6 to 7 of 10 (7 passes), because the checklist asks for two signed contracts of success, and a written pilot agreement counts even before a pilot runs. The decision log has the row.
@@ -45,7 +47,7 @@ In my words: "I am thinking to do ai rehearsals be honest and tag them while i a
 | Defences 1 to 3 | Me | Linked on 25 December 2026, in the `NOTES.md` of steps 6, 15 and 24 |
 | The first real engagement: one firm, one client, one month, and a signed contract of success | Me, with the firm | Being discussed; nothing signed, so nothing is counted. Carried past this step (my decision, 20 December 2026) |
 
-## What was done (Claude's log, 19 December 2026)
+## What was done (19 December 2026)
 
 - **The sample's chart now matches the approved rulebook** (my "Fix all five now"; built by a helper agent and checked by Claude). Fuel moved from 51100 to 62100 Vehicle fuel; parts from 51000 to 51100 Job materials and equipment installed; the vehicle loan from 26100 (a line of credit in the rulebook) to 27100; equity from 30000 to 33000 Retained Earnings; the holding account from 69999 "Ask my accountant" (which rule A2.5.2 forbids) to 14900 Pending: ask owner. Five names follow the rulebook too. A new test reads the chart from the KSoR's admitted documents B2.1 to B2.7, checks their fingerprints first, and failed first on the old chart (4 of 10). Two breaks on purpose, both caught. No database change: the chart reaches the sample button from TypeScript. Left over: the test kit's own made-up books (`product/test/kit.ts`) still use the old numbers; samples already added on staging keep the old chart.
 - **Rehearsal firms (item 6 of my brief):** a third usage part (`product/src/usage/schema-3.sql`) adds a rehearsal mark on the firm record, which only I set (`zsh scripts/founder-marks.sh rehearsal <firm ID>`); the Worker cannot. The weekly report leaves a rehearsal firm out of every number in both its runs and says so: "Rehearsal firms left out of every number (Rehearsal with an AI-played client, not a pilot): N, with M jobs this week". 5 tests (`product/test/native/rehearsal.node.ts`), all seen failing first; 4 breaks on purpose, all caught.
@@ -101,7 +103,7 @@ Logged in `venture/evidence/pilots/iteration-log.md`. No real pilot's cycle has 
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -142,7 +144,7 @@ Practice: 8 of 11
 
 Missed: Domain 6 (6.2 Pilots and the Product-Market Fit Verdict), three questions; the sections re-read are not recorded.
 
-## What changed after the tag (added by Claude, 25 December 2026)
+## What changed after the tag (added 25 December 2026)
 
 The notes above are as they stood at `step-26-done` on 20 December 2026. These lines in them are no longer true, each with the file that shows it. No real firm has used Ledger Desk; that has not changed.
 

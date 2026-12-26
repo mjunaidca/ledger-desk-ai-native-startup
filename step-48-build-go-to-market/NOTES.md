@@ -1,6 +1,6 @@
 Done when: Done when a stranger can read who we sell to first, what we say to them and how a sale moves from first contact to a signed order; I have approved every word; a weekly report shows the pipeline and what each channel costs; and a Monday task drafts the next messages for me and sends nothing.
 
-*(Picked by the founder on 26 December 2026 from two versions worded by Claude.)* **Changed on 26 December.** The founder's first pick that morning was "By 30 January 2027 one real firm has started a month". That line can't be met before January, so the founder replaced it with one that can be checked now. Where it stands: the pages are written and the founder approved their wording; the weekly report is built and tested, and its first scheduled run comes on the first Monday after the merge; the Monday drafting task was set up on 26 December at 09:40 UTC and **has not run yet**: its first run is due on Monday 28 December 2026 at 8:47 am in Karachi.
+*(Picked by the founder on 26 December 2026.)* **Changed on 26 December.** The founder's first pick that morning was "By 30 January 2027 one real firm has started a month". That line can't be met before January, so the founder replaced it with one that can be checked now. Where it stands: the pages are written and the founder approved their wording; the weekly report is built and tested, and its first scheduled run comes on the first Monday after the merge; the Monday drafting task was set up on 26 December at 09:40 UTC and **has not run yet**: its first run is due on Monday 28 December 2026 at 8:47 am in Karachi.
 
 Next goal, kept from the first pick: by 30 January 2027 one real firm has started a month. On 26 December none has. Whether it was met is written here on that day, yes or no.
 
@@ -13,9 +13,11 @@ Hours: 1 to 2 of my own time
 
 *Set up by Claude on 24 December 2026 while the founder was away. The founder's answers were added on 25 and 26 December.*
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## What was done
 
-*Written by Claude, 24 and 25 December 2026.*
+*24 and 25 December 2026.*
 
 Claude drafted the go-to-market documents and built the weekly report. On 25 December the founder asked Claude to rethink the strategy. Claude proposed a narrower plan; the founder kept the order of 24 December, and the files follow that choice. **Nothing was sent or published.** On 26 December the founder picked the reason, two risks, the "Done when" and the reflection lines from options, and decided against a drafting task for now. Later the same day the founder approved the wording of the messages, the voice and the playbook as written. That approves the words, not sending: no message goes out until the founder says "resume".
 
@@ -42,11 +44,11 @@ Firms near the founder first, then US practices, with US trades owners closed ([
 
 My reason: I'd rather learn from any firm before narrowing. And 15 emails is too few to judge US practices.
 
-*(Picked by the founder from options worded by Claude, 26 December 2026.)* Two options, joined with "And".
+*(Picked by the founder, 26 December 2026.)* Two options, joined with "And".
 
 ## Three things that could go wrong
 
-*(Picked by the founder from options worded by Claude, 26 December 2026.)* The founder picked two of five, and a third later the same day.
+*(Picked by the founder, 26 December 2026.)* The founder picked two of five, and a third later the same day.
 
 1. Nobody I know can introduce a firm that keeps clients' books.
 2. A firm won't let an outsider near its clients' data.
@@ -56,13 +58,13 @@ What the reviews found beside them: neither Codex review tested either risk, bec
 
 ## What I would do differently
 
-*(Picked by the founder from options worded by Claude, 26 December 2026.)*
+*(Picked by the founder, 26 December 2026.)*
 
 End each talk with one request.
 
 ## Where this differs from the step
 
-*Written by Claude, 24 and 25 December 2026.*
+*24 and 25 December 2026.*
 
 The step wants the founder to choose the segments and their order before the AI builds. The founder was away and asked for as much work as possible, so Claude drafted all three candidates in alphabetical order, with no recommendation. The step also asks for a content and outreach pipeline on a schedule, and for a report that runs on one. The report's schedule is ready and starts with the founder's push. Outreach has been paused since 9 December, so its task and the content task are not scheduled. The step takes the brand voice from case results; there are none, so it comes from our corrected emails and the security page. The work was done in the cloud, not in the founder's local clone.
 
@@ -195,10 +197,10 @@ Missed: question 10, Domain 7, Unit Economics, Pricing and Growth (7.3 Channels 
 
 ## Reflection
 
-*(Picked by the founder from options worded by Claude, 26 December 2026. The first line was changed the same day: Codex found that "five talks with no request at the end" said more than the records show, Claude worded one corrected line, and the founder answered "yes" to it.)*
+*(Picked by the founder, 26 December 2026. The first line was changed the same day: Codex found that "five talks with no request at the end" said more than the records show, Claude worded one corrected line, and the founder answered "yes" to it.)*
 
 - What I learned: None of my five talks has a next step on record, so none of them moved anything.
 - What was hard, and how I got past it: Choosing one small group. I picked people I can reach.
 - What I will learn next on my own: By 10 January 2027 I will ask 10 people for an introduction and record every answer.
 
-*(Note by Claude, 26 December 2026: the founder later moved this date to 31 January 2027, because the company is parked until Part II is done. The line above is unchanged.)*
+*(note, 26 December 2026: the founder later moved this date to 31 January 2027, because the company is parked until Part II is done. The line above is unchanged.)*

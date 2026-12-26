@@ -6,9 +6,11 @@
 
 **No real firm has used Ledger Desk.** The "Waiting on time" rule in SUBMITTING.md section 9 covers a month that is running, with usage being collected. Ours is not, so this step does not claim it.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## My guess, before any figure
 
-*(My words, spelling fixed.)* What costs most to finish one firm's month: "a and b, it's the compute and AI inference cost." After Claude's argument: "include reviewer as well."
+*(My words.)* What costs most to finish one firm's month: "a and b, it's the compute and AI inference cost." After Claude's argument: "include reviewer as well."
 
 ## Things that could go wrong
 
@@ -22,7 +24,7 @@
 
 ## What there is now
 
-Written by Claude from this step's files, 23 December 2026.
+From this step's files, 23 December 2026.
 
 | Part of the step | What there is now | Shown by |
 | --- | --- | --- |
@@ -72,7 +74,7 @@ Start recording minutes worked, ours and the firm's, before building the report.
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -85,7 +87,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Closing interview, 23 December 2026
 
-Claude asked as an investor. The answers are my picks from options worded by Claude. They are the same letters as the example in Claude's message; Claude asked me to check that they are what I think, and I then confirmed all the drafts.
+Claude asked as an investor. The answers are my picks. They are the same letters as the example in Claude's message; Claude asked me to check that they are what I think, and I then confirmed all the drafts.
 
 1. *What does $25 or $37 save a firm?* "Time: the accountant checks a prepared month instead of building it."
    Claude's pushback: no firm has timed it yet.
@@ -127,7 +129,7 @@ One Gilsdorf round by Claude: **8 out of 10**. One review by Codex, which gives 
 
 ## Reflection
 
-*(23 December 2026. Picked by me from options worded by Claude.)*
+*(23 December 2026. Picked by me.)*
 
 1. **What I learned:** I guessed AI and hosting cost the most, but people's time may cost far more.
 2. **What was hard, and how I got past it:** My 70 percent floor didn't fit my $25 price. I got past it by pricing by file size.

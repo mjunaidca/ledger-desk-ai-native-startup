@@ -8,11 +8,13 @@
 2. a firm's own software gets its finished month with a key, the same key gets nothing from another firm, and I can show both calls;
 3. a cheaper open model does one job as well as Claude on the same tests, it is refused any job it hasn't passed, and I can show the cost for each job done right.
 
-*(Three options worded by Claude; I chose all three, 21 December 2026.)*
+*(Three options; I chose all three, 21 December 2026.)*
+
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## What we did
 
-Written by Claude from this step's files. On staging and on production since 21 December 2026, with made-up firms only.
+From this step's files. On staging and on production since 21 December 2026, with made-up firms only.
 
 | Part of the step | What there is now | Shown by |
 | --- | --- | --- |
@@ -26,7 +28,7 @@ Written by Claude from this step's files. On staging and on production since 21 
 
 ## Three things that could go wrong
 
-*(Worded by Claude as two sets; I picked set B, 21 December 2026, after the build and the Codex review. It should have come before the build.)*
+*(Worded as two sets; I picked set B, 21 December 2026, after the build and the Codex review. It should have come before the build.)*
 
 | My fear | What the review and the code say |
 | --- | --- |
@@ -96,9 +98,9 @@ Hand-overs between models: none.
 
 **The whole week (written on 25 December 2026; replaced on 26 December by "Seven full days" below):** the table above is one afternoon. The report for the week of 21 December 2026 is run on or after 28 December 2026, 00:00 UTC, and its table goes here, under this line, with a link to its saved output. How: [`evidence/staging/week-of-2026-12-21/README.md`](evidence/staging/week-of-2026-12-21/README.md).
 
-**The days so far (25 December 2026, added by Claude):** read only, on staging, at 08:08 UTC. From the first usage row on 19 December 2026 (10:23 UTC) to the last on 25 December (07:28 UTC): 1,031 calls, 1.747256 USD, no hand-overs. Every firm on staging is made up, so all of it is our own test work, later steps' work included. Calls per day: 16, 16, 27, 22, 575, 288 and 87. This is seven calendar days with two part days, not the Monday-to-Monday week ([output](evidence/staging/routing-seven-days-2026-12-19-to-25.txt)). The week so far, from Monday 21 December to 08:05 UTC on 25 December: 999 calls, 1.413884 USD ([output](evidence/staging/week-of-2026-12-21/part-week-2026-12-25.txt), [as data](evidence/staging/week-of-2026-12-21/part-week-2026-12-25.json)). The self-grade below was written before this and is not changed.
+**The days so far (25 December 2026):** read only, on staging, at 08:08 UTC. From the first usage row on 19 December 2026 (10:23 UTC) to the last on 25 December (07:28 UTC): 1,031 calls, 1.747256 USD, no hand-overs. Every firm on staging is made up, so all of it is our own test work, later steps' work included. Calls per day: 16, 16, 27, 22, 575, 288 and 87. This is seven calendar days with two part days, not the Monday-to-Monday week ([output](evidence/staging/routing-seven-days-2026-12-19-to-25.txt)). The week so far, from Monday 21 December to 08:05 UTC on 25 December: 999 calls, 1.413884 USD ([output](evidence/staging/week-of-2026-12-21/part-week-2026-12-25.txt), [as data](evidence/staging/week-of-2026-12-21/part-week-2026-12-25.json)). The self-grade below was written before this and is not changed.
 
-**Seven full days (26 December 2026, added by Claude):** run on staging, read only, at 10:24 UTC. From 19 December 2026, 10:23 UTC, to 26 December 2026, 10:23 UTC: **1,310 calls, 2.202168 USD, no hand-overs to another model** ([output](evidence/staging/seven-full-days/routing-2026-12-19-to-26.txt), [as data](evidence/staging/seven-full-days/routing-2026-12-19-to-26.json)). It is seven times 24 hours, but not the Monday-to-Monday week named above, which ends on 28 December. I asked on 26 December to close the step now instead of waiting for that. Three things to know when reading it: all of it is our own made-up test work, with no real firm; the days are uneven, from 3 calls on the second to 577 on the fifth; and 35 calls (0.366052 USD) have no worker, work or data class on record ([how it is run](evidence/staging/seven-full-days/README.md)).
+**Seven full days (26 December 2026):** run on staging, read only, at 10:24 UTC. From 19 December 2026, 10:23 UTC, to 26 December 2026, 10:23 UTC: **1,310 calls, 2.202168 USD, no hand-overs to another model** ([output](evidence/staging/seven-full-days/routing-2026-12-19-to-26.txt), [as data](evidence/staging/seven-full-days/routing-2026-12-19-to-26.json)). It is seven times 24 hours, but not the Monday-to-Monday week named above, which ends on 28 December. I asked on 26 December to close the step now instead of waiting for that. Three things to know when reading it: all of it is our own made-up test work, with no real firm; the days are uneven, from 3 calls on the second to 577 on the fifth; and 35 calls (0.366052 USD) have no worker, work or data class on record ([how it is run](evidence/staging/seven-full-days/README.md)).
 
 **Routing change: refused for now.** I chose to keep Claude Sonnet and to test Claude Haiku on chat, our biggest cost (option B, 21 December 2026; the options and the suggestion were Claude's). Haiku picked the right tool 59 times out of 60, for about a nineteenth of the cost. But in two of three runs it left "fuel" out of a question about fuel, and our test did not notice, because it checks only the tool's name. So Haiku gets no job yet ([result](../venture/docs/model-trial.md)).
 
@@ -112,7 +114,7 @@ Missed: 3, 5, 7 and 9 (Domain 4, 4.12 Running Workers as a Platform with AI Gate
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -193,7 +195,7 @@ I will name my three fears before the build, not after it, and test on staging e
 - The tests' made-up models stand in for real ones that are down.
 - 25 December 2026: the Gilsdorf total was reworded from "8.5 of 10" to "8.5/10" so the academy's checker finds it; the grade is unchanged. The week report will count every model call on staging from 21 to 28 December 2026, including made-up work done for later steps, because the report's query leaves nothing out.
 
-## Reflection (my words)
+## Reflection
 
 - What I learned: I learned a test can pass while the real thing is broken, so I must try the real connection, and a good score means little if the test doesn't check what matters.
 - What was hard and how I got past it: The new ideas were confusing, so I asked for a whiteboard and an explanation before deciding. I wanted the same keys everywhere, and changed to fewer keys when the worker is alone after hearing the other side.

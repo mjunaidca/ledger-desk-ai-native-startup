@@ -1,6 +1,6 @@
 # Gap analysis: what three larger buyers will ask for
 
-*Step 47, 24 December 2026. Drafted by Claude, not yet confirmed by the founder.*
+*Step 47, 24 December 2026. Drafted by Claude, confirmed by the founder, 26 December 2026.*
 
 **Where this comes from, plainly.** We have had **no conversation with a larger prospect**, so nothing below comes from one. It comes from public rules and one public buyer's own supplier requirements, all opened on 24 December 2026, and from what the product does today. The three accounts are kinds of buyer, not firms we know. In the five talks we did have ([synthesis](../../evidence/interviews/synthesis-1.md)), nobody mentioned single sign-on, SOC 2 or procurement.
 
