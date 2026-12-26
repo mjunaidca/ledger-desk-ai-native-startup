@@ -11,7 +11,7 @@ import { LATE_MONTHS, lookAtMonths, monthsFrom } from "./late-months";
 import { sorterIn } from "./model";
 import { registered } from "./register";
 import { lookAtSupport, SUPPORT } from "./support";
-import { messagesIn } from "../support/contact";
+import { messagesIn, markedRead } from "../support/contact";
 
 export interface Ours { firmId: string; now(): number; spend: SpendDesk }
 type Look = (env: Env, desk: OperationsDesk, o: Ours) => Promise<void>;
@@ -46,7 +46,7 @@ export async function runDesk(env: Env, desk: OperationsDesk, o: Ours, looks: Re
         console.error(JSON.stringify({ event: "operations_look_failed", worker, error: e instanceof Error ? e.name : "unknown" }));
       }
     }));
-  if (mine.length) await desk.daily();
+  if (mine.length) await desk.daily(await markedRead(env.EVIDENCE, o.now()));
 }
 
 // Assumed by Claude: half an hour, because severity 1 must reach the founder within the hour and a late month is late after 30 minutes.

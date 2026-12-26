@@ -71,7 +71,7 @@ const BREAKS = [
   ["a late month is not seen", MONTHS, "age >= LATE_MS ?", "age >= 100 * LATE_MS ?"],
   ["one look that fails stops the other", LOOK, "} catch (e) {\n        console.error(", "} catch (e) {\n        throw e;\n        console.error("],
   ["a failed look counts as a look", LOOK, "await looks[worker]!(env, desk, o);\n        desk.looked(worker);", "desk.looked(worker);\n        await looks[worker]!(env, desk, o);"],
-  ["the daily line comes only when there is news", DESK, "async function daily(): Promise<void> {\n    const now = d.now();", "async function daily(): Promise<void> {\n    const now = d.now();\n    if (!one(\"SELECT id FROM operation_work\")) return;"],
+  ["the daily line comes only when there is news", DESK, "async function daily(read = \"\"): Promise<void> {\n    const now = d.now();", "async function daily(read = \"\"): Promise<void> {\n    const now = d.now();\n    if (!one(\"SELECT id FROM operation_work\")) return;"],
   // After the Codex review of 25 December 2026.
   ["the setting alone opens the desk", CO, "if (!(await this.ours(late)).ok) throw", "if (!isOurFirm(this.env, firmId)) throw"],
   ["the setting alone starts the half-hour wake-ups", CO, "if ((await this.ours(true)).ok) await", "if (isOurFirm(this.env, this.firmId())) await"],
@@ -121,7 +121,9 @@ const BREAKS = [
   ["the first look goes back a week only", SUPPORT, "last === null ? KEPT_DAYS", "last === null ? 7"],
   ["the worker is handed who sent a message", "src/support/contact.ts", "? { at: kept.at, message: kept.message }", "? { ...kept, at: kept.at, message: kept.message }"],
   ["nobody is asked to read what the model called small", SUPPORT, "  readBack: true,\n", ""],
-  ["a list that may not have arrived is not said again", DESK, 'last?.state === "yes" ? last.at', "last ? last.at"],
+  ["what was filed is named once and not until it is read", DESK, "a.state = 'done' AND w.item > ? AND", "a.state = 'done' AND w.item > ? AND a.at > (SELECT coalesce(max(at), 0) FROM operation_notes WHERE kind = 'day' AND state = 'yes') AND"],
+  ["the founder's mark is not asked for", LOOK, "await desk.daily(await markedRead(env.EVIDENCE, o.now()));", "await desk.daily();"],
+  ["a mark in the future hides messages", "src/support/contact.ts", " && said.slice(0, 10) <= new Date(now).toISOString().slice(0, 10)", ""],
   ["the late months wait for the support messages", LOOK, "await Promise.all(mine.map(async (worker) => {", "for (const worker of mine) await (async () => {", null, ["}));\n  if (mine.length) await desk.daily", "})();\n  if (mine.length) await desk.daily"]],
 ];
 

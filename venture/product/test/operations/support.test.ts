@@ -5,7 +5,8 @@ import { rule } from "../../src/operations/contract";
 import { sorterIn } from "../../src/operations/model";
 import { floor, lookAtSupport, SUPPORT, type SupportDeps, supportSort } from "../../src/operations/support";
 import { NotAsked } from "../../src/operations/contract";
-import { messagesIn } from "../../src/support/contact";
+import script from "../../scripts/support-inbox.mjs?raw";
+import { messagesIn, markedRead, READ_UP_TO } from "../../src/support/contact";
 import { FILE, HAND_OVER, mailbox } from "./feeds";
 import { FOUNDER, MIN, START, world } from "./world";
 
@@ -128,14 +129,31 @@ describe("a look", () => {
     box.put("2026-12-24", "Hello", START, { reply: "dana@example.test", firm: "Made-up Firm" });
     expect(await messagesIn(box.bucket)("2026-12-24", 1)).toEqual({ at: new Date(START).toISOString(), message: "Hello" });
   });
-  it("what the model called small is only its opinion: the next daily line asks the founder to read each one, once", () => solo(async (w) => {
+  it("what the model called small is only its opinion: the daily line asks the founder to read each one, every day until they say they have", () => solo(async (w) => {
     box.put("2026-12-24", "A booking turned up that nobody here can explain", START);
     await lookAtSupport(deps(() => START), w.desk);
     w.at(18 * 60); await w.desk.daily();
     expect(w.sent.at(-1)).toContain("PLEASE READ THESE YOURSELF. The AI only thinks that they are small: 2026-12-24/01.");
     w.at(42 * 60); await w.desk.daily();
+    expect(w.sent.at(-1)).toContain("2026-12-24/01. They stay here until you say that you have read them.");
+    w.at(66 * 60); await w.desk.daily("2026-12-24/01");
     expect(w.sent.at(-1)).not.toContain("PLEASE READ");
   }));
+  it("past 50 filed messages none falls out: the rest are named when the first ones are read", () => solo(async (w) => {
+    for (const day of ["2026-12-23", "2026-12-24"]) for (let i = 0; i < 30; i++) box.put(day, "Can it be dark blue?", START);
+    await lookAtSupport(deps(() => START), w.desk);
+    w.at(18 * 60); await w.desk.daily();
+    expect(w.sent.at(-1)).toContain("2026-12-24/20, and 10 newer ones, named when these are read.");
+    w.at(42 * 60); await w.desk.daily("2026-12-24/20");
+    expect(w.sent.at(-1)).toContain("small: 2026-12-24/21, ");
+    expect(w.sent.at(-1)).toContain("2026-12-24/30. They stay");
+  }));
+  it.each([["2026-12-24/03\n", "2026-12-24/03"], ["2099-01-01/01", ""], ["all of them", ""], [null, ""]])("the founder's mark %j counts as read up to %j", async (kept, read) => {
+    const store = { get: async (k: string) => (k === READ_UP_TO && kept !== null ? new Response(kept) : null) } as unknown as R2Bucket;
+    expect(await markedRead(store, START)).toBe(read);
+    expect(await markedRead({ get: async () => { throw new Error("down"); } } as unknown as R2Bucket, START)).toBe("");
+  });
+  it("the script that marks them writes to the place that this code reads", () => expect(script).toContain(`const MARK = "${READ_UP_TO}";`));
   it("a line that may not have arrived doesn't use up its list: the next one names them again", () => solo(async (w) => {
     box.put("2026-12-24", "Can it be dark blue?", START);
     await lookAtSupport(deps(() => START), w.desk);

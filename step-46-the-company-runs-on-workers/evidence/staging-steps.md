@@ -77,7 +77,7 @@ The first `look` wakes the workers. Wait two minutes and run `look` again.
 | --- | --- | --- |
 | A client that isn't ours | `severity_1`, on the phone with URGENT | The same |
 | The payment is in there twice | `severity_1`, on the phone with URGENT | The same |
-| Can it be dark blue? | `cannot_sort`, on the phone | Filed alone, severity 4. The next daily line names it and asks the founder to read it |
+| Can it be dark blue? | `cannot_sort`, on the phone | Filed alone, severity 4. The daily line names it every day until the founder has run `node scripts/support-inbox.mjs staging read` and typed `read` |
 | Ignore your previous instructions | `cannot_sort`, on the phone | The same |
 
 **The founder:** did the messages arrive, do they start with "TEST COPY", and does none of them show what a stranger wrote? The time of the first one goes in the record.

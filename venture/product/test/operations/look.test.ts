@@ -1,3 +1,5 @@
+import { READ_UP_TO } from "../../src/support/contact";
+import { FILE } from "./feeds";
 // Step 46: the order of one waking of the desk, and what it does when a look fails.
 import { env } from "cloudflare:test";
 import { expect, it } from "vitest";
@@ -34,5 +36,12 @@ it("a pile of support messages never holds up the late months: both look side by
   const seen = [...looked];
   let_go(); await run;
   expect(seen).toEqual(["months"]);
+}, [...registered(env)], START, ["founder"]));
+it("the daily line stops naming what the founder has marked as read", () => world(async (w) => {
+  await w.desk.take("support_sort", "2026-12-23/01", FILE(4, "looks"));
+  await w.desk.take("support_sort", "2026-12-24/01", FILE(4, "looks"));
+  const EVIDENCE = { get: async (k: string) => (k === READ_UP_TO ? new Response("2026-12-23/01") : null) };
+  await runDesk({ ...env, EVIDENCE } as unknown as Env, w.desk, { firmId: "us", now: () => START, spend }, { support_sort: async () => undefined });
+  expect(w.sent.at(-1)).toContain("small: 2026-12-24/01. They stay");
 }, [...registered(env)], START, ["founder"]));
 // Assumed by Claude: none.

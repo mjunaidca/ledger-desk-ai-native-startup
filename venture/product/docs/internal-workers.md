@@ -24,7 +24,7 @@ Two workers are registered: support messages and late months. **They have run on
 | **Silence means something is wrong.** One line every day after 03:00 UTC, also when nothing happened, with the last time each worker could look | `desk.ts`, `look.ts` |
 | **A worker that can tell nobody says so.** If a person has no address, what it finds doesn't count as seen, the look counts as failed, and the page and the daily line say that it can take no work | `support.ts`, `late-months.ts`, `desk.ts` |
 | **A model is asked once about each message.** The asking is kept first. If its answer was lost, the founder gets the message unsorted, and nobody pays twice | `support.ts`, `desk.ts` |
-| **A model's "small" is only an opinion.** The daily line names every message that the AI filed since the last line that surely arrived, and asks the founder to read each one | `desk.ts`, `support.ts` |
+| **A model's "small" is only an opinion.** The daily line names each message that the AI filed, the 50 oldest first and then how many more, and asks the founder to read them. **They stay there every day until the founder says that they have read them:** `node scripts/support-inbox.mjs staging read` (or `production`) shows them and then asks | `desk.ts`, `support.ts` |
 | **A pile holds nothing up.** The two workers look side by side. Our own words are checked in every message before any model is asked. The model gets five minutes in each look, and what is left goes to the founder unsorted. A look goes back past the last good one, up to the 90 days that messages are kept | `look.ts`, `support.ts` |
 | **It wakes itself.** Our own firm's object looks for new work every half hour. Opening `/operations` or the daily check at 03:00 UTC starts it, and starts it again if a wake-up was lost | `look.ts`, `coordinator.ts` |
 | **Pausing holds it.** The stop switch or a pause holds every action. A yes that couldn't be used for a day becomes a new case | `desk.ts` |
@@ -76,9 +76,11 @@ One frame for each worker. The code refuses it if a name is used twice, a path s
 
 - **Its job:** read each message from the support page, say how serious it is, and make sure a serious one reaches the founder.
 - **What it may read:** the text of the message, after the check that hides personal details. Never who sent it, the firm's name, a book or a month. The worker is handed only the time and the text.
-- **May do alone:** file a message as severity 3 or 4, with one word for what it is about. The founder sees the list on `/operations`, and the next daily line names each one and asks the founder to read it. *(Picked by the founder, 26 December 2026.)*
+- **May do alone:** file a message as severity 3 or 4, with one word for what it is about. The founder sees the list on `/operations`, and the daily line names each one until the founder has read it. *(Picked by the founder, 26 December 2026.)*
 - **Must ask first:** nothing, because it has no other action. It can't answer anyone.
 - **Must hand over:** each goes to the founder at once. The time is how long the founder has before the AI reminds them. Severity 1 says URGENT, and when many come in one hour, one message names each of them.
+
+**What the 60 minutes don't cover:** a serious message that the AI takes for a small one. It is filed, no alert goes out, and the founder may see it up to a day late, on the daily line, or later if they don't read that day. The times below start only when a message is known to be serious. *(Said plainly after Codex's third look, 26 December 2026.)*
 
 | Situation | Reminder after |
 | --- | --- |
@@ -115,6 +117,7 @@ It decides by rule. No model is asked, because the month's state already says wh
 
 ## Assumed by Claude
 
+- "Read" means that the founder saw the messages in the script and typed `read`. An AI must never type it for them; the script asks for a person's keyboard, but it can't check who is there.
 - A message that may not have arrived is better missed for an hour than sent twice, because the case's own reminder and the daily line follow. The founder first said yes to "once more", and to this change on 26 December 2026.
 - Five minutes for the model in one look, and the last 90 days for a first look, are Claude's choices.
 - The helper is a viewer and the expert a reviewer, because those roles exist and give the least.

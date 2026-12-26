@@ -25,7 +25,7 @@ Done when: Both workers run a 5 days simulations
 
 | Worry | What is there against it | What is left |
 | --- | --- | --- |
-| A serious message is sorted as a small one | The worker can't file severity 1 or 2. Our own list of words makes a message serious before any model is asked | A serious message in words the list doesn't know rests on the model. In the test it filed none of 78 such answers as small, on 26 made-up messages. Real ones can differ, so the daily line names each message it filed and asks the founder to read it |
+| A serious message is sorted as a small one | The worker can't file severity 1 or 2. Our own list of words makes a message serious before any model is asked | A serious message in words the list doesn't know rests on the model. In the test it filed none of 78 such answers as small, on 26 made-up messages. Real ones can differ, so the daily line names each message it filed until the founder has read it. **Such a message may be seen up to a day late: the one-hour promise doesn't cover it** |
 | The alert goes out, but nobody answers | Two reminders, then named in the daily line. A worker that went wrong is paused | Nobody else can act. The case waits for the founder |
 | The worker stops, and the silence is taken for a quiet week | One line every day, also when nothing happened. It says since when a worker could not look | Somebody has to notice that the line didn't come |
 | So many alerts that people stop reading them | At most five an hour, then one that says there are more, and one that names every further severity 1. At most three for each case in its first week | In the simulation 18 cases still made 52 messages in five days |
@@ -76,6 +76,8 @@ Done when: Both workers run a 5 days simulations
 | A refused first message moved the deadline | The deadline stays where the contract puts it |
 
 **On staging, 26 December 2026** ([record](evidence/staging/README.md), on the version before these repairs): the messages were sorted and sent within about a minute. Staging refused the founder's invitation as owner, so a made-up owner answered the seven cases, not the founder. Three reminders came, not one: two late-month cases were on the page only at first, and the phone heard of them an hour later.
+
+**The third look, 26 December 2026: 6.25 of 10, or 7.25 with the founder's own notes.** Two things came of it. Filed messages used to be named once, and past 50 they could fall off the daily line unread; now they stay until the founder says that they have read them. And the limit is now said plainly: **a serious message that the AI takes for a small one may be seen up to a day late, so the one-hour promise for severity 1 doesn't cover it.** The founder chose this way, knowing that Codex advises to turn filing off.
 
 **What is left:**
 

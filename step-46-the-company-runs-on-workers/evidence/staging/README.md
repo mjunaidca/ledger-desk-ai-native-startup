@@ -7,7 +7,7 @@ The checks were fixed before the run, in [the steps](../staging-steps.md).
 | Check | Result |
 | --- | --- |
 | Shut without the founder's mark | **Passed.** The page said 404 |
-| Shut to a customer | Not in this record |
+| Shut to a customer | **Passed, by report only.** The Claude on the founder's Mac that ran the steps reported "PASS, 404 both times" (26 December, 01:34 UTC). The output of this check was not saved |
 | Severity 1 within 35 minutes, with URGENT | **Passed for the time:** both were sent about a minute after they were written. The founder said the test messages were on the phone (00:40 UTC), not how many or what they said |
 | Nothing lost | **Passed.** Of the four messages, three became cases and one was filed as small. Two older messages on staging became cases too |
 | Nothing twice | **Passed in the record.** No case was sent twice, and each open one had one reminder after an hour |

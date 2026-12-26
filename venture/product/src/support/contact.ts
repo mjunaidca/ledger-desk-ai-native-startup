@@ -11,6 +11,14 @@ const MOST_BYTES = 20_000;
 export const contactKey = (day: string, n: number) => `support/${day}/${String(n).padStart(2, "0")}.json`;
 type Store = Pick<R2Bucket, "put">;
 
+/** Where the founder's own script (scripts/support-inbox.mjs) keeps the last message they said they have read. Our code only reads it. */
+export const READ_UP_TO = "operations/read-up-to";
+/** That message as "day/number", or "" when nobody has said so, the store is down, or it can't be true: then nothing counts as read. */
+export async function markedRead(store: Pick<R2Bucket, "get"> | undefined, now: number): Promise<string> {
+  const said = (await store?.get(READ_UP_TO).then((o) => o?.text()).catch(() => undefined))?.trim() ?? "";
+  return /^\d{4}-\d{2}-\d{2}\/\d{2}$/.test(said) && said.slice(0, 10) <= new Date(now).toISOString().slice(0, 10) ? said : "";
+}
+
 /** One message as our support worker may see it: when it came and what it says. Never who sent it, or their firm. */
 export interface Said { at: string; message: string }
 export type ReadMessage = (day: string, n: number) => Promise<Said | "unreadable" | null>;

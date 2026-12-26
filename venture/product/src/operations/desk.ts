@@ -245,24 +245,24 @@ export function operationsDesk(d: DeskDeps) {
   }
 
   /** The daily line. It comes every day, also when nothing happened, so that silence always means that something is wrong. */
-  async function daily(): Promise<void> {
+  async function daily(read = ""): Promise<void> {
     const now = d.now();
     const day = new Date(now).toISOString().slice(0, 10);
     if (new Date(now).getUTCHours() >= DAILY_HOUR) notes.keep(`day:${day}`, "day", "founder");
     // A line of the day before that never got through is out of date: today's says how things stand.
-    await notes.send(["day"], (n) => (n.key === `day:${day}` ? dailyText(now) : null));
+    await notes.send(["day"], (n) => (n.key === `day:${day}` ? dailyText(now, read) : null));
   }
-  /** What a model called small is only its opinion, so a person is asked to read each one. */
-  function toRead(worker: string, since: number): string {
-    const items = sql.exec<Row>("SELECT w.item FROM operation_acts a JOIN operation_work w ON w.id = a.id WHERE w.worker = ? AND a.state = 'done' AND a.at > ? AND NOT EXISTS (SELECT 1 FROM operation_cases c WHERE c.id = a.id) ORDER BY w.item", worker, since).toArray().map((r) => String(r.item));
-    return items.length ? `\nPLEASE READ THESE YOURSELF. The AI only thinks that they are small: ${items.slice(0, MOST_NAMED).join(", ")}${items.length > MOST_NAMED ? `, and ${items.length - MOST_NAMED} more on the page` : ""}.` : "";
+  /** What a model called small is only its opinion, so a person is asked to read each one. It stays here until that person
+   *  says so: `read` is the last message they have read, and everything filed up to it. The oldest are named first. */
+  function toRead(worker: string, read: string): string {
+    const items = sql.exec<Row>("SELECT w.item FROM operation_acts a JOIN operation_work w ON w.id = a.id WHERE w.worker = ? AND a.state = 'done' AND w.item > ? AND NOT EXISTS (SELECT 1 FROM operation_cases c WHERE c.id = a.id) ORDER BY w.item", worker, read).toArray().map((r) => String(r.item));
+    const more = items.length - MOST_NAMED;
+    return items.length ? `\nPLEASE READ THESE YOURSELF. The AI only thinks that they are small: ${items.slice(0, MOST_NAMED).join(", ")}${more > 0 ? `, and ${more} newer ${more === 1 ? "one" : "ones"}, named when these are read` : ""}. They stay here until you say that you have read them.` : "";
   }
-  function dailyText(now: number): string {
+  function dailyText(now: number, read: string): string {
     const count = (q: string, ...p: SqlStorageValue[]) => Number(one(q, ...p)!.n);
     const day = `day:${new Date(now).toISOString().slice(0, 10)}`;
     const last = notes.before("day", day);
-    // Since the last line that surely arrived, and a little before it, so that none falls between two lines.
-    const since = last?.state === "yes" ? last.at - CUT_OFF : now - 7 * DAY;
     const lines = d.workers.map(({ operation: o, acts }) => {
       const alone = count("SELECT count(*) AS n FROM operation_acts a JOIN operation_work w ON w.id = a.id WHERE w.worker = ? AND a.state = 'done' AND a.at > ?", o.worker, now - DAY);
       const cases = count("SELECT count(*) AS n FROM operation_cases c JOIN operation_work w ON w.id = c.id WHERE w.worker = ? AND c.opened > ?", o.worker, now - DAY);
@@ -270,7 +270,7 @@ export function operationsDesk(d: DeskDeps) {
       const looked = at === undefined ? "IT HAS NEVER BEEN ABLE TO LOOK." : now - Number(at) >= LOOK_LOST ? `IT HAS NOT BEEN ABLE TO LOOK SINCE ${time(Number(at))}.` : `Last look ${time(Number(at))}.`;
       const paused = count("SELECT count(*) AS n FROM operation_pauses WHERE worker = ?", o.worker) ? " PAUSED until you handle its case." : "";
       const faults = faultsOf({ operation: o, acts }, d.reachable);
-      return `${o.job}: ${alone} done alone, ${cases} for you. ${looked}${paused}${faults.length ? ` IT CAN'T TAKE ANY WORK: ${faults.join("; ")}.` : ""}${o.readBack ? toRead(o.worker, since) : ""}`;
+      return `${o.job}: ${alone} done alone, ${cases} for you. ${looked}${paused}${faults.length ? ` IT CAN'T TAKE ANY WORK: ${faults.join("; ")}.` : ""}${o.readBack ? toRead(o.worker, read) : ""}`;
     });
     const open = count("SELECT count(*) AS n FROM operation_cases WHERE state = 'open'");
     // The urgent ones first, so that "and more" never hides one.

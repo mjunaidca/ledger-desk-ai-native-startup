@@ -1,5 +1,6 @@
 26 December 2026, after the repairs of the second look by Codex. Two runs, put together by Claude: in the first, 26 broken copies
 stopped without a word about the tests and 5 were not caught, so tests were added or the line was changed. The second run is those 31.
+After the third look by Codex the same day, 3 guards were added, 1 taken out and 2 run again; the others are from before that change.
 
 ok  (nothing broken)
       238 passed (238)
@@ -187,8 +188,8 @@ ok  a failed look counts as a look
       1 failed | 232 passed (238)
       first failing test: each worker looks once in a half hour; one that fails doesn't stop the other, and the daily line names it
 ok  the daily line comes only when there is news
-      1 failed | 30 passed | 49 skipped (80)
-      first failing test: a look that found a stuck month and could tell nobody does not count, and the daily line says why
+      7 failed | 240 passed (247)
+      first failing test: the daily line > is sent at most once when the send died, and the next day says that it may not have arrived
 ok  the setting alone opens the desk
       1 failed | 5 passed | 31 skipped (56)
       first failing test: our own firm's coordinator > lets our worker do what its contract allows, tells the right person, and wakes itself for the deadline
@@ -325,13 +326,19 @@ ok  the worker is handed who sent a message
       1 failed | 36 passed (66)
       first failing test: a look > is handed when a message came and what it says, and nothing about who sent it
 ok  nobody is asked to read what the model called small
-      2 failed | 36 passed (65)
+      1 failed | 58 passed (130)
       first failing test: SIMULATION: five made-up days, with the founder silent until the end
-ok  a list that may not have arrived is not said again
-      1 failed | 38 passed (66)
-      first failing test: a look > a line that may not have arrived doesn't use up its list: the next one names them again
+ok  what was filed is named once and not until it is read
+      1 failed | 94 passed (131)
+      first failing test: a look > what the model called small is only its opinion: the daily line asks the founder to read each one, every day until they say they have
+ok  the founder's mark is not asked for
+      1 failed | 147 passed (173)
+      first failing test: the daily line stops naming what the founder has marked as read
+ok  a mark in the future hides messages
+      1 failed | 216 passed (247)
+      first failing test: a look > the founder's mark "2099-01-01/01" counts as read up to ""
 ok  the late months wait for the support messages
       1 failed | 238 passed (239)
       first failing test: a pile of support messages never holds up the late months: both look side by side
 
-Every guard has a test that fails without it (110 broken on purpose).
+Every guard has a test that fails without it (112 broken on purpose).
