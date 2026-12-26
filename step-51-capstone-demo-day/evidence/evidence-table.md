@@ -16,7 +16,7 @@
 | Required-reading paragraph | Done, 26 December | [NOTES](../NOTES.md) | Nothing |
 | Defence 7, up to ten minutes | Not done yet | [cues](../defence-7-cues.md), [plan](demo-plan.md) | Founder |
 | Cross-tenant suite on the tagged commit | Not done yet. The run of 26 December covers the release up to step 46: 84 checks, none wrong | [last run](../../step-46-the-company-runs-on-workers/evidence/release/production-cross-tenant.txt) | Claude, on production, once every step is released |
-| "Done when", grades, practice, reflection | "Done when" and reflection done, 26 December | [NOTES](../NOTES.md) | The practice score (founder); grades (Claude, after the recording) |
+| "Done when", grades, practice, reflection | "Done when", practice score (8 of 10) and reflection done, 26 December | [NOTES](../NOTES.md) | Grades (Claude, after the recording) |
 | Main decision in the log | Done, 26 December | [Decision log](../../venture/docs/decision-log.md) | |
 
 ## The capstone's 20 points
@@ -25,7 +25,7 @@ Pass is 14, with at least 7 of the first 10.
 
 | Part | Points | What stands behind it today | What holds it back |
 | --- | --- | --- | --- |
-| The usual ten | 10 | The drafts above | The recording and the practice score |
+| The usual ten | 10 | The drafts above | The recording |
 | The whole product, passing the five tests | 3 | [Five tests](../../venture/docs/universal-ai-application.md) | No real customer; no directory listing |
 | Evidence trail across four stages | 2 | [Trail](../../venture/docs/evidence-trail.md) | No gate has been passed in full |
 | Contribution, price, CAC, LTV, payback | 2 | A price, and [estimates](../../venture/docs/finance/fleet-and-price.md) (draft) | Four of the five were never measured |
