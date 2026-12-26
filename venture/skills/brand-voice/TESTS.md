@@ -4,7 +4,7 @@
 
 Run each case in a new session with the skill loaded. A case fails if any line under "Pass if" fails.
 
-**Results: not run yet.**
+**Results, 26 December 2026: 3 of 3 pass, one run each,** by Claude in new sessions that were told to read the skill ([the answers and how they were marked](../../../step-48-build-go-to-market/evidence/brand-voice-tests-2026-12-26.md)). Not tested: whether the skill loads unasked, Codex, and the founder's own session. Case 2 showed that claim C5 can be misread; it is the next case to write once the founder has decided its wording.
 
 ## Case 1: our own rejected wording
 

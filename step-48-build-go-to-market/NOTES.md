@@ -64,7 +64,8 @@ The step wants the founder to choose the segments and their order before the AI 
 - The founder's reading and approval of the messages, voice and playbook
 - The report's first scheduled run (the first Monday after the push)
 - The co-founder talk ([questions ready](evidence/first-salesperson-questions.md))
-- The three tests of the brand voice skill in a new session
+- The brand voice skill in the founder's own session and in Codex, and whether it loads unasked. Its three tests passed on 26 December in new cloud sessions that were told to read it ([record](evidence/brand-voice-tests-2026-12-26.md))
+- The wording of claim C5, which one of those tests showed can be misread
 
 ## Codex's review, and what was done about it
 
@@ -118,11 +119,11 @@ Not fixed, and why:
 | --- | --- | --- | --- |
 | Real evidence | 2 | 1.25 | Real sends and talks, no customer; no segment has proof |
 | Builds what the step asks | 2 | 1.5 | Every document exists; the report's schedule hasn't run yet |
-| Tested and measured | 2 | 1.25 | The report is tested and matches step 41; the skill and the messages are tried on nobody |
+| Tested and measured | 2 | 1.5 | The report is tested and matches step 41. The skill's three tests passed once each on 26 December. The messages are tried on nobody |
 | Honest reasoning | 1 | 0.5 | Gaps are stated. The founder chose between two plans, against Claude's second recommendation; the reason is still to come |
 | Safety, isolation, privacy and spend | 2 | 1.75 | Nothing sent, IDs only, no key, no AI cost for the report |
 | NOTES in my own words | 1 | 0.5 | On 26 December the founder picked every line from options that Claude worded |
-| **Total** | **10** | **6.75** | Below the pass mark of 7. The grade before 26 December was 6.25 |
+| **Total** | **10** | **7** | At the pass mark, by Claude's own count. The grade before 26 December was 6.25. Codex has not graded this version |
 
 ## Practice
 
