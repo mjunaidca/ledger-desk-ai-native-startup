@@ -1,0 +1,62 @@
+●  Dry run: no traffic changes. A real deploy would replace any active traffic split with a 100% rollout to the new version.
+├  Build
+│  Delegating to Wrangler
+All checks passed on e6e1fa4.
+📝 Regenerated .cloudflare/types/index.d.ts from cloudflare.config.ts.
+[custom build] Running: npm --prefix web run build && node scripts/build-stamp.mjs web/dist/build.txt
+[custom build]
+[custom build] > build
+[custom build] > vite build
+[custom build]
+[custom build]
+[custom build] vite v8.4.2 building client environment for production...
+[custom build]
+[custom build] transforming...
+[custom build]
+[custom build] ✓ 260 modules transformed.
+[custom build]
+[custom build] rendering chunks...
+[custom build]
+[custom build] computing gzip size...
+[custom build]
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-DkAIFqwt.css   28.12 kB │ gzip:   6.08 kB
+[custom build] dist/assets/index-BFrdBs41.js   394.28 kB │ gzip: 120.74 kB
+[custom build]
+[custom build]
+[custom build] ✓ built in 258ms
+[custom build]
+All checks passed on e6e1fa4.
+◆  Build complete
+│
+├  Deploy
+│  ✨ Read 11 files from the assets directory prod46/venture/product/.cloudflare/output/v1/workers/default/assets
+│  Total Upload: 9685.72 KiB / gzip: 2094.43 KiB
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-prod)                      Durable Object
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-prod)                   Durable Object
+│  env.PRIVACY_FILTER_CONTAINER (PrivacyFilter, defined in ledger-desk-prod)        Durable Object
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-prod))                   Workflow
+│  env.DOCUMENT_INGEST (DocumentIngest (defined in ledger-desk-prod))               Workflow
+│  env.DREAM (Dream (defined in ledger-desk-prod))                                  Workflow
+│  env.MONTH_EVENTS (month-events-prod)                                             Queue
+│  env.RECORDS_DB (9c56ede873c346be8cc09d6fcbb0b055)                                Hyperdrive Config
+│  env.AUTH_DB (a716f3d00a1c4bb8b4176566c7d936bb)                                   Hyperdrive Config
+│  env.EVIDENCE (ledger-desk-prod-evidence)                                         R2 Bucket
+│  env.AI                                                                           AI
+│  env.APP_ORIGIN ("https://ledger-desk-prod.mr-junaid-ca...")                      Environment Variable
+│  env.MONTH_MODEL ("live")                                                         Environment Variable
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable
+│  env.BILLING ("off")                                                              Environment Variable
+│  env.CHAT_CORRECTION ("off")                                                      Environment Variable
+│  env.WEBHOOKS ("off")                                                             Environment Variable
+│  env.BRIEF_FROM ("production")                                                    Environment Variable
+│  env.OPEN_SIGN_UP ("on")                                                          Environment Variable
+│  env.AI_GATEWAY ("ledger-desk-prod")                                              Environment Variable
+│
+│  The following containers are available:
+│  - PrivacyFilter (durable_object)
+│
+│  --dry-run: exiting now.

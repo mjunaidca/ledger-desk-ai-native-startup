@@ -16,6 +16,7 @@ My first words, 23 December 2026: "Done when I can show one test firm go from __
 | --- | --- |
 | A firm is charged twice, or for a rejected month | Codex found two ways to charge wrongly: two months on one bill, and two free months. Both fixed. On Stripe, running the daily job again added nothing. A rejected month has no charge |
 | A firm that paid is locked out | **Partly open.** After the payment, the firm could start a month only once the next daily check ran. Stripe's own message should do it at once, but that has not been tried with Stripe. Until it is, a late firm that pays could wait up to a day |
+| The same, tried with Stripe on 25 December 2026 | **Shown on staging, in Stripe's test mode.** I paid a $25.00 test bill on Stripe's page. Stripe's own signed message reached staging at 14:46:09 UTC and our row said paid within a second; the paid check then let a new month start, about 12 hours before the daily run would have read the bill. The same message sent again wrote nothing, and with a wrong signing secret put on staging on purpose it was refused with 400 and nothing was written. The paid check was run from the Mac with its clock set ahead; nobody pressed Start on staging ([record](evidence/webhook/stripe-own-message-2026-12-25.txt), [Stripe's list of the deliveries](evidence/webhook/stripe-deliveries-2026-12-25.jpg)) |
 | A firm sees another firm's bill | Not found. Each firm has its own Stripe customer, a test covers it, and that test fails when the guard is broken |
 
 ## What there is now
@@ -41,6 +42,7 @@ Written by Claude from this step's files and runs, 23 December 2026. **Billing i
 ## Not done yet
 
 - Stripe's own messages (the webhook) reaching us from Stripe. The test-mode run saw the payment through the daily check instead; the webhook is tested with messages we signed ourselves.
+  - *Done on 25 December 2026, on staging in Stripe's test mode:* a finalized bill and my own payment of it each arrived as Stripe's signed message and were answered 200 ([record](evidence/webhook/stripe-own-message-2026-12-25.txt), [Stripe's list of the deliveries](evidence/webhook/stripe-deliveries-2026-12-25.jpg)). Billing was switched on for staging only for 25 minutes and is off again. **What it does not prove:** the bill was made by the billing code run from the Mac as the database's owner, not by the deployed daily run; the two signed months were written directly, so nobody clicked through agreeing to the price or signing; the refusal and the permission came from the paid check's code run from the Mac with a clock set ahead; that run was the owner's, so it says nothing about the wall between firms; production was not touched and billing is off there.
 - The sign-up page and the billing page in that run. It called the same code the page calls, but nobody clicked through our own pages.
 - A lawyer's reading of the terms.
 - Billing switched on anywhere. Staging has the tables and the code since 23 December 2026, with billing off ([evidence](evidence/staging-release.txt)); switching it on needs Stripe's two test secrets.
@@ -73,6 +75,8 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 | Safety, isolation, privacy, spend, 2 | 1.5 | Test keys only, no card details touch us, one firm's use never reaches another's bill. Not every way in is tested with an unpaid firm, and a wrong but well-formed key still lets months start |
 | NOTES in my own words, 1 | 0.5 | My first pick and its reason are my words; the rest are picks from Claude's options, and my fears came after the build |
 | **Total** | **7.5** | A pass at 7 |
+
+*25 December 2026 (Claude):* the grade is not changed by today's Stripe test. "Builds what the step asks" stays at 1.5: Stripe's own message has now reached staging, but billing is still switched off on staging and on production, and the bill and the months in the test were made from the Mac, not by the deployed product. "Real evidence" stays at 1: the firm is made up and the money is Stripe's test money.
 
 Codex's last grade was 3, with a projection of 7 once the Stripe run, these notes and my reasons exist. Codex has not reviewed the fixes made after it.
 
@@ -120,9 +124,11 @@ Written by Claude from files already in the repository. The lines above are as t
 - **Gilsdorf round:** the self-grade table above is the one Gilsdorf round for this step, by Claude: **7.5 out of 10**.
 - **Payments evidence:** [`venture/evidence/payments/`](../venture/evidence/payments/README.md) now exists. It holds no invoice, because no customer has paid and no firm has agreed to a price. It lists the test payments of 23 December 2026, each labelled as a test.
 - **Stripe's own message:** still not tried. The steps for the Mac are written in [`evidence/webhook/`](evidence/webhook/README.md), with a script that takes each of Stripe's two test secrets from the clipboard into a git-ignored file and refuses a live key. The script's test passes 13 of 13 and fails when each of four guards is taken out ([`guards-broken.txt`](evidence/webhook/guards-broken.txt)). It has not been run on a Mac.
+- **Stripe's own message, 25 December 2026:** tried, on staging in test mode, six deliveries in all ([record](evidence/webhook/stripe-own-message-2026-12-25.txt), [Stripe's list of the deliveries](evidence/webhook/stripe-deliveries-2026-12-25.jpg)). The line above is kept as it stood before.
 
 ## Assumed by Claude
 
+- (25 December 2026) The Stripe test's times and IDs are copied from the record the Mac session wrote; Claude in this thread did not run it. The picture and the record were read for keys and account numbers before they were added, and hold none: only Stripe's test event and bill IDs and staging's public address.
 - The self-grade table is the step's one Gilsdorf round. No file calls it that; step 36's notes use the same table under that name.
 - My reply "Closing a for each" means the first option for all five interview questions.
 - My reply "6 approved" covers "What I would do differently" as drafted.

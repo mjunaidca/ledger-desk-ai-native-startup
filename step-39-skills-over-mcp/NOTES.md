@@ -18,7 +18,7 @@ Skipped: I asked Claude for its picks and reasons first, so I made no guess of m
 
 ## Where it stands (Claude's log, 24 December 2026)
 
-The step is built, tested and on staging since 24 December 2026 (version `d4bc9139`), not on production. The paid tool-choice recording was not needed, because no tool's words changed. The shared guide is served to nobody until our expert approves it.
+The step is built, tested and on staging since 24 December 2026 (version `d4bc9139`), not on production that day. *(Added by Claude, 26 December 2026: it is on production since 25 December 2026 at the latest, version `a7ba3d74`, [deploy](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt).)* The paid tool-choice recording was not needed, because no tool's words changed. The shared guide is served to nobody until our expert approves it.
 
 | Part of the step | Now |
 | --- | --- |

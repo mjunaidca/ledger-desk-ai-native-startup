@@ -1,0 +1,7 @@
+Branch <production branch> (production): confirmed.
+what the third review of the releases found (step 44): ran inside the transaction; its marker says there
+one company, one firm (step 45): ran inside the transaction; its marker says there
+Rolled back.
+what the third review of the releases found (step 44): after the rollback, not there, as before
+one company, one firm (step 45): after the rollback, not there, as before
+No role was left behind.

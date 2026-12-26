@@ -22,7 +22,7 @@ Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 
 Missed: 6, 9 and 10, all Domain 4, objective 4.13, Improving the Worker Safely. To re-read: [Key concepts](README.md#key-concepts).
 
-## Where this step stands *(written by Claude, 24 December 2026)*
+## Where this step stands *(written by Claude, last changed on 26 December 2026)*
 
 | The step asks for | State |
 | --- | --- |
@@ -34,7 +34,7 @@ Missed: 6, 9 and 10, all Domain 4, objective 4.13, Improving the Worker Safely. 
 | The golden set before and after the worker uses the tool | Not done, and not planned. The worker doesn't use the tool. The comparison's clients all have invented supplier names, which would hide the fault staging showed, and a better one costs up to $3.00. This is a gap against the step, which wants the worker to use its typed tool |
 | `learning-report.md` | Written. On made-up books it has a before and after for the right account beside a question (0 and 81 of 84 lines) and the cost of three staging months. The autonomy rate and cost on real assignments are "not measured yet". A lesson can't raise that rate today, because it reaches the reviewer and not the AI worker, and the report says why |
 | On staging | Released on 25 December 2026 without the counting tool. **On the third try an approved lesson came back as the right suggestion in the open month** (`evidence/staging-third/README.md`). Everything in it was made up, and the reviewer was a script. **On the last version I approved a lesson with my own passkey and saw it come back on my own screen** (`evidence/staging-try-out/README.md`). The first time the gate refused both proposals (`evidence/staging/README.md`). The second time the gate, the judge and the reviewer said yes, and the release check stopped it (`evidence/staging-second/README.md`) |
-| On production | Live since 25 December 2026, 13:29 UTC: https://ledger-desk-prod.mr-junaid-ca.workers.dev (`evidence/production/README.md`). 84 of 84 checks between firms held. No firm has learning numbers there, so nothing learns yet, and approving a lesson was not tried there |
+| On production | Live since 25 December 2026, 13:29 UTC: https://ledger-desk-prod.mr-junaid-ca.workers.dev. The repairs after Codex's last reviews are live since 26 December, about 05:20 UTC (main `e6e1fa42`, [build stamp](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) `43ce95f0`). 84 of 84 checks between firms held both times (`evidence/production/README.md`). **Learning is off there:** no firm has learning numbers, so nothing is collected and nothing learns. Approving a lesson was never tried there |
 
 ## What was built *(written by Claude from the code)*
 
@@ -60,7 +60,9 @@ The shared layer (our code, rules, instructions and models) is written into each
 ## What it can't do yet
 
 - The page ran once against the staging server with my own passkey, on a made-up firm. No real firm has used it.
-- The page doesn't say which firm it is about, so I couldn't check that I was in the right one. And when it refuses a release, it lists three possible reasons and not the one that holds. Both are fixed in the separate change that follows this step.
+- On my try-out the page didn't say which firm it was about, and a refusal listed three possible reasons instead of the one that held. Both are fixed and live since 26 December 2026. The firm's name was seen on staging; the new reason was seen only in tests.
+- **My try-out was on the version of 25 December.** Approving a lesson works differently inside since the repairs of 26 December, and nobody has approved one on staging since. Only tests show the new way.
+- Once a firm's learning is on, there is no switch to turn it off. A budget of 0 stops only the paid part.
 - The passkey's signature is still checked by our server, not by the database. The database checks that the session is open, that the passkey belongs to that person, and that the yes is for exactly this. Someone who took over our server's code and both of its database logins could still write a false yes. Someone who had only the records login could not.
 - A test case can't be taken out again on the page, so a wrong one needs us. The page refuses an account the client's months never used, which catches most typing mistakes.
 - A new test case is checked against the release in use the next night, not at once.
@@ -105,6 +107,7 @@ On step 43's version `848c92c`, whose files are the same as main at `47d497d`, i
 | With the changed privacy check of a lesson | 2,059 Worker tests and 1,035 database tests passed. Two of the database tests needed a new line and a new screen stamp first, and were run again alone. Its 11 guards broken on purpose: 11 noticed (`evidence/guards-hidden.txt`) |
 | The reviewer's page in a real browser again, with a lesson the privacy check refused | 10 of 10, with made-up answers |
 | Staging | Passed on the third showing, all three marks on its first learning run (`evidence/staging-third/README.md`). The first two were stopped (below). The last version passed the usual checks too, and my own try-out (`evidence/staging-try-out/README.md`) |
+| The release of 26 December, with steps 45 and 46 in it | 3,151 product tests and 1,162 database tests passed, 1 skipped ([pull request 36](https://github.com/mjunaidca/ledger-desk-ai-native-startup/pull/36)). Before the joining, 13 of 13 guards broken for this step's last repairs were noticed. On staging the lessons page named the firm. No lesson was waiting there, so none was approved |
 | The second AI review (Codex) | Done: 4 out of 10 on the version before. What was fixed and what is open is in `evidence/codex-review.md` |
 | The fixed version | 2,062 Worker tests, 1,042 database tests, the type check and the architecture check (30) passed. 146 guards broken on purpose: 145 noticed, and the last one after its break was aimed at the changed line (`evidence/guards-codex-fixes.txt`). The page in a real browser: 11 of 11, with made-up answers |
 | The version after Codex's second look | 2,062 Worker tests, 1,052 database tests, the type check and the architecture check passed. All 156 guards were noticed when broken, six of them only after the check itself was corrected (`evidence/guards-codex-fixes.txt`). The page in a real browser: 13 of 13, with made-up answers. The database part also went in as an owner without full rights, as on Neon. |
@@ -166,7 +169,24 @@ Codex then read the fixes and said **hold**, with eight smaller points. Two of t
 - **The page can show the words of a lesson that failed a check**, if the version before wrote that check, because it kept a count and no list.
 - **A check that finds something in about 160 lessons of one client can't be saved**, so an older pass still counts. This one was tried on a throwaway database.
 
-**The rule:** no real firm's learning numbers are set on production until the database part that fixes these three is in. It is written as a separate change for the release right after this step.
+**The rule was:** no real firm's learning numbers are set on production until the database part that fixes these three is in. That part, `release-fixes-2.sql`, is in since 26 December 2026, about 05:05 UTC, and the code since about 05:20 UTC ([record](../step-46-the-company-runs-on-workers/evidence/release/README.md)).
+
+### What Codex found in the repairs, and what is still open
+
+*(Written by Claude, 26 December 2026.)* Codex read the next version and said **hold** again, with six points, and no new grade. Five were still open in our code and are repaired. The two that mattered most:
+
+- **A lesson that today's filter refuses could stay on the page, with its Approve button,** if the filter went down in between. Now the first refusal is kept, and the lesson is gone from the page.
+- **We collected reviewers' answers from firms that had not turned learning on.** Now nothing is collected, kept or started for a firm without its learning numbers. Once a firm has them, its older months are read too.
+
+Codex then read the release two more times and said hold each time. It hasn't read the last repairs. On 26 December, 03:23 UTC, I chose to go to production when staging passes. Only made-up firms are there.
+
+**Before a first real firm learns,** these must be settled ([the list for the whole release](../step-46-the-company-runs-on-workers/evidence/codex-release-review/open-list.md)):
+
+- There is no way to turn a firm's learning off again.
+- The lessons page and a job can use an old privacy pass before today's filter has read the lesson.
+- Two checks of one lesson at the same moment can lose a privacy finding.
+- A late answer from a reviewer can still pay for one needless call.
+- The Worker's own database login can fake an automatic way back (`venture/product/docs/stores.md`).
 
 ### My own try-out on staging
 
@@ -193,7 +213,7 @@ A supplier that moves to another account can come back as a new lesson after thr
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, from the reports named in the table. US dollars, for calls to AI models.)*
+*(Written by Claude, 25 December 2026, from the reports named in the table. US dollars, for calls to AI models. The release of 26 December is not in it: its paid checks covered steps 45 and 46 too and are not split by step.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -242,16 +262,18 @@ Claude's pushback: that works for one firm and stops working at about ten, and n
 
 ## Gilsdorf grades
 
-*(Written by Claude.)* **Claude: 7 out of 10. Codex: 4 out of 10** on the version before its findings were fixed, and "hold" on the last one, without a new number (`evidence/codex-review.md`).
+*(Written by Claude, 26 December 2026, on what is live. It replaces the 7 out of 10 of 25 December.)* **Claude: 7.5 out of 10. Codex: 4 out of 10** on the first version, before any repair. Codex later said "hold" on each version it read and gave no new number, so no second AI has graded what is live (`evidence/codex-review.md`).
 
-| Rubric | Claude | Why |
-| --- | --- | --- |
-| Real evidence, 2 | 1.5 | It ran on staging and I saw it myself. Every firm and month is made up |
-| Builds what the step asks, 2 | 1.5 | Releases, trial, way back and budget work. The typed tool is built, and the worker doesn't use it |
-| Tested and measured, 2 | 1.5 | Every guard was broken on purpose. The learning report is almost all "not measured yet" |
-| Honest reasoning, 1 | 1 | Two failed showings and the open points are written down |
-| Safety, isolation, privacy and spend, 2 | 1 | The walls held and little was spent. Codex's last three points are fixed only in the next change |
-| NOTES in my own words, 1 | 0.5 | I picked my lines from options Claude worded |
+| Rubric | 25 Dec | Now | Why |
+| --- | --- | --- | --- |
+| Real evidence, 2 | 1.5 | 1.5 | It ran on staging, and I approved a lesson and saw it come back. Every firm and month is made up |
+| Builds what the step asks, 2 | 1.5 | 1.5 | Releases, trial, way back and budget work. The typed tool is built, and the worker doesn't use it. Our shared code has no trial of its own |
+| Tested and measured, 2 | 1.5 | 1.5 | Every guard was broken on purpose. The report has measured numbers for made-up books. The step also wants the autonomy rate and cost before and after on real assignments, and those are "not measured yet" |
+| Honest reasoning, 1 | 1 | 1 | The main decision is mine, made before Claude argued. Failed showings and open points are written down |
+| Safety, isolation, privacy and spend, 2 | 1 | 1.5 | Codex's findings that were on the page or in the database are repaired and live, and nothing is collected from a firm that hasn't turned learning on. The points above are still open, and learning is off |
+| NOTES in my own words, 1 | 0.5 | 0.5 | Three reflection lines are my own words, and the second doesn't say how I got past it. Most other lines I picked from Claude's options |
+
+**Where a stricter grader could go lower:** counting the missing autonomy numbers and the unused tool fully would take off about one point, which gives 6.5 and misses the pass mark of 7. Only a real firm with finished months can change the first.
 
 ## What I would do differently
 
@@ -277,6 +299,7 @@ The three lines I picked earlier:
 
 ## Assumed by Claude
 
+- Repairs that Claude and the project's other threads reported on 26 December are described from the code on main, the release's outputs and pull request 36. The learning settings on production were not read by this thread; that none is set is the coordinator's report.
 - "10 jam" in my reflection means 10 January 2027.
 - My "c looks best now" on 25 December answers what I would do differently.
 - Before production, the look at our screens inside the three AI apps was carried over, not repeated: the four screens are byte for byte the ones already on production (`venture/product/docs/verification/apps-looked.json`).

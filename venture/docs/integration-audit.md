@@ -22,7 +22,7 @@ Built and tested is not the same as used.
 | Public API with a company key: read a month, draft an entry | Step 29 | 0 |
 | `close.ready`: tells the firm's own software that a month is signed | Step 29 | 0 |
 | Connector and screens in Claude and ChatGPT | Steps 21 to 23, 38 | 0 |
-| `month.ready_to_sign`: tells one client's accountant that a month waits for a signature | Step 45, not released | 0 |
+| `month.ready_to_sign`: tells one client's accountant that a month waits for a signature | Step 45, on production since 26 December 2026 and switched off there | 0 |
 | QuickBooks Online adapter: we work in the books the client already has | Step 45. The shared contract passes on our own fake, and all 17 checks passed in Intuit's sandbox (the last 4 on 26 December 2026, before one later check was added). Switched off, with no page to connect | 0 |
 
 ## The integration built in this step: `month.ready_to_sign`

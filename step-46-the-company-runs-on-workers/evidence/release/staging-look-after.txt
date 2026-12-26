@@ -1,0 +1,39 @@
+2026-12-26T04:58:32.079Z 7 case(s), 1 filed alone
+case 7  late_months  month_stopped  handled  month-d1f0c9af02e0be68e890bc1a44d7582a/stopped/1798171620934
+    2026-12-26T00:30:00.834Z opened (founder)
+    2026-12-26T00:30:00.834Z on_the_page_only (founder)
+    2026-12-26T01:30:02.635Z missed
+    2026-12-26T01:30:02.635Z reminded (assistant)
+    2026-12-26T01:30:02.917Z told (founder)
+    2026-12-26T01:34:30.636Z handled
+case 6  late_months  month_stopped  handled  month-4f9ca88daa51aa4a78849c2d907cb900/stopped/1798039097953
+    2026-12-26T00:30:00.834Z opened (founder)
+    2026-12-26T00:30:00.834Z on_the_page_only (founder)
+    2026-12-26T01:30:02.334Z missed
+    2026-12-26T01:30:02.334Z reminded (assistant)
+    2026-12-26T01:30:02.635Z told (founder)
+    2026-12-26T01:34:22.825Z handled
+case 5  support_sort  cannot_sort  handled  2026-12-26/04
+    2026-12-26T00:29:29.011Z opened (founder)
+    2026-12-26T00:29:29.319Z told (founder)
+    2026-12-26T00:30:54.870Z handled
+case 4  support_sort  severity_1  handled  2026-12-26/02
+    2026-12-26T00:29:25.651Z opened (founder)
+    2026-12-26T00:29:25.939Z told (founder)
+    2026-12-26T00:30:42.241Z handled
+case 3  support_sort  severity_1  handled  2026-12-26/01
+    2026-12-26T00:29:25.195Z opened (founder)
+    2026-12-26T00:29:25.487Z told (founder)
+    2026-12-26T01:29:26.668Z missed
+    2026-12-26T01:29:26.668Z reminded (assistant)
+    2026-12-26T01:29:27.715Z told (founder)
+    2026-12-26T01:34:10.813Z handled
+case 2  support_sort  severity_1  handled  2026-12-24/02
+    2026-12-26T00:29:24.486Z opened (founder)
+    2026-12-26T00:29:24.787Z told (founder)
+    2026-12-26T00:30:34.040Z handled
+case 1  support_sort  cannot_sort  handled  2026-12-24/01
+    2026-12-26T00:29:19.428Z opened (founder)
+    2026-12-26T00:29:20.561Z told (founder)
+    2026-12-26T00:30:25.518Z handled
+filed 2026-12-26T00:29:28.835Z  support_sort  file_message  2026-12-26/03  {"severity":4,"about":"looks"}

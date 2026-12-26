@@ -1,0 +1,48 @@
+Stripe's own message reached Ledger Desk on staging. 25 December 2026. All times are UTC.
+Stripe's test mode, a made-up firm, no real money. Muhammad paid the bill on Stripe's page with Stripe's published test card. Claude did the rest.
+
+1. Billing switched on, for staging only
+   14:34:46  Before: build stamp b2943f4f, billing off. An unsigned message to /events/stripe gets 404
+   14:35:24  Deployed from commit a8e3c32 with one line changed (BILLING "on" for staging, "off" for production).
+             Version b8bd2d78-5add-4c3c-839d-3bbbf2c0b6e1, build stamp c68c37e1. The same unsigned message gets 400: refused
+
+2. One bill
+   14:39:14  Firm billing-proof-251225 agreed to today's price and had two signed months dated November. The first is free.
+             Stripe made one bill: in_1UqZeIA1dVRXOHFCeWkLOs3j, $25.00, due 8 January 2027
+   14:39:24  invoice.finalized (evt_1UqZeRA1dVRXOHFCMv0aExWQ): staging answered 200
+             The paid check, with its clock set to 23 January 2027, 15 days past the due date: a new month is refused ("unpaid")
+
+3. Stripe's own message
+   14:46:09  Muhammad's payment. invoice.paid (evt_1UqZkzA1dVRXOHFCIuUUKIi8), signed and sent by Stripe: staging answered 200
+   14:46:09.863  Our row says the bill is paid
+   14:47:12  The same paid check, with the same clock: a new month may start
+   03:00 the next day  When the daily billing run would next have read the bill. The firm was let in before it
+
+4. The same message again
+   14:50:15  Resent from Stripe: 200. Three rows before and three after, so nothing new was written
+
+5. A wrong signing secret, put on staging on purpose
+   14:51:05  Deployed, version ec2cb798-4827-41a2-877e-661d5e1d62a7
+   14:51:26  Resent: 400, nothing written. Stripe tried again by itself at 14:51:41: 400
+   14:57:54  Right secret back, version 2735d26a-468e-4fb0-861f-7743efdaa3ac
+   14:58:15  Resent: 200. No delivery is left waiting at Stripe
+
+6. Billing switched off again
+   14:59:12  The unchanged a8e3c32, version 3c4ee882-d2ff-4896-ae6a-fdc890f5b8c9
+   14:59:13  Build stamp b2943f4f again. The unsigned message gets 404 again
+
+Stripe's list of these six deliveries: stripe-deliveries.jpg. Its times are Pacific time, eight hours behind.
+
+What this does not prove
+- The bill was made by the product's own billing code run from the Mac, as the database's owner. The deployed Worker's daily run did not make it.
+- The months and their November dates were written directly, because a bill is only made for a past month. Nobody clicked through agreeing to the price or signing.
+- The refusal and the permission came from the paid check's own code, run from the Mac against staging's rows with a clock set ahead. Nobody pressed Start on staging.
+- As the owner, that run was not held by the wall between firms, so it says nothing about the wall.
+- Production was not touched. Billing is off there, and no firm has agreed to a price.
+
+One thing went wrong: the first try to make the bill stopped on a database role error in Claude's own script, after the made-up firm was written and before anything reached Stripe. The script was corrected and went on with the same firm.
+
+The made-up firm, its rows and the paid test bill were left in place, on staging and at Stripe.
+
+Assumed by Claude:
+- The resends were sent through Stripe's API, which its page lists as "Resent manually".

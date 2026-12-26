@@ -1,6 +1,19 @@
 # Test runs, 24 to 26 December 2026
 
-## Newest: after Codex's last round
+## Newest: the whole release, on the version that went live
+
+*Claude, in the cloud, 26 December 2026, 03:32 to 05:09 UTC, on commits `401176e0` and `7738490f`. The second changes only a test and two guard scripts. Made-up data, no message sent.*
+
+| What | Result |
+| --- | --- |
+| Main suite, in three parts | 3,151 of 3,151 passed |
+| Database suite, the cross-tenant tests included | 1,162 passed, 1 skipped on purpose |
+| Guards of this step, broken on purpose | 119 of 119 caught ([output](guards-broken.txt)) |
+| Guards of step 45 | 136 of 136 caught, two of them only after a repair of our evidence ([output](../../step-45-your-moat/evidence/break-guards.txt)) |
+| GitHub's checks on the pull request and on `main`, `e6e1fa42` | All passed, the paid connector check included |
+| Staging and production | [The record of the release](release/README.md) |
+
+## Before that: after Codex's last round
 
 *Claude, in the cloud, 26 December 2026, 03:05 to 03:20 UTC, on commit `41214ca` plus this change. Made-up data, no model call, no message sent.*
 
@@ -12,7 +25,7 @@
 | Guards broken on purpose | 7 new ones and 8 run again, all caught. 119 in all ([output](guards-broken.txt)) |
 | Architecture check, types | Pass |
 
-## Before that: after Codex's third look
+## Before that too: after Codex's third look
 
 *Claude, in the cloud, 26 December 2026, 02:20 to 02:35 UTC, on commit `62f0cc24` plus this change. Made-up data, no model call, no message sent.*
 

@@ -7,6 +7,20 @@
 
 > **Not tagged yet.** Claude built the parts that need neither me nor my expert on 24 December 2026, while I was away. **It started before I had given my "Done when", my three risks or my first pick.** I gave the "Done when" the day after, when some of the results were already in.
 
+## What is live, 26 December 2026
+
+The step's code is on production since 05:20 UTC (10:20 AM in Pakistan): commit `e6e1fa42`, version `def18ec2`. Its [build stamp](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) starts `43ce95f0`, and staging shows the same one. After the deploy the cross-tenant suite held on all 84 checks ([record](../step-46-the-company-runs-on-workers/evidence/release/README.md)).
+
+| Part | On production |
+| --- | --- |
+| The freed worker, which drafts any entry for the reviewer's own decision | On |
+| A paper can't change what customers owe, what suppliers are owed, undeposited funds or sales tax, except the case left open [below](#the-last-round-26-december-2026) | On |
+| Moving a booked entry on a typed yes in the chat | **Off**, on staging too |
+| Every webhook, "month ready to sign" included | **Off**, on staging too |
+| QuickBooks | **Off.** No page connects a company |
+
+**Not tried on production:** a month, a correction, or anything with QuickBooks. What is known about those comes from tests, staging and Intuit's sandbox.
+
 ## Three things that could go wrong
 
 *Proposed by Claude at my request, 25 December 2026. I agreed at 14:08 UTC.* *They were meant to be mine and written before the build. They came after it, and two had already happened or been found by then.*
@@ -27,7 +41,7 @@
 
 ## What was built
 
-*Written by Claude, 24 December 2026, from main `d645ba7`. Nothing is committed, deployed or connected to a real company.*
+*Written by Claude, 24 December 2026, from main `d645ba7`. That day nothing was committed or deployed. [What is live now](#what-is-live-26-december-2026) is above. No real company is connected.*
 
 | Part | Where | State |
 | --- | --- | --- |
@@ -41,7 +55,7 @@
 
 ## Checks
 
-Run in the cloud on 24 December 2026, on a copy of the code that is not committed.
+Run in the cloud on 24 December 2026, on a copy of the code that was not committed yet. Later rows say their own day.
 
 | Check | Result |
 | --- | --- |
@@ -51,7 +65,7 @@ Run in the cloud on 24 December 2026, on a copy of the code that is not committe
 | Architecture check, and the tests that break its rules | Passed, 30 of 30 |
 | Connector checks and release gate, no model called | 27 of 27 |
 | Types, product and web page | Clean |
-| Guards taken out on purpose | [136 of 136 caught](evidence/break-guards.txt), all on 26 December 2026. The 45 whose file or test changed after Codex's last look ran again then, 5 of them new. The first run caught 32 of 34, so two tests were added. Three guard a fix made after a second look: an entry changed in QuickBooks before a lost answer is settled is no longer recorded as posted. Sixteen guard the fixes made after Codex's review, below. Eleven guard my decision that one company serves one firm; [this is its test failing](evidence/two-firms-test-failing.txt) with the guard taken out |
+| Guards taken out on purpose | [136 of 136 caught](evidence/break-guards.txt), all on 26 December 2026, on the version that went live. In that run two were not caught at first, because of our evidence and not the product: one looked for text that had moved, and one test no longer reached its guard. Both were repaired and run again. The first run caught 32 of 34, so two tests were added. Three guard a fix made after a second look: an entry changed in QuickBooks before a lost answer is settled is no longer recorded as posted. Sixteen guard the fixes made after Codex's review, below. Eleven guard my decision that one company serves one firm; [this is its test failing](evidence/two-firms-test-failing.txt) with the guard taken out |
 | Hard cases from the AI expert, on a real AI, 25 December 2026 | **Our worker loses to plain Claude: 5 of 26 right, against 20.** It drafted nothing: it asked in all 10 cases that needed an entry, and in 5 of those the whole right entry is inside its question (a separate count, which doesn't change the score). The chat can only draft purchases. The first run of our worker, 0 of 26, was invalid because the test set-up was broken. $2.49 for the three runs. [The score, the cause and what would prove a fix](evidence/hard-cases/README.md). No real cases yet |
 | Edge-case suite after the simulated cases got their own place, 25 December 2026 | 48 of 48 passed, then 52 of 52 after the set-up was fixed, and [its first 17 guards caught](evidence/break-guards.txt), with 6 more on the paid run's limit and marks. The marks for the paid comparison were fixed [before any run](../venture/product/docs/edge-cases.md#what-counts-as-beating-plain-claude). It holds 26 cases from the AI expert: 20 our worker can be tested on, 6 our product can't answer yet. Six more are [held out, because our rulebook gives another answer](simulated-cases-vs-rulebook.md). |
 | The freed worker, 25 December 2026 | My pick: the worker sees the booked entries, does the accounting and proposes any entry; code guards only safety; a person approves. Built with no AI spend. 2,543 Worker tests passed, and [19 of 19 safety checks caught](evidence/freed-worker/README.md) when taken out. A real AI then used it on 30 new cases, next row |
@@ -81,6 +95,8 @@ The step says to build the adapter against the vendor's sandbox. There was no In
 
 ## Not done yet
 
+*On 26 December 2026 I confirmed this step's drafts and agreed to keep corrections by chat and webhooks off, on one card. The card also said that no accountant has checked the eleven rules that let a paper lower a protected account.*
+
 | What | What it waits for |
 | --- | --- |
 | 20 real cases, and our worker compared with a plain model on them | Working accountants. The comparison is done on the 56 AI-written cases only |
@@ -95,7 +111,6 @@ The step says to build the adapter against the vendor's sandbox. There was no In
 | Moving a booked entry on a preparer's word in the chat. Switched off | [Its sign-off](../venture/product/docs/deploy.md#switched-off-until-signed-off-step-45): evidence that rule D3.16 accepts, a repaired test script and one full run with a real AI |
 | Webhooks, on staging and production. Switched off | [Their sign-off](../venture/product/docs/deploy.md#switched-off-until-signed-off-step-45), when a firm wants to use one |
 | Correcting a month that is already signed, by chat | Not built. The reviewer must say how |
-| My own grade | The close. Codex's last review is below |
 
 ## Codex's review, and what was done about it
 
@@ -182,7 +197,7 @@ Codex read the repairs and still held production: **5.0 out of 10, or 6.0 with m
 
 ### Codex's last look
 
-26 December 2026, after the round above: **5.5 out of 10, or 6.5 with my own lines filled in.** It found that both switches hold. It named two things, and both were done the same day. Codex has not looked at them.
+26 December 2026, after the round above: **5.5 out of 10, or 6.5 with my own lines filled in.** It found that both switches hold. It named two things, and both were done the same day and are live. Codex has not looked at them.
 
 | What Codex found | What was done |
 | --- | --- |
@@ -261,10 +276,23 @@ Practice: 11 of 14 (25 December 2026; my answers, marked by Claude from the key)
 
 ## Grades
 
-Not graded yet. A grade now would only measure the half that is built.
+*Claude's grade against the rubric in `SUBMITTING.md`, 26 December 2026, on what is live. It is a self-check, not a second opinion. Codex's last score was 5.5, before the two last repairs, and Codex hasn't looked since.*
+
+| Criterion | Points | Why |
+| --- | --- | --- |
+| Real evidence | 1.0 of 2 | Real runs in Intuit's sandbox, on staging and with real models, and their results went against us. No real accountant's case (0 of 20) and no customer |
+| Builds what the step asks | 1.25 of 2 | The case suite, the adapter, the audit, the moat page and the cut-off rehearsal are there. The cases are an AI's, no skill came from a real failed case, a second model couldn't do our main work, and the message built for others' software is switched off |
+| Tested and measured | 1.5 of 2 | 3,151 product tests and 1,162 database tests pass on the released code, and all 136 guards are caught. The adapter's newest version hasn't met Intuit again, and moving an entry by chat was never shown with a real AI |
+| Honest reasoning | 0.75 of 1 | The evidence against us is written down, and the log says who decided. The final choice on the moat and the five scores were Claude's, at my request |
+| Safety, isolation, privacy and spend | 1.5 of 2 | 84 of 84 isolation checks on production, nothing deployed sends a message twice, and spending has limits. One way to correct a protected account still gets a warning only, and no accountant has checked the eleven rules behind it |
+| NOTES.md | 0.75 of 1 | Everything the step asks for is here, and my reflection is in my own words. But what I would do differently is picked from Claude's options with no reason of mine, and the first line claims a moat that our tests don't show |
+| **Total** | **6.75 of 10** | **Below the pass mark of 7** |
+
+**What would raise it:** one real accountant's hard cases, most of all. Then one firm's real month, and my own reason for what I would do differently. With webhooks off, Claude sees no automatic fail left. No second reviewer has confirmed that.
 
 ## Assumed by Claude
 
+- In my second reflection line, "xchange ddesign" was read as "change design"; in the third, "int live fo" as "it live for".
 - A case the simulated expert drafted doesn't turn CI red when our worker misses it, because no person has said its answer is right.
 - A QuickBooks company is told apart by its number and by which Intuit service it is on, sandbox or live.
 - A reviewer who has looked in QuickBooks may settle an unknown outcome alone. The page can ask for a second person if I want one.
@@ -275,15 +303,24 @@ Not graded yet. A grade now would only measure the half that is built.
 - Removing Ledger Desk inside QuickBooks counts as disconnecting the old firm.
 - A typed "yes" to our exact question shows that the preparer asked for that move, and nothing about whether it is right.
 - Cost accounts are the ones numbered 5, 6 or 7, as in our own chart.
-- Codex's newest score, 5.5, stands until Codex looks again. Claude did not regrade its own repairs.
+- Codex's newest score, 5.5, stands until Codex looks again. Claude's 6.75 is its own reading and not a second opinion.
 - Switching webhooks off on staging takes nothing from step 23's evidence, because no webhook to ChatGPT was ever shown there.
 - An entry that takes back exactly what was booked in an account with its own form, with no money moving, is a correction whatever rule it names. A part of it is one too, unless the rule it names does that in its own posting.
 - The rules that do that are these, read from our rulebook by Claude: C1.4, C1.7, C1.13, C1.18, C1.19, C1.20, C2.13, C2.14, C3.4, C5.6 and D3.13.
 
+## What I would do differently
+
+*Picked by me on 26 December 2026 from three options Claude wrote about things that happened in this step. I gave no reason of my own.*
+
+- Run plain Claude first, before building our own worker.
+- Let the AI lead from the start, and use code only for safety.
+
 ## Reflection
 
-*I chose these three lines, and my journey line, on 25 December 2026 from options Claude offered.*
+*These are my words of 26 December 2026, with the spelling fixed by Claude. The first two sentences of the first line are joined by Claude, with my OK: my guess about the moat from 3 December ([decision log](../venture/docs/decision-log.md), step 4, in slightly other words) and my answer of today to "what stops a competitor from copying it?" Claude added "Before this step I thought our moat was" and "Now I think". They replace the ones I had chosen from Claude's options the day before.*
 
-- What I learned: I used to think our rules were the moat. Now I think the moat is what real firms teach us, and no firm has taught us anything yet, because the worker did as well without them.
-- What was hard and how I got past it: Seeing our worker lose 5 to 20. I got past it by asking why it lost instead of defending it, and freeing the worker.
-- What I will learn next on my own: I will get one firm to finish one real month by 30 January, and I'll know it worked when the firm asks for a second month.
+*Claude's view: what is true today of the first line is this. The rulebook in KSoR was delivered and approved by a real accountant, by the founder's report. Learning is built, and off on production: no firm has it switched on, so nothing has been learned from a real firm. Real accountant's hard cases are 0 of 20. Our own tests don't show a moat yet. Plain Claude did as well as our worker on the 30 newest cases, no firm uses us, and the one model tried that isn't Claude couldn't read our papers. [The moat page](../venture/docs/moat.md) says we have no moat today, as the founder agreed on 25 December.*
+
+- What I learned: Before this step I thought our moat was a "reliable way to know where I stand + connect to real sales systems". Now I think anyone can build a ledger; we have a self-improving app with real accountants' knowledge. Building a governed headless app that works in Claude and all AI vendors is our moat, giving acc firms and small SMBs all.
+- What was hard and how I got past it: Plain Claude beating our worker 20 to 5, and we change design.
+- What I will learn next on my own: I will improve and get it live for a business by 10 Jan.
