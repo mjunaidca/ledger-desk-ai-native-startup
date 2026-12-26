@@ -2,7 +2,7 @@
 
 Step 9, on one page. Nothing here is evidence yet: no interview has been held, and every number is my guess until step 12 checks it. The full record is [`problem-record.md`](problem-record.md).
 
-*Added by Claude on 25 December 2026; the line above is kept as it stood on 10 December, when it was true.* Five talks were held on 9 and 10 December 2026 ([INT-01](../evidence/interviews/INT-01.md) to [INT-05](../evidence/interviews/INT-05.md)). None is inside either statement's "who", so none is counted in any test below ([synthesis 1](../evidence/interviews/synthesis-1.md)). The first round did not reach its size by 19 December 2026, and the idea gate was decided as a pivot on 11 December ([`idea-gate.md`](idea-gate.md), section 3). Every number here is still my guess. The state of each test is in "Where the interview answers go" below.
+*Added 25 December 2026; the line above is kept as it stood on 10 December, when it was true.* Five talks were held on 9 and 10 December 2026 ([INT-01](../evidence/interviews/INT-01.md) to [INT-05](../evidence/interviews/INT-05.md)). None is inside either statement's "who", so none is counted in any test below ([synthesis 1](../evidence/interviews/synthesis-1.md)). The first round did not reach its size by 19 December 2026, and the idea gate was decided as a pivot on 11 December ([`idea-gate.md`](idea-gate.md), section 3). Every number here is still my guess. The state of each test is in "Where the interview answers go" below.
 
 ## The problem
 
@@ -38,7 +38,7 @@ Step 12 tests each one with questions about the past (`discovery/interview-guide
 
 ## Where the interview answers go
 
-*Added by Claude on 25 December 2026. The "After five talks" column is copied from [synthesis 1](../evidence/interviews/synthesis-1.md) (11 December 2026). The last three columns are empty on purpose: they are filled only from an interview file in `venture/evidence/interviews/`, written the day of the talk, with a person inside the statement's "who". Nobody fills them from memory, from a rehearsal or from a made-up person.*
+*Added 25 December 2026. The "After five talks" column is copied from [synthesis 1](../evidence/interviews/synthesis-1.md) (11 December 2026). The last three columns are empty on purpose: they are filled only from an interview file in `venture/evidence/interviews/`, written the day of the talk, with a person inside the statement's "who". Nobody fills them from memory, from a rehearsal or from a made-up person.*
 
 | # | After five talks (synthesis 1) | Counted people so far | Counted answers: how many measured, how many met the mark | Interview files | Result (pass, fail, extra round, not tested) and date |
 | --- | --- | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ The full wording of each version, and my reason for each change in my own words,
 
 ## About this page
 
-Claude cut this page from the full file on 10 December 2026 at about 12:15 UTC, at my request (my words in chat, spelling fixed: "step 9 needs to be leaned, the problem is lost"). The two statements are copied word for word; the rest is Claude's shortening. Nothing was deleted: the full text is [`problem-record.md`](problem-record.md). Where another file cites a section or a settled point of `problem.md`, it means the record, and where this page and the record differ, the record is right. *Updated at about 14:30 UTC the same day, by Claude at my request:* O1's row now carries my pick that at least 3 owners must be measured, which replaced Claude's 7 of 10 (the record, settled point 1).
+Claude cut this page from the full file on 10 December 2026 at about 12:15 UTC, at my request (my words in chat: "step 9 needs to be leaned, the problem is lost"). The two statements are copied word for word; the rest is Claude's shortening. Nothing was deleted: the full text is [`problem-record.md`](problem-record.md). Where another file cites a section or a settled point of `problem.md`, it means the record, and where this page and the record differ, the record is right. *Updated at about 14:30 UTC the same day, by Claude at my request:* O1's row now carries my pick that at least 3 owners must be measured, which replaced Claude's 7 of 10 (the record, settled point 1).
 
 ## Assumed by Claude
 

@@ -1,6 +1,6 @@
 # Ledger Desk: memo for a first partner firm
 
-*Step 50, revised 26 December 2026. Drafted by Claude; the founder has not approved it yet. Written for the partner of an accounting firm that could be the first to try Ledger Desk. A link marked "(draft)" goes to work the founder has not approved.*
+*Step 50, revised 26 December 2026. the founder has not approved it yet. Written for the partner of an accounting firm that could be the first to try Ledger Desk. A link marked "(draft)" goes to work the founder has not approved.*
 
 > **Not sent, and not approved by the founder yet.**
 

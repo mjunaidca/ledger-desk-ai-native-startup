@@ -11,7 +11,7 @@ Hours: 10 so far (26 December 2026)
 
 ## What was done
 
-*Written by Claude, 24 December 2026, and brought up to date on 26 December.*
+*24 December 2026, and brought up to date on 26 December.*
 
 Claude gathered the evidence from steps 9 to 50 and drafted the pages below. **The product itself was not changed, nothing was released, sent or recorded, and no money was spent.**
 
@@ -29,7 +29,7 @@ Claude gathered the evidence from steps 9 to 50 and drafted the pages below. **T
 
 What does the Scale gate decide? The options are in [the gate](../venture/docs/scale-gate.md#the-decision), without a recommendation before the pick. What parking means in practice is [on its own page](../venture/docs/operations/parked.md), which I agreed to.
 
-**My first pick, and why:** "We will put full time to complete Part II and then go for finding customers, as the industry is moving fast with Dots and Duet AI. This looks sensible." *(26 December 2026, spelling fixed only)*
+**My first pick, and why:** "We will put full time to complete Part II and then go for finding customers, as the industry is moving fast with Dots and Duet AI. This looks sensible." *(26 December 2026)*
 
 **Claude's argument against it:** in [the gate](../venture/docs/scale-gate.md#the-decision), written after the pick
 
@@ -70,7 +70,7 @@ Claude has given no grade yet. It comes after my recording and the test on the f
 
 ## Codex's review, and what was done about it
 
-*Drafted by Claude, 24 December 2026.* Its report quotes step 49's finance figures from before 26 December. That day the founder said the finance pages may be public and corrected two sums, so three break-even figures in the gate moved by one: 17, 33 and 103.
+*24 December 2026.* Its report quotes step 49's finance figures from before 26 December. That day the founder said the finance pages may be public and corrected two sums, so three break-even figures in the gate moved by one: 17, 33 and 103.
 
 | # | What it found | What was done |
 | --- | --- | --- |

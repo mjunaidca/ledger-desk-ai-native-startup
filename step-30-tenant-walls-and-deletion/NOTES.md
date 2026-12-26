@@ -7,11 +7,13 @@
 1. the cross-firm suite covers every store in stores.md and passes in CI, and a made-up firm has been deleted on staging and on production, with a record saying nothing is left except the copies deletion.md lists;
 2. a trick document can't reach another firm's data, a deleted firm leaves no copy we haven't listed, and a deletion stopped halfway finishes on the next run, each shown by a test that failed first, and on staging.
 
-*(Options worded by Claude; I chose C, both.)*
+*(I chose C, both.)*
+
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## What we did
 
-Written by Claude from this step's files and runs, 22 December 2026. Made-up firms only, on staging and production.
+From this step's files and runs, 22 December 2026. Made-up firms only, on staging and production.
 
 | Part of the step | What there is now | Shown by |
 | --- | --- | --- |
@@ -89,7 +91,7 @@ Missed, all Domain 4 (4.7 Multi-Tenant Data on Neon and Better Auth):
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -150,7 +152,7 @@ The first run on pull request 7 failed in one test from step 24 (`test/long-work
 - "Tests" figures are from runs on 22 December 2026 on the founder's Mac, before any commit; CI will run them again on the pull request.
 - 25 December 2026: CI did run them, green, on pull request 7 (link under the grades). The database test count is written as 693 in "What we did" and 694 in the grades table. Claude ran the database tests on the commit of `step-30-done` (`e984a15`) on 25 December 2026, on PostgreSQL 17: 41 files, 694 tests, all passed (679 in the first run, and 15 in two files run again after the web packages were installed). So 694 is the count at the tag. The 693 is what the Mac run of 22 December recorded and is left as written; that run's commit is not recorded. The practice and total lines were reworded ("Score" to "Practice", "8 of 10" to "8/10") so the academy's checker finds them; the numbers are unchanged.
 
-## Reflection (my words)
+## Reflection
 
 1. **What I learned:** A firm's data lives in more places than the database, so listing every store first is what makes a deletion promise true. And deleting is harder than storing: every copy needs its own way to delete and its own proof.
 2. **What was hard, and how I got past it:** A deleted firm still showed up with a false message for a person in two firms. I got past it by testing on production with a made-up firm, and fixing it with a test that failed first.

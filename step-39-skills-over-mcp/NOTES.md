@@ -4,6 +4,8 @@
 
 **Done when** (typed by me on 24 December 2026, built from the step's own sentences): Done when we serve our versioned skills from your MCP server with the Skills over MCP extension and Keep a shared skill and per-company skills apart. Along this we Cache per-company answers privately, so no shared cache serves the wrong company and Let each customer's administrator decide which employees connect.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## My guess before the options
 
 Skipped: I asked Claude for its picks and reasons first, so I made no guess of my own before the options.
@@ -18,9 +20,9 @@ Skipped: I asked Claude for its picks and reasons first, so I made no guess of m
 | An old rule is still used after it changes | Close: an old page could say "approved" for rules already taken back, though no AI app got them. Fixed. A copy an AI app has already loaded can't be taken back |
 | The AI ignores the guide, and nobody notices | Not tried yet with the guide, because the guide isn't approved. For a firm's own rules, two ways of using AI apps ignored them in silence: see [AI apps tried](#ai-apps-tried) |
 
-## Where it stands (Claude's log, 24 December 2026)
+## Where it stands (24 December 2026)
 
-The step is built, tested and on staging since 24 December 2026 (version `d4bc9139`), not on production that day. *(Added by Claude, 26 December 2026: it is on production since 25 December 2026 at the latest, version `a7ba3d74`, [deploy](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt).)* The paid tool-choice recording was not needed, because no tool's words changed. The shared guide is served to nobody until our expert approves it.
+The step is built, tested and on staging since 24 December 2026 (version `d4bc9139`), not on production that day. *(Added 26 December 2026: it is on production since 25 December 2026 at the latest, version `a7ba3d74`, [deploy](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt).)* The paid tool-choice recording was not needed, because no tool's words changed. The shared guide is served to nobody until our expert approves it.
 
 | Part of the step | Now |
 | --- | --- |
@@ -56,7 +58,7 @@ The step says a company's skill is built from its settings: chart of accounts, a
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -69,7 +71,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Closing interview, 24 December 2026
 
-Claude's five questions. The answers are my picks from options worded by Claude. No firm has used Ledger Desk, so each one is a belief.
+Claude's five questions. The answers are my picks. No firm has used Ledger Desk, so each one is a belief.
 
 1. *What problem does this solve?* "Staff repeat the same client rules to the AI in every chat, and sometimes forget one."
    Claude's pushback: pasting a saved note is free and already works. We have to beat that note.

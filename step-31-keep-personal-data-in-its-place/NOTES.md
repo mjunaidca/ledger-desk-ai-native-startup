@@ -2,11 +2,13 @@
 
 **Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
 
-**Done when** (22 December 2026, before any score was looked at; picked by me from options worded by Claude; the opening words are mine, spelling fixed):
+**Done when** (22 December 2026, before any score was looked at; picked by me from the opening words are mine):
 
 > We add the privacy filter and it works: a planted made-up name or number never shows up in our logs and the gateway's log, those logs, and any test file we commit, and any message sent to an AI model where I chose to hide it. On our made-up bookkeeping texts, the filter finds at least 90 of every 100 names and numbers. When the filter is down it depends on the path, but the text never goes out unfiltered. It is shown by tests on this Mac and on GitHub.
 
 My first draft, the same day, was the README's own description of the flows list and the filter service.
+
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## My guess: what Claude needs
 
@@ -20,7 +22,7 @@ The filter runs on my Mac for this step's tests and measurements. Production nee
 
 ## Three things that could go wrong
 
-*(My picks A, B and D, 22 December 2026, before the build. Options worded by Claude.)*
+*(My picks A, B and D, 22 December 2026, before the build.)*
 
 | My fear | What the review and the tests say |
 | --- | --- |
@@ -93,7 +95,7 @@ If the filter is down, the text is refused and the person is told why.
 
 ## Talked through: the privacy reviewer
 
-My own first answer to "is our data anonymized?" was "yes the identifiable info and we present them with facts" (spelling fixed). Claude disagreed, because we keep names, don't change photos or the books, and miss some details. The answers after that:
+My own first answer to "is our data anonymized?" was "yes the identifiable info and we present them with facts". Claude disagreed, because we keep names, don't change photos or the books, and miss some details. The answers after that:
 
 1. **Why send names?** The books need to know who was paid. We hide the phone, address and account number beside the name. Claude does read the name, so we tell the firm that and get its permission first.
 2. **Why hide names in search?** The index is one more lasting copy, so it should hold less. It costs us something: a search by a person's name finds nothing, and 11 of 35 business names were hidden in our test.
@@ -107,7 +109,7 @@ My own first answer to "is our data anonymized?" was "yes the identifiable info 
 4. **What I don't know:** how it does on real messages, how fast it runs on Cloudflare, and whether a firm accepts names going to Claude.
 5. **What scares me:** a home address slips through while a firm believes it was hidden.
 
-**What we agree on** (written by Claude from the answers):
+**What we agree on** (from the answers):
 
 - We say what is hidden, what is not, and how often it misses; never "anonymized".
 - Names stay in typed messages because the books need them; the firm gives permission first.
@@ -119,7 +121,7 @@ My own first answer to "is our data anonymized?" was "yes the identifiable info 
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -154,7 +156,7 @@ Missed: Domain 5 (5.3, question 2), Domain 4 (4.14, question 8)
 
 ## Since this step closed
 
-*(Written by Claude on 25 December 2026 from files in this repository. Nothing above was changed except two dated pointers, the grade heading and "8/10, a pass" in its total row.)*
+*(25 December 2026 from files in this repository. Nothing above was changed except two dated pointers, the grade heading and "8/10, a pass" in its total row.)*
 
 | What the notes said on 22 December 2026 | What is true now | Shown by |
 | --- | --- | --- |
@@ -185,7 +187,7 @@ Missed: Domain 5 (5.3, question 2), Domain 4 (4.14, question 8)
 
 ## Reflection
 
-*(22 December 2026. Lines 1 and 2 picked by me from options worded by Claude. The number and date in line 3 are mine.)*
+*(22 December 2026. Lines 1 and 2 picked by me. The number and date in line 3 are mine.)*
 
 1. **What I learned:** Test on new examples: my score fell from 40 of 43 to 15 of 19 on texts it had never seen. Hiding too much is also a fault: it hid an account code and an amount the books need.
 2. **What was hard and how I got past it:** Accepting that the 90 in 100 target was missed. I kept the target and reported the miss.

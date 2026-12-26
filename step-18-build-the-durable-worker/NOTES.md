@@ -1,6 +1,6 @@
 # Step 18 notes
 
-**Done when**, by 19 December 2026 (worded by Claude at my request):
+**Done when**, by 19 December 2026:
 
 1. the worker runs on Pi Durable, one Durable Object per conversation, with the spec's eleven tools each defined once; *(changed by me on 13 December 2026: it said ten; `reclassify_line` was added by my decision during the step)*
 2. every tool reaches the books only through the door, with three adapters (our own ledger, an export reader for a QuickBooks or spreadsheet file, and a fake) passing one contract suite; *(changed by me on 12 December 2026: it first named four adapters, with a QuickBooks test company; our own QuickBooks adapter moved to step 45)*
@@ -8,7 +8,7 @@
 4. an approval waits through a signed, expiring link with nothing running;
 5. fifty made-up jobs are priced against my step 13 model.
 
-**How we work on this step:** Claude and I work on it together. I make the decisions; Claude builds, tests, breaks and argues against my picks. Sections marked "my words" are mine, with only spelling fixed. The stages below were built and written up by Claude, so they do not repeat it.
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 **Where the product runs:** this step ran before there was a staging or production Worker. Since then: staging https://ledger-desk-staging.mr-junaid-ca.workers.dev (from step 20), production https://ledger-desk-prod.mr-junaid-ca.workers.dev (from step 26).
 
@@ -155,7 +155,7 @@ Then built, against the tests already committed: the door (`src/dsor/door.ts`), 
 Six tests came first (five failed, one already passed because it only shows the gap), then the code: `mappingCheck` and `confirmMapping` on the door, and `confirmSource` now refuses until the mapping is ticked. A changed mapping must be ticked again. `npm test`: **124 pass, 32 fail** (our own ledger and the worker, not built yet). Two more guards broken on purpose, each caught. Runs are in `evidence/door-2026-12-12/`.
 
 - **One more committed test changed:** case 8's "export confirmed, then signed" test now ticks the mapping first, because the new rule requires it.
-- **Assumption, not confirmed by me:** the three accounts are 10100, 11000 and 20000 unless the client's settings say otherwise. The tick proves only that a person looked; it does not prove the balances are right.
+- **Assumption, confirmed by me, 26 December 2026:** the three accounts are 10100, 11000 and 20000 unless the client's settings say otherwise. The tick proves only that a person looked; it does not prove the balances are right.
 
 ### Stage 4, second part: our own ledger (12 December 2026)
 
@@ -201,7 +201,7 @@ The close worker is built: one Durable Object per conversation on Pi Durable (`v
 1. `test/hard.test.ts`: `setUp` now takes the made-up firm and month; two tests also check that the model's false sentence is not repeated; three tests were added.
 2. `test/tools.test.ts` (11 tests) was written after the tools, not before. Four guards were broken afterwards to show the tests can fail.
 
-**Assumptions, for me to confirm or change:**
+**Assumptions, confirmed by me, 26 December 2026:**
 
 1. `approve_batch` and `decide_exception`, as tools the model calls, never approve. They send to the books what the reviewer already approved by link or screen, and otherwise say what is missing. The spec's table can be read as if they record the approval.
 2. `open_approval` may be called by the worker as preparer; the spec's table says Reviewer. Opening a link approves nothing.
@@ -247,7 +247,7 @@ Intuit's own sample company was opened in my Chrome, at my request, and four rep
 - **Checked against the real file:** Intuit's sample export was read once from my Downloads folder: 46 accounts, tying to its own total. The file is not in the repo. The test file is made up, in the same layout.
 - **The layouts of all four reports** are written down in `evidence/quickbooks-export-2026-12-12/export-shapes.md`, without the sample's data.
 
-**Assumptions, for me to confirm or change:**
+**Assumptions, confirmed by me, 26 December 2026:**
 
 1. In an export with no account numbers, the account's full name is its ID (`Truck:Original Cost` style). So each client needs its own list of which account each of the twelve reconciliations proves. Today the documents carry that; there is no per-client setting yet.
 2. A new refusal reason, `WRONG_EXPORT`, reaches the caller as `VALIDATION_FAILED` with the reason in words.
@@ -290,7 +290,7 @@ I asked for the General Ledger reader. Built tests first.
 - **Intuit's sample company:** 219 lines across 39 accounts, adding to zero, sub-accounts three levels deep.
 - **Tests:** 198 in the Workers run and 32 on our own ledger. Sixteen ledger guards broken on purpose, all caught; 31 reader guards in all.
 
-**Assumptions, for me to confirm or change:**
+**Assumptions, confirmed by me, 26 December 2026:**
 
 1. A line with no amount is left out, not refused.
 2. A line's ID is its account and its place in that account's lines for the month. It holds for one file; a re-export after someone inserts a transaction shifts the IDs. QuickBooks' export gives no transaction ID.
@@ -325,7 +325,7 @@ The rulebook shaped it more than my choice did. D3.16 says the AI never reclassi
 
 **The eleventh tool:** Claude asked whether to add `reclassify_line`, because my slice was frozen at ten tools. I said yes. See the next section.
 
-**Assumptions, for me to confirm or change:**
+**Assumptions, confirmed by me, 26 December 2026:**
 
 1. Which accounts are holding accounts and which are form accounts are settings the firm makes for each client. None are set by default, so a client with none marked is not searched.
 2. D3.16 is not batch-eligible in the tests, so each reclassification gets its own approval.
@@ -483,7 +483,7 @@ I chose the `pg` driver through Hyperdrive and said to get on with the rest.
 
 - `npm run rules:sync` writes `src/rules/admitted.generated.ts` from `venture/ksor/build.lock.json`: 126 rule documents the build marks stable and admitted, and the build's ID. A test fails when the file and the build differ.
 - The Worker no longer takes rules from whoever loads it. `DevWorld` lost its `rules` field, and the tests' own list is now the build's.
-- **Three choices were Claude's, not mine:** the version the door checks is the build ID; a numbered sub-rule is admitted when its document is; the batch list (C2.1, C2.4) stays in code. They are in the decision log as not confirmed by me.
+- **Three choices were Claude's, not mine:** the version the door checks is the build ID; a numbered sub-rule is admitted when its document is; the batch list (C2.1, C2.4) stays in code. I confirmed them on 26 December 2026 (decision log).
 - The build says `dirty: true`: the rulebook had uncommitted changes when it was built.
 
 **The Worker on Postgres (leftover 14).**
@@ -543,7 +543,7 @@ A second AI has not graded Stages 9 and 10. What is left for 9 or 10 is mine: th
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -562,7 +562,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Reflection
 
-My words, 13 December 2026, spelling fixed only. The last line I picked from options Claude wrote.
+My words, 13 December 2026. The last line I picked.
 
 - **What I learned:** Before this step I did not know about pgledger and generative UI implementation in QuickBooks. Now I have studied both, and used pgledger's ideas in our own ledger.
 - **What was hard and how I got past it:** Deciding what to build, and building it in iterative cycles. I got past it by discussion, exploration, decide and build.

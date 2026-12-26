@@ -1,6 +1,6 @@
 # Target profiles for customer discovery
 
-Drafted by Claude on 6 December 2026 (02:28 UTC) from `venture/docs/vertical-decision.md`, `problem.md` and `market.md`, and from my decisions in `decision-log.md` (step 11); reviewed and tightened by Claude at 13:05 UTC (what changed is listed at the end). I read it at 12:24 UTC and said "all look ok except for outreach"; this later version is confirmed by me on a card on 7 December 2026 at 05:54 UTC. No real person or company is named here; the outreach list with names and contact details stays outside the repo (see "Where the list lives").
+6 December 2026 (02:28 UTC) from `venture/docs/vertical-decision.md`, `problem.md` and `market.md`, and from my decisions in `decision-log.md` (step 11); reviewed and tightened by Claude at 13:05 UTC (what changed is listed at the end). I read it at 12:24 UTC and said "all look ok except for outreach"; this later version is confirmed by me on a card on 7 December 2026 at 05:54 UTC. No real person or company is named here; the outreach list with names and contact details stays outside the repo (see "Where the list lives").
 
 **Who first (my decision, 5 December 2026, 23:59 UTC):** all four profiles start in parallel. The step 7 kill rule is judged on profile 1 only (Florida and Arizona HVAC owners): fewer than 5 counted responses (a **booked** call, or a written reply that counts under "The rule in force for a written reply" just below; decision log, 6 December 2026) from 200 personalised messages, with follow-ups, by 19 December 2026 means switch. Profiles 2 to 4 are reported beside it, never added to it.
 
@@ -29,7 +29,7 @@ The calendar for the HVAC group, if the 19 December date holds (19 December 2026
 
 - **First messages, Monday 7 to Friday 11 December:** 200 in 5 working days is 40 a day. At about 4 minutes each to check the firm's page, fill in the real detail and send, that is about 2 hours 40 minutes a day (the 4 minutes is Claude's guess; my first day of sending measures it).
 - **Follow-ups** have to be closer together than a usual cadence to finish in time; `outreach.md` has the dates.
-- **The list:** 200 HVAC firms have passed the screen (4 from the first batch, 196 added by Claude on 6 December; numbers under "Where the list lives"). I send in ID order, 40 rows a day; the IDs were dealt across 8 cities in turn, so each day mixes cities.
+- **The list:** 200 HVAC firms have passed the screen (4 from the first batch, 196 added 6 December; numbers under "Where the list lives"). I send in ID order, 40 rows a day; the IDs were dealt across 8 cities in turn, so each day mixes cities.
 - **If fewer than 200 HVAC first messages are out by 12 December,** the test can't finish by 19 December, and the honest result is "not finished", not pass or fail (decision log, step 11, row 1: what would change it).
 
 Every hour on profiles 2 to 4 before 12 December comes out of the same days. That is the cost of my choice to run them in parallel; I chose it knowing the HVAC rule has the only deadline.
@@ -97,7 +97,7 @@ Same shape, for firms whose own website lists electrical work. Note: electrician
 | Why | To learn what a firm's last close really took, after QuickBooks arrived inside Claude on 8 December 2026 (`interview-guide.md`, section 5) |
 | Questions | `interview-guide.md`, section 5 |
 | Tests | P4 and P9 only. P3 and P5 are about US practices sending work abroad, so they are marked "does not apply" |
-| How they are counted | Reported beside profile 4, never added to it, and never toward the step 7 kill rule, which is judged on profile 1. They are counted toward the interviews step 12 asks for (my pick on 10 December 2026, at about 14:05 UTC, typed in chat when I went through Claude's picks: "local firms count", spelling fixed). They still fill no place in the six tests of `problem.md`, which are written for US owners and US practices, so each talk is written up and reported beside profile 4. (Until 10 December 2026 this said "not decided". From 09:31 UTC that day it said they were not counted: that was Claude's pick as my developer, which I went through in chat on 10 December 2026 of steps 9, 10, 11 and 13, as the cautious option, and it stood until I changed it.) |
+| How they are counted | Reported beside profile 4, never added to it, and never toward the step 7 kill rule, which is judged on profile 1. They are counted toward the interviews step 12 asks for (my pick on 10 December 2026, at about 14:05 UTC, typed in chat when I went through Claude's picks: "local firms count"). They still fill no place in the six tests of `problem.md`, which are written for US owners and US practices, so each talk is written up and reported beside profile 4. (Until 10 December 2026 this said "not decided". From 09:31 UTC that day it said they were not counted: that was Claude's pick as my developer, which I went through in chat on 10 December 2026 of steps 9, 10, 11 and 13, as the cautious option, and it stood until I changed it.) |
 | Known bias | Some are my students or people I know. Each interview file says which, and at least some should be people who owe me nothing |
 | Personal details | The same rule as every profile: no name, firm name or contact in the repo |
 | A target profile from 11 December 2026 | From 11 December 2026 local accounting firms (CAs, including CA interns) are one of my target profiles for the prototype sessions of step 14 and the steps after it ("our target profile CA, do this expansion", my words, 11 December 2026). This does not change how step 12 counted them, and it does not count them toward the step 7 kill rule, which stays on profile 1. Which buyer comes first is decided at the Idea gate, step 15 |
@@ -112,7 +112,7 @@ The list of firms with names, phone numbers, emails and links is a private Googl
 
 **First batch, in numbers only:** 20 firms, 5 per profile; 18 passed the screen and 2 were dropped (4 and 8 offices); 18 of 18 publish a business phone, 13 a business email, and 5 offer only a contact form; staff size was visible for 2.
 
-**HVAC list built to 200, in numbers only (Claude, 6 December 2026, 14:25 to 14:47 UTC, after my card at 14:20 UTC; not yet checked by me):**
+**HVAC list built to 200, in numbers only (6 December 2026, 14:25 to 14:47 UTC, after my card at 14:20 UTC; not yet checked by me):**
 
 | Step | Count |
 | --- | --- |

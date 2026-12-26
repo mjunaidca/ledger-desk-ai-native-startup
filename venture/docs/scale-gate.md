@@ -70,7 +70,7 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 
 **My first pick, and why:** "We will put full time to complete Part II and then go for finding customers, as the industry is moving fast with Dots and Duet AI. This looks sensible."
 
-*(26 December 2026, spelling fixed only. The founder gave a direction and no letter. It fitted A or E.)*
+*(26 December 2026. The founder gave a direction and no letter. It fitted A or E.)*
 
 **Claude's argument against it,** written on 26 December 2026, after the pick:
 
@@ -84,7 +84,7 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 
 **The question to answer:** what would you see by a named day that makes you stop building and go and ask?
 
-**After the argument, the founder kept the direction:** "We will be better positioned to reach firms after the next bootcamp, as it's all connected." *(26 December 2026, spelling fixed only.)*
+**After the argument, the founder kept the direction:** "We will be better positioned to reach firms after the next bootcamp, as it's all connected." *(26 December 2026.)*
 
 **My final decision, and why:** "E) Park the company until Part II is done." "We will be better positioned to reach firms after the next bootcamp, as it's all connected."
 
@@ -92,7 +92,7 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 
 **What would change my mind, with a date:** "My guess is 10 days, so Jan 10th is right."
 
-*(26 December 2026, spelling fixed only: the founder's date for Part II to be done. If it isn't done by 10 January 2027, the founder looks at this gate again that day. That second part is from Claude's question, and Claude reads "rest looks ok" as a yes to it.)*
+*(26 December 2026: the founder's date for Part II to be done. If it isn't done by 10 January 2027, the founder looks at this gate again that day. That second part is from Claude's question, and Claude reads "rest looks ok" as a yes to it.)*
 
 *Two dates already bind this: "going back if nothing works till 30th Jan" (the founder's words, 24 December; "works" means one real firm starts a month, [launch gate](launch-gate.md)), and 31 January, when the [PMF targets](pmf-verdict.md) end.*
 

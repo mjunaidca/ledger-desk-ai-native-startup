@@ -1,14 +1,16 @@
 # Step 10: Market and competitors
 
-**Done when** (my words, 5 December 2026, 20:38 to 20:55 UTC; placed by Claude with spelling fixes, three blanks settled on cards): `venture/docs/market.md` has at least 6 competitors in each tier across my two buyers, the strongest case and grouped complaints for both the HVAC owners and the accountants, a market size whose headline is the smallest defensible number, every link opened on Chrome, and section 6 ending with my verdict.
+**Done when** (my words, 5 December 2026, 20:38 to 20:55 UTC, three blanks settled on cards): `venture/docs/market.md` has at least 6 competitors in each tier across my two buyers, the strongest case and grouped complaints for both the HVAC owners and the accountants, a market size whose headline is the smallest defensible number, every link opened on Chrome, and section 6 ending with my verdict.
 
 *Note by Claude: my 20:47 UTC line said "for 10 buyers", "the hvacs or accountants" and "a market size whose headline is the 1 million usd". On cards I chose "smallest defensible" (20:47 UTC), "6 per tier across both buyers", which also turned "or" into "both" (20:55 UTC), and to keep the $1 million as a guess below (20:47 UTC). The opening "venture/docs/market.md has" is from my first draft at 20:33 UTC.*
 
-## My guess before any research (my words, 5 December 2026, 17:55 UTC; placed by Claude with spelling fixes only)
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
+## My guess before any research (my words, 5 December 2026, 17:55 UTC)
 
 Who wins against Ledger Desk today: "I think Claude can be winner as it's eating up knowledge workers' work slowly, and then the startups we found in YC startups research in step 7."
 
-## Three things that could go wrong (my words, 5 December 2026, 20:33 UTC, before anything was built; placed by Claude with spelling fixes only)
+## Three things that could go wrong (my words, 5 December 2026, 20:33 UTC, before anything was built)
 
 In this step I can:
 
@@ -16,17 +18,17 @@ In this step I can:
 2. or ignore the new ways the same work is getting defined,
 3. or look at too many competitors and think I cannot enter.
 
-## My guess before sizing (my words, 5 December 2026, 20:47 UTC; placed by Claude, my choice on a card at 20:47 UTC)
+## My guess before sizing (my words, 5 December 2026, 20:47 UTC, my choice on a card at 20:47 UTC)
 
 Market size headline: "1 million usd". Compared with the result in `venture/docs/market.md`, section 3, once it is sized.
 
-## My road-to-scale target, before any sums (my words, 5 December 2026, 21:49 UTC; placed by Claude with spelling fixes only)
+## My road-to-scale target, before any sums (my words, 5 December 2026, 21:49 UTC)
 
 "I am aiming to get to 30k USD per month in first four-six months and take it to 100k by year end. So the target is 3-10M USD in valuation."
 
-Multiple: 2.6x, picked on a card at 21:54 UTC from three sourced reference points (1.02x accounting practices, 2.6x private software deals under $5M, 4.6x public software; links in `venture/docs/market.md`, section 6). Why (my words, 21:55 UTC, spelling fixed only): "We are making AI worker so this is min valuation."
+Multiple: 2.6x, picked on a card at 21:54 UTC from three sourced reference points (1.02x accounting practices, 2.6x private software deals under $5M, 4.6x public software; links in `venture/docs/market.md`, section 6). Why (my words, 21:55 UTC): "We are making AI worker so this is min valuation."
 
-My guess at whether this market can carry it (my words, 21:55 UTC, spelling fixed only): "feels like more markets to be real"
+My guess at whether this market can carry it (my words, 21:55 UTC): "feels like more markets to be real"
 
 ## Practice questions (answered alone on 5 December 2026, sent at 22:16 UTC; scored by Claude from the answer key's letters and domain lines only)
 
@@ -36,7 +38,7 @@ Practice: 7 of 10.
 
 Missed: questions 2 and 4, Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets); question 10, Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy). Re-read: the section each answer names.
 
-## What I did (facts listed by Claude, 5 December 2026, 22:35 UTC)
+## What I did (5 December 2026, 22:35 UTC)
 
 - `venture/docs/market.md` (new): all six sections and a summary. Four tiers with 6 rivals each across both buyers; the case for 6 rivals as their best salesperson would make it (3 per buyer); 8 groups of public complaints with links and dates, no reviewer names; market size from Census 2023 counts with every assumption marked and challenged, headline $118,800 (the smallest SOM in the file, an assumed share checked against reach); who decides; three trends (regulatory tailwind, technological headwind, people tailwind); the road to scale worked back from my target, my expansion order and my verdict.
 - `venture/docs/decision-log.md`: step 10 section, three rows (main decision; the $300 question left open; price tiers parked to step 13), the interview summary and the Intuit role-play.
@@ -45,7 +47,7 @@ Missed: questions 2 and 4, Domain 2, Idea Validation and Customer Discovery (2.3
 - Main decision: my first picks were Housecall Pro Accounting (owners) and offshore firms (practices); after Claude's argument I chose Claude plus QuickBooks and AI tools for firms.
 - Census counts were read on data.census.gov in Chrome, because the Census data API now needs a key and the bulk files were blocked.
 
-## Deviations (facts listed by Claude for my paragraph)
+## Deviations (for my paragraph)
 
 1. The step asks for the case for the five most important competitors; there are six, three per buyer, because both buyers are tested equally (step 9).
 2. The step's prompt 7 role-play came after the main decision, not before it; the interview did some of its job first.
@@ -53,13 +55,13 @@ Missed: questions 2 and 4, Domain 2, Idea Validation and Customer Discovery (2.3
 4. Practices' SAM rests on a guess with no source (20% have 5 or more trades clients).
 5. Links were opened by Claude with a fetch tool that sometimes served a stored copy; my own Chrome check is in `link-check.md`.
 
-**My paragraph (my words, 5 December 2026, 23:01 UTC; placed by Claude with spelling fixes only):** I tested six rivals instead of five because we are understanding our target market to see why buyers spend what do they pay now and how much. The market count includes plumbers because they are potential hvacs, and step 11 will fix it.
+**My paragraph (my words, 5 December 2026, 23:01 UTC):** I tested six rivals instead of five because we are understanding our target market to see why buyers spend what do they pay now and how much. The market count includes plumbers because they are potential hvacs, and step 11 will fix it.
 
 *Note by Claude: Census code 238220 counts plumbing-only firms too; they are not HVAC firms today, so they make the beachhead count bigger than it is. Step 11 records, for each firm on the outreach list, whether it does HVAC. Deviations 2, 4 and 5 are not covered by my paragraph; their facts are listed above.*
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -83,7 +85,7 @@ Evidence for each grade: correctness stays below 9.5 because every figure is des
 
 **Claude's self-grade against the rubric, 23:02 UTC, after the Codex review (out of 10):** real evidence 1.5 of 2 (desk research only; my link check says the links load, not that each says what the file says), builds what the step asks 2 of 2, tested and measured 1.25 of 2 (the headline share is assumed; the reach check shows it is unproven), honest reasoning 0.75 of 1 (both final picks were Claude's, accepted fast), safety and privacy 2 of 2 (the link with a person's name removed), NOTES in my own words 1 of 1. **8.5.** Codex's own grades (6, 9, 7) were lower than Claude's three rounds.
 
-## What I would do differently (my words, 5 December 2026, 22:47 UTC; placed by Claude with spelling fixes only, as Claude read them)
+## What I would do differently (my words, 5 December 2026, 22:47 UTC, as Claude read them)
 
 I would think about these numbers and valuation from the start in idea phase, moving forward to each.
 
@@ -124,9 +126,9 @@ Fixed the same day by editing, from what the files already held: the $118,800 he
 
 Still open: Wishup's page showed $299 to Codex and $300 in my capture, which needs one more look; the expansion path has an unsized market and treats plumbers as the same buyer; QuickBooks' app-listing and API pages were never found; not every rival has a "strongest case" or a price; my verdict says "doable and profitable" with no cost sum behind it at that point, and is mine to restate; my own claim-by-claim link check; and my "In my words" line in the journey.
 
-**Update, 10 December 2026, about 05:15 UTC (Claude, at my request).** (1) Wishup: opened again in my Chrome. The title says "From $300 Monthly", the FAQ says $300 and $999, and the figure 299 appears nowhere on the page, in its text or its code, so `market.md` keeps $300. Why Codex saw $299 is not known. (2) Links: every address in `link-check.md` was opened again in my Chrome by Claude, with me overseeing (the new last column): 36 yes, 3 partly or mostly, 4 no, out of 43. The US Census table at the 5 December address (row 4) loads now and shows the same figures as the 6 December re-read. This is still not a claim-by-claim check of my own, and the file says so. (3) Pointers added in `market.md`: plumbers are being asked in step 12; step 13's prices ($149 and $249 a month) are below the $3,600 a year that the expansion rows use, and the rows are not redone; step 13's cost sum stands behind "profitable" for one customer only, on guessed inputs; the platform row points to step 17's note on QuickBooks in Claude (8 December 2026). (4) Intuit's app-listing page was looked for twice more and not found. Still open, and mine: restating the verdict; redoing the expansion rows at my own prices, or keeping $3,600 with a reason; a "strongest case" and a price for every rival; and my "In my words" line in the journey. The last independent grade stays 6 out of 10: a Codex rerun was started at about 05:09 UTC and stopped at Codex's usage limit before it read anything, so these changes have not been graded.
+**Update, 10 December 2026, about 05:15 UTC (at my request).** (1) Wishup: opened again in my Chrome. The title says "From $300 Monthly", the FAQ says $300 and $999, and the figure 299 appears nowhere on the page, in its text or its code, so `market.md` keeps $300. Why Codex saw $299 is not known. (2) Links: every address in `link-check.md` was opened again in my Chrome by Claude, with me overseeing (the new last column): 36 yes, 3 partly or mostly, 4 no, out of 43. The US Census table at the 5 December address (row 4) loads now and shows the same figures as the 6 December re-read. This is still not a claim-by-claim check of my own, and the file says so. (3) Pointers added in `market.md`: plumbers are being asked in step 12; step 13's prices ($149 and $249 a month) are below the $3,600 a year that the expansion rows use, and the rows are not redone; step 13's cost sum stands behind "profitable" for one customer only, on guessed inputs; the platform row points to step 17's note on QuickBooks in Claude (8 December 2026). (4) Intuit's app-listing page was looked for twice more and not found. Still open, and mine: restating the verdict; redoing the expansion rows at my own prices, or keeping $3,600 with a reason; a "strongest case" and a price for every rival; and my "In my words" line in the journey. The last independent grade stays 6 out of 10: a Codex rerun was started at about 05:09 UTC and stopped at Codex's usage limit before it read anything, so these changes have not been graded.
 
-**Update, 10 December 2026, about 06:30 UTC (Claude, at my request).** (1) The sums at my own prices: section 3 of `market.md` has a new table that redoes the owners' TAM, SAM and SOM, and the owners needed for each target, at step 13's $149 and $249 a month beside the $300 used on 5 December; the practices' sums are shown at $25 a client file. The smallest number in the file is now $59,004 a year (33 owners on Books), and the $3 million target needs 646 owners on Books, about 20% of the Florida and Arizona sites counted. The summary table, the headline and the expansion rows point to it. Which price I plan on is still mine. (2) Expansion: the first row no longer calls plumbers the same buyer; a row for electrical contractors was added with a Census count (24,606 sites with 5 to 19 staff), so three candidates have a size; "a second job for the same owners" is marked as not sized, because the file has no price or count for it. I have not chosen the electrical row. (3) Platforms: Intuit's app-listing page was found at its new address, and Intuit's and ServiceTitan's API pages are quoted; the claim that the Claude connectors for ServiceTitan are third-party is marked unverified, because no link was kept. (4) Rivals: a table gives a strongest case for the seven rivals that had none, marked as Claude's inference, and one line lists the rivals with no confirmed price. (5) Two claims caught up with the 10 December link check: Double's per-client cost complaint now has a source and its sync-gap complaint is marked unverified; the 22-deal count behind the 2.6 times multiple was read. (6) My verdict is restated in `market.md` in Claude's wording, which I approved placing; my "In my words" line in the journey is my own reflection line from this file. (7) `link-check.md` has four new rows (N1 to N4) for the pages opened today.
+**Update, 10 December 2026, about 06:30 UTC (at my request).** (1) The sums at my own prices: section 3 of `market.md` has a new table that redoes the owners' TAM, SAM and SOM, and the owners needed for each target, at step 13's $149 and $249 a month beside the $300 used on 5 December; the practices' sums are shown at $25 a client file. The smallest number in the file is now $59,004 a year (33 owners on Books), and the $3 million target needs 646 owners on Books, about 20% of the Florida and Arizona sites counted. The summary table, the headline and the expansion rows point to it. Which price I plan on is still mine. (2) Expansion: the first row no longer calls plumbers the same buyer; a row for electrical contractors was added with a Census count (24,606 sites with 5 to 19 staff), so three candidates have a size; "a second job for the same owners" is marked as not sized, because the file has no price or count for it. I have not chosen the electrical row. (3) Platforms: Intuit's app-listing page was found at its new address, and Intuit's and ServiceTitan's API pages are quoted; the claim that the Claude connectors for ServiceTitan are third-party is marked unverified, because no link was kept. (4) Rivals: a table gives a strongest case for the seven rivals that had none, marked as Claude's inference, and one line lists the rivals with no confirmed price. (5) Two claims caught up with the 10 December link check: Double's per-client cost complaint now has a source and its sync-gap complaint is marked unverified; the 22-deal count behind the 2.6 times multiple was read. (6) My verdict is restated in `market.md` in Claude's wording, which I approved placing; my "In my words" line in the journey is my own reflection line from this file. (7) `link-check.md` has four new rows (N1 to N4) for the pages opened today.
 
 Still open, and mine: a claim-by-claim link check of my own; which price I plan on; whether electrical contractors are a market I want; prices for the rivals listed as not confirmed; and my verdict in words of my own, if I want it to count as mine. Claims that rest on pages that are gone stay marked unverified in `market.md`: Housecall Pro's $300, QuickBooks Live's "from $300", and the list of QuickBooks Live's cons. The last independent grade stays 6 out of 10: Codex's command-line tool refused a run again at 06:11 UTC (usage limit), so today's changes had not been graded when this was written. They were graded at about 07:05 UTC; see the second review below.
 
@@ -162,7 +164,7 @@ Still open, and mine: the same list as above.
 
 **Eighth review by Codex (10 December 2026, finished 10:11 UTC; run by Claude from the shell, read-only; `evidence/codex-review-2026-12-10-rerun-7.md`).** 6.75 of 10 for the third time, still a fail. The six parts are scored as in the seventh review. Of the three testing targets it now judges two met (the market size states every assumption; the road to scale shows each sum) and one not met: every competitor claim with a link that opens and says what the file says, which also needs my own check. It found the four path sums right again, and five slips in the fourth round's own wording: a row heading that still called Steph's Books' range an advertised price; "every owner count", which is not true of the electrical row; "larger" and "smaller" firms in the two platform rows, with no source; a loose summary of Intuit's fees in the paragraph above; and two decision-log cells behind the current record. Claude put those five right at 10:18 UTC, and that paragraph above now reads as corrected. **No further round by Claude:** three runs have given the same score, and each named the same three things only I can supply. They are my own check of each source against its claim, my current verdict in my own words (which price I plan on, which markets I count on, and what "10k" means), and my own account of this step.
 
-**My read of Claude's picks (10 December 2026, about 14:05 UTC; filed by Claude).** Claude put its picks for steps 9, 10 and 11 in one table in chat, each with the option it did not take, and asked which rows I wanted changed. For this step they were the planning price (Books at $149 a month), the order of the expansion path, and the headline ("obtainable revenue is not known yet"). I named none of them, so they stay as written (decision log). I read the table's short wording, which is Claude's, and not the full text in `market.md`. Answered at about 14:30 UTC: my 10k target is per year (my words, spelling fixed: "It's per year, for HVACs and industry"), which is 6 owners on Books at $149 a month by Claude's sum; I gave no date. Still open, and mine: by when; how that target sits beside my 5 December line of $30,000 a month; my verdict in my own words; and an account in my own words (a short one, drafted by Claude and approved by me, follows).
+**My read of Claude's picks (10 December 2026, about 14:05 UTC; filed by Claude).** Claude put its picks for steps 9, 10 and 11 in one table in chat, each with the option it did not take, and asked which rows I wanted changed. For this step they were the planning price (Books at $149 a month), the order of the expansion path, and the headline ("obtainable revenue is not known yet"). I named none of them, so they stay as written (decision log). I read the table's short wording, which is Claude's, and not the full text in `market.md`. Answered at about 14:30 UTC: my 10k target is per year (my words: "It's per year, for HVACs and industry"), which is 6 owners on Books at $149 a month by Claude's sum; I gave no date. Still open, and mine: by when; how that target sits beside my 5 December line of $30,000 a month; my verdict in my own words; and an account in my own words (a short one, drafted by Claude and approved by me, follows).
 
 **A short account of this step (10 December 2026).** Drafted by Claude from my picks and from my own words in these notes and in chat, and shown to me in chat with its blanks marked. I approved it in chat shortly before 14:37 UTC, in the words "Approve all three", without changing it and without filling the blanks. The wording is Claude's; the picks and the facts are mine.
 
@@ -172,11 +174,11 @@ Two blanks in the draft were left empty: the date for the 10k target, so that se
 
 **The two blanks, filled at my word (told to Claude in chat on 10 December 2026, shortly before 14:49 UTC); my words were "you add", so the wording and the date below are Claude's suggestion and the say-so is mine.** The date: 10k USD a year by 31 December 2027, the end of the first full year of selling. My verdict today: "profitable, smaller" stands, as I picked on 5 December. The 10k a year is the first mark I plan against; the 30k USD a month of 5 December stays my ambition and is not the plan until interviews and first payments show a path to it. I also read this step's material aloud (told to Claude in chat on 10 December 2026, shortly before 14:49 UTC).
 
-**The links (10 December 2026, shortly before 14:43 UTC).** When Claude offered to open each of the 87 links again with me watching, I answered in chat (spelling fixed): "step 10 resources are verified, all links were opened". So the account's last sentence, that I had not checked each link myself, no longer stands, and no further pass is planned. `link-check.md` shows who opened each row and when.
+**The links (10 December 2026, shortly before 14:43 UTC).** When Claude offered to open each of the 87 links again with me watching, I answered in chat: "step 10 resources are verified, all links were opened". So the account's last sentence, that I had not checked each link myself, no longer stands, and no further pass is planned. `link-check.md` shows who opened each row and when.
 
 *Moved by Claude on 10 December 2026: the review sections that had been added below my reflection now sit above it, so this file ends with my three lines, as the step asks. No wording in them changed.*
 
-## Reflection (my words, 5 December 2026, sent 22:37 to 22:39 UTC; placed by Claude with spelling fixes only; b's ending picked by me on a card at 22:39 UTC; c joins my two lines as Claude read them)
+## Reflection (my words, 5 December 2026, sent 22:37 to 22:39 UTC; b's ending picked by me on a card at 22:39 UTC; c joins my two lines as Claude read them)
 
 - **What I learned:** I have learned how a startup is valued, what TAM, SAM and SOM are, and at the end, research for our competitors and what they are doing, divided into 4 categories. Understanding how a company is valued and why firms and software are different. Now I can easily calculate valuation.
 - **What was hard, and how I got past it:** Understanding startup valuation was hard. I got past it by comparing the sourced multiples for firms and software (1x, 2.6x, 4.6x).

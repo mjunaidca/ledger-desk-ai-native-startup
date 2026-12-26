@@ -4,6 +4,7 @@
 
 **Status (9 December 2026):** tagged `step-04-done` (commit 9bf1db5, 3 December 2026). On my Mac both skills loaded on 30 of 30 should-use requests and 0 of 30 look-alikes; each scores higher with the skill than without it (TESTS.md in each skill's folder). The coffee-pods gap is closed (round 5, 12 of 12). Practice questions: 10 of 10, answered after the tag. No defence is due in this step. Open: competitor-teardown has no rule for "pick one plan" when a pricing page doesn't decide it (the Bench run); the five business-or-personal rules are approved by me, a non-CPA, until a qualified person checks them.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## What I did
 I used skill-creator and skills.sh with my co-founder to design 2 skills.
@@ -44,7 +45,7 @@ Claude Code's own cost estimate (`total_cost_usd` in each run's final `result` e
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -75,7 +76,7 @@ Practice: 10 of 10
 Score: 10/10 (right but guessed: 0)
 Missed: none
 
-## Later evidence (added by Claude on 25 December 2026, from files in this fork)
+## Later evidence (added 25 December 2026, from files in this fork)
 
 - **The five business-or-personal rules.** "Done when" and the status line say a qualified reviewer checks them in step 8. Step 8's expert reviewed the bookkeeping rulebook ([step 8 NOTES](../step-08-the-founding-pair/NOTES.md)), which leaves US tax questions to the owner's accountant. Claude found no file in the fork that shows a qualified person checked these five rules, so they are still approved only by me, a non-CPA: not done yet.
 - **The third reflection line below** set a task for 7 December 2026. [`venture/docs/learn-next-tracker.md`](../venture/docs/learn-next-tracker.md), row 04, still says "Not done yet". On 24 December 2026, step 39 built serving versioned skills from the product's MCP server ([step 39 NOTES](../step-39-skills-over-mcp/NOTES.md); the plan is in [`skills-over-mcp.md`](../venture/product/docs/skills-over-mcp.md)). Whether that settles the line is mine to say; the line itself is left as I wrote it.

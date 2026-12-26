@@ -1,14 +1,16 @@
 # Step 13 notes
 
-**Done when** (my words, second draft, 7 December 2026, 09:23 UTC; spelling fixed only): "Done when we break the AI accountant job into its costs in venture/toolkit/cost-model/ (model calls, runtime and review) and the cost model's 30 tests pass (including a price below cost), first-price.md sets $1 per transaction labelled guessed until 5 interviews; Contribution I for one customer for one month is calculated by the model, and the line that matters most is named with the interview question that tests it, by 19 Dec 2026."
+**Done when** (my words, second draft, 7 December 2026, 09:23 UTC): "Done when we break the AI accountant job into its costs in venture/toolkit/cost-model/ (model calls, runtime and review) and the cost model's 30 tests pass (including a price below cost), first-price.md sets $1 per transaction labelled guessed until 5 interviews; Contribution I for one customer for one month is calculated by the model, and the line that matters most is named with the interview question that tests it, by 19 Dec 2026."
 
 *Placed by Claude from my two messages: the start and end are from my first draft (09:16 UTC), the middle from my rewrite (09:23 UTC).*
 
-## Three things that could go wrong (my words, 7 December 2026, 09:16 UTC; spelling fixed only)
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
+## Three things that could go wrong (my words, 7 December 2026, 09:16 UTC)
 
 1. We find the job requires more than just bookkeeping from accountants, or our pricing estimate is low than what it costs with a frontier model.
 
-## My first guesses, before Claude showed options (my words, 7 December 2026, 09:16 UTC; spelling fixed only)
+## My first guesses, before Claude showed options (my words, 7 December 2026, 09:16 UTC)
 
 - **The result we charge for:** "We manage full month bookkeeping" (categorize bank and credit card transactions across client files, match bank feed transactions to existing entries, follow written categorization rules for each client, flag anything unclear in a daily question list instead of guessing, keep every assigned file up to date each week), from an Upwork job post.
 - **Price:** "200/month (if inference is on Claude 59 per month)?"
@@ -18,7 +20,7 @@
 
 *Claude's picks, fixed before these answers (08:4x UTC) and shown after: one closed month; $300 a month replacing the bookkeeper; review minutes matter most.*
 
-## Co-founder interview at close (my words, 7 December 2026, 09:56 UTC; spelling fixed only)
+## Co-founder interview at close (my words, 7 December 2026, 09:56 UTC)
 
 1. **The problem** (what an owner loses today without us): "Today they manage books or depend on a human resources that is reliable and can be sometimes unavailable. We are offering an AI controller where they own everything and run the controller on their Claude account or our compute."
 2. **Who pays $249 rather than $149:** "Big contractors will prefer 249 as they need reliability while small ones can prefer 149."
@@ -50,7 +52,7 @@ I made the decisions; Claude researched, built and checked as my developer, and 
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -74,7 +76,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 Codex's independent grades: 6, then 7 and 7 after fixes (7 December); 6.5, then 7, 7 and 7 (10 December; its reviews are in `evidence/`). Claude's grades have run higher than Codex's, so trust the lower one.
 
-*Added on 25 December 2026 (Claude, from the files):* the table above is the 7 December grade and its "50 tests" was true that day. The suite has grown since: 201 tests in 6 files passed in `venture/toolkit/cost-model/` on 25 December 2026 (`npm test`, run in Claude's cloud copy, not on my Mac). The "Real evidence" row is still 1 of 2: five interview files exist since 11 December ([INT-01](../venture/evidence/interviews/INT-01.md) to [INT-05](../venture/evidence/interviews/INT-05.md)), and none records what the person pays for their books today or how many transactions the business has, so no price has an interview behind it (the dated note at the top of [`first-price.md`](../venture/docs/first-price.md)).
+*Added on 25 December 2026 (from the files):* the table above is the 7 December grade and its "50 tests" was true that day. The suite has grown since: 201 tests in 6 files passed in `venture/toolkit/cost-model/` on 25 December 2026 (`npm test`, run in Claude's cloud copy, not on my Mac). The "Real evidence" row is still 1 of 2: five interview files exist since 11 December ([INT-01](../venture/evidence/interviews/INT-01.md) to [INT-05](../venture/evidence/interviews/INT-05.md)), and none records what the person pays for their books today or how many transactions the business has, so no price has an interview behind it (the dated note at the top of [`first-price.md`](../venture/docs/first-price.md)).
 
 ## Deviation (confirmed by me on the closing card, 10:39 UTC)
 
@@ -90,7 +92,7 @@ This step started on 7 December 2026 with none of the five interviews its README
 - The 201 passing tests were counted in Claude's cloud copy of the repo; they were not re-run on my Mac that day.
 - "None records what the person pays" comes from reading the five interview files and synthesis 1 as they are in the repo, not from asking the five people again.
 
-## Reflection (my words, 7 December 2026, 10:29 UTC; spelling fixed only)
+## Reflection (my words, 7 December 2026, 10:29 UTC)
 
 - **What I learned:** What is cost modeling and how to do it for an AI startup, the costs breakdown into models inference, compute, human resources.
 - **What was hard and how I got past it:** Hard was understanding how to breakdown, and I got past it by doing it with my coding partner.

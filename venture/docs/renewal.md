@@ -1,6 +1,6 @@
 # Renewal and price changes (draft)
 
-*Drafted by Claude, 23 December 2026, from [pricing.md](pricing.md) and [contract-of-success.md](contract-of-success.md). Confirmed by the founder the same day ("approved"). **A lawyer reviews this before use.** Not legal advice.*
+*23 December 2026, from [pricing.md](pricing.md) and [contract-of-success.md](contract-of-success.md). Confirmed by the founder the same day ("approved"). **A lawyer reviews this before use.** Not legal advice.*
 
 ## There is nothing to renew
 

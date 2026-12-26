@@ -1,10 +1,12 @@
 # Step 9: A problem you can test
 
-**Done when** (my words, written 5 December 2026 at 15:31 UTC; placed by Claude with no changes): Done when venture/docs/problem.md has at least 3 versions, each with what changed; and two final statements. The owner statement names which HVACs (US, 5 to 20 staff), how often (a few times a year), how badly (about $2,000 to $5,000 each time in interest, fees and lost supplier discounts when finished jobs are paid late) and what they do now (cover payroll or supplier bills with a credit line or card). The practice statement names which practices (US, 1 to 10 staff, doing monthly bookkeeping for at least 5 trades contractors), how often (every month), how badly (about $4,000 to $6,000 a year in fees for each client turned away for lack of capacity) and what they do now (chase clients by email and phone, close late, or turn the work away). Each statement has 3 riskiest assumptions, each with what must be true, a question about the last time it happened, and what we do if it's false.
+**Done when** (my words, written 5 December 2026 at 15:31 UTC): Done when venture/docs/problem.md has at least 3 versions, each with what changed; and two final statements. The owner statement names which HVACs (US, 5 to 20 staff), how often (a few times a year), how badly (about $2,000 to $5,000 each time in interest, fees and lost supplier discounts when finished jobs are paid late) and what they do now (cover payroll or supplier bills with a credit line or card). The practice statement names which practices (US, 1 to 10 staff, doing monthly bookkeeping for at least 5 trades contractors), how often (every month), how badly (about $4,000 to $6,000 a year in fees for each client turned away for lack of capacity) and what they do now (chase clients by email and phone, close late, or turn the work away). Each statement has 3 riskiest assumptions, each with what must be true, a question about the last time it happened, and what we do if it's false.
 
 *Note by Claude, 17:19 UTC, added by my choice on a card (my line above is unchanged): round 3 changed three figures after I wrote this line. Version 3 says who is Florida and Arizona (not all of the US), how often is about 2 times a year in about 3 of 10 owners (not "a few times a year"), and how badly is about $500 to $700 each time (not $2,000 to $5,000), because Claude's sum puts the cost of a $10,000 gap at about that much at today's card rate, if it lasts 6 to 12 weeks and the only other cost is a lost 2% discount (both are assumptions; corrected on 10 December 2026 from "can't cost more", which claimed too much). The practice figures are unchanged except "every month" now names the late close. See `venture/docs/problem.md`, version 3.* *10 December 2026 (Claude): the sum comes to about $458 to $716 each time; "$500 to $700" is the round figure the statement uses, with the low end rounded up.*
 
-## Three things that could go wrong (my words, 5 December 2026, 15:33 UTC, before anything was built; placed by Claude with no changes)
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
+## Three things that could go wrong (my words, 5 December 2026, 15:33 UTC, before anything was built)
 
 1. Guesses get treated as findings. The dollar figures and the "4 of 10" came from me, not from anyone in the trade. Once they sit in a file they will start to read as facts.
 2. The versions are edits, not rethinks. You could end up with three versions that differ in wording while the claim stays the same. Each version should change who has the problem, how often, or what it costs, and say why.
@@ -18,7 +20,7 @@ Practice: 6 of 10.
 
 Missed: questions 1, 2, 8 and 9, all Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets). Re-read: this step's Key concepts (riskiest assumption, kill criterion) and the order the step's prompts follow.
 
-## What I did (facts listed by Claude, 5 December 2026, 17:17 UTC)
+## What I did (5 December 2026, 17:17 UTC)
 
 - `venture/docs/problem.md`: two problem statements (HVAC owners; accounting practices), each in three versions with what changed; 20 candidate assumptions (O1 to O11, P1 to P9); my three riskiest for each buyer, each with a step 12 question about the last time and a kill rule; Claude's case against and my answer; open questions; an "Unverified" list for every figure.
 - `venture/docs/decision-log.md`: step 9 section with four rows (two buyers, equal; the riskiest assumptions; human review parked; and, added after Codex's review, the revised step 12 tests) and the talk-through summary, confirmed by me.
@@ -37,7 +39,7 @@ Missed: questions 1, 2, 8 and 9, all Domain 2, Idea Validation and Customer Disc
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -55,7 +57,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 | 2 | 8.5 | 10 | 9 | Nothing Claude can fix is left; the rest are my lines |
 | 3, after Codex | 8.5 | 10 | 8.5 | O2's imagined question and the P3 group fixed; three overstated phrases fixed; revised tests chosen by me. Codex graded round 2 at 6 and 7, so treat these as generous |
 
-Each grade in the table is out of 10. The last round, after Codex: correctness 8.5/10, safety and privacy 10/10, clarity 8.5/10 (Claude's grades, not mine; line added by Claude on 25 December 2026 so the scale is stated, with no grade changed).
+Each grade in the table is out of 10. The last round, after Codex: correctness 8.5/10, safety and privacy 10/10, clarity 8.5/10 (Claude's grades, not mine; line added 25 December 2026 so the scale is stated, with no grade changed).
 
 Still open at 17:17 UTC: my "why" cells, the deviation paragraph, what I would do differently, the reflection and Codex's review. By 17:34 UTC all were placed except Codex's review and the "why" for versions 1 to 2 (left as "not written yet" in `problem.md`). Both were written on 9 and 10 December 2026 and are in `problem.md`, sections 1 and 2.
 
@@ -67,7 +69,7 @@ Assembled by Claude at 17:24 UTC from the step's frame, an option I picked on a 
 
 My version 1 was one sentence per buyer, not four, because I filled Claude's one-sentence guess frame, since I had no real information yet. I wrote two problem statements instead of one because "the same late-paid, paperwork-heavy trades jobs show up as a cash gap for the owner and as a close the practice can't finish, so I'm testing both to see which side feels it often enough, and has the budget, to pay."
 
-## What I would do differently (my words, 17:34 UTC; placed by Claude with one spelling fix)
+## What I would do differently (my words, 17:34 UTC)
 
 Next time I would think of an idea and find what problem it actually solves instead of building prototype
 
@@ -147,7 +149,7 @@ Changed after it, by Claude at my request (07:30 to 07:40 UTC; not graded since)
 
 - **Codex's eighth run** finished at 09:57 UTC and gave 6.5 of 10, a fail (`evidence/codex-review-2026-12-10-rerun-6.md`): real evidence 1.5, builds 1.5, tested 0.5, honest reasoning 0.5, safety 2, NOTES 0.5. Nothing after it has been graded.
 - **A second round on the scoring rules** (10:47 to 11:25 UTC): where the file and the program read a rule differently, one reading is now written in both. The worked cases went from 29 to 37, the made-up people from six to eight, and the tests from 96 to 157, all passing (decision log, "Step 9, second round on the scoring rules").
-- **The guards were broken on purpose a second time:** 256 changes, one at a time, on a copy. The tests caught 182 and missed 74, of which 18 are in the scoring rules (`venture/toolkit/problem-test-scorer/evidence/broken-guards-round-2-2026-12-10.txt`). No test was added afterwards: the work was paused when I wrote in chat, spelling fixed, "plan to pause at the earliest, we are wasting tokens?"
+- **The guards were broken on purpose a second time:** 256 changes, one at a time, on a copy. The tests caught 182 and missed 74, of which 18 are in the scoring rules (`venture/toolkit/problem-test-scorer/evidence/broken-guards-round-2-2026-12-10.txt`). No test was added afterwards: the work was paused when I wrote in chat, "plan to pause at the earliest, we are wasting tokens?"
 - **`problem.md` is now one page** (about 12:15 UTC), cut at my request because the problem was lost in it. The full text is `venture/docs/problem-record.md`, unchanged, so where these notes say "`problem.md`, section 3" they mean the record.
 - **Both buyers stay** (my choice, on a button in chat, from three options; decision log).
 - **My read of Claude's picks, and one change** (about 14:05 to 14:30 UTC). Claude put its 17 picks for this step in a table in chat, each with the option it did not take, and I named one to change: O1 keeps the share of the owners measured, with at least 3 measured (my answer "4B"), in place of Claude's 7 of the 10. The tests were changed first and 8 failed; then the program. 160 tests pass, the worked cases are 38, and each of the rule's 10 guards, broken on purpose, fails a test (`venture/toolkit/problem-test-scorer/evidence/o1-plain-share-2026-12-10.txt`). The other 16 picks stay as written (decision log). One edge Claude found while changing the program (2 of 7 from the first round passing after an extra round that measures nobody) I chose to leave as the rule reads, at about 14:30 UTC.
@@ -178,7 +180,7 @@ Two blanks in the draft were left empty, so their two sentences are not in it: w
 
 **The two blanks, filled at my word (told to Claude in chat on 10 December 2026, shortly before 14:49 UTC); my words were "I read, you add", so the wording below is Claude's and the say-so is mine.** Why both buyers stay: the buyer is still open, the owner or their accountant, and the interviews decide it (the line in `venture/AGENTS.md` since step 7). What I read on 5 December: I did read between versions 1 and 2; the pages were not kept, so none can be named here.
 
-## Since 10 December (added by Claude on 25 December 2026, from files in this repo; nothing above is rewritten)
+## Since 10 December (added 25 December 2026, from files in this repo; nothing above is rewritten)
 
 - **"No interview has been held"** was true when the account above was written on 10 December. Five talks were held on 9 and 10 December and written up on 11 December: [INT-01](../venture/evidence/interviews/INT-01.md) to [INT-05](../venture/evidence/interviews/INT-05.md), with [synthesis 1](../venture/evidence/interviews/synthesis-1.md). None of the five is inside either statement's "who", so synthesis 1 counts none of them for or against any assumption: every row reads "Not enough" or "Not tested".
 - **Item 6 of "Still open", the first round closing on 19 December 2026:** the round did not reach its size. The tracker ([`discovery-tracker.csv`](../venture/evidence/discovery-tracker.csv)) holds no interview with a Florida or Arizona HVAC owner and none with a US practice. Outreach stopped at five talks on 11 December (step 12 NOTES, "On 11 December I stopped at five").
@@ -187,7 +189,7 @@ Two blanks in the draft were left empty, so their two sentences are not in it: w
 
 Assumed by Claude in this section: that the tracker and synthesis 1 as they stand on main on 25 December 2026 are complete; no talk held after 11 December is recorded in either.
 
-## Reflection (my words, 5 December 2026, 17:23 UTC; placed by Claude with spelling fixes only)
+## Reflection (my words, 5 December 2026, 17:23 UTC)
 
 - **What I learned:** how to write problem hypothesis and why it's essential to work on after deciding on an idea and finding a domain expert
 - **What was hard, and how I got past it:** It felt hard and confusing like I was rethinking the idea later I realized I spend too much time deeply on step 7 and 8 so many aspects of this were covered before and then focused on working on problem that is actually getting solved by building this idea.

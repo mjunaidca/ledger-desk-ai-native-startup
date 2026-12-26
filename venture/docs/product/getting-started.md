@@ -1,6 +1,6 @@
 # Getting started
 
-*Drafted by Claude, 24 December 2026.*
+*24 December 2026.*
 
 Ledger Desk prepares a client's month-end: it reads the books, proves balances against statements, drafts entries and asks about what it can't settle. Your reviewer approves and signs. Nothing reaches the books before that.
 

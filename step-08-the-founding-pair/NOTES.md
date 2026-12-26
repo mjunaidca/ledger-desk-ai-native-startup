@@ -1,18 +1,20 @@
 # Step 8: The founding pair
 
-**Done when** (baseline, for the `step-08-done` tag; my words, spelling fixed only, and 16 changed to 15 by my choice on a card): The step 8 baseline is done when founders.md says I am solo founder with committed domain expert and AI agents as co founders, interim domain experts, the build admits 15 rules approved by committed expert and refuses 7, and the review contract is approved by me.
+**Done when** (baseline, for the `step-08-done` tag; my words, and 16 changed to 15 by my choice on a card): The step 8 baseline is done when founders.md says I am solo founder with committed domain expert and AI agents as co founders, interim domain experts, the build admits 15 rules approved by committed expert and refuses 7, and the review contract is approved by me.
 
 Claude's check of that line (not mine): the 7 are drafts the build keeps out; what it refuses is an approval from anyone but the expert's role.
 
 **Done when for `step-08-done-v2`** (my words; on 10 December 2026 I asked Claude to change "20 of 20" to "at least 20"): `venture/docs/founders.md` says who owns what in the company; a named domain expert (role only in Git) has agreed to committed domain expert; `ksor build` admits at least 20 rules; and `review-contract.md` version 1 is drafted and signed.
 
-**Status on 10 December 2026 (Claude, updated about 09:15 UTC):** version 2 is not tagged yet, by my choice. *(Since then `step-08-done-v2` was tagged; note added by Claude, 20 December 2026.)* The rulebook import is built: the record holds the expert's Rulebook v1 as 143 documents (its 71 rules in Part C, plus Parts 0, A, B and D), all approved by the expert's role, and my build admits 143 of 143, so "at least 20" is met. Added at about 09:07 UTC: 20 worked-example documents (`ex-*.md`, one per example in the expert's pack) and review contract version 2 (aligned with rulebook Part D, the section 4 sample kept). Both were approved by the expert, as reported by me at about 09:03 UTC; the expert's messages are kept outside Git. I recorded the approval of the 20 examples with `venture/ksor/system/tools/record-expert-approval-examples.sh` at 09:21:46 UTC, and my build at 09:23:58 UTC admits 163 of 165 documents (143 rule documents and 20 examples; evidence section 10). Still open before the tag: my Done when still names review contract "version 1", and version 2 is the one the current expert signed, as I report it. See "Version 2" below. The sections from 5 December below are kept as they were written; where they speak of 15 approved rules, a finalist or a missing expert, the Version 2 section is the current state.
+**Status on 10 December 2026 (updated about 09:15 UTC):** version 2 is not tagged yet, by my choice. *(Since then `step-08-done-v2` was tagged; note added 20 December 2026.)* The rulebook import is built: the record holds the expert's Rulebook v1 as 143 documents (its 71 rules in Part C, plus Parts 0, A, B and D), all approved by the expert's role, and my build admits 143 of 143, so "at least 20" is met. Added at about 09:07 UTC: 20 worked-example documents (`ex-*.md`, one per example in the expert's pack) and review contract version 2 (aligned with rulebook Part D, the section 4 sample kept). Both were approved by the expert, as reported by me at about 09:03 UTC; the expert's messages are kept outside Git. I recorded the approval of the 20 examples with `venture/ksor/system/tools/record-expert-approval-examples.sh` at 09:21:46 UTC, and my build at 09:23:58 UTC admits 163 of 165 documents (143 rule documents and 20 examples; evidence section 10). Still open before the tag: my Done when still names review contract "version 1", and version 2 is the one the current expert signed, as I report it. See "Version 2" below. The sections from 5 December below are kept as they were written; where they speak of 15 approved rules, a finalist or a missing expert, the Version 2 section is the current state.
 
-## What I did (my words, spelling fixed only)
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
+## What I did (my words)
 
 In this step we have setup the founder pair, defined job responsibilities and drafted the domain system record how a CA actually does book keeping with 15 approved rules.
 
-## How this step went (my words, spelling fixed only)
+## How this step went (my words)
 
 We had discussion with a qualified CA and CA finalist. And documented their opinions on AI accountant. Next we drafted our seal record and let the CA finalist with his AI assistant draft his rules and share them. There were iterative rounds to get his final approve. It's true that he used AI extensively as well.
 The review contract is now approved by me and the committed expert as well.
@@ -33,7 +35,7 @@ Next time I record an approval only after the expert's own typed yes. I recorded
 
 To compare with what the reviews find at the end of the step.
 
-## Unverified: beliefs that drive a decision (listed by Claude, 5 Dec 2026)
+## Unverified: beliefs that drive a decision (5 Dec 2026)
 
 | Belief | Whose | Drives | Checked in |
 | --- | --- | --- | --- |
@@ -76,7 +78,7 @@ Score: 10/10
 Missed: none
 How I answered: all by me only.
 
-## End-of-step check (written by Claude on 5 December 2026, 11:45 UTC; not my words)
+## End-of-step check (5 December 2026, 11:45 UTC)
 
 ### Tests
 
@@ -105,7 +107,7 @@ How I answered: all by me only.
 | Fork synced with the academy repo | Not checked by Claude; I check it in GitHub Desktop |
 | Work in `venture/`, notes here | Yes, not committed yet |
 | No secrets, personal details or customer data | Scan at 11:42 UTC of this folder, `founders.md`, `review-contract.md` and `venture/ksor/` found none. Roles only; names are outside Git |
-| `founders.md` says who owns what, how we decide, how we settle disagreements, and the time each gives | Yes. One line added today ("the same day") is marked for me to confirm |
+| `founders.md` says who owns what, how we decide, how we settle disagreements, and the time each gives | Yes. One line added that day ("the same day") was confirmed by me on 26 December 2026 |
 | `venture/ksor/` holds twenty rules and the build admits all twenty | Not met: 15 admitted |
 | The expert, not Claude, wrote or approved every rule, and NOTES says how | 15 approved by the finalist's typed yes after six rounds of review by their AI assistant (my report); 7 not approved. Claude wrote the first drafts and never recorded an approval; I ran the approval tool |
 | `review-contract.md` signed by the expert | Yes, on my report |
@@ -140,7 +142,7 @@ Before Codex: about 7. After weighing its findings: real evidence 1 of 2 (the ap
 - Every figure in the review contract (10%, 20 entries, $1,000, 20%, $500, two working days) is a starting figure with no evidence.
 - The independent AI review (Codex) ran at about 11:55 UTC (section below); it read the files and did not rerun the builds.
 - Reflection line 2 says a frontier model can stand in as committed domain expert. The record does not allow that: the interim approver was me, as `human:founder-interim`, and the build refuses Claude's role (gate test, check 3).
-- I confirmed the second wording of `venture/docs/founders.md` (Claude, 11:53 UTC) on a card at 11:56 UTC. The first wording I confirmed is in `evidence/founders-first-wording-confirmed-0655-2026-12-05.md`.
+- I confirmed the second wording of `venture/docs/founders.md` (11:53 UTC) on a card at 11:56 UTC. The first wording I confirmed is in `evidence/founders-first-wording-confirmed-0655-2026-12-05.md`.
 
 ### My three risks, compared with what happened
 
@@ -157,7 +159,7 @@ Before Codex: about 7. After weighing its findings: real evidence 1 of 2 (the ap
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -190,7 +192,7 @@ Its verdict: step 8 is not complete against the published requirements, and the 
 
 **My three risks, compared with Codex's findings (by Claude).** Risk 1 ("Claude makes full review toolset in ksor") is close to Codex's point 2: the tools Claude built let me type an approval in someone else's role, and nothing in them proves the expert said it. Risk 2 (ksor not set up properly) matches the interim role having no expiry in the policy. Risk 3 (documents are just a Claude draft) matches point 5: the signed contract lost a line between two wordings and nobody noticed until Codex did. None of my three risks named the largest finding, that the approval evidence cannot be checked by anyone but me.
 
-## Version 2 (10 December 2026): the expert's rulebook (written by Claude, 03:57 UTC, updated about 08:45 UTC after the Codex review and about 09:15 UTC for the worked examples and review contract version 2; not my words)
+## Version 2 (10 December 2026): the expert's rulebook (03:57 UTC, updated about 08:45 UTC after the Codex review and about 09:15 UTC for the worked examples and review contract version 2)
 
 **What changed.** Since 7 December the committed expert is a fully qualified chartered accountant (role only in Git). On 9 December the expert delivered Ledger Desk Rulebook v1: US GAAP accrual books for HVAC contractors on QuickBooks Online Plus or Advanced, with no tax decisions (its section 0.4 sends every tax matter to the owner's own accountant). The rulebook is approved by the expert, as reported by the founder, with the expert's messages kept outside Git. It is kept unchanged in `venture/docs/rulebook/LedgerDesk_Rulebook_v1.md` (SHA-256 7b9bb08f…7c02). By my choice (decision log, 10 December), the 22 old rule documents were removed from the record (they stay unchanged in Git history under the `step-08-done` tag (commit b4f4b70); Claude checked all 23 files against the tag before removing them), and the rulebook went into the knowledge record as one document per section: 143 `lr-*.md` documents covering Parts 0, A, B, C (its 71 rules) and D, each with its text unchanged, its section and line as source, and owner `human:expert`. A check found all 1,525 rulebook lines from Part 0 on in the documents and none missing. That first check was a one-off whose code was not kept; at 08:44 UTC Claude re-ran it with a script now kept in the repository (`venture/ksor/system/tests/rulebook-coverage.py`), which also counts the 20 fourth-level heading lines that stay in the rule text: 1,545 kept, none missing (`evidence/rulebook-v1-build-and-gate-2026-12-10.txt`, section 7c). A second script, `venture/ksor/system/tests/rulebook-match.py`, checks that each document's text is exactly its own rulebook section, every line in order: 143 of 143 match (section 7a), and a swapped line is caught (7b). The approval is recorded only when I run `venture/ksor/system/tools/record-expert-approval-rulebook.sh`; since about 08:45 UTC it uses that exact check and refuses any document whose text is not exactly its own rulebook section. Each document's footer says the rulebook was approved by the expert as reported by the founder; whether the approval is recorded in the record is the document's own `approval` field, which the founder recorded on 10 December.
 
@@ -224,7 +226,7 @@ Its verdict: step 8 is not complete against the published requirements, and the 
 
 **Codex second re-score (run by Claude, 09:26 to about 09:40 UTC, codex-cli 0.175.0, read-only, after my examples approval and my v2 reflection):** **8.0/10**, above the pass mark of 7. Verdict kept in `evidence/codex-review-v2-rescore-2-2026-12-10.txt`. Its own checks passed: 143 of 143 rule sections, 1,545 of 1,545 lines, 20 of 20 examples. Still partly open in its view: admission trusts the role label (finding 1); the examples are made up, not real anonymized cases (finding 3); the lock names a dirty revision and the v2 tag is absent (finding 6). New: my Done when still names contract version 1; the two matchers do not check the footer after the Source line; the contract's opening sentence still says the expert decides whether section 4 stays.
 
-*(Since then `step-08-done-v2` was tagged; note added by Claude, 20 December 2026. The line below is how it stood before the tag.)*
+*(Since then `step-08-done-v2` was tagged; note added 20 December 2026. The line below is how it stood before the tag.)*
 
 **Still mine before the tag:** (approval recorded and build run, 10 December 06:26 UTC; Codex review run 07:28 UTC) read Claude's about 08:45 and 09:15 UTC changes; decide whether my Done when should say review contract version 2; commit, rebuild so the lock names my commit, tag `step-08-done-v2`, push.
 
@@ -238,7 +240,7 @@ Assumed by Claude:
 - (about 09:15 UTC) Findings 3 and 4 are marked as fixed on that report; Codex has not re-graded them.
 - (25 December 2026) The three rounds of Claude's grades on 5 December are the step's Gilsdorf rounds and were marked out of 10, as their heading now says; the "Practice: 10 of 10" line repeats the score written under it.
 
-## Reflection (my words, 5 December 2026, spelling fixed only; at 12:20 UTC I added the first sentence of the second line and the date in the third)
+## Reflection (my words, 5 December 2026; at 12:20 UTC I added the first sentence of the second line and the date in the third)
 
 - **What I learned:** How shall founders define their roles and responsibilities and later how to interact with domain expert and discuss your idea to get their response. I drafted a msg that was sent to them in text. And used AI in different roles with an in-depth discussion on each aspect.
 - **What was hard and how I got past it:** Thinking what rules to get and how to document them in ksor was a bit tough at start but later it worked. Reach out to domain experts and if there is none use frontier model as committed domain expert with expiry date to steer forward and build finishing any blocker.

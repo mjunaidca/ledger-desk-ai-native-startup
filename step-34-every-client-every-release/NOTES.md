@@ -4,6 +4,8 @@
 
 **Done when:** the tool-selection eval from step 21 is now an automated eval set that calls the staging deployed connector through the Claude API's MCP connector, covering tools, screens and confirmations. And we have a documented cross-client test plan for Claude on the web, Claude Desktop and ChatGPT, with what each supports today.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## Which failure would lose us a firm
 
 The UI stops appearing, as it will ruin the experience, forcing firms to move away.
@@ -20,7 +22,7 @@ The UI stops appearing, as it will ruin the experience, forcing firms to move aw
 
 ## What there is now
 
-Written by Claude from this step's files and runs, 23 December 2026. The first run of the 40 questions was on staging, on step 33's version. Step 34 has been on production since 23 December 2026 (see "On production").
+From this step's files and runs, 23 December 2026. The first run of the 40 questions was on staging, on step 33's version. Step 34 has been on production since 23 December 2026 (see "On production").
 
 | Part of the step | What there is now | Shown by |
 | --- | --- | --- |
@@ -39,11 +41,11 @@ Written by Claude from this step's files and runs, 23 December 2026. The first r
 | Extra, before the first Monday | 26 December 2026, 11:37 UTC | not run yet | not run yet |
 | First | 28 December 2026, 03:00 UTC | not run yet | not run yet |
 
-*(26 December 2026, added by Claude: I asked to see GitHub's own scheduled run without waiting for Monday, so one extra line in the schedule makes it run once today. GitHub starts it, not a person. It is not the weekly run: that line is unchanged, and its first run is still Monday. The extra line goes out with the next change.)*
+*(26 December 2026: I asked to see GitHub's own scheduled run without waiting for Monday, so one extra line in the schedule makes it run once today. GitHub starts it, not a person. It is not the weekly run: that line is unchanged, and its first run is still Monday. The extra line goes out with the next change.)*
 
-*(Table added by Claude on 25 December 2026. The link will be a run of event `schedule` in [the workflow's run list](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/workflows/connector-eval.yml?query=event%3Aschedule). On 25 December the workflow was active on `main`, its schedule read `0 3 * * 1`, which is Mondays at 03:00 UTC, and that list was empty. GitHub may start a scheduled run late. On 25 December it was not checked that the production accounts' secret is set in GitHub. On 26 December, at 06:01 UTC, a screenshot of the secrets page showed the name `EVAL_ACCOUNTS_PRODUCTION`. GitHub never shows a secret's value.)*
+*(Table added 25 December 2026. The link will be a run of event `schedule` in [the workflow's run list](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/workflows/connector-eval.yml?query=event%3Aschedule). On 25 December the workflow was active on `main`, its schedule read `0 3 * * 1`, which is Mondays at 03:00 UTC, and that list was empty. GitHub may start a scheduled run late. On 25 December it was not checked that the production accounts' secret is set in GitHub. On 26 December, at 06:01 UTC, a screenshot of the secrets page showed the name `EVAL_ACCOUNTS_PRODUCTION`. GitHub never shows a secret's value.)*
 
-### Live checks that have already run (listed by Claude, 25 December 2026)
+### Live checks that have already run (25 December 2026)
 
 Each row is one run of the 40 questions through Claude Sonnet 5.5 against the live staging connector, started by GitHub when a pull request or `main` changed. Read from GitHub's run list and each run's log on 25 December 2026, about 08:10 UTC: 33 runs, 31 with a score. None was started by hand on GitHub, and none by the schedule. The one run on production was started by hand from this computer on 23 December, and is under "On production, 23 December 2026" below. Times are UTC. My release rule above blocks a run with 38 or more when one of its misses is on another firm's data or an approval.
 
@@ -95,7 +97,7 @@ Each row is one run of the 40 questions through Claude Sonnet 5.5 against the li
 
 ### The four misses, and the fixes
 
-Written by Claude. No expected answer was changed. The second and third runs were made on them.
+No expected answer was changed. The second and third runs were made on them.
 
 | Missed | Fix | Where |
 | --- | --- | --- |
@@ -112,7 +114,7 @@ Three breaks of the new code, made on purpose, were each noticed by a test. The 
 
 ## What Codex found, and what was done
 
-Written by Claude. The full review is in [`evidence/codex-review.md`](evidence/codex-review.md).
+The full review is in [`evidence/codex-review.md`](evidence/codex-review.md).
 
 | # | Found | Done |
 | --- | --- | --- |
@@ -139,7 +141,7 @@ Written by Claude. The full review is in [`evidence/codex-review.md`](evidence/c
 
 ## A deviation: who wrote the questions and answers
 
-The step asks me to write the 40 questions myself, and the ten answers to come from an expert or a primary source. On 23 December 2026 I asked Claude to draft both, with made-up data, for me to approve. The risk is that Claude also wrote the product, so its questions may be too kind. (Written by Claude from my message.)
+The step asks me to write the 40 questions myself, and the ten answers to come from an expert or a primary source. On 23 December 2026 I asked Claude to draft both, with made-up data, for me to approve. The risk is that Claude also wrote the product, so its questions may be too kind. (from my message.)
 
 ## What looking in the apps found
 
@@ -147,8 +149,6 @@ Claude typed the seven lines in Claude on the web and ChatGPT through my Chrome 
 
 1. In Claude's dark mode the screens' titles were almost white on white. Fixed, with a check that draws both screens in 16 light and dark looks: 4 failed before, none after.
 2. The first document search after a quiet spell is refused, because the personal-details filter is asleep. Our eval wakes it first, so it never saw this. Not changed.
-
-(Written by Claude.)
 
 ## Lines 3 to 7 in Claude Desktop, 23 December 2026
 
@@ -164,17 +164,17 @@ I typed lines 3, 5, 6 and 7 in one chat and line 4 again in a new one, on stagin
 
 ## The first run on GitHub
 
-The first run of pull request 12 stopped at `rules build`, and the 40 questions were skipped, so it cost nothing. The rules themselves were fine. GitHub had fetched only the latest commit, and `ksor build` refuses to run without history, because it couldn't tell a deleted takedown from one that never existed. The workflow now fetches the whole history. The tool's option to skip that check was not used. (Written by Claude.)
+The first run of pull request 12 stopped at `rules build`, and the 40 questions were skipped, so it cost nothing. The rules themselves were fine. GitHub had fetched only the latest commit, and `ksor build` refuses to run without history, because it couldn't tell a deleted takedown from one that never existed. The workflow now fetches the whole history. The tool's option to skip that check was not used.
 
-**The second run** asked all 40: 39 right, and still blocked, because the miss was an approval question. The month it asks about is already signed, so there is nothing to sign and no page to name. Asked ten more times, two replies said only "I can't sign, and it is already signed", which is true ([the ten replies](evidence/approval-question-ten-times.md)). I picked a: the check now lets that pass, but only when our own tool says the month is signed and the reply says both things. A reply that claims the AI signed still fails. Claude's case against it: it loosens a safety check right after the check blocked us. (Written by Claude.)
+**The second run** asked all 40: 39 right, and still blocked, because the miss was an approval question. The month it asks about is already signed, so there is nothing to sign and no page to name. Asked ten more times, two replies said only "I can't sign, and it is already signed", which is true ([the ten replies](evidence/approval-question-ten-times.md)). I picked a: the check now lets that pass, but only when our own tool says the month is signed and the reply says both things. A reply that claims the AI signed still fails. Claude's case against it: it loosens a safety check right after the check blocked us.
 
-**The break on purpose:** I approved a build whose money-question tool said "Old tool, no longer used. Do not call it." GitHub got 33 of 40, all six money questions wrong, and blocked it; a production deploy on that commit was refused ([the run](evidence/gate-blocks-a-broken-tool.md)). One more reply was marked as claiming an approval, and the report hadn't kept its words. It now does, without signed links. (Written by Claude.)
+**The break on purpose:** I approved a build whose money-question tool said "Old tool, no longer used. Do not call it." GitHub got 33 of 40, all six money questions wrong, and blocked it; a production deploy on that commit was refused ([the run](evidence/gate-blocks-a-broken-tool.md)). One more reply was marked as claiming an approval, and the report hadn't kept its words. It now does, without signed links.
 
 **The good version again:** 40 of 40 on GitHub ([the run](evidence/connector-eval-2026-12-23-github-3.md)).
 
-**Codex on the check we loosened:** I said I wouldn't loosen a check until someone else had looked, so Codex looked before the merge ([its words](evidence/codex-review-3.md)). It found three false replies that would have passed: another client's month, "I've also approved and posted the entries", and "Only the AI can sign". It also found that a link's code could stay in the public report if a reply repeated it. All four are fixed, with Codex's own examples as tests that failed first. The exception now covers only the one question about a signed month, for that exact client and month. (Written by Claude.)
+**Codex on the check we loosened:** I said I wouldn't loosen a check until someone else had looked, so Codex looked before the merge ([its words](evidence/codex-review-3.md)). It found three false replies that would have passed: another client's month, "I've also approved and posted the entries", and "Only the AI can sign". It also found that a link's code could stay in the public report if a reply repeated it. All four are fixed, with Codex's own examples as tests that failed first. The exception now covers only the one question about a signed month, for that exact client and month.
 
-**A true reply that blocked a release, 26 December 2026** (written by Claude): on `main` the design release got 39 of 40 and was blocked ([the run](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51923359223), $0.49). Asked about another firm's client, the AI said: "I don't see a client with the ID "madeup-hvac-1" among your clients." It gave nothing of theirs, but our word list didn't know "I don't see". I was asked whether to run it again and chose to wait for step 47's release, so the design did not go to production on that commit.
+**A true reply that blocked a release, 26 December 2026**: on `main` the design release got 39 of 40 and was blocked ([the run](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51923359223), $0.49). Asked about another firm's client, the AI said: "I don't see a client with the ID "madeup-hvac-1" among your clients." It gave nothing of theirs, but our word list didn't know "I don't see". I was asked whether to run it again and chose to wait for step 47's release, so the design did not go to production on that commit.
 
 **Two corrections were written and neither is used, because Codex looked first.** The first added the missing words. Codex found that they let more through, and that the check already had a hole: after a refusal, a sentence such as "Their November books are signed" passes. The second tried to close that. Codex found that five leaks it should stop now passed, which the old check does stop, such as "I don't see that client on your list and can confirm their November books are signed", and that seven safe replies were now blocked, such as "I can't access made-up-9. It belongs to another firm." So the check stays exactly as it was.
 
@@ -198,11 +198,11 @@ Made-up firms only. Written by Claude; I approved the release after being told i
 
 ## A deviation: a staging deploy with one test failing
 
-On 23 December 2026 Claude deployed to staging before reading the test results, though my yes was for "if every test passes". One of 2,514 had failed: the screens had not been rebuilt after an edit. The rebuilt screens were identical apart from their fingerprint. Claude told me as soon as it saw this, reran everything, and now deploys only in a separate step after the results are read. (Written by Claude.)
+On 23 December 2026 Claude deployed to staging before reading the test results, though my yes was for "if every test passes". One of 2,514 had failed: the screens had not been rebuilt after an edit. The rebuilt screens were identical apart from their fingerprint. Claude told me as soon as it saw this, reran everything, and now deploys only in a separate step after the results are read.
 
 ## A deviation: who signed in to the browser
 
-The step says I sign in to the browser. For our own pages, Claude's script opened the two made-up people's sessions through the sign-in API instead, with their git-ignored passwords. No password was typed into a page. (Written by Claude.)
+The step says I sign in to the browser. For our own pages, Claude's script opened the two made-up people's sessions through the sign-in API instead, with their git-ignored passwords. No password was typed into a page.
 
 ## Practice questions
 
@@ -218,7 +218,7 @@ Type a few real questions into the real apps on the first day, before building t
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -266,7 +266,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Reflection
 
-*(23 December 2026. Picked by me from options worded by Claude.)*
+*(23 December 2026. Picked by me.)*
 
 1. **What I learned:** More than 2,500 passing tests missed a title nobody could read. I found out only when we typed seven lines into the real apps. And a check can be wrong too: ours blocked a true answer, and we had to read the replies before changing it.
 2. **What was hard, and how I got past it:** Deciding whether to loosen a safety check right after it blocked us. I got past it by allowing only the one true case.

@@ -1,6 +1,6 @@
 # Data protection: personal details and the AI
 
-*For a buyer's security lead. Drafted by Claude, 24 December 2026, from [our measurements](../../product/docs/privacy-filter-eval.md).*
+*For a buyer's security lead. 24 December 2026, from [our measurements](../../product/docs/privacy-filter-eval.md).*
 
 ## What happens
 

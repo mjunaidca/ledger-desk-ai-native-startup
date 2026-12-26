@@ -16,7 +16,7 @@ As I typed it: "Done when our main business process is built as a Workflow (for 
 - "A review outside": the README's words are a review that waits inside the Workflow, answered by a person from outside through the signed link. My job choices for 6, 7, 8 and 11 say the same.
 - "A coordinator per worker" is the README's wording. Our architecture says one per client, with the budget and stop switch per firm. This is other choice 5 in `start-review.md`. **Settled the same day: one coordinator per firm.** My Done when above still says per worker; that is the README's phrase, and what gets built is per firm.
 
-**How we work on this step:** local only. By my instruction nothing in step 19 is staged or committed until I say so. We worked this step out together: I made the decisions, approved and signed the month and named where a customer could lose money; Claude, my builder, wrote the code and the tests and argued against my picks. Most of my choices rest on the gains and costs we weighed, without a separate reason of my own.
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 **Where the product runs:** this step ran before there was a staging or production Worker. Since then: staging https://ledger-desk-staging.mr-junaid-ca.workers.dev (from step 20), production https://ledger-desk-prod.mr-junaid-ca.workers.dev (from step 26).
 
@@ -58,7 +58,7 @@ Output kept in `evidence/tests-first-2026-12-13/`.
 
 **Nothing old broke:** the 241 Workers tests and the 122 Postgres tests still pass, and the architecture check passes. `npm run typecheck` now fails, because the new tests import files that do not exist yet; that clears as each part is built.
 
-**Choices made while writing the tests, which I have not confirmed.** A test has to name things, so these got decided in passing:
+**Choices made while writing the tests, which I confirmed on 26 December 2026.** A test has to name things, so these got decided in passing:
 
 1. A month has a state, and a month whose row is written but whose Workflow is not confirmed is `starting`. Only a `starting` month may be started again. This is how tests 1 and 2 can both hold.
 2. The case file sets a record's origin from where it came from: the door is observed, a signed link is confirmed, a document or a person's message is reported, the worker's own reading is inferred. A record that arrives with an origin of its own is refused.
@@ -117,7 +117,7 @@ This covers my first risk, a month that starts twice.
 
 **Guards broken on purpose:** 30, one at a time. 28 were caught at once. Two were not (a refused charge closing the month to new work, and finding a Workflow left by a start that died), so a test was added for each and both were broken again and caught. List in `evidence/stage-3-coordinator-and-start/guards-broken.txt`.
 
-**Choices made while building, which I have not confirmed:**
+**Choices made while building, which I confirmed on 26 December 2026:**
 
 1. The lock lasts one minute.
 2. Any person of the firm may stop new work; only a reviewer may let it go on; the AI can do neither.
@@ -155,7 +155,7 @@ This covers my first risk, a month that starts twice.
 
 **The run that checked them was cut off once**, and left one guard broken in `work.ts`: a month that stopped would have left no record of why. It was found by comparing every guard with its original text, and put back before anything else was run. The script now keeps the original beside it.
 
-**Choices made while building, which I have not confirmed:**
+**Choices made while building, which I confirmed on 26 December 2026:**
 
 1. **The signature has its own link,** sent after the posts. The balances the posts moved are proved again first, so nobody signs a figure the books no longer show.
 2. **A month can finish with open breaks.** What agrees is signed; what does not is handed over as open, with its difference. If nothing can be signed, the month stops.
@@ -195,7 +195,7 @@ This follows my job 14 choice: the request checks the signature, claims the even
 
 **Guards broken on purpose:** 25, each caught in the end. Two were not caught at first, both walls between firms, so each got a test of its own. List in `evidence/stage-5-web-event/guards-broken.txt`.
 
-**Choices made while building, which I have not confirmed:**
+**Choices made while building, which I confirmed on 26 December 2026:**
 
 1. **An arriving export starts that client's month** if it has not started. If the month is under way or over, the arrival is only recorded, with where the month stood, for a person to look at.
 2. **While the firm is stopped,** the arrival is recorded and the month waits to be started.
@@ -225,7 +225,7 @@ This follows my job 1 choice (a schedule, then a queue) and my decision that eac
 
 **Guards broken on purpose:** 27. 24 were caught at first. One more was caught after its test was tightened. Two are still not caught, and I know why: both are a second layer behind the database's wall between firms, so taking one out shows nobody anything.
 
-**Choices made while building, which I have not confirmed:**
+**Choices made while building, which I confirmed on 26 December 2026:**
 1. All dates are UTC. Noon UTC is the same date across the United States.
 2. A client with no day is never started by the schedule, and nothing warns about it yet.
 3. An arriving export still starts a month before the client's day. Whichever comes first starts it.
@@ -262,7 +262,7 @@ This follows my job 13 choice: the worker records the expense, then tells the mo
 
 **Guards broken on purpose:** 16. 15 were caught at first. The other (the same arrival noted twice) was caught after a test was tightened.
 
-**Choices made while building, which I have not confirmed:**
+**Choices made while building, which I confirmed on 26 December 2026:**
 1. A routine expense joins the batch, so the batch gets a new link and the old link stops working.
 2. An expense that arrives while the month waits for the signature sends it back to approval.
 3. After the signature nothing more is taken, and the person is told.
@@ -276,7 +276,7 @@ This follows my job 16 choice: a schedule that checks, records mismatches and ne
 
 **Guards broken on purpose:** 20, all caught.
 
-**Choices made while building, which I have not confirmed:**
+**Choices made while building, which I confirmed on 26 December 2026:**
 1. Anything younger than one hour is left alone.
 2. Ended months are looked at for 35 days.
 3. An entry nobody was asked about is reported by the second check that sees it, not the first.
@@ -400,7 +400,7 @@ It also said that the "new worker resumes" test only built a briefing that nothi
 
 **Grades:** Codex 6 of 10 before these fixes. Claude 8 of 10 after them: real evidence 2, builds what the step asks 1.5, tested 2, honest reasoning 0.5, safety 1.5, notes 0.5. Codex has not looked again, so the lower one counts. What is missing from Claude's is mostly mine: the talk-it-through, my reflection, my own grades, and the open decision on finding 2 (since made, see Stage 13).
 
-**Choices made while building, which I have not confirmed:**
+**Choices made while building, which I confirmed on 26 December 2026:**
 
 1. The made-up books and our own ledger say "no waiting needed": the first is in memory, and in the second the read waits for a post of the same entry to end.
 2. Five minutes between reads, for an hour.
@@ -452,7 +452,7 @@ We asked where in the month a customer could lose money. **My answer: when entri
 
 **The tests can fail on a slow computer.** Two of three runs in a row failed, with 2 and then 5 other tests. Every one of the seven had run into the limit of 5 seconds a test, and those runs took two to three times as long as a normal one. With a limit of 30 seconds and the computer kept busy on purpose, all 542 passed, twice. The limit itself was not changed (`slow-runs.txt`).
 
-**Choices made while building, which I have not confirmed:**
+**Choices made while building, which I confirmed on 26 December 2026:**
 
 1. On one match the rulebook says "no new entry". Ours is drafted but cannot post unless the reviewer says it is another cost. To be confirmed by the expert.
 2. A refund of the same amount from the same vendor is flagged too, because only the size of the amount is compared.
@@ -482,7 +482,7 @@ Looking there, we found that the code did not follow the review contract. Sectio
 
 **Tests:** 28 new Workers tests, 17 of them failing before the code changed (the other 11 say what must stay as it was), and 2 in Postgres, written after the code. 17 guards broken on purpose, all caught. All checks pass: 570 Workers tests, 204 Postgres tests, 11 architecture break tests. No older test was changed. All in `evidence/stage-15-what-the-reviewer-sees/`.
 
-**Choices made while building, which I have not confirmed:**
+**Choices made while building, which I confirmed on 26 December 2026:**
 
 1. It looks 12 months back, so a bill that comes once a year is still compared.
 2. A list in the code says which accounts are "how it was paid" (bank, receivables, clearing, payables, cards, sales tax, accruals and due to owner), from the rulebook's chart. It only decides what the reviewer reads. To be confirmed by the expert.
@@ -564,7 +564,7 @@ Missed: questions 4 and 8 (Domain 4, objective 4.5) and question 7 (Domain 4, ob
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -662,7 +662,7 @@ Still open: changing a client's adapter in the middle of a month has no guard of
 - Fixing findings 2 and 3 of the third review (Stage 17) was right without asking me first.
 - Closing finding 1 for our own ledger is enough for this step. QuickBooks is not connected yet, and the same gap there is for step 45.
 - Cloudflare ends a wait early in the way the local test engine does. It has not been seen on real Cloudflare.
-- The choices listed under "Choices made while building, which I have not confirmed" in the stages above are still not confirmed.
+- The choices listed under "Choices made while building" in the stages above were confirmed by me together, on one card, on 26 December 2026. The ones that wait for the expert still wait.
 - The four numbered gaps under my concepts learn-next line are Claude's list from the 13 December 2026 walk-through; "2, 3" is my wording, left as I wrote it.
 
 ## Lessons from this step (worked out together, approved by me, 13 December 2026)

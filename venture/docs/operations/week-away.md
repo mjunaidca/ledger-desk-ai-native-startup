@@ -2,7 +2,7 @@
 
 **Booked for 11 to 15 January 2027. Nothing here has happened yet.** The founder fills the open cells of the first two parts before leaving. The log is filled afterwards, from the workers' own records, never from memory or in advance.
 
-*Template written by Claude, 24 December 2026. The dates and the second person are the founder's choices of 25 December 2026. So are the three rules on "unreachable", promises and what may break the week, picked from options worded by Claude.*
+*Template written by Claude, 24 December 2026. The dates and the second person are the founder's choices of 25 December 2026. So are the three rules on "unreachable", promises and what may break the week, picked.*
 
 **There is no second human.** The founder chose an AI as the second person. It reminds the founder and can pause one of our workers. It can't approve, call a firm, sign in, release a fix or give access. What that means for this week as evidence:
 

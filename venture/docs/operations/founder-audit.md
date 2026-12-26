@@ -1,6 +1,6 @@
 # Founder audit: what only the founder must do
 
-*Step 42, 24 December 2026. Drafted by Claude at the founder's request ("you can draft all and show for approval"). Approved by the founder the same day, with the rule for product choices (picked from options worded by Claude). Built from [10 to 23 December, rebuilt from dated records](../../../step-42-the-founder-operating-system/time-log-rebuilt.md): no log was kept at the time, so there are no minutes here.*
+*Step 42, 24 December 2026. Drafted by Claude at the founder's request ("you can draft all and show for approval"). Approved by the founder the same day, with the rule for product choices (my pick). Built from [10 to 23 December, rebuilt from dated records](../../../step-42-the-founder-operating-system/time-log-rebuilt.md): no log was kept at the time, so there are no minutes here.*
 
 ## The finding
 
@@ -45,7 +45,7 @@ Anything else waits for the founder. These always do, whatever the four answers 
 
 ## What the founder has already stopped doing
 
-Writing and testing code. *(Picked by the founder from options worded by Claude, 24 December 2026.)*
+Writing and testing code. *(Picked by the founder, 24 December 2026.)*
 
 ## Assumed by Claude
 

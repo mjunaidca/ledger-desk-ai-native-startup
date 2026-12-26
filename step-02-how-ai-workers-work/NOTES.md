@@ -6,6 +6,8 @@
 
 **Tags (checked on the fork, 25 December 2026):** `step-02-done` is on commit f97a4d6 (3 December 2026). A later tag, `step-02-done-v2`, is on commit 20dd286 (10 December 2026), which holds the practice record below.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## Console spending limits
 
 - Workspace `learn-ai-native-startup`, made for this academy only. Its monthly spend limit is $5. The key for this step is created inside it.
@@ -27,7 +29,7 @@ Five multiple-choice questions on 3 December 2026, all five answered correctly: 
 
 ## The six words
 
-My own words, rewritten after this step's run (3 December 2026). Claude joined my short answers into sentences with typo fixes only. In 5 and 6, at my request, Claude added the points from my co-founder quiz answers (what MCP changes; memory, surviving a crash, a reviewer, a cost per result). From step 0, two corrections placed by Claude at my request: a tool is run by our code (3), and MCP is adopted by most major labs, not all (5).
+My own words, rewritten after this step's run (3 December 2026). Claude joined my short answers into sentences. In 5 and 6, at my request, Claude added the points from my co-founder quiz answers (what MCP changes; memory, surviving a crash, a reviewer, a cost per result). From step 0, two corrections: a tool is run by our code (3), and MCP is adopted by most major labs, not all (5).
 
 1. **A model call:** Each call sends instructions, tools and the whole conversation so far, and gets back text, or a request for a tool, and a stop reason.
 2. **A token:** This is the currency of LLMs, as they convert text/images to tokens and then predict the next token. Because every call re-sends everything, a run's cost increases with each turn.
@@ -38,7 +40,7 @@ My own words, rewritten after this step's run (3 December 2026). Claude joined m
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |

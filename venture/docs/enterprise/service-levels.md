@@ -1,6 +1,6 @@
 # Service levels we can offer a larger firm
 
-*Step 47, 24 December 2026. Drafted by Claude. The founder agreed the third line on 26 December 2026. Nothing here is in a contract. A lawyer reads the remedies first.*
+*Step 47, 24 December 2026. The founder agreed the third line on 26 December 2026. Nothing here is in a contract. A lawyer reads the remedies first.*
 
 Only two files stand behind this page: [our measured service levels](../../product/docs/service-levels.md) and [the load report](../../product/docs/load-report.md). All of it was measured on our test service with made-up firms. **No real month has run.**
 

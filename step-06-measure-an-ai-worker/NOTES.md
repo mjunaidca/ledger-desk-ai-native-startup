@@ -6,6 +6,8 @@
 
 Earlier silent footage recorded by Claude on 4 December 2026 (not Defence 1): https://www.youtube.com/watch?v=RN3fLmrVex0&feature=youtu.be
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## The model I would choose, and why
 
 We will use Sonnet 5.5 as the default model for this job. To select the model we made a golden data set, set up Promptfoo and ran evals to measure how each test case performs for both the Sonnet and Haiku families of models. Sonnet is the winner here, covering 29/30 questions.
@@ -20,16 +22,16 @@ Sonnet costs about $1.59 per 300 lines against Haiku's $0.10. Haiku missed the a
 
 - **A 10-line hard set beyond the 20 cases** (`golden/hard.jsonl`): those 15 were straight scores passed by both models.
 - **h05 and h09 changed from 4000 to 6090 after a run:** after seeing Sonnet's reasoning, we realized it was a labelling mistake in our sample dataset.
-- **What the answer-key change did to the score (added by Claude, 25 December 2026, from the files named here):** two of the ten hard answers, h05 (a card chargeback) and h09 (a cash deposit), were changed from 4000 to 6090 after the first hard-set run, because Sonnet had answered 6090 and I agreed with its reasoning. That first run had Haiku at 9 of 10 and Sonnet at 7 of 10 on the hard lines, and the change turned the ranking round (`venture/toolkit/tiny-worker/golden/README.md`, lines 13 and 18). In the run the report shows, Sonnet answered 6090 on both lines and Haiku answered 4000 on both (`eval/results/eval-report.md`, the h05 and h09 rows), so under the first key the two models would tie at 27 of 30, and under the changed key it is 29 against 25. The 29 of 30 at the top of these notes uses the changed key. Because the model that gained was the one whose answers led to the change, the hard set is a first look, not independent proof that Sonnet is better; the decision-log row of 4 December 2026 names an expert's answer on these two lines as what would settle it.
+- **What the answer-key change did to the score (added 25 December 2026, from the files named here):** two of the ten hard answers, h05 (a card chargeback) and h09 (a cash deposit), were changed from 4000 to 6090 after the first hard-set run, because Sonnet had answered 6090 and I agreed with its reasoning. That first run had Haiku at 9 of 10 and Sonnet at 7 of 10 on the hard lines, and the change turned the ranking round (`venture/toolkit/tiny-worker/golden/README.md`, lines 13 and 18). In the run the report shows, Sonnet answered 6090 on both lines and Haiku answered 4000 on both (`eval/results/eval-report.md`, the h05 and h09 rows), so under the first key the two models would tie at 27 of 30, and under the changed key it is 29 against 25. The 29 of 30 at the top of these notes uses the changed key. Because the model that gained was the one whose answers led to the change, the hard set is a first look, not independent proof that Sonnet is better; the decision-log row of 4 December 2026 names an expert's answer on these two lines as what would settle it.
 - **Compared against a pricier model, Sonnet 5.5, not a cheaper one** (Haiku 5.5 is already the cheapest): we followed the guide's model selection option: start with Haiku and upgrade only if it fails ([Choosing a model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)). We skipped effort level update testing, so this is still open till step 16.
 - **Codex's second review (6.0/10) led to six fixes and a full rerun of all 30 cases on both models** (about $0.70 spent across all runs, under the $1 cap per run): models are non-deterministic, so this gave us an overall behaviour we had.
 - **No separate expert set the answers** (the step asks for answers set by you and your expert): I and you, my co-founder, together took the expert role to learn and build, and I had prior experience, so it's all not fully new.
 
 ## Second AI review
 
-Codex 0.174.0, run headless and read-only, scored the work 6.0/10 before fixes ([evidence/codex-review.md](evidence/codex-review.md)). It found six flaws: a loose category check (60900 passed), stale judge verdicts in the report, judge errors that could vanish, gaps in the spend cap, Sonnet not set as the worker's model, and wording that claimed more than the evidence. I fixed all six and re-ran every case on both models. *(Drafted by Claude, confirmed by me.)*
+Codex 0.174.0, run headless and read-only, scored the work 6.0/10 before fixes ([evidence/codex-review.md](evidence/codex-review.md)). It found six flaws: a loose category check (60900 passed), stale judge verdicts in the report, judge errors that could vanish, gaps in the spend cap, Sonnet not set as the worker's model, and wording that claimed more than the evidence. I fixed all six and re-ran every case on both models. *(Confirmed by me.)*
 
-A second, independent Codex review after the fixes graded the step against the rubric ([evidence/codex-review-2.md](evidence/codex-review-2.md)). Its main points: no spoken Defence 1, no expert on the key, a spend cap that wasn't guaranteed (fixed afterwards in eval/provider.ts), a stale number in the decision log (fixed), and "Sonnet is the winner" stated more strongly than 30 lines support. *(Drafted by Claude, confirmed by me.)*
+A second, independent Codex review after the fixes graded the step against the rubric ([evidence/codex-review-2.md](evidence/codex-review-2.md)). Its main points: no spoken Defence 1, no expert on the key, a spend cap that wasn't guaranteed (fixed afterwards in eval/provider.ts), a stale number in the decision log (fixed), and "Sonnet is the winner" stated more strongly than 30 lines support. *(Confirmed by me.)*
 
 ## What I did
 
@@ -39,7 +41,7 @@ A second, independent Codex review after the fixes graded the step against the r
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |

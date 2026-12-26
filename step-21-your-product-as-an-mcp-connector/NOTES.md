@@ -6,7 +6,9 @@
 
 **Where the product runs:** staging https://ledger-desk-staging.mr-junaid-ca.workers.dev. Production came later, in step 26: https://ledger-desk-prod.mr-junaid-ca.workers.dev.
 
-## Where it stands (Claude's log)
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
+## Where it stands
 
 | Part of "Done when" | Now |
 | --- | --- |
@@ -16,18 +18,18 @@
 | 18 of 20 on tool choice | 19 of 20, one model, one run. `evidence/tool-selection/` |
 | A person from firm B is refused | Passes in `venture/product/test/mcp/`, and refused on staging (`evidence/staging/`) |
 
-## Deviation: the live receipt (Claude's log)
+## Deviation: the live receipt
 
 The "Done when" asks for a receipt already sent to us to become a right draft inside Claude and ChatGPT. On staging that was not shown. Telegram is the only way a document reaches us, the Mac could not open Telegram, and on 15 December 2026 at 01:20 UTC Muhammad wrote that step 21 is about adding the MCP server for ChatGPT and Claude. Claude read that as option B, skipping the live receipt for this step, because the README asks for the connector working in Claude, ChatGPT and the Inspector, which it does. Muhammad confirmed it at 01:30 UTC ("yeah update done when no telegram") and picked option A for the new sentence at 01:45 UTC. The receipt-to-draft path is shown by tests on made-up data and by the receipts score (8 of 10, none wrong), not live inside an AI app. The receipt-in-the-app part is not done yet; it is no longer in the "Done when".
 
-*Added 25 December 2026 (Claude's log): still not done.* Claude searched the NOTES and evidence of steps 22 to 43 for a receipt that became a draft from inside Claude or ChatGPT on a live Worker, and found none. Step 22 did not show it either, although the close of this step moved it there. The two nearest things are not the same thing:
+*Added 25 December 2026: still not done.* Claude searched the NOTES and evidence of steps 22 to 43 for a receipt that became a draft from inside Claude or ChatGPT on a live Worker, and found none. Step 22 did not show it either, although the close of this step moved it there. The two nearest things are not the same thing:
 
 - Step 22 shows the four receipts sent by Telegram in step 20 as draft entry cards inside Claude and ChatGPT ([walkthrough](../step-22-your-first-mcp-app/evidence/full-ui-walkthrough/README.md), picture 5). They were drafted by the Telegram worker, not from the AI app.
 - Step 24's whole-month run on staging drafted a move from a receipt ([step 24 NOTES](../step-24-security-review-before-any-user/NOTES.md), "Item 2, the clean run"). A script drove it through our own site, not through an AI app.
 
 The same path still passes on made-up data in `venture/product/test/mcp/server.test.ts`.
 
-## What was done (Claude's log)
+## What was done
 
 - Seven shared tools for our chat and for AI apps; none approves, posts or signs. Stateless `/mcp` with `createMcpHandler`, sign-in through Better Auth (public client documents only, one firm per connection, 15-minute tokens with renewal).
 - Fixes from the Codex review (`evidence/codex-review/`), and fixes found by using it on staging; the last refuses to sign a balance whose only document is of another month (`evidence/staging/`).
@@ -46,7 +48,7 @@ The same path still passes on made-up data in `venture/product/test/mcp/server.t
 | Tenant isolation through an AI app | `test/mcp/server.test.ts` ("company A ... reaches nothing of company B"), `test/tenant/`; refused on staging (`evidence/staging/`) |
 | Reflection and what I would do differently | Written by me, 15 December 2026 (below) |
 | Practice questions | 10 of 11 right, answered without AI, 15 December 2026 (below) |
-| `docs/mcp-tools.md` | Drafted by Claude, confirmed by me, first line mine (04:09 UTC) |
+| `docs/mcp-tools.md` | Confirmed by me, first line mine (04:09 UTC) |
 
 
 ## Founder decisions at close (15 December 2026, 02:16 UTC: "accepting your recs")
@@ -55,7 +57,7 @@ The same path still passes on made-up data in `venture/product/test/mcp/server.t
 - **MCP Inspector:** the command-line run (seven tools listed, `evidence/inspector/`) stands; its web screen stalled on a macOS pop-up nobody answered.
 - **Production:** none in step 21, whose README asks only for the staging Worker (instruction 5). Staging is `https://ledger-desk-staging.mr-junaid-ca.workers.dev` (connector at `/mcp`), version 98729f4f since 04:15 UTC.
 - **`get_spend`: deleted, my pick (04:09 UTC, "1 b").** Claude first recommended deleting it, then held back because it thought staging held step 16's runs; it did not (their only route answered 404 because staging never set LIVE_RUNS). So the whole step 16 spend stack went: `get_spend`, the made-up sample books, the Pi and Managed comparison workers and Anthropic's test double, their contract tests, the Promptfoo provider and asserts, and the `/live` routes. The cases and results in `evals/golden/` and `evals/results/` stay as evidence; the code is at the tag `step-16-done`. Staging deploy 5 (version 98729f4f) retired the three classes. The architecture check now has no exceptions. The old `ledger-desk-dev` Worker of 10 December still has the classes; its next deploy retires them, so it waits for my go-ahead. Anthropic's Managed agent made in step 16 is untouched on Anthropic's side.
-- **`docs/mcp-tools.md`:** drafted by Claude, confirmed by me, with my own first line (04:09 UTC).
+- **`docs/mcp-tools.md`:** confirmed by me, with my own first line (04:09 UTC).
 
 ## Practice questions (answered without AI)
 
@@ -70,7 +72,7 @@ For now I do A and B and C: start from the three questions before writing any to
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -96,9 +98,9 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 The architecture check still passes with one known exception: `src/tools/get-spend.ts` reaches the books without the door, allowed "until step 18" and now overdue.
 
-*Added 25 December 2026 (Claude's log):* three lines in this section were written at 01:35 UTC on 15 December and went out of date the same morning. `get_spend` and its file were deleted at 04:09 UTC ("Founder decisions at close" above), so the exception is gone and `venture/product/src/tools/get-spend.ts` no longer exists. `venture/product/docs/mcp-tools.md` was written and confirmed at 04:09 UTC ([the file](../venture/product/docs/mcp-tools.md)). Whether the two password items in the safety row were closed is not recorded in this step's folder.
+*Added 25 December 2026:* three lines in this section were written at 01:35 UTC on 15 December and went out of date the same morning. `get_spend` and its file were deleted at 04:09 UTC ("Founder decisions at close" above), so the exception is gone and `venture/product/src/tools/get-spend.ts` no longer exists. `venture/product/docs/mcp-tools.md` was written and confirmed at 04:09 UTC ([the file](../venture/product/docs/mcp-tools.md)). Whether the two password items in the safety row were closed is not recorded in this step's folder.
 
-## My answers to Claude's two questions (15 December 2026, 01:45 UTC, typo fixes only)
+## My answers to Claude's two questions (15 December 2026, 01:45 UTC)
 
 1. A customer adds us to ChatGPT by hand and is logged out every 15 minutes: whose problem? "Ours. Our session shall be long, with access and refresh tokens, where refresh renews."
 2. Two lines fit the gap: say which, or say "can't tell"? "Yeah, tell don't know."
@@ -107,7 +109,7 @@ The architecture check still passes with one known exception: `src/tools/get-spe
 
 - Staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, connector at https://ledger-desk-staging.mr-junaid-ca.workers.dev/mcp
 - Production: none yet. The step asks for the staging Worker only ("deploy to your staging Worker and connect it", step 5 of the README); the production Worker is not created.
-- *Added 25 December 2026 (Claude's log):* true for step 21 at its close. The production Worker was created in step 26 ([step 26 NOTES](../step-26-first-users/NOTES.md)); its address is at the top of this file.
+- *Added 25 December 2026:* true for step 21 at its close. The production Worker was created in step 26 ([step 26 NOTES](../step-26-first-users/NOTES.md)); its address is at the top of this file.
 
 ## Decisions
 
@@ -125,7 +127,7 @@ The architecture check still passes with one known exception: `src/tools/get-spe
 
 - 25 December 2026: the self-grade of 15 December is this step's Gilsdorf round, so its heading now says so; the grade is unchanged and is written "out of 10". The `Practice:` and `Missed:` lines repeat the sentence under them. The search for a live receipt read NOTES and evidence text in steps 22 to 43, not every screenshot. The reflection was moved to the end unchanged.
 
-## Reflection (my words, typo fixes only)
+## Reflection (my words)
 
 - **What I learned:** A tool has value only when it is designed for a real task and can work seamlessly in integrated workflows an AI worker executes.
 - **What was hard and how I got past it:** Taking the decision to redesign the tools was difficult, but a few hours spent now have proved it is the correct base. We now judge based on end-to-end tasks and goals.

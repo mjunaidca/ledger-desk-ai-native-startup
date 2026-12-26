@@ -1,4 +1,4 @@
-**Done when** (my pick from three endings Claude offered, 24 December 2026): Done when the plugin installs and both commands work for a made-up firm, an unpaid firm gets no paid work in 10 of 10 tries, and a screenshot shows that Claude's form accepted our submission. I will submit to ChatGPT by 31 January 2027, because OpenAI refuses trial or demo plugins, and today a stranger can only use our made-up client.
+**Done when** (my pick, 24 December 2026): Done when the plugin installs and both commands work for a made-up firm, an unpaid firm gets no paid work in 10 of 10 tries, and a screenshot shows that Claude's form accepted our submission. I will submit to ChatGPT by 31 January 2027, because OpenAI refuses trial or demo plugins, and today a stranger can only use our made-up client.
 
 *I changed this sentence on 24 December. It asked for both directories before. The earlier wordings are in this file's Git history.*
 
@@ -6,21 +6,23 @@
 
 **Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## Before the build (my answers, 24 December 2026)
 
 **Main decision, first pick:** Claude and ChatGPT, as soon as the packages are ready. "this means we make all public pages as well". **Final pick:** the same. "we submit now and that is all". The options and Claude's argument are in the [decision log](../venture/docs/decision-log.md).
 
 **What stays free:** the sample client and a firm's first signed month, as today.
 
-**What could go wrong** (spelling fixed only):
+**What could go wrong**:
 
 | My worry | What the reviews and the walk-through found |
 | --- | --- |
-| "You submit and miss something" | It nearly happened: Codex found that a typed owner's email would have opened real books, two people at the same moment could pass the limit, and the rules tables were out of date (Claude's log) |
-| "Getting live takes time" | It did: two production releases, and a form filled in twice. Submitted on 25 December; the form says a review can take a few weeks (Claude's log) |
-| "We don't know how to rank or show value to customers who land on their own" | Still open. The directory shows health, rank and usage only once the listing is live (Claude's log) |
+| "You submit and miss something" | It nearly happened: Codex found that a typed owner's email would have opened real books, two people at the same moment could pass the limit, and the rules tables were out of date |
+| "Getting live takes time" | It did: two production releases, and a form filled in twice. Submitted on 25 December; the form says a review can take a few weeks |
+| "We don't know how to rank or show value to customers who land on their own" | Still open. The directory shows health, rank and usage only once the listing is live |
 
-## Where it stands (Claude's log, 25 December 2026)
+## Where it stands (25 December 2026)
 
 **Live:** https://ledger-desk-prod.mr-junaid-ca.workers.dev (version `a7ba3d74`, commit `cd3a365`, released 25 December 2026, 02:21 UTC)
 
@@ -37,7 +39,7 @@
 | Listing texts, customer setup | Drafted by Claude; the Claude listing and the setup page are confirmed by me: [Claude](../venture/docs/listing/claude/listing.md), [ChatGPT](../venture/docs/listing/chatgpt/listing.md), [setup](../venture/docs/customer-setup.md). Walked through on staging in part. No screenshots or video yet |
 | Second review | Codex gave 4 out of 10. [What it found](evidence/codex-review/round-1.md) and [what we did](evidence/codex-review/what-we-did.md), with each finding checked again against the files on 25 December |
 | Billing on production | Off. Until it is on, an unpaid firm is refused in tests only, so the 10 of 10 in my "Done when" can't be shown live |
-| Submitted | Yes, to Claude's directory, by the founder, on 25 December 2026 at about 02:40 UTC. It was "In review" that minute ([screenshot](evidence/claude-submission-2026-12-25.png)). He ticked the seven policy boxes himself. The form was first filled in on 24 December and held back, because our live tool descriptions broke one of its rules; [the fix](../venture/docs/listing/claude/rules.md) went live first. My "Done when" counts our submission, not their approval: "we just submit, not wait to be approved" (24 December, spelling fixed only). The plugin itself has not been submitted. ChatGPT is due by 31 January 2027 |
+| Submitted | Yes, to Claude's directory, by the founder, on 25 December 2026 at about 02:40 UTC. It was "In review" that minute ([screenshot](evidence/claude-submission-2026-12-25.png)). He ticked the seven policy boxes himself. The form was first filled in on 24 December and held back, because our live tool descriptions broke one of its rules; [the fix](../venture/docs/listing/claude/rules.md) went live first. My "Done when" counts our submission, not their approval: "we just submit, not wait to be approved" (24 December). The plugin itself has not been submitted. ChatGPT is due by 31 January 2027 |
 | Gilsdorf round 1 against the rubric (graded by Claude, 25 December) | 8.5 out of 10. Evidence 1.5 of 2: the submission is real, but no real firm has tried the plugin. Builds the step 1.5 of 2: the plugin isn't in a directory yet, and it leaves out the shared skill. Tested 1.5 of 2: both testing targets pass, but the unpaid firm was refused in tests, not through the installed plugin. Honest reasoning 1 of 1. Safety 2 of 2: 84 of 84 on production, 27 of 27 guards. Notes 1 of 1. Codex gave 4 out of 10 before its findings were fixed, and has not graded again |
 | How to submit to ChatGPT | [Step by step](../venture/docs/listing/chatgpt/how-to-submit.md) |
 
@@ -51,7 +53,7 @@ Missed, all Domain 4 (4.11): 1 (the answer is A, C), 9 (D), 10 (C) and 11 (A). R
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Ledger Desk Rulebook v1: 20 worked examples
 
-Drafted by Claude on 10 December 2026 from the rulebook's own Part C postings and approved by the committed expert the same day, as reported by the founder; the expert's messages are kept outside Git. Each example applies one rule exactly as the rulebook states it. The rulebook text itself is not changed.
+10 December 2026 from the rulebook's own Part C postings and approved by the committed expert the same day, as reported by the founder; the expert's messages are kept outside Git. Each example applies one rule exactly as the rulebook states it. The rulebook text itself is not changed.
 
 All names, jobs and amounts are made up. The business is "Example Heating & Air (made-up)", a sole proprietor (S01) in Florida on QuickBooks Online Plus. Made-up client settings used below: S16 small items limit $2,500; S11 personal supplier list includes a streaming service; S14 normal card fee 2.9% + $0.30. Bank account 10100 Operating checking; card 21100 Business credit card.
 

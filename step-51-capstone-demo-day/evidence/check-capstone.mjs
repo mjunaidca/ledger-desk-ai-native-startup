@@ -49,7 +49,7 @@ const claims = {
     { says: /beat our worker (\d+) to (\d+) on one set/, from: "step-45-your-moat/evidence/hard-cases/README.md", has: /^\*\*Our worker loses to plain Claude: (\d+) right of \d+, against (\d+)\.\*\*/, read: swap },
     { says: /and got (\d+) to our (\d+) on the next/, from: `${docs}/moat.md`, has: /our worker got (\d+) right with our rules and \d+ without them, and plain Claude got (\d+)/, read: swap },
     { says: /became a case after about (\d+) minutes/, from: "step-46-the-company-runs-on-workers/evidence/production/README.md", has: /About (\d+) minutes after it was sent/ },
-    { says: /^\| \[Launch\]\(launch-gate\.md\), (\d+) December \| (Go on to Scale, with growth not met) \|/, from: launch, has: /^\*\*(Go on to Scale, with growth not met)\.\*\*[\s\S]*?options worded by Claude, (\d+) December/, read: swap },
+    { says: /^\| \[Launch\]\(launch-gate\.md\), (\d+) December \| (Go on to Scale, with growth not met) \|/, from: launch, has: /^\*\*(Go on to Scale, with growth not met)\.\*\*[\s\S]*?Picked by the founder, (\d+) December/, read: swap },
   ],
   [trail]: [
     { says: /cash gaps of about (\$[\d,]+)/, from: `${docs}/problem.md`, has: /a cash gap of about (\$[\d,]+) with a credit card/ },

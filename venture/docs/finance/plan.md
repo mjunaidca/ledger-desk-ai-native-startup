@@ -1,6 +1,6 @@
 # The twelve-month plan
 
-*Step 49, 24 to 26 December 2026. Drafted by Claude. Every sum is printed by `venture/product/scripts/financial-model.sh` ([output](model-output.md)), with each month's cash and the label of every assumption.*
+*Step 49, 24 to 26 December 2026. Every sum is printed by `venture/product/scripts/financial-model.sh` ([output](model-output.md)), with each month's cash and the label of every assumption.*
 
 > **This is a plan on assumptions, not a record.** Ledger Desk has 0 customers. The only thing measured about demand is 0 replies from 132 firms. Every number of firms below is Claude's placeholder, which the founder accepted on 24 December 2026.
 
@@ -171,7 +171,7 @@ Counting everything paid out is the stricter rule: money that customers pay us d
 
 **Claude's argument against it:** the plan is cheap only because two people work unpaid. With everyone paid, the expected year needs $25,444. And the $500 does not reach the first firm's door: the month a firm starts costs about $1,150, so the stop rule fires at the very moment the plan starts to work. Waiting with the lawyer also means the terms are unread on the day a firm says yes, and that firm then waits for a lawyer. If the founder's or the expert's time runs out before firm three, "bootstrapping" was only a slow way to stop. An investor's money would buy that time.
 
-My reason: Money can't buy the first yes. *(Picked by me on 26 December 2026 from options Claude worded.)*
+My reason: Money can't buy the first yes. *(Picked by me on 26 December 2026.)*
 
 ## Not checked yet
 

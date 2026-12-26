@@ -1,6 +1,6 @@
 # Data and deletion
 
-*Drafted by Claude, 24 December 2026, from [`deletion.md`](../../product/docs/deletion.md), [`retention.md`](../../product/docs/retention.md) and the draft [privacy notice](../privacy-notice.md). A lawyer has read none of them.*
+*24 December 2026, from [`deletion.md`](../../product/docs/deletion.md), [`retention.md`](../../product/docs/retention.md) and the draft [privacy notice](../privacy-notice.md). A lawyer has read none of them.*
 
 ## What we keep
 

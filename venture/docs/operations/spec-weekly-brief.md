@@ -4,7 +4,7 @@
 
 1. **Problem.** The founder finds out how the company is doing only by running reports by hand (`weekly-report.sh`, `contribution.sh`) and counting the tracker. A week nobody runs them is a week nobody sees.
 2. **Evidence.** a. Signed engagement: **fail**, there is none. b. Data: pass, our own usage rows. c. Expert's rules: not needed, it changes no books. d. Core: pass. Under the scope rule this would wait. It goes ahead only because step 42 requires it, and it is for the founder, not a firm. The founder logged that exception on 25 December 2026, in the decision log.
-3. **Done when.** It arrives on two Mondays in a row with nobody starting it, and every number matches the reports. *(Picked by the founder from two options worded by Claude, 25 December 2026, after the brief was built.)* Not met yet: it has run once, on a Friday.
+3. **Done when.** It arrives on two Mondays in a row with nobody starting it, and every number matches the reports. *(Picked by the founder, 25 December 2026, after the brief was built.)* Not met yet: it has run once, on a Friday.
 4. **Failure cases.**
    - The schedule fires twice for one Monday: one brief, not two.
    - The message is refused: the next day's run sends the saved words again, not new ones.

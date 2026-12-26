@@ -36,7 +36,7 @@ If each of those 400 transactions were one worker job the size of this one (a gu
 | Agents SDK | $1.87 | 1.7% |
 | Managed Agents | $0.81 (warm) to $4.26 (a new session per job), plus about $0.02 of session runtime (400 × 2.2 s at $0.08 an hour) | 0.7% to 3.9% |
 
-**Step 13's job mix, priced per foundation (Claude, 8 December 2026, 10:12 UTC, after the Codex review; calculated).** The table above multiplies one question by 400. Step 13 prices a different month: 400 lines categorized, 80 matched by the model, 60 receipts, 20 owner questions, 1 month-end pack and 4 weekly notes, plus 25% for retries (`first-price.md`, "Every assumption, labelled": the categorizing tokens are measured in step 6, the rest guessed). That is about 706 model jobs, 1,326,750 input and 160,900 output tokens a month, which at Sonnet 5.5's $2 and $10 is step 13's **$4.26**. The foundation changes only three things: the price of repeated input (caching), cache writes, and session runtime.
+**Step 13's job mix, priced per foundation (8 December 2026, 10:12 UTC, after the Codex review; calculated).** The table above multiplies one question by 400. Step 13 prices a different month: 400 lines categorized, 80 matched by the model, 60 receipts, 20 owner questions, 1 month-end pack and 4 weekly notes, plus 25% for retries (`first-price.md`, "Every assumption, labelled": the categorizing tokens are measured in step 6, the rest guessed). That is about 706 model jobs, 1,326,750 input and 160,900 output tokens a month, which at Sonnet 5.5's $2 and $10 is step 13's **$4.26**. The foundation changes only three things: the price of repeated input (caching), cache writes, and session runtime.
 
 | | Model cost a month (calculated) | Runtime | Share of Books' $110.87 |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Arithmetic: input $2.65 + output $1.61 = $4.26; half warm: $1.33 + $1.33 × 0.05
 
 Hosting: Cloudflare's Workers Paid plan has a $5 a month minimum for the whole account, not per customer, and a Durable Object that is hibernating is not billed for time (https://developers.cloudflare.com/durable-objects/platform/pricing/, page copy dated 7 December 2026 23:07 UTC). On Managed Agents we still host the tool, so the $5 stays.
 
-**Why Pi is cheaper here, and why that is not the foundation's doing (Claude, 08:30 UTC):** both sent a prompt of about the same size (Pi about 1,795 input tokens, the SDK 1,693) and got about 125 output tokens back. The gap is prompt caching. Pi's model library (pi-ai) turns on Anthropic's 5-minute prompt cache by default (`node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.js`, `resolveCacheRetention` defaults to "short"), so repeat input is billed at $0.10 a million instead of $2. The AI SDK's Anthropic provider caches only when the code asks for it (`providerOptions` with `cacheControl`), and ours didn't. With caching turned on, the SDK should cost about what Pi does (not measured). When the cache is cold (the first call, or a gap of more than 5 minutes), Pi pays the cache-write rate ($2.50 a million) and comes close to the SDK.
+**Why Pi is cheaper here, and why that is not the foundation's doing (08:30 UTC):** both sent a prompt of about the same size (Pi about 1,795 input tokens, the SDK 1,693) and got about 125 output tokens back. The gap is prompt caching. Pi's model library (pi-ai) turns on Anthropic's 5-minute prompt cache by default (`node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.js`, `resolveCacheRetention` defaults to "short"), so repeat input is billed at $0.10 a million instead of $2. The AI SDK's Anthropic provider caches only when the code asks for it (`providerOptions` with `cacheControl`), and ours didn't. With caching turned on, the SDK should cost about what Pi does (not measured). When the cache is cold (the first call, or a gap of more than 5 minutes), Pi pays the cache-write rate ($2.50 a million) and comes close to the SDK.
 
 **What this shows:** at Books' price, the foundation moves a customer's month by at most about $3.70. Cost does not decide this. Durability, where the data goes, who runs it and lock-in do. Lesson 32.3 says the same: the model is the biggest bill.
 
@@ -87,15 +87,15 @@ The book's rule: route data by its kind. Made-up data can go to any tested model
 
 - First pick (7 December, 22:44 UTC): c, the OpenAI Agents SDK, "but I am biased".
 - Card (8 December 2026, 08:28 UTC): Pi Durable on Cloudflare.
-- Final pick (my words, 09:26 UTC; spelling fixed only): "Pi"
-- Why (my words, 09:26 UTC; spelling fixed only): "Its github have 100k+ stars far more than agents sdk. Rejected managed agents as we are building not using a manager service. The default design designs here showed that pi had enabled caching"
+- Final pick (my words, 09:26 UTC): "Pi"
+- Why (my words, 09:26 UTC): "Its github have 100k+ stars far more than agents sdk. Rejected managed agents as we are building not using a manager service. The default design designs here showed that pi had enabled caching"
 - On the kill result (my words, 8 December 2026, 04:15 UTC, middle review, when asked whether the SDK failing the kill test rules it out; added to this reason at my request at 10:17 UTC): "Yes we are deciding harness for model so failing one will be downgraded"
-- What would change it (my words, 09:36 UTC, with step 25 changed to step 29 at 09:51 UTC; spelling fixed only): "If by step 38 a Pi tool can't stream a chart into Claude after 3 days of work, I move to alternate options like OpenAI Agents SDK. And if Pi resumes fewer than 7 of 10 killed runs at step 29, I move to OpenAI Agents SDK and build a custom durable storage."
+- What would change it (my words, 09:36 UTC, with step 25 changed to step 29 at 09:51 UTC): "If by step 38 a Pi tool can't stream a chart into Claude after 3 days of work, I move to alternate options like OpenAI Agents SDK. And if Pi resumes fewer than 7 of 10 killed runs at step 29, I move to OpenAI Agents SDK and build a custom durable storage."
 - Earlier lines, replaced by the line above (my words): 09:28 UTC "If by step 35, Pi can't do generative UI streaming after 5 days of work, I move to Agents SDK or Vercel AI SDK"; 09:26 UTC "during use if we find pi lacking any feature we want as we are building custom ai worker like multi mcp servers security, control or multi agent orchestration different design patterns how it works when agent spawn 20 sub agents etc."
 
 ## Claude's argument against my pick
 
-*(Claude, 8 December 2026, 08:29 UTC, after I tapped Pi Durable on the card at 08:28 UTC.)*
+*(8 December 2026, 08:29 UTC, after I tapped Pi Durable on the card at 08:28 UTC.)*
 
 1. **Experimental under a one-person company.** Pi is at 1.8, and its storage migrates one way when it opens. `agents` supports one Pi minor at a time. A bad upgrade can't be rolled back: stored conversations stop working until you roll forward. A solo founder who has customers then owns that risk alone.
 2. **A small open-source team.** Lesson 32.7 gives ten rules for depending on one: pin versions, keep the source, learn the internals, be able to patch or fork. Each of those is your time. If the project stalls, you maintain a harness as well as a company.
@@ -105,7 +105,7 @@ The book's rule: route data by its kind. Made-up data can go to any tested model
 
 ### Facts checked after my pick
 
-*(Claude, 8 December 2026, 09:29 to 09:31 UTC, read in my Chrome.)*
+*(8 December 2026, 09:29 to 09:31 UTC, read in my Chrome.)*
 
 - GitHub stars: [earendil-works/pi](https://github.com/earendil-works/pi) 126.2k; [openai/openai-agents-python](https://github.com/openai/openai-agents-python) 31.1k; [openai/openai-agents-js](https://github.com/openai/openai-agents-js) 4.1k (the SDK we built on). The 45k+ Claude quoted at 08:31 UTC was a May 2026 article, out of date.
 - The pi repository holds the whole toolkit, mostly the Pi coding agent. Its stars measure the coding agent's popularity, not Pi Durable, which is marked experimental.

@@ -8,9 +8,11 @@
 - at least 17 of 20 test questions get the right parts, and I can explain every miss;
 - nobody can make a screen show a client they aren't assigned to, and I've seen that test fail when its guard is removed.
 
-## Where it stands (Claude's log, 24 December 2026)
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
-On staging since 24 December; production did not have it then. *(Added by Claude, 26 December 2026: it is on production since 25 December 2026 at the latest, version `a7ba3d74`, [deploy](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt).)* Six paid or deploy steps were made that day, each with my yes: two staging deploys, two runs of the twenty questions and two recordings, about $1.37 in all.
+## Where it stands (24 December 2026)
+
+On staging since 24 December; production did not have it then. *(Added 26 December 2026: it is on production since 25 December 2026 at the latest, version `a7ba3d74`, [deploy](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt).)* Six paid or deploy steps were made that day, each with my yes: two staging deploys, two runs of the twenty questions and two recordings, about $1.37 in all.
 
 | Part of the step | Now |
 | --- | --- |
@@ -42,7 +44,7 @@ The step asks for no production release of its own. This one also carries step 3
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -69,7 +71,7 @@ Claude's self-grade, one round: 7 out of 10.
 
 ## Closing interview, 24 December 2026
 
-Claude's five questions. The answers are my picks from options worded by Claude. No firm has used Ledger Desk, so each one is a belief.
+Claude's five questions. The answers are my picks. No firm has used Ledger Desk, so each one is a belief.
 
 1. *When does a bookkeeper need this screen, and what do they do today?* "Monday morning: they open each client's books one by one to see who is behind." And: "Near the month-end deadline: they keep a spreadsheet of who is done."
    Claude's pushback: a spreadsheet of who is done is free and already works. We have to beat it, not nothing.

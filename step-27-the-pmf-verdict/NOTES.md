@@ -1,10 +1,10 @@
 # Step 27 notes
 
-**Done when** (my words, spelling fixed): Step 27 is done when pmf-verdict.md compares real and rehearsal numbers, shown apart with the step 25 targets, records my decision of adjust with what would reverse it, and Defence 4 is recorded by 25th dec.
+**Done when** (my words): Step 27 is done when pmf-verdict.md compares real and rehearsal numbers, shown apart with the step 25 targets, records my decision of adjust with what would reverse it, and Defence 4 is recorded by 25th dec.
 
 **Defence 4:** https://youtu.be/tImO8WUiw6s
 
-We worked on this step together: I decided; Claude researched, drafted, checked and argued. Sections marked "my words" are mine; the rest was worked out between us and written down by Claude.
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 > **Interim verdict.** No real firm has used Ledger Desk. The three step 26 cycles are rehearsals with AI-played firms and are not counted anywhere in the verdict.
 
@@ -25,7 +25,7 @@ Missed: 1, 3, 6, 10, 11 (all Domain 6, 6.2).
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |

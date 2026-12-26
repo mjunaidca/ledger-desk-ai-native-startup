@@ -40,7 +40,7 @@ Which claims does our evidence support? The memo keeps the ones below. Strike ou
 | 6 | Proving balances takes an hour or more per client | None yet: the memo calls it a belief |
 | 7 | A firm would pay for a month its reviewer can check | None yet: the memo calls it a bet |
 
-**My first pick, and why:** claims 1, 2 and 3 (26 December 2026, in the project chat, before Claude argued). My reasons, picked from options Claude worded: I can show each of them live, right now; and they are what a firm worries about first: does it work, is it safe, does it catch mistakes.
+**My first pick, and why:** claims 1, 2 and 3 (26 December 2026, in the project chat, before Claude argued). My reasons, picked: I can show each of them live, right now; and they are what a firm worries about first: does it work, is it safe, does it catch mistakes.
 
 **Claude's argument against it** (written by Claude after the pick, 26 December 2026): All three say the product works, and none says anyone wants it, so a partner hears "a working demo" and asks the question that was left out. They are also the three safest claims: each was tested on made-up books by our own tests. The claims that cost something to say are the ones that make the memo believable: 0 customers, the loss to plain Claude on 26 cases (5 right against 20), and money that covers the running bills only. Claude would swap one of the three for one of those.
 
@@ -52,7 +52,7 @@ Which claims does our evidence support? The memo keeps the ones below. Strike ou
 
 **Claude's argument against it** (written by Claude after the pick, 26 December 2026): Part II teaches ambient workers and changing the model, and it holds the full practice exams, so it makes me a better builder and gets me ready for the certificate. It does not put the product in front of one accounting firm, and the memo's biggest gap is that nobody has used it on a real month. I already chose to go back if nothing works by 30 January, and Part II would use up that window. If I pick it, I should name the hours a week it gets and the hours the first real firm gets.
 
-**My final pick** (26 December 2026, my words, spelling fixed only): "We will put full time to complete Part II and then go for finding customers, as industry is moving fast with Dots and Duet AI. This looks sensible."
+**My final pick** (26 December 2026, my words): "We will put full time to complete Part II and then go for finding customers, as industry is moving fast with Dots and Duet AI. This looks sensible."
 
 **First action and date:** start Part II's first step by 28 December 2026. Asking firms starts again by 22 January 2027.
 

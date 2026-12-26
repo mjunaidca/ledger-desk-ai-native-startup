@@ -1,6 +1,6 @@
 # Integration audit: what customers have built on us
 
-*Step 45, 24 December 2026. Drafted by Claude from this repo's records, not yet confirmed by the founder.*
+*Step 45, 24 December 2026. Drafted by Claude from this repo's records, confirmed by the founder, 26 December 2026.*
 
 > **Nobody has built anything on Ledger Desk, because there are 0 customers.** No real firm has started a month ([PMF verdict](pmf-verdict.md)). So nobody depends on us, and switching away costs nobody anything.
 

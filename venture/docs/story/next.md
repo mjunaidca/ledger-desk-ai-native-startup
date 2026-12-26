@@ -60,11 +60,11 @@ No investor is listed. The [current plan](../finance/raising.md) (draft) raises 
 
 ## The decision
 
-**My first pick, and why** (26 December 2026, my words, spelling fixed only): "I will move to Part II right after this." Part II is the academy's next part, "Build Serverless Ambient AI Workers".
+**My first pick, and why** (26 December 2026, my words): "I will move to Part II right after this." Part II is the academy's next part, "Build Serverless Ambient AI Workers".
 
 **Claude's argument against it** (written by Claude after the pick): Part II teaches ambient workers and changing the model, and it holds the full practice exams. It does not put the product in front of one accounting firm, and the memo's biggest gap is that nobody has used it on a real month. The founder chose to go back if nothing works by 30 January, and Part II would use up that window.
 
-**My final pick** (26 December 2026, my words, spelling fixed only): "We will put full time to complete Part II and then go for finding customers, as industry is moving fast with Dots and Duet AI. This looks sensible."
+**My final pick** (26 December 2026, my words): "We will put full time to complete Part II and then go for finding customers, as industry is moving fast with Dots and Duet AI. This looks sensible."
 
 **First action and date:** start Part II's first step by 28 December 2026. Asking firms starts again by 22 January 2027.
 

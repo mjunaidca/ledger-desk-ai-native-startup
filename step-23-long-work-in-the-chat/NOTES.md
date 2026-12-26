@@ -6,12 +6,14 @@
 
 **Where the product runs:** staging https://ledger-desk-staging.mr-junaid-ca.workers.dev. Production came later, in step 26: https://ledger-desk-prod.mr-junaid-ca.workers.dev.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## What could go wrong (mine, before building)
 
 1. We spend too much time thinking it's a security breach rather than a headless app design.
 2. MCP App becomes confusing to use and complex.
 
-*(My words from the thread, before the build on 16 December 2026, placed by Claude with typo fixes only; I chose these two at 07:49 UTC.)*
+*(My words from the thread, before the build on 16 December 2026; I chose these two at 07:49 UTC.)*
 
 ## My two risks against what was found (Claude's comparison)
 
@@ -28,7 +30,7 @@ Practice: 10 of 10
 
 *(The line above repeats the paragraph before it in the layout the academy's checker reads; no new fact. Claude's log, 25 December 2026.)*
 
-## Where it stands (Claude's log, 16 December 2026, 03:00 UTC)
+## Where it stands (16 December 2026, 03:00 UTC)
 
 | Part of my Done when frame | Now |
 | --- | --- |
@@ -55,7 +57,7 @@ What would show each:
 | Claude's connector service (`Anthropic/ClaudeAI 1.0.0`) | No | No | No | `get_job_status`, the code, `what_needs_me` |
 | ChatGPT (`openai-mcp 1.0.0`) | No | No | Lists them, never subscribed | `get_job_status`, the code (ChatGPT showed it in its own "Allow ChatGPT to use Ledger Desk?" prompt), `what_needs_me` |
 
-## What was done (Claude's log)
+## What was done
 
 - Long work as an MCP Task: the month's Workflow run ID is the task handle; `tasks/get`, `tasks/update`, `tasks/cancel`, and `get_job_status` for apps without Tasks. A handle is read only inside the caller's own firm.
 - Events: `events/list`, `events/poll` and webhook `events/subscribe`/`unsubscribe` (Standard Webhooks signing, a challenge the endpoint must echo, https public names only, the person and role re-checked at every delivery). The Workflow nudges the queue when a month comes to wait; delivery runs from the queue, so no tool call waits on a post.
@@ -66,11 +68,11 @@ What would show each:
 - Every new guard broken on purpose and its test seen failing, then restored: 22 breaks this step.
 - Staging: five deploys, the last `7cec2fec` (`evidence/staging-deploy/`). Spend: four months started on the made-up client, each under staging's $1 budget, within my "spend 5 usd no issue".
 
-## Deviation: where webhook subscriptions live (Claude's log)
+## Deviation: where webhook subscriptions live
 
 The step's design keeps no subscription store of its own. Ledger Desk keeps each webhook subscription in the firm's existing coordinator object (`firm:<firmId>`) under a `hook:` key, as step 22 did for review marks. A new Durable Object class needs a remote migration, and those wait for my approval. The coordinator refuses any call naming another firm, and `test/long-work/webhook-delivery.test.ts` runs against the real object.
 
-## Deviation: the approve step's confirmation (Claude's log)
+## Deviation: the approve step's confirmation
 
 My Done when frame says both tools ask a confirmation. With pick C, approving is never confirmed in the chat: the chat only links to the passkey page, which asks with the reviewer's passkey and re-checks role and assignment on every request. So the second "confirmation" is the passkey page, not a chat form. The tests for it are step 20's (`test/approval/`) and this step's door test (`test/long-work/authority.test.ts`).
 
@@ -87,7 +89,7 @@ My Done when frame says both tools ask a confirmation. With pick C, approving is
 | A finished task's result was only the status sentence | Medium | Fixed: it says where the workpapers are, with the state (test failed on the old code) |
 | `claude.png` and `chatgpt.png` missing | Low | Fixed: each shows the question and the started month |
 
-**Later (Claude's log, 25 December 2026, from `venture/docs/security-review.md` on main at `f09aebf`):** the rows marked "Not fixed" above were true on 16 December at this step's tag. Step 24 then changed each one; its rows say "Fixed in code 16 Dec 2026, on staging since 15:35 UTC":
+**Later (25 December 2026, from `venture/docs/security-review.md` on main at `f09aebf`):** the rows marked "Not fixed" above were true on 16 December at this step's tag. Step 24 then changed each one; its rows say "Fixed in code 16 Dec 2026, on staging since 15:35 UTC":
 
 - *The model gets the code and can confirm its own request* (F-13): the code is gone. An app with no form gets the address of our own page (`/start`), where the signed-in person presses Start (`venture/product/test/long-work/start-confirm.test.ts`). Left over: an app that says it shows a form and answers it without asking is trusted.
 - *The webhook address check* (F-12): `global_fetch_strictly_public` is on and more names are refused (`venture/product/src/net/public-host.ts`). Left over: a public name that points at a private address cannot be seen by a Worker; the endpoint must still echo our challenge.
@@ -96,7 +98,7 @@ My Done when frame says both tools ask a confirmation. With pick C, approving is
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -131,6 +133,6 @@ Gilsdorf round 1: 9.5 out of 10 (the same grade as the table's total, in the lay
 
 ## Reflection
 
-- What I learned: I have learned how to manage long running work and update clients and take approvals. *(My words of 16 December 2026, 07:47 UTC, placed by Claude with typo fixes only.)*
-- What was hard and how I got past it: The hard part was Claude web refused our task shape; I got past it by making it match the 2026 schema. *(My words of 16 December 2026, 07:51 UTC, placed by Claude with typo fixes only.)*
+- What I learned: I have learned how to manage long running work and update clients and take approvals. *(My words of 16 December 2026, 07:47 UTC.)*
+- What was hard and how I got past it: The hard part was Claude web refused our task shape; I got past it by making it match the 2026 schema. *(My words of 16 December 2026, 07:51 UTC.)*
 - What I will learn next: I will try event-based webhooks in 2 AI apps by 25 December 2026. *(My words of 16 December 2026, 07:51 UTC, placed by Claude with the date written out.)*

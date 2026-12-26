@@ -1,6 +1,6 @@
 Done when: Step 42 is done when I can ignore the company from Friday to Monday and still know on Monday how it is doing, from a brief nobody started; and when the routine work runs by written rules, and only real decisions reach me.
 
-*(Picked by me from options worded by Claude, 24 December 2026: two of three, joined with "and when".)*
+*(Picked by me, 24 December 2026: two of three, joined with "and when".)*
 
 **Defence 6:** https://youtu.be/wzH0tuuKaE4
 
@@ -8,16 +8,18 @@ Done when: Step 42 is done when I can ignore the company from Friday to Monday a
 
 **Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## Where this step stands
 
-*Written by Claude, 24 December 2026.*
+*24 December 2026.*
 
 | Part | State |
 | --- | --- |
 | Two-week log | Rebuilt from dated records for 10 to 23 December 2026, not kept live ([rebuilt log](time-log-rebuilt.md)); I added what it misses |
-| Cadence, spec template, bug triage | Drafted by Claude, approved by the founder on 24 December 2026; sprints are one week |
+| Cadence, spec template, bug triage | approved by the founder on 24 December 2026; sprints are one week |
 | Weekly metrics brief | On staging since 24 December 2026, sending to my Telegram ([release](evidence/staging/release.txt)). Not on production. Its first scheduled run sent it on 25 December 2026, with nobody starting it: Telegram accepted it at 8:01 AM in Karachi. I haven't checked my phone for it ([record](evidence/staging/first-scheduled-run.txt)) |
-| Founder audit | Drafted by Claude, approved by me on 24 December 2026 |
+| Founder audit | approved by me on 24 December 2026 |
 | Launch gate | Evidence gathered by Claude. My decision: **go on to Scale, with growth not met** |
 | Defence 6 | Linked at the top on 25 December 2026, the day after the gate was decided ([its questions](defence-6-cues.md)) |
 
@@ -27,7 +29,7 @@ The README asks for a rough log kept for two weeks. I did not keep one. The audi
 
 ## What I thought could go wrong with the brief
 
-*Picked by me from options worded by Claude, 24 December 2026, after the brief was built, not before.* What the tests and Codex's two reviews found is beside each.
+*Picked by me, 24 December 2026, after the brief was built, not before.* What the tests and Codex's two reviews found is beside each.
 
 | My pick | What was found |
 | --- | --- |
@@ -45,7 +47,7 @@ Missed: none
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -107,11 +109,11 @@ Gilsdorf round 1: 7.5/10. Codex: 6.5/10.
 
 ## What I would do differently
 
-*(Picked by me from options worded by Claude, 25 December 2026.)* I would start the time log on the first day, not rebuild it later.
+*(Picked by me, 25 December 2026.)* I would start the time log on the first day, not rebuild it later.
 
 ## Reflection
 
-*(Picked by me from options worded by Claude, 24 and 25 December 2026.)*
+*(Picked by me, 24 and 25 December 2026.)*
 
 - **What I learned:** A simulated log would have made the audit worthless, because it would only show what we made up.
 - **What was hard, and how I got past it:** The two weeks of waiting. I rebuilt the log from real records instead.

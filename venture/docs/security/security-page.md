@@ -1,6 +1,6 @@
 # How Ledger Desk protects a firm's data
 
-*Drafted by Claude, confirmed by the founder on 23 December 2026; the lines about what is live were updated by Claude after step 34's release and confirmed by the founder the same day. What it says about learning (step 43) was added by Claude on 24 December 2026; the lines about the first daily run were corrected by Claude on 25 December 2026. Not published. Ledger Desk has no certification and no outside security test. No firm is a customer yet; every test used made-up companies. "Built, not live" means it passes its tests and runs on our own test service, with made-up firms, and is not in the service customers use yet.*
+*Drafted by Claude, confirmed by the founder on 23 December 2026; the lines about what is live were updated by Claude after step 34's release and confirmed by the founder the same day. What it says about learning (step 43) was added 24 December 2026; the lines about the first daily run were corrected by Claude on 25 December 2026. Not published. Ledger Desk has no certification and no outside security test. No firm is a customer yet; every test used made-up companies. "Built, not live" means it passes its tests and runs on our own test service, with made-up firms, and is not in the service customers use yet.*
 
 ## A wall between firms
 

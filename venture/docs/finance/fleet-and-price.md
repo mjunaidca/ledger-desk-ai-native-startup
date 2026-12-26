@@ -1,6 +1,6 @@
 # Fleet, price, and build or rent
 
-*Step 49, 24 December 2026. Drafted by Claude. Every sum is printed by `venture/product/scripts/financial-model.sh` ([output](model-output.md), with the list of every assumption and its label). The costs are those of selling to US practices.*
+*Step 49, 24 December 2026. Every sum is printed by `venture/product/scripts/financial-model.sh` ([output](model-output.md), with the list of every assumption and its label). The costs are those of selling to US practices.*
 
 > **Ledger Desk has 0 customers.** 132 firms were written to and 0 replied ([funnel.md](../funnel.md)). Nothing here is measured on a paying client. The prices are the founder's. The costs are step 13's estimates.
 
@@ -112,7 +112,7 @@ Nobody has timed those hours, and the $2.10 is the widest gap in that one compar
 
 **Claude's argument against it:** renting hands the night-time failures to Anthropic, and the founder's hours are the scarcest thing we have. The five hours is also a number nobody has measured, so without a time log this test never fires.
 
-My reason: The gap is about $2 a file, so my hours decide. *(Picked by me on 26 December 2026 from options Claude worded.)*
+My reason: The gap is about $2 a file, so my hours decide. *(Picked by me on 26 December 2026.)*
 
 ## Not checked yet
 

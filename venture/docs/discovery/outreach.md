@@ -123,7 +123,7 @@ Email needs a postal address in its footer and calls need a US number, and I hav
 >
 > [my first name]
 
-Rules for forms (drafted by Claude):
+Rules for forms :
 
 - **I fill in and submit every form myself.** Claude finds the contact page; it never fills in, submits or passes a "not a robot" check.
 - **My own name and my own email** go in the form's fields, typed by me. A phone number only if the form demands one and I'm willing to give mine. No marketing box is ticked.
@@ -256,7 +256,7 @@ The reply itself stays in my mailbox. An anonymized note of it goes in the repo,
 
 *What this settles (Claude's pick as my developer, which I went through in chat on 10 December 2026 of steps 9, 10, 11 and 13; mine to change):* until now `target-profile.md` gave the three-question rule in the decision log's words of 6 December 2026, "answering all 3 questions with a real past event", while this file had also accepted a plain "that hasn't happened" since the questions were cut to one part each on 7 December (the note under "The 3 questions"). The two files now say the second. The option not taken was to require an event for all three. That would refuse an answer the questions themselves invite (owners' question 2 says "If that hasn't happened this year, just say so", and question 3 can be answered with a no), and it would count only the people who have the problem. The 6 December words stay in the decision log, and in "My decisions this file follows" above, as history.
 
-### The written consent message (drafted by Claude on 10 December 2026 at 10:33 UTC, as my developer; a draft that has been sent to nobody, and mine to rewrite in my own words before it is used)
+### The written consent message (10 December 2026 at 10:33 UTC, as my developer; a draft that has been sent to nobody, and mine to rewrite in my own words before it is used)
 
 Why it exists: `consent.md`, "In writing". It opens my first reply to anyone who answers in writing, before anything they wrote is written down. It is the call script put in writing, with the recording question left out because nothing is recorded. A reply that says no or stop gets no message at all.
 
@@ -371,20 +371,20 @@ Taken from how Anthropic's own sales development team describes its work (my pla
 6. **The cash-tip video's bias is named:** it argues the case against our own problem statement.
 7. **Open decisions listed** (address, US number, volumes, video hosting).
 
-## What changed after the rehearsal (Claude, 7 December 2026, 04:36 UTC; my card at 04:34 UTC)
+## What changed after the rehearsal (7 December 2026, 04:36 UTC; my card at 04:34 UTC)
 
 1. **Owners' question 3** asked "when did you first see it coming", which assumes the owner saw it coming. It now says "when did you first find out", the same words as the interview guide.
 2. **The phone script** points to my own call opening for the moment the owner is on the line.
 3. **A contact-form version of the plain message was added** (my card at 04:37 UTC): no postal address, and a first line saying it isn't a service request.
 4. **The written questions held two parts each.** Claude first wrote here that a written message can't ask a follow-up; that was wrong, because a reply opens a thread (found by the Codex review). On 7 December (my card, 05:25 UTC) each was cut to one part.
 
-## What changed after the Codex review (Claude, 7 December 2026, 05:22 UTC)
+## What changed after the Codex review (7 December 2026, 05:22 UTC)
 
 1. **Every message now says where answers go:** "in notes that are part of a public course project". Before, the line said only that names are left out, and the LinkedIn and community messages had no line at all. *(10 December 2026: "every message" meant every draft in this file on 7 December. The sentence about the course reviewer and the AI assistant was added to these drafts on 10 December; as far as these files show, the messages sent in between did not carry it.)*
 2. **The community post** now lets an owner say it hasn't happened.
 3. **How the groups in this file differ from the decision log's words.** The log's row says 20 firms get a personal video "for the first 200 messages". This file spreads the 20 as 5 per profile, so within the 200 HVAC messages 5 firms get a personal video and 5 the cash-tip video. The log says a group "wins" at double the plain rate after 20 messages each; this file adds that the next 20 must repeat it. Both differences are Claude's reading and stay open until I say which I meant.
 
-## What changed on 7 December 2026 after version 4 (written by Claude at 17:08 UTC from my decisions that day; each is a row in the decision log's step 12 table)
+## What changed on 7 December 2026 after version 4 (at 17:08 UTC from my decisions that day; each is a row in the decision log's step 12 table)
 
 1. **Who sends.** Claude may submit contact forms in my Chrome (my words, 11:57 UTC) and sends approved emails when I say "send". Calls stay mine. This departs from the academy's rule that the AI co-founder never contacts a real person; my paragraph on that deviation goes in the step's `NOTES.md` and is not written yet.
 2. **One message for everyone.** Message version 6: a first line with one detail from the firm's own site, a free one-page estimate guide made for that firm, one question about the last late payment, and a way to say no. Every message carries the guide link, so the plain and guide groups above are no longer compared.
@@ -396,7 +396,7 @@ Taken from how Anthropic's own sales development team describes its work (my pla
 8. **Out of date above and still mine to settle:** the follow-up text ("Even one line on question 2 would help") no longer fits a message with one question; the `video` and `tip_video` groups still wait for recordings; firms that publish no email have no working route until I have a phone number or send their forms myself. *Pointer (10 December 2026):* the follow-up text was settled in step 12: see "Follow-ups" in `venture/toolkit/outreach-pipeline/message.md` (follow-up 1 was redrafted on 8 December 2026). The video groups and the firms with no email are still open.
 9. **By 18:00 UTC, 39 first messages were out** (38 emails and 1 form). The last 20 went on my card answer "Send all 20 now" (17:34 UTC). One bounced and was sent again to the firm's other published address. How each part is done, my sheet's layout, the scripts and Claude's lessons are in `venture/toolkit/outreach-pipeline/` (written by Claude, added here at 18:13 UTC).
 
-## What changed on 10 December 2026 after Codex's fourth review of step 11 (Claude, 10:33 UTC, as my developer)
+## What changed on 10 December 2026 after Codex's fourth review of step 11 (10:33 UTC, as my developer)
 
 1. **One rule for a written reply, in the same words here and in `target-profile.md`** ("When a reply arrives", "The rule in force for a written reply"). The profile still asked for an event on all three questions; both files now also accept a plain "it hasn't happened".
 2. **The payroll follow-up goes only to someone who described a late payment.** The bullet written at 09:44 UTC would have sent it to someone who had just said it never happened.

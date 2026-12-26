@@ -4,6 +4,8 @@
 
 **Status (9 December 2026):** tagged `step-05-done` (commit 5d16a64, 4 December 2026). 8 of 8 wall tests pass, and the 3 owner-role tests failed first with FORCE off ([evidence/wall-tests-mac.md](evidence/wall-tests-mac.md)); the final run before deletion is in [evidence/final-test-run.txt](evidence/final-test-run.txt). Every cloud resource is deleted ([CLEANUP.md](CLEANUP.md)); spend was $0. Practice questions: 10 of 10, answered after the tag. No defence is due in this step. Open: three gaps that can't be shown on a deleted database (worker-role tests never seen failing, `WITH CHECK` and `INSERT` untested, the NULL "no company" case); each is carried to step 20 as a test to write first, in `venture/docs/learn-next-tracker.md`.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## Alert first
 
 Rule for this step: we turn on a billing notification in the Cloudflare dashboard and note the Neon plan's limits, both here, and nothing deploys until both are set.
@@ -38,7 +40,7 @@ Facts for each; I confirmed them as written on a card.
 - `WITH CHECK` and the worker's `INSERT` grant are not tested: nothing writes through the Worker yet.
 - The "no company set" test runs on a connection that set a company in an earlier transaction, so the setting reads as an empty string, not NULL. Both give zero rows; a fresh connection would test the NULL case.
 
-### What later steps show for these gaps (added by Claude on 25 December 2026, from files in this fork)
+### What later steps show for these gaps (added 25 December 2026, from files in this fork)
 
 The three gaps stay true for step 5's own toolkit, whose database is deleted. The product has its own tests for the same walls, in step 30's suite ([`every-table.node.ts`](../venture/product/test/cross-tenant/every-table.node.ts)), which asks the database for every table and every role, the Worker's own login included:
 
@@ -53,7 +55,7 @@ The table of these gaps in [`venture/docs/learn-next-tracker.md`](../venture/doc
 - Neon: Free plan, $0; about 5 minutes of compute used before the project was deleted.
 - Claude: my Max plan; no API key was used in this step.
 
-## Ported to the Cloudflare CLI (`cf`), 10 December 2026 (facts listed by Claude at about 15:45 UTC; not confirmed by me yet)
+## Ported to the Cloudflare CLI (`cf`), 10 December 2026 (about 15:45 UTC; confirmed by me, 26 December 2026)
 
 Cloudflare made `cf` 1.0 its recommended CLI on 8 December 2026, and the academy switched step 5 to it on 10 December. This happened after the tag, so the tagged `step-05-done` snapshot stays on Wrangler, which the academy grades the same.
 
@@ -76,7 +78,7 @@ Cloudflare made `cf` 1.0 its recommended CLI on 8 December 2026, and the academy
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -114,7 +116,7 @@ Missed: none
 - The status paragraph was moved below "Done when" unchanged, and the `Practice: 10 of 10` line repeats the score already written under it. Both are layout only.
 - Step 30's suite is read from its code and its evidence files as they are on 25 December 2026; Claude did not run it for this note.
 - Breaking the policy's firm check is taken as the same kind of proof gap 1 asked for (a wall test that fails when the wall is gone), though the tracker's wording was "row-level security disabled on one table".
-- Two older labels are left as they are, because only I can change them: "to be confirmed by me" under "Alert first", and "not confirmed by me yet" on the `cf` port section.
+- The `cf` port section and the line under "Alert first" were confirmed by me on 26 December 2026.
 
 ## Reflection
 - **What I learned:** with FORCE off, Postgres skips policies and the owner sees every shop's rows.

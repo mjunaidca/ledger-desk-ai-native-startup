@@ -8,16 +8,18 @@ Done when: Both workers run a 5 days simulations
 
 **Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## Where this step stands
 
-*Written by Claude, 24 December 2026.*
+*24 December 2026.*
 
 | Part | State |
 | --- | --- |
 | Bottleneck map | Drafted by Claude ([map](../venture/docs/operations/bottleneck-map.md)). On 25 December 2026 the founder agreed that severity 1 comes first; the order below it is Claude's. Confirmed by the founder on a card, 26 December 2026, with the week's page and these notes |
 | Main decision: which two operations | The founder's, 25 December 2026. First pick all five; Claude argued for two; final pick support messages and late months |
 | The two workers | Built, tested from recorded answers. Claude Haiku 5.5 passed the paid test of sorting support messages on 25 December 2026 ([result](evidence/test-runs.md)). Tried on staging on 26 December 2026 with made-up messages: passed, the daily line included ([record](evidence/staging/README.md)). **On in production since 26 December 2026, 05:52 UTC**, by the founder's decision of the same day, and tried there with two made-up messages ([record](evidence/production/README.md)). Claude did that check, not the founder. The message's arrival on the founder's phone was not seen, and the first daily line comes on 27 December |
-| Their role contracts | Worded by Claude from the founder's picks, in [internal-workers.md](../venture/product/docs/internal-workers.md). The founder read them and confirmed both on 25 December 2026: "contracts ok". One line was added to Worker 2 afterwards, and the founder confirmed it on a card the same day: an entry with an unknown outcome says URGENT |
+| Their role contracts | Worded from the founder's picks, in [internal-workers.md](../venture/product/docs/internal-workers.md). The founder read them and confirmed both on 25 December 2026: "contracts ok". One line was added to Worker 2 afterwards, and the founder confirmed it on a card the same day: an entry with an unknown outcome says URGENT |
 | Second person | An AI, by the founder's choice, against Claude's argument. It reminds and pauses, and can't approve. **There is no second human** |
 | Five-day simulation | Run with made-up messages, recorded answers and a sped-up clock ([log](evidence/five-day-simulation.md)). It is not the week away |
 | Week away | Booked for 11 to 15 January 2027, with the founder's rules for it on [its page](../venture/docs/operations/week-away.md). Nothing of it has happened |
@@ -25,7 +27,7 @@ Done when: Both workers run a 5 days simulations
 
 ## Three things that could go wrong
 
-*The founder picked four, from options worded by Claude, 25 December 2026. The right column is Claude's.*
+*The founder picked four, 25 December 2026. The right column is Claude's.*
 
 | Worry | What is there against it | What is left |
 | --- | --- | --- |
@@ -36,7 +38,7 @@ Done when: Both workers run a 5 days simulations
 
 ## What was built
 
-*Written by Claude, 24 and 25 December 2026.*
+*24 and 25 December 2026.*
 
 - Our company is a firm on our own platform. Its workers exist in that firm only.
 - A role contract in code: what a worker does alone, what needs a yes, what it hands over, to which role, in how many minutes, and who is next.
@@ -57,7 +59,7 @@ Done when: Both workers run a 5 days simulations
 
 ## What Codex found
 
-*Written by Claude, 25 December 2026. Codex read the version before these fixes and gave it 4 of 10. Every finding was real. For each, a test was written first and failed on that version ([evidence](evidence/codex-fixes.md)).*
+*25 December 2026. Codex read the version before these fixes and gave it 4 of 10. Every finding was real. For each, a test was written first and failed on that version ([evidence](evidence/codex-fixes.md)).*
 
 | Finding | Now |
 | --- | --- |
@@ -97,7 +99,7 @@ Done when: Both workers run a 5 days simulations
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded. US dollars.)*
+*(25 December 2026, only from figures already recorded. US dollars.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -118,7 +120,7 @@ Practice: 9 of 10 (25 December 2026; my answers, marked by Claude from the key).
 
 ## Gilsdorf grades
 
-*(Written by Claude, 26 December 2026, after the workers were tried on production.)* **Claude: 7.5 of 10**, up from 7.25 before the switch-on. **Codex: 6.5 of 10**, on the version before the last two repairs and before the switch-on, or 7.5 with the founder's own notes and the week booked. It has not graded this state. This is close to the pass mark of 7, and a strict grader could go below it.
+*(26 December 2026, after the workers were tried on production.)* **Claude: 7.5 of 10**, up from 7.25 before the switch-on. **Codex: 6.5 of 10**, on the version before the last two repairs and before the switch-on, or 7.5 with the founder's own notes and the week booked. It has not graded this state. This is close to the pass mark of 7, and a strict grader could go below it.
 
 | Rubric | Claude | Why |
 | --- | --- | --- |
@@ -135,7 +137,7 @@ Practice: 9 of 10 (25 December 2026; my answers, marked by Claude from the key).
 
 Try one worker on staging on the first day, before building the second.
 
-*(Picked by the founder from options worded by Claude, 25 December 2026.)*
+*(Picked by the founder, 25 December 2026.)*
 
 ## Assumed by Claude
 
@@ -148,7 +150,7 @@ Try one worker on staging on the first day, before building the second.
 
 ## Reflection
 
-*(The founder picked these three from options worded by Claude, 25 December 2026.)*
+*(The founder picked these three, 25 December 2026.)*
 
 - What I learned: One wrong setting can open an inside page to a customer, even when every test passes.
 - What was hard, and how I got past it: I have no second person, so I chose an AI that reminds and pauses but can't approve.

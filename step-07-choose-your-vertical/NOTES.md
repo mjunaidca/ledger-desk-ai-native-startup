@@ -2,17 +2,19 @@
 
 **Done when** I decide the beachhead, the narrowest group to reach, and when; `venture/docs/vertical-decision.md` has the draft of the body of work in one sentence and the eight tests applied to it; and `venture/AGENTS.md` has the company instructions.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## What I did
 
 In step 7 I decided to sell the work, starting with HVAC in Florida and Arizona.
 
-Later change (note by Claude, 25 December 2026): the choice above was the step 7 draft of 4 December 2026. The Idea gate of 11 December 2026 replaced it: the buyer is now the accounting firm, the first country is Pakistan, and the kill rule of 19 December was replaced by the gate's reversal condition. The table that shows both, side by side, is at the top of [`venture/docs/vertical-decision.md`](../venture/docs/vertical-decision.md) ("Final decision").
+Later change (note, 25 December 2026): the choice above was the step 7 draft of 4 December 2026. The Idea gate of 11 December 2026 replaced it: the buyer is now the accounting firm, the first country is Pakistan, and the kill rule of 19 December was replaced by the gate's reversal condition. The table that shows both, side by side, is at the top of [`venture/docs/vertical-decision.md`](../venture/docs/vertical-decision.md) ("Final decision").
 
 ## Deviation
 
 I rewrote `venture/AGENTS.md` instead of `venture/CLAUDE.md` because `AGENTS.md` is read by all, including Claude.
 
-## Where the work and evidence are (listed by Claude)
+## Where the work and evidence are
 
 - `venture/docs/vertical-decision.md`: the six sections, the eight tests with sources 1 to 7, the open questions for steps 8 to 17 (including the step 12 interview questions), and the unverified statements with the step that checks each.
 - `venture/evidence/research/yc-map-2026-12-04.md`: Claude's desk research on YC and other bookkeeping startups, used for the case against (section 5). Not customer evidence.
@@ -23,7 +25,7 @@ I rewrote `venture/AGENTS.md` instead of `venture/CLAUDE.md` because `AGENTS.md`
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |

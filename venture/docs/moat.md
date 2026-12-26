@@ -65,7 +65,7 @@ Their words, typing kept. They came after the choice in [the main decision](../.
 
 **We have no moat today.** The founder asked Claude to choose from three options, and Claude kept the order the founder had picked, hard cases first and then the reviewers' corrections, with one change: only real cases count.
 
-The founder's reason (drafted by Claude, confirmed by the founder):
+The founder's reason (confirmed by the founder):
 
 > I keep hard cases first because one wrong entry is what would lose me a firm's trust, and only real cases can show whether we catch it. The made-up cases showed no difference, so they don't count any more.
 

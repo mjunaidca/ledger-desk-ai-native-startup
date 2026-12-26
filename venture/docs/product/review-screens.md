@@ -1,6 +1,6 @@
 # The review screens
 
-*Drafted by Claude, 24 December 2026.*
+*24 December 2026.*
 
 Only a reviewer the owner has confirmed can approve or sign, and only on Ledger Desk's own page. Typing "approve" in Claude or ChatGPT does nothing.
 

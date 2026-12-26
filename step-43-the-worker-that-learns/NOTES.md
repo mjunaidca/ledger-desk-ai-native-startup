@@ -4,7 +4,9 @@
 
 **Done when:** On this Mac, two made-up firms each run one dream and one gate, and neither firm's lesson reaches the other. *(Option a of three worded by Claude; I picked it on 24 December 2026.)*
 
-My first draft, spelling fixed only: "When we have first part of self improvement platform live."
+My first draft: "When we have first part of self improvement platform live."
+
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## Where it stands, 25 December 2026
 
@@ -46,7 +48,7 @@ Practice: 7 of 10 (24 December 2026; my answers, marked by Claude from the key).
 
 Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely). I answered 3 with B (the key is C), 4 with C and D (the key is B and D) and 10 with A (the key is B). To re-read: [Key concepts](README.md#key-concepts).
 
-## What was built *(written by Claude from the code)*
+## What was built *(From the code)*
 
 | Part | What it does | Where |
 | --- | --- | --- |
@@ -72,7 +74,7 @@ Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications 
 
 ## The dream and the gate on two made-up firms
 
-*(Written by Claude from the result files in `evidence/`.)*
+*(From the result files in `evidence/`.)*
 
 **The order, plainly.** The step wants `learning-rules.md` in Git before the first dream. That did not happen: a model trial and two early runs came first, while the rules were only staged. I then committed the rules (`d8f1e9f`, text unchanged) and a fresh run followed. The fresh run does not undo the first order. The true order is in `evidence/README.md`.
 
@@ -109,7 +111,7 @@ One more florist proposal was refused by our code before the gate. The dream lef
 
 **Model trial** (each case three times): both models found all 21 lessons that were there, left all 15 traps alone and stopped all 12 bad lessons. As judge, Sonnet passed 8 of 9 sound lessons and Haiku 6 of 9. Cost: $0.0832 for Sonnet, $0.0055 for Haiku. I chose Haiku to propose and Sonnet to judge, Claude's suggestion.
 
-## The review and the checks *(written by Claude)*
+## The review and the checks
 
 - **Review.** Codex could not run in the cloud, so a second Claude that had not seen the build read the code first. It found no way for one firm or client to reach another's lessons, and 14 other points. It graded the code before the fixes: correctness 5, safety 7, clarity 7.
 - **The worst one.** Hidden names are kept as marks such as `[PRIVATE_PERSON]`, and the code read a mark as ordinary words. Payments to three different people could have become one lesson. Fixed in the code and in the database.
@@ -152,7 +154,7 @@ Also not built: a recurring way of working drafted as a document for the expert 
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -191,7 +193,7 @@ Codex gave 5 of 10 on the code before its fixes. It has not graded it since.
 
 ## Closing interview, 25 December 2026
 
-*Drafted by Claude, confirmed by me ("yes, reviewed all").* No real firm has used this, so each answer is a belief.
+*Confirmed by me ("yes, reviewed all").* No real firm has used this, so each answer is a belief.
 
 1. *The problem?* The worker prepares month 12 as if it were month 1. A reviewer who has already said where a supplier belongs is asked again the next month.
    Claude's pushback: we have never watched a reviewer do this. It may take ten seconds and annoy nobody.

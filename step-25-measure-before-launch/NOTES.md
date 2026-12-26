@@ -4,6 +4,8 @@
 
 **Where the product runs:** staging https://ledger-desk-staging.mr-junaid-ca.workers.dev. Production came later, in step 26: https://ledger-desk-prod.mr-junaid-ca.workers.dev.
 
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
 ## Still mine to decide (brought to the chat one at a time)
 
 | # | Decision | Where it lands |
@@ -17,7 +19,7 @@
 | 7 | ~~Two gaps Codex found that need a bigger change: a conversation's uncounted cost when the person never asks again (true since step 20; the conversation's alarm belongs to the agents library), and a connector's entry link lost when its usage write fails (the entry is then counted under the month's own job). Fix now or in step 28~~ **Decided 19 December 2026: "all defaults": step 28** (in the learn-next tracker) | This file, then the decision log |
 | 8 | ~~A month whose Workflow stops between the reviewer's signature and the hand-over: count it as activated from the signature, or only once handed over (now)~~ **Decided 19 December 2026: "all defaults": from the signature** (built; its open items are not known) | `venture/product/docs/usage-and-report.md` |
 
-## What was done (Claude's log, 19 December 2026)
+## What was done (19 December 2026)
 
 - **Usage rows (item 3 of the README), built by a helper agent and checked by Claude:** four append-only tables in Neon (jobs, model calls, the entries a job proposed, outcomes). Each is under forced row-level security with the firm set per transaction, and the client wall applies to reads. The Worker's role may only read and add, and a trigger refuses any change or deletion, the owner's included. One correlation ID follows each job: a month close (named from its Workflow, with neither firm nor client in it), a chat turn and a tool call in Claude or ChatGPT. It is on every log line of those jobs. The firm's coordinator is the only writer, so the budget and the usage rows always agree. The budget, the stop switch and the existing spending count are unchanged. Design note: `venture/product/docs/usage-and-report.md`.
 - **One new refusal:** if a chat's earlier cost could not be counted, the next request in that chat is refused until it is ("Try again in a minute"). Without it, spending could go uncounted.
@@ -86,7 +88,7 @@ Missed: Q2, Q6, Q10, Q11, all Domain 6 (6.1 Measures Before Launch)
 
 ## Co-founder interview (19 Dec 2026)
 
-From the cloud thread. My first answers as I wrote them (spelling fixed only), then my final picks (mine, chosen from Claude's options).
+From the cloud thread. My first answers as I wrote them, then my final picks (mine, chosen from Claude's options).
 
 1. **The problem**
    - First answer: "We are not making false positive assumptions or inflating wrong numbers for false success"
@@ -109,7 +111,7 @@ From the cloud thread. My first answers as I wrote them (spelling fixed only), t
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |

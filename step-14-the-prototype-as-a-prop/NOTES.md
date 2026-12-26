@@ -2,31 +2,31 @@
 
 Done when five HVAC owners or their office managers have used the Monday cash note on claude.ai by a call, video or email. I've written down what each one did apart from what they said, and solution-concept.md version 2 has a build-or-pivot call for the owner side because of it, by 23 Dec 2026.
 
-**How we worked on this step:** Claude and I worked on it together as co-founders. I made the decisions; Claude researched, drafted, built, checked and argued against my picks. Sections marked "my words" are mine, with only spelling fixed. Everything else was worked out between us and written down by Claude.
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 **Deviations (7 December 2026):** the step asks me to show the prop to five people and watch what each does. We don't know yet whether owners will talk by call, video, text or only email (my point, 11:03 UTC), so the prop can also be used with nobody watching: it ends with a one-line summary of what the person tapped, how many seconds the first choice took and the total time, which they paste into a reply. That line records behaviour, not opinion, but it doesn't keep how long each later step took, where they hesitated or why they stopped, and an owner who opens the link and doesn't reply leaves no record at all. So at least 2 of the 5 sessions are watched live (my decision, "2 looks ok"), and the sessions file says which kind each one was. An emailed session counts only if the person pressed "I agree, open Monday's note" (its summary says `consent: yes`; the line added to `consent.md` with my yes at 12:26 UTC). Second, the step started with 0 interviews done: sessions wait for owners who reply to the step 12 outreach, and the step stays open until five real sessions are in. No session is made up or role-played into the evidence. *(Updated by Claude at 12:35 UTC after the Codex review: the first version said the line shows "how long each step took", which was wrong.)*
 
-*How it turned out (line added by Claude, 25 December 2026; the paragraph above is kept as written on 7 December):* the step did not stay open for five HVAC owners. The sessions file records five sessions on the evening of 10 December 2026, inside the informal talks that came by warm introduction; none was with an HVAC owner or office manager, and four of the five were shown a different page from the Monday cash note (see [Prototype sessions](#prototype-sessions) below). The file records verbal consent given in each talk and no `consent: yes` summary line ([`prototype-sessions.md`](../venture/evidence/prototype-sessions.md), top paragraph). The paragraph above promised that the sessions file would say which kind each session was, watched live or sent by email. It doesn't: it says what each person did, as I reported it the next day, and not how each session was held (in person, on a call, or with me watching the screen). So "at least 2 of the 5 watched live" is not shown by any file; whether it happened is a question for me.
+*How it turned out (line added 25 December 2026; the paragraph above is kept as written on 7 December):* the step did not stay open for five HVAC owners. The sessions file records five sessions on the evening of 10 December 2026, inside the informal talks that came by warm introduction; none was with an HVAC owner or office manager, and four of the five were shown a different page from the Monday cash note (see [Prototype sessions](#prototype-sessions) below). The file records verbal consent given in each talk and no `consent: yes` summary line ([`prototype-sessions.md`](../venture/evidence/prototype-sessions.md), top paragraph). The paragraph above promised that the sessions file would say which kind each session was, watched live or sent by email. It doesn't: it says what each person did, as I reported it the next day, and not how each session was held (in person, on a call, or with me watching the screen). So "at least 2 of the 5 watched live" is not shown by any file; whether it happened is a question for me.
 
-**Correction, 25 December 2026, later the same day** (my answer: "I sent the link and they told me afterwards"; added by Claude): this differs from what I said on 11 December ("just kept watching the screen and quit"), and from the sessions file's wording that the sessions were held "inside" the talks. The two accounts are not settled, by my choice. So no session is counted as watched live.
+**Correction, 25 December 2026, later the same day** (my answer: "I sent the link and they told me afterwards"): this differs from what I said on 11 December ("just kept watching the screen and quit"), and from the sessions file's wording that the sessions were held "inside" the talks. The two accounts are not settled, by my choice. So no session is counted as watched live.
 
-## Three things that could go wrong (my words, 7 December 2026, 11:03 UTC; spelling fixed only)
+## Three things that could go wrong (my words, 7 December 2026, 11:03 UTC)
 
 1. No people to show it to.
 2. All leads are on email only.
 3. They see it and share "it was good, it worked": generic feedback.
 
-## My prediction before any session (my words, 7 December 2026, 11:03 UTC; spelling fixed only)
+## My prediction before any session (my words, 7 December 2026, 11:03 UTC)
 
 "Initially they will feel excited; now the real expression is what happens when they are on screen. Do they get stuck, or discover and use it end to end?"
 
-## My first pick for the core interaction, before Claude showed its pick (my words, 7 December 2026, 11:12 UTC; spelling fixed only)
+## My first pick for the core interaction, before Claude showed its pick (my words, 7 December 2026, 11:12 UTC)
 
 "Given it's bookkeeping, maybe they add a receipt or pick from samples or just type or say 'expense x for this'."
 
 *Claude's pick, fixed before mine (10:57 UTC) and shown after: the Monday cash note. Final, my pick on the card at 11:17 UTC: the Monday cash note. Decision log, step 14.*
 
-## My answers at the middle review (my words, 7 December 2026, 11:36 UTC; spelling fixed only)
+## My answers at the middle review (my words, 7 December 2026, 11:36 UTC)
 
 - On the demo: "Honestly the demo is of no value to me, but maybe it is for HVACs."
 - If 4 of 5 owners tap "I'll handle it myself", what does it say about O2? "O2 shows that this is not a high-value engagement problem, and the owner is already in the mode to solve it themselves." *(Kept as my second prediction.)*
@@ -89,13 +89,13 @@ Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. W
 - S-01, a remodeling manager (not an owner), on the Monday cash note: moved around it easily; saw no direct value he would pay for.
 - S-02 to S-05, four CAs (two of them CA interns, CA finalists) on the "Would you approve it?" page: two stopped at the first screen, one said it sounded like a quiz, one said he checks AI by comparing its work on sample data with his own.
 
-**Said plainly (line added by Claude, 25 December 2026, from [`prototype-sessions.md`](../venture/evidence/prototype-sessions.md)):** only one of the five sessions, S-01, was on the Monday cash note that this step built and tested. The other four, S-02 to S-05, saw a different page, the "Would you approve it?" page in `venture/toolkit/accountant-check/`, and none of those four used it. So the cash note has one session, with a manager who is not an owner, and no session with the buyer it was built for.
+**Said plainly (line added 25 December 2026, from [`prototype-sessions.md`](../venture/evidence/prototype-sessions.md)):** only one of the five sessions, S-01, was on the Monday cash note that this step built and tested. The other four, S-02 to S-05, saw a different page, the "Would you approve it?" page in `venture/toolkit/accountant-check/`, and none of those four used it. So the cash note has one session, with a manager who is not an owner, and no session with the buyer it was built for.
 
 **Two accounts, not settled (25 December 2026):** on 11 December I said the CAs "just kept watching the screen and quit"; on 25 December I said "I sent the link and they told me afterwards". I left the difference open. So "moved around it easily" for S-01, and "looked at the page without using it and stopped" for the four CAs, may be what each person reported afterwards, and no session is counted as watched live. The step asks me to watch what each person does, and on 7 December I decided at least 2 of 5 would be watched live. That is not shown as met. Three places in [`prototype-sessions.md`](../venture/evidence/prototype-sessions.md) read as if the sessions were seen; they are listed there and left as written.
 
 **Against my Done when:** it asks for five HVAC owners or office managers on the Monday cash note. None of the five is one; I chose to count these five (decision log, 11 December 2026). The change from watching is in [`solution-concept.md`](../venture/docs/solution-concept.md) version 2: the accountant prop becomes a side-by-side comparison.
 
-## Closing the step (written by Claude, 26 December 2026)
+## Closing the step (26 December 2026)
 
 I asked on 26 December to close this step now. Claude offered one other way, two more real people trying the note the same day, and I chose to close it as it is. This is what it closes with:
 
@@ -115,7 +115,7 @@ I asked on 26 December to close this step now. Claude offered one other way, two
 | Risk 2: "All leads are on email only" | Happened: 132 emails, 0 replies, so every session came from people I know. |
 | Risk 3: generic feedback ("it was good, it worked") | Partly: "helpful" (S-01) is generic; "it sounded like a quiz" (S-02) and S-03's way of checking AI are specific. |
 
-## Co-founder interview at close (11 December 2026; questions by Claude, answers in my words, spelling fixed only)
+## Co-founder interview at close (11 December 2026; questions by Claude, answers in my words)
 
 1. **Who has the problem worst now, and what did you see?** "Accounting firms." Then: "We have more contact with accountants than HVACs and small SMBs right now. And for accountants it falls in income gains directly, compared to businesses where it is a good to have AI employee or AI tool."
    - *Claude's pushback:* having more contact with accountants is about who we can reach, not who has the problem worst. "Income gains directly" is a belief to test at the Idea gate: no firm has yet said what AI work would earn or save them.
@@ -127,7 +127,7 @@ I asked on 26 December to close this step now. Claude offered one other way, two
    - *Claude's note:* these are two unknowns that point opposite ways. One is that owners may be worth more than firms. The other is that firms may already be served well enough by Claude plus their ledger software's own connectors. The second is the "why us" question; a side-by-side session would test it.
 
 4. **What scares you most?** "Accounting gets fully subsidized for all target firms."
-   - *Claude's reading, to confirm:* the fear is that bookkeeping becomes free or nearly free, for example bundled into ledger software or AI plans, so nobody pays a separate price for it. That is a tier 2 and tier 4 risk in `venture/docs/market.md`.
+   - *Claude's reading, confirmed by me, 26 December 2026:* the fear is that bookkeeping becomes free or nearly free, for example bundled into ledger software or AI plans, so nobody pays a separate price for it. That is a tier 2 and tier 4 risk in `venture/docs/market.md`.
 
 5. **What evidence by step 15 picks firms, and what sends you back to owners?** "Picking accounting firms if there is no HVAC replies, as we can build better and reliable AI employee, and it can be later deployed to SMBs."
    - *Claude's pushback:* no HVAC replies is an absence of evidence for owners, not evidence for firms. Evidence for firms would be a firm doing something costly, for example running a side-by-side month with its own work, or agreeing to a pilot. Nothing here yet says what would send you back to owners; a reply from an owner is the obvious candidate.
@@ -142,7 +142,7 @@ I asked on 26 December to close this step now. Claude offered one other way, two
 
 ## What this step cost
 
-*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
@@ -192,11 +192,11 @@ Codex graded the step **5 of 10, a fail**: Real evidence 1, Builds 1, Tested 0, 
 | How consent was given for each session isn't shown | Added to `prototype-sessions.md`: verbal consent in each talk (my answer, 11 December 2026) |
 | Prediction 2 read as supported by signals that don't measure it | Reworded: "not tested" |
 
-*Two totals in this file (line added by Claude, 25 December 2026):* the Codex section above speaks of "Claude's 7" and a Tested row of 0, while the Gilsdorf table shows 9 with Tested at 2. The table's total row says it was raised after my 11 December answers on consent and on what each CA did, and that Codex was not re-run after them. So the last independent grade of this step is Codex's 5, and the 9 is Claude's own, not checked by a second reviewer.
+*Two totals in this file (line added 25 December 2026):* the Codex section above speaks of "Claude's 7" and a Tested row of 0, while the Gilsdorf table shows 9 with Tested at 2. The table's total row says it was raised after my 11 December answers on consent and on what each CA did, and that Codex was not re-run after them. So the last independent grade of this step is Codex's 5, and the 9 is Claude's own, not checked by a second reviewer.
 
 ## Where we stopped (7 December 2026, 12:41 UTC, so a later session can pick up)
 
-> *Superseded, kept as the record of that day (note added by Claude, 20 December 2026):* the five sessions and version 2 are in, and the step is tagged. The list below is how it stood on 7 December.
+> *Superseded, kept as the record of that day (note added 20 December 2026):* the five sessions and version 2 are in, and the step is tagged. The list below is how it stood on 7 December.
 
 - **Update, 11 December 2026:** the five sessions are in, version 2 is written, and the close items below are done (sections above). Items 1 to 5 are done; item 6 is mine.
 - **State:** the prop is built, tested and published; the step is waiting on real people. No `step-14-done` tag until the five sessions are in and the close is done. Due date in my Done when: 23 December 2026.
@@ -210,7 +210,7 @@ Codex graded the step **5 of 10, a fail**: Real evidence 1, Builds 1, Tested 0, 
   5. Co-founder interview (5 questions), founder-journey entry, learn-next tracker row, my three reflection lines, one card confirming all drafts (including the deviation paragraph and the 18-day decision-log row).
   6. I commit, tag `step-14-done` and push.
 
-*How the list above ended (line added by Claude, 25 December 2026):* item 2 was not met as written. Five sessions are in the file, but none is with an HVAC owner or office manager, four were on a different page, and the file doesn't say for each session whether it was watched live. Item 3: version 2 of `solution-concept.md` is written. Item 6: the tag `step-14-done` is on GitHub (checked with `git ls-remote` on 25 December 2026).
+*How the list above ended (line added 25 December 2026):* item 2 was not met as written. Five sessions are in the file, but none is with an HVAC owner or office manager, four were on a different page, and the file doesn't say for each session whether it was watched live. Item 3: version 2 of `solution-concept.md` is written. Item 6: the tag `step-14-done` is on GitHub (checked with `git ls-remote` on 25 December 2026).
 
 *Corrected later on 25 December 2026:* I was asked, and answered "I sent the link and they told me afterwards", which differs from my words of 11 December. It is not settled, so for item 2 no session is counted as watched live.
 
@@ -221,7 +221,7 @@ Codex graded the step **5 of 10, a fail**: Real evidence 1, Builds 1, Tested 0, 
 - That the Gilsdorf total was 7 when Codex ran and became 9 afterwards, as the table's total row says. Claude didn't see the earlier table.
 - That moving my three reflection lines to the end of this file, words unchanged, is layout only.
 
-## Reflection (my words, 11 December 2026; spelling fixed only)
+## Reflection (my words, 11 December 2026)
 
 - **What I learned:** Building prototypes early can help you find if the thing you are building is actually a real problem that you are the right fit to solve, before you spend weeks or months in engineering the initial prototype.
 - **What was hard, and how I got past it:** It was hard to pick the smallest slice and think how to decide what to build and show that is not like a toy and shows value. Using Claude apps and artifacts helped me build an interactive, outcome-based prototype.

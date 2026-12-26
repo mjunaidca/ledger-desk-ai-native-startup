@@ -2,7 +2,7 @@
 
 *Step 41, 24 December 2026. Written by Claude from this repo's records. The choice is the founder's.*
 
-**Why (the founder's picks from reasons worded by Claude):** it reached 132 firms in two days, faster than through people they know; it can be repeated without using up their own contacts; and the sends were already done, so they chose to ship rather than start a new channel.
+**Why (the founder's picks):** it reached 132 firms in two days, faster than through people they know; it can be repeated without using up their own contacts; and the sends were already done, so they chose to ship rather than start a new channel.
 
 **Channel: cold email** to US trades owners (heating and air, plumbing, electrical), sent from the founder's own Gmail in batches they approve.
 
@@ -32,7 +32,7 @@
 - **Follow-ups:** two at most. None has been sent.
 - **Privacy:** Git holds IDs, segments and statuses only.
 - **Now:** paused. Nothing was sent on 24 December.
-- **Next (added by Claude, 25 December 2026):** planned, not started: [`next-experiment-plan.md`](../../step-41-a-repeatable-channel/next-experiment-plan.md). The hypothesis and the pass marks in it are mine to write before the first call.
+- **Next (added 25 December 2026):** planned, not started: [`next-experiment-plan.md`](../../step-41-a-repeatable-channel/next-experiment-plan.md). The hypothesis and the pass marks in it are mine to write before the first call.
 - **To check before any restart:** the rules on unsolicited email where the recipients are and where the founder is. The December emails carried no postal address, and whether US law required one was never settled ([test record](../toolkit/outreach-pipeline/experiments.md)).
 
 ## Assumed by Claude

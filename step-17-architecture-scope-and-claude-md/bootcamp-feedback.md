@@ -13,7 +13,7 @@ Claude logs what happened; "What I learned" is mine.
 
 - That my "go" on 8 December 2026 meant building while the gate is open, with no tags until step 15 is tagged.
 - That the six pivots are the ones the coordinator listed to Claude on 8 December 2026; I did not list them myself in this thread.
-- The "Suggestion for the bootcamp" cell is Claude's wording of a suggestion I have not confirmed.
-- The 10 December "Suggestion for the bootcamp" cells are Claude's wording, not confirmed by me.
+- The "Suggestion for the bootcamp" cell is Claude's wording of a suggestion I confirmed on 26 December 2026.
+- The 10 December "Suggestion for the bootcamp" cells are Claude's wording, confirmed by me, 26 December 2026.
 - The 12 December row is Claude's summary of `NOTES.md` and the step 17 commit; Claude was not in the 12 December sessions.
 - My sentence of 12 December 2026, 06:13 UTC was placed in the 12 December row; which row I meant is Claude's reading.

@@ -1,6 +1,6 @@
 # Ledger Desk: paid terms in plain words (draft)
 
-*Drafted by Claude, 23 December 2026, from [pricing.md](pricing.md) and [pilot-terms.md](pilot-terms.md). Confirmed by the founder the same day ("approved"). **A lawyer reviews this before any firm relies on it.** Not legal advice. No firm has agreed to it.*
+*23 December 2026, from [pricing.md](pricing.md) and [pilot-terms.md](pilot-terms.md). Confirmed by the founder the same day ("approved"). **A lawyer reviews this before any firm relies on it.** Not legal advice. No firm has agreed to it.*
 
 ## 1. The work
 

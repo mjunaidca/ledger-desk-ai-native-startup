@@ -1,4 +1,4 @@
-**Done when:** no firm's sign-on lets anyone into another firm, the sandbox renews itself every night on staging, every service promise links to a measurement, and the status board opens in under 3 seconds for three clients. *(Picked by me on 26 December 2026, a and b together, from options worded by Claude.)*
+**Done when:** no firm's sign-on lets anyone into another firm, the sandbox renews itself every night on staging, every service promise links to a measurement, and the status board opens in under 3 seconds for three clients. *(Picked by me on 26 December 2026, a and b together.)*
 
 *(Beside the words "every night", by Claude: no real night has been seen yet. On 26 December I decided to close the step with the time adjusted, so on staging the sandbox was given yesterday's date, and a run by Cloudflare's own scheduler, at an extra time added that day, renewed it at 09:51 UTC. What that shows and what it doesn't: [the test](evidence/sandbox-renewal-staging.md).)*
 
@@ -10,13 +10,13 @@
 
 ## Before the build (mine)
 
-**Main decision:** A, the growing practice. My reason: accounting firms are already our buyer. *(The pick is mine, 25 December 2026. The reason was picked on 26 December, after the build, from options worded by Claude.)* My first words, Claude's argument against it and my final pick are in the [decision log](../venture/docs/decision-log.md).
+**Main decision:** A, the growing practice. My reason: accounting firms are already our buyer. *(The pick is mine, 25 December 2026. The reason was picked on 26 December, after the build.)* My first words, Claude's argument against it and my final pick are in the [decision log](../venture/docs/decision-log.md).
 
-**Things that could go wrong:** nobody that size comes. *(Picked by me on 26 December 2026, after the build, from options worded by Claude. The step asks for three; I named one.)*
+**Things that could go wrong:** nobody that size comes. *(Picked by me on 26 December 2026, after the build. The step asks for three; I named one.)*
 
 The options, as they were shown without a recommendation, are in [options-for-the-founder.md](../venture/docs/enterprise/options-for-the-founder.md).
 
-## Where it stands (Claude's log, 24 December 2026)
+## Where it stands (24 December 2026)
 
 | The step asks | Now |
 | --- | --- |
@@ -137,7 +137,7 @@ The order: the design release first, then this step on staging, then production 
 
 ## What this step cost
 
-*(Written by Claude, 26 December 2026. US dollars.)*
+*(26 December 2026. US dollars.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
