@@ -4,6 +4,7 @@ import { afterAll, beforeAll, expect, it } from "vitest";
 import { setUpDatabase } from "../../src/db/dev-setup";
 import { monthJobId } from "../../src/usage/usage";
 import { workflowIdFor } from "../../src/month/ids";
+import { OWN_STOPS } from "../../src/operations/late-months";
 import { freshLedger } from "./harness.mjs";
 
 const read = (p: string) => readFileSync(decodeURIComponent(new URL(`../../${p}`, import.meta.url).pathname), "utf8");
@@ -14,7 +15,7 @@ beforeAll(async () => {
   c = await d.ownerPool.connect();
   const q = (t: string, p?: unknown[]) => c.query(t, p).then((r: { rows: Array<Record<string, unknown>> }) => r.rows);
   await setUpDatabase(q, read, {}, { worker: `t_lw_${process.pid}`, auth: `t_la_${process.pid}` });
-  await q(`INSERT INTO "organization" ("id", "name", "slug", "createdAt") VALUES ('firm-a', 'Made-up Firm A', 'a', now()), ('firm-b', 'Made-up Firm B', 'b', now())`);
+  await q(`INSERT INTO "organization" ("id", "name", "slug", "createdAt") VALUES ('firm-a', 'Made-up Firm A', 'a', now()), ('firm-b', 'Made-up Firm B', 'b', now()), ('firm-c', 'Made-up Firm C', 'c', now())`);
   await q("ALTER TABLE matters DISABLE TRIGGER USER");
   await q("ALTER TABLE matter_transitions DISABLE TRIGGER USER");
   const add = async (firmId: string, month: string, minutes: number, states: string[]) => {
@@ -55,15 +56,32 @@ it("measures the three promises, and a month that never reached a person is a br
   await c.query(`UPDATE matter_transitions SET at = at - (${back})`);
   await c.query(`UPDATE matters SET started_at = started_at - (${back})`);
   await c.query("INSERT INTO matters (matter_id, firm_id, client_id, month, workflow_id, state, started_at) VALUES ('fresh', 'firm-a', 'rosa', '2026-06', 'wf-fresh', 'starting', now()), ('ours', 'firm-b', 'mock_sample_2', '2026-06', 'wf-ours', 'starting', now())");
+  // Six hours ago too, and none reached a person. First what stopped it, and how many hours after its start; then what stopped it later.
+  const stopped: Array<[name: string, client: string, ...Array<[hours: number, reason: string]>]> = [
+    ["switch", "c1", [1, OWN_STOPS.stop_switch]],
+    ["paused", "c2", [1, `${OWN_STOPS.paused} A reviewer can let it go on.`]],
+    ["too-late", "c3", [5, OWN_STOPS.stop_switch]],
+    ["ours-first", "c4", [1, 'The step "check" failed.'], [2, OWN_STOPS.stop_switch]],
+    ["budget", "c5", [1, OWN_STOPS.budget]],
+  ];
+  let seq = 0;
+  await c.query("ALTER TABLE case_records DISABLE TRIGGER USER");
+  for (const [name, client, ...stops] of stopped) {
+    await c.query("INSERT INTO matters (matter_id, firm_id, client_id, month, workflow_id, state, started_at) VALUES ($1, 'firm-c', $2, '2026-06', $1, 'starting', now() - interval '6 hours' - (" + back + "))", [name, client]);
+    for (const [hours, reason] of stops) await c.query("INSERT INTO case_records (record_id, seq, firm_id, matter_id, kind, source, origin, occurred_at, body, idempotency_key) SELECT $1, $2, firm_id, matter_id, 'episode', 'worker', 'inferred', started_at + $4 * interval '1 hour', jsonb_build_object('action', 'stopped', 'reason', $5::text), $1 FROM matters WHERE matter_id = $3", [`${name}-${++seq}`, seq, name, hours, reason]);
+  }
   const { rows } = await c.query(read("docs/service-levels.sql"));
+  // Two the firm stopped in time. The other three stay ours: stopped by the firm after the 4 hours, by our fault first, or by the budget.
+  expect(rows.find((r: Record<string, unknown>) => r.firm_id === "firm-c")).toMatchObject({ months_started: "5", stopped_by_the_firm: "2", later_or_never: "3" });
+  rows.splice(rows.findIndex((r: Record<string, unknown>) => r.firm_id === "firm-c"), 1);
   const d0 = new Date();
   const [last, now] = [-1, 0].map((n) => new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + n, 1)).toISOString().slice(0, 7));
   const none = { entries_decided: null, accepted_as_proposed: null, dearest_month_ai_usd: "0.0000", months_over_1_usd: "0" };
   // A line for each firm and calendar month, because each firm is sent its own; our samples stand apart and last.
   expect(rows).toEqual([
-    { whose: "Made-up Firm A", firm_id: "firm-a", started_in: last, months_started: "3", entries_decided: "5", accepted_as_proposed: "3", dearest_month_ai_usd: "1.2500", months_over_1_usd: "1", with_a_person_in_4_hours: "1", later_or_never: "2", slowest_minutes: "0.0" },
-    { whose: "Made-up Firm A", firm_id: "firm-a", started_in: now, months_started: "1", ...none, with_a_person_in_4_hours: "0", later_or_never: "0", slowest_minutes: null },
-    { whose: "Made-up Firm B", firm_id: "firm-b", started_in: last, months_started: "4", ...none, with_a_person_in_4_hours: "0", later_or_never: "4", slowest_minutes: "300.0" },
-    { whose: "our own samples", firm_id: null, started_in: now, months_started: "1", ...none, with_a_person_in_4_hours: "0", later_or_never: "0", slowest_minutes: null },
+    { whose: "Made-up Firm A", firm_id: "firm-a", started_in: last, months_started: "3", entries_decided: "5", accepted_as_proposed: "3", dearest_month_ai_usd: "1.2500", months_over_1_usd: "1", with_a_person_in_4_hours: "1", stopped_by_the_firm: "0", later_or_never: "2", slowest_minutes: "0.0" },
+    { whose: "Made-up Firm A", firm_id: "firm-a", started_in: now, months_started: "1", ...none, with_a_person_in_4_hours: "0", stopped_by_the_firm: "0", later_or_never: "0", slowest_minutes: null },
+    { whose: "Made-up Firm B", firm_id: "firm-b", started_in: last, months_started: "4", ...none, with_a_person_in_4_hours: "0", stopped_by_the_firm: "0", later_or_never: "4", slowest_minutes: "300.0" },
+    { whose: "our own samples", firm_id: null, started_in: now, months_started: "1", ...none, with_a_person_in_4_hours: "0", stopped_by_the_firm: "0", later_or_never: "0", slowest_minutes: null },
   ]);
 });

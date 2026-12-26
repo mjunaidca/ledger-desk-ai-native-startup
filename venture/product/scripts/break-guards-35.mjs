@@ -44,6 +44,8 @@ const BREAKS = [
   ["the production suite: an empty refusal is not a refusal", /names their own firm, client and month/i, [["scripts/own-firms.mjs", ' && typeof said?.error === "string" && said.error.length > 0', ""]], "test/own-firms.test.ts"],
   ["an approval link's token stays out of the request", /never sends the token/i, [["src/approval/press-flow.ts", "?decision=${decision}#link=", "?decision=${decision}&link="]], "test/approval/page.test.ts"],
   ["a month that never reached a person is a broken promise", /never reached a person/i, [["docs/service-levels.sql", " OR (hours IS NULL AND started_at < now() - interval '4 hours')", ""]], "native:test/native/late-months.node.ts"],
+  ["a month the firm stopped itself is not late", /never reached a person/i, [["docs/service-levels.sql", "FILTER (WHERE NOT firms_own AND (hours > 4", "FILTER (WHERE (hours > 4"]], "native:test/native/late-months.node.ts"],
+  ["a stop after the 4 hours, or after our own fault, doesn't excuse us", /never reached a person/i, [["docs/service-levels.sql", " AND r.occurred_at <= m.started_at + interval '4 hours' ORDER BY r.seq LIMIT 1", " ORDER BY r.seq DESC LIMIT 1"]], "native:test/native/late-months.node.ts"],
   ["a question that may have cost money is not sent again", /after a quiet spell/i, [[L, "r.ok || !String(r.why).includes(FILTER_WORDS)", "r.ok"]], "test/load/plan.test.ts"],
   ["another firm in an answer is found", /finds another firm/i, [[L, "f !== own && text.includes(f)", "false"]], "test/load/plan.test.ts"],
   ["a changed month is found by the restore drill", /every kind of difference/i, [[D, "if (before.month[t] !== after.month[t])", "if (false)"]], "native:test/native/restore-drill.node.ts"],
