@@ -22,9 +22,12 @@ The pictures show Karachi time, five hours ahead.
 
 **The founder looked at all three messages themselves**, with `scripts/support-inbox.mjs production` on the Mac, and sent the output on 26 December 2026, 07:49 UTC. The one of 24 December says "Made-up test message after the release", from a made-up address (`@example.test`). By its words and address it is a test, not a stranger. Who sent it was not said. The founder has not yet told the script that they have read them, so the daily line should still name the two filed ones.
 
+## Not seen, and left so
+
+**Nobody saw the URGENT message of production on the founder's phone.** Telegram accepted it once, at 06:28 UTC, 11:28 AM in Karachi, by our own record. The founder's pictures of 07:54 UTC show staging's messages only. The one at the end of the chat was taken while Telegram said "Connecting...", and it lacks the daily line of that morning, which the founder had confirmed, so it isn't the whole chat. The founder decided on 26 December 2026 to send no more pictures.
+
 ## Not confirmed yet
 
-- That the URGENT message arrived on the founder's phone, and only once. The founder's pictures of 07:54 UTC show staging's messages only. The one at the end of the chat was taken while Telegram said "Connecting...". It also lacks the daily line of that morning, which the founder had confirmed, so it isn't the whole chat.
 - The daily line of 27 December 2026, at about 8:02 AM in Karachi. It should name the two filed messages.
 
 ## Assumed by Claude
