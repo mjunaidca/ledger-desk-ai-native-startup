@@ -26,12 +26,12 @@ export function jobWords(message: string): string {
 
 /** Stages in an accountant's words. One that is not listed is shown as the server wrote it. */
 const STAGES: Record<string, string> = {
-  "proved with breaks": "some balances do not agree yet",
+  "proved with breaks": "checked, with some balances apart",
 };
 export function stageWords<T extends string | null | undefined>(stage: T): T | string {
   return typeof stage === "string" ? (STAGES[stage] ?? stage) : stage;
 }
 
 // Assumed by Claude:
-// - "some balances do not agree yet" says what "proved with breaks" meant: every balance was checked, and at least one differs from its outside statement.
+// - "checked, with some balances apart" says what "proved with breaks" meant: every balance was checked, and at least one differs from its outside statement.
 // - The card's sentence may be shorter than the server's: the signing page itself says how to sign, and the month screen has the button that opens it.

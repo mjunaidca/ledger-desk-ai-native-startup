@@ -216,14 +216,15 @@ async function nextFor(ctx: ToolContext, args: { clientId: string; month: string
   return { state, next, ended: state === "finished" ? signedWith(openItems, selfSigned) : null };
 }
 
-function stage(proposals: Proposal[], workpapers: Workpaper[], begun = false, next?: { stage: string } | null, ended?: string | null): string {
+/** Exported for its test only. */
+export function stage(proposals: Proposal[], workpapers: Workpaper[], begun = false, next?: { stage: string } | null, ended?: string | null): string {
   const has = (...states: string[]) => proposals.some((p) => states.includes(p.state));
   if (ended) return ended;
   if (workpapers.length === 0 && proposals.length === 0) return begun ? "under way, and the balances are not proved yet" : "not started";
   if (has("OUTCOME_UNKNOWN", "EXECUTING")) return "posting: it is not known whether an entry reached the books";
   if (has("PENDING_APPROVAL")) return next?.stage ?? "waiting for approval";
   if (has("APPROVED")) return "approved, not yet posted";
-  if (workpapers.some((w) => w.status !== "proved" || otherMonth(w))) return "proved with breaks";
+  if (workpapers.some((w) => w.status !== "proved" || otherMonth(w))) return "checked, with some balances apart";
   return workpapers.every((w) => w.signedBy) && workpapers.length > 0 ? "signed" : "ready to sign";
 }
 

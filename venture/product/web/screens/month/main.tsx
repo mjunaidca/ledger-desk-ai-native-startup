@@ -97,6 +97,9 @@ function MonthScreen() {
   // What needs care on its own comes first; the order inside each group is the server's.
   const entries = [...m.entries].sort((a, b) => Number(b.lane === "exception") - Number(a.lane === "exception"));
   const marked = entries.filter((e) => marks[e.id]).length;
+  /** The signing page is told from an approval page by the server's own sentence. Its address is pressed, never printed. */
+  const signPage = shown.links.find((l) => l.say.startsWith("The proved"));
+  const approvePages = shown.links.filter((l) => l !== signPage);
   const notes = notesFor(at, m);
   const seenAt = notes.at(-1);
   /** Left and right move between the three views, as well as Tab. */
@@ -132,6 +135,18 @@ function MonthScreen() {
           </button>
         ))}
       </nav>
+      {signPage || m.counts.toSign ? (
+        // On every view (founder's look on staging, 26 December 2026): it was said only under the entries, so a reviewer
+        // who landed on a question never learned that the month waited for their signature.
+        <section aria-label="Waiting for a signature" className={`${card} flex flex-wrap items-center justify-between gap-3`}>
+          <span className="min-w-0">
+            <strong>{signPage ? "This month waits for your signature." : "This month waits for the reviewer's signature."}</strong>
+            {m.counts.toSign ? ` ${m.counts.toSign} ${m.counts.toSign === 1 ? "balance agrees" : "balances agree"}.` : ""}
+            {m.counts.breaks ? ` ${m.counts.breaks} ${m.counts.breaks === 1 ? "is" : "are"} still apart and ${m.counts.breaks === 1 ? "is" : "are"} not signed.` : ""}
+          </span>
+          {signPage ? <button type="button" className={quiet} onClick={() => app?.openLink({ url: signPage.url })}>Open the signing page ↗</button> : null}
+        </section>
+      ) : null}
       <p role="status" className="m-0 empty:hidden">{said}</p>
       {notes.length > 1 ? (
         <ul aria-label="What this view says" className="m-0 flex list-none flex-col gap-1 p-0">
@@ -197,12 +212,11 @@ function MonthScreen() {
               </EntryCard>
             </div>
           ))}
-          {m.counts.toSign ? <p className={`${card} m-0`}><strong>{m.counts.toSign} balances</strong> agree and wait for the reviewer's signature.</p> : null}
           {/* After every entry, on purpose: the way on comes when the list has been read. */}
-          {shown.links.length ? (
+          {approvePages.length ? (
             <footer className={`${card} flex flex-wrap items-center justify-between gap-3`}>
               <span className={muted}>{marked < entries.length ? `${entries.length - marked} not checked yet. ` : ""}You approve on Ledger Desk's own page.</span>
-              {shown.links.map((l, i) => <button key={l.url} type="button" className={i === 0 ? strong : quiet} onClick={() => app?.openLink({ url: l.url })}>{l.say.startsWith("The proved") ? "Open the signing page ↗" : "Open the approval page ↗"}</button>)}
+              {approvePages.map((l, i) => <button key={l.url} type="button" className={i === 0 ? strong : quiet} onClick={() => app?.openLink({ url: l.url })}>Open the approval page ↗</button>)}
             </footer>
           ) : null}
         </section>
@@ -228,3 +242,6 @@ createRoot(document.getElementById("root")!).render(<StrictMode><MonthScreen /><
 // - L, Q and N were chosen for "Looks right", "Question it" and "Next". They work only inside an entry, and there is no
 //   key for the approval page. A mark is a note for the reviewer, never an approval.
 // - The link to the approval page stays under the last entry; it was not moved up, though that would save scrolling.
+// - 26 December 2026: the line about the signature shows on all three views. "Your signature" is said only when this
+//   answer carries a signing link, which the server gives only to someone who may sign; otherwise "the reviewer's".
+// - Its button is the quiet kind, so a view keeps one main press (the answer, or the approval page).

@@ -57,7 +57,7 @@ const { page, frame } = wide;
 const shown = await frame.locator("body").innerText();
 check("no link's address or token is printed as text", !/https?:|eyJ|#link=/.test(shown), shown.match(/.{0,40}(https?:|eyJ|#link=).{0,40}/)?.[0]);
 check("the month's job is one short sentence", shown.includes("Waiting for your signature.") && !shown.includes("with your passkey"));
-check("a stage is said in plain words", shown.includes("some balances do not agree yet") && !shown.includes("proved with breaks"));
+check("a stage is said in plain words", shown.includes("checked, with some balances apart") && !shown.includes("proved with breaks"));
 check("the first screen is announced when it is ready", /Ready: Closes for November 2026/.test(await frame.getByRole("status").textContent()));
 const focused = () => frame.evaluate(() => { const e = document.activeElement; const s = getComputedStyle(e); return { words: e.textContent, seen: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 1 || s.boxShadow !== "none", tag: e.tagName }; });
 const buttons = await frame.locator("button").allTextContents();

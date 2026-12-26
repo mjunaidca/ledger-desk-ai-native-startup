@@ -35,7 +35,7 @@ describe("what a screen prints of the server's sentences", () => {
     expect(noTokens("Invoice from https://supplier.example.test/billing, paid late")).toBe("Invoice from https://supplier.example.test/billing, paid late");
   });
   it("a stage is said in plain words, and one it does not know is left as it is", () => {
-    expect(stageWords("proved with breaks")).toBe("some balances do not agree yet");
+    expect(stageWords("proved with breaks")).toBe("checked, with some balances apart");
     expect(stageWords("ready to sign")).toBe("ready to sign");
     expect(stageWords(null)).toBeNull();
   });
