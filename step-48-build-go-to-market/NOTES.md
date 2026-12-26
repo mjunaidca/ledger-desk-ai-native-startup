@@ -3,7 +3,7 @@ Done when: By 30 January 2027 one real firm has started a month.
 *(Picked by the founder from options worded by Claude, 26 December 2026.)* **The step closes with this still open.** 30 January is five weeks after the step's work ended, and on 26 December no real firm has started a month. Whether it was met is written here on that day, yes or no.
 
 Route: On my own
-Hours:
+Hours: 1 to 2 of my own time
 
 # Step 48 notes: Build go-to-market
 
@@ -13,7 +13,7 @@ Hours:
 
 *Written by Claude, 24 and 25 December 2026.*
 
-Claude drafted the go-to-market documents and built the weekly report. On 25 December the founder asked Claude to rethink the strategy. Claude proposed a narrower plan; the founder kept the order of 24 December, and the files follow that choice. **Nothing was sent or published.** On 26 December the founder picked the reason, two risks, the "Done when" and the reflection lines from options, and decided against a drafting task for now. The founder has not yet said that the messages, the voice or the playbook are approved.
+Claude drafted the go-to-market documents and built the weekly report. On 25 December the founder asked Claude to rethink the strategy. Claude proposed a narrower plan; the founder kept the order of 24 December, and the files follow that choice. **Nothing was sent or published.** On 26 December the founder picked the reason, two risks, the "Done when" and the reflection lines from options, and decided against a drafting task for now. Later the same day the founder approved the wording of the messages, the voice and the playbook as written. That approves the words, not sending: no message goes out until the founder says "resume".
 
 - [Segments](../venture/docs/gtm/segments.md), [messages](../venture/docs/gtm/messages.md), [brand voice](../venture/docs/gtm/brand-voice.md) and its [skill](../venture/skills/brand-voice/SKILL.md)
 - [Sales playbook](../venture/docs/gtm/sales-playbook.md)
@@ -42,13 +42,19 @@ My reason: I'd rather learn from any firm before narrowing. And 15 emails is too
 
 ## Three things that could go wrong
 
-*(Picked by the founder from options worded by Claude, 26 December 2026.)* The founder picked two of five. The third line stays empty, because nobody picked one.
+*(Picked by the founder from options worded by Claude, 26 December 2026.)* The founder picked two of five, and a third later the same day.
 
 1. Nobody I know can introduce a firm that keeps clients' books.
 2. A firm won't let an outsider near its clients' data.
-3. *(not picked)*
+3. I put off asking people.
 
-What the reviews found beside them: neither Codex review tested either risk, because both are about people and no firm has been asked. The first is the same doubt Claude raised on 25 December ([what stays open](../venture/docs/gtm/segments.md#the-order)). The second has an answer on paper only: made-up books until a lawyer has read the terms.
+What the reviews found beside them: neither Codex review tested either risk, because both are about people and no firm has been asked. The first is the same doubt Claude raised on 25 December ([what stays open](../venture/docs/gtm/segments.md#the-order)). The second has an answer on paper only: made-up books until a lawyer has read the terms. The third already happened once: outreach has been paused since 9 December, and December's asks were never recorded. The weekly report now shows the asks by date, so a week without any is visible.
+
+## What I would do differently
+
+*(Picked by the founder from options worded by Claude, 26 December 2026.)*
+
+End each talk with one request.
 
 ## Where this differs from the step
 
@@ -59,9 +65,7 @@ The step wants the founder to choose the segments and their order before the AI 
 ## Not done yet
 
 - **The "Done when": no real firm has started a month.** Due 30 January 2027
-- A third thing that could go wrong
 - A drafting task for content or outreach: the founder decided on 26 December not to set one up now
-- The founder's reading and approval of the messages, voice and playbook
 - The report's first scheduled run (the first Monday after the push)
 - The co-founder talk ([questions ready](evidence/first-salesperson-questions.md))
 - The brand voice skill in the founder's own session and in Codex, and whether it loads unasked. Its three tests passed on 26 December in new cloud sessions that were told to read it ([record](evidence/brand-voice-tests-2026-12-26.md))
@@ -120,7 +124,7 @@ Not fixed, and why:
 | Real evidence | 2 | 1.25 | Real sends and talks, no customer; no segment has proof |
 | Builds what the step asks | 2 | 1.5 | Every document exists; the report's schedule hasn't run yet |
 | Tested and measured | 2 | 1.5 | The report is tested and matches step 41. The skill's three tests passed once each on 26 December. The messages are tried on nobody |
-| Honest reasoning | 1 | 0.5 | Gaps are stated. The founder chose between two plans, against Claude's second recommendation; the reason is still to come |
+| Honest reasoning | 1 | 0.5 | Gaps are stated. The founder chose between two plans, against Claude's second recommendation; the reason was picked from options that Claude worded |
 | Safety, isolation, privacy and spend | 2 | 1.75 | Nothing sent, IDs only, no key, no AI cost for the report |
 | NOTES in my own words | 1 | 0.5 | On 26 December the founder picked every line from options that Claude worded |
 | **Total** | **10** | **7** | At the pass mark, by Claude's own count. The grade before 26 December was 6.25. Codex has not graded this version |
@@ -139,6 +143,8 @@ Missed: question 10, Domain 7, Unit Economics, Pricing and Growth (7.3 Channels 
 - Six channel states are enough for now.
 - The founder's letters of 26 December answer the coordinator's sheet of the same day, in its order: 1 b and c, 2 a and c, 3 a, 4 b, 5 a, 6 a, 7 a.
 - "30 January" and "10 January" in those options mean 2027.
+- The founder's second answer of 26 December, "A1 B2 C2 D3", is the same as the example line in the question. The coordinator asked the founder to correct any letter that isn't theirs; none was corrected when this was written.
+- "Approved as written" covers the three pages as they were on 26 December, with claim C5 unchanged.
 - "4 b" is about the drafting task only. The Monday report, accepted on 24 December, stays.
 - Claude marked the practice answers from the key's letters and domain lines, without reading the questions for this.
 

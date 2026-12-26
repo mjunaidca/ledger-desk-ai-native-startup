@@ -159,6 +159,8 @@ One message for all segments, because an investor buys the company, not a segmen
 
 **If we open one segment first,** add one line: "We start with [segment], because [the founder's reason]."
 
+**Approved by the founder as written, 26 December 2026,** together with the brand voice and the sales playbook. The approval is of the wording. It is not a "resume": nothing is sent until the founder says so.
+
 ## Assumed by Claude
 
 - The research email follows draft 5 of 8 December 2026, which the founder never answered yes or no to. The owner message follows the voice the founder asked for on 9 December ("a person asking for help"), in new words.
