@@ -1,6 +1,8 @@
-# Moving a booked entry by chat: three failed tries, a fix, and a repair of the fix
+# Moving a booked entry by chat: built, tried, and switched off
 
 25 and 26 December 2026. Written by Claude. Made-up firm, made-up client, staging.
+
+**Where it stands: off everywhere since 26 December 2026.** A typed yes shows who asked. It isn't the evidence that rule D3.16 asks for, and no real AI has been shown doing it. A booked entry is corrected with a document that shows the right account, or by the reviewer in the books. What must happen before it goes on is in [the sign-off list](../../../venture/product/docs/deploy.md#switched-off-until-signed-off-step-45). The rest of this page is how it was built and what it does when it is on.
 
 **What happened.** After the freed worker went on staging, a made-up preparer asked our chat three times to move a booked 87.50 out of vehicle fuel. **None of the three tries proposed anything.** Nothing was booked either. The step's promise, "tell the worker and it files the entry for the reviewer", was not met there.
 
@@ -31,7 +33,7 @@ Codex read the fix on 26 December 2026, before any release, and held it. Claude 
 
 The checks sit in the door, where an entry is saved and posted, not in the AI's instructions.
 
-## How it works now
+## How it works when it is on
 
 - The preparer asks. The AI finds the booked entry, and our code checks it. The worker asks "Shall I file this?" with the exact move, and the preparer types yes.
 - The entry goes to the reviewer alone, marked "No document". The page shows our question, the preparer's yes, their earlier words and the AI's own working, each apart from the others. It is never approved in a batch.
@@ -44,7 +46,7 @@ The checks sit in the door, where an entry is saved and posted, not in the AI's 
 
 **What was checked.** The new tests were run on the old code first: 59 of 314 failed. All pass now. The same story passes on a real database: wrong account, question, yes, approved, posted once. [Each new guard was broken on purpose](../break-guards.txt).
 
-**What is not shown.** No real AI has been asked since the fix or the repair. `scripts/staging-move-by-chat.mjs` asks it on staging, and has not been run. A signed month still can't be corrected by chat: the worker says that the month is signed and that the reviewer must say how.
+**What is not shown.** `scripts/staging-move-by-chat.mjs` asked a real AI on staging once, on 26 December 2026, and gave no answer to our question. The month reached its signature after 46 seconds with the question about the 87.50 still open. The script stops answering questions at that moment, so nothing was booked that could be moved. It went on to the chat anyway, and the first message broke off with a network fault, "Failed to fetch". The firm's own count was $0.1125, not the $0.04 planned. Before the next run the script must keep answering while a question is open, and stop when nothing is booked. It isn't repaired yet. A signed month still can't be corrected by chat: the worker says that the month is signed and that the reviewer must say how.
 
 ## Assumed by Claude
 

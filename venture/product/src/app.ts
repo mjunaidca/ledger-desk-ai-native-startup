@@ -76,7 +76,7 @@ import { stoppedMonths } from "./month/stopped";
 import { postgresCaseFile } from "./ssor/postgres-case-file";
 import { newestOver, transitionsOver } from "./mcp/transitions";
 import { hooksOf, readyHooksOf } from "./mcp/deliver-in";
-import { dropHooksOf } from "./mcp/webhooks";
+import { dropHooksOf, webhooksOn } from "./mcp/webhooks";
 import { admittedRules } from "./rules/admitted";
 import type { CloseReply } from "./worker/contract";
 
@@ -367,6 +367,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         // Step 23: events from the case file's month changes, and webhook subscriptions in the firm's coordinator.
         transitions: transitionsOver(records, person.firmId),
         hooks: hooksOf(coordinator(person.firmId)),
+        webhooks: webhooksOn(env),
         fetch: (url, init) => outboundFetch(url, init),
         log: (line) => console.log(JSON.stringify(line)),
         // Step 25: each tool call is one job in the firm's usage rows, kept by the person's own firm's coordinator.
@@ -409,6 +410,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           keys,
           clients: async (firmId) => (await records.tx(firmId, (q) => q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId]))).map((r) => String(r.client_id)),
           stepUp,
+          webhooks: webhooksOn(env),
           hooks: (firmId) => {
             const hooks = readyHooksOf(coordinator(firmId));
             return { list: () => hooks.list(firmId), put: (h) => hooks.put(firmId, h), drop: (id) => hooks.drop(firmId, id) };

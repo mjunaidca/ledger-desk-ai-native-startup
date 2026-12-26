@@ -80,7 +80,7 @@ describe("the AI does the accounting", () => {
     expect(isPlainPurchase({ lines: [lines[0]!, { account: "11000", amount: "-310.00" }], vendor: "Made-up Depot" })).toBe(false);
   });
   it.each(["10100", "20000", "21100"])("a purchase paid from %s is plain, so its accounts need no note", async (from) => expect((await ok(ask([one({ lines: [dr("51100", "310.00"), cr(from, "310.00")] })]))).proposals[0]!.proposal.forReviewer!.notes).toEqual([]));
-  it.each(["11000", "14000", "20000", "24100"])("a document that corrects %s tells the reviewer it has a form or procedure of its own", async (on) => expect((await ok(ask([one({ lines: [dr(on, "310.00"), cr("51100", "310.00")], ruleId: "D3.16" })]))).proposals[0]!.proposal.forReviewer!.notes.join(" ")).toContain(`It uses ${on}. If it corrects a booked entry`));
+  it.each(["11000", "14000", "20000", "24100"])("an entry that uses %s without naming the correction rule tells the reviewer it has a form or procedure of its own", async (on) => expect((await ok(ask([one({ lines: [dr(on, "310.00"), cr("51100", "310.00")] })]))).proposals[0]!.proposal.forReviewer!.notes.join(" ")).toContain(`It uses ${on}. If it corrects a booked entry`));
   it("an entry that names nobody tells the reviewer that nobody looked for the same cost", async () => expect((await ok(ask([one({ vendor: null })]))).proposals[0]!.proposal.forReviewer?.notes.join(" ")).toContain("nobody could check whether the same cost is already recorded"));
 
   it("two entries with several credits from one document, each waiting for its own decision and posting nothing", async () => {
@@ -106,7 +106,7 @@ describe("the AI does the accounting", () => {
   it.each<[string, Partial<FreeEntry>, RegExp]>([
     ["low confidence", { confidence: 0.6 }, /0\.6 sure.*0\.95.*A2\.6/],
     ["a holding account", { lines: [dr("14900", "310.00"), cr("10100", "310.00")] }, /14900, a holding account/],
-    ["payables in something other than a purchase", { lines: [dr("20000", "310.00"), cr("51100", "310.00")] }, /20000.*its own form/],
+    ["payables in something other than a purchase, that nothing booked matches", { lines: [dr("20000", "310.00"), cr("51100", "310.00")] }, /20000.*its own form/],
     ["the same line already in the books", { lines: [dr("62100", "75.00"), cr("21100", "75.00")], vendor: "Another Name" }, /already have 75\.00 in 62100 on 2026-11-09/],
   ])("%s is drafted, never refused, and the reviewer is told and decides it alone", async (_n, over, note) => {
     const { proposals: [p] } = await ok(ask([one(over)]));
@@ -117,6 +117,39 @@ describe("the AI does the accounting", () => {
   it("an entry that puts a booked one right: income recorded net of a fee, with the fee brought back", async () => {
     const { proposals: [p] } = await ok(ask([one({ vendor: "Sample Card Processor", date: "2026-11-05", ruleId: "D3.16", lines: [dr("60300", "30.00"), cr("40200", "30.00")] })]));
     expect(p!.proposal).toMatchObject({ lane: "exception", entry: { lines: [{ account: "60300", amount: "30.00" }, { account: "40200", amount: "-30.00" }] } });
+  });
+});
+
+describe("a correction through an account that has its own form (D3.16; Codex, 26 December 2026)", () => {
+  const took = (account: string, amount: string) => ({ id: `B-${account}`, entryId: `B-${account}`, date: "2026-11-04", account, amount, memo: "Booked before", cleared: false });
+  const booked = (...lines: ReturnType<typeof took>[]) => { const read = t.fake.ledgerLines.bind(t.fake); t.fake.ledgerLines = async (...a) => { const r = await read(...a); return { ...r, data: [...r.data, ...lines] }; }; };
+  const BYFORM = /through its own form or procedure, never by a journal/;
+  it.each<[string, FreeEntry["lines"]]>([
+    ["receivables", [cr("11000", "50.00"), dr("40200", "50.00")]],
+    ["undeposited funds", [cr("14000", "50.00"), dr("40200", "50.00")]],
+    ["payables", [dr("20000", "50.00"), cr("51100", "50.00")]],
+    ["sales tax", [dr("24100", "50.00"), cr("40200", "50.00")]],
+  ])("%s: refused with its document, and nothing is drafted", async (_n, lines) => {
+    expect(await said(ask([LOAN, one({ ruleId: "D3.16", lines })]))).toMatch(BYFORM);
+    expect(await t.store.proposals()).toEqual([]);
+  });
+  it("an entry under another rule that takes back exactly what was booked there is one too", async () => {
+    booked(took("20000", "-310.00"));
+    expect(await said(ask([one({ lines: [dr("20000", "310.00"), cr("51100", "310.00")] })]))).toMatch(BYFORM);
+    expect(await t.store.proposals()).toEqual([]);
+  });
+  it("the door refuses it whoever calls it", async () => {
+    const entry = { clientId: CLIENT_1, month: MONTH, date: "2026-11-05", memo: "x", currency: "USD", lines: [{ account: "20000", amount: "50.00" }, { account: "51100", amount: "-50.00" }], ruleId: "D3.16", rulebookVersion: t.deps.rulebookVersion };
+    expect(await t.door.propose(AI, { entry, idempotencyKey: "k1" })).toMatchObject({ ok: false, code: "POLICY_DENIED" });
+  });
+  it.each<[string, ReturnType<typeof took>, FreeEntry["lines"]]>([
+    ["paying a bill booked this month", took("20000", "-310.00"), [dr("20000", "310.00"), cr("10100", "310.00")]],
+    ["a new bill of the size of an earlier payment", took("20000", "310.00"), [dr("51100", "310.00"), cr("20000", "310.00")]],
+    ["a customer paying an invoice booked this month", took("11000", "310.00"), [dr("10100", "310.00"), cr("11000", "310.00")]],
+  ])("%s is not a correction, and is drafted", async (_n, line, lines) => {
+    booked(line);
+    await ok(ask([one({ lines })]));
+    expect(await t.store.proposals()).toHaveLength(1);
   });
 });
 

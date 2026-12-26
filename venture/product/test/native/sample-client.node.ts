@@ -233,13 +233,13 @@ describe("the second sample's month, from the question to the posted move", () =
 
 // Step 45: the staging story of 25 December 2026, on a real Postgres. The charge went to fuel on the wrong receipt, and the
 // preparer says in the chat what it really was.
-describe("the second sample's month, a posted move put right on the preparer's word", () => {
+describe("the second sample's month, a posted move put right on the preparer's word, with the setting on", () => {
   it("our code finds the wrong receipt, the reviewer approves, it posts once, and an account the client lacks is refused", async () => {
     const { d } = await twoFirms();
     await addSampleClient(d.records, FIRM, "u-owner", DEC, "second");
     const store = postgresStore(d.records);
     const rules = admittedRules();
-    const door = createDoor({ store, adapterFor: () => nativeLedgerAdapter(d.sql as LedgerSql), rules, linkSecret: "test-only-link-secret-0123456789abcdef", now: () => DEC });
+    const door = createDoor({ store, adapterFor: () => nativeLedgerAdapter(d.sql as LedgerSql), rules, linkSecret: "test-only-link-secret-0123456789abcdef", now: () => DEC, corrections: true });
     const ai = { userId: "ai-mock_sample_2", firmId: FIRM, roles: ["preparer" as const], kind: "ai" as const };
     const reviewer = { userId: "u-rev", firmId: FIRM, roles: ["reviewer" as const], kind: "human" as const };
     const scope = { clientId: SAMPLE_WORK_CLIENT_ID, month: "2026-11" };

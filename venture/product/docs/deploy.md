@@ -126,6 +126,32 @@ Production has no Telegram or WhatsApp yet: without their secrets those doors st
 
 Three secrets, none set anywhere: `COMPANY_FIRM`, which turns them on for a firm that a person named as our own (`scripts/name-our-firm.mjs`), and `COMPANY_HELPER_CHAT` and `COMPANY_EXPERT_CHAT`, which no contract needs today. Without `COMPANY_FIRM` there are no such workers. The set-up, and how to turn it off, are in [internal-workers.md](internal-workers.md).
 
+### Switched off until signed off (step 45)
+
+Two settings in `cloudflare.config.ts`. For both, only the exact word `on` turns it on, and nothing set means off. `test/long-work/webhook-switch.test.ts` fails when a deploy would carry another value, so changing one is always a change that someone reads.
+
+| Setting | Staging | Production | What it turns on |
+| --- | --- | --- | --- |
+| `CHAT_CORRECTION` | off | off | Moving a booked cost to another account on a preparer's typed yes, with no document |
+| `WEBHOOKS` | on | off | Every webhook we send: to an AI app (step 23), to a firm's own software (`close.ready`, step 29) and to one client's accountant (`month.ready_to_sign`, step 45). While off, adding an address is refused in words |
+
+**Before `CHAT_CORRECTION` goes on.** The founder signs each line, with a date:
+
+1. A qualified accountant has said, in the rules, what counts as evidence for rule D3.16 here, and the page asks the reviewer for it before they can approve.
+2. Two matching corrections, one by chat and one from a paper, approved at the same moment, post exactly once. Today both can be cancelled.
+3. `scripts/staging-move-by-chat.mjs` is repaired: it answers every open question before the month is signed, and stops when nothing is booked.
+4. One full run on staging with a real AI passes every check of that script.
+5. A second AI has read the result.
+
+**Before `WEBHOOKS` goes on for production.** The founder signs each line, with a date:
+
+1. A named firm or app wants to use one.
+2. Its receiver has been seen to drop a repeat: the same message sent twice to it acts once.
+3. The founder has accepted in writing that a lost answer means the same notice is sent again with the same ID, and that one can still leave in the moment after its address is removed.
+4. Addresses kept on production from before are listed and wanted. **When it goes on, a firm's own kept address gets every notice it missed while it was off.** Remove an old one first if that isn't wanted.
+
+**To stop either:** set it to `off` and deploy. Nothing that was kept is lost, and an address can still be removed.
+
 ### Billing's settings (step 37)
 
 `BILLING` is `on` or `off`; nothing set means off, and any other word is an error. `on` also needs two secrets, `STRIPE_SECRET_KEY` (a **test** key; a live one is refused) and `STRIPE_WEBHOOK_SECRET`. Without the key no new month starts. Billing is not switched on anywhere yet. The steps for getting Stripe's own test message to staging, not run yet, are in [`step-37-get-paid/evidence/webhook/README.md`](../../../step-37-get-paid/evidence/webhook/README.md) (pointer added 25 December 2026).

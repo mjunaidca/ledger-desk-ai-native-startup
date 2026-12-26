@@ -9,7 +9,7 @@ import { reviewList } from "../approval/sample";
 import { otherMonth } from "../prove/types";
 import { checkImport } from "../import/package";
 import { changeSince, earlierOf, monthsBack } from "./category";
-import { couldRepeat, repeats, sayRepeat, whyNotCorrect } from "./correction";
+import { CORRECTIONS_OFF, couldRepeat, isCorrection, isCost, repeats, sayRepeat, whyNotByJournal, whyNotCorrect } from "./correction";
 import { matchesInBooks, matchesWaiting, MATCH_TEST, monthsToRead } from "./duplicates";
 import { fingerprintOf, isDecimal, sumCents, toCents } from "./money";
 import { type Approval, type DoorStore, type LastLook, StoreUnavailable, type StoredProposal, SYSTEM_NAMES } from "./store";
@@ -50,6 +50,8 @@ export interface DoorDeps {
   /** The secret that signs approval links. A Worker secret in the product; a public test value in tests. */
   linkSecret: string;
   now(): Date;
+  /** Step 45: whether a correction without a document may be saved or posted. Not given: no (CHAT_CORRECTION is off everywhere). */
+  corrections?: boolean;
 }
 
 /** sha256 over the canonical JSON of a value, as "sha256:<hex>". */
@@ -355,6 +357,10 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
     if ((await records.client(firmId, p.clientId))?.adapter !== p.books) {
       return { to: "INVALIDATED", cause: "the client's books are not the ones this was drafted for", code: "STALE_STATE", message: "The client's books are not the ones this entry was drafted for. Nothing was posted. The reviewer must decide on it again." };
     }
+    // Step 45: one drafted while corrections by chat were on is not posted once they are off.
+    if (!deps.corrections && isCorrection(p.entry)) {
+      return { to: "INVALIDATED", cause: "corrections by chat are off", code: "STALE_STATE", message: `${CORRECTIONS_OFF} Nothing was posted.` };
+    }
     // Step 45: two approved entries can be the same correction, one with a document and one without. Only the first is posted.
     if (couldRepeat(p.entry) && repeats(p.entry, await records.proposalsFor(firmId, p.clientId, p.month), SENT, p.id)) {
       return { to: "INVALIDATED", cause: "another entry already makes this correction", code: "STALE_STATE", message: "Another entry already makes this correction, so this one was not posted. The reviewer must look at both." };
@@ -507,12 +513,17 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         const company = await port.whichBooks?.(books(ctx, entry.clientId));
         const b: BooksRef = { ...books(ctx, entry.clientId), ...(company ? { company } : {}) };
         // Step 45: a correction without a document is checked here, where it is saved, and not only in the chat's tool.
-        if (entry.corrects !== undefined || entry.subject?.startsWith("corrects:")) {
-          const deny = (why: string) => new Refusal("POLICY_DENIED", why, evidence);
+        const deny = (why: string) => new Refusal("POLICY_DENIED", why, evidence);
+        if (isCorrection(entry)) {
+          if (!deps.corrections) throw deny(CORRECTIONS_OFF);
           if (entry.corrects === undefined) throw deny("A correction must name the booked entry it corrects.");
           if (req.reportedBy === undefined || !req.forReviewer?.ownDecision) throw deny("A correction without a document needs the person who asked for it and the reviewer's own decision.");
           const wrong = whyNotCorrect(entry, (await port.ledgerLines(b, entry.month)).data, client);
           if (wrong) throw deny(wrong);
+        }
+        if (entry.lines.some((l) => !isCost(l.account))) {
+          const byForm = whyNotByJournal(entry, (await port.ledgerLines(b, entry.month)).data, client);
+          if (byForm) throw deny(byForm);
         }
         if (couldRepeat(entry)) {
           const others = await store.proposalsFor(b.firmId, entry.clientId, entry.month);

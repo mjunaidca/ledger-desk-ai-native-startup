@@ -5,7 +5,7 @@ import { type FirmRole, rolesOf } from "../auth/roles";
 import { type RecordsConnection, recordsOver } from "../db/records-connection";
 import { transitionsOver } from "./transitions";
 import { deliverReady, READY_PAGE, type ReadyStore } from "../platform/webhook";
-import { deliverHooks, type HookStore } from "./webhooks";
+import { deliverHooks, type HookStore, webhooksOn } from "./webhooks";
 
 type Hooks = { hookPut: HookStore["put"]; hookGet: HookStore["get"]; hookDrop: HookStore["drop"]; hookList: HookStore["list"]; hookAdvance: HookStore["advance"]; hookClaim: HookStore["claim"]; hookRelease: HookStore["release"] };
 export const hooksOf = (co: unknown): HookStore => {
@@ -28,8 +28,8 @@ export async function mayStillHear(sql: Pick<RecordsConnection, "tx">, firmId: s
   return mayConnect(connectRuleFrom(r.connect), roles) ? { roles, clients: r.clients as string[] } : null;
 }
 
-export async function deliverHooksIn(env: Pick<Env, "COORDINATOR" | "RECORDS_DB">, firmId: string): Promise<void> {
-  if (!env.RECORDS_DB) return;
+export async function deliverHooksIn(env: Pick<Env, "COORDINATOR" | "RECORDS_DB" | "WEBHOOKS">, firmId: string): Promise<void> {
+  if (!webhooksOn(env) || !env.RECORDS_DB) return;
   const sql = recordsOver(env.RECORDS_DB.connectionString);
   try {
     const r = await deliverHooks(firmId, {
@@ -54,8 +54,8 @@ export const readyHooksOf = (co: unknown): ReadyStore => {
   const h = co as Ready;
   return { put: (f, x) => h.readyPut(f, x), list: (f) => h.readyList(f), drop: (f, id) => h.readyDrop(f, id), advance: (f, id, from, to, sent) => h.readyAdvance(f, id, from, to, sent), claim: (f, id, holder, now, until) => h.hookClaim(f, id, holder, now, until), release: (f, id, holder) => h.hookRelease(f, id, holder) };
 };
-export async function deliverReadyIn(env: Pick<Env, "COORDINATOR" | "RECORDS_DB">, firmId: string): Promise<void> {
-  if (!env.RECORDS_DB) return;
+export async function deliverReadyIn(env: Pick<Env, "COORDINATOR" | "RECORDS_DB" | "WEBHOOKS">, firmId: string): Promise<void> {
+  if (!webhooksOn(env) || !env.RECORDS_DB) return;
   const hooks = readyHooksOf(env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`)));
   if (!(await hooks.list(firmId)).length) return;
   const sql = recordsOver(env.RECORDS_DB.connectionString);

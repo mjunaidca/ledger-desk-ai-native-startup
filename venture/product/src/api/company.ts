@@ -12,7 +12,7 @@ import { may } from "../auth/roles";
 import type { StepUp } from "../auth/step-up";
 import type { Resolved } from "../auth/tenant";
 import type { Position } from "../mcp/events";
-import { sign, validUrl } from "../mcp/webhooks";
+import { sign, validUrl, WEBHOOKS_OFF } from "../mcp/webhooks";
 import type { ApiKeys } from "../platform/api-keys";
 import type { Decision, Lifecycle, Place } from "../platform/types";
 import { addressOf, MOST_CLIENTS_TOLD, READY_TO_SIGN, type ReadyHook } from "../platform/webhook";
@@ -29,6 +29,8 @@ export interface CompanyApiDeps {
   /** Every client of the firm, for the owner to choose from. */
   clients(firmId: string): Promise<string[]>;
   stepUp: Pick<StepUp, "begin" | "finish">;
+  /** Step 45: whether webhooks are on here (webhooksOn). Absent: off, so an address is refused in words; seeing and removing one still work. */
+  webhooks?: boolean;
   hooks(firmId: string): { list(): Promise<ReadyHook[]>; put(h: ReadyHook): Promise<boolean>; drop(id: string): Promise<void> };
   /** Step 33: keeps in the firm's log who added or removed an address: its host only, never the whole address or the secret. */
   noted(firmId: string, who: string, what: "webhook_added" | "webhook_removed", about: string): Promise<void>;
@@ -112,7 +114,7 @@ export function companyApi(d: CompanyApiDeps): { handle(request: Request): Promi
       }
 
       const hooks = d.hooks(caller.firmId);
-      if (get) return json(200, { webhooks: (await hooks.list()).map((h) => ({ id: h.id, url: h.url, event: h.tells?.event ?? "close.ready", ...(h.tells ? { clientIds: h.tells.clientIds } : {}), madeAt: h.madeAt })) });
+      if (get) return json(200, { sending: d.webhooks === true, webhooks: (await hooks.list()).map((h) => ({ id: h.id, url: h.url, event: h.tells?.event ?? "close.ready", ...(h.tells ? { clientIds: h.tells.clientIds } : {}), madeAt: h.madeAt })) });
       if (id) {
         const gone = (await hooks.list()).find((h) => h.id === id);
         if (!gone) return refuse(404, "Your firm has no such address.");
@@ -120,6 +122,7 @@ export function companyApi(d: CompanyApiDeps): { handle(request: Request): Promi
         await d.noted(caller.firmId, caller.userId, "webhook_removed", hostOf(gone.url));
         return json(200, { removed: true });
       }
+      if (d.webhooks !== true) return refuse(409, WEBHOOKS_OFF);
       const { url, event = "close.ready", clientIds } = await bodyOf(request);
       let tells: ReadyHook["tells"];
       if (event === READY_TO_SIGN) {

@@ -108,6 +108,7 @@ export async function longWorkFirm(over: Partial<Connection> = {}) {
     matter: async (clientId, month) => months.rows.get(`${clientId}:${month}`) ?? null,
     transitions: async (p, limit) => months.changes.filter((t) => (months.leak || t.firmId === person.firmId) && after(t, p)).sort((a, b) => (after(a, b) ? 1 : -1)).slice(0, limit).map(({ firmId: _f, ...t }) => t),
     hooks,
+    webhooks: true,
     fetch: hook.fetch,
     log: (l) => void lines.push(l),
     ...over,

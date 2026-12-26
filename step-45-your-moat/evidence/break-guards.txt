@@ -207,7 +207,7 @@ caught  the client's own cash account is protected
 caught  only costs move without a document
         by: touch the bank
 caught  the door checks a correction itself
-        by: DOOR: it refuses a correction with a protected account, whoever calls it
+        by: DOOR: it refuses a correction with more than was booked, whoever calls it
 caught  the door wants the person and the reviewer's own decision
         by: DOOR: it refuses a correction with nobody who asked for it, whoever calls it
 caught  the same correction is not drafted by two ways
@@ -228,9 +228,37 @@ caught  a missing amount is not zero
         by: a line with no amount is never read as zero or as a debit
 caught  an unknown side is not a debit
         by: a line with no side is never read as zero or as a debit
+caught  corrections by chat are off unless the setting is exactly on
+        by: END TO END: with the setting off, or not there, the same request and yes file nothing
+caught  the chat's tool files no correction while they are off
+        by: OFF: the tool files nothing and asks nothing, also when the AI names an entry, and says what does work
+caught  the door saves no correction while they are off
+        by: OFF: the door refuses it too, whoever calls it
+caught  a correction drafted before is not posted while they are off
+        by: OFF: one drafted and approved while they were on is not posted
+caught  a document can't correct an account that has its own form
+        by: the door refuses it whoever calls it
+caught  a set is refused before any of it is drafted
+        by: receivables: refused with its document, and nothing is drafted
+caught  taking back what was booked is a correction, whatever rule it names
+        by: an entry under another rule that takes back exactly what was booked there is one too
+caught  webhooks are off unless the setting is exactly on
+        by: set to "off", no delivery round begins
+caught  nothing is posted to an AI app while webhooks are off
+        by: set to undefined, no delivery round begins
+caught  nothing is posted to a firm's own address while webhooks are off
+        by: set to undefined, no delivery round begins
+caught  an AI app is told that webhooks are off
+        by: off: is told so, is not posted to, and nothing is kept
+caught  an AI app is not offered a webhook while they are off
+        by: the events say poll only, and polling still works
+caught  the owner is told that webhooks are off
+        by: off: adding an address is refused in words, nobody is posted to and nothing is kept
+caught  production carries webhooks off
+        by: webhooks are off on production, and moving a booked entry by chat is off everywhere
 
-115 of 115 guards caught when taken out, 26 December 2026, on the code after Codex's last review.
-In two runs of the same script, because one user can't run both kinds of test here: 111 in the Worker's own runtime, 4 on a real database.
+129 of 129 guards caught when taken out, 26 December 2026, on the code after the last round.
+In two runs of the same script, because one user can't run both kinds of test here: 125 in the Worker's own runtime, 4 on a real database.
 
 
 25 December 2026. 70 were run together after the 26 simulated cases went in. The other four need a real database, which

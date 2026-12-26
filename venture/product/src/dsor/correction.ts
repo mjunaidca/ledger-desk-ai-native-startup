@@ -7,11 +7,17 @@ import type { EntryInput, LedgerLine, Proposal, ProposalState } from "./types";
 
 /** The rulebook's rule for moving an entry inside an open month. */
 const MOVES = "D3.16";
+/** The one setting. Anything but "on" leaves corrections by chat off, for the chat's tool and for the door. */
+export const correctionsOn = (env: { CHAT_CORRECTION?: string }) => env.CHAT_CORRECTION === "on";
+export const isCorrection = (e: Pick<EntryInput, "corrects" | "subject">) => e.corrects !== undefined || Boolean(e.subject?.startsWith("corrects:"));
+export const CORRECTIONS_OFF = "A booked entry can't be moved on a person's request. It takes the document that shows the right account, or the firm's reviewer corrects it in the books themselves.";
+
 /** One correction of one booked entry at a time: the door lets a second one in only when the first was rejected or ran out. */
 export const correctionSubject = (month: string, entryId: string) => `corrects:${month}:${entryId}`;
 
 /** Costs in the rulebook's chart (B2.1, B2.2). A client numbered another way gets no correction without a document. */
 const COST = /^[567]\d{4}$/;
+export const isCost = (account: string) => COST.test(account);
 /** D3.16 corrects receivables, undeposited funds and payables through their own form, and sales tax through its own procedure. */
 export const OWN_PROCEDURE: ReadonlySet<string> = new Set(["11000", "14000", "20000", "24100"]);
 
@@ -59,6 +65,22 @@ export function whyNotCorrect(entry: EntryInput, month: LedgerLine[], client: Gu
   if (guarded) return `Account ${guarded.account} can't be changed on a person's word. Only an amount in one cost account can move to another. Anything else takes a document, its own form or an answer to its open question.`;
   if (!onlyMoves(entry.lines, booked)) return `Without a document an entry only moves an amount entry ${id} booked, out of the account it was put in and into others, and never more than was booked. Anything else needs its document.`;
   return null;
+}
+
+/** A bank, petty cash, undeposited funds or a card: with one of these an entry can be a payment, not a correction. */
+const MONEY = /^(10\d{3}|14000|21\d{3})$/;
+/**
+ * D3.16: receivables, undeposited funds and payables are corrected through their own form, and sales tax through its own
+ * procedure, never by a journal. Whether a document came with it makes no difference. An entry is a correction when it says
+ * so (the rule it names), or when it takes back exactly what the month booked there (a claim credited, a debt debited) and no money moves.
+ */
+export function whyNotByJournal(entry: Pick<EntryInput, "lines" | "ruleId">, month: LedgerLine[], client: Pick<GuardedAccounts, "mappingCheckAccounts" | "formOnlyAccounts">): string | null {
+  const [cash, receivables, payables] = client.mappingCheckAccounts;
+  const own = new Set([...OWN_PROCEDURE, receivables, payables, ...client.formOnlyAccounts]);
+  const money = entry.lines.some((l) => MONEY.test(l.account) || l.account === cash);
+  const takesBack = (l: { account: string; amount: string }) => l.account.startsWith("1") === toCents(l.amount) < 0n;
+  const line = entry.lines.find((l) => own.has(l.account) && (entry.ruleId === MOVES || (!money && takesBack(l) && month.some((b) => b.account === l.account && toCents(b.amount) === -toCents(l.amount)))));
+  return line ? `This corrects what is already booked in ${line.account}. The rulebook corrects that account through its own form or procedure, never by a journal (${MOVES}), so nothing was drafted. Tell the person that the firm's reviewer must correct it in the books themselves.` : null;
 }
 
 /** The costs an entry takes out of their account. */

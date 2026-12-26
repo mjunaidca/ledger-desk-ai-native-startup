@@ -1794,7 +1794,7 @@
   "webhooks": {
     "close.ready": {
       "post": {
-        "description": "Sent when a client's month is signed and handed over. Signed the Standard Webhooks way with the secret shown when the address was added. Sent again until your address answers 2xx, with the same webhook-id: act on each ID once.",
+        "description": "Sent only where webhooks are switched on; where they are off, adding an address is refused and says so. Sent when a client's month is signed and handed over. Signed the Standard Webhooks way with the secret shown when the address was added. Sent again until your address answers 2xx, with the same webhook-id: act on each ID once.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1845,7 +1845,7 @@
     },
     "month.ready_to_sign": {
       "post": {
-        "description": "Version 1. Sent when a month of a client this address was added for waits for a signature. Signed the Standard Webhooks way with this address's own secret, and sent again until your address answers 2xx, with the same webhook-id: act on each ID once. The month may have moved on since \"at\", so fetch the link before you act. A change that would break a reader gets a new version number.",
+        "description": "Version 1. Sent only where webhooks are switched on; where they are off, adding an address is refused and says so. Sent when a month of a client this address was added for waits for a signature. Signed the Standard Webhooks way with this address's own secret, and sent again until your address answers 2xx, with the same webhook-id: act on each ID once. The month may have moved on since \"at\", so fetch the link before you act. A change that would break a reader gets a new version number.",
         "requestBody": {
           "content": {
             "application/json": {

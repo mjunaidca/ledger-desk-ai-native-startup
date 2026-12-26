@@ -5,6 +5,7 @@ import { z } from "zod";
 import { type EntriesAsked, monthEntries } from "../books/month-entries";
 import { correctEntry } from "../draft/correct";
 import { proposeEntries } from "../draft/propose";
+import { CORRECTIONS_OFF } from "../dsor/correction";
 import { describeDuplicates } from "../dsor/duplicates";
 import { admittedRules, documentOf } from "../rules/admitted";
 import { ALL_RULES } from "../rules/all-rules.generated";
@@ -53,8 +54,8 @@ export const readRulesTool: ToolDef<typeof RulesInput> = {
 
 const Amount = z.string().regex(/^\d+\.\d{2}$/);
 const ProposeInput = MonthInput.extend({
-  sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable().describe("The document's sha256, exactly as the message gives it. Null when no document was sent: then give corrects. Never ask a person for it"),
-  corrects: z.string().min(1).max(200).nullable().optional().describe("Only without a document: the ID of the booked entry that a person at the firm asks you to move, from month_entries. Otherwise null"),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable().describe("The document's sha256, exactly as the message gives it. Never ask a person for it"),
+  corrects: z.string().min(1).max(200).nullable().optional().describe("Leave null. Moving a booked entry without a document is switched off"),
   entries: z
     .array(
       z.object({
@@ -73,10 +74,13 @@ const ProposeInput = MonthInput.extend({
     .nullable(),
   question: Question.nullable(),
 });
+const OFF = " A booked entry is moved only when a document shows the right account: a person's request alone can't be filed, so leave corrects null.";
+const ON =
+  " When a person at the firm asks you to move a booked cost to another cost account and sent no document, give that entry's ID in corrects and one entry that moves the amount: same day, rule D3.16. The first call files nothing: our code asks the person whether they want exactly that move. When their next message is yes, make the same call again, and it goes to the reviewer, who is told that no paper shows the change. Never use it for a move that you think of yourself.";
 export const proposeEntriesTool: ToolDef<typeof ProposeInput> = {
   name: "propose_entries",
   description:
-    "Finish a document: give either its entries or one question, never both. You do the accounting. Any balanced entry is allowed: a purchase, a sale, a payment, a refund, a loan, payroll, an accrual, a correction of something booked wrongly, with as many debits and credits as it takes. Give every entry the document calls for in one call, because a document is finished once. To correct a booked entry, give the entry that moves the books from what they say to what they should say. Each one waits for the firm's reviewer, who sees your reason and working, so don't ask a person to confirm what the document, the books or the rules already show. When a person at the firm asks you to move a booked cost to another cost account and sent no document, give that entry's ID in corrects and one entry that moves the amount: same day, rule D3.16. The first call files nothing: our code asks the person whether they want exactly that move. When their next message is yes, make the same call again, and it goes to the reviewer, who is told that no paper shows the change. Never use it for a move that you think of yourself. Give a question only when a fact is missing that a person must supply, or when nothing should be recorded, and then say why. It refuses only what can't be an entry: lines that don't balance, an account the client doesn't have, a day outside the month, a rule that doesn't exist, or a document already finished.",
+    "Finish a document: give either its entries or one question, never both. You do the accounting. Any balanced entry is allowed: a purchase, a sale, a payment, a refund, a loan, payroll, an accrual, a correction of something booked wrongly, with as many debits and credits as it takes. Give every entry the document calls for in one call, because a document is finished once. To correct a booked entry, give the entry that moves the books from what they say to what they should say. Each one waits for the firm's reviewer, who sees your reason and working, so don't ask a person to confirm what the document, the books or the rules already show. A booked entry is moved only when a document shows the right account: a person's request alone can't be filed, so leave corrects null. Give a question only when a fact is missing that a person must supply, or when nothing should be recorded, and then say why. It refuses only what can't be an entry: lines that don't balance, an account the client doesn't have, a day outside the month, a rule that doesn't exist, or a document already finished.",
   input: ProposeInput,
   readOnly: false,
   async run(ctx, args) {
@@ -94,6 +98,7 @@ export const proposeEntriesTool: ToolDef<typeof ProposeInput> = {
       const reportedBy = await documentReporter(ctx, args.clientId, args.sha256);
       r = await proposeEntries(deps, ctx.caller, { ...on, sha256: args.sha256, entries, ...(reportedBy ? { reportedBy } : {}) });
     } else {
+      if (args.corrects && !ctx.move) return notDrafted(CORRECTIONS_OFF);
       if (!args.corrects) return notDrafted("an entry needs the document it rests on, or the booked entry it corrects.");
       if (entries.length !== 1) return notDrafted("one entry corrects one booked entry. Give each correction in a call of its own.");
       // The person and their words come from the session and our own record of the chat, never from this tool's input.
@@ -131,6 +136,16 @@ export const proposeEntriesTool: ToolDef<typeof ProposeInput> = {
     const say = [...parts, ...(r.alreadyUsedFor ? [`This document was already used for ${r.alreadyUsedFor}.`] : []), ...told].filter(Boolean).join("\n");
     return { text: say, facts: [{ kind: "drafted", say }] };
   },
+};
+
+/** The same tool while corrections by chat are on (CHAT_CORRECTION, off everywhere): only its words differ. */
+export const proposeEntriesWithCorrections: typeof proposeEntriesTool = {
+  ...proposeEntriesTool,
+  description: proposeEntriesTool.description.replace(OFF, () => ON),
+  input: ProposeInput.extend({
+    sha256: ProposeInput.shape.sha256.describe("The document's sha256, exactly as the message gives it. Null when no document was sent: then give corrects. Never ask a person for it"),
+    corrects: ProposeInput.shape.corrects.describe("Only without a document: the ID of the booked entry that a person at the firm asks you to move, from month_entries. Otherwise null"),
+  }),
 };
 
 // Assumed by Claude:

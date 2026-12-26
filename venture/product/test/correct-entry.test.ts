@@ -6,12 +6,14 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { describeLink } from "../src/approval/describe";
 import type { Caller } from "../src/dsor/types";
 import { fakeAdapter } from "../src/dsor/adapters";
+import { correctionsOn } from "../src/dsor/correction";
 import { createDoor } from "../src/dsor/door";
 import { memoryStore } from "../src/dsor/store";
 import type { MonthKey } from "../src/month/contract";
 import { admittedRules } from "../src/rules/admitted";
 import { CHAT_TOOLS, runTool, type ToolContext } from "../src/tools/index";
-import { CHAT_INSTRUCTIONS } from "../src/worker/instructions";
+import { CHAT_INSTRUCTIONS, CHAT_INSTRUCTIONS_WITH_CORRECTIONS } from "../src/worker/instructions";
+import { proposeEntriesWithCorrections } from "../src/tools/accounting";
 import type { CloseWorker as CloseWorkerClass } from "../src/worker/close-worker";
 import { EDGE_CHART } from "./edge-cases/chart";
 import { AI, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, PREPARER, REVIEWER } from "./kit";
@@ -27,12 +29,13 @@ const BOOKED = [
   line("L3", "E2", "62100", "87.50", "Fuel for the service van"), line("L4", "E2", "14900", "-87.50", "Fuel for the service van"),
   line("L5", "E4", "62100", "40.00", "Fuel and a part"), line("L6", "E4", "51100", "10.00", "Fuel and a part"), line("L7", "E4", "21100", "-50.00", "Fuel and a part"),
 ];
-async function setUp() {
+/** Corrections by chat are off everywhere (CHAT_CORRECTION). These tests turn them on, and the last ones keep them off. */
+async function setUp(corrections = true) {
   const store = memoryStore();
   const seed = firmSeed(FIRM_A);
   await store.seed({ ...seed, clients: seed.clients.map((c) => (c.clientId === CLIENT_1 ? { ...c, holdingAccounts: ["14900"], mappingCheckAccounts: ["55555", "11000", "20000"] as [string, string, string] } : c)) });
   const fake = fakeAdapter([{ ...booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }), accounts: CHART.map(([account, name]) => ({ account, name, balance: "0.00", currency: "USD" })), lines: BOOKED }]);
-  const door = createDoor({ store, adapterFor: () => fake, rules: admittedRules(), linkSecret: LINK_SECRET, now: () => NOW });
+  const door = createDoor({ store, adapterFor: () => fake, rules: admittedRules(), linkSecret: LINK_SECRET, now: () => NOW, corrections });
   return { store, door, fake };
 }
 let t: Awaited<ReturnType<typeof setUp>>;
@@ -201,7 +204,7 @@ describe("the person asks for this very move", () => {
     expect(text).toMatch(/D3\.16 asks for the answer to a flag, a document or the reviewer's written instruction\. This is only a person's request/);
   });
   it("no instruction or tool text says that a person's word satisfies D3.16", () => {
-    const words = `${CHAT_INSTRUCTIONS}\n${tool("propose_entries").description}`;
+    const words = `${CHAT_INSTRUCTIONS_WITH_CORRECTIONS}\n${proposeEntriesWithCorrections.description}`;
     expect(words).not.toMatch(/word is the answer/i);
     expect(words).toContain("Their request is not the evidence rule D3.16 asks for");
   });
@@ -239,7 +242,7 @@ describe("one correction, whichever way it comes (the door)", () => {
   });
   it("another cost, or a purchase of the same size, is not stopped", async () => {
     await correct();
-    expect((await viaPaper({ date: "2026-11-20", lines: [{ account: "62100", amount: "87.50" }, { account: "20000", amount: "-87.50" }] })).ok).toBe(true);
+    expect((await viaPaper({ date: "2026-11-20", ruleId: "C2.1", lines: [{ account: "62100", amount: "87.50" }, { account: "20000", amount: "-87.50" }] })).ok).toBe(true);
     expect((await viaPaper({ date: "2026-11-20", lines: [{ account: "51100", amount: "-10.00" }, { account: "69200", amount: "10.00" }] }, "d".repeat(64))).ok).toBe(true);
     // A refund of the same size on another day goes to the bank, not to another cost.
     expect((await viaPaper({ date: "2026-11-20", lines: [{ account: "62100", amount: "-87.50" }, { account: "21100", amount: "87.50" }] }, "e".repeat(64))).ok).toBe(true);
@@ -311,8 +314,9 @@ describe("the chat knows whose month it is", () => {
     expect(first).not.toContain("whose ID is client-of-somebody-else");
   });
   /** The staging month in a real chat, and a way to say something: `typed` as the app sends it, or a phone's text without it. */
-  const booked = async () => {
+  const booked = async (setting: string | undefined = "on") => {
     const { key, person, stub, chat } = await chatOf();
+    await runInDurableObject(stub, async (o) => { const w = o as unknown as { env: Env }; w.env = { ...w.env, CHAT_CORRECTION: setting }; });
     await chat.askAsIn(person, key, { text: "hello", requestId: "q0" });
     // The made-up month's books, with the staging entry in them.
     await runInDurableObject(stub, async (o, s) => {
@@ -351,6 +355,17 @@ describe("the chat knows whose month it is", () => {
     for (const words of ["show me the 87.50", "yes, but only half", "what is it for?", "no"]) expect(await c.say(words), words).not.toContain(FILED);
     expect(await c.filed()).toBe(0);
   });
+  it("END TO END: with the setting off, or not there, the same request and yes file nothing", async () => {
+    for (const setting of ["off", undefined]) {
+      const c = await booked(setting ?? "");
+      for (const words of [PLEASE, "Yes!"]) {
+        const said = await c.say(words);
+        expect(said).not.toContain(FILED);
+        expect(said).not.toContain("Answer yes");
+      }
+      expect(await c.filed()).toBe(0);
+    }
+  });
   it("END TO END: a yes counts only as the very next message", async () => {
     const c = await booked();
     await c.say(PLEASE);
@@ -386,6 +401,41 @@ describe("the chat knows whose month it is", () => {
     await c.say(PLEASE);
     expect(await c.say("yes", "")).not.toContain(FILED);
     expect(await c.filed()).toBe(0);
+  });
+});
+
+describe("corrections by chat are off (Codex, 26 December 2026: a typed yes is not the evidence D3.16 asks for)", () => {
+  const asked = { key: "k", say: "Is that right?" };
+  it("only the exact word turns them on, and no place we deploy to does", async () => {
+    for (const v of [undefined, "", "off", "On", "true", "1"]) expect(correctionsOn({ CHAT_CORRECTION: v }), String(v)).toBe(false);
+    expect(correctionsOn({ CHAT_CORRECTION: "on" })).toBe(true);
+    expect((env as Env).CHAT_CORRECTION).not.toBe("on");
+  });
+  it("OFF: the tool files nothing and asks nothing, also when the AI names an entry, and says what does work", async () => {
+    t = await setUp(false);
+    const { text } = await correct({}, {}, { move: undefined });
+    expect(text).toMatch(/can't be moved on a person's request.*document.*reviewer/);
+    expect(text).not.toContain("Answer yes");
+    expect(await waiting()).toEqual([]);
+  });
+  it("OFF: the door refuses it too, whoever calls it", async () => {
+    t = await setUp(false);
+    expect((await correct()).text).toMatch(/can't be moved on a person's request/);
+    const old = { clientId: CLIENT_1, month: MONTH, date: "2026-11-03", memo: "Paper", currency: "USD", lines: [{ account: "62100", amount: "-87.50" }, { account: "69200", amount: "87.50" }], ruleId: "D3.16", rulebookVersion: admittedRules().version, subject: `corrects:${MONTH}:E2` };
+    for (const entry of [old, { ...old, corrects: "E2" }]) expect(await t.door.propose(AI, { entry, idempotencyKey: `off-${++calls}`, reportedBy: PREPARER.userId, forReviewer: { ownDecision: true, notes: [asked.say] } })).toMatchObject({ ok: false, code: "POLICY_DENIED" });
+    expect(await waiting()).toEqual([]);
+  });
+  it("OFF: one drafted and approved while they were on is not posted", async () => {
+    await correct();
+    const [p] = await waiting();
+    await t.door.decideException(REVIEWER, { proposalId: p!.id, payloadHash: p!.payloadHash, decision: "approve", channel: { kind: "screen" } });
+    const off = createDoor({ store: t.store, adapterFor: () => t.fake, rules: admittedRules(), linkSecret: LINK_SECRET, now: () => NOW });
+    expect(await off.execute(AI, { proposalId: p!.id })).toMatchObject({ ok: false, code: "STALE_STATE" });
+    expect(t.fake.posted()).toEqual([]);
+  });
+  it("OFF: the AI is told so, and no longer told to ask for a yes", () => {
+    expect(CHAT_INSTRUCTIONS).toContain("moved with the document that shows the right account");
+    for (const words of [CHAT_INSTRUCTIONS, tool("propose_entries").description]) expect(words).not.toMatch(/next message is yes/);
   });
 });
 

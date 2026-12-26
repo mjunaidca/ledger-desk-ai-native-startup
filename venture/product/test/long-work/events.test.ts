@@ -215,9 +215,9 @@ describe("events by webhook", () => {
 // Step 24 (founder's decision, 18 December 2026): roles are a list. A person hears an event when any of their roles does.
 describe("who hears an event, with several roles", () => {
   it("an owner who is also the reviewer hears what a reviewer hears; an owner alone hears nothing", () => {
-    expect(eventList(["owner", "reviewer"]).map((e) => e.name)).toEqual(eventList(["reviewer"]).map((e) => e.name));
-    expect(eventList(["owner", "reviewer"]).length).toBeGreaterThan(0);
-    expect(eventList(["owner"])).toEqual([]);
+    expect(eventList(["owner", "reviewer"], true).map((e) => e.name)).toEqual(eventList(["reviewer"], true).map((e) => e.name));
+    expect(eventList(["owner", "reviewer"], true).length).toBeGreaterThan(0);
+    expect(eventList(["owner"], true)).toEqual([]);
     expect(mayHear("close.ready_to_approve", ["viewer", "reviewer"])).toBe(true);
     expect(mayHear("close.ready_to_approve", ["viewer", "preparer"])).toBe(false);
     expect(mayHear("close.waiting_for_you", ["viewer", "preparer"])).toBe(true);

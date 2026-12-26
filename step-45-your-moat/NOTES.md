@@ -51,24 +51,26 @@ Run in the cloud on 24 December 2026, on a copy of the code that is not committe
 | Architecture check, and the tests that break its rules | Passed, 30 of 30 |
 | Connector checks and release gate, no model called | 27 of 27 |
 | Types, product and web page | Clean |
-| Guards taken out on purpose | [115 of 115 caught](evidence/break-guards.txt), all run again on 26 December 2026 after the last repairs. The first run caught 32 of 34, so two tests were added. Three guard a fix made after a second look: an entry changed in QuickBooks before a lost answer is settled is no longer recorded as posted. Sixteen guard the fixes made after Codex's review, below. Eleven guard my decision that one company serves one firm; [this is its test failing](evidence/two-firms-test-failing.txt) with the guard taken out |
+| Guards taken out on purpose | [129 of 129 caught](evidence/break-guards.txt), all run again on 26 December 2026 after the last round, 14 of them new. The first run caught 32 of 34, so two tests were added. Three guard a fix made after a second look: an entry changed in QuickBooks before a lost answer is settled is no longer recorded as posted. Sixteen guard the fixes made after Codex's review, below. Eleven guard my decision that one company serves one firm; [this is its test failing](evidence/two-firms-test-failing.txt) with the guard taken out |
 | Hard cases from the AI expert, on a real AI, 25 December 2026 | **Our worker loses to plain Claude: 5 of 26 right, against 20.** It drafted nothing: it asked in all 10 cases that needed an entry, and in 5 of those the whole right entry is inside its question (a separate count, which doesn't change the score). The chat can only draft purchases. The first run of our worker, 0 of 26, was invalid because the test set-up was broken. $2.49 for the three runs. [The score, the cause and what would prove a fix](evidence/hard-cases/README.md). No real cases yet |
 | Edge-case suite after the simulated cases got their own place, 25 December 2026 | 48 of 48 passed, then 52 of 52 after the set-up was fixed, and [its first 17 guards caught](evidence/break-guards.txt), with 6 more on the paid run's limit and marks. The marks for the paid comparison were fixed [before any run](../venture/product/docs/edge-cases.md#what-counts-as-beating-plain-claude). It holds 26 cases from the AI expert: 20 our worker can be tested on, 6 our product can't answer yet. Six more are [held out, because our rulebook gives another answer](simulated-cases-vs-rulebook.md). |
 | The freed worker, 25 December 2026 | My pick: the worker sees the booked entries, does the accounting and proposes any entry; code guards only safety; a person approves. Built with no AI spend. 2,543 Worker tests passed, and [19 of 19 safety checks caught](evidence/freed-worker/README.md) when taken out. A real AI then used it on 30 new cases, next row |
 | Three-way test, 25 December 2026, 30 new cases from the AI expert, $2.96 of the $7.50 I allowed | **Unclear: no sign that our rules help.** Our worker with our rules 29 right, without them 30, plain Claude 30. The cases were too easy for a win. [Result and limits](evidence/three-way-test/README.md) |
 | Our worker on a model that isn't Claude, 25 December 2026, GLM-5.3 | **Nothing shown.** Of 30: 8 right, 17 wrong, 1 no answer, 4 not reached. The model never saw the papers, because we hand them over in a form only Claude takes. [What happened, and what it tells us](evidence/second-model/README.md) |
 | Losing Claude's app, on staging, 25 December 2026 | **The month finished on our own pages** in under two minutes, with the app refused. It was signed with three open items, one of them a question nobody answered. A person still can't add a client or answer a question there. [What was tried and what was only read](../venture/docs/growth-and-platform-risk.md#the-rehearsal) |
-| Moving a booked entry by chat, on staging, 25 December 2026 | **Failed, three tries of three: nothing was proposed.** Our tool asked for a paper's fingerprint that nobody had, and the chat didn't tell the AI which client it was about. Fixed the same day, then repaired on 26 December after Codex's review. **Not yet shown with a real AI on staging.** [What happened](evidence/move-by-chat/README.md) |
+| Moving a booked entry by chat, on staging, 25 December 2026 | **Failed, three tries of three: nothing was proposed.** Our tool asked for a paper's fingerprint that nobody had, and the chat didn't tell the AI which client it was about. Fixed the same day, then repaired on 26 December after Codex's review. **Tried once more on staging on 26 December 2026, and not shown:** the test script left the question about the 87.50 unanswered, so nothing was booked to move, and then the network broke off the first chat message. $0.11. **It is switched off in this release.** [What happened](evidence/move-by-chat/README.md) |
 | After the repairs of Codex's last review, 26 December 2026 | 2,987 of 2,987 Worker tests pass, and types and the architecture check. The database tests: 1,137 of 1,139 pass on the cloud computer. The other two are script tests that fail there without this change too, and one more test is skipped. The new tests ran on the old code first, and 59 of 314 failed |
+| The last round, 26 December 2026: correction by chat and webhooks switched off | 3,092 of 3,092 Worker tests pass, and types and the architecture check. The database tests: 1,153 of 1,155 pass on the cloud computer, and one more is skipped. The other two are the same two script tests that fail there without this change. The new tests ran on the old code first, and 27 of 219 failed. Two older database tests failed at first and were put right: one now turns the setting on, and the built screens got a new stamp, with the screens themselves unchanged |
 | Intuit's sandbox | **Passed 8 of 8 on 25 December 2026, on the second run.** The first got 4 of 8: QuickBooks writes ten cents as `-.10` and we refused that. Fixed, with tests that failed first. A third run then put the whole shared contract there: 13 of 17 checks pass, and the other 4 need two clients with a company each. **With a second practice company all 17 passed on 26 December 2026**: 19 of 19 tests, one run, none skipped, by the bar fixed before it. [All runs, the fault and what is still unproven](evidence/sandbox/README.md) |
 
 The two failures: the built screens were out of date because of files changed here, so they were built again (only their stamp changed); and the test user could not write to a folder on the cloud machine.
 
-**What a preparer can and can't do in our chat, since that fix:**
+**How a booked entry is corrected, in this release:**
 
-- **Can:** ask to move an amount of one booked entry from one cost account to another, in a month that is still open. The worker asks back with the exact amount and both accounts, and files it only after a typed "yes". The reviewer decides, and reads "No document", the question, the yes and the preparer's own words.
-- **Can't:** correct a month that is signed, approve or book anything, or touch any account that isn't a cost: the bank, a card, undeposited funds, sales tax, loans, what customers owe or what is owed to suppliers.
-- **What the preparer says is only a request.** Rule D3.16 asks for evidence of the right treatment, and nothing here claims that a person's word is that evidence. The reviewer must judge it. No accountant has looked at this procedure yet.
+- **With a document that shows the right account.** The preparer sends it in the chat, and the correction waits for the reviewer's own decision.
+- **Not on the preparer's word alone.** That is built, tried and switched off ([why](#the-last-round-26-december-2026)). The worker says so, and says that the document or the reviewer can put it right. Our own pages can't correct a booked entry either: the reviewer does it in the books.
+- **Never through an account with its own form or procedure:** what customers owe, undeposited funds, what is owed to suppliers and sales tax. It is refused, with a document too.
+- **Not in a month that is signed.**
 
 ## Where this differs from the step
 
@@ -89,7 +91,8 @@ The step says to build the adapter against the vendor's sandbox. There was no In
 | A second model that may do our main work | A way to give our papers to a model that isn't Claude. The one run we made couldn't show anything without it |
 | Corrections feeding the learning loop | Step 43 |
 | The page where a reviewer says what became of an entry that can't be found in QuickBooks. The part of the door behind it is built and tested | Must exist before the adapter is switched on |
-| A real AI filing a move that a preparer asks for in the chat | One run on staging, after the repaired version is there |
+| Moving a booked entry on a preparer's word in the chat. Switched off | [Its sign-off](../venture/product/docs/deploy.md#switched-off-until-signed-off-step-45): evidence that rule D3.16 accepts, a repaired test script and one full run with a real AI |
+| Webhooks on production. Switched off | [Their sign-off](../venture/product/docs/deploy.md#switched-off-until-signed-off-step-45), when a firm wants to use one |
 | Correcting a month that is already signed, by chat | Not built. The reviewer must say how |
 | My own grade | The close. Codex's last review is below |
 
@@ -123,7 +126,7 @@ Not fixed, and why:
 
 ## Codex's last review, 26 December 2026
 
-Codex read the whole release on 26 December 2026 and held it. **Step 45 got 4.5 out of 10, or 5.5 with my own lines filled in.** That is below the pass mark of 7, and it is about the code before the repairs below. Codex has not looked again.
+Codex read the whole release on 26 December 2026 and held it. **Step 45 got 4.5 out of 10, or 5.5 with my own lines filled in.** That is below the pass mark of 7, and it is about the code before the repairs below. Codex then read the repairs, held the release again and gave 5.0, or 6.0 with my lines: [the last round](#the-last-round-26-december-2026).
 
 Claude checked each finding in the code. The five that held the release were real. Each repair has tests that failed on the old code first.
 
@@ -147,10 +150,34 @@ Claude checked each finding in the code. The five that held the release were rea
 | A reviewer can sign in the moment while the chat is still drafting | The draft stays in the signed month, where nothing can post it |
 | The proposal and the record made before sending are two saves, so a crash between them can leave them apart | Nothing is sent again. The entry stands as "not known" until it is looked up. It needs a change to the door's storage, before QuickBooks is switched on |
 | An entry from a person's own AI app, or from the month's own worker, can still be in the batch when its rule allows it | The reviewer sees each line of the batch. The server can't tell what an AI read from what it worked out |
-| Addresses already registered twice stay so | The owner removes one by hand on their page |
-| A message already on its way can't be called back when its address is removed | True of any message |
+| Addresses already registered twice stay so | The owner removes one by hand on their page. Nothing is sent on production while webhooks are off |
+| A message can still leave in the moment after its address is removed | The look at the address comes right before the sending, and some moment always remains. Nothing is sent on production while webhooks are off |
 | A real second correction of the same size, between the same accounts, may be refused | Refusing is safer than booking twice. The reviewer can still make it in the books themselves |
 
+## The last round, 26 December 2026
+
+Codex read the repairs and still held production: **5.0 out of 10, or 6.0 with my own lines filled in**, and it says that a message sent twice meets an automatic fail. This time we cut instead of adding. Codex has not looked at the result.
+
+| What Codex found | What was done |
+| --- | --- |
+| A preparer's typed yes isn't the evidence that rule D3.16 asks for, and the reviewer could still approve | **Correction by chat is switched off**, on staging too. One setting, `CHAT_CORRECTION`, and only the exact word `on` turns it on. The chat's tool refuses it, and so does the door when an entry is saved and again just before it is posted |
+| A document could still correct an account that has its own form, with only a warning | **Refused.** The door doesn't save it |
+| Two matching corrections, both approved, could post twice, or cancel each other so that neither posts. One saved by the older version could slip through | **Can't happen while correction by chat is off.** The two were always one from the chat and one from a paper. The chat's one is now cancelled before the two are compared, also when the older version saved it, so it can't post and the two can't cancel each other. An old one that still waits does stop a new draft from a paper, until the reviewer rejects it. Before the switch goes on, this must be solved for two approvals at the same moment |
+| A webhook can be sent twice when the answer to the first sending is lost, or leave in the moment after its address is removed | **All webhooks are switched off on production.** One setting, `WEBHOOKS`. While it is off nothing is posted, and adding an address is refused with the words "webhooks are not switched on yet", on the owner's page, in the API and in an AI app. Seeing and removing an address still work |
+
+**Why correction by chat is off when it is built and tested.** The worker asks for the exact move and waits for a typed yes. That proves who asked. It doesn't prove that the new account is right, and rule D3.16 wants a flag answer, a document or a written instruction for that. No accountant has said that a preparer's yes is enough. It was also never shown with a real AI: three tries failed on 25 December, and the one on 26 December broke off.
+
+**Why a webhook is sent again when no answer comes, for the grader.** Our sender can't tell "it never arrived" from "it arrived and the answer was lost". So it sends the same message again, with the same `webhook-id`, and the receiver can drop the repeat by that ID. The message is a notice with a client's ID, a month and a link. It books nothing, approves nothing and moves no money. The other choice is to send once and never again, and then a firm can miss that its month is waiting, without anyone knowing. We chose the repeat. Because the rubric fails a side effect that can happen twice, and nobody uses this yet, it stays off on production until the founder signs it off.
+
+**What was looked at before switching webhooks off.** The checklists of steps 23, 29 and 45 ask for webhooks that are built, signed and tested. None asks for them live on production. Step 23's "Done when" names staging, where they stay on. Whether an address is registered on production was not looked at from here. Our notes say that no AI app ever subscribed and that no real firm uses them.
+
+**What this doesn't solve:**
+
+- An entry counts as a correction when it names rule D3.16, or when it takes back exactly what was booked in one of those accounts and no money moves. A partial correction under another rule's name still gets a warning only, and the reviewer decides.
+- A supplier's credit for the whole of a bill in the same month looks the same as taking the bill back, so it is refused too. The reviewer enters it in the books.
+- The written instruction that rule D3.16 allows can't be attached here. So there is no exception.
+
+**The month that waited for its signature with nothing booked.** On staging a month reached its signature while the question about the 87.50 was open. That is meant, by a decision of 18 December 2026: a month doesn't stop for an unanswered question. The question is handed over as an open item. The reviewer can't sign until they have written what happens to each open item, and the balance of the account the question is about is left unsigned. The fault was in our test script, which stopped answering questions too early.
 
 ## One QuickBooks company, one accounting firm at a time
 
@@ -208,7 +235,8 @@ What it costs, and what it does not cover:
 | Three-way test on 30 cases | $2.96 | [The runs' own count](evidence/three-way-test/README.md) |
 | Intuit's sandbox | $0 | Practice companies are free |
 | Second model, three examples and 30 cases | $2.50 of the $3, from the Cloudflare account | [The runs' own count](evidence/second-model/README.md) |
-| **Paid in all, with the rehearsal below** | **$7.98** | Worked out by our code from the tokens used and the public prices. The bill itself was not opened for this |
+| **Paid in all, with the two staging runs below** | **$8.09** | Worked out by our code from the tokens used and the public prices. The bill itself was not opened for this |
+| One try at moving an entry by chat on staging, broken off, 26 December 2026 | $0.11, not the $0.04 planned | The firm's own count, `spentUsd` 0.112517 |
 | Cut-off rehearsal on staging | $0.03 of the $1 | [The run's own count](evidence/cut-off-rehearsal/run-2026-12-25.txt) |
 
 The building, the reviews and the AI that wrote the cases ran inside my Claude and ChatGPT plans. What that would have cost by itself: not recorded.
@@ -227,13 +255,15 @@ Not graded yet. A grade now would only measure the half that is built.
 - A QuickBooks company is told apart by its number and by which Intuit service it is on, sandbox or live.
 - A reviewer who has looked in QuickBooks may settle an unknown outcome alone. The page can ask for a second person if I want one.
 - "Max work" (my words, 24 December 2026) covers building before my "Done when". The step's decisions stay mine.
-- The decision log has eight rows for this step, all of 25 December 2026.
+- The decision log has nine rows for this step: eight of 25 December 2026 and one of 26 December.
 - "picks ok" covers all of Claude's picks in one list: the risks, the platform, the scores, the weakest moat, the thresholds, the pivot, the answer to the rival and the date for Intuit.
 - "Block" also covers a client's own two entries in one firm, which was refused already.
 - Removing Ledger Desk inside QuickBooks counts as disconnecting the old firm.
 - A typed "yes" to our exact question shows that the preparer asked for that move, and nothing about whether it is right.
 - Cost accounts are the ones numbered 5, 6 or 7, as in our own chart.
-- Codex's score of 4.5 stands until Codex looks again. Claude did not regrade its own repairs.
+- Codex's newest score, 5.0, stands until Codex looks again. Claude did not regrade its own repairs.
+- "On staging" webhooks may stay on, because only made-up firms are there.
+- An entry that takes back exactly what was booked in an account with its own form, with no money moving, is a correction whatever rule it names.
 
 ## Reflection
 

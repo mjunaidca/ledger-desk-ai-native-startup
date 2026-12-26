@@ -74,6 +74,10 @@ interface LedgerDeskEnv {
   PRIVACY_FILTER_URL?: string;
   /** Step 37: "on" turns on the paid check, the daily bills and Stripe's messages. "off" or not set: nothing is charged or checked. Anything else is an error. */
   BILLING?: string;
+  /** Step 45: only the exact word "on" lets a person have a booked entry moved by chat with no document (src/dsor/correction.ts). It is off everywhere: a typed yes is not the evidence rule D3.16 asks for. */
+  CHAT_CORRECTION?: string;
+  /** Step 45: only the exact word "on" lets the product post to a webhook address or keep a new one (src/mcp/webhooks.ts). Off on production until the founder signs it off (docs/deploy.md). */
+  WEBHOOKS?: string;
   /** Step 37: Stripe's test key (sk_test_ or rk_test_; any other is refused) and its webhook's secret. Worker secrets. */
   STRIPE_SECRET_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;

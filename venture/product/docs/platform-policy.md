@@ -79,12 +79,14 @@ The firm chooses the app, and that app's company sees what our tools return, und
 
 ## 6. Messages a firm's software may subscribe to
 
+**Off on production since 26 December 2026**, by one setting, `WEBHOOKS` ([what must happen before it goes on](deploy.md#switched-off-until-signed-off-step-45)). While it is off nothing is sent, and adding an address answers 409 and says so. A program with a key can ask how a month stands at any time.
+
 | Event | When |
 | --- | --- |
 | `close.ready` | A client's month is signed and ready to collect |
 | `month.ready_to_sign` (step 45) | A client's month waits for a signature |
 
-It carries the client, the month and a link to fetch it, never an amount or a name. It is signed, retried when it fails, and carries an ID so that receiving it twice does nothing twice. A new address hears only about months signed after it was added.
+It carries the client, the month and a link to fetch it, never an amount or a name. It is signed, retried when it fails, and carries an ID that stays the same when it is sent again, so the receiver can drop a repeat. A new address hears only about months signed after it was added.
 
 ### `month.ready_to_sign`, for one client's accountant
 

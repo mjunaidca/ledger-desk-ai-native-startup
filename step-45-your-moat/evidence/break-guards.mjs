@@ -14,6 +14,7 @@ const HOOK = "src/platform/webhook.ts", CO = "src/month/coordinator.ts", COMPANY
 const SIGN = T("test/cross-tenant/ready-to-sign.test.ts"), OWNER = T("test/api/company.test.ts");
 const KIT = "test/edge-cases/kit.ts", EDGE = T("test/edge-cases");
 const DOOR = "src/dsor/door.ts", CORR = "src/dsor/correction.ts", CHAT = "src/worker/close-worker.ts", FOR = T("test/quickbooks/approved-for.test.ts");
+const SWITCH = T("test/long-work/webhook-switch.test.ts"), IN = "src/mcp/deliver-in.ts";
 const GUARDS = [
   ["an approved entry goes only to the books it was approved for", DOOR, "const port = deps.adapterFor(b, p.books);", "const port = deps.adapterFor(b, client.adapter);", T("test/dsor/approval-books.test.ts")],
   ["the month's worker can still draft on the stand-in books", "src/worker/dev-world.ts", "whichBooks: undefined, ", "", T("test/month/chat-expense.test.ts", "-t", "same message again")],
@@ -122,7 +123,7 @@ const GUARDS = [
   ["a phone's file or voice note is not the person's typing", "src/channels/handle.ts", "...(doc ? {} : { typed: words.text })", "typed: words.text", T("test/channels/channels.test.ts")],
   ["the client's own cash account is protected", CORR, "...client.mappingCheckAccounts,", "", T("test/correct-entry.test.ts")],
   ["only costs move without a document", CORR, "!COST.test(l.account) || ", "", T("test/correct-entry.test.ts")],
-  ["the door checks a correction itself", DOOR, "if (entry.corrects !== undefined || entry.subject?.startsWith(\"corrects:\")) {", "if (false) {", T("test/correct-entry.test.ts")],
+  ["the door checks a correction itself", DOOR, "if (isCorrection(entry)) {", "if (false) {", T("test/correct-entry.test.ts")],
   ["the door wants the person and the reviewer's own decision", DOOR, "if (req.reportedBy === undefined || !req.forReviewer?.ownDecision) throw", "if (false) throw", T("test/correct-entry.test.ts")],
   ["the same correction is not drafted by two ways", DOOR, "if (twice) throw new Refusal(", "if (false && twice) throw new Refusal(", T("test/correct-entry.test.ts")],
   ["the same correction is not posted twice", DOOR, "if (couldRepeat(p.entry) && repeats(", "if (false && repeats(", T("test/correct-entry.test.ts")],
@@ -133,6 +134,21 @@ const GUARDS = [
   ["one address and event is one subscription, at the same moment", "src/month/coordinator.ts", "addressOf(h) === addressOf(hook))) return false;", "false)) return false;", SIGN],
   ["a missing amount is not zero", QB, "centsThere(l.Amount === undefined || l.Amount === null ? undefined : String(l.Amount), \"a line of its journal entry\")", "cents(String(l.Amount ?? \"\"))", ADAPTER],
   ["an unknown side is not a debit", QB, "if (side !== \"Debit\" && side !== \"Credit\") throw", "if (false) throw", ADAPTER],
+  // The last round, 26 December 2026: what is switched off stays off.
+  ["corrections by chat are off unless the setting is exactly on", CORR, 'env.CHAT_CORRECTION === "on"', "Boolean(env.CHAT_CORRECTION)", T("test/correct-entry.test.ts")],
+  ["the chat's tool files no correction while they are off", "src/tools/accounting.ts", "if (args.corrects && !ctx.move) return notDrafted(CORRECTIONS_OFF);", "", T("test/correct-entry.test.ts")],
+  ["the door saves no correction while they are off", DOOR, "if (!deps.corrections) throw deny(CORRECTIONS_OFF);", "", T("test/correct-entry.test.ts")],
+  ["a correction drafted before is not posted while they are off", DOOR, "if (!deps.corrections && isCorrection(p.entry)) {", "if (false) {", T("test/correct-entry.test.ts")],
+  ["a document can't correct an account that has its own form", DOOR, "if (byForm) throw deny(byForm);", "", T("test/propose-entries.test.ts")],
+  ["a set is refused before any of it is drafted", "src/draft/propose.ts", "if (byJournal) return no(byJournal);", "", T("test/propose-entries.test.ts")],
+  ["taking back what was booked is a correction, whatever rule it names", CORR, "(!money && takesBack(l) &&", "(false && takesBack(l) &&", T("test/propose-entries.test.ts")],
+  ["webhooks are off unless the setting is exactly on", "src/mcp/webhooks.ts", 'env.WEBHOOKS === "on"', "Boolean(env.WEBHOOKS)", SWITCH],
+  ["nothing is posted to an AI app while webhooks are off", IN, '"RECORDS_DB" | "WEBHOOKS">, firmId: string): Promise<void> {\n  if (!webhooksOn(env) || !env.RECORDS_DB) return;\n  const sql', '"RECORDS_DB" | "WEBHOOKS">, firmId: string): Promise<void> {\n  if (!env.RECORDS_DB) return;\n  const sql', SWITCH],
+  ["nothing is posted to a firm's own address while webhooks are off", IN, "if (!webhooksOn(env) || !env.RECORDS_DB) return;\n  const hooks", "if (!env.RECORDS_DB) return;\n  const hooks", SWITCH],
+  ["an AI app is told that webhooks are off", "src/mcp/server.ts", "if (c.webhooks !== true) throw", "if (false) throw", SWITCH],
+  ["an AI app is not offered a webhook while they are off", "src/mcp/events.ts", 'delivery: webhooks ? ["poll", "webhook"] : ["poll"],', 'delivery: ["poll", "webhook"],', SWITCH],
+  ["the owner is told that webhooks are off", COMPANY, "if (d.webhooks !== true) return refuse(409, WEBHOOKS_OFF);", "", OWNER],
+  ["production carries webhooks off", "cloudflare.config.ts", 'WEBHOOKS: bindings.text(production ? "off" : "on")', 'WEBHOOKS: bindings.text("on")', SWITCH],
 ];
 const only = process.argv.slice(2).join(" ");
 const queue = GUARDS.filter(([what]) => what.includes(only)).map((g, i) => [i, g]);

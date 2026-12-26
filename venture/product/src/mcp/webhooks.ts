@@ -35,6 +35,14 @@ export interface HookStore {
   release(firmId: string, id: string, holder: string): Promise<void>;
 }
 
+/**
+ * Step 45: the one switch for every webhook we send, to an AI app (this file) and to a firm's own software or an accountant
+ * (src/platform/webhook.ts). Anything but "on" is off: nothing is posted and no address is taken. What is kept stays kept,
+ * so an address can still be seen and removed.
+ */
+export const webhooksOn = (env: { WEBHOOKS?: string }) => env.WEBHOOKS === "on";
+export const WEBHOOKS_OFF = "Ledger Desk's webhooks are not switched on yet, so this address was not added and nothing will be sent to it.";
+
 /** Ends every subscription made in one person's name (step 24, F-21: they disconnected their AI apps). */
 export async function dropHooksOf(hooks: Pick<HookStore, "list" | "drop">, firmId: string, userId: string): Promise<void> {
   for (const h of await hooks.list(firmId)) if (h.userId === userId) await hooks.drop(firmId, h.id);

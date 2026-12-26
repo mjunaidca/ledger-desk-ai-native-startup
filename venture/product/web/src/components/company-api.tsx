@@ -29,6 +29,8 @@ function Once({ what, value, done }: { what: string; value: string; done: () => 
 export function CompanyApi() {
   const [seen, setSeen] = useState<Keys | null>(null);
   const [hooks, setHooks] = useState<Hook[]>([]);
+  /** Step 45: false while Ledger Desk's webhooks are off: no address can be added and none is told. */
+  const [sending, setSending] = useState(false);
   const [scope, setScope] = useState<Key["scope"]>("viewer");
   const [picked, setPicked] = useState<string[]>([]);
   /** Step 45: the one client whose accountant this address belongs to, or none for the firm's own program. */
@@ -38,10 +40,11 @@ export function CompanyApi() {
   const [busy, setBusy] = useState(false);
 
   async function load() {
-    const [k, h] = await Promise.all([api<Keys>("/api/v1/keys"), api<{ webhooks: Hook[] }>("/api/v1/webhooks")]);
+    const [k, h] = await Promise.all([api<Keys>("/api/v1/keys"), api<{ sending: boolean; webhooks: Hook[] }>("/api/v1/webhooks")]);
     if (!k.ok || !h.ok) return setError("Your keys could not be loaded. Reload the page.");
     setSeen(k.data);
     setHooks(h.data.webhooks);
+    setSending(h.data.sending);
   }
   useEffect(() => void load(), []);
 
@@ -126,11 +129,11 @@ export function CompanyApi() {
 
       {hooks.map((h) => (
         <div key={h.id} className="space-y-1">
-          <p className="break-all text-sm">We tell {h.url} when {h.clientIds ? `a month of ${h.clientIds.join(", ")} is ready to sign` : "a client's month is signed"}.</p>
+          <p className="break-all text-sm">{sending ? "We tell" : "Off for now: once messages are on we tell"} {h.url} when {h.clientIds ? `a month of ${h.clientIds.join(", ")} is ready to sign` : "a client's month is signed"}.</p>
           <Button size="sm" variant="outline" disabled={busy} onClick={() => void run(async () => void (await send(`/api/v1/webhooks/${h.id}/remove`, {})))}>Stop telling this address</Button>
         </div>
       ))}
-      <form className="space-y-2" onSubmit={addHook}>
+      {sending ? <form className="space-y-2" onSubmit={addHook}>
         <Label htmlFor="hook-url">Tell a program about your clients' months</Label>
         <div className="flex flex-wrap gap-1" role="radiogroup" aria-label="What the address is told">
           {["", ...seen.clients].map((c) => (
@@ -139,7 +142,7 @@ export function CompanyApi() {
         </div>
         <Input id="hook-url" name="hook-url" type="url" placeholder="https://your-program.example/ledger" required />
         <Button type="submit" variant="outline" className="w-full" disabled={busy}>Add this address</Button>
-      </form>
+      </form> : <p className="text-sm text-muted-foreground">Telling a program about a month is not switched on yet, so no address can be added. A program with a key can ask how a month stands.</p>}
     </div>
   );
 }

@@ -67,8 +67,8 @@ const payloadSchema = {
   required: ["taskId", "clientId", "month", "state", "summary"],
 };
 
-/** events/list for one person's roles: only the events this person may hear. */
-export function eventList(roles: readonly FirmRole[]) {
+/** events/list for one person's roles: only the events this person may hear. A webhook is named only while webhooks are on. */
+export function eventList(roles: readonly FirmRole[], webhooks: boolean) {
   return EVENT_NAMES.filter((n) => mayHear(n, roles)).map((name) => ({
     name,
     title: name === "close.ready_to_approve" ? "A month waits for the reviewer" : "A month waits for a person",
@@ -76,7 +76,7 @@ export function eventList(roles: readonly FirmRole[]) {
       name === "close.ready_to_approve"
         ? "Fires when one of your clients' months waits for the reviewer to approve its entries or sign its workpapers. The decision is taken on Ledger Desk's page, never in the chat."
         : "Fires when one of your clients' months stops, cannot tell whether an entry reached the books, expires or is rejected.",
-    delivery: ["poll", "webhook"],
+    delivery: webhooks ? ["poll", "webhook"] : ["poll"],
     inputSchema: { type: "object", properties: { clientId: { type: "string", description: "Only this client's months. Leave out for all of yours." } }, additionalProperties: false },
     payloadSchema,
   }));

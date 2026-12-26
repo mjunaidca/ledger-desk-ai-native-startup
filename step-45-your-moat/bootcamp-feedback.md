@@ -30,6 +30,9 @@
 | 2026-12-26 | Codex held the release. The fix that let a preparer move a booked entry by chat trusted the AI to say what the person had asked for. All our tests passed, because each one gave the AI an honest request. The rules now sit where an entry is saved, and the person says yes to the exact move. | |
 | 2026-12-26 | A lost answer to "register this address" made a second registration, and every message went out twice. We had written that down as acceptable, because the owner could see both. Codex calls it an automatic fail: it was a real side effect happening twice. | |
 | 2026-12-26 | With a second practice company, all 17 checks passed at Intuit on the first run. The bar was written before the run. | |
+| 2026-12-26 | Codex held the release a second time. Our repair proved who had asked for a correction, but the rule asks for proof that it is right. So we switched the whole thing off instead of repairing it again. | |
+| 2026-12-26 | A message that is sent again when its answer is lost is normal practice for webhooks, and the course's rubric fails a side effect that can happen twice. Nobody uses ours yet, so they are off on production until someone wants one. | |
+| 2026-12-26 | The one staging run of the correction proved nothing: our script stopped answering questions too early, and then went on after its own check had failed. It cost three times the plan. | |
 
 ## Assumed by Claude
 

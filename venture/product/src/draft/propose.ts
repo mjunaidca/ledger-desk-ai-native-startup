@@ -4,7 +4,7 @@
 // entry: a received document of this client, exact amounts that balance, accounts the client has, an admitted rule, a day
 // in the open month, and nothing recorded twice. What an accountant could argue about is told to the reviewer beside the
 // entry, which then waits for its own decision. It refuses nothing for its accounting.
-import { OWN_PROCEDURE, repeats, sayRepeat } from "../dsor/correction";
+import { OWN_PROCEDURE, repeats, sayRepeat, whyNotByJournal } from "../dsor/correction";
 import { LIVE } from "../dsor/duplicates";
 import { fromCents, isDecimal, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
@@ -131,6 +131,9 @@ export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: Propo
   const needed = client?.rulebookSettings?.S18 ?? DEFAULT_CONFIDENCE;
   const byForm = new Set([...OWN_PROCEDURE, client?.mappingCheckAccounts[1], client?.mappingCheckAccounts[2], ...(client?.formOnlyAccounts ?? [])]);
   const books = await deps.door.read(caller, { clientId: r.clientId, month: r.month, what: "ledger_lines" });
+  // The door refuses this too. Asked here first, so that a set isn't left half drafted.
+  const byJournal = client && books.ok ? wanted.map((e, i) => (before.at.has(i + 1) ? null : whyNotByJournal(e, books.value.data as LedgerLine[], client))).find((x) => x) : null;
+  if (byJournal) return no(byJournal);
   const earlier = (await deps.store.documentBySha(caller.firmId, r.clientId, r.sha256))?.usedBy;
   /** What the reviewer is told beside the entry. None of it stops the entry. */
   const notesOn = (e: EntryInput, given: FreeEntry): string[] => {

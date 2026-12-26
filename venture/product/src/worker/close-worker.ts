@@ -28,7 +28,9 @@ import { Lifecycle } from "agents/lifecycle";
 import { z } from "zod";
 import { type Meter, type RecordsConnection, recordsOver } from "../db/records-connection";
 import { admittedRules } from "../rules/admitted";
+import { correctionsOn } from "../dsor/correction";
 import { createDoorAndSettler } from "../dsor/door";
+import { proposeEntriesWithCorrections } from "../tools/accounting";
 import type { Caller, Door } from "../dsor/types";
 import { type Fact, runTool, type ToolContext, type ToolDef, type ToolResult, TOOLS } from "../tools/index";
 import { type Action, authorize } from "../platform/contract";
@@ -49,7 +51,7 @@ import { aboutMonth } from "../month/for-person";
 import { cleaner } from "../privacy/clean";
 import { filterFrom } from "../privacy/filter";
 import { documentBlocks } from "./document-blocks";
-import { CHAT_INSTRUCTIONS, CLOSE_INSTRUCTIONS } from "./instructions";
+import { CHAT_INSTRUCTIONS, CHAT_INSTRUCTIONS_WITH_CORRECTIONS, CLOSE_INSTRUCTIONS } from "./instructions";
 import { type CallIn, costMicros, type EntryLink, type JobKind, type JobRow, logJob, monthJobId } from "../usage/usage";
 import { recordSpan } from "../trace/span";
 import { type FeedbackStore, memoryFeedback } from "../feedback/feedback";
@@ -185,7 +187,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   }
   private doorAndSettler() {
     const w = this.world();
-    return createDoorAndSettler({ store: w.store, adapterFor: withQuickbooks(this.env, this.records(), w.adapterFor), rules: admittedRules(), linkSecret: w.world.linkSecret, now: () => this.now() });
+    return createDoorAndSettler({ store: w.store, adapterFor: withQuickbooks(this.env, this.records(), w.adapterFor), rules: admittedRules(), linkSecret: w.world.linkSecret, now: () => this.now(), corrections: correctionsOn(this.env) });
   }
 
   // ---------- tools ----------
@@ -194,7 +196,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const registry = createRegistry();
     // Step 29: the tools are the ones the worker's definition lists for the place it works in (src/platform/definitions.ts).
     // A tool that is not listed is not shown, and the contract refuses it below if it is called anyway.
-    const tools = toolsFor(this.place()).map((def): ToolRegistration => ({
+    const tools = toolsFor(this.place()).map((d) => (d.name === "propose_entries" && correctionsOn(this.env) ? proposeEntriesWithCorrections : d)).map((def): ToolRegistration => ({
       name: def.name,
       description: def.description,
       parameters: z.toJSONSchema(def.input) as object,
@@ -240,7 +242,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           door: this.drafting(this.door(), attemptId),
           store: w.store,
           caller: w.world.conversationCaller,
-          ...(this.speaker() ? { speaker: this.speaker(), move: this.moveByChat() } : {}),
+          ...(this.speaker() ? { speaker: this.speaker(), ...(correctionsOn(this.env) ? { move: this.moveByChat() } : {}) } : {}),
           rulebookVersion: admittedRules().version,
           linkSecret: w.world.linkSecret,
           now: () => this.now(),
@@ -269,7 +271,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
         return { output: [{ type: "text", text: result.text }, ...(result.file ? [{ type: "image" as const, ...result.file }] : [])], details: { callId: attemptId } };
       },
     }));
-    registry.install({ name: "ledger-desk-close", sections: [{ key: "role", render: () => (this.isMonthsOwn() ? CLOSE_INSTRUCTIONS : CHAT_INSTRUCTIONS), tag: false }, { key: "desk", render: () => aboutDesk(this.setting<MonthKey>("desk")), tag: false }], tools } as never);
+    registry.install({ name: "ledger-desk-close", sections: [{ key: "role", render: () => (this.isMonthsOwn() ? CLOSE_INSTRUCTIONS : correctionsOn(this.env) ? CHAT_INSTRUCTIONS_WITH_CORRECTIONS : CHAT_INSTRUCTIONS), tag: false }, { key: "desk", render: () => aboutDesk(this.setting<MonthKey>("desk")), tag: false }], tools } as never);
     registry.install(defineExtension({ name: "ledger-desk-pdf", hooks: [hook(GenerationTask, { beforeRequest: ({ messages }) => this.withinBudget(messages), beforeProviderRequest: ({ model, payload }) => (model.api === "anthropic-messages" ? { payload: documentBlocks(payload) } : undefined) })] }));
     return registry;
   }

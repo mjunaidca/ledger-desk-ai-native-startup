@@ -22,6 +22,7 @@ import { recordsOver } from "../db/records-connection";
 import { withQuickbooks } from "../dsor/adapters/quickbooks/in-worker";
 import { recordsStore } from "../platform/postgres-api-keys";
 import { nativeLedgerAdapter } from "../dsor/adapters";
+import { correctionsOn } from "../dsor/correction";
 import { createDoorAndSettler } from "../dsor/door";
 import type { BooksRef, LedgerPort } from "../dsor/types";
 import { fingerprintOf } from "../dsor/money";
@@ -937,7 +938,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     try {
       return await use(
         new MonthDesk(key, {
-          ...createDoorAndSettler({ store, adapterFor: withQuickbooks(this.env, sql, (b, name) => (sql && name === "native-postgres" ? nativeLedgerAdapter(sql.ledger) : standIn.adapterFor(b, name))), rules, linkSecret: world.linkSecret, now }),
+          ...createDoorAndSettler({ store, adapterFor: withQuickbooks(this.env, sql, (b, name) => (sql && name === "native-postgres" ? nativeLedgerAdapter(sql.ledger) : standIn.adapterFor(b, name))), rules, linkSecret: world.linkSecret, now, corrections: correctionsOn(this.env) }),
           store, caseFile, links: this.links, ai: world.ai, reviewer: world.reviewer, rulebookVersion: rules.version, linkSecret: world.linkSecret, now,
           documents: world.documents[key.clientId] ?? [],
           prepared: world.prepared[key.clientId] ?? [],

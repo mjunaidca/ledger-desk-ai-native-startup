@@ -33,7 +33,7 @@ import type { SampleResult } from "../sample/add";
 import type { MatterState } from "../month/contract";
 import { workflowIdFor } from "../month/ids";
 import { cursors, EVENT_NAMES, type EventName, eventList, forPerson, mayHear, occurrence, parseArgs, type Position, positionOf, type Transition } from "./events";
-import { grant, type HookStore, hookId, startingPoint, validSecret, validUrl, verifyEndpoint } from "./webhooks";
+import { grant, type HookStore, hookId, startingPoint, validSecret, validUrl, verifyEndpoint, WEBHOOKS_OFF } from "./webhooks";
 import { decidedOf, EVENTS, monthOfHandle, NO_SUCH_TASK, pagesOf, TASKS, type TaskView, taskView, wantsTasks, wireTask } from "./long-work";
 
 export interface Connection {
@@ -74,6 +74,8 @@ export interface Connection {
   transitions?(after: Position | null, limit: number): Promise<Transition[]>;
   /** Step 23: webhook subscriptions, kept in the firm's coordinator. Absent: events by poll only. */
   hooks?: HookStore;
+  /** Step 45: whether webhooks are on here (webhooksOn). Absent: off, so a subscription is refused in words and ending one still works. */
+  webhooks?: boolean;
   /** Step 24 (F-26): whether the person's yes to this app is still there, asked again after a slow call. Required beside `hooks`. */
   stands?(): Promise<boolean>;
   /** Step 23: the outbound fetch, for checking a webhook endpoint before its first event. */
@@ -644,7 +646,7 @@ function registerEvents(server: McpServer, c: Connection, transitions: NonNullab
 
   const cur = cursors(c.linkSecret);
 
-  srv.setRequestHandler("events/list", { params: z.looseObject({}) }, async () => ({ events: eventList(c.person.roles) }));
+  srv.setRequestHandler("events/list", { params: z.looseObject({}) }, async () => ({ events: eventList(c.person.roles, c.webhooks === true) }));
 
   srv.setRequestHandler("events/poll", { params: EventParams }, async (p: z.infer<typeof EventParams>) =>
     logged(c, "events/poll", async () => {
@@ -673,6 +675,7 @@ function registerEvents(server: McpServer, c: Connection, transitions: NonNullab
   srv.setRequestHandler("events/subscribe", { params: SubscribeParams }, async (p: z.infer<typeof SubscribeParams>) =>
     logged(c, "events/subscribe", async () => {
       const { name, args } = checked(p);
+      if (c.webhooks !== true) throw bad(`${WEBHOOKS_OFF} Ask with events/poll instead.`);
       if (!validUrl(p.delivery.url, c.origin)) throw bad("The callback must be a public https address with a name.");
       if (!validSecret(p.delivery.secret)) throw bad("The secret must be whsec_ and 24 to 64 random bytes in base64.");
       const at = await cur.open(p.cursor);
