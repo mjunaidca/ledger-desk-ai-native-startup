@@ -328,7 +328,7 @@ The rules are in `platform-policy.md`; this says where each lives.
 | `month.ready_to_sign` (step 45) | The same file | Tells one client's accountant that a month waits for a signature. Only the clients its owner named. Kept under a key of its own, so going back a release sends it nothing |
 | A stopped month is told | `src/month/stopped.ts`, `GET /api/v1/stopped` | The home page names it to the staff assigned to that client; a viewer is not given the reason |
 | Routing report | `src/usage/routing-report.ts` | `scripts/weekly-report.sh --routing` |
-| Our own company's workers (step 46, two registered, not released) | `src/operations/`, `src/api/operations.ts` | A role contract checked in code, each action at most once, and cases that reach a person by role in a stated time ([internal-workers.md](internal-workers.md)) |
+| Our own company's workers (step 46, two registered, on in production since 26 December 2026) | `src/operations/`, `src/api/operations.ts` | A role contract checked in code, each action at most once, and cases that reach a person by role in a stated time ([internal-workers.md](internal-workers.md)) |
 
 **Order of a deploy:** the two database parts (`src/usage/routing.sql`, `src/platform/api-keys.sql`) and the gateway first, then the Worker. Without the gateway a real firm's worker says no model is available.
 

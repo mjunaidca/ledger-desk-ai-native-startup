@@ -20,6 +20,17 @@ Practice: 7 of 10. None marked as a guess.
 
 Missed: questions 3 (choose two; one answer given, one of the two right), 4 and 6, all Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes). Re-read: this step's README, "Key concepts".
 
+## Five more talks (written by Claude, 26 December 2026; not yet confirmed by me)
+
+This part is newer than everything below it. Where the sections of 11 December say "five talks" or "no synthesis 2", they describe that day.
+
+- **Three talks with accounting firms:** [INT-06](../venture/evidence/interviews/INT-06.md), [INT-07](../venture/evidence/interviews/INT-07.md) and [INT-08](../venture/evidence/interviews/INT-08.md), rows L-005 to L-007 in [the tracker](../venture/evidence/discovery-tracker.csv). They count toward step 12, so it stands at **8 of 10**.
+- **Two talks with companies' own accountants:** [INT-09](../venture/evidence/interviews/INT-09.md) and [INT-10](../venture/evidence/interviews/INT-10.md). They fit no target profile, so they have no tracker row and don't count toward the ten. That is Claude's pick, mine to change ([decision log](../venture/docs/decision-log.md), 26 December).
+- **[Synthesis 2](../venture/evidence/interviews/synthesis-2.md)** covers all five and keeps the two groups apart. All three firms named waiting for the client's side as the slowest part, not checking. No test in `problem.md` has moved, because no US owner or US practice was interviewed.
+- **Better than the first five:** each talk used the same five questions about the last month closed, and the files quote the pasted answers. Whether those are the people's exact words isn't stated.
+- **Still missing:** the day of each talk isn't stated, so a same-day debrief can't be shown. No guess was written down before a talk. How I know each person isn't stated. That the talks were real and agreed to rests on my short answers in chat, quoted in each file.
+- **The grades below are from 11 December.** The step hasn't been graded again since these talks.
+
 ## Why five, not ten (worked out together, 11 December 2026)
 
 None of the 132 firms I sent a first message to (117 owners in Florida and Arizona, 15 US practices) has replied in the tracker, so all five interviews came from people I reached directly: four at local accounting firms and one manager of a small US remodeling company.
@@ -88,8 +99,9 @@ Codex's regrade found synthesis 1 fixed and the flagged details made general. It
 
 "I'd write each talk up the same day, with the person's exact words and the date, and ask about the last time something happened, not how things usually go."
 
-## Assumed by Claude (25 December 2026)
+## Assumed by Claude (25 and 26 December 2026)
 
+- The second set of five talks belongs to this step, although it came after the deadline of 19 December.
 - In the Reflection below, the two bold labels ("What I learned" and "What was hard and how I got past it") were placed by Claude in front of my own lines, so the three reflection lines can be found. Which line goes under which label is Claude's reading; the words after each label are mine and unchanged.
 - "Practice: 7 of 10" is the same score that this section recorded as "Score: 7 of 10".
 
