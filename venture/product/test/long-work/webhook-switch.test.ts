@@ -35,8 +35,8 @@ describe("sending webhooks", () => {
 
 describe("the settings a deploy carries", () => {
   // Turning one on is a decision with its own sign-off, listed in docs/deploy.md. This test is changed with that sign-off, never before.
-  it("webhooks are off on production, and moving a booked entry by chat is off everywhere", () => {
-    expect(config).toContain('WEBHOOKS: bindings.text(production ? "off" : "on"),');
+  it("webhooks are off everywhere we deploy, staging too, and moving a booked entry by chat is off everywhere", () => {
+    expect(config).toContain('WEBHOOKS: bindings.text("off"),');
     expect(config).toContain('CHAT_CORRECTION: bindings.text("off"),');
   });
 });

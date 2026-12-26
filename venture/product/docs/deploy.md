@@ -133,7 +133,7 @@ Two settings in `cloudflare.config.ts`. For both, only the exact word `on` turns
 | Setting | Staging | Production | What it turns on |
 | --- | --- | --- | --- |
 | `CHAT_CORRECTION` | off | off | Moving a booked cost to another account on a preparer's typed yes, with no document |
-| `WEBHOOKS` | on | off | Every webhook we send: to an AI app (step 23), to a firm's own software (`close.ready`, step 29) and to one client's accountant (`month.ready_to_sign`, step 45). While off, adding an address is refused in words |
+| `WEBHOOKS` | off | off | Every webhook we send: to an AI app (step 23), to a firm's own software (`close.ready`, step 29) and to one client's accountant (`month.ready_to_sign`, step 45). While off, adding an address is refused in words. It was on for staging until the release that carries this line |
 
 **Before `CHAT_CORRECTION` goes on.** The founder signs each line, with a date:
 
@@ -143,12 +143,12 @@ Two settings in `cloudflare.config.ts`. For both, only the exact word `on` turns
 4. One full run on staging with a real AI passes every check of that script.
 5. A second AI has read the result.
 
-**Before `WEBHOOKS` goes on for production.** The founder signs each line, with a date:
+**Before `WEBHOOKS` goes on, on staging or production.** Lines 1 and 4 are for production only. The founder signs each line, with a date:
 
 1. A named firm or app wants to use one.
 2. Its receiver has been seen to drop a repeat: the same message sent twice to it acts once.
 3. The founder has accepted in writing that a lost answer means the same notice is sent again with the same ID, and that one can still leave in the moment after its address is removed.
-4. Addresses kept on production from before are listed and wanted. There is no way to list them for all firms today: they sit in each firm's own storage, so that way is made first. **When it goes on, a firm's own kept address gets every notice it missed while it was off.** Remove an old one first if that isn't wanted.
+4. Addresses kept from before are listed and wanted. There is no way to list them for all firms today: they sit in each firm's own storage, so that way is made first. **When it goes on, a firm's own kept address gets every notice it missed while it was off.** Remove an old one first if that isn't wanted.
 
 **To stop either:** set it to `off` and deploy. Nothing that was kept is lost, and an address can still be removed.
 

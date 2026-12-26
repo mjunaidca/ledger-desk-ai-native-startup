@@ -111,9 +111,9 @@ export default defineConfig(({ mode }) => {
               BILLING: bindings.text("off"),
               // Step 45: moving a booked entry by chat, with no document. Built and tried, and off: rule D3.16 asks for evidence.
               CHAT_CORRECTION: bindings.text("off"),
-              // Step 45: posts to webhook addresses, an AI app's (step 23) and a firm's own (steps 29 and 45). Off on production
-              // until the founder signs it off by name (docs/deploy.md, "Before webhooks go on"). On for staging, to try them.
-              WEBHOOKS: bindings.text(production ? "off" : "on"),
+              // Step 45: posts to webhook addresses, an AI app's (step 23) and a firm's own (steps 29 and 45). Off on
+              // staging and production until the founder signs it off by name (docs/deploy.md, "Switched off until signed off").
+              WEBHOOKS: bindings.text("off"),
               // Step 42: anywhere but production, the founder's weekly brief says that its firms are made up.
               BRIEF_FROM: bindings.text(production ? "production" : "staging"),
               // Step 40: "on" lets anyone open an account and one firm, for the made-up client only (src/auth/open-sign-up.ts).

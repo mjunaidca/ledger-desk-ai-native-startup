@@ -139,9 +139,14 @@ const GUARDS = [
   ["the chat's tool files no correction while they are off", "src/tools/accounting.ts", "if (args.corrects && !ctx.move) return notDrafted(CORRECTIONS_OFF);", "", T("test/correct-entry.test.ts")],
   ["the door saves no correction while they are off", DOOR, "if (!deps.corrections) throw deny(CORRECTIONS_OFF);", "", T("test/correct-entry.test.ts")],
   ["a correction drafted before is not posted while they are off", DOOR, "if (!deps.corrections && isCorrection(p.entry)) {", "if (false) {", T("test/correct-entry.test.ts")],
-  ["a document can't correct an account that has its own form", DOOR, "if (byForm) throw deny(byForm);", "", T("test/propose-entries.test.ts")],
-  ["a set is refused before any of it is drafted", "src/draft/propose.ts", "if (byJournal) return no(byJournal);", "", T("test/propose-entries.test.ts")],
-  ["taking back what was booked is a correction, whatever rule it names", CORR, "(!money && takesBack(l) &&", "(false && takesBack(l) &&", T("test/propose-entries.test.ts")],
+  ["a document can't correct an account that has its own form", DOOR, "if (byForm) throw deny(`${byForm} Nothing was drafted.`);", "", T("test/propose-entries.test.ts")],
+  ["a set is refused before any of it is drafted", "src/draft/propose.ts", "if (byJournal) return no(`${byJournal} Nothing was drafted.`);", "", T("test/propose-entries.test.ts")],
+  ["taking back what was booked is a correction, whatever rule it names", CORR, "(!money && takesBack(account, n))", "false", T("test/propose-entries.test.ts")],
+  ["taking back a part of what was booked is a correction too", CORR, "return !lowers.includes(rule) && ", "return false && ", T("test/propose-entries.test.ts")],
+  ["a supplier's credit under its own rule is still drafted", CORR, "return !lowers.includes(rule) && ", "return ", T("test/propose-entries.test.ts")],
+  ["taking money out of undeposited funds is not a payment by itself", CORR, "(ARRIVES.test(l.account) && toCents(l.amount) > 0n)", "ARRIVES.test(l.account)", T("test/propose-entries.test.ts")],
+  ["a customer's check or card payment is not taken for a correction", CORR, " || (ARRIVES.test(l.account) && toCents(l.amount) > 0n)", "", T("test/propose-entries.test.ts")],
+  ["one saved before this rule was there is asked again before it is posted", DOOR, "if (byForm) {", "if (false) {", T("test/propose-entries.test.ts")],
   ["webhooks are off unless the setting is exactly on", "src/mcp/webhooks.ts", 'env.WEBHOOKS === "on"', "Boolean(env.WEBHOOKS)", SWITCH],
   ["nothing is posted to an AI app while webhooks are off", IN, '"RECORDS_DB" | "WEBHOOKS">, firmId: string): Promise<void> {\n  if (!webhooksOn(env) || !env.RECORDS_DB) return;\n  const sql', '"RECORDS_DB" | "WEBHOOKS">, firmId: string): Promise<void> {\n  if (!env.RECORDS_DB) return;\n  const sql', SWITCH],
   ["nothing is posted to a firm's own address while webhooks are off", IN, "if (!webhooksOn(env) || !env.RECORDS_DB) return;\n  const hooks", "if (!env.RECORDS_DB) return;\n  const hooks", SWITCH],
@@ -150,7 +155,7 @@ const GUARDS = [
   ["an AI app is told that webhooks are off", "src/mcp/server.ts", "if (c.webhooks !== true) throw", "if (false) throw", SWITCH],
   ["an AI app is not offered a webhook while they are off", "src/mcp/events.ts", 'delivery: webhooks ? ["poll", "webhook"] : ["poll"],', 'delivery: ["poll", "webhook"],', SWITCH],
   ["the owner is told that webhooks are off", COMPANY, "if (d.webhooks !== true) return refuse(409, WEBHOOKS_OFF);", "", OWNER],
-  ["production carries webhooks off", "cloudflare.config.ts", 'WEBHOOKS: bindings.text(production ? "off" : "on")', 'WEBHOOKS: bindings.text("on")', SWITCH],
+  ["nothing we deploy carries webhooks on, staging too", "cloudflare.config.ts", 'WEBHOOKS: bindings.text("off")', 'WEBHOOKS: bindings.text(production ? "off" : "on")', SWITCH],
 ];
 const only = process.argv.slice(2).join(" ");
 const queue = GUARDS.filter(([what]) => what.includes(only)).map((g, i) => [i, g]);

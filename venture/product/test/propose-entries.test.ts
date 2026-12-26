@@ -9,12 +9,13 @@ import { type FreeEntry, isPlainPurchase, proposeEntries, type ProposeRequest } 
 import { fakeAdapter } from "../src/dsor/adapters";
 import { createDoor } from "../src/dsor/door";
 import { memoryStore } from "../src/dsor/store";
+import { payloadHash } from "../src/dsor/door";
 import { admittedRules, documentOf } from "../src/rules/admitted";
 import { ALL_RULES } from "../src/rules/all-rules.generated";
 import { CHAT_TOOLS, PERSON_TOOLS, runTool, type ToolContext } from "../src/tools/index";
 import { CHAT_INSTRUCTIONS, CLOSE_INSTRUCTIONS } from "../src/worker/instructions";
 import { EDGE_CHART } from "./edge-cases/chart";
-import { AI, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, PREPARER } from "./kit";
+import { AI, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, PREPARER, REVIEWER } from "./kit";
 import { testClean } from "./privacy/kit";
 
 const SHA = "a".repeat(64);
@@ -142,7 +143,68 @@ describe("a correction through an account that has its own form (D3.16; Codex, 2
     const entry = { clientId: CLIENT_1, month: MONTH, date: "2026-11-05", memo: "x", currency: "USD", lines: [{ account: "20000", amount: "50.00" }, { account: "51100", amount: "-50.00" }], ruleId: "D3.16", rulebookVersion: t.deps.rulebookVersion };
     expect(await t.door.propose(AI, { entry, idempotencyKey: "k1" })).toMatchObject({ ok: false, code: "POLICY_DENIED" });
   });
+  // Codex's last look, 26 December 2026: three ways a journal could still put a protected account right.
   it.each<[string, ReturnType<typeof took>, FreeEntry["lines"]]>([
+    ["part of what is owed to a supplier", took("20000", "-310.00"), [dr("20000", "50.00"), cr("51100", "50.00")]],
+    ["all of what is owed to a supplier, in two lines", took("20000", "-310.00"), [dr("20000", "160.00"), dr("20000", "150.00"), cr("51100", "310.00")]],
+    ["part of what a customer owes", took("11000", "310.00"), [dr("40200", "50.00"), cr("11000", "50.00")]],
+    ["all of undeposited funds", took("14000", "310.00"), [dr("40200", "310.00"), cr("14000", "310.00")]],
+    ["part of undeposited funds", took("14000", "310.00"), [dr("40200", "50.00"), cr("14000", "50.00")]],
+    ["undeposited funds back to what the customer owes", took("14000", "310.00"), [dr("11000", "310.00"), cr("14000", "310.00")]],
+  ])("taking back %s, under a rule for something else, is a correction too", async (_n, line, lines) => {
+    booked(line);
+    expect(await said(ask([one({ lines })]))).toMatch(BYFORM);
+    expect(await t.store.proposals()).toEqual([]);
+  });
+  it.each<[string, ReturnType<typeof took>, Partial<FreeEntry>]>([
+    ["a supplier's credit for part of a bill, under its own rule", took("20000", "-310.00"), { ruleId: "C2.13", lines: [dr("20000", "50.00"), cr("51100", "50.00")] }],
+    ["a price cut allowed to a customer, under its own rule", took("11000", "310.00"), { ruleId: "C1.13", lines: [dr("49100", "50.00"), cr("11000", "50.00")] }],
+  ])("%s, is drafted for the reviewer, who is told what it may be", async (_n, line, over) => {
+    booked(line);
+    const { proposals: [p] } = await ok(ask([one(over)]));
+    expect(p!.proposal).toMatchObject({ lane: "exception" });
+    expect(p!.proposal.forReviewer?.notes.join(" ")).toMatch(/If it corrects a booked entry/);
+  });
+  describe("one saved before this rule was there, and approved", () => {
+    const EXPIRES = NOW.getTime() + 3_600_000;
+    /** Put straight in the store, as an entry saved by an older version is: the door never saw it with this rule in place. */
+    async function saved(lines: FreeEntry["lines"], ruleId: string) {
+      const { proposals: [p] } = await ok(ask([one()]));
+      const entry = { ...p!.proposal.entry, ruleId, lines: lines.map((l) => ({ account: l.account, amount: l.side === "credit" ? `-${l.amount}` : l.amount })) };
+      const hash = await payloadHash(entry);
+      const old = { ...(await t.store.proposal(FIRM_A, p!.proposal.id))!, id: "prop_old", idempotencyKey: "old", entry, payloadHash: hash, state: "APPROVED" as const };
+      t.store.proposal = async (_f, id) => (id === "prop_old" ? old : null);
+      t.store.moveProposal = async (_f, _id, from, to) => (from.includes(old.state) ? (Object.assign(old, { state: to }), true) : false);
+      t.store.approval = async () => ({ proposalId: "prop_old", approverId: REVIEWER.userId, payloadHash: hash, at: NOW.toISOString(), expiresAt: EXPIRES });
+      return { old, post: () => t.door.execute(AI, { proposalId: "prop_old" }) };
+    }
+    it.each<[string, string, ReturnType<typeof took>, FreeEntry["lines"]]>([
+      ["one that calls itself a correction", "D3.16", took("62100", "1.00"), [dr("20000", "50.00"), cr("51100", "50.00")]],
+      ["one that takes back part of a bill", "C2.1", took("20000", "-310.00"), [dr("20000", "50.00"), cr("51100", "50.00")]],
+      ["one that takes back undeposited funds", "C2.1", took("14000", "310.00"), [dr("40200", "310.00"), cr("14000", "310.00")]],
+    ])("%s is not posted, and says so", async (_n, ruleId, line, lines) => {
+      const s = await saved(lines, ruleId);
+      booked(line);
+      const r = await s.post();
+      expect(r).toMatchObject({ ok: false, code: "STALE_STATE" });
+      expect(r.ok ? "" : r.message).toMatch(BYFORM);
+      expect(r.ok ? "" : r.message).toMatch(/Nothing was posted/);
+      expect(s.old.state).toBe("INVALIDATED");
+      expect(t.fake.posted()).toEqual([]);
+    });
+    it("an ordinary payment of a bill is posted", async () => {
+      const s = await saved([dr("20000", "310.00"), cr("10100", "310.00")], "C2.9");
+      booked(took("20000", "-310.00"));
+      expect(await s.post()).toMatchObject({ ok: true, outcome: "COMMITTED" });
+      expect(t.fake.posted()).toHaveLength(1);
+    });
+  });
+  it.each<[string, ReturnType<typeof took>, FreeEntry["lines"]]>([
+    ["paying part of a bill booked this month", took("20000", "-310.00"), [dr("20000", "50.00"), cr("10100", "50.00")]],
+    ["paying a bill by card", took("20000", "-310.00"), [dr("20000", "310.00"), cr("21100", "310.00")]],
+    ["banking a check that was waiting", took("14000", "310.00"), [dr("10100", "310.00"), cr("14000", "310.00")]],
+    ["a customer's check that waits to be banked", took("11000", "310.00"), [dr("14000", "310.00"), cr("11000", "310.00")]],
+    ["a customer paying by card through a processor", took("11000", "310.00"), [dr("14100", "310.00"), cr("11000", "310.00")]],
     ["paying a bill booked this month", took("20000", "-310.00"), [dr("20000", "310.00"), cr("10100", "310.00")]],
     ["a new bill of the size of an earlier payment", took("20000", "310.00"), [dr("51100", "310.00"), cr("20000", "310.00")]],
     ["a customer paying an invoice booked this month", took("11000", "310.00"), [dr("10100", "310.00"), cr("11000", "310.00")]],

@@ -523,7 +523,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         }
         if (entry.lines.some((l) => !isCost(l.account))) {
           const byForm = whyNotByJournal(entry, (await port.ledgerLines(b, entry.month)).data, client);
-          if (byForm) throw deny(byForm);
+          if (byForm) throw deny(`${byForm} Nothing was drafted.`);
         }
         if (couldRepeat(entry)) {
           const others = await store.proposalsFor(b.firmId, entry.clientId, entry.month);
@@ -753,6 +753,12 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         if (moved) {
           await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", "the entry it corrects is not as it was");
           throw refuse("STALE_STATE", `The entry this one corrects has changed since it was drafted, so nothing was posted. ${moved}`);
+        }
+        // Step 45: one saved before this rule was there, or before the month booked what it takes back, was never asked this.
+        const byForm = p.entry.lines.every((l) => isCost(l.account)) ? null : whyNotByJournal(p.entry, (await port.ledgerLines(b, p.month)).data, client);
+        if (byForm) {
+          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", "it corrects an account that has its own form");
+          throw refuse("STALE_STATE", `${byForm} Nothing was posted.`);
         }
         return {
           outcome: "COMMITTED",

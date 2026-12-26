@@ -79,7 +79,7 @@ The firm chooses the app, and that app's company sees what our tools return, und
 
 ## 6. Messages a firm's software may subscribe to
 
-**Off on production since 26 December 2026**, by one setting, `WEBHOOKS` ([what must happen before it goes on](deploy.md#switched-off-until-signed-off-step-45)). While it is off nothing is sent, and adding an address answers 409 and says so. A program with a key can ask how a month stands at any time.
+**Switched off everywhere we deploy, staging too, by the release of 26 December 2026**, by one setting, `WEBHOOKS` ([what must happen before it goes on](deploy.md#switched-off-until-signed-off-step-45)). While it is off nothing is sent, and adding an address answers 409 and says so. A program with a key can ask how a month stands at any time.
 
 | Event | When |
 | --- | --- |

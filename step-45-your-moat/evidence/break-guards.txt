@@ -242,26 +242,37 @@ caught  a set is refused before any of it is drafted
         by: receivables: refused with its document, and nothing is drafted
 caught  taking back what was booked is a correction, whatever rule it names
         by: an entry under another rule that takes back exactly what was booked there is one too
+caught  taking back a part of what was booked is a correction too
+        by: taking back part of what is owed to a supplier, under a rule for something else, is a correction too
+caught  a supplier's credit under its own rule is still drafted
+        by: a supplier's credit for part of a bill, under its own rule, is drafted for the reviewer, who is told what it may be
+caught  taking money out of undeposited funds is not a payment by itself
+        by: taking back all of undeposited funds, under a rule for something else, is a correction too
+caught  a customer's check or card payment is not taken for a correction
+        by: a customer's check that waits to be banked is not a correction, and is drafted
+caught  one saved before this rule was there is asked again before it is posted
+        by: one that calls itself a correction is not posted, and says so
 caught  webhooks are off unless the setting is exactly on
         by: set to "off", no delivery round begins
 caught  nothing is posted to an AI app while webhooks are off
         by: set to undefined, no delivery round begins
 caught  nothing is posted to a firm's own address while webhooks are off
         by: set to undefined, no delivery round begins
+caught  a saved AI app's address gets nothing from a delivery already queued (database)
+        by: set to "off": a delivery already in the queue posts to none of them, is not tried again, and they stay as they were
+caught  a firm's own saved address gets nothing from a delivery already queued (database)
+        by: set to "off": a delivery already in the queue posts to none of them, is not tried again, and they stay as they were
 caught  an AI app is told that webhooks are off
         by: off: is told so, is not posted to, and nothing is kept
 caught  an AI app is not offered a webhook while they are off
         by: the events say poll only, and polling still works
 caught  the owner is told that webhooks are off
         by: off: adding an address is refused in words, nobody is posted to and nothing is kept
-caught  production carries webhooks off
-        by: webhooks are off on production, and moving a booked entry by chat is off everywhere
-caught  a saved AI app's address gets nothing from a delivery already queued (database)
-        by: set to "off": a delivery already in the queue posts to none of them, is not tried again, and they stay as they were
-caught  a firm's own saved address gets nothing from a delivery already queued (database)
-        by: set to "off": a delivery already in the queue posts to none of them, is not tried again, and they stay as they were
+caught  nothing we deploy carries webhooks on, staging too
+        by: webhooks are off everywhere we deploy, staging too, and moving a booked entry by chat is off everywhere
 
-131 of 131 guards caught when taken out, 26 December 2026, on the code after the last round.
+136 of 136 guards caught when taken out, 26 December 2026. 45 of them ran again after Codex's last look: every one whose
+file or test changed then. The other 91 are the results of the round before, the same day, and nothing they use changed since.
 In two runs of the same script, because one user can't run both kinds of test here: 125 in the Worker's own runtime, 6 on a real database.
 
 

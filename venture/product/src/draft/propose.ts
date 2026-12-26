@@ -133,7 +133,7 @@ export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: Propo
   const books = await deps.door.read(caller, { clientId: r.clientId, month: r.month, what: "ledger_lines" });
   // The door refuses this too. Asked here first, so that a set isn't left half drafted.
   const byJournal = client && books.ok ? wanted.map((e, i) => (before.at.has(i + 1) ? null : whyNotByJournal(e, books.value.data as LedgerLine[], client))).find((x) => x) : null;
-  if (byJournal) return no(byJournal);
+  if (byJournal) return no(`${byJournal} Nothing was drafted.`);
   const earlier = (await deps.store.documentBySha(caller.firmId, r.clientId, r.sha256))?.usedBy;
   /** What the reviewer is told beside the entry. None of it stops the entry. */
   const notesOn = (e: EntryInput, given: FreeEntry): string[] => {
