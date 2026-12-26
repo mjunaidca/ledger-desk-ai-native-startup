@@ -4,7 +4,7 @@
 // the firm's stop switch did not reach it. Those four lived in the month's own worker only. Now both faces
 // ask here, and the firm's coordinator answers.
 import type { ApprovalRequest, ToolContext } from "../tools/index";
-import type { MonthBrief, MonthKey } from "./contract";
+import type { MonthBrief, MonthKey, MonthPages } from "./contract";
 import { logJob, monthJobId } from "../usage/usage";
 
 /** The five things asked of the firm's coordinator. */
@@ -14,6 +14,8 @@ export interface MonthDesk {
   /** The month's pages already decided on (19 December 2026: the task says what was done there). */
   decidedPages?(key: MonthKey): Promise<Array<{ decision: "approve" | "sign"; token: string; status: "approved" | "rejected" | "signed" }>>;
   brief(key: MonthKey): Promise<MonthBrief | null>;
+  /** All of the above but the brief, and the person's marks, in one call. Absent: they are asked one by one. */
+  monthPages?(key: MonthKey, userId: string): Promise<MonthPages>;
   takesEntries(key: MonthKey): Promise<{ ok: true } | { ok: false; say: string }>;
   /** `cause`: the job whose entry this is (step 25), for the month's log line. */
   entryArrived(key: MonthKey, proposalId: string, cause?: string): Promise<"told" | "waiting" | "too_late">;

@@ -15,6 +15,7 @@ import { guideFor, LISTED } from "./listed";
 import { SCREENS } from "./screens.generated";
 import { z } from "zod";
 import { type Action, aRoleWords, may, roleWords, yourRole } from "../auth/roles";
+import type { Meter } from "../db/records-connection";
 import type { DoorStore } from "../dsor/store";
 import type { Caller, Door } from "../dsor/types";
 import { type EntryLink, monthJobId, type UsageIn } from "../usage/usage";
@@ -28,10 +29,11 @@ import { askBooksTool, listAccounts, listBreaks, PERSON_TOOLS, runTool, type Too
 import { FIRM_TOOLS, type FirmView } from "../tools/firm";
 import { showDashboardTool } from "../tools/dashboard";
 import type { DashboardView } from "../dashboard/view";
+import { type DeskCost, deskOnce } from "./desk-once";
 import { boardLines } from "./lines";
 import { type DraftStore, keepable } from "../needs/drafts";
 import type { SampleResult } from "../sample/add";
-import type { MatterState } from "../month/contract";
+import type { MatterState, MonthBrief } from "../month/contract";
 import { workflowIdFor } from "../month/ids";
 import { cursors, EVENT_NAMES, type EventName, eventList, forPerson, mayHear, occurrence, parseArgs, type Position, positionOf, type Transition } from "./events";
 import { grant, type HookStore, hookId, startingPoint, validSecret, validUrl, verifyEndpoint, WEBHOOKS_OFF } from "./webhooks";
@@ -71,6 +73,12 @@ export interface Connection {
   drafts?: DraftStore;
   /** Step 23: the case file's row for one month of the person's firm, the task's status. Absent: no task is answered. */
   matter?(clientId: string, month: string): Promise<{ state: MatterState; startedAt: string } | null>;
+  /** The month as its case file tells it, read over this request's own database connection. Absent: the coordinator is asked. */
+  brief?(clientId: string, month: string): Promise<MonthBrief | null>;
+  /** What this request's database connections have done so far, for the board's log line. Absent: not counted. */
+  meter?: Readonly<Meter>;
+  /** Set by deskOnce (desk-once.ts): the coordinator is asked once for each month in this request. */
+  deskIsOnce?: true;
   /** Step 23: the firm's month changes after a position, oldest first, at most `limit`. Absent: no events are offered. */
   transitions?(after: Position | null, limit: number): Promise<Transition[]>;
   /** Step 23: webhook subscriptions, kept in the firm's coordinator. Absent: events by poll only. */
@@ -153,7 +161,9 @@ async function mayNow(c: Connection, action: Action, clientId: string): Promise<
 }
 
 /** Runs one shared tool for the person, as the client's own AI preparer, exactly as our chat does. */
-async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, job: JobNote): Promise<ToolResult> {
+async function run(own: Connection, def: ToolDef, args: Record<string, unknown>, job: JobNote): Promise<ToolResult> {
+  // A tool that only reads asks the firm's coordinator once for each month. One that writes asks each time, as before.
+  const c = def.readOnly ? deskOnce(own) : own;
   // Step 26: a tool that names no client (send_feedback) runs as the signed-in person, with no client's AI or month.
   if (def.firmWide) return runTool(def, { ...personOnly(c), ...(c.feedback ? { feedback: c.feedback } : {}), ...(c.clean ? { clean: c.clean } : {}) }, args);
   const clientId = String(args.clientId ?? "");
@@ -164,7 +174,7 @@ async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, j
     job.month = /^\d{4}-\d{2}$/.test(month) ? month : null;
   }
   const { desk, about } = c.desk(clientId, month);
-  const running = aboutMonth(desk, about, job.correlationId);
+  const running = aboutMonth({ ...desk, brief: briefOver(c, desk, def.readOnly === true) }, about, job.correlationId);
   const ais = await c.store.assistantsFor(c.person.firmId, clientId);
   const ai: Caller | null = ais.length === 1 ? { ...c.person, userId: ais[0]!, roles: ["preparer"], kind: "ai" } : null;
   const stop = (say: string): ToolResult => ({ text: say, facts: [{ kind: "stopped", say }] });
@@ -209,6 +219,19 @@ async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, j
   const mine = await c.store.clientsOf(c.person.firmId, c.person.userId);
   if (!result.facts.some((f) => f.kind === "refused") || mine.includes(clientId)) return result;
   return { ...result, text: `${result.text} ${mine.length ? `Your clients are: ${mine.join(", ")}. Use one of these IDs.` : "The firm has not assigned you to a client yet. Ask its admin."}` };
+}
+
+/**
+ * The month's brief from the case file, over the request's own database connection where it has one: the same rows, read
+ * in the person's own firm. The coordinator opened a connection of its own for each one. `once`: a tool that only reads
+ * asks for it two to four times and is given one answer.
+ */
+function briefOver(c: Connection, desk: MonthDesk, once: boolean): MonthDesk["brief"] {
+  let kept: Promise<MonthBrief | null> | undefined;
+  return (key) => {
+    const read = () => (c.brief && key.firmId === c.person.firmId ? c.brief(key.clientId, key.month) : desk.brief(key));
+    return once ? (kept ??= read()) : read();
+  };
 }
 
 /** Step 26: the context of a tool that names no client: the person is both the caller and the speaker; no desk, no link. */
@@ -361,7 +384,7 @@ async function jobFor(c: Connection, clientId: string, month: string): Promise<T
   // 19 December 2026: a page already decided on, so the task says what was done there, not that a question vanished.
   const decided = desk.decidedPages ? await decidedOf(await desk.decidedPages(key), c.linkSecret) : [];
   // An ended month says how many items it handed over open (the founder's decision, 18 December 2026).
-  const brief = matter.state === "finished" ? await desk.brief(key) : null;
+  const brief = matter.state === "finished" ? await briefOver(c, desk, false)(key) : null;
   return taskView(key, matter, pages, brief ? openItemsOf(brief.facts) : null, brief ? selfSignedOf(brief.facts) : false, c.person.userId, decided);
 }
 async function jobOfHandle(c: Connection, taskId: unknown): Promise<TaskView | null> {
@@ -492,9 +515,13 @@ async function serverFor(c: Connection): Promise<McpServer> {
         logged(c, def.name, async (correlation, job) => {
           // The usage row names a client only when the whole screen is about one.
           const about = new Set<string | null>();
-          const one = (tool: ToolDef, clientId: string, a: Record<string, unknown>, over = c) => { about.add(clientId); return run(over, tool, a, { ...job, entries: [] }); };
+          const one = (tool: ToolDef, clientId: string, a: Record<string, unknown>, over = board) => { about.add(clientId); return run(over, tool, a, { ...job, entries: [] }); };
+          // Each month's links, pages and marks are asked of the firm's coordinator once, and shared by the month and its job.
+          const desk: DeskCost = { calls: 0, ms: 0, slowest: 0 };
+          const from = { at: Date.now(), transactions: 0, queries: 0, ms: 0, connections: 0, ...c.meter };
+          const board = deskOnce(c, desk);
           // Up to three clients' months are read side by side, each over its own database connection.
-          const onLine = boardLines(c, correlation);
+          const onLine = boardLines(board, correlation);
           const r = await def.run({
             person: c.person, store: c.store,
             reads: {
@@ -505,6 +532,13 @@ async function serverFor(c: Connection): Promise<McpServer> {
             },
           }, args);
           if (about.size === 1) job.clientId = [...about][0]!;
+          // Where a board's time goes: counts and thousandths of a second only, never a client or a figure. Times of reads
+          // that ran side by side are added together, so they can come to more than `ms`.
+          c.log({
+            event: "board_cost", firm: c.person.firmId, correlation, clients: about.size, ms: Date.now() - from.at,
+            ...(c.meter ? { db_transactions: c.meter.transactions - from.transactions, db_statements: c.meter.queries - from.queries, db_ms: c.meter.ms - from.ms, db_connections_opened: (c.meter.connections ?? 0) - from.connections } : {}),
+            desk_calls: desk.calls, desk_ms: desk.ms, desk_slowest_ms: desk.slowest,
+          });
           const s = shown(c, r);
           return { failed: failed(r), content: [{ type: "text" as const, text: asText(s) }], structuredContent: s, isError: failed(r), _meta: { "ledger-desk/correlation": correlation } };
         }).then(({ failed: _f, ...out }) => out),

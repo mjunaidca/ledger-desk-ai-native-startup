@@ -35,7 +35,7 @@ import { myLinks, unlinkMine } from "./channels/links";
 import { postgresChannelStore } from "./channels/postgres-store";
 import { channelRoutes } from "./channels/routes";
 import { type AuthPool, authPoolOver } from "./db/auth-connection";
-import { recordsOver } from "./db/records-connection";
+import { type Meter, recordsOver } from "./db/records-connection";
 import { filesOfStayingFirms } from "./deletion/open-saves";
 import { withQuickbooks } from "./dsor/adapters/quickbooks/in-worker";
 import { chooseAdapter, nativeLedgerAdapter } from "./dsor/adapters";
@@ -75,6 +75,7 @@ import { matterIdFor } from "./month/ids";
 import { startMonthAs, startMonthIn } from "./month/start";
 import { opensOn } from "./month/opens-on";
 import { stoppedMonths } from "./month/stopped";
+import { briefOrNull } from "./ssor/case-file";
 import { postgresCaseFile } from "./ssor/postgres-case-file";
 import { newestOver, transitionsOver } from "./mcp/transitions";
 import { hooksOf, readyHooksOf } from "./mcp/deliver-in";
@@ -180,7 +181,9 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
     async handle(request) {
       // Opened for this request only, and closed once it is answered (or after, for work the channels finish later).
       const authDb = authScope.current().pool;
-      const records = recordsOver(recordsUrl);
+      // Counts what the request's connections do, for the status board's log line.
+      const meter: Meter = { transactions: 0, queries: 0, ms: 0, connections: 0 };
+      const records = recordsOver(recordsUrl, meter);
       // Step 30: every file a request keeps is written through this, so none can land behind a firm's deletion.
       const evidence = env.EVIDENCE && filesOfStayingFirms(records, env.EVIDENCE);
       let later: Promise<unknown> | undefined;
@@ -344,7 +347,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         });
         const door = doorOver(store, records);
         // The status board reads up to three clients side by side, each over its own connection (src/mcp/lines.ts).
-        lines = extraLines(recordsUrl, { store: recordsStore, door: doorOver, suggest: (sql) => suggesterIn(env, sql, (firmId) => coordinator(firmId)) });
+        lines = extraLines(recordsUrl, { store: recordsStore, door: doorOver, suggest: (sql) => suggesterIn(env, sql, (firmId) => coordinator(firmId)) }, (url) => recordsOver(url, meter));
         const { open } = lines;
 
         // One way into the shared tools for everyone outside our own chat: a person's AI app (step 21), and a firm's own
@@ -360,7 +363,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           const co = coordinator(person.firmId);
           return {
             about: { firmId: person.firmId, clientId, month },
-            desk: { openLink: (key, id) => co.openLink(key, id), openPages: (key) => co.openPages(key), decidedPages: (key) => co.decidedPages(key), brief: (key) => co.brief(key), takesEntries: (key) => co.takesEntries(key), entryArrived: (key, id, cause) => co.entryArrived(key, id, cause) },
+            desk: { openLink: (key, id) => co.openLink(key, id), openPages: (key) => co.openPages(key), decidedPages: (key) => co.decidedPages(key), monthPages: (key, userId) => co.monthPages(key, userId), brief: (key) => co.brief(key), takesEntries: (key) => co.takesEntries(key), entryArrived: (key, id, cause) => co.entryArrived(key, id, cause) },
           };
         },
         file: notedFile(person.firmId, activity.note, async (clientId, sha256) => {
@@ -375,6 +378,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           const m = await postgresCaseFile(records).matter({ firmId: person.firmId, clientId, month });
           return m ? { state: m.state, startedAt: m.startedAt } : null;
         },
+        brief: (clientId, month) => briefOrNull(postgresCaseFile(records), { firmId: person.firmId, clientId, month }),
+        meter,
         // Step 23: events from the case file's month changes, and webhook subscriptions in the firm's coordinator.
         transitions: transitionsOver(records, person.firmId),
         hooks: hooksOf(coordinator(person.firmId)),

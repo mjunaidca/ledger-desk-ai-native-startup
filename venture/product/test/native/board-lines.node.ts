@@ -9,6 +9,7 @@ import type { DoorStore } from "../../src/dsor/store";
 import type { Caller } from "../../src/dsor/types";
 import { extraLines, type LineParts } from "../../src/mcp/lines";
 import { answerMcp, type Connection } from "../../src/mcp/server";
+import { briefOrNull } from "../../src/ssor/case-file";
 import { postgresCaseFile } from "../../src/ssor/postgres-case-file";
 import { booksSeed, FIRM_A, FIRM_B, LINK_SECRET, MONTH, NOW, REVIEWER, REVIEWER_B, routineEntry, RULES } from "../kit";
 import { testClean } from "../privacy/kit";
@@ -48,15 +49,18 @@ async function world() {
   const open = async () => Number((await db.asOwner("SELECT count(*) AS n FROM pg_stat_activity WHERE usename = $1 AND datname = current_database()", [LOGIN]))[0]!.n);
 
   /** One request as src/app.ts makes it: its own connection, its own extra lines, all closed after the answer. */
-  const board = async (person: Caller, o: { lines?: boolean; connect?: typeof recordsOver; own?: typeof recordsOver; clients?: string[] } = {}) => {
+  const board = async (person: Caller, o: { lines?: boolean; brief?: "own connection" | "coordinator"; connect?: typeof recordsOver; own?: typeof recordsOver; clients?: string[] } = {}) => {
     const sql = (o.own ?? recordsOver)(url);
     const lines = extraLines(url, parts, o.connect);
     const store = parts.store(sql);
     const logs: Record<string, string | number>[] = [];
+    /** The coordinator's own way to a brief: a connection of its own for each one. */
+    const asked: string[] = [];
     const c: Connection = {
       clean: testClean, person, store, door: parts.door(store, sql), rulebookVersion: RULES.version, linkSecret: LINK_SECRET, origin: "https://ledger.test", now: () => NOW,
-      desk: (clientId, month) => ({ about: { firmId: person.firmId, clientId, month }, desk: { openLink: async () => null, openPages: async () => [], brief: async () => null, takesEntries: async () => ({ ok: true }), entryArrived: async () => "told" } }),
+      desk: (clientId, month) => ({ about: { firmId: person.firmId, clientId, month }, desk: { openLink: async () => null, openPages: async () => [], brief: async (key) => { asked.push(`${key.firmId} ${key.clientId}`); const its = recordsOver(url); try { return await briefOrNull(postgresCaseFile(its), key); } finally { await its.close(); } }, takesEntries: async () => ({ ok: true }), entryArrived: async () => "told" } }),
       matter: async (clientId, month) => { const m = await postgresCaseFile(sql).matter({ firmId: person.firmId, clientId, month }); return m ? { state: m.state, startedAt: m.startedAt } : null; },
+      ...(o.brief === "coordinator" ? {} : { brief: (clientId: string, month: string) => briefOrNull(postgresCaseFile(sql), { firmId: person.firmId, clientId, month }) }),
       file: async () => null, startMonth: async () => ({ started: false, reason: "not_allowed" }), log: (l) => void logs.push(l), ...(o.lines === false ? {} : { beside: lines.open }),
     };
     const res = await answerMcp(new Request("https://ledger.test/mcp", { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-11-25" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "show_dashboard", arguments: { parts: [{ part: "status_board", show: "month_progress", month: MONTH, clients: o.clients ?? null }] } } }) }), c);
@@ -64,14 +68,24 @@ async function world() {
     const { result } = JSON.parse(text.startsWith("{") ? text : (text.split("\n").find((l) => l.startsWith("data: {")) ?? "").slice(6)) as { result: any };
     const during = await open();
     await Promise.all([sql.close(), lines.close()]);
-    return { result, rows: result.structuredContent?.dashboard?.parts[0].rows as any[], during, logs };
+    return { result, rows: result.structuredContent?.dashboard?.parts[0].rows as any[], during, logs, asked };
   };
   const kept = async (work: () => Promise<unknown>) => {
     const from = (await records.decisions()).length;
     await work();
     return (await records.decisions()).slice(from).map((d) => `${d.firmId} ${d.callerId} ${d.clientId} ${d.operation} ${d.outcome}`).sort();
   };
-  return { db, board, kept, open };
+  /** Months in the case file: one that waits, one that ended with an item handed over open, one stopped; the others never started. */
+  const begun = async (firmId: string) => {
+    const file = postgresCaseFile(db.records), [a, b, c] = OF[firmId]!, at = NOW.toISOString();
+    for (const [clientId, state] of [[a!, "waiting_approval"], [b!, "finished"], [c!, "stopped"]] as const) {
+      const { matter } = await file.openMatter({ firmId, clientId, month: MONTH }, at);
+      await file.append(firmId, { matterId: matter.id, kind: "claim", source: "document", occurredAt: at, idempotencyKey: `note:${clientId}`, body: { note: `Only for ${firmId}`, ...(state === "finished" ? { step: "hand-over", openItems: 2 } : {}) } });
+      await file.setState({ firmId, clientId, month: MONTH }, "started", at);
+      await file.setState({ firmId, clientId, month: MONTH }, state, at);
+    }
+  };
+  return { db, board, kept, open, begun, url };
 }
 /** A closed connection leaves the server's own list a moment later. */
 const gone = async (open: () => Promise<number>) => { for (let i = 0; i < 50 && (await open()); i++) await new Promise((r) => setTimeout(r, 20)); return open(); };
@@ -147,6 +161,37 @@ describe.skipIf(!!process.env.LEDGER_TEST_DATABASE_URL)("the status board over u
     expect(bad[0].problem).toContain("Could not be read");
     expect(b.rows.filter((r) => !r.problem)).toHaveLength(2);
     expect(await gone(w.open)).toBe(0);
+  });
+  it("the brief over the request's own connection: the same board and records as through the coordinator, which is not asked", async () => {
+    const w = await world();
+    for (const firmId of [FIRM_A, FIRM_B]) await w.begun(firmId);
+    for (const lines of [true, false]) {
+      let today: any, fast: any;
+      const before = await w.kept(async () => { today = await w.board(REVIEWER, { brief: "coordinator", lines }); });
+      const after = await w.kept(async () => { fast = await w.board(REVIEWER, { lines }); });
+      expect(fast.rows).toEqual(today.rows);
+      expect(after).toEqual(before);
+      expect(JSON.stringify(fast.rows)).toContain("signed with 2 open items");
+      // Five clients asked it six times: once each, and once more for the job of the month that ended.
+      expect([today.asked.length, fast.asked.length]).toEqual([6, 0]);
+    }
+    expect(await gone(w.open)).toBe(0);
+  });
+  it("a brief asked for another firm's month over this connection finds nothing, and each firm finds its own", async () => {
+    const w = await world();
+    for (const firmId of [FIRM_A, FIRM_B]) await w.begun(firmId);
+    const sql = recordsOver(w.url);
+    closers.push(() => sql.close());
+    const line = extraLines(w.url, { store: (q) => postgresStore(q), door: () => ({}) as never });
+    closers.push(() => line.close());
+    const own = { person: REVIEWER, matter: async () => null, brief: async () => null } as unknown as Connection;
+    const over = line.open(own);
+    expect((await over.brief!("c1", MONTH))?.facts).toMatchObject([{ body: { note: `Only for ${FIRM_A}` } }]);
+    expect(await over.brief!("d1", MONTH)).toBeNull();
+    // Even handed the other firm's own month ID, the wall in the database shows no row of it.
+    const theirs = (await postgresCaseFile(sql).matter({ firmId: FIRM_B, clientId: "d1", month: MONTH }))!;
+    expect(await postgresCaseFile(sql).standing(FIRM_A, theirs.id)).toEqual([]);
+    expect(await postgresCaseFile(sql).standing(FIRM_B, theirs.id)).toHaveLength(1);
   });
 });
 
