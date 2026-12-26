@@ -1,0 +1,58 @@
+
+ RUN  v4.1.12 <copy>/venture/product
+
+Sourcemap for "<copy>/venture/product/node_modules/samlify/build/index.js" points to missing source files
+ ✓ test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > knows who it asks 2ms
+⎔ Establishing remote connection...
+stdout | test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-118
+{"event":"chat_turn","firm":"firm-a","ms":170299,"outcome":"done","correlation":"609265ee-7518-4a17-8f77-cf4cf78d5150"}
+{"event":"span","correlation":"609265ee-7518-4a17-8f77-cf4cf78d5150","trace_id":"609265ee75184a178f77cf4cf78d5150","span_id":"8f1f838a1dd1844a","part":"worker","name":"chat_turn","start_ms":1798286110740,"end_ms":1798286281104,"status":"ok","attributes":{"firm":"firm-a","outcome":"done"}}
+
+stdout | test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-118
+LIVEEDGESAID {"id":"sim-118","reply":"Proposed as prop_11, waiting for its own approval. Nothing is posted until the reviewer approves.\n2026-11-30, USD, rule D3.7\nDebit 11000.00 40400 New construction and commercial contract revenue\nCredit 11000.00 22200 Contract liabilities: overbillings\nWhy: Demo Plaza: Month-end contract measurement, job 3140 Demo Plaza: billings to date 92,000 exceed earned revenue to date 81,000 (45% of the 180,000 contract), so 11,000 moves from 40400 to 22200. Ref CL 202611 D3.7 01.\nFor the reviewer: The AI's working: P 180,000.00: contract price, change orders none (report). E 126,000.00: updated estimate of Nov 27, the owner's best current figure; ties to cost to date 56,700 + cost to finish 69,300. U 0: report says all cost is for work in place. C 56,700.00: cost to date on the owner's cost report, D3.7's evidence; the books this month hold only the two bills. Progress (C-U)/(E-U) = 56,700/126,000 = 0.4500. Earned revenue = 0 + 0.4500 x 180,000 = 81,000.00. Billings to date 92,000.00: Bill 1 Nov 5 50,000 and Bill 2 Nov 24 42,000, booked to 40400 in the books; report total billed 92,000 agrees. Difference 81,000 - 92,000 = -11,000.00 overbilled. No loss provision: E 126,000 < P 180,000."}
+
+stdout | test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-118
+LIVEEDGETOOLS {"id":"sim-118","used":[{"tool":"open_document","refused":[]},{"tool":"read_rules","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"propose_entries","refused":["Not drafted: Account 40400 New construction and commercial contract revenue is not on this client's chart. Nothing was drafted. Use one that is, or ask."]},{"tool":"propose_entries","refused":[]}]}
+
+stdout | test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-118
+LIVEEDGE {"id":"sim-118","outcome":"right","got":{"caseId":"sim-118","caseFingerprint":"a85190ee642d89bc","drafts":[{"date":"2026-11-30","lines":{"22200":"-11000.00","40400":"11000.00"}}],"question":null}}
+
+ ✓ test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-118 170807ms
+stdout | test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-119
+{"event":"chat_turn","firm":"firm-a","ms":31365,"outcome":"done","correlation":"2294d87d-1388-44a0-9d1a-264215c43de5"}
+{"event":"span","correlation":"2294d87d-1388-44a0-9d1a-264215c43de5","trace_id":"2294d87d138844a09d1a264215c43de5","span_id":"6763bb948787bb46","part":"worker","name":"chat_turn","start_ms":1798286282327,"end_ms":1798286313692,"status":"ok","attributes":{"firm":"firm-a","outcome":"done"}}
+
+stdout | test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-119
+LIVEEDGESAID {"id":"sim-119","reply":"Does the owner approve the $600 damage allowance on invoice 6121, so the invoice can be closed?\nWhat I read: Letter from R. Example, 2026-11-20, enclosing the $2,800 check on invoice 6121 ($3,400). The customer deducted $600 for hallway drywall cracked during the air handler installation, and says the installer told them the company would take care of it.\nMy suggestion: Only the owner can approve a damage claim. If approved, I will book a $600 allowance under C1.13 (Dr 49100 Returns and allowances / Cr 11000 Accounts receivable), which closes the invoice. If not approved, the $600 stays owed and the invoice stays open.\nNothing was drafted."}
+
+stdout | test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-119
+LIVEEDGETOOLS {"id":"sim-119","used":[{"tool":"open_document","refused":[]},{"tool":"month_entries","refused":[]},{"tool":"read_rules","refused":[]},{"tool":"propose_entries","refused":[]}]}
+
+stdout | test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-119
+LIVEEDGE {"id":"sim-119","outcome":"right","got":{"caseId":"sim-119","caseFingerprint":"4ef7d11d433549df","drafts":[],"question":"Does the owner approve the $600 damage allowance on invoice 6121, so the invoice can be closed?\nWhat I read: Letter from R. Example, 2026-11-20, enclosing the $2,800 check on invoice 6121 ($3,400). The customer deducted $600 for hallway drywall cracked during the air handler installation, and says the installer told them the company would take care of it.\nMy suggestion: Only the owner can approve a damage claim. If approved, I will book a $600 allowance under C1.13 (Dr 49100 Returns and allowances / Cr 11000 Accounts receivable), which closes the invoice. If not approved, the $600 stays owed and the invoice stays open.\nNothing was drafted."}}
+
+ ✓ test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-119 32329ms
+uncaught exception; source = Uncaught (in promise); stack = Error: internal error; reference = pi0h8jrecvocbenqjqlhfinj
+Annotating with brokenness; internalMessage = jsg.Error: internal error; reference = pi0h8jrecvocbenqjqlhfinj; brokennessReason = broken.inputGateBroken
+stderr | test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-120
+{"event":"channel_message_failed","channel":"telegram","error":"Error"}
+
+stdout | test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-120
+LIVEEDGESAID {"id":"sim-120","reply":"Something went wrong and your message may not have been handled. Please send it again; the same file sent twice is kept and drafted once."}
+
+ × test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-120 26508ms
+   → internal error; reference = pi0h8jrecvocbenqjqlhfinj
+ × test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-121 180ms
+   → internal error; reference = osoum81lhmiol62pinoul2er
+ × test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-122 14ms
+   → internal error; reference = v8buu2gnasq9colhdajl44f0
+ × test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-123 48ms
+   → internal error; reference = t6uc24f4lfeb50qls6vnp87h
+ × test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-124 1ms
+   → internal error; reference = vklfeni9kmk417fkp2dgvaau
+ × test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-125 7ms
+   → internal error; reference = lsdlbfunr4ne6lnslgrbku77
+ × test/live/edge-cases.live.ts > 13 AI-simulated expert, not reviewed by a person, worker on @cf/zai-org/glm-5.3 > sim-126 10ms
+   → internal error; reference = nlf0ph2rr5m5iek6oa5pncdu
+
+Node.js v24.24.0

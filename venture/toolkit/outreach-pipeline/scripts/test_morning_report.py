@@ -33,7 +33,7 @@ WARM = dict(COLD, interview_id="L-001", profile="local_firm", trade="accounting"
             first_sent_date="", consent_notes="yes")
 # Shaped like INT-05: the manager of a US construction and remodeling company.
 BUILDER = dict(WARM, interview_id="C-001", profile="construction_firm", trade="construction_and_remodeling",
-               state="US_unknown", role="manager", size_band="5-9")
+               state="US_unknown", role="manager", size_band="unknown")
 
 
 def report(rows, ints=None, today="2026-12-11"):
@@ -58,6 +58,19 @@ class WarmIntroductions(unittest.TestCase):
     def test_the_held_rows_matched_with_interview_files_include_warm_introductions(self):
         self.assertNotIn("interview files", report([COLD, WARM, BUILDER], ints=2))
         self.assertIn("FLAG: 2 held rows but 3 interview files", report([COLD, WARM, BUILDER], ints=3))
+
+
+# Shaped like INT-06 to INT-08: how the founder met the person was never recorded (added 26 December 2026).
+UNRECORDED = dict(WARM, interview_id="L-005", channel="unknown")
+
+
+class HowWeMetNotRecorded(unittest.TestCase):
+    def test_it_has_its_own_line_and_is_neither_an_error_nor_a_warm_introduction(self):
+        out = report([COLD, WARM, UNRECORDED], ints=2)
+        self.assertNotIn("ERROR", out)
+        self.assertNotIn("interview files", out)
+        self.assertIn("Warm introductions, left out of the counts above: 1 (1 held)", out)
+        self.assertIn("How we met not recorded, left out of the counts above: 1 (1 held)", out)
 
 
 class GuardsThatStay(unittest.TestCase):

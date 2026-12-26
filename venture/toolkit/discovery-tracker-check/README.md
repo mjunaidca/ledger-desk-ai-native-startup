@@ -37,11 +37,11 @@ Results on 11 December 2026, 08:09 UTC, after local accounting firms, a construc
 | `multi_site` | `yes`, `no`, `unknown` | |
 | `offshore` | `yes`, `no`, `unknown`; `n_a` for every other profile | Practices only: has anyone outside the US worked on a client's books |
 | `trades_clients_band` | `0`, `1-4`, `5-9`, `10_plus`, `unknown`; `n_a` for every other profile | Practices only (assumption B4) |
-| `channel` | `phone`, `web_form`, `email`, `linkedin`, `community`, `facebook_dm`, `warm_intro` | The channel of the first message. `facebook_dm` (added 9 December 2026) is a Facebook message sent by hand. `warm_intro` (added 11 December 2026): met through someone the founder knows, not from the outreach lists |
-| `variant` | `plain`, `video`, `tip_video`, `guide`, `n_a` | The outreach group, set by ID before sending (`outreach.md`); `guide` was added 7 December 2026. `n_a` (added 11 December 2026) goes with `warm_intro`, and only with it |
+| `channel` | `phone`, `web_form`, `email`, `linkedin`, `community`, `facebook_dm`, `warm_intro`, `unknown` | The channel of the first message. `facebook_dm` (added 9 December 2026) is a Facebook message sent by hand. `warm_intro` (added 11 December 2026): met through someone the founder knows, not from the outreach lists |
+| `variant` | `plain`, `video`, `tip_video`, `guide`, `n_a` | The outreach group, set by ID before sending (`outreach.md`); `guide` was added 7 December 2026. `n_a` (added 11 December 2026) goes with `warm_intro`, and only with it; since 26 December 2026 also with `unknown` |
 | `status` | `listed`, `sent`, `replied_no`, `replied_yes`, `answered_full`, `answered_partial`, `booked`, `held`, `no_show`, `opted_out` | The latest state; `outreach.md` says what each means |
-| `first_sent_date` | A real date, `YYYY-MM-DD`, or empty | Needed for every status except `listed`; always empty on a `warm_intro` row |
-| `follow_ups` | `0`, `1`, `2` | At most 2; `0` on a `warm_intro` row |
+| `first_sent_date` | A real date, `YYYY-MM-DD`, or empty | Needed for every status except `listed`; always empty on a `warm_intro` or `unknown` row |
+| `follow_ups` | `0`, `1`, `2` | At most 2; `0` on a `warm_intro` or `unknown` row |
 | `booked_date` | A real date or empty | The day a time was agreed. Needed for `booked`, `held`, `no_show`, except on a `warm_intro` row, where it is always empty; never before `first_sent_date` |
 | `consent_notes`, `consent_recording` | `yes`, `no` or empty | `held` needs `consent_notes` |
 | `held_date` | A real date or empty | Needed with `held`; also kept when a firm says no (`replied_no`, `opted_out`) after its talk (step 48). May be missing with `held` only on a `warm_intro` row whose day isn't remembered; never before `booked_date` or `first_sent_date` |
@@ -55,3 +55,14 @@ Results on 11 December 2026, 08:09 UTC, after local accounting firms, a construc
 - Values are separated by commas with no quoting, so no value may contain a comma. That is deliberate: it leaves no room for free text.
 - A `held` row from a warm introduction may have no `held_date`. The check can't tell a forgotten day from a missing one; the INT file says which.
 - The morning report's script (`venture/toolkit/outreach-pipeline/scripts/morning_report.py`) counts heating and air owners from outreach only, so its "held" count is theirs alone. Since 11 December it leaves `warm_intro` rows out of its errors and its counts and shows them on their own line, and it compares the number of held rows of every kind with the number of interview files: a count check, not a match of each row to its file. The 8 am task runs its own copy of the script from the claude.ai project's files, so that copy has to be replaced before the report changes.
+
+## Changed on 26 December 2026 (step 12)
+
+- **`channel` can be `unknown`:** a talk that was held, where how the founder met the person was never recorded (L-005 to L-007). Before, these rows said `warm_intro`, which Claude had inferred. The rules of a warm introduction apply: no outreach group, no first-message or booking date, no follow-ups, and `held_date` may be empty. It is allowed only with status `held`, so a firm that was written to can't hide its channel.
+- **C-001's size band is `unknown`:** its interview file no longer gives a size, for privacy.
+- The morning report and the weekly pipeline report show `unknown` talks on a line of their own.
+- 53 of 53 tests pass, and 35 of 35 broken guards are caught.
+
+## Assumed by Claude
+
+- (26 December 2026) A talk that didn't come from the outreach lists follows the rules of a warm introduction, whoever made the contact.

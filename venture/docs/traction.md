@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | Firms written to | 132: 117 owners and 15 practices, 0 replies | [funnel](funnel.md) |
 | Talks held | 10. The first 5 were all with people the founder knows ([synthesis 1](../evidence/interviews/synthesis-1.md)). Of the 5 written up on 26 December, 3 were with accounting firms and 2 with a company's own accountant. 8 of the 10 count toward step 12's ten | [synthesis 2](../evidence/interviews/synthesis-2.md) |
-| Prototype sessions | 5 | [sessions](../evidence/prototype-sessions.md) |
+| Prototype sessions | 5, as the founder reported them. None counts as watched: "I sent the link and they told me afterwards" (25 December) | [sessions](../evidence/prototype-sessions.md) |
 | Provider bills, 1 to 23 December | $18.87 | [unit economics](unit-economics.md) |
 
 **Not counted as traction:** months signed in rehearsal firms, by the founder, a script or an AI-played person. They show that the product runs, not that anybody wants it.

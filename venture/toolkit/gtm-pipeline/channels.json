@@ -5,6 +5,7 @@
   "channels": [
     { "id": "cold", "hours": 5, "money_usd": null, "state": "paused", "source": "venture/docs/funnel.md: about 5 hours, the founder's estimate; money not recorded" },
     { "id": "warm", "hours": null, "money_usd": null, "state": "no_plan_yet", "source": "venture/docs/funnel.md: hours were not recorded" },
+    { "id": "unrecorded", "hours": null, "money_usd": null, "state": "no_plan_yet", "source": "venture/evidence/interviews INT-06 to INT-08: how these people were reached was not recorded" },
     { "id": "other", "hours": null, "money_usd": null, "state": "not_started", "source": "none used so far" },
     { "id": "directory", "hours": null, "money_usd": null, "state": "in_review", "source": "step-40-plugins-and-the-directories/NOTES.md, 25 December 2026: submitted to Claude's directory" }
   ],

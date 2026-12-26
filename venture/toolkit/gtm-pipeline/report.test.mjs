@@ -29,6 +29,7 @@ const channels = {
   channels: [
     { id: 'cold', hours: 5, money_usd: null, state: 'paused' },
     { id: 'warm', hours: null, money_usd: null, state: 'no_plan_yet' },
+    { id: 'unrecorded', hours: null, money_usd: null, state: 'no_plan_yet' },
     { id: 'other', hours: null, money_usd: null, state: 'not_started' },
     { id: 'directory', hours: null, money_usd: null, state: 'in_review' },
   ],
@@ -305,6 +306,11 @@ test('which first contact belongs to which channel is fixed in code: a file cann
   refused({ channels: swapped }, /a part is missing/);
   const r = make({ tracker: tracker(firm(), met()) });
   assert.deepEqual(['cold', 'warm'].map((id) => r.byChannel.find((c) => c.id === id).contacted), [1, 1]);
+});
+
+test('a talk with no record of how the founder met the person is not counted as someone they know', () => {
+  const r = make({ tracker: tracker(met({ channel: 'unknown' })) });
+  assert.deepEqual(['warm', 'unrecorded'].map((id) => r.byChannel.find((c) => c.id === id).talk), [0, 1]);
 });
 
 // --- asking for an introduction ---

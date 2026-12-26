@@ -14,7 +14,7 @@ The door (`venture/product/src/dsor/door.ts`) is where the firm, the person's au
 
 - **`src/month/coordinator.ts` asks the books itself.** In tests, a month's worker has no books of its own, so each of its calls crosses to the firm's coordinator, which passes it on. The other side of that crossing is in the list as "month's worker", and the door asked there every time.
 - **One post says "nobody we can name".** Claude's reading of the code is that a test holds this post back for a moment, and after such a wait the call stack is empty. It is a post to made-up books. It could not be traced.
-- **One test and one test file failed because of the watch.** `usage-rows.test.ts` reads every line that is printed, so the watch's own lines upset it. `worker-without-lessons.test.ts` reads a product file as text, which the plug-in then refused; that is repaired in the version kept here, and the file passes with it. Both pass without the watch.
+- **One test and one test file failed because of the watch.** In `usage-rows.test.ts`, "every log line of the month carries the month's correlation ID" reads every line that is printed, so the watch's own lines upset it. `worker-without-lessons.test.ts` reads a product file as text, which the plug-in then refused; that is repaired in the version kept here, and the file passes with it. Both pass without the watch. So of the 3,315 tests, 3,312 passed under the watch, one failed and the two in that file didn't run.
 
 ## What this does not show
 

@@ -4,7 +4,7 @@
 
 | Tracker ID | Role | Segment | State | Size band | Date held | Channel | Group (variant) | Said they set up the guide | Consent: notes / recording |
 |---|---|---|---|---|---|---|---|---|---|
-| L-006. My notes call this person "L02". That is not the tracker's L-002, who is a CA intern (`INT-02.md`), while this person checks a senior's work | Not stated. The answers show someone who checks after a senior and before a partner | Local accounting firm, reported beside profile 4 (`venture/docs/discovery/target-profile.md`) | Pakistan: inferred by Claude from the Urdu in the answers, not said by me | Not stated | Not stated; left empty in the tracker | Not stated. The tracker says `warm_intro`: inferred by Claude, not said by me, because the outreach lists hold US firms | Does not apply (no outreach message) | Does not apply | Notes: yes, without the person's name (my answer above, 26 December 2026). They know the notes are public (my answer at 03:24 UTC the same day: "they know its public"). Whether they were told that a course reviewer and an AI read the notes is not stated / Recording: not stated |
+| L-006. My notes call this person "L02". That is not the tracker's L-002, who is a CA intern (`INT-02.md`), while this person checks a senior's work | Not stated. The answers show someone who checks after a senior and before a partner | Local accounting firm, reported beside profile 4 (`venture/docs/discovery/target-profile.md`) | Pakistan: inferred by Claude from the Urdu in the answers, not said by me | Not stated | Not stated; left empty in the tracker | Not stated. `unknown` in the tracker since 26 December 2026; before that it said `warm_intro`, which Claude had inferred | Does not apply (no outreach message) | Does not apply | Notes: yes, without the person's name (my answer above, 26 December 2026). They know the notes are public (my answer at 03:24 UTC the same day: "they know its public"). Whether they were told that a course reviewer and an AI read the notes is not stated / Recording: not stated |
 
 Whether this person is my student, someone I knew before or new to me is not stated, and neither is how we met.
 
@@ -43,7 +43,7 @@ Whether this person is my student, someone I knew before or new to me is not sta
 
 ## Assumed by Claude
 - "yeah notes and its diinee" means yes to both halves of the question.
-- The tracker's channel is `warm_intro`. Its meaning there is "met through someone the founder knows, not from the outreach lists"; the first half is not confirmed for this person.
+- This talk did not come from the outreach lists, because they hold US firms only.
 - The firm is in Pakistan, because the answers mix in Urdu.
 - Q1 to Q5 are the order of the pasted questions, not the guide's own numbers.
 - "AI no, not on client data. Policy hai" means the firm has a written or known rule, not only this person's habit.

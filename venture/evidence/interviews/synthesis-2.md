@@ -14,6 +14,21 @@
 
 None of the five is counted in the share that any test in `problem.md` is judged on, and none counts toward the step 7 kill rule. INT-09 and INT-10 don't count toward the ten interviews step 12 asks for, because neither person fits a target profile, so step 12 stands at 8 of 10. That was Claude's pick on 26 December 2026, and I confirmed it the same day.
 
+### Reported, fitting a profile, and beside the profiles (26 December 2026)
+
+These counts cover all ten files, and each answers a different question.
+
+| Count | Talks | Which |
+| --- | --- | --- |
+| Reported, with a file | 10 | INT-01 to INT-10 |
+| With local accounting firms, the kind of firm the local firm profile names | 7 | INT-01 to INT-04, INT-06 to INT-08 |
+| Of those 7, role and work on client closes stated by the founder | 4 | INT-01 to INT-04. For INT-04 the last three months aren't mentioned |
+| Of those 7, seen only from the answers | 3 | INT-06 to INT-08: a client month that was checked is described, but the job and the day aren't stated |
+| Beside every written profile | 3 | INT-05, INT-09, INT-10 |
+| Counted toward the ten that step 12 asks for | 8 | The 7, and INT-05 by the founder's decision of 11 December 2026 |
+
+So 8 is a count of talks the founder decided to count. It is not 8 people shown to fit a written profile. INT-05 counts and INT-09 and INT-10 don't, although none of the three fits a profile: the decision of 11 December gives the reason for INT-05 (a small US contractor is close to the first customer), and the other two are neither a contractor nor an accounting firm.
+
 ## The five side by side
 
 ### Accounting firms (3)
@@ -67,7 +82,7 @@ None of the five is counted in the share that any test in `problem.md` is judged
 
 - **Accounting firms:** the wait is outside the firm. At two of the three the work itself was hours and the waiting made it days ([INT-07](INT-07.md), [INT-08](INT-08.md)). At the third the hours aren't known ([INT-06](INT-06.md)).
 - **A company's own finance:** the slow part is matching their own systems. There is no client to wait for. The two talks name different matching problems.
-- **Waiting for clients is not yet an idea to build on.** One firm bought a receipt app for that problem and stopped, because clients didn't upload anything ([INT-08](INT-08.md)). Nobody was asked what the waiting costs them or what they have tried since.
+- **Waiting for clients is not yet an idea to build on.** One firm had a receipt app for that problem and stopped, because clients didn't upload anything ([INT-08](INT-08.md)). Nobody was asked what the waiting costs them or what they have tried since.
 - **In both groups, several people don't know who uses AI.** Three of the five said that others may be using it without telling them ([INT-06](INT-06.md), [INT-07](INT-07.md), [INT-09](INT-09.md)).
 
 ## Claude's check on the balance
@@ -93,3 +108,4 @@ None of the five is counted in the share that any test in `problem.md` is judged
 - INT-07's "2, 3 hours" is this person's whole time on the month, not only the check.
 - This file is step 12's second synthesis, because it covers INT-06 to INT-10.
 - (26 December 2026) INT-07's "2, 3 hours" is read as that person's time on the month, checking included. The notes don't split it.
+- (26 December 2026) "Fits a profile" is judged from what each file states. Nobody was asked again.

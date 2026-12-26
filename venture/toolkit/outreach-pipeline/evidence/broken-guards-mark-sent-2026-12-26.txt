@@ -1,0 +1,15 @@
+mark_sent.py, guards broken one at a time in a copy, 26 December 2026, 13:49 UTC. Tests: test_mark_sent.py (9).
+The line that decides each guard is switched off, and the tests that then fail are listed.
+
+CAUGHT  a row goes back with no look in sent mail -> fails: test_a_row_cannot_go_back_before_sent_mail_was_checked
+CAUGHT  any result puts the row back -> fails: test_a_message_found_in_sent_mail_keeps_its_row, test_an_unclear_check_keeps_the_row_waiting
+CAUGHT  a look before the send counts -> fails: test_a_check_dated_before_the_send_does_not_count
+CAUGHT  a look dated in the future counts -> fails: test_a_check_in_the_future_does_not_count
+CAUGHT  a waiting row can be marked sent again -> fails: test_a_waiting_row_cannot_be_sent_a_second_time
+CAUGHT  the original script of 7 December -> fails: test_a_bounced_message_puts_the_row_back, test_a_message_that_never_left_puts_the_row_back_exactly, test_a_message_found_in_sent_mail_keeps_its_row, test_a_row_cannot_go_back_before_sent_mail_was_checked
+
+The script as it is now:
+Ran 9 tests
+OK
+
+Assumed by Claude: none.

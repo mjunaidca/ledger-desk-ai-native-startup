@@ -50,7 +50,13 @@ For each row:
 5. Click Send, reading the button's place from that screenshot (the window was resized twice during one run). Read the "Message sent" notice. If a step fails after the click, take a screenshot before anything else and never click Send a second time unseen: on 8 December 2026 the window got 56 pixels shorter mid-run, the click had landed and only the close-up of the notice failed.
 6. Only then open the compose page for the next row. In one browser batch nothing can follow a page load, but the page load can be the batch's last action. So each email is two calls: type and screenshot; then send, read the notice and load the next compose page.
 
-If a send fails, put the tracker row back with `mark_sent.py ... revert` using the old channel and variant it printed.
+**If a send fails or its end is unclear, the row waits** (from 26 December 2026; before that the row was put back at once, which could have led to a second message). It stays `sent` in the tracker, so no later run can pick it up, and nothing more goes to that firm.
+
+1. Look in sent mail for the subject and the address, ids and recipients only. If nothing is there, look again about an hour later.
+2. **Found:** the message left. The row stays `sent`.
+3. **Not found, both times, or bounced:** put the row back with `python3 scripts/mark_sent.py <tracker> revert --sent-mail not_found <UTC time of the last look> <old channel> <old variant> <ID>` (or `bounced`), using the old channel and variant it printed. The script refuses to put a row back without this. Copy the line it prints into the sheet's note in column M.
+4. **Still unclear, or sent mail can't be opened:** the row keeps waiting, and the founder is told. A contact form leaves nothing in sent mail, so an unclear form is never sent again.
+5. A row that went back needs the founder's approval again before anything is sent to it.
 
 Pace on 7 December: about 30 seconds an email once its guide page was shared; the 20 emails of the last batch went out between 10:37 and 10:57 pm Karachi time. On 7 December the first three batches stayed at 20 or fewer; the fourth was 44 emails in 20 minutes (2:43 to 3:03 am Karachi time on 8 December), with no warning shown. On the same evening (19:08 UTC) the founder set the pace at 50 or more first messages a day. Gmail's own limit is 500 emails a day (Gmail Help, "Limits for sending & getting mail", stored copy of 6 December 2026); what number of spam reports locks a personal account is not published, so the risk at 50 a day is not known. Claude's suggestion: send the day's 50 in two or three sittings, and stop at once if Gmail shows a warning.
 
@@ -65,7 +71,7 @@ Pace on 8 December 2026: 39 owner emails in 20 minutes (7:05 to 7:25 pm Karachi 
 5. Check: Pipeline tab's sent count equals the tracker's sent count.
 6. Audit: compare each thread id in AE with the recipient of that thread in sent mail (ids and recipients only).
 
-A bounce means the firm was not reached. Put the tracker row back with `mark_sent.py ... revert`, set L back to `listed`, leave V and AE empty (the send time and the thread id go in the note in column M), and re-read the firm's site for another address. If there is none, set Q to `form (email bounced <date>)` so that no follow-up is ever sent to the dead address. If there is one, send again only to an address the firm itself publishes, and keep one thread id (the delivered one) in AE. On 7 December one firm was sent again in the same sitting under its batch's approval (`H-033`); for a bounce found hours later (`H-079`) Claude asks the founder first.
+A bounce means the firm was not reached. Put the tracker row back with `mark_sent.py ... revert --sent-mail bounced <UTC time of the look> ...`, set L back to `listed`, leave V and AE empty (the send time and the thread id go in the note in column M), and re-read the firm's site for another address. If there is none, set Q to `form (email bounced <date>)` so that no follow-up is ever sent to the dead address. If there is one, send again only to an address the firm itself publishes, and keep one thread id (the delivered one) in AE. On 7 December one firm was sent again in the same sitting under its batch's approval (`H-033`); for a bounce found hours later (`H-079`) Claude asked the founder first. From 26 December 2026 Claude always asks first: a second address is a new message to approve.
 
 ## 6. Replies
 
@@ -97,3 +103,4 @@ Due dates come from the sheet's AH column and from the morning report. Claude dr
 ## Assumed by Claude
 
 - 10 December 2026: none for the change to step 2 of the page build. In the cell pattern of step 4, `<my first name>` stands for the founder's first name, which the live sheet holds.
+- (26 December 2026) About an hour between the two looks is Claude's choice, the same wait as the bounce check in section 5. Asking the founder before any second message is the cautious reading of "approval is per batch of named rows".

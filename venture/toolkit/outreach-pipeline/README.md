@@ -114,6 +114,8 @@ The founder decides who is contacted, approves every message and every batch, re
 | Guard broken on purpose: undo on a row that was never marked | Stopped, nothing written |
 | Guard broken on purpose: the same ID twice | Stopped, nothing written |
 
+Since 26 December 2026 a row goes back only with the result of a look in sent mail (`not_found` or `bounced`), so an unclear send can't be sent twice. `scripts/test_mark_sent.py`: 9 of 9 tests pass, and 4 of them failed on the script as it was before. Five guards broken one at a time in a copy: each made a test fail (`evidence/broken-guards-mark-sent-2026-12-26.txt`).
+
 `scripts/morning_report.py`, run on the real tracker as if on 8 December: 177 rows, 39 first messages sent, 138 still listed, 0 replies, 11 days left, and a flag that Monday 7 December had 39 first messages, one under the 40 a day the plan asks for.
 
 Not tested: a full rebuild by someone who was not there. The first person to rebuild from this folder should note every place it was unclear and fix this file.

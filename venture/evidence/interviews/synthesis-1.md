@@ -30,7 +30,7 @@ None yet, for the same reason.
 | --- | --- | --- | --- | --- |
 | O1, the owner statement: cash gaps covered with a card or credit line | None | None | Not enough | Only [INT-05](INT-05.md) speaks for an owner, second-hand, and it says nothing about a cash gap |
 | O2, current books and a weekly cash note would have shown the gap coming | None | None | Not enough | No gap is described ([INT-05](INT-05.md)) |
-| O5, the pain is worth a monthly fee | None | None | Not enough | A manager on the payroll keeps the books among much other work, and O5 counts someone on the payroll only when keeping the books is their main job (`interview-guide.md`, the O5 question). Whether the owner's accountant friend is paid isn't in the notes ([INT-05](INT-05.md)) |
+| O5, the pain is worth a monthly fee | None | None | Not enough | A manager on the payroll keeps the books among much other work, and O5 counts someone on the payroll only when keeping the books is their main job (`interview-guide.md`, the O5 question). Whether the outside accountant is paid isn't in the notes ([INT-05](INT-05.md)) |
 | P1, the practice statement: late closes and turned-away clients | None | None | Not tested | Local firms test only P4 and P9 (`target-profile.md`), and no US practice has been interviewed |
 | P4, practices don't already solve capacity with AI tools | None | None | Not enough | The firms use AI chat tools, but the notes don't say whether that ended late closes or turned-away work, which is what P4 counts ([INT-01](INT-01.md) to [INT-03](INT-03.md)); [INT-04](INT-04.md) names no AI tool |
 | P5, practices accept work by Pakistani CA finalists under their review | None | None | Not tested | It is asked of US practices, and none has been interviewed; it does not apply to local firms ([INT-01](INT-01.md) to [INT-04](INT-04.md)) |
@@ -42,7 +42,7 @@ These are about how people work today, so they are evidence of something, but no
 
 - The local firms use general AI chat tools in their work, more and more, with their own saved prompts and templates: one shared summary of three talks ([INT-01](INT-01.md) to [INT-03](INT-03.md)).
 - The employed CA uses the software his firm provides ([INT-04](INT-04.md)).
-- At the remodeler, a manager on the payroll keeps the books in a Google Sheet, an accountant friend of the owner reviews them once a year, and the manager handles much of the running of the business ([INT-05](INT-05.md)).
+- At the remodeler, a manager on the payroll keeps the books in a Google Sheet among other work, and an outside accountant reviews them once a year ([INT-05](INT-05.md)).
 
 ## Opinions, wishes and my reading (not evidence)
 
@@ -54,7 +54,7 @@ These are about how people work today, so they are evidence of something, but no
 ## Patterns by segment
 
 - **Local accounting firms ([INT-01](INT-01.md) to [INT-04](INT-04.md)): two accounts, not four.** The one shared summary of three talks says those firms work with general AI chat tools and their own prompts and templates; the employed CA uses whatever software his firm provides and names no AI tool ([INT-04](INT-04.md)). That is too little to say what local firms in general do. One of the four is a partner, the person who could decide to buy, but the shared summary doesn't say which points were the partner's.
-- **US small contractor ([INT-05](INT-05.md)).** The books are a Google Sheet of payments that a manager keeps from outside the US, and an accountant sees them once a year. The owner pays for a manager and, by the manager's account, won't hire an accountant. I have talked with the owner once, and the owner "redirects all to manager" (my answer on 11 December 2026).
+- **US small contractor ([INT-05](INT-05.md)).** The books are a Google Sheet of payments that a manager keeps, and an outside accountant sees them once a year. The owner pays for a manager and, by the manager's account, won't hire an accountant. I have talked with the owner once, and the owner "redirects all to manager" (my answer on 11 December 2026).
 - **Across both, to test (our reading, not their words):** the person who would use a tool is not the one who pays for it. The employed CA uses what the firm picks ([INT-04](INT-04.md)); the manager would use an AI tool, and, by the manager's account, the owner won't ([INT-05](INT-05.md)). That is two talks, one of them second-hand. And at the remodeler the owner redirects everything to the manager, so the manager may be the one who decides in practice; that cuts against this reading and needs asking.
 
 ## Claude's check on the balance
@@ -72,3 +72,7 @@ These are about how people work today, so they are evidence of something, but no
 2. **Write their exact words down during the talk, and debrief the same day.** Then the files can quote people, and the dates are exact.
 3. **At the start, note the date, their role, and whether I know them.**
 4. **Aim at HVAC owners in Florida or Arizona and US practices.** Only their answers count in the tests, and the step 7 kill rule is judged on owners.
+
+## Assumed by Claude
+
+- (26 December 2026) Three lines about INT-05 were made more general, to match that file. No finding changes.

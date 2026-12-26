@@ -6,17 +6,17 @@
 
 | The step asks for | State | Evidence | What is missing, and who does it |
 | --- | --- | --- | --- |
-| `scale-gate.md`, three parts, with a second AI's review | Drafted | [scale-gate](../../venture/docs/scale-gate.md) | Decided: park until Part II is done, by 10 January. Codex reviewed the page before the fixes |
+| `scale-gate.md`, three parts, with a second AI's review | Drafted | [scale-gate](../../venture/docs/scale-gate.md) | Decided: park until Part II is done, by 10 January. Codex read it before the fixes and again on 26 December ([who graded what](../NOTES.md#grades)). Its reports are kept outside Git |
 | `evidence-trail.md`, step 9 to now | Drafted | [evidence-trail](../../venture/docs/evidence-trail.md) | Nothing |
-| `three-questions.md` | Drafted | [three-questions](../../venture/docs/three-questions.md) | The founder reads and corrects it |
-| `universal-ai-application.md`, five tests | Drafted | [five tests](../../venture/docs/universal-ai-application.md) | The founder reads and corrects it. One made-up month recorded from start to signature in Claude, and one in ChatGPT |
+| `three-questions.md` | Drafted | [three-questions](../../venture/docs/three-questions.md) | Nothing. The founder confirmed the step's pages on 26 December |
+| `universal-ai-application.md`, five tests | Drafted | [five tests](../../venture/docs/universal-ai-application.md) | The founder confirmed it on 26 December. Still to record: one made-up month from start to signature in Claude, and one in ChatGPT |
 | `next-90-days.md` | Done, 26 December | [next 90 days](../../venture/docs/next-90-days.md) | Nothing |
 | `traction.md` | Drafted; zero is valid | [traction](../../venture/docs/traction.md) | Update on the day of the tag |
 | Scale exit test answered in NOTES | Done, 26 December: no, not shown, no | [NOTES](../NOTES.md) | Nothing |
 | Required-reading paragraph | Done, 26 December | [NOTES](../NOTES.md) | Nothing |
 | Defence 7, up to ten minutes | Not done yet | [cues](../defence-7-cues.md), [plan](demo-plan.md) | Founder |
-| Cross-tenant suite on the tagged commit | Done on 26 December, on the version now on production (`eed0394b`, up to step 47): 84 checks, none wrong | [the run](production-cross-tenant-eed0394b.txt) | Nothing, unless the product changes before the tag. The test browser on the Mac used TLS 1.2 without QUIC, because of that Mac's network. Nothing else was different |
-| "Done when", grades, practice, reflection | "Done when", practice score (8 of 10) and reflection done, 26 December | [NOTES](../NOTES.md) | Grades (Claude, after the recording) |
+| Cross-tenant suite on the tagged commit | Done on 26 December, on the version now on production (`eed0394b`, up to step 47): 84 checks, none wrong. The tag isn't made yet ([the versions, and a weakness in the test](../NOTES.md#tenant-isolation)) | [the run](production-cross-tenant-eed0394b.txt) | Nothing, unless the product changes before the tag. The test browser on the Mac used TLS 1.2 without QUIC, because of that Mac's network. Nothing else was different |
+| "Done when", grades, practice, reflection | "Done when", practice score (8 of 10) and reflection done, 26 December | [NOTES](../NOTES.md) | Final grades, after the recordings |
 | Main decision in the log | Done, 26 December | [Decision log](../../venture/docs/decision-log.md) | |
 
 ## The capstone's 20 points
@@ -32,7 +32,7 @@ Pass is 14, with at least 7 of the first 10.
 | Moat and week away | 2 | [Moat](../../venture/docs/moat.md), [week away](../../venture/docs/operations/week-away.md) planned for 11 to 15 January | 3 of 15, scores proposed by Claude and agreed by the founder. No real cases. The week's result can stay open: `SUBMITTING.md`, section 9, takes no marks off for that wait |
 | Demo Day recording | 1 | [Plan](demo-plan.md) | The recording |
 
-Claude gives no score yet: the recording is still missing.
+**Scores so far, all of 26 December:** Codex 12.5 of 20; a second Claude reading 12.75; Claude 13.75, counting Defence 7 as done. All are under 14, and none is raised before the recordings are in ([who graded what](../NOTES.md#grades)).
 
 ## Earlier steps this one stands on
 
@@ -40,11 +40,11 @@ Claude gives no score yet: the recording is still missing.
 | --- | --- | --- |
 | Defences 1 to 6 | All six links are at the top of their steps' notes. They were planned and reviewed by the founder and presented by Claude | Nothing new. The academy's rule asks for a screen recording "with your voice", and a grader decides whether these meet it |
 | 43, 44, 45 | Merged, tagged, and on production since 25 and 26 December. Learning, QuickBooks, messages and corrections by chat are off there | Nothing here |
-| 46 | Merged. Its two workers run on production since 26 December, 05:52 UTC | Its tag. The week away is planned for 11 to 15 January 2027 |
-| 47 | Merged and on production since 26 December, with the faster status board (1.3 to 2.0 seconds for three clients on staging) | Its tag. The cross-firm checks passed on production |
-| 48, 49, 50 | Merged on 26 December, with the founder's answers | Their tags |
+| 46 | Merged. Its two workers run on production since 26 December, 05:52 UTC | Nothing here. The week away is planned for 11 to 15 January 2027 |
+| 47 | Merged and on production since 26 December, with the faster status board (1.3 to 2.0 seconds for three clients on staging) | Nothing here. The cross-firm checks passed on production |
+| 48, 49, 50 | Merged on 26 December, with the founder's answers | Nothing here |
 
 ## Assumed by Claude
 
-- Tags were read from GitHub on 26 December: 0 to 45 have one.
-- Merge states come from main at `29e2f24` and the project folder on 26 December.
+- Merge states come from main at `fe0e04d3` on 26 December. 49 steps have their final tag on that commit: 0 to 50, without 34 and 45. Those two and this step get theirs on the last merge.
+- The founder's words "All look good for 50 and 51" (26 December) cover each page of this step as it stood then, not the lines added since.

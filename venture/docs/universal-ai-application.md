@@ -15,7 +15,7 @@
 - **What this rests on:** pictures, seven typed requests in each app, and tests of which tool an AI picks. That is less than a customer's whole job.
 - **For:** pictures from both apps ([Claude](../../step-38-generative-ui/claude.png), [ChatGPT](../../step-38-generative-ui/chatgpt.png)). An AI picked the right tool in 40 of 40 questions on production on 23 December ([run](../../step-34-every-client-every-release/evidence/production/connector-eval-2026-12-23.md)).
 - **Against:** no file shows one made-up month taken from its start to the signature with Claude, or with ChatGPT. What each app supports differs ([client matrix](../product/docs/client-matrix.md)). Approving and signing happen on our own page, on purpose. Choosing a dashboard was right in 17 of 20 questions, exactly the pass mark, on the second try ([run](../../step-38-generative-ui/evidence/intents-run-2.md)).
-- **To close the gap:** record one made-up month from start to signature in each app (**still to record**). The listing was submitted to Claude's directory on 25 December and is in review (step 40).
+- **To close the gap:** record one made-up month from start to signature in each app (**still to record**: [the plan](../../step-51-capstone-demo-day/evidence/demo-plan.md)). The listing was submitted to Claude's directory on 25 December and is in review (step 40).
 
 ## 2. It works on its own
 
@@ -31,13 +31,13 @@
 ## 4. You own it
 
 - **For:** the hosting, database and sign-in run in the founder's own accounts ([architecture](../product/docs/architecture.md)). The harness is open source ([foundation memo](foundation-memo.md)).
-- **Against:** no other model was allowed the main work ([model trial](model-trial.md)). The adapter for QuickBooks would rest on Intuit's terms ([risk](growth-and-platform-risk.md)).
+- **Against:** no other model is allowed the main work ([model trial](model-trial.md)). One was tried on it on 26 December, on a test branch and not in the live product: 7 of 30 cases answered, 7 of them right, on made-up cases, not finished, so no verdict ([result](../../step-45-your-moat/evidence/second-model/second-try/README.md)). The adapter for QuickBooks would rest on Intuit's terms ([risk](growth-and-platform-risk.md)).
 - **To close the gap:** pass one second model on the main job, then switch to it once as a drill.
 
 ## 5. Safe for every company, in every channel
 
 - **For:** after the production release of 26 December, 84 checks were made and 0 went wrong ([run](../../step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt)). Many are attempts by one firm to reach another's data. The others are a firm's normal requests for its own, which show that a refusal means something. The same kind of test runs in our automatic checks when the product changes.
-- **Against:** the run covers the web pages and the connector, on production as it was then. **It covers the code up to step 47, and nothing released later.** The test browser on the Mac used TLS 1.2 without QUIC, because of that Mac's network. Nothing else was different. Both firms in it are made up, and we wrote the test ourselves. No outsider has tested our security ([security page](security/security-page.md)). A run on 23 December marked 4 of 84 as failed; step 34 traced them to an out-of-date check, and the other firm's data never appeared ([notes](../../step-34-every-client-every-release/NOTES.md)).
+- **Against:** the run covers the web pages and the connector, on production as it was then. **It covers the code up to step 47, and nothing released later.** The test browser on the Mac used TLS 1.2 without QUIC, because of that Mac's network. Nothing else was different. Both firms in it are made up, and we wrote the test ourselves. One of its checks, repeated for each person, would also pass on an empty answer or an error ([what it still proves](../../step-51-capstone-demo-day/NOTES.md#tenant-isolation)). No outsider has tested our security ([security page](security/security-page.md)). A run on 23 December marked 4 of 84 as failed; step 34 traced them to an out-of-date check, and the other firm's data never appeared ([notes](../../step-34-every-client-every-release/NOTES.md)).
 - **To close the gap:** run it again after each later production release. Then a security test by an outsider.
 
 ## Assumed by Claude

@@ -22,6 +22,7 @@ export const SEGMENTS = [
 export const CHANNELS = [
   { id: 'cold', name: 'Cold email and contact forms', tracker: ['email', 'web_form'] },
   { id: 'warm', name: 'People the founder knows', tracker: ['warm_intro'] },
+  { id: 'unrecorded', name: 'How we met was not recorded', tracker: ['unknown'] }, // added 26 December 2026 (step 12)
   { id: 'other', name: 'Other first contacts (phone, LinkedIn, communities, Facebook)', tracker: ['phone', 'linkedin', 'community', 'facebook_dm'] },
   { id: 'directory', name: 'AI app directories', tracker: [] },
 ];
@@ -286,6 +287,7 @@ ${r.elsewhere.warm_introductions + r.elsewhere.engagements_in_talks === 0 ? '- N
 - A firm counts as a customer when it pays, not when it signs the order form, as in step 41's funnel.
 - A booked call, a missed call and any answer all count as "Replied". Someone met through a person the founder knows counts as contacted and replied once the talk is held.
 - A manager at a construction company is counted with the trades owners. Step 41 kept that talk apart, with the people the founder knows; here it stays apart by channel.
+- A talk with no record of how the founder met the person is counted as a talk, on its own line, and never as a warm introduction.
 `;
 }
 

@@ -1,0 +1,21 @@
+The product's own tests on main, without the watch, 26 December 2026. No AI key, made-up data only.
+Commit fe0e04d3
+
+1. The Worker's own runtime, on Claude's cloud machine, 13:35 to 13:40 UTC. Command, in venture/product: npx vitest run
+
+ Test Files  199 passed (199)
+      Tests  3315 passed (3315)
+   Start at  13:35:04
+   Duration  307.54s
+
+2. GitHub's automatic check of the same commit, 12:02 to 12:12 UTC, both suites: success.
+   https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51944726655/job/160602997849
+   The Worker's own runtime: 199 test files passed; 3315 tests passed.
+   A real Postgres (vitest.native.config.ts): 75 test files passed, 1 skipped; 1280 tests passed, 1 skipped.
+   The skipped one is test/learning/canary-printout.node.ts.
+
+3. The test that failed under the watch (door-paths/README.md), run again under the watch for its name, 13:45 UTC:
+   test/usage/usage-rows.test.ts, "every log line of the month carries the month's correlation ID".
+   It reads each printed line, and the watch prints lines of its own. In runs 1 and 2, without the watch, it passed.
+
+Assumed by Claude: None

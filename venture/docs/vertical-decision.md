@@ -22,7 +22,7 @@ Drawn by Claude from my gate decision in `idea-gate.md`, section 3; the decision
 | --- | --- |
 | The firms use general AI chat tools with their own prompts, skills and templates ([INT-01](../evidence/interviews/INT-01.md) to [INT-03](../evidence/interviews/INT-03.md)) | Reach them inside those apps: first as MCP apps in claude.ai (my choice), not a new app they must open. Unverified: no firm has used an MCP app yet |
 | An employed CA uses whatever software his firm provides ([INT-04](../evidence/interviews/INT-04.md)) | The firm, not the person, chooses tools: sell to the partner |
-| A small US company keeps its books in a Google Sheet, adjusted once a year by an accountant friend ([INT-05](../evidence/interviews/INT-05.md)) | A spreadsheet adapter is likely needed from the start, beside QuickBooks (one case so far, and not a firm's client: unverified) |
+| A small US company keeps its books in a Google Sheet, adjusted once a year by an outside accountant ([INT-05](../evidence/interviews/INT-05.md)) | A spreadsheet adapter is likely needed from the start, beside QuickBooks (one case so far, and not a firm's client: unverified) |
 | No talk named the ledger software the firms' clients use | Unverified: ask in the five reversal-test talks |
 
 
