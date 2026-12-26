@@ -1042,3 +1042,23 @@ Claude's view, from this step's files and messages.
 **In my words:**
 
 Assumed by Claude: the "Before" column is the state at `d645ba7`.
+
+## Step 51: Capstone Demo Day (24 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| The three parts of the Scale gate | Spread over ten steps | On one page, with evidence for and against each |
+| How we got here | Four gates in four files | One page: believed, evidence, changed |
+| Traction | Zeros in several files | One table that says zero plainly |
+| The slow status board | "About 6 seconds for 3 clients", cause unknown | 43 database transactions for each client, one after another, and a month read three times. Not fixed |
+| Demo Day | No plan | Ten minutes planned, with made-up firms only |
+
+**Not changed yet:** no customer, no revenue, no week away, no gate decision and no recording.
+
+**In one line (Claude):** the page that decides is ready, and it shows a working product that no firm has used.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is main at `e982f06` plus the drafts in the project folder.

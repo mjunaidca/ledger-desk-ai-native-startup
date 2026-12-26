@@ -6,7 +6,7 @@
 // It never names, reads or guesses any firm but the two rehearsal firms: the "other firm" in every probe is the other
 // rehearsal firm, whose ID is read from its own owner's session. No model calls, so it spends nothing. The only write
 // it could make is a refused one (an invitation or a feedback item in the other firm's name); none is expected.
-import { onlyTheirFirms } from "./own-firms.mjs";
+import { onlyTheirFirms, toolAnswer } from "./own-firms.mjs";
 import { BASE, closeBrowser, person, signInOrUp, signInRetries, TARGET, useFirm } from "./staging-people.mjs";
 
 if (TARGET !== "production") throw new Error("Set LD_TARGET=production: this suite is for production's rehearsal firms. Nothing was run.");
@@ -145,21 +145,20 @@ try {
         const mcp = patient(connector, "connector");
         const call = async (name, args) => {
           const r = await mcp("tools/call", { name, arguments: args });
-          // Refused: the tool said no (an error, or a result marked as one), never a server failure.
-          return { status: r.status, refused: r.status < 500 && (r.status !== 200 || Boolean(r.body.error) || r.body.result?.isError === true), body: r.body };
+          return { status: r.status, ...toolAnswer(r.status, r.body), body: r.body };
         };
         const own = await call("what_needs_me", { clientId: CLIENT, month: MONTH });
-        check(who, "their own sample client's month answers (so a refusal elsewhere proves something)", !own.refused && !mentions(own), `${own.status}`);
+        check(who, "their own sample client's month answers (so a refusal elsewhere proves something)", own.answered && !mentions(own), `${own.status}`);
         // By design (test/mcp/server.test.ts, "from the sign-in to the answer"): a client tool ignores a firm in its
         // input, and answers as the signed-in person's own firm; a firm-wide tool (send_feedback) refuses it whole.
         const strip = (b) => JSON.stringify(b?.result ?? b).replace(/returned-[0-9a-f]+/g, "").replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, "").replace(/"ledger-desk\/correlation":"[^"]*"/g, "");
         const named = await call("what_needs_me", { clientId: CLIENT, month: MONTH, firmId: other.id, organizationId: other.id });
-        check(who, "a client tool given the other firm's ID answers exactly as without it (their own firm)", strip(named.body) === strip(own.body) && !mentions(named), `${named.status}`);
+        check(who, "a client tool given the other firm's ID answers exactly as without it (their own firm)", named.answered && strip(named.body) === strip(own.body) && !mentions(named), `${named.status}`);
         const fbNamed = await call("send_feedback", { kind: "bug", description: "Rehearsal cross-tenant probe: should be refused.", firmId: other.id });
         check(who, "a firm-wide tool given the other firm's ID refuses it whole", fbNamed.refused && !mentions(fbNamed), `${fbNamed.status}`);
         const job = `close-${other.id}-${CLIENT}-${MONTH}-${other.id.length}`;
         const status = await call("get_job_status", { jobId: job });
-        check(who, "the other firm's job handle answers nothing of it", status.refused || !mentions(status), `${status.status}`);
+        check(who, "the other firm's job handle answers nothing of it", status.refused || status.answered && !mentions(status), `${status.status}`);
         const fb = await call("send_feedback", { kind: "bug", description: "Rehearsal cross-tenant probe: should be refused.", correlationId: job });
         check(who, "feedback tied to the other firm's job is refused", fb.refused, `${fb.status}`);
         const listed = await mcp("tools/list", {});

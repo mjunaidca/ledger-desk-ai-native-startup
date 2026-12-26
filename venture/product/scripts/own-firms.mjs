@@ -10,6 +10,16 @@ export function onlyTheirFirms(list, mine, other, also = ALSO_THEIRS[mine.name] 
   return rest.every((f) => also.includes(f?.name)) && new Set(rest.map((f) => f.name)).size === rest.length;
 }
 
+/**
+ * What a tool call on the connector proved. Answered: a result that is not marked as an error. Refused: the tool said no.
+ * Neither: the server failed or said nothing readable, which proves nothing either way, so no check may count it as held.
+ */
+export function toolAnswer(status, body) {
+  const result = body?.result;
+  const failed = Boolean(body?.error) || result?.isError === true;
+  return { answered: status === 200 && !failed && Array.isArray(result?.content) && result.content.length > 0, refused: status < 500 && (status !== 200 || failed) };
+}
+
 // Assumed by Claude:
 // - The deletion test firm may be missing from the list one day, so its absence is not a failure.
 // - It is known by its name, not its ID, because step 30 kept no ID.

@@ -1,0 +1,32 @@
+Broken on purpose, 26 December 2026, after step 49's figures of that day went in.
+Command: node step-51-capstone-demo-day/evidence/break-capstone.mjs
+
+noticed: the $37 price becomes $370 (venture/docs/scale-gate.md: says "370", but venture/docs/pricing.md says "37" (^\| Price \| (\$\d+) a signed client month up to (\d+) transactions, (\)
+noticed: a figure changes in the source only (venture/docs/scale-gate.md: says "103", but venture/docs/finance/fleet-and-price.md says "104" (, (\d+) with the founder paid as well))
+noticed: the isolation run is gone (venture/docs/universal-ai-application.md: venture/evidence/production/cross-tenant-2026-12-24.txt does not exist, and "release of 24 December, 84 chec)
+noticed: one isolation line failed, and the summary doesn't say so (venture/evidence/production/cross-tenant-2026-12-24.txt: its lines say 83 held and 1 not, and its summary says something else)
+noticed: the page says some checks went wrong (venture/docs/universal-ai-application.md: says "3", but venture/evidence/production/cross-tenant-2026-12-24.txt says "0" (release of (\d+) December, ()
+noticed: somebody replied after all (venture/docs/scale-gate.md: says "0", but venture/docs/funnel.md says "1" ((\d+) trades owners and (\d+) accounting practices were written to, and (\d)
+noticed: a rehearsal found 2 of 3 (venture/docs/evidence-trail.md: says "3 of 3", but venture/evidence/pilots/week-01.md says "2 of 3" (caught (\d of \d) planted mistakes, three times))
+noticed: the demo names another firm (step-51-capstone-demo-day/evidence/demo-plan.md: says "made-up test firm 30", but step-29-the-worker-platform/evidence/staging/month-2026-12-21.txt sa)
+noticed: the demo's client is not the one that ran (step-51-capstone-demo-day/evidence/demo-plan.md: says "nobody", but step-29-the-worker-platform/evidence/staging/month-2026-12-21.txt says "mock_sampl)
+noticed: a new figure with no source (venture/docs/scale-gate.md: "40%" has no source in this check, near "mpty until they make it.*** > It saves 40% of a reviewer's time.")
+noticed: a link that does not open (venture/docs/traction.md: link does not open: funnels.md)
+noticed: a link to a heading that isn't there (venture/docs/scale-gate.md: no such heading: ../../step-51-capstone-demo-day/NOTES.md#codexs-verdict)
+noticed: the founder's line is gone (venture/docs/scale-gate.md: the founder's line is gone: **My final decision, and why:**)
+noticed: an email address (venture/docs/evidence-trail.md: an email address)
+noticed: no list of assumptions (venture/docs/evidence-trail.md: no list of assumptions)
+15 of 15 noticed.
+right: with --filled, 22 open lines, 22 of them listed, exit 1.
+
+The production isolation suite, broken the same way on 25 December and not run again on the 26th. Command, in venture/product: node scripts/break-guards-35.mjs "production suite"
+
+ok     the production suite: a server error is not an answer: a tool that failed has neither answered nor refused, so no check can count it as held
+ok     the production suite: a server error is not a refusal: a tool that failed has neither answered nor refused, so no check can count it as held
+ok     the production suite: an empty answer is not an answer: a tool that failed has neither answered nor refused, so no check can count it as held
+ok     the production suite notices a firm that is not theirs: fails on any firm that is not theirs, whatever its name
+ok     (nothing broken): all tests pass
+
+4 of 4 breaks noticed by a test.
+
+Assumed by Claude: None

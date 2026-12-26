@@ -1,0 +1,46 @@
+# Is Ledger Desk a Universal AI Application? The five tests
+
+*Step 51, 24 December 2026. Evidence gathered by Claude. Every result is on made-up firms: no real customer has used the product.*
+
+| Test | Today | In one line |
+| --- | --- | --- |
+| 1. It works where customers work | **Shown in part** | Its screens and answers work in Claude and ChatGPT. No whole month has been recorded through either; no directory lists it |
+| 2. It works on its own | **Shown on made-up books** | A month runs, waits for a person and reaches the signature |
+| 3. One core | **Shown** | One codebase and one set of tools behind every face |
+| 4. You own it | **Shown, with a gap** | Accounts, records and rules are ours; no second model can do the main work yet |
+| 5. Safe for every company, in every channel | **Shown in our tests** | No firm has reached another's data, on production as it was released on 24 December. Later steps are not covered, and no outsider has tested it |
+
+## 1. It works where customers work
+
+- **What this rests on:** pictures, seven typed requests in each app, and tests of which tool an AI picks. That is less than a customer's whole job.
+- **For:** pictures from both apps ([Claude](../../step-38-generative-ui/claude.png), [ChatGPT](../../step-38-generative-ui/chatgpt.png)). An AI picked the right tool in 40 of 40 questions on production on 23 December ([run](../../step-34-every-client-every-release/evidence/production/connector-eval-2026-12-23.md)).
+- **Against:** no file shows one made-up month taken from its start to the signature with Claude, or with ChatGPT. What each app supports differs ([client matrix](../product/docs/client-matrix.md)). Approving and signing happen on our own page, on purpose. Choosing a dashboard was right in 17 of 20 questions, exactly the pass mark, on the second try ([run](../../step-38-generative-ui/evidence/intents-run-2.md)).
+- **To close the gap:** record one made-up month from start to signature in each app (**still to record**), and the founder submits the listing (step 40).
+
+## 2. It works on its own
+
+- **For:** three rehearsal months on production each caught 3 of 3 planted mistakes ([week 1](../evidence/pilots/week-01.md)). A month also ran through on staging ([month](../../step-29-the-worker-platform/evidence/staging/month-2026-12-21.txt)). Ten months at once held ([load report](../product/docs/load-report.md)).
+- **Against:** we planted those mistakes ourselves. Telegram was tried live; WhatsApp has tests only, as far as Claude found ([Telegram](../../step-20-the-customer-door/evidence/stage-08n-telegram-live)).
+- **To close the gap:** one real firm's month.
+
+## 3. One core
+
+- **For:** the chat, the connector and the API use the same tools and the same door to the books. An automatic check fails the build if a tool's file loads the books without that door ([architecture](../product/docs/architecture.md)).
+- **Against:** the check reads which files load which, so it can't prove that every path goes through the door. The new code in steps 45 to 50 has been joined and tested on one computer only. It has not run together on staging or production.
+
+## 4. You own it
+
+- **For:** the hosting, database and sign-in run in the founder's own accounts ([architecture](../product/docs/architecture.md)). The harness is open source ([foundation memo](foundation-memo.md)).
+- **Against:** no other model was allowed the main work ([model trial](model-trial.md)). The adapter for QuickBooks would rest on Intuit's terms ([risk](growth-and-platform-risk.md), draft).
+- **To close the gap:** pass one second model on the main job, then switch to it once as a drill.
+
+## 5. Safe for every company, in every channel
+
+- **For:** after the production release of 24 December, 84 checks were made and 0 went wrong ([run](../evidence/production/cross-tenant-2026-12-24.txt)). Many are attempts by one firm to reach another's data. The others are a firm's normal requests for its own, which show that a refusal means something. The same kind of test runs in our automatic checks when the product changes.
+- **Against:** the run covers the web pages and the connector, on production as it was then. **It says nothing about steps 43 to 51.** Both firms in it are made up, and we wrote the test ourselves. No outsider has tested our security ([security page](security/security-page.md)). A run on 23 December marked 4 of 84 as failed; step 34 traced them to an out-of-date check, and the other firm's data never appeared ([notes](../../step-34-every-client-every-release/NOTES.md)).
+- **To close the gap:** run it again on the final build that is graded, and after each production release (**still to do**). Then a security test by an outsider.
+
+## Assumed by Claude
+
+- "Shown" means a file in this repository shows it. It doesn't mean a customer has confirmed it.
+- Production runs step 40's release, by its [deploy log](../../step-40-plugins-and-the-directories/evidence/production-deploy.txt).
