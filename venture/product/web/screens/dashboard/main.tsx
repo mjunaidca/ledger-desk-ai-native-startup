@@ -11,6 +11,7 @@ import { oneMessageEach, openLabel, sentSays } from "../firm/open";
 import type { MonthView } from "../../../src/needs/view";
 import { PartView } from "../shared/Parts";
 import { ItemLines, ScanPart } from "./Board";
+import { stageWords } from "../shared/words";
 
 interface Shown { signed_in_as?: string; status: "ok" | "refused"; returned: string; dashboard?: DashboardView; month?: MonthView }
 const isShown = (x: unknown): x is Shown => typeof x === "object" && x !== null && typeof (x as Shown).returned === "string";
@@ -96,7 +97,7 @@ function Dashboard() {
       press: <button type="button" className={`${first && !m ? strong : quiet} relative shrink-0`} aria-expanded={Boolean(m)} aria-disabled={waiting.has(clientId)} onClick={() => look(row, clientId, month)}>{short(label)}</button>,
       below: m ? (
         <div role="group" aria-label={`${clientId} for ${monthWords(month)}`} className="flex flex-col gap-2 border-l-2 border-[var(--color-border-primary,var(--border))] pl-3">
-          <p className="m-0">{m.stage}. {countWords(m.counts).length ? `Left: ${countWords(m.counts).join(", ")}.` : "Nothing waits for a person."}{m.totalsOnly ? " You may see how many items are open, not what they say." : ""}</p>
+          <p className="m-0">{stageWords(m.stage)}. {countWords(m.counts).length ? `Left: ${countWords(m.counts).join(", ")}.` : "Nothing waits for a person."}{m.totalsOnly ? " You may see how many items are open, not what they say." : ""}</p>
           {m.totalsOnly ? null : <ItemLines items={itemsOf(m)} />}
           {inChat(clientId, month)}
         </div>

@@ -13,6 +13,7 @@ import { answerWay, notesFor, type MonthView } from "../../../src/needs/view";
 import { EntryCard } from "../shared/EntryCard";
 import { leftOf } from "../../../src/dashboard/view";
 import { ClientRows, ItemLines } from "../dashboard/Board";
+import { stageWords } from "../shared/words";
 
 type View = MonthView["land"];
 type Question = MonthView["questions"][number];
@@ -120,7 +121,7 @@ function MonthScreen() {
       <header className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-0.5">
           <span className={muted}><strong className="text-[var(--color-text-primary,var(--foreground))]">{m.clientId}</strong> · {monthName(m.month)}</span>
-          <h1 className="m-0 text-lg font-semibold leading-snug">{at === "tasks" ? "What needs you" : at === "review" ? "Review before you approve" : `The month is ${m.stage}`}</h1>
+          <h1 className="m-0 text-lg font-semibold leading-snug">{at === "tasks" ? "What needs you" : at === "review" ? "Review before you approve" : `The month is ${stageWords(m.stage)}`}</h1>
         </div>
         <button type="button" className={`${quiet} shrink-0`} disabled={busy === "refresh"} onClick={async () => { setBusy("refresh"); try { await refresh(); } catch { setSaid("Ledger Desk could not be reached. What you see is from before."); } finally { setBusy(null); } }}>{busy === "refresh" ? "Looking again…" : "Look again"}</button>
       </header>

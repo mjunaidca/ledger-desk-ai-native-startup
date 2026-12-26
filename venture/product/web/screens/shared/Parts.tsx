@@ -2,6 +2,7 @@
 // with the same ones. Each takes the values the server fetched and shows them as text; none fetches, adds or decides.
 import type { ReactNode } from "react";
 import { type AmountRow, type BoardRow, countWords, type DashboardPart, type Item, KIND_WORDS, totalWords } from "../../../src/dashboard/view";
+import { jobWords, noLinks, noTokens, stageWords } from "./words";
 
 const card = "rounded-xl border border-[var(--color-border-primary,var(--border))] p-4";
 const muted = "text-[var(--color-text-secondary,var(--quiet-text))]";
@@ -10,8 +11,8 @@ const list = "m-0 flex list-none flex-col gap-2 p-0";
 /** What stands beside a client's row, such as its Open button. */
 export type Beside = (clientId: string) => ReactNode;
 
-const Problem = ({ say }: { say: string }) => <p className="m-0 rounded-lg bg-warn-bg p-2 text-warn">{say}</p>;
-export const Notes = ({ of }: { of: string[] }) => (of.length ? <ul aria-label="What to know about these figures" className={`${list} gap-1 text-xs ${muted}`}>{of.map((n, i) => <li key={i} className="break-words">{n}</li>)}</ul> : null);
+const Problem = ({ say }: { say: string }) => <p className="m-0 rounded-lg bg-warn-bg p-2 text-warn">{noLinks(say)}</p>;
+export const Notes = ({ of }: { of: string[] }) => (of.length ? <ul aria-label="What to know about these figures" className={`${list} gap-1 text-xs ${muted}`}>{of.map((n, i) => <li key={i} className="break-words">{noTokens(n)}</li>)}</ul> : null);
 
 export function StatusRows({ rows, beside }: { rows: BoardRow[]; beside?: Beside }) {
   return (
@@ -20,12 +21,12 @@ export function StatusRows({ rows, beside }: { rows: BoardRow[]; beside?: Beside
         <li key={r.clientId} className={`${card} flex flex-col gap-2`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="m-0 min-w-0 break-words text-base font-semibold">{r.clientId}</h3>
-            {r.stage ? <span className={chip}>{r.stage}</span> : null}
+            {r.stage ? <span className={chip}>{stageWords(r.stage)}</span> : null}
           </div>
           {r.problem ? <Problem say={r.problem} /> : null}
           {r.counts ? <p className="m-0">{r.left ? `Left: ${countWords(r.counts).join(", ")}.` : "Nothing waits for a person."}</p> : null}
-          {r.next ? <p className={`m-0 ${muted}`}>{r.next}</p> : null}
-          {r.job && r.job.message !== r.next ? <p className={`m-0 text-xs ${muted}`}>The month's job: {r.job.message}</p> : null}
+          {r.next ? <p className={`m-0 ${muted}`}>{noLinks(r.next)}</p> : null}
+          {r.job && r.job.message !== r.next && jobWords(r.job.message) ? <p className={`m-0 text-xs ${muted}`}>{jobWords(r.job.message)}</p> : null}
           {beside?.(r.clientId)}
         </li>
       ))}
@@ -42,7 +43,7 @@ export function ItemRows({ items, showClient = true }: { items: Item[]; showClie
             <span className={chip}>{KIND_WORDS[i.kind]}</span>
             {i.amount ? <span className="font-semibold tabular-nums">{i.amount}</span> : null}
           </div>
-          <p className="m-0 break-words">{showClient ? <strong>{i.clientId}: </strong> : null}{i.text}</p>
+          <p className="m-0 break-words">{showClient ? <strong>{i.clientId}: </strong> : null}{noTokens(i.text)}</p>
         </li>
       ))}
     </ul>

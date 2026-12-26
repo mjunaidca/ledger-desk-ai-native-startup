@@ -5,6 +5,7 @@
 import type { ReactNode } from "react";
 import { type BoardRow, countWords, type DashboardPart, type Item, KIND_WORDS, totalWords } from "../../../src/dashboard/view";
 import { Notes } from "../shared/Parts";
+import { jobWords, noLinks, noTokens, stageWords } from "../shared/words";
 
 const line = "border-[var(--color-border-primary,var(--border))]";
 const muted = "text-[var(--color-text-secondary,var(--quiet-text))]";
@@ -31,15 +32,15 @@ function ClientRow({ r, act }: { r: BoardRow; act?: Doing | undefined }) {
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <h3 className="m-0 min-w-0 break-words text-base font-semibold leading-snug">{r.clientId}</h3>
             {r.left ? <span className={`${chip} ${warn}`}>{r.left} open</span> : null}
-            {r.stage ? <span className={`text-xs ${muted}`}>{r.stage}</span> : null}
+            {r.stage ? <span className={`text-xs ${muted}`}>{stageWords(r.stage)}</span> : null}
           </div>
           {words.length ? <Counted words={words} /> : r.counts ? <p className={`m-0 ${muted}`}>Nothing waits for a person.</p> : null}
-          {r.next ? <p className={`m-0 text-xs ${muted}`}>{r.next}</p> : null}
-          {r.job && r.job.message !== r.next ? <p className={`m-0 text-xs ${muted}`}>The month's job: {r.job.message}</p> : null}
+          {r.next ? <p className={`m-0 text-xs ${muted}`}>{noLinks(r.next)}</p> : null}
+          {r.job && r.job.message !== r.next && jobWords(r.job.message) ? <p className={`m-0 text-xs ${muted}`}>{jobWords(r.job.message)}</p> : null}
         </div>
         {act?.press}
       </div>
-      {r.problem ? <p className={`m-0 rounded-lg p-2 ${warn}`}>{r.problem}</p> : null}
+      {r.problem ? <p className={`m-0 rounded-lg p-2 ${warn}`}>{noLinks(r.problem)}</p> : null}
       {act?.below}
     </li>
   );
@@ -59,7 +60,7 @@ export function ItemLines({ items }: { items: Item[] }) {
         <li key={n} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-0.5 px-4 py-2.5">
           <span className={`text-xs ${muted}`}>{KIND_WORDS[i.kind]}</span>
           <span className="row-span-2 self-center text-right font-semibold tabular-nums">{i.amount}</span>
-          <p className="m-0 break-words">{i.text}</p>
+          <p className="m-0 break-words">{noTokens(i.text)}</p>
         </li>
       ))}
     </ul>
