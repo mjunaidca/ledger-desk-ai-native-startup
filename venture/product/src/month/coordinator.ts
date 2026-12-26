@@ -250,7 +250,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   }
 
   /** The firm's people and clients, from the database when it is bound and from the loaded set-up otherwise. */
-  private async firm<T>(read: (s: Pick<DoorStore, "member" | "client" | "closeDays" | "assigned">, firmId: string) => Promise<T>): Promise<T> {
+  private async firm<T>(read: (s: Pick<DoorStore, "member" | "memberFor" | "client" | "closeDays" | "assigned">, firmId: string) => Promise<T>): Promise<T> {
     const url = this.env.RECORDS_DB?.connectionString;
     if (url) {
       const sql = recordsOver(url);
@@ -264,6 +264,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     return read(
       {
         member: async (_f, userId) => seed?.members.find((m) => m.userId === userId) ?? null,
+        memberFor: async (_f, userId, clientId) => (seed?.assignments.some((x) => x.userId === userId && x.clientId === clientId) ? (seed.members.find((m) => m.userId === userId) ?? null) : null),
         client: async (_f, clientId) => (seed?.clients.find((c) => c.clientId === clientId) ?? null) as Awaited<ReturnType<DoorStore["client"]>>,
         closeDays: async () => (seed?.clients ?? []).flatMap(({ clientId, closeDay }) => (closeDay === undefined ? [] : [{ clientId, closeDay }])),
         assigned: async (_f, userId, clientId) => Boolean(seed?.assignments.some((x) => x.userId === userId && x.clientId === clientId)),
@@ -477,9 +478,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     this.own(key.firmId);
     return this.inTurn(async () => {
       // Who may: read from the firm's records on this call, never taken from the caller.
-      const person = await this.firm((s, f) => s.member(f, by));
+      const person = await this.firm((s, f) => s.memberFor(f, by, key.clientId));
       if (person?.kind !== "human" || !may(person.roles, "resume_month")) return { ok: false, reason: "not_allowed" };
-      if (!(await this.firm((s, f) => s.assigned(f, by, key.clientId)))) return { ok: false, reason: "not_allowed" };
       if (this.stopped()) return { ok: false, reason: "firm_stopped" };
       return this.withCaseFile(async (c): Promise<ResumeAnswer> => {
         const matter = await c.matter(key);

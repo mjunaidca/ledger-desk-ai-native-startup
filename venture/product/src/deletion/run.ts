@@ -3,6 +3,7 @@
 import { errorKind } from "../privacy/clean";
 import { recordsOver } from "../db/records-connection";
 import type { CloseWorker } from "../worker/close-worker";
+import { oldSavesEnd } from "./open-saves";
 import { clearCloud, cloudStepsOver } from "./cloud";
 
 export async function runDeletions(env: Env): Promise<void> {
@@ -11,6 +12,7 @@ export async function runDeletions(env: Env): Promise<void> {
   const sql = recordsOver(url);
   try {
     const done = await clearCloud(cloudStepsOver((fn) => sql.noFirm(fn)), {
+      oldSavesEnd: () => sql.noFirm((q) => oldSavesEnd(q, 60_000)),
       evidence: env.EVIDENCE,
       workflow: env.MONTHLY_CLOSE,
       coordinator: (firmId) => env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`)),

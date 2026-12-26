@@ -152,6 +152,8 @@ export interface DoorStore {
   /** The firm's clients that have a closing day, for the schedule. */
   closeDays(firmId: string): Promise<Array<{ clientId: string; closeDay: number }>>;
   assigned(firmId: string, userId: string, clientId: string): Promise<boolean>;
+  /** The person's roles, if this client is theirs, read in one look. Two looks can add up to a right the person never had. */
+  memberFor(firmId: string, userId: string, clientId: string): Promise<{ roles: Role[]; kind: "human" | "ai" } | null>;
   recordDecision(d: Omit<DecisionRecord, "id">): Promise<DecisionRecord>;
   /** Atomic: the first caller with this key creates the proposal; the same hash replays it; another hash conflicts. */
   claimProposal(scope: KeyScope, payloadHash: string, make: (id: string) => Proposal): Promise<ClaimResult>;
@@ -277,6 +279,12 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown; mar
     },
     async closeDays(firmId) {
       return (firms.get(firmId)?.clients ?? []).flatMap(({ clientId, closeDay }) => (closeDay === undefined ? [] : [{ clientId, closeDay }]));
+    },
+    async memberFor(firmId, userId, clientId) {
+      const f = firms.get(firmId);
+      if (leaving.has(firmId) || !f?.assignments.some((a) => a.userId === userId && a.clientId === clientId)) return null;
+      const m = f.members.find((x) => x.userId === userId);
+      return m ? { roles: rolesOf(m.roles), kind: m.kind } : null;
     },
     async assigned(firmId, userId, clientId) {
       return Boolean(firms.get(firmId)?.assignments.some((a) => a.userId === userId && a.clientId === clientId));

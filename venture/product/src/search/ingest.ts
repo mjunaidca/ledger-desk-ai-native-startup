@@ -14,12 +14,14 @@ export interface IngestDeps {
   embedder: Embedder;
   /** Step 31's privacy module: returns the text masked, or fails. Required, so no path can skip it. */
   privacy: (text: string) => Promise<string>;
+  /** Whether the sender may still add it, asked inside the save: masking and embedding take minutes, and a role can be lost meanwhile. */
+  mayStill: (q: Query) => Promise<boolean>;
 }
 
 const MOST_PASSAGES = 5000;
 type Query = (text: string, params?: unknown[]) => Promise<Array<Record<string, unknown>>>;
 
-export async function ingestDocument(deps: IngestDeps, books: BooksRef, doc: Ingest): Promise<Ingested> {
+export async function ingestDocument(deps: IngestDeps, books: BooksRef, doc: Ingest): Promise<Ingested | { notAllowed: true }> {
   const done = async (q: Query): Promise<Ingested | null> => {
     const r = (await q("SELECT u.document_id::text AS id, d.version FROM document_uploads u LEFT JOIN documents d ON d.firm_id = u.firm_id AND d.client_id = u.client_id AND d.id = u.document_id WHERE u.firm_id = $1 AND u.client_id = $2 AND u.upload_id = $3", [books.firmId, books.clientId, doc.uploadId]))[0];
     if (!r) return null;
@@ -42,6 +44,7 @@ export async function ingestDocument(deps: IngestDeps, books: BooksRef, doc: Ing
     await q("SELECT pg_advisory_xact_lock(hashtextextended($1, 32))", [`${books.firmId}/${books.clientId}/${doc.key}`]);
     const same = await done(q);
     if (same) return same;
+    if (!(await deps.mayStill(q))) return { notAllowed: true };
     const finished = (documentId: string | null) =>
       q("INSERT INTO document_uploads (firm_id, client_id, upload_id, doc_key, received_at, document_id) VALUES ($1, $2, $3, $4, $5::timestamptz, $6::uuid)", [books.firmId, books.clientId, doc.uploadId, doc.key, doc.receivedAt, documentId]);
     const newer = await q("SELECT 1 AS x FROM document_uploads WHERE firm_id = $1 AND client_id = $2 AND doc_key = $3 AND (received_at, upload_id) > ($4::timestamptz, $5) LIMIT 1", [books.firmId, books.clientId, doc.key, doc.receivedAt, doc.uploadId]);

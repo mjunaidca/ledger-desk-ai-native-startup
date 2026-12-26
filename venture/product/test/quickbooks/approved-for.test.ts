@@ -123,8 +123,8 @@ describe("the approval is looked at again just before the post, after the last r
   it("records that can't be read at that moment: nothing is sent, and the entry stays approved", async () => {
     const s = await start();
     await s.approve();
-    const member = s.store.member.bind(s.store);
-    atLastRead(s, () => void (s.store.member = async () => { s.store.member = member; throw new Error("made-up database failure"); }));
+    const memberFor = s.store.memberFor.bind(s.store);
+    atLastRead(s, () => void (s.store.memberFor = async () => { s.store.memberFor = memberFor; throw new Error("made-up database failure"); }));
     expect(await s.post()).toMatchObject({ ok: false, code: "CONNECTOR_UNAVAILABLE", message: expect.stringContaining("Nothing was posted") });
     expect(await s.state()).toBe("APPROVED");
     expect(await s.post()).toMatchObject({ ok: true, outcome: "COMMITTED" });

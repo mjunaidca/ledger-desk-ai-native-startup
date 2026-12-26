@@ -35,6 +35,7 @@ import { postgresChannelStore } from "./channels/postgres-store";
 import { channelRoutes } from "./channels/routes";
 import { type AuthPool, authPoolOver } from "./db/auth-connection";
 import { recordsOver } from "./db/records-connection";
+import { filesOfStayingFirms } from "./deletion/open-saves";
 import { withQuickbooks } from "./dsor/adapters/quickbooks/in-worker";
 import { chooseAdapter, nativeLedgerAdapter } from "./dsor/adapters";
 import { voiceToWords } from "./platform/gateway";
@@ -178,6 +179,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
       // Opened for this request only, and closed once it is answered (or after, for work the channels finish later).
       const authDb = authScope.current().pool;
       const records = recordsOver(recordsUrl);
+      // Step 30: every file a request keeps is written through this, so none can land behind a firm's deletion.
+      const evidence = env.EVIDENCE && filesOfStayingFirms(records, env.EVIDENCE);
       let later: Promise<unknown> | undefined;
       try {
         const auth: LedgerAuth = await keptAuth.get(authSettings, buildAuth);
@@ -239,15 +242,15 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           // Step 26: a client's month brought in as one package. The door below is made before any request reaches this.
           // Step 32: a client's document for the search: the file kept first, then the Workflow. The firm is the session's.
           addDocument: async (caller, clientId, upload) => {
-            const { EVIDENCE: bucket, DOCUMENT_INGEST: ingest } = env;
-            if (!bucket || !ingest) return { ok: false, status: 503, say: "Documents can't be taken here. Nothing was kept." };
+            const ingest = env.DOCUMENT_INGEST;
+            if (!evidence || !ingest) return { ok: false, status: 503, say: "Documents can't be taken here. Nothing was kept." };
             return receiveDocument(
               {
                 privacy: maskingFor(env),
                 mayStart: () => coordinator(caller.firmId).mayStart(),
                 now: () => new Date(),
-                keep: async (name, text, meta) => void (await bucket.put(name, text, { httpMetadata: { contentType: "text/plain; charset=utf-8" }, customMetadata: meta })),
-                arrival: arrivalIn(bucket),
+                keep: async (name, text, meta) => void (await evidence.put(name, text, { httpMetadata: { contentType: "text/plain; charset=utf-8" }, customMetadata: meta })),
+                arrival: arrivalIn(evidence),
                 olderWork: (id) => olderWork(ingest, id),
                 start: async (id, params) => startIngest(ingest, id, params),
               },
@@ -261,9 +264,9 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             stepUp,
             confirmedKeys: (firmId, userId) => confirmedPasskeys(auth, firmId, userId),
             keep: async (firmId, clientId, files) => {
-              if (!env.EVIDENCE) throw new Error("No evidence store is bound on this Worker.");
+              if (!evidence) throw new Error("No evidence store is bound on this Worker.");
               for (const f of files) {
-                await env.EVIDENCE.put(evidenceKey(firmId, clientId, `imports/${f.sha256}`), f.text, { httpMetadata: { contentType: "text/csv" }, customMetadata: { name: f.name } });
+                await evidence.put(evidenceKey(firmId, clientId, `imports/${f.sha256}`), f.text, { httpMetadata: { contentType: "text/csv" }, customMetadata: { name: f.name } });
               }
             },
           }),
@@ -381,7 +384,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         addSample: async (which) => {
           const r = await addSampleClient(records, person.firmId, person.userId, new Date(), which);
           // Step 24: the second sample's made-up receipt, kept where every received document is kept; put again on each press (Codex finding 1).
-          if (r.ok && r.receipt) await env.EVIDENCE?.put(evidenceKey(person.firmId, r.clientId, r.receipt.sha256), r.receipt.text, { httpMetadata: { contentType: r.receipt.mediaType } });
+          if (r.ok && r.receipt) await evidence?.put(evidenceKey(person.firmId, r.clientId, r.receipt.sha256), r.receipt.text, { httpMetadata: { contentType: r.receipt.mediaType } });
           return r;
         },
         // Step 22: a reviewer's marks, in the firm's own coordinator; the firm is the object's own name.
@@ -481,7 +484,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
                     if (channel === "telegram" && tg) return telegramMedia(tg)(ref);
                     throw off(channel);
                   },
-                  keep: r2Keep(env.EVIDENCE!),
+                  keep: r2Keep(evidence!),
                   transcribe: voiceToWords(env),
                   chat,
                   clean: cleanForPhone,

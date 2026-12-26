@@ -3,12 +3,13 @@ import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloud
 import { NonRetryableError } from "cloudflare:workflows";
 import { recordsOver } from "../db/records-connection";
 import { embeddingsThroughGateway } from "../platform/gateway";
+import { memberForIn } from "../dsor/records/postgres-store";
 import { recordsStore } from "../platform/postgres-api-keys";
 import { inSpan } from "../trace/span";
 import { countedEmbedder } from "./embed-spend";
 import { ingestDocument } from "./ingest";
 import { maskingFor } from "./masking";
-import { type DocumentKey, ingestUploaded, isWorkOf, mayStillAdd, olderWorkOf, type Worked } from "./upload";
+import { type DocumentKey, ingestUploaded, isWorkOf, mayStillAdd, mayAdd, olderWorkOf, type Worked } from "./upload";
 
 export class DocumentIngest extends WorkflowEntrypoint<Env, DocumentKey> {
   async run(event: Readonly<WorkflowEvent<DocumentKey>>, step: WorkflowStep): Promise<Worked> {
@@ -29,7 +30,7 @@ export class DocumentIngest extends WorkflowEntrypoint<Env, DocumentKey> {
           {
             file: async (name) => { const kept = await bucket.get(name); return kept ? { text: await kept.text(), meta: kept.customMetadata ?? {} } : null; },
             mayStill: (by) => mayStillAdd(recordsStore(records), p, by),
-            ingest: (books, doc) => ingestDocument({ sql: records.ledger, embedder, privacy }, books, doc),
+            ingest: (books, doc, by) => ingestDocument({ sql: records.ledger, embedder, privacy, mayStill: async (q) => mayAdd(await memberForIn(q, p.firmId, by, p.clientId)) }, books, doc),
           },
           event.instanceId,
           p,

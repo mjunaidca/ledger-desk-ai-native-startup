@@ -15,6 +15,8 @@ export interface CloudSteps {
   done(runId: string, store: string, action: "deleted" | "checked" | "could_not", before: number, after: number, note: string | null): Promise<void>;
 }
 export interface CloudStores {
+  /** Waits for the saves and file writes that are open now, and answers how many did not end (src/deletion/open-saves.ts). */
+  oldSavesEnd(): Promise<number>;
   evidence?: Pick<R2Bucket, "list" | "delete">;
   workflow?: { get(id: string): Promise<{ status(): Promise<{ status: string }>; terminate(): Promise<void> }> };
   coordinator(firmId: string): { conversations(firmId: string): Promise<string[]>; dropConversation(firmId: string, name: string): Promise<void>; forget(firmId: string): Promise<{ left: number }> };
@@ -88,6 +90,9 @@ export async function clearCloud(steps: CloudSteps, stores: CloudStores): Promis
       did.push("cloud:workflows");
       // 2. Stored files: everything the firm sent, under evidence/<firm>/.
       if (!stores.evidence) { await failed("cloud:r2", 0, 0, "the evidence bucket is not bound to this Worker"); continue; }
+      // A file let in before the deletion was asked for may still be on its way. Cleared before it lands, it would stay for good.
+      const open = await stores.oldSavesEnd();
+      if (open > 0) { await failed("cloud:open-saves", open, open, "saves that were open had not ended, and may still write a file"); continue; }
       const prefix = firmPrefix(run.firmId);
       const before = await keysUnder(stores.evidence, prefix);
       for (let i = 0; i < before.length; i += 1000) await stores.evidence.delete(before.slice(i, i + 1000));

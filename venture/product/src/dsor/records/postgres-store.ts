@@ -6,7 +6,7 @@
 // use and a workpaper's signature are each a row written once.
 import { loadImport } from "../../import/load";
 import { connectRuleFrom } from "../../auth/connect-rule";
-import { rolesOf } from "../../auth/roles";
+import { type FirmRole, rolesOf } from "../../auth/roles";
 import { DEFAULT_MATCH_WINDOW_DAYS, LIVE } from "../duplicates";
 import { type Approval, checkCloseDays, type ClaimResult, type DoorStore, type FirmSeed, type SavedQuestion, type StoredDocument, type StoredProposal, StoreUnavailable } from "../store";
 import type { Workpaper } from "../../prove/types";
@@ -25,6 +25,12 @@ export interface RecordsSql {
 }
 
 type Row = Record<string, unknown>;
+
+/** DoorStore.memberFor, for a transaction that is already open (src/search/ingest.ts asks inside its save). */
+export async function memberForIn(q: Query, firmId: string, userId: string, clientId: string): Promise<{ roles: FirmRole[]; kind: "human" | "ai" } | null> {
+  const [m] = await q("SELECT m.roles, m.kind FROM door_members m JOIN door_assignments a USING (firm_id, user_id) WHERE m.firm_id = $1 AND m.user_id = $2 AND a.client_id = $3", [firmId, userId, clientId]);
+  return m ? { roles: rolesOf(m.roles), kind: s(m.kind) as "human" | "ai" } : null;
+}
 const s = (v: unknown) => String(v);
 const json = (v: unknown) => JSON.stringify(v);
 const isDuplicate = (e: unknown) => (e as { code?: string })?.code === "23505";
@@ -144,6 +150,7 @@ export function postgresStore(sql: RecordsSql): DoorStore {
         (await q("SELECT client_id, settings->'closeDay' AS close_day FROM door_clients WHERE firm_id = $1 AND settings ? 'closeDay' ORDER BY client_id", [firmId])).map((r) => ({ clientId: s(r.client_id), closeDay: Number(r.close_day) })),
       ),
     assigned: (firmId, userId, clientId) => sql.tx(firmId, async (q) => (await q("SELECT 1 FROM door_assignments WHERE firm_id = $1 AND user_id = $2 AND client_id = $3", [firmId, userId, clientId])).length > 0),
+    memberFor: (firmId, userId, clientId) => sql.tx(firmId, (q) => memberForIn(q, firmId, userId, clientId)),
     assistantsFor: (firmId, clientId) =>
       sql.tx(firmId, async (q) =>
         (await q("SELECT m.user_id FROM door_members m JOIN door_assignments a USING (firm_id, user_id) WHERE m.firm_id = $1 AND a.client_id = $2 AND m.kind = 'ai' ORDER BY m.position", [firmId, clientId])).map((r) => s(r.user_id)),

@@ -31,8 +31,13 @@ export type Received = { ok: true; uploadId: string; say: string } | { ok: false
 /** Masking took about 14 seconds for 1,000 characters on the founder's Mac (step 31, 22 December 2026): this is about 14 minutes. */
 export const MOST_TEXT = 60_000;
 
+/** The time of an upload whose own time is lost: before every other. */
+const BEFORE_ALL = new Date(0).toISOString();
+
 export async function receiveDocument(deps: UploadDeps, where: BooksRef & { by: string }, u: Upload): Promise<Received> {
   if (!deps.privacy) return { ok: false, status: 503, say: "Documents can't be taken yet: the step that hides personal details is not set up. Nothing was kept." };
+  // Read first: which upload is the newest must not depend on how long the checks and the file store take.
+  const pressedAt = deps.now().toISOString();
   const no = (say: string): Received => ({ ok: false, status: 400, say: `${say} Nothing was kept.` });
   const title = u.title.trim();
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(u.pressId)) return no("The upload needs an ID of letters, digits, - or _.");
@@ -55,18 +60,18 @@ export async function receiveDocument(deps: UploadDeps, where: BooksRef & { by: 
   // holds the sender: it must stay what it was before 25 December 2026, or an old upload sent again counts as a new version.
   const document = await sha256Hex(JSON.stringify([u.key, title, u.text]));
   const uploadId = await sha256Hex(JSON.stringify([where.firmId, where.clientId, u.pressId, document]));
-  const received: Received = { ok: true, uploadId, say: "The document was received. It is not searchable yet: that takes a minute or two." };
-  // Work begun before that date kept neither who sent it nor when, in a way we can still trust. Unfinished, it needs a new upload.
+  const received = (more = ""): Received => ({ ok: true, uploadId, say: `The document was received. It is not searchable yet: that takes a minute or two.${more}` });
+  // Work begun before that date did not keep when the upload first came, in a way we can still read. Unfinished, it is done now
+  // as older than everything else, so it can't replace a newer version; only a person who sends it as a new upload can decide that.
   const older = await deps.olderWork(olderWorkOf(uploadId));
-  if (older === "done") return received;
-  if (older === "unfinished") return no("This upload was begun before an update of ours and did not finish. Send the document again with a new uploadId.");
+  if (older === "done") return received();
   // The file's name does hold the sender: two people who send the same document keep a file each, with their own name on it.
   const sha256 = await sha256Hex(JSON.stringify([document, where.by]));
+  const receivedAt = await deps.arrival(evidenceKey(where.firmId, where.clientId, `documents/${uploadId}.txt`), older === "unfinished" ? BEFORE_ALL : pressedAt);
   await deps.keep(evidenceKey(where.firmId, where.clientId, `documents/${sha256}`), u.text, { key: u.key, title: encodeURIComponent(title), by: where.by });
-  const receivedAt = await deps.arrival(evidenceKey(where.firmId, where.clientId, `documents/${uploadId}.txt`), deps.now().toISOString());
   const work: DocumentKey = { firmId: where.firmId, clientId: where.clientId, uploadId, sha256, receivedAt };
   await deps.start(workOf(work), work);
-  return received;
+  return received(receivedAt === BEFORE_ALL ? " It was first sent before an update of ours, so it counts as older than any other version of this document. If it should replace the version you have now, send it with a new uploadId." : "");
 }
 
 /**
@@ -115,14 +120,16 @@ export type Worked = Ingested | { gone: true } | { notAllowed: true };
 
 export interface WorkDeps {
   file(name: string): Promise<{ text: string; meta: Record<string, string> } | null>;
-  ingest(books: BooksRef, doc: Ingest): Promise<Ingested>;
+  /** `by` is who sent it: ingestDocument asks about them again inside its save. */
+  ingest(books: BooksRef, doc: Ingest, by: string): Promise<Ingested | { notAllowed: true }>;
   /** Whether the person who sent it may still add a document for this client, read now (mayStillAdd). */
   mayStill(by: string): Promise<boolean>;
 }
-/** The same two questions as at the press (src/api/v1.ts), read from the firm's own records. */
-export async function mayStillAdd(store: Pick<DoorStore, "member" | "assigned">, where: BooksRef, by: string): Promise<boolean> {
-  const member = await store.member(where.firmId, by);
-  return member?.kind === "human" && may(member.roles, "add_document") && (await store.assigned(where.firmId, by, where.clientId));
+/** Who may add a document for a client: a person, with a role that may, whose client it is. */
+export const mayAdd = (m: Awaited<ReturnType<DoorStore["memberFor"]>>): boolean => m?.kind === "human" && may(m.roles, "add_document");
+/** The same questions as at the press (src/api/v1.ts), read from the firm's own records in one look. */
+export async function mayStillAdd(store: Pick<DoorStore, "memberFor">, where: BooksRef, by: string): Promise<boolean> {
+  return mayAdd(await store.memberFor(where.firmId, by, where.clientId));
 }
 /**
  * The Workflow's one step, which may run long after the press. A file that is gone was deleted with its firm: there is
@@ -137,7 +144,7 @@ export async function ingestUploaded(deps: WorkDeps, id: string, p: DocumentKey)
   const file = name ? await deps.file(name) : null;
   if (!file) return { gone: true };
   if (!file.meta.by || !(await deps.mayStill(file.meta.by))) return { notAllowed: true };
-  return deps.ingest({ firmId: p.firmId, clientId: p.clientId }, { uploadId: p.uploadId, receivedAt: p.receivedAt, key: file.meta.key ?? "", title: decodeURIComponent(file.meta.title ?? ""), text: file.text });
+  return deps.ingest({ firmId: p.firmId, clientId: p.clientId }, { uploadId: p.uploadId, receivedAt: p.receivedAt, key: file.meta.key ?? "", title: decodeURIComponent(file.meta.title ?? ""), text: file.text }, file.meta.by);
 }
 
 // Assumed by Claude:
@@ -147,3 +154,5 @@ export async function ingestUploaded(deps: WorkDeps, id: string, p: DocumentKey)
 // - The file as it was sent is kept in the client's evidence folder, unmasked, like every other document a client sends;
 //   only the search index holds the masked text. It is deleted with the firm.
 // - Every file kept since step 32 names who sent it. One that does not is not made searchable, and stays as evidence.
+// - Two older uploads of one document that both lost their time count in the order of their IDs: nothing says which came first.
+// - A press sent again while the first is still being checked may write its later time first; the difference is seconds.

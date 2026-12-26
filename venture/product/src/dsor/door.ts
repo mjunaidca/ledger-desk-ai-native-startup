@@ -161,11 +161,14 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
     try {
       // 1 to 3: identity, firm, and the role from our own records, not from the caller's claim.
       // Only the settler below runs as the system, which is no member and has no assignments.
-      const member = bySystem ? { roles: caller.roles, kind: caller.kind } : await store.member(caller.firmId, caller.userId);
+      let member = bySystem ? { roles: caller.roles, kind: caller.kind } : await store.member(caller.firmId, caller.userId);
       if (!member) return await refuse("AUTHORIZATION_DENIED", "You are not a member of this firm.");
       // The second wall: the client must exist in this firm and this person must be assigned to it.
       if (clientId !== null) {
-        const known = (await store.client(caller.firmId, clientId)) && (bySystem || (await store.assigned(caller.firmId, caller.userId, clientId)));
+        // The role that counts from here is the one read together with the assignment, not the one read before it.
+        const theirs = bySystem ? member : await store.memberFor(caller.firmId, caller.userId, clientId);
+        if (theirs) member = theirs;
+        const known = (await store.client(caller.firmId, clientId)) && theirs;
         if (!known) return await refuse("RESOURCE_NOT_FOUND", NOT_FOUND, { reason: "client not found in the firm, or the caller is not assigned to it" });
         base.clientId = clientId;
       }
@@ -279,10 +282,16 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
     return [...waiting, ...(await seenInBooks(b, port, entry, waiting.map((d) => d.ref)))];
   }
 
+  /** Whether this client is the caller's. Their role is read in the same look, and is the one the rest of the call goes by. */
+  async function isTheirs(ctx: Ctx, clientId: string): Promise<boolean> {
+    const member = await store.memberFor(ctx.caller.firmId, ctx.caller.userId, clientId);
+    if (member) [ctx.roles, ctx.kind] = [member.roles, member.kind];
+    return member !== null;
+  }
   /** Loads a proposal the caller may see. Another firm's or an unassigned client's reads as not found. */
   async function visibleProposal(ctx: Ctx, proposalId: string): Promise<StoredProposal> {
     const p = await store.proposal(ctx.caller.firmId, proposalId);
-    if (!p || !(await store.assigned(ctx.caller.firmId, ctx.caller.userId, p.clientId))) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND, { reason: "proposal not found, or for a client the caller is not assigned to" });
+    if (!p || !(await isTheirs(ctx, p.clientId))) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND, { reason: "proposal not found, or for a client the caller is not assigned to" });
     return p;
   }
   const plain = ({ firmId: _f, entryId: _e, file: _x, ...p }: StoredProposal): Proposal => p;
@@ -335,8 +344,8 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
     }
     // Step 23, authority at run time: the approval counts only while its approver is still a reviewer of this
     // client, read from the firm's records now. A reviewer removed or demoted after approving posts nothing.
-    const approver = await store.member(firmId, approval.approverId);
-    if (!(hasRole(approver?.roles, "reviewer") && approver?.kind === "human" && (await store.assigned(firmId, approval.approverId, p.clientId)))) {
+    const approver = await store.memberFor(firmId, approval.approverId, p.clientId);
+    if (!(hasRole(approver?.roles, "reviewer") && approver?.kind === "human")) {
       return { to: "INVALIDATED", cause: "the approver is no longer a reviewer of this client", code: "APPROVAL_INVALIDATED", message: "The person who approved this entry is no longer a reviewer of this client, so nothing was posted. A current reviewer must decide on it again." };
     }
     if ((await store.client(firmId, p.clientId))?.adapter !== p.books) {
@@ -390,7 +399,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
   /** Everything a signature needs, for one workpaper, read now. Refuses, or gives the evidence for the decision. */
   async function checkSignature(ctx: Ctx, workpaperId: string, req: { channel: ApprovalChannel; payloadHashes: Record<string, string> }) {
     const w = await store.workpaper(ctx.caller.firmId, workpaperId);
-    if (!w || !(await store.assigned(ctx.caller.firmId, ctx.caller.userId, w.clientId))) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND);
+    if (!w || !(await isTheirs(ctx, w.clientId))) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND);
     const evidence = { clientId: w.clientId, ruleIds: w.ruleIds, rulebookVersion: w.rulebookVersion };
     const refuse = (code: DoorErrorCode, message: string) => new Refusal(code, message, evidence);
     if (ctx.kind !== "human" || !hasRole(ctx.roles, "reviewer")) throw refuse("AUTHORIZATION_DENIED", "Only the firm's reviewer can sign.");

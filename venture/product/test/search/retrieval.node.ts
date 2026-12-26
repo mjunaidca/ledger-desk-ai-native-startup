@@ -56,7 +56,7 @@ beforeAll(async () => {
   for (const c of ["A", "B"]) await q("INSERT INTO door_clients (firm_id, client_id, settings) VALUES ($1, $2, '{}')", [books(c).firmId, books(c).clientId]);
   for (const f of readdirSync(new URL("../../evals/retrieval-documents/", import.meta.url).pathname)) {
     const key = f.replace(/\.md$/, "");
-    await ingestDocument({ sql: d.sql, embedder, privacy: async (t) => t }, books(key[0]!), { uploadId: key, receivedAt: "2026-12-22T09:00:00.000Z", key, title: key, text: read(`evals/retrieval-documents/${f}`) });
+    await ingestDocument({ sql: d.sql, embedder, privacy: async (t) => t, mayStill: async () => true }, books(key[0]!), { uploadId: key, receivedAt: "2026-12-22T09:00:00.000Z", key, title: key, text: read(`evals/retrieval-documents/${f}`) });
   }
   for (const r of rows) got.set(r.id, await searchDocuments({ sql: d.sql, embedder, answers }, books(r.company), r.question));
   if (listTo) writeFileSync(listTo, JSON.stringify(candidates));

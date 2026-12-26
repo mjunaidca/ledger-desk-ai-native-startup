@@ -23,7 +23,7 @@ function setUp(over: Partial<UploadDeps> = {}) {
     mayStart: async () => ({ ok: true }),
     now: () => new Date("2026-12-22T09:00:00.000Z"),
     keep: async (name, text, meta) => { order.push("keep"); kept.set(name, { text, meta }); },
-    arrival: async (name, at) => { if (!arrived.has(name)) arrived.set(name, at); return arrived.get(name)!; },
+    arrival: async (name, at) => { order.push("arrival"); if (!arrived.has(name)) arrived.set(name, at); return arrived.get(name)!; },
     olderWork: async () => "none",
     start: async (id, params) => { order.push("start"); if (started.has(id)) return; started.set(id, params); },
     ...over,
@@ -36,7 +36,7 @@ describe("taking a document", () => {
     const s = setUp();
     const r = await receiveDocument(s.deps, WHERE, DOC);
     expect(r).toMatchObject({ ok: true, say: expect.stringMatching(/not searchable yet/i) });
-    expect(s.order).toEqual(["keep", "start"]);
+    expect(s.order).toEqual(["arrival", "keep", "start"]);
     expect([...s.kept.keys()][0]).toMatch(/^evidence\/firm-a\/client-1\/documents\/[0-9a-f]{64}$/);
   });
   it("the Workflow is given IDs only: none of the document's words or its title (Cloudflare keeps them for days)", async () => {
@@ -68,6 +68,13 @@ describe("taking a document", () => {
     await receiveDocument(s.deps, WHERE, DOC);
     await receiveDocument(s.deps, { ...WHERE, by: "u-reviewer-2" }, DOC);
     expect([...s.kept.values()].map((f) => f.meta.by)).toEqual(["u-reviewer", "u-reviewer-2"]);
+  });
+  it("it counts from when the press came, however long the checks and the file store take (Codex)", async () => {
+    let now = "2026-12-22T09:00:00.000Z";
+    const slow = async () => { now = "2026-12-22T09:30:00.000Z"; };
+    const s = setUp({ now: () => new Date(now), privacy: async (t) => { await slow(); return t; } });
+    await receiveDocument(s.deps, WHERE, DOC);
+    expect([...s.started.values()].map((w) => w.receivedAt)).toEqual(["2026-12-22T09:00:00.000Z"]);
   });
   it("while masking is not set up, nothing is kept and nothing starts", async () => {
     const s = setUp({ privacy: undefined });
@@ -121,7 +128,7 @@ describe("the work", () => {
   it("reads the client's own file and hands it on with its name and title", async () => {
     const got: unknown[] = [];
     const r = await ingestUploaded({ file: async (k) => (k === evidenceKey("firm-a", "client-1", `documents/${sha}`) ? { text: DOC.text, meta: { key: DOC.key, title: DOC.title, by: "u-reviewer" } } : null), ingest: async (...a) => { got.push(a); return { documentId: "d", version: 1, added: true }; }, mayStill: async () => true }, ID, params);
-    expect(got).toEqual([[{ firmId: "firm-a", clientId: "client-1" }, { uploadId: "u1", receivedAt: "2026-12-22T09:00:00.000Z", key: DOC.key, title: DOC.title, text: DOC.text }]]);
+    expect(got).toEqual([[{ firmId: "firm-a", clientId: "client-1" }, { uploadId: "u1", receivedAt: "2026-12-22T09:00:00.000Z", key: DOC.key, title: DOC.title, text: DOC.text }, "u-reviewer"]]);
     // What the step returns is kept by Cloudflare for days: numbers and IDs only.
     expect(r).toEqual({ documentId: "d", version: 1, added: true });
   });
@@ -145,6 +152,12 @@ describe("the work", () => {
     expect(await may(PREPARER.userId)).toBe(false);
     expect(await may(REVIEWER_2.userId, CLIENT_2)).toBe(false);
     expect(await may("u-left-the-firm")).toBe(false);
+    // A reviewer without this client becomes a viewer with it: at no moment may they, whatever two looks would add up to (Codex).
+    const without = { ...base, assignments: base.assignments.filter((a) => a.userId !== REVIEWER.userId) };
+    const viewer = { ...base, members: base.members.map((m) => (m.userId === REVIEWER.userId ? { ...m, roles: ["viewer" as const] } : m)) };
+    await store.seed(without);
+    const between = new Proxy(store, { get: (t, k) => { const f = Reflect.get(t, k); return typeof f !== "function" ? f : async (...a: unknown[]) => { const out = await f(...a); await store.seed(viewer); return out; }; } });
+    expect(await mayStillAdd(between, { firmId: FIRM_A, clientId: CLIENT_1 }, REVIEWER.userId)).toBe(false);
     await store.seed({ ...base, members: base.members.map((m) => (m.userId === REVIEWER.userId ? { ...m, roles: ["preparer"] } : m)) });
     expect(await may(REVIEWER.userId)).toBe(false);
   });
@@ -292,13 +305,18 @@ describe("starting the work", () => {
     await d.work();
     expect(d.searchable).toEqual([{ uploadId: UPLOAD, receivedAt: "2026-12-22T09:00:00.000Z" }]);
   });
-  it.each(["queued", "running", "errored", "refused"])("an upload whose work was begun before the release and is %s: the sender is asked for a new upload, and nothing starts", async (was) => {
+  it.each(["queued", "running", "errored", "refused"])("an upload whose work was begun before the release and is %s: it is done now, as older than every other version, and the sender is told so (Codex)", async (was) => {
     const d = desk();
     d.allowed.add("u-1");
     d.runs.set(`doc-${UPLOAD}`, { params: {} as DocumentKey, status: was === "refused" ? "complete" : was, output: was === "refused" ? { notAllowed: true } : undefined });
-    expect(await d.send("u-1")).toMatchObject({ ok: false, status: 400, say: expect.stringMatching(/new uploadId.*Nothing was kept/) });
-    expect(d.runs.size).toBe(1);
-    expect(d.kept.size + d.arrived.size).toBe(0);
+    const said = await d.send("u-1");
+    expect(said).toMatchObject({ ok: true, uploadId: UPLOAD, say: expect.stringMatching(/older than any other version.*new uploadId/) });
+    d.runs.delete(`doc-${UPLOAD}`);
+    await d.work();
+    // Cloudflare forgets the old work after some days: the time stays.
+    await d.send("u-1");
+    await d.work();
+    expect(d.searchable).toEqual([{ uploadId: UPLOAD, receivedAt: "1970-01-01T00:00:00.000Z" }]);
   });
   it("an upload whose work was finished before the release is received again, and nothing starts", async () => {
     const d = desk();

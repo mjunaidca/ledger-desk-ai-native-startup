@@ -6,12 +6,13 @@ import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { setUpDatabase } from "../../src/db/dev-setup";
 import { testEmbedder, type Embedder } from "../../src/search/embed";
-import { ingestDocument, type Ingest } from "../../src/search/ingest";
+import { ingestDocument, type Ingest, type Ingested } from "../../src/search/ingest";
 import { publishKnowledge } from "../../src/search/knowledge";
 import type { AnswerCheck } from "../../src/search/check";
 import { sha256Hex } from "../../src/search/hash";
 import { searchDocuments } from "../../src/search/search";
-import { type DocumentKey, ingestUploaded, receiveDocument } from "../../src/search/upload";
+import { memberForIn } from "../../src/dsor/records/postgres-store";
+import { type DocumentKey, ingestUploaded, mayAdd, receiveDocument } from "../../src/search/upload";
 import { freshLedger } from "../native/harness.mjs";
 
 type Db = Awaited<ReturnType<typeof freshLedger>>;
@@ -47,7 +48,7 @@ beforeAll(async () => {
 afterAll(() => d?.close());
 async function db() {
   await q("TRUNCATE documents, passages, document_uploads, knowledge_passages");
-  const put = (books: typeof A, text: string, more: Partial<Ingest> = {}) => ingestDocument({ sql: d.sql, embedder, privacy: asItIs }, books, { uploadId: `up-${++n}`, receivedAt: at(n), key: "expense-policy", title: "Expense policy", text, ...more });
+  const put = (books: typeof A, text: string, more: Partial<Ingest> = {}) => ingestDocument({ sql: d.sql, embedder, privacy: asItIs, mayStill: async () => true }, books, { uploadId: `up-${++n}`, receivedAt: at(n), key: "expense-policy", title: "Expense policy", text, ...more }) as Promise<Ingested>;
   const ask = (books: typeof A, question: string, answers: AnswerCheck = yes) => searchDocuments({ sql: d.sql, embedder, answers }, books, question);
   return { d, q, put, ask };
 }
@@ -63,7 +64,7 @@ it("an upload taken before the release of 25 December 2026 and sent again after 
   const work: DocumentKey[] = [];
   // Its Workflow's own record is gone by now, so the work really runs again.
   await receiveDocument({ privacy: asItIs, mayStart: async () => ({ ok: true }), now: () => new Date(at(++n)), keep: async (k, text, meta) => void kept.set(k, { text, meta }), arrival: async (_k, now) => now, olderWork: async () => "none", start: async (_id, p) => void work.push(p) }, { ...A, by: "u-1" }, doc);
-  await ingestUploaded({ file: async (k) => kept.get(k) ?? null, ingest: (books, d2) => ingestDocument({ sql: d.sql, embedder, privacy: asItIs }, books, d2), mayStill: async () => true }, `doc-${work[0]!.uploadId}-${work[0]!.sha256.slice(0, 16)}`, work[0]!);
+  await ingestUploaded({ file: async (k) => kept.get(k) ?? null, ingest: (books, d2) => ingestDocument({ sql: d.sql, embedder, privacy: asItIs, mayStill: async () => true }, books, d2), mayStill: async () => true }, `doc-${work[0]!.uploadId}-${work[0]!.sha256.slice(0, 16)}`, work[0]!);
   expect((await q("SELECT max(version)::int AS v FROM documents"))[0]!.v).toBe(2);
   expect(JSON.stringify(await ask(A, "is van fuel a cost?"))).toContain("personal cost");
 });
@@ -229,7 +230,7 @@ describe("bringing a document in", () => {
     const { d, q, put, ask } = await db();
     await put(A, "Van fuel is a business cost.\n");
     const broken: Embedder = { ...embedder, embed: async () => { throw new Error("the model did not answer"); } };
-    await expect(ingestDocument({ sql: d.sql, embedder: broken, privacy: asItIs }, A, { uploadId: "u-broken", receivedAt: at(900), key: "expense-policy", title: "Expense policy", text: "Van fuel is personal.\n" })).rejects.toThrow(/did not answer/);
+    await expect(ingestDocument({ sql: d.sql, embedder: broken, privacy: asItIs, mayStill: async () => true }, A, { uploadId: "u-broken", receivedAt: at(900), key: "expense-policy", title: "Expense policy", text: "Van fuel is personal.\n" })).rejects.toThrow(/did not answer/);
     expect((await q("SELECT count(*)::int AS n FROM documents"))[0]!.n).toBe(1);
     expect((await ask(A, "van fuel")).outcome).toBe("found");
   });
@@ -238,11 +239,28 @@ describe("bringing a document in", () => {
     const seen: string[] = [];
     const watching: Embedder = { ...embedder, embed: async (t) => { seen.push(...t); return embedder.embed(t); } };
     const doc = { uploadId: "u-p", receivedAt: at(1), key: "k", title: "T", text: "Zelda Quillfeather approves van fuel.\n" };
-    await ingestDocument({ sql: d.sql, embedder: watching, privacy: async (t) => t.replace("Zelda Quillfeather", "[PRIVATE_PERSON]") }, A, doc);
+    await ingestDocument({ sql: d.sql, embedder: watching, privacy: async (t) => t.replace("Zelda Quillfeather", "[PRIVATE_PERSON]"), mayStill: async () => true }, A, doc);
     expect(seen.join()).not.toMatch(/Quillfeather/);
     expect(JSON.stringify(await q("SELECT content FROM passages"))).not.toMatch(/Quillfeather/);
-    await expect(ingestDocument({ sql: d.sql, embedder, privacy: async () => { throw new Error("the filter is down"); } }, A2, doc)).rejects.toThrow(/filter is down/);
+    await expect(ingestDocument({ sql: d.sql, embedder, privacy: async () => { throw new Error("the filter is down"); }, mayStill: async () => true }, A2, doc)).rejects.toThrow(/filter is down/);
     expect((await q("SELECT count(*)::int AS n FROM documents WHERE client_id = $1", [A2.clientId]))[0]!.n).toBe(0);
+  });
+  it("a sender who loses the role or the client while it is masked and embedded: nothing is kept (Codex)", async () => {
+    const { d, q, put } = await db();
+    await q("INSERT INTO door_firms (firm_id, exception_limit) VALUES ($1, '100.00') ON CONFLICT DO NOTHING", [A.firmId]);
+    await q("INSERT INTO door_clients (firm_id, client_id, settings) VALUES ($1, $2, '{\"adapter\":\"fake\"}') ON CONFLICT DO NOTHING", [A.firmId, A.clientId]);
+    await q("INSERT INTO door_members (firm_id, user_id, roles, kind, position) VALUES ($1, 'u-rev', '{reviewer}', 'human', 91)", [A.firmId]);
+    await q("INSERT INTO door_assignments (firm_id, user_id, client_id) VALUES ($1, 'u-rev', $2)", [A.firmId, A.clientId]);
+    const mayStill = async (x: Parameters<typeof memberForIn>[0]) => mayAdd(await memberForIn(x, A.firmId, "u-rev", A.clientId));
+    const doc = { uploadId: "u-mid", receivedAt: at(950), key: "expense-policy", title: "Expense policy", text: "Van fuel is shared.\n" };
+    await put(A, "Van fuel is personal.\n");
+    const during = (change: string) => ({ ...embedder, embed: async (t: string[]) => { await q(change, [A.firmId]); return embedder.embed(t); } });
+    for (const [lose, back] of [["UPDATE door_members SET roles = '{viewer}' WHERE firm_id = $1 AND user_id = 'u-rev'", "UPDATE door_members SET roles = '{reviewer}' WHERE firm_id = $1 AND user_id = 'u-rev'"], ["DELETE FROM door_assignments WHERE firm_id = $1 AND user_id = 'u-rev'", `INSERT INTO door_assignments (firm_id, user_id, client_id) VALUES ($1, 'u-rev', '${A.clientId}')`]]) {
+      expect(await ingestDocument({ sql: d.sql, embedder: during(lose!), privacy: asItIs, mayStill }, A, doc)).toEqual({ notAllowed: true });
+      expect(await q("SELECT 1 FROM document_uploads WHERE upload_id = 'u-mid'")).toEqual([]);
+      await q(back!, [A.firmId]);
+    }
+    expect(await ingestDocument({ sql: d.sql, embedder, privacy: asItIs, mayStill }, A, doc)).toMatchObject({ added: true, version: 2 });
   });
   it("numbers from another model are never compared: the search says so", async () => {
     const { d, put } = await db();
@@ -255,7 +273,7 @@ it("a firm that is leaving gets no new document, also from work that had already
   const { q, put, ask } = await db();
   await put(LEAVING, "Van fuel is a business cost.\n");
   const slow = async (text: string) => { await q("INSERT INTO deletion_runs (run_id, firm_id, stage, asked_by, export_given_at) VALUES (gen_random_uuid(), $1, 'content', 'test', now()) ON CONFLICT DO NOTHING", [LEAVING.firmId]); return text; };
-  await expect(ingestDocument({ sql: d.sql, embedder, privacy: slow }, LEAVING, { uploadId: "late", receivedAt: at(1), key: "late", title: "Late", text: "Van fuel is personal.\n" })).rejects.toThrow(/row-level security/);
+  await expect(ingestDocument({ sql: d.sql, embedder, privacy: slow, mayStill: async () => true }, LEAVING, { uploadId: "late", receivedAt: at(1), key: "late", title: "Late", text: "Van fuel is personal.\n" })).rejects.toThrow(/row-level security/);
   expect((await ask(LEAVING, "van fuel")).outcome).toBe("not_covered");
 });
 

@@ -4,7 +4,9 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { setUpDatabase } from "../../src/db/dev-setup";
-import { WORKER_ROLE_SQL } from "../../src/db/records-connection";
+import { recordsOver, WORKER_ROLE_SQL } from "../../src/db/records-connection";
+import { clearCloud, cloudStepsOver } from "../../src/deletion/cloud";
+import { filesOfStayingFirms, oldSavesEnd } from "../../src/deletion/open-saves";
 import { finishConversation, runStage, startRun } from "../../src/deletion/delete-firm";
 import { CONTENT_STAGE } from "../../src/deletion/plan";
 import { fillEveryTable } from "./fill-every-table";
@@ -289,6 +291,63 @@ describe("a save still open when the last check is made (Codex)", () => {
     saving.release();
     expect((await runStage(db, A, "content")).finished).toBe(true);
     expect(await rows(q, "firm_skills")).toBe(0);
+  });
+});
+
+describe("a file on its way in when the firm's deletion is asked for (Codex)", () => {
+  async function arriving() {
+    const { q, db, d } = await world();
+    const records = recordsOver(d.connectionStringFor(`t_dw_${process.pid}_${open.length}`));
+    const clearing = recordsOver(d.connectionStringFor(`t_dw_${process.pid}_${open.length}`));
+    const held = new Set<string>();
+    let land!: () => void;
+    const storing = new Promise<void>((r) => (land = r));
+    let begun!: () => void;
+    const started = new Promise<void>((r) => (begun = r));
+    const bucket = { head: async () => null, get: async () => null, put: async (k: string) => { begun(); await storing; held.add(k); return {}; }, list: async ({ prefix = "" }: R2ListOptions) => ({ objects: [...held].filter((k) => k.startsWith(prefix)).map((key) => ({ key })), truncated: false }), delete: async (k: string[]) => { for (const x of k) held.delete(x); } } as unknown as R2Bucket;
+    const files = filesOfStayingFirms(records, bucket);
+    const none = { conversations: async () => [], dropConversation: async () => undefined, forget: async () => ({ left: 0 }) };
+    const clear = (waitMs = 60_000) => clearCloud(cloudStepsOver((fn) => clearing.noFirm(fn)), { oldSavesEnd: () => clearing.noFirm((x) => oldSavesEnd(x, waitMs)), evidence: bucket, workflow: { get: async () => { throw new Error("instance.not_found"); } }, coordinator: () => none, conversation: () => none });
+    const ask = () => startRun(db, { firmId: A, stage: "content", askedBy: "founder", exportGivenAt: "2026-12-22T10:00:00Z" });
+    return { q, db, files, held, land, started, clear, ask, close: async () => { await records.close(); await clearing.close(); } };
+  }
+  const KEY = (firm: string) => `evidence/${firm}/c1/documents/${"a".repeat(64)}`;
+  it("is waited for and deleted; the next one is refused, and another firm's is kept", async () => {
+    const w = await arriving();
+    try {
+      const writing = w.files.put(KEY(A), "made-up words");
+      await w.started;
+      await w.ask();
+      const cleared = w.clear();
+      await new Promise((r) => setTimeout(r, 800));
+      w.land();
+      await writing;
+      await cleared;
+      expect([...w.held]).toEqual([]);
+      await expect(w.files.put(KEY(A), "made-up words")).rejects.toThrow(/leaving/);
+      await w.files.put(KEY(B), "made-up words");
+      expect([...w.held]).toEqual([KEY(B)]);
+      expect((await runStage(w.db, A, "content")).finished).toBe(true);
+    } finally { await w.close(); }
+  });
+  it("one that takes too long: the files are not called cleared, and the deletion does not finish until the next time", async () => {
+    const w = await arriving();
+    try {
+      const writing = w.files.put(KEY(A), "made-up words");
+      await w.started;
+      await w.ask();
+      await w.clear(300);
+      expect((await runStage(w.db, A, "content")).finished).toBe(false);
+      w.land();
+      await writing;
+      await w.clear();
+      expect([...w.held]).toEqual([]);
+      expect((await runStage(w.db, A, "content")).finished).toBe(true);
+    } finally { await w.close(); }
+  });
+  it("a name outside a firm's evidence folder is not written", async () => {
+    const w = await arriving();
+    try { await expect(w.files.put(`elsewhere/${A}/c1/${"a".repeat(64)}`, "x")).rejects.toThrow(/not the name of a kept file/); } finally { await w.close(); }
   });
 });
 

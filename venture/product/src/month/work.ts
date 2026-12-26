@@ -137,12 +137,12 @@ export class MonthDesk {
   private records() {
     return this.d.caseFile.records(this.key.firmId, this.matterId);
   }
-  /** The same two questions as at the start (startMonthAs), read from the firm's own records on every such step, and before each tool the month's AI asks for (coordinator.mayAct). A month that the schedule started has nobody to check. */
+  /** The same two questions as at the start (startMonthAs), asked in one look from the firm's own records on every such step, and before each tool the month's AI asks for (coordinator.mayAct). A month that the schedule started has nobody to check. */
   async starterMayStill(): Promise<boolean> {
     const by = (await this.records()).findLast((r) => r.body.action === "started-by" || r.body.action === "resumed")?.body.by;
     if (typeof by !== "string") return true;
-    const member = await this.d.store.member(this.key.firmId, by);
-    return !!member && may(member.roles, "workflow_start") && (await this.d.store.assigned(this.key.firmId, by, this.key.clientId));
+    const member = await this.d.store.memberFor(this.key.firmId, by, this.key.clientId);
+    return !!member && may(member.roles, "workflow_start");
   }
   private async noted(step: WorkStep) {
     return (await this.records()).some((r) => r.body.step === step);

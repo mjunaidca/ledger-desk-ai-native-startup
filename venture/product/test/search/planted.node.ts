@@ -18,7 +18,7 @@ const B = { firmId: "firm-planted", clientId: "florist" };
 const TEXT = `Van fuel for ${PLANTED.person} is a business cost.\nSend receipts to ${PLANTED.address}.\n\nCall ${PLANTED.phone} or write to ${PLANTED.email}.\nPay from checking account ${PLANTED.account}.\nThe portal password is ${PLANTED.secret}.\nWork boots are paid once a year, up to $180.\n`;
 const sent: string[] = [];
 const embedder = { ...testEmbedder(), embed: async (texts: string[]) => { sent.push(...texts); return testEmbedder().embed(texts); } };
-const put = (books: typeof A, clean: Clean) => ingestDocument({ sql: d.sql, embedder, privacy: (t) => maskDocument(clean, t) }, books, { uploadId: "u1", receivedAt: "2026-12-22T09:00:00.000Z", key: "policy", title: `Policy of ${PLANTED.person}`, text: TEXT });
+const put = (books: typeof A, clean: Clean) => ingestDocument({ sql: d.sql, embedder, privacy: (t) => maskDocument(clean, t), mayStill: async () => true }, books, { uploadId: "u1", receivedAt: "2026-12-22T09:00:00.000Z", key: "policy", title: `Policy of ${PLANTED.person}`, text: TEXT });
 let d: Awaited<ReturnType<typeof freshLedger>>;
 const all = async (table: string, client: string) => JSON.stringify((await d.ownerPool.query(`SELECT to_jsonb(t) AS row FROM ${table} t WHERE client_id = $1`, [client])).rows);
 

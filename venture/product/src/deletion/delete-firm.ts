@@ -7,6 +7,7 @@
 // is recorded and does the rest. The run is finished only when every store is checked, including what the Worker
 // clears in Cloudflare, and the check finds nothing left.
 import { conversationOfFirm } from "../month/ids";
+import { oldSavesEnd } from "./open-saves";
 import { type Action, actionFor, deleteOrder, NEVER_DELETED, type Stage } from "./plan";
 
 type Row = Record<string, unknown>;
@@ -35,29 +36,6 @@ async function asEraser<T>(db: Db, firmId: string, work: (c: Conn) => Promise<T>
   } catch (e) {
     await c.query("ROLLBACK").catch(() => undefined);
     throw e;
-  } finally {
-    c.release();
-  }
-}
-
-/**
- * The transactions open in this database now, but our own. Each holds a lock on its own number, which any role may see. A save
- * that looked before the firm's run was recorded can only be in one of these: a later one is refused (firm_leaving).
- */
-const openNow = async (c: Conn) => (await c.query(`SELECT l.virtualtransaction AS t FROM pg_locks l
-    WHERE l.locktype = 'virtualxid' AND l.virtualxid = l.virtualtransaction AND l.granted AND l.pid <> pg_backend_pid()
-      AND NOT EXISTS (SELECT 1 FROM pg_stat_activity a WHERE a.pid = l.pid AND a.datname <> current_database())`)).rows.map((r) => String(r.t));
-/** Waits until every transaction that is open now has ended. Answers how many had not, in the time given. */
-async function oldSavesEnd(db: Db, waitMs: number): Promise<number> {
-  const c = await db.connect();
-  try {
-    let old = await openNow(c);
-    for (const until = Date.now() + waitMs; old.length && Date.now() < until; ) {
-      await new Promise((r) => setTimeout(r, 200));
-      const now = new Set(await openNow(c));
-      old = old.filter((t) => now.has(t));
-    }
-    return old.length;
   } finally {
     c.release();
   }
@@ -184,7 +162,11 @@ export async function runStage(db: Db, firmId: string, stage: Stage, opts: { sto
   // 2-. Before the sweeps and the check that may finish the run: a save let in before the deletion was asked for may still be
   // open, and its rows can't be seen until it ends. So it is waited for, and what it saved is swept below.
   const cleared = (await asEraser(db, firmId, (c) => stepsOf(c, runId))).get("cloud");
-  const stillOpen = cleared && cleared.action !== "could_not" ? await oldSavesEnd(db, opts.waitMs ?? 60_000) : 0;
+  let stillOpen = 0;
+  if (cleared && cleared.action !== "could_not") {
+    const c = await db.connect();
+    try { stillOpen = await oldSavesEnd(async (t) => (await c.query(t)).rows, opts.waitMs ?? 60_000); } finally { c.release(); }
+  }
   if (stillOpen) report.waiting.push(`database: ${stillOpen} transaction(s) that were open before the last check have not ended, and may still save something. Run this again`);
 
   // 2a. The same for sign-in, in both stages: a person of two firms can still choose the leaving firm until the proof
@@ -255,8 +237,6 @@ export async function runStage(db: Db, firmId: string, stage: Stage, opts: { sto
 
 // Assumed by Claude:
 // - The eraser is asked for one firm at a time; the walls (test/cross-tenant/every-table.node.ts) stop it reaching another.
-// - The wait for open saves counts every transaction in the database, whichever firm it is for: a lock does not say. The
-//   product's own last seconds. Prepared transactions are not counted: nothing here makes one.
 // - A person in two firms keeps their own sign-in; only their sessions in this firm end. In the proof stage their
 //   membership of this firm is deleted and their user row stays.
 // - Clearing sign-in again on a later run is safe: it only ends what points at the leaving firm, or belongs to people
