@@ -116,6 +116,7 @@ These are habits, not tasks, so most can only be checked in a later step. Status
 | 41 | "By 10 January 2027 I will phone 10 firms from my list and write down what each one says." | Not done yet. Outreach is paused; a plan with my parts left empty is in [`next-experiment-plan.md`](../../step-41-a-repeatable-channel/next-experiment-plan.md) (row added by Claude, 25 December 2026) |
 | 42 | "By 30 January 2027, I will learn whether a real firm will trust us with a month, by asking 10 people I know." | Not done yet (row added by Claude, 25 December 2026) |
 | 43 | "By 5 January 2027 I will watch 1 reviewer sort 20 bank lines and count the repeats." (picked by me from Claude's options) | Not done yet |
+| 49 | "I will run the ten-run test that decides whether to keep our own system, by 15 January 2027." (picked by me from Claude's options) | Not done yet. Fewer than 7 of 10 killed runs resuming means leaving Pi ([fleet-and-price.md](finance/fleet-and-price.md)) |
 
 ## Tests carried forward to step 20 (from step 5's "Known gaps", 9 December 2026)
 

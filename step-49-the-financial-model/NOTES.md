@@ -83,13 +83,12 @@ Claude's own grade, on the drafts only, before my part and before Codex's review
 | Tested and measured | 2 | 1.75 | Tests first and every break noticed. One test came after the code |
 | Honest reasoning | 1 | 1 | Every number has a label, and the missing ones are named |
 | Safety, isolation, privacy and spend | 2 | 2 | No personal or client data, no key, nothing spent. The product itself did not change |
-| NOTES in my own words | 1 | 0.25 | "Done when" and both reasons are picked from options Claude worded. The reflection is still empty |
+| NOTES in my own words | 1 | 0.25 | "Done when", both reasons and the three reflection lines are picked from options Claude worded, not written by me |
 | **Total** | **10** | **7.5** | **Just over the pass mark of 7. It leans on Claude's picks, and my own lines are still empty** |
 
 ## Not done yet
 
-- The reflection
-- The ten-run kill test, due before the first real firm starts
+- The ten-run kill test, which I set for 15 January 2027
 - A way to pay about $1,150 in the month a first real firm starts, or real quotes and an adviser's word that bring it down
 - A second look by Codex, after the fixes and after my figures of 26 December
 - A lawyer's real quote, asked for once a firm is close to signing. Step 48's date of 10 January no longer holds
@@ -109,6 +108,8 @@ Practice: 11 of 12 (1 B, 2 B, 3 A, 4 C D, 5 D, 6 C, 7 A, 8 B, 9 A, 10 C, 11 A, 1
 
 ## Reflection
 
-- **What I learned:**
-- **What was hard, and how I got past it:**
-- **What I will learn next:**
+*(All three picked by me on 26 December 2026 from options Claude worded.)*
+
+- **What I learned:** A plan with 0 customers is a list of guesses with labels.
+- **What was hard, and how I got past it:** Picking a limit, so I named a sum I can lose.
+- **What I will learn next:** I will run the ten-run test that decides whether to keep our own system, by 15 January 2027.
