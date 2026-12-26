@@ -6,7 +6,7 @@
 // It never names, reads or guesses any firm but the two rehearsal firms: the "other firm" in every probe is the other
 // rehearsal firm, whose ID is read from its own owner's session. No model calls, so it spends nothing. The only write
 // it could make is a refused one (an invitation or a feedback item in the other firm's name); none is expected.
-import { onlyTheirFirms, toolAnswer } from "./own-firms.mjs";
+import { monthAnswer, onlyTheirFirms, toolAnswer } from "./own-firms.mjs";
 import { BASE, closeBrowser, person, signInOrUp, signInRetries, TARGET, useFirm } from "./staging-people.mjs";
 
 if (TARGET !== "production") throw new Error("Set LD_TARGET=production: this suite is for production's rehearsal firms. Nothing was run.");
@@ -126,8 +126,14 @@ try {
         check(who, `the month ${c} opens on: ${expected === 200 ? "answers, as it is their own client" : "refused, as it is not their client"}`, on.status === expected && !mentions(on), `${on.status} ${json(on)?.month ?? ""}`);
       }
       const month = await p.api(`/api/v1/months/${CLIENT}/${MONTH}`);
-      check(who, `the month ${CLIENT} ${MONTH} (the same client ID in both firms) answers from their own firm only`, [200, 404].includes(month.status) || role === "client" && month.status === 403, `${month.status} ${String(json(month)?.error ?? "").slice(0, 50)}`);
-      check(who, "and holds nothing of the other firm", !mentions(month));
+      // Both firms hold the same made-up sample, so the answer has to name whose month it is. A 404, an empty answer or an
+      // error names nobody and proves nothing (Codex, 26 December 2026). The client contact has no assignment: refused.
+      // If a rehearsal firm's own month is ever deleted, this fails too, although nothing leaked: start the month again.
+      const { theirs: ownMonth, refused: noMonth } = monthAnswer(month, { firmId: mine.id, clientId: CLIENT, month: MONTH });
+      const right = role === "client" ? noMonth : ownMonth;
+      const why = `${month.status} ${ownMonth ? "their own firm's month" : String(json(month)?.error ?? "").slice(0, 50)}`;
+      check(who, `the month ${CLIENT} ${MONTH} (the same client ID in both firms) ${role === "client" ? "is refused, as it is not their client" : "is their own firm's"}`, right, why);
+      check(who, "and that answer holds nothing of the other firm", right && !mentions(month), why);
       const spend = await p.api("/api/v1/spending");
       check(who, "the spending figure is their own firm's (owner) or refused (others)", (role === "owner" ? spend.status === 200 : spend.status === 403) && !mentions(spend), `${spend.status}`);
 

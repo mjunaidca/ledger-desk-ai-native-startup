@@ -1,6 +1,6 @@
 # venture/product: rules for every coding agent (Claude Code, Codex and others)
 
-The one codebase Ledger Desk runs: one Cloudflare Worker with two faces (the standalone AI Worker and the MCP server) over one core we own. Read `spec.md` first, then `docs/architecture.md`. Company rules: `../AGENTS.md`. Version 3 (12 December 2026), rewritten by Claude from the sketch I agreed line by line that day; the wording here is not confirmed by me yet.
+The one codebase Ledger Desk runs: one Cloudflare Worker with two faces (the standalone AI Worker and the MCP server) over one core we own. Read `spec.md` first, then `docs/architecture.md`. Company rules: `../AGENTS.md`. Version 3 (12 December 2026), rewritten by Claude from the sketch I agreed line by line that day; confirmed by me on 26 December 2026.
 
 ## The slice
 

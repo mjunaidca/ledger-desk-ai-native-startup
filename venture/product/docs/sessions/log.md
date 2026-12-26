@@ -221,6 +221,18 @@ Newest entry first. Each entry follows `template.md`.
 - **Open questions:** Intuit's terms and whether one firm sign-in covers many clients; whether firms' clients use QuickBooks; the expert's six questions; client consent.
 - **Secret scan:** run on 12 December 2026 over the day's changed files for names, key patterns and home-folder paths: 0 found. No spending: no eval was run.
 
+## 2026-12-10, 15:41 to 15:51 UTC: step 17 redesign (version 2)
+
+- **Goal:** review, challenge and redesign the step 17 drafts fully, as I asked at 15:34 UTC.
+- **Done when:** every draft is aligned with steps 18 to 23, each design-habit question (two writers, failure after the save, the same call twice, true error messages, the client's own example) has an answer and a test, and version 1 is kept as evidence.
+- **In scope:** the same files as the entry above, the step 17 folder's `evidence/` (core guards, `drafts-v1/`).
+- **Not in scope:** worker code, Neon or Cloudflare changes, the files switched to `cf` outside this thread, the decision log, commits.
+- **What changed:** architecture, AGENTS.md, spec (19 failure cases), scope, data permission, expert sheet (19 cases, 4 questions), research ("Challenge of version 1", 12 rows).
+- **Tests:** core guards 11 of 11 held in plain Postgres 16.15; 6 broken on purpose, all let the bad write through; the boundary check re-run on the Mac (below).
+- **Decisions:** none of mine yet.
+- **Open questions:** as above, plus the expert's question A (may a firm's own accountant be the S08 reviewer).
+- **Secret scan:** run before the review message.
+
 ## 2026-12-10, 15:15 to 15:45 UTC: step 17 drafts (Claude Code, in the step 17 thread)
 
 - **Goal:** research, test and draft step 17's architecture, scope, spec and permission, leaving my decisions open.
@@ -232,18 +244,6 @@ Newest entry first. Each entry follows `template.md`.
 - **Decisions:** none of mine yet; Claude's drafts only.
 - **Refused under the evidence rule:** the lead outreach system (applied by Claude, waiting for my yes).
 - **Open questions:** my slice, sketch and "Done when"; the expert's 3 questions; whether a client's owner signs in.
-- **Secret scan:** run before the review message.
-
-## 2026-12-10, 15:41 to 15:51 UTC: step 17 redesign (version 2)
-
-- **Goal:** review, challenge and redesign the step 17 drafts fully, as I asked at 15:34 UTC.
-- **Done when:** every draft is aligned with steps 18 to 23, each design-habit question (two writers, failure after the save, the same call twice, true error messages, the client's own example) has an answer and a test, and version 1 is kept as evidence.
-- **In scope:** the same files as the entry above, the step 17 folder's `evidence/` (core guards, `drafts-v1/`).
-- **Not in scope:** worker code, Neon or Cloudflare changes, the files switched to `cf` outside this thread, the decision log, commits.
-- **What changed:** architecture, AGENTS.md, spec (19 failure cases), scope, data permission, expert sheet (19 cases, 4 questions), research ("Challenge of version 1", 12 rows).
-- **Tests:** core guards 11 of 11 held in plain Postgres 16.15; 6 broken on purpose, all let the bad write through; the boundary check re-run on the Mac (below).
-- **Decisions:** none of mine yet.
-- **Open questions:** as above, plus the expert's question A (may a firm's own accountant be the S08 reviewer).
 - **Secret scan:** run before the review message.
 
 ## Assumed by Claude (updated 10 December 2026, 15:51 UTC)

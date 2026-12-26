@@ -39,7 +39,7 @@
 
 ## The prospect's own look
 
-Send them `<our address>/sign-in?sandbox`. They press **Look round the sandbox**. There is no account, and we ask for no name or email.
+**On the live service the sandbox is switched off, so don't send this yet.** Once it is on (below), send them `https://ledger-desk-prod.mr-junaid-ca.workers.dev/sign-in?sandbox`. They press **Look round the sandbox**. There is no account, and we ask for no name or email.
 
 They can open both clients, see which balances agree with their statement and which don't, and connect their own Claude or ChatGPT to ask questions. Tell them two things: other visitors share the same firm, and it is replaced around 03:00 UTC, so they need to come in again the next day.
 
@@ -67,7 +67,7 @@ They can't see a month being prepared or approved. That is what the call is for.
 3. As the database's owner, the founder runs `UPDATE sandbox_switch SET open = true;`
 4. The first sandbox appears at the next 03:00 UTC run (8 AM in Karachi).
 
-Old sandbox firms stay, empty of people, one a night. They are deleted with `scripts/delete-company.sh`.
+Old sandbox firms stay, empty of people, one a night, until somebody deletes them with `scripts/delete-company.sh`. **Nothing deletes them by itself yet.** They hold made-up books only.
 
 ## Assumed by Claude
 

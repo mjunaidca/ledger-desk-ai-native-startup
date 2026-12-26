@@ -66,7 +66,6 @@ No tool takes a firm as input. A client is named by an ID that the door checks a
 | 10 | A routine entry has a wrong category but the totals still agree | It passes the batch. This is the known weak point. It is measured, not prevented: a golden set of sorted lines, scored before launch, and a sample of each batch shown to the reviewer | Step 6's quality bar; steps 24 and 25 |
 | 11 | A new vendor appears | A single approval, never the batch | Approval by exception |
 | 12 | Access to the client's books is revoked mid-month | The month stops and says why; nothing is guessed or carried on from memory | The door (rail) |
-
 | 13 | The client's books are a spreadsheet and an entry is approved | Nothing is written to the spreadsheet; the approved entries are returned as a file for the firm to enter, and the case file records that they were handed over, not posted | Spreadsheets are read and prove only |
 | 14 | A spreadsheet mapping is wrong, so the numbers are consistent but false | The read is checked against the export's own totals; if they do not tie, the month stops and the reviewer is asked to fix the mapping | Case file; my step 18 risk 2 |
 | 15 | Someone tries to change or delete a posted entry on the native ledger | Refused and recorded; a correction is a new entry that reverses the old one | The door (rail); my step 18 risk 3 |
@@ -85,7 +84,7 @@ Writing to a client's spreadsheet. Financial statements, the other fifteen balan
 - Under 0.3.1, does reporting a fact count as preparing the entry? (Asked 18 December 2026 for a one-person firm; decision log.)
 - At close, is a suspense amount with an open client question handed over as an open item rather than signed? (Asked 18 December 2026; Ledger Desk does this now, as the founder decided; decision log.)
 - Which of the twelve reconciliations work from a spreadsheet export (question G).
-- Where authority comes from for a signed link and for the scheduled run, to be written here before step 18 (`docs/architecture.md`, open question 0). *25 December 2026: step 18 has passed and this spec still has no such section; the entry points themselves were built in steps 19 and 20.*
+- Where authority comes from for a signed link and for the scheduled run, to be written here before step 18 (`docs/architecture.md`, open question 0). *26 December 2026: both are built and tested since steps 19 and 20, and both are described outside this spec, in [step 19](../../step-19-workers-delegate-workflows-execute/NOTES.md) and [step 20](../../step-20-the-customer-door/NOTES.md). What is still open is only that this spec has no section of its own on them.*
 
 ## Assumed by Claude
 

@@ -16,7 +16,7 @@ A firm with its own identity provider can set up [single sign-on](roles-and-perm
 
 ## Try a made-up client first
 
-In Claude or ChatGPT, with [the connector](connector-and-plugin.md) on, the owner says "Add the second sample client". Then a preparer or reviewer starts last month on the home page. It has one question to answer and one entry to approve. The whole month took under three minutes in our runs.
+In Claude or ChatGPT, with [the connector](connector-and-plugin.md) on, the owner says "Add the second sample client". Then a preparer or reviewer starts last month on the home page. It has one question to answer and one entry to approve. The whole month took 117 to 190 seconds in our runs, by script; a person takes longer.
 
 ## Bring in a real client's month
 
@@ -40,4 +40,4 @@ Balances that don't agree are handed over with their difference. No entry is mad
 
 ## Assumed by Claude
 
-- "Under three minutes" rests on made-up months run by scripts, 117 to 190 seconds from start or sign-up to signature. People take longer.
+- The 117 to 190 seconds are of made-up months run by scripts, from start or sign-up to the script's last check. The longest was signed after 173 seconds.

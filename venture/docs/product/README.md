@@ -1,6 +1,6 @@
 # Ledger Desk: documentation for your team
 
-*Step 47, 24 December 2026. Drafted by Claude from the product's code and earlier records. Not yet confirmed by the founder, and not yet published to anyone.*
+*Step 47, 24 December 2026. Drafted by Claude from the product's code and earlier records. It can be read in this public repository. It has not been sent to any customer.*
 
 | Page | Read it when |
 | --- | --- |
