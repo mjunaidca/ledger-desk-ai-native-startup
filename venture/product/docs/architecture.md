@@ -332,6 +332,8 @@ The rules are in `platform-policy.md`; this says where each lives.
 
 **Order of a deploy:** the two database parts (`src/usage/routing.sql`, `src/platform/api-keys.sql`) and the gateway first, then the Worker. Without the gateway a real firm's worker says no model is available.
 
+**When an event may be sent (the rule, 26 December 2026):** the person's role and clients are read directly before each post, and that check is what allows it. Someone who loses access after the check can still get that one event, because no check covers the time until it arrives. It holds the client's ID, the month and one sentence, and its link asks for sign-in again. The next event is not sent. `test/long-work/events.test.ts` takes a person away in the middle of a round to show it.
+
 **Known and left alone:** step 23's webhooks for AI apps read changes by position in the same way `close.ready` first did, so a month change saved late can be missed there.
 
 ## The QuickBooks adapter, and what we keep of a client's books (step 45)
