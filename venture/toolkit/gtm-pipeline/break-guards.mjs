@@ -11,6 +11,8 @@ const T = 'toolkit/discovery-tracker-check/check.mjs';
 const J = 'toolkit/gtm-pipeline/channels.json';
 const K = 'evidence/discovery-tracker.csv';
 const D = 'toolkit/gtm-pipeline/deals.csv';
+const X = 'toolkit/gtm-pipeline/report.test.mjs';
+const W = '../.github/workflows/pipeline-report.yml';
 const BREAKS = [
   ['No customer: divide anyway', R, 'cac: paying > 0 && spent !== null ? spent / paying : null', 'cac: spent / paying'],
   ['Cost not divided by customers', R, '? spent / paying : null', '? spent : null'],
@@ -39,6 +41,11 @@ const BREAKS = [
   ['Two entries of asks for one day', R, 'c.introduction_asks.findIndex((y) => y.date === x.date) !== i', 'false'],
   ['A number shaped like a phone number is printed', R, "typeof n === 'number' && n > MOST", 'false'],
   ['A tracker error repeats the row ID', R, 'tracker: row ${i + 2} has a ${c} after the report date', 'tracker: ${r.interview_id} has a ${c} after the report date'],
+  ['The tests parse channels.json themselves when they load', X, (t) => t.replace(/const live = \(\(\) => \{[\s\S]*?\}\)\(\);/, "const live = JSON.parse(read('./channels.json'));")],
+  ['A failed comparison prints the values from the files', X, 'assert.ok(JSON.stringify(a) === JSON.stringify(b), ', 'assert.deepEqual(a, b); assert.ok(true, '],
+  ['The workflow tests before the report has checked the files', W, (t) => t.replace('gtm-pipeline/report.mjs > report.md', 'TESTS').replace('node --test venture/toolkit/gtm-pipeline/report.test.mjs', 'node venture/toolkit/gtm-pipeline/report.mjs > report.md').replace('TESTS', 'node --test venture/toolkit/gtm-pipeline/report.test.mjs')],
+  ['An hourly rate with ten decimal places is printed', R, "Math.abs(Math.round(n * 100) - n * 100) > 1e-6", 'false'],
+  ['An hourly rate above 999', R, 'c.hourly_rate_usd > 999', 'false'],
   ['A tracker error repeats a typed date', T, 'not a real calendar date (value hidden)', '${r[col]} is not a real calendar date'],
   ['Quiet weeks not flagged', R, 'r.quietDays > 7', 'false'],
   ['Two channels with one ID', R, 'c.channels.findIndex((y) => y.id === x.id) !== i', 'false'],
@@ -85,8 +92,8 @@ function change(text, fits, how) {
 }
 
 const run = (name, file, from, to, keep = false) => {
-  const dir = mkdtempSync(join(tmpdir(), 'break-48-'));
-  for (const p of ['toolkit/gtm-pipeline', 'toolkit/discovery-tracker-check', 'docs/funnel.md', 'evidence/discovery-tracker.csv']) {
+  const dir = join(mkdtempSync(join(tmpdir(), 'break-48-')), 'venture');
+  for (const p of ['toolkit/gtm-pipeline', 'toolkit/discovery-tracker-check', 'docs/funnel.md', 'evidence/discovery-tracker.csv', W]) {
     mkdirSync(join(dir, p, '..'), { recursive: true });
     cpSync(join(VENTURE, p), join(dir, p), { recursive: true });
   }

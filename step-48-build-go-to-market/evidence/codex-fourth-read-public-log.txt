@@ -1,0 +1,39 @@
+Codex's fourth read, 26 December 2026: does a mistyped detail reach the public log of the workflow?
+Run by Claude in the cloud on 26 December 2026. Each line is one throwaway copy of the repository with one made-up detail typed into channels.json,
+then the workflow's own commands in the workflow's own order. Counted: lines of everything the run prints, and of the summary, that show the detail.
+The details are made up: a name, an address at example.invalid and a number shaped like a phone number.
+
+BEFORE the repair, about 09:53 UTC (tests first, then the report):
+
+A name typed as the baseline's count | lines of the public log or summary that show it: 2 | STEP FAILED: Test the report
+          +   'Avery Example',
+          0: 'Avery Example'
+An email address typed as the baseline's count | lines of the public log or summary that show it: 2 | STEP FAILED: Test the report
+          +   'avery@example.invalid',
+          0: 'avery@example.invalid'
+A phone number typed as the baseline's count | lines of the public log or summary that show it: 2 | STEP FAILED: Test the report
+          +   2025550147,
+          0: 2025550147
+A name typed without quotes, so the file is not valid JSON | lines of the public log or summary that show it: 2 | STEP FAILED: Test the report
+      #   "hourly_rate_usd": Avery Example,
+      # SyntaxError: Unexpected token 'A', ..."ate_usd": Avery Exam"... is not valid JSON
+An email address typed without quotes at the top of the file | lines of the public log or summary that show it: 2 | STEP FAILED: Test the report
+      # {"note":avery@example.invalid,
+      # SyntaxError: Unexpected token 'a', "{"note":avery@exam"... is not valid JSON
+
+AFTER the repair, 10:02 UTC (the report checks the files, then the tests, then the report is shown):
+
+A name typed as the baseline's count | lines of the public log or summary that show it: 0 | STEP FAILED: Check the three files and make this week's report
+An email address typed as the baseline's count | lines of the public log or summary that show it: 0 | STEP FAILED: Check the three files and make this week's report
+A phone number typed as the baseline's count | lines of the public log or summary that show it: 0 | STEP FAILED: Check the three files and make this week's report
+A name typed without quotes, so the file is not valid JSON | lines of the public log or summary that show it: 0 | STEP FAILED: Check the three files and make this week's report
+An email address typed without quotes at the top of the file | lines of the public log or summary that show it: 0 | STEP FAILED: Check the three files and make this week's report
+
+With the files as committed, in the new order: the report is made, 32 of 32 tests pass, and the summary has 47 lines.
+The tests alone, without the report before them, are tried by the test "these tests never print what a broken channels.json holds" (seven mistakes).
+Guards broken on purpose for this repair, each noticed (see broken-guards.txt): the tests parse the file themselves; a failed comparison prints the values;
+the workflow tests before the report; a rate with ten decimal places; a rate above 999.
+
+## Assumed by Claude
+
+- A run on GitHub prints what the same commands print here. No run on GitHub was made: the workflow starts when the founder pushes it.

@@ -105,6 +105,7 @@ export function checkChannels(c, asOf) {
     && only(c.reported_elsewhere, ['as_of', 'warm_introductions', 'engagements_in_talks']);
   if (!shape) return ['channels.json: a part is missing, or it has a field the report does not know (hidden here). Names, labels and notes are fixed in report.mjs and can\'t be typed in'];
   if (!(Number.isFinite(c.hourly_rate_usd) && c.hourly_rate_usd > 0)) say('hourly_rate_usd must be a number above 0');
+  else if (c.hourly_rate_usd > 999) say('hourly_rate_usd is above 999 (hidden)');
   c.channels.forEach((x, i) => {
     if (!CHANNELS.some((k) => k.id === x.id)) return say(`channel ${i + 1}: id is not one of the report's channels (value hidden)`);
     if (c.channels.findIndex((y) => y.id === x.id) !== i) say(`channel ${i + 1} has the ID of another channel`);
@@ -126,10 +127,16 @@ export function checkChannels(c, asOf) {
   // Every number here ends up in a public sum. None of them is ever this large, and a phone number is.
   const numbers = [c.hourly_rate_usd, ...c.channels.flatMap((x) => [x.hours, x.money_usd]), ...Object.values(c.baseline), ...c.introduction_asks.map((x) => x.count), e.warm_introductions, e.engagements_in_talks];
   if (numbers.some((n) => typeof n === 'number' && n > MOST)) say(`a number is too large to be hours, money or a count here (hidden). Nothing above ${MOST} is taken`);
+  if (numbers.some((n) => typeof n === 'number' && Math.round(n * 100) !== n * 100 && Math.abs(Math.round(n * 100) - n * 100) > 1e-6)) say('a number has more than two decimal places (hidden)');
   return errors;
 }
 
 const problem = (errors) => Object.assign(new Error(errors.join('\n')), { errors });
+
+/** channels.json as text, parsed. Node's own error quotes a piece of the file, so it is replaced by a fixed one. */
+export function readChannels(text) {
+  try { return JSON.parse(text); } catch { throw problem(['channels.json: it is not valid JSON']); }
+}
 
 export function build({ tracker, deals, channels, asOf }) {
   if (!realDate(asOf)) throw problem(['the report date is not a real date']);
@@ -266,7 +273,7 @@ ${table(['Channel', 'State', 'Contacted or met', 'Replied or met', 'Talks', 'Pay
     [`*Baseline: ${b.name}*`, '', b.contacted, b.replied, b.talk, b.paying, `At least ${usd(b.known_spend_usd)}`, b.paying === 0 ? 'None won' : usd(b.known_spend_usd / b.paying), ''],
   ])}
 
-Spend is the founder's hours at $${r.rate} an hour, plus money. "At least" means part of the cost was not recorded. ${b.paying === 0 ? '**Step 41 won no customer, so it has no CAC to beat.** The first channel to win a paying customer sets the bar.' : ''}
+Spend is the founder's hours at ${usd(r.rate)} an hour, plus money. "At least" means part of the cost was not recorded. ${b.paying === 0 ? '**Step 41 won no customer, so it has no CAC to beat.** The first channel to win a paying customer sets the bar.' : ''}
 
 **People asked for an introduction: ${r.asks === 0 ? 'none recorded' : `${r.asks} in all, ${r.week.asks} this week`}.** An ask is counted on the day the founder asks someone they know to introduce a firm. The firm itself is counted in the tables only once it is met. Asks made before 25 December 2026 were not recorded.
 
@@ -286,10 +293,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
   const i = process.argv.indexOf('--as-of');
   const asOf = i === -1 ? new Date().toISOString().slice(0, 10) : (process.argv[i + 1] ?? '');
-  const json = (text) => { try { return JSON.parse(text); } catch { throw problem(['channels.json: it is not valid JSON']); } };
   try {
     process.stdout.write(render(build({
-      tracker: read('../../evidence/discovery-tracker.csv'), deals: read('./deals.csv'), channels: json(read('./channels.json')), asOf,
+      tracker: read('../../evidence/discovery-tracker.csv'), deals: read('./deals.csv'), channels: readChannels(read('./channels.json')), asOf,
     })));
   } catch (e) {
     console.error(`No report was made.\n${e.errors ? e.errors.map((x) => ` - ${x}`).join('\n') : e.stack}`);
@@ -301,7 +307,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 // - One report covers the last full week, Monday to Sunday. Something written down after that week's Monday report is in
 //   the totals, and in the week's count only if the report for that week is made again.
 // - One ask written under two different days is counted twice. The file can't know; one day has one entry.
-// - No real count, hour or amount of money here is above 99,999.
+// - No real count, hour or amount of money here is above 99,999, no hourly rate is above 999, and none has more than
+//   two decimal places. Sums of allowed numbers are printed; three chosen on purpose could still read as a phone number.
 // - The consent to notes is asked at the talk, so a firm that said no and has an answer there did have a talk.
 // - Eight days with nothing dated is worth a warning. An ask for an introduction is dated activity.
 // - Six states are enough for a channel. A new one is added here, with its words, not typed into channels.json.

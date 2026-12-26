@@ -32,7 +32,7 @@ Every stage after the first talk is empty in every segment.
 | AI app directories | submitted, in review | 0 | 0 | 0 | 0 | Not recorded | None won yet | Nothing to compare yet |
 | *Baseline: step 41, cold email, 24 December 2026* |  | 132 | 0 | 0 | 0 | At least $25.00 | None won |  |
 
-Spend is the founder's hours at $5 an hour, plus money. "At least" means part of the cost was not recorded. **Step 41 won no customer, so it has no CAC to beat.** The first channel to win a paying customer sets the bar.
+Spend is the founder's hours at $5.00 an hour, plus money. "At least" means part of the cost was not recorded. **Step 41 won no customer, so it has no CAC to beat.** The first channel to win a paying customer sets the bar.
 
 **People asked for an introduction: none recorded.** An ask is counted on the day the founder asks someone they know to introduce a firm. The firm itself is counted in the tables only once it is met. Asks made before 25 December 2026 were not recorded.
 

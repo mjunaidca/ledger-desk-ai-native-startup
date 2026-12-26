@@ -17,15 +17,18 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
+      # The order matters, because this log is public. The report checks the three files first and, if one is wrong,
+      # says which part without repeating what was typed. Only then do the tests run. The report is shown last.
+      - name: Check the three files and make this week's report
+        run: node venture/toolkit/gtm-pipeline/report.mjs > report.md
       - name: Test the report
         run: node --test venture/toolkit/gtm-pipeline/report.test.mjs
-      - name: Make this week's report
-        run: |
-          node venture/toolkit/gtm-pipeline/report.mjs > report.md
-          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Show the report
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY"
 
 # Assumed by Claude:
 # - The runner's own Node (version 20 or later) is enough.
 # - GitHub may start a scheduled run late, and turns the schedule off after 60 days without activity in a public repository
 #   (from the note in status-watch.yml, 23 December 2026).
-# - The repository is public, so anyone can read the report. It has only counts.
+# - The repository is public, so anyone can read the report and this log. The report has only counts.
+# - The tests themselves never print a value from the committed files either, so the order is a second guard, not the only one.

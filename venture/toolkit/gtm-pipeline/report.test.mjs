@@ -4,12 +4,25 @@
 // No real person or company appears here.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { COLUMNS } from '../discovery-tracker-check/check.mjs';
-import { build, render, checkDeals, STAGES, CHANNELS, STATES } from './report.mjs';
+import { build, render, checkDeals, checkChannels, readChannels, STAGES, CHANNELS, STATES } from './report.mjs';
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
-const live = JSON.parse(read('./channels.json'));
+// The committed cost file, read and checked the way the report does it. This log is public, so if the file is broken
+// nothing of it is printed here: the tests that need it fail with one fixed sentence, and the report says which part.
+const live = (() => {
+  try {
+    const c = readChannels(read('./channels.json'));
+    return checkChannels(c, '2099-01-01').length ? null : c;
+  } catch { return null; }
+})();
+const committed = () => live ?? assert.fail('channels.json is not valid. Run the report to see which part: nothing of the file is repeated here');
+// For anything read from the committed files: says that two things differ, never what they are.
+const agree = (a, b, what) => assert.ok(JSON.stringify(a) === JSON.stringify(b), `${what} (values not shown: this log is public)`);
 // Fixed costs for the tests. The committed file's hours, money, states and asks change every week.
 const channels = {
   hourly_rate_usd: 5,
@@ -49,15 +62,15 @@ test("step 41's baseline agrees with its funnel page, and with the December send
   const cells = (name) => funnel.split('\n').find((l) => l.startsWith(`| ${name} |`)).split('|').map((c) => c.trim());
   const both = (name) => Number(cells(name)[2]) + Number(cells(name)[4]);
   const [, , owners, , practices] = cells('Reached with a first message');
-  const b = live.baseline;
-  assert.deepEqual([b.contacted, b.replied, b.talk, b.paying], ['Reached with a first message', 'Replied', 'Call', 'Paying'].map(both));
-  assert.ok(funnel.includes(`= **$${b.known_spend_usd}**`));
+  const b = committed().baseline;
+  agree([b.contacted, b.replied, b.talk, b.paying], ['Reached with a first message', 'Replied', 'Call', 'Paying'].map(both), "the baseline in channels.json differs from step 41's funnel page");
+  assert.ok(funnel.includes(`= **$${b.known_spend_usd}**`), "the baseline's spend in channels.json differs from step 41's funnel page (values not shown: this log is public)");
   // Only the day of the first message and the kind of firm are read: a later reply, a "no" or a talk changes neither.
   const [head, ...lines] = read('../../evidence/discovery-tracker.csv').trim().split('\n');
   const col = (name) => head.split(',').indexOf(name);
   const december = lines.map((l) => l.split(',')).filter((c) => /^2026-12-0[78]$/.test(c[col('first_sent_date')]));
   const ofPractices = december.filter((c) => c[col('profile')] === 'practice').length;
-  assert.deepEqual([december.length - ofPractices, ofPractices], [Number(owners), Number(practices)]);
+  agree([december.length - ofPractices, ofPractices], [Number(owners), Number(practices)], "the December first messages in the tracker differ from step 41's funnel page");
 });
 
 test('the counting itself gives step 41 its numbers: cold firms with no reply, spend from hours', () => {
@@ -68,21 +81,80 @@ test('the counting itself gives step 41 its numbers: cold firms with no reply, s
 });
 
 test('the committed files make a report', () => {
-  const text = render(build({ tracker: read('../../evidence/discovery-tracker.csv'), deals: read('./deals.csv'), channels: live, asOf: '2099-01-01' }));
+  const text = render(build({ tracker: read('../../evidence/discovery-tracker.csv'), deals: read('./deals.csv'), channels: committed(), asOf: '2099-01-01' }));
   assert.match(text, /# Weekly pipeline report/);
 });
 
 test('an ordinary update of the committed costs, states and asks still makes a report', () => {
-  const next = structuredClone(live);
+  const next = structuredClone(committed());
   const of = (id) => next.channels.find((c) => c.id === id);
   of('cold').hours = (of('cold').hours ?? 0) + 1;
   of('cold').money_usd = (of('cold').money_usd ?? 0) + 12;
   Object.assign(of('warm'), { hours: 3, money_usd: 10, state: 'active' });
   next.introduction_asks.push({ date: '2098-12-30', count: 4 });
   const r = build({ tracker: read('../../evidence/discovery-tracker.csv'), deals: read('./deals.csv'), channels: next, asOf: '2099-01-01' });
-  for (const id of ['cold', 'warm']) assert.equal(r.byChannel.find((c) => c.id === id).spent, of(id).hours * next.hourly_rate_usd + of(id).money_usd);
+  for (const id of ['cold', 'warm']) agree(r.byChannel.find((c) => c.id === id).spent, of(id).hours * next.hourly_rate_usd + of(id).money_usd, `the ${id} channel's spend is not hours at the rate plus money`);
   assert.match(render(r), /People the founder knows \| active /);
   assert.doesNotMatch(render(r), /Infinity|NaN|undefined|null/);
+});
+
+// --- this file's own output is public too ---
+
+test('the workflow checks the three files with the report before it runs these tests, and shows the report last', () => {
+  const steps = read('../../../.github/workflows/pipeline-report.yml');
+  const at = (words) => steps.indexOf(words);
+  const [check, tests, show] = [at('gtm-pipeline/report.mjs > report.md'), at('node --test venture/toolkit/gtm-pipeline/report.test.mjs'), at('cat report.md >> "$GITHUB_STEP_SUMMARY"')];
+  assert.ok(check !== -1 && tests !== -1 && show !== -1, 'one of the three steps is missing');
+  assert.ok(check < tests && tests < show, 'the order must be: make the report, test, show the report');
+});
+
+test('these tests never print what a broken channels.json holds', { skip: process.env.STEP_48_INSIDE === '1' }, () => {
+  const person = ['Avery', 'Example'].join(' ');
+  const mail = ['avery', 'example.invalid'].join('@');
+  const broken = [
+    (s) => s.replace('"contacted": 132', `"contacted": "${person}"`),
+    (s) => s.replace('"contacted": 132', `"contacted": "${mail}"`),
+    (s) => s.replace('"contacted": 132', `"contacted": ${PHONE}`),
+    (s) => s.replace('"known_spend_usd": 25', `"known_spend_usd": "${person}"`),
+    (s) => s.replace('"hourly_rate_usd": 5,', `"hourly_rate_usd": ${person},`),
+    (s) => `{"note":${mail},${s.slice(1)}`,
+    (s) => s.replace('"hourly_rate_usd": 5,', `"hourly_rate_usd": +${PHONE},`),
+  ];
+  const venture = new URL('../../', import.meta.url).pathname;
+  for (const how of broken) {
+    const base = mkdtempSync(join(tmpdir(), 'public-48-'));
+    for (const p of ['toolkit/gtm-pipeline', 'toolkit/discovery-tracker-check', 'docs/funnel.md', 'evidence/discovery-tracker.csv']) {
+      mkdirSync(join(base, 'venture', p, '..'), { recursive: true });
+      cpSync(join(venture, p), join(base, 'venture', p), { recursive: true });
+    }
+    mkdirSync(join(base, '.github/workflows'), { recursive: true });
+    cpSync(join(venture, '../.github/workflows/pipeline-report.yml'), join(base, '.github/workflows/pipeline-report.yml'));
+    const file = join(base, 'venture/toolkit/gtm-pipeline/channels.json');
+    const before = readFileSync(file, 'utf8');
+    const after = how(before);
+    assert.notEqual(after, before, 'the made-up mistake was not typed in');
+    writeFileSync(file, after);
+    // NODE_TEST_CONTEXT is cleared so that the inner run is a full run of its own, with its own exit code and output.
+    const run = (args) => spawnSync(process.execPath, args, { cwd: base, encoding: 'utf8', env: { ...process.env, STEP_48_INSIDE: '1', NODE_TEST_CONTEXT: undefined } });
+    const tests = run(['--test', 'venture/toolkit/gtm-pipeline/report.test.mjs']);
+    const report = run(['venture/toolkit/gtm-pipeline/report.mjs', '--as-of', '2027-01-18']);
+    for (const r of [tests, report]) {
+      const said = r.stdout + r.stderr;
+      // Say only which kind of detail got out, never the text around it.
+      const out = ['Avery', 'avery', 'example.invalid', String(PHONE)].filter((w) => said.includes(w)).length;
+      assert.equal(out, 0, 'a made-up detail typed into channels.json came out in what the tests or the report print');
+      assert.ok(r.status !== 0, `a broken channels.json must stop both the tests and the report (mistake ${broken.indexOf(how) + 1}, ${r === tests ? 'tests' : 'report'})`);
+    }
+  }
+});
+
+test('an hourly rate that could carry a phone number in its digits is refused, and not repeated', () => {
+  for (const rate of [Number(`0.${PHONE}`), Number(`${String(PHONE).slice(0, 3)}.${String(PHONE).slice(3)}`), 1000, 99_999]) {
+    const errors = checkChannels({ ...structuredClone(channels), hourly_rate_usd: rate }, AS_OF);
+    assert.ok(errors.length > 0, 'the rate was taken');
+    assert.ok(!errors.join(' ').includes(String(rate)) && !errors.join(' ').includes(String(PHONE)), 'the error repeats the rate');
+  }
+  assert.deepEqual(checkChannels({ ...structuredClone(channels), hourly_rate_usd: 7.25 }, AS_OF), []);
 });
 
 // --- cost per customer ---

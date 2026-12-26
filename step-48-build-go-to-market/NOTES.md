@@ -26,7 +26,7 @@ Claude drafted the go-to-market documents and built the weekly report. On 25 Dec
 
 **What the report says:** 0 paying customers, 8 talks, 140 firms contacted or met (on the newer main, which has three more talks without a date; on 25 December it was 5 and 137). Every stage after the first talk is empty. Step 41's cold email won no customer, so its cost per customer is "none won yet".
 
-**What was checked:** 29 of 29 report tests pass, and the tracker checker's 50. Each guard was broken on purpose and a test caught it, 48 of 48, and ten ordinary updates of the cost file, the tracker and the deals file left every test passing ([record](evidence/broken-guards.txt), 26 December, after Codex's third review). The report's numbers match step 41's funnel. Both commands of the proposed schedule ran by hand; with a name typed into the deals file, both failed and no report came out.
+**What was checked:** 32 of 32 report tests pass, and the tracker checker's 50. Each guard was broken on purpose and a test caught it, 53 of 53, and ten ordinary updates of the cost file, the tracker and the deals file left every test passing ([record](evidence/broken-guards.txt), 26 December, after Codex's fourth read). The report's numbers match step 41's funnel. Both commands of the proposed schedule ran by hand; with a name typed into the deals file, both failed and no report came out.
 
 ## Claims we can't prove
 
@@ -68,7 +68,7 @@ The step wants the founder to choose the segments and their order before the AI 
 
 ## Not done yet
 
-- The Monday drafting task's first run, due 28 December 2026. Set up, not run
+- The Monday drafting task's first run, due 28 December 2026. Set up, not run. The company was parked on 26 December 2026 until Part II is done, so until 18 January 2027 the task drafts only the post, with no request for an introduction
 - The next goal: no real firm has started a month. Due 28 February 2027 (30 January until it was moved on 26 December)
 - Cold outreach and its three older scheduled tasks: paused until the founder says "resume"
 - The report's first scheduled run (the first Monday after the push)
@@ -134,6 +134,26 @@ Codex read the fixes and the founder's lines and graded the step **6 out of 10**
 
 Still open after it: the two local drafts say "[city]" where the brand rule says Pakistan, and two drafts for trades owners give no place. The founder approved the messages as written on 26 December, so Claude left them.
 
+## Codex's fourth read, 26 December 2026: can a mistyped detail reach the public report or its log?
+
+Codex answered one question only, with no grade. The report itself held: it found no name or email in it. **It held the merge for the log of the test step,** which is public too. Claude reproduced both cases with a made-up name, email address and phone number before changing anything ([before and after](evidence/codex-fourth-read-public-log.txt)).
+
+| # | What Codex found | What was done |
+| --- | --- | --- |
+| 1 | A name, an email address or a phone number typed as one of the baseline's counts was printed by the failing test, because the test compared the raw values before the report had checked them | **Fixed, three ways.** The tests read the cost file with the report's own reader and check, and use it only if it is valid. A comparison of values from the committed files now says only that they differ. The workflow makes the report first, which refuses such a file with a fixed sentence, then runs the tests, then shows the report |
+| 2 | A cost file that is not valid JSON was parsed by the test file when it loaded, and Node's error printed a piece of the file | **Fixed** by the same reader: the error is one fixed sentence |
+| | Claude's five statements about what can't be printed were too strong | **Reworded** on [the pipeline page](../venture/docs/gtm/pipeline.md) and the tool's page. The limit on numbers is for number fields only. Valid dates and sums are printed, since they are the report |
+| | The hourly rate was printed as typed, so ten typed digits came out | **Fixed.** No rate above 999, no number with more than two decimal places, and the rate is printed as money |
+
+A new test types seven such mistakes into a copy of the cost file, runs the tests and the report on it, and fails if any of them comes out. Five guards more were broken on purpose, and each was noticed. Codex has not read this repair; the coordinator asked for no further round if both cases are shown closed.
+
+**Stays open, by choice:**
+
+- A tracker error can repeat an interview ID such as `H-987` on a duplicate row or a profile mismatch. An ID is one letter, a dash and three digits, so it can't hold a name.
+- Sums are printed. Three large numbers chosen on purpose could add up to something that reads as a phone number. No single typed number can.
+- `about` and the `source` lines of the cost file take any text. The report never prints them, but the file is public in Git. The rule stays: no name there.
+- A field written twice in the cost file counts once, the last one. A state written inside brackets is read as the state.
+
 ## Dr. Gilsdorf rounds
 
 *Claude's grades, 24 December 2026.* Round 1: 5/10, the messages mixed proven and unproven claims, a content draft said something the rehearsal record doesn't show, and the playbook had one session count wrong. Round 2: 6/10, those are fixed; what is left needs the founder. Round 3, 25 December: 6.25/10, after Claude argued for another plan and the founder decided. Second AI: 5/10, before the fixes above.
@@ -169,12 +189,15 @@ Missed: question 10, Domain 7, Unit Economics, Pricing and Growth (7.3 Channels 
 - The Monday task writes its drafts into the project's files, not into Git, because Claude doesn't commit. It uses placeholders, never a name.
 - The third Codex review is reported from its written answer. Claude tried its three findings itself before repairing them.
 - Claude marked the practice answers from the key's letters and domain lines, without reading the questions for this.
+- Codex's fourth read is reported from its written answer. Claude reproduced its two blocking cases itself, and did not repeat its 38 field positions one by one.
+- The parking of the company, and 18 January 2027 as the day from which the Monday task may draft requests again, are taken from the coordinator's notes of 26 December. The dates of the goals on this page are moved by step 51's patch, not here. The founder's "yes" to the corrected first reflection line was shown to Claude with the question before it.
+- A rate above 999 dollars an hour is never the founder's real rate.
 
 ## Reflection
 
-*(Picked by the founder from options worded by Claude, 26 December 2026.)*
+*(Picked by the founder from options worded by Claude, 26 December 2026. The first line was changed the same day: Codex found that "five talks with no request at the end" said more than the records show, Claude worded one corrected line, and the founder answered "yes" to it.)*
 
-- What I learned: Five talks with no request at the end moved nothing.
+- What I learned: None of my five talks has a next step on record, so none of them moved anything.
 - What was hard, and how I got past it: Choosing one small group. I picked people I can reach.
 - What I will learn next on my own: By 10 January 2027 I will ask 10 people for an introduction and record every answer.
 

@@ -11,7 +11,7 @@ node --test venture/toolkit/gtm-pipeline/report.test.mjs
 
 The report prints to the screen. It sends nothing, writes nothing and calls no AI. If a file has a mistake, it stops, prints no report and says which row, without repeating what the row says.
 
-**The report is public, so nothing typed into a file is printed.** Channel names, states, the baseline's name and the note on leads reported elsewhere are fixed in `report.mjs`. `channels.json` holds numbers, dates and a state from the list in its first line. A new field, a name or a note there stops the report. Which first contact belongs to which channel is fixed in the code too.
+**The report and the log of its run are public, so no label or note typed into a file is printed, by the report or by a failing test.** Counts, sums, the hourly rate and valid dates are printed: they are the report. The workflow makes the report first, so a wrong file is refused with a fixed sentence before any test reads it, and `report.test.mjs` types seven mistakes into a copy of the cost file to check that none comes out. Channel names, states, the baseline's name and the note on leads reported elsewhere are fixed in `report.mjs`. `channels.json` holds numbers, dates and a state from the list in its first line. A new field, a name or a note there stops the report. Which first contact belongs to which channel is fixed in the code too.
 
 | File | What it holds |
 | --- | --- |
