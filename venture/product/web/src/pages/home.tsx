@@ -1,9 +1,7 @@
 import { type FormEvent, useEffect, useState } from "react";
-import { Months } from "@/components/months";
-import { StoppedMonths } from "@/components/stopped-months";
-import { CompanyApi, StopSwitch, WorkerSwitch } from "@/components/company-api";
+import { CompanyApi } from "@/components/company-api";
 import { Controls } from "@/components/controls";
-import { Packages } from "@/components/packages";
+import { Daily } from "@/components/home/daily";
 import { Reviewers } from "@/components/reviewers";
 import { Note, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
@@ -58,8 +56,12 @@ export function Home() {
 
   if (session.isPending || !session.data) return <Shell title="Loading…"><p className="text-sm text-muted-foreground">Checking your sign-in.</p></Shell>;
   const list = firms.data ?? [];
+  // The daily view is the clients. Everything below is "/?view=settings", and choosing or creating a firm.
+  const settings = new URLSearchParams(location.search).get("view") === "settings";
+  if (activeFirm && !settings) return <Daily me={me} firms={list} error={error} busy={busy} onChoose={(id) => void choose(id)} />;
   return (
     <Shell title={`Signed in as ${session.data.user.email}`} description={me ? `Working as ${roleWords(me.roles)} at ${list.find((f) => f.id === me.firmId)?.name ?? "your firm"}.` : "Choose or create your firm."}>
+      {activeFirm ? <Button size="sm" variant="outline" asChild><a href="/">Back to your clients</a></Button> : null}
       <Note text={error} tone="error" />
       {list.length > 0 ? (
         <div className="space-y-2">
@@ -79,14 +81,7 @@ export function Home() {
           <Button type="submit" className="w-full" disabled={busy}>Create firm (you become its owner)</Button>
         </form>
       ) : null}
-      {me && !hasRole(me.roles, "client") ? <StoppedMonths key={`stopped-${me.firmId}`} roles={me.roles} /> : null}
-      {me && hasRole(me.roles, "reviewer") ? <Packages key={me.firmId} /> : null}
-      {activeFirm && !error ? <Months key={activeFirm} roles={me?.roles ?? []} /> : null}
       {me && hasRole(me.roles, "owner") ? <Reviewers key={me.firmId} roles={me.roles} /> : null}
-      {me && !hasRole(me.roles, "client") ? <StopSwitch key={`stop-${me.firmId}`} roles={me.roles} /> : null}
-      {me && !hasRole(me.roles, "client") ? <WorkerSwitch key={`worker-${me.firmId}`} roles={me.roles} /> : null}
-      {me && hasRole(me.roles, "owner") ? <CompanyApi key={`software-${me.firmId}`} /> : null}
-      {me && may(me.roles, "read_activity") ? <Controls key={`controls-${me.firmId}`} me={me.userId} firmId={me.firmId} /> : null}
       {me && may(me.roles, "invite_member") ? <Invite /> : null}
       <nav className="grid gap-2 pt-2">
         {me && may(me.roles, "write_skill") ? <Button variant="outline" asChild><a href={`/skills?firm=${encodeURIComponent(me.firmId)}`}>Your firm's rules for AI apps</a></Button> : null}
@@ -97,6 +92,8 @@ export function Home() {
         <DisconnectApps />
         <Button variant="ghost" onClick={async () => { await auth.signOut(); location.assign("/sign-in"); }}>Sign out</Button>
       </nav>
+      {me && hasRole(me.roles, "owner") ? <CompanyApi key={`software-${me.firmId}`} /> : null}
+      {me && may(me.roles, "read_activity") ? <Controls key={`controls-${me.firmId}`} me={me.userId} firmId={me.firmId} /> : null}
     </Shell>
   );
 }

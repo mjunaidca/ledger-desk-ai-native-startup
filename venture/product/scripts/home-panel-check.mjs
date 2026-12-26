@@ -58,9 +58,13 @@ try {
   await r.context.close();
 
   const o = await open({ role: "owner", clients: [] });
-  check("a person with no client is told so", await sees(o.page, "You are not assigned to any client yet. An owner or admin assigns you.", 12000));
+  // 25 December 2026: an owner with no client is sent to the setup page; anyone else is told as before.
+  check("an owner with no client is told so, and is linked to the setup page", (await o.page.getByText("Your firm has no client yet.").first().waitFor({ timeout: 12000 }).then(() => true, () => false)) && (await o.page.getByRole("link", { name: "Set up your firm, step by step" }).getAttribute("href")) === "/start");
   check("and still sees the heading", await sees(o.page, "Your clients", 500));
   await o.context.close();
+  const n = await open({ role: "reviewer", clients: [] });
+  check("a person with no client is told so", await sees(n.page, "You are not assigned to any client yet. An owner or admin assigns you.", 12000));
+  await n.context.close();
 
   const x = await open({ role: "reviewer", clients: [], clientsStatus: 403 });
   check("a refusal is shown under the heading", (await sees(x.page, "Made-up refusal.", 12000)) && (await sees(x.page, "Your clients", 500)));
@@ -69,17 +73,19 @@ try {
   // Step 29: a month that stopped is told on the home page, above everything else about the firm's work.
   const months = [{ clientId: "madeup-hvac-1", month: "2026-11", state: "stopped", since: "2026-12-20T22:00:00.000Z", reason: "No allowed model could do the work." }, { clientId: "madeup-hvac-2", month: "2026-11", state: "outcome_unknown", since: "2026-12-20T22:00:00.000Z" }];
   const st = await open({ role: "reviewer", clients: ["madeup-hvac-1"], stopped: months });
-  check("a stopped month is told, with its reason", (await sees(st.page, "madeup-hvac-1, 2026-11: the work stopped.", 8000)) && (await sees(st.page, "No allowed model could do the work.", 500)));
-  check("an unknown outcome is not called stopped", await sees(st.page, "madeup-hvac-2, 2026-11: an entry was sent, and we do not know yet whether it reached the books.", 500));
+  check("a stopped month is told, with its reason", (await sees(st.page, "The work stopped.", 12000)) && (await sees(st.page, "No allowed model could do the work.", 500)));
+  const line = (client) => st.page.getByRole("row").filter({ has: st.page.getByRole("rowheader", { name: client, exact: true }) }).innerText();
+  check("each is told on the line of its own client and month", /2026-11[^]*The work stopped\./.test(await line("madeup-hvac-1")) && /2026-11[^]*An entry was sent/.test(await line("madeup-hvac-2")) && !(await line("madeup-hvac-2")).includes("stopped"));
+  check("an unknown outcome is not called stopped", await sees(st.page, "An entry was sent, and we do not know yet whether it reached the books.", 500));
   check("a reviewer gets the page that carries the month on", (await st.page.getByRole("link", { name: "Carry on 2026-11 for madeup-hvac-1" }).getAttribute("href")) === "/resume?client=madeup-hvac-1&month=2026-11");
   check("a month with an unknown outcome gets no such page, because it would be refused", (await st.page.getByRole("link", { name: /^Carry on/ }).count()) === 1);
   if (shots) await st.page.screenshot({ path: `${shots}/home-month-stopped.png`, fullPage: true });
   await st.context.close();
   const pr = await open({ role: "preparer", clients: ["madeup-hvac-1"], stopped: months.slice(0, 1) });
-  check("a preparer is told who can carry it on, and gets no link", (await sees(pr.page, "A reviewer can carry it on.", 8000)) && (await pr.page.getByRole("link", { name: /^Carry on/ }).count()) === 0);
+  check("a preparer is told who can carry it on, and gets no link", (await sees(pr.page, "A reviewer can carry it on.", 12000)) && (await pr.page.getByRole("link", { name: /^Carry on/ }).count()) === 0);
   await pr.context.close();
   const sf = await open({ role: "reviewer", clients: ["madeup-hvac-1"], stoppedStatus: 503 });
-  check("when the list cannot be read, the page says so", await sees(sf.page, "We could not check whether a month has stopped. Reload the page.", 8000));
+  check("when the list cannot be read, the page says so", await sees(sf.page, "We could not check whether a month has stopped. Reload the page.", 12000));
   await sf.context.close();
 } finally {
   await browser.close();

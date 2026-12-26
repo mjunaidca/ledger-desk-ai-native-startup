@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { api, auth } from "@/lib/auth-client";
 import { answerWithPasskey } from "@/lib/touch";
+import { cn } from "@/lib/utils";
+import { HomeLink, Loading, Section, State } from "./setup/parts";
 import { choose, connecting, type Drafts, readAgain, saved, typedFor, typing } from "@/lib/typed-rules";
 import { FIRM_ROLES, type FirmRole } from "../../../src/auth/roles";
 
@@ -82,10 +84,14 @@ export function SkillsPage() {
     setBusy(false);
   }
 
-  const home = <Button variant="outline" className="w-full" asChild><a href="/">Home</a></Button>;
-  if (!got) return <Shell title={TITLE}>{note ? <><Note text={note.text} tone={note.tone} />{home}</> : <p className="text-sm text-muted-foreground">Loading…</p>}</Shell>;
+  const home = <HomeLink />;
+  if (!got) return <Shell title={TITLE}>{note ? <><Note text={note.text} tone={note.tone} />{home}</> : <Loading />}</Shell>;
   if (asked && asked !== got.firmId) return <Shell title={TITLE}><Note text="This link is for another firm than the one you are working in. Switch firm on the home page, then open it again." tone="error" />{home}</Shell>;
   const names = [...new Set(got.skills.map((s) => s.name))];
+  const waitsFor = (n: string) => { const newest = got.skills.find((s) => s.name === n)!; return !newest.approved && !newest.withdrawn; };
+  const waiting = names.filter(waitsFor).length;
+  // What waits for the owner comes first.
+  const byNeed = [...names].sort((a, b) => Number(waitsFor(b)) - Number(waitsFor(a)));
   // What is typed belongs to this person in this firm: another firm's page starts with its own (web/src/lib/typed-rules.ts).
   const here = { userId: session.data?.user.id ?? "", firmId: got.firmId };
   const typed = typedFor(drafts, here);
@@ -99,46 +105,48 @@ export function SkillsPage() {
   return (
     <Shell title={TITLE} description="An AI app that supports skills can load the approved rules before it prepares a month. Not every app does yet.">
       <Note text={note?.text ?? null} tone={note?.tone} />
-      <form className="space-y-2 rounded-md border p-3" onSubmit={write}>
-        <p className="text-sm font-medium">Write rules</p>
-        <div className="flex flex-wrap gap-1" role="radiogroup" aria-label="Who the rules are about">
-          {[null, ...got.clients].map((c) => <Button key={c ?? ""} type="button" size="sm" variant={client === c ? "default" : "outline"} role="radio" aria-checked={client === c} onClick={() => setDrafts((d) => typing(d, here, { client: c }))}>{c ?? "The whole firm"}</Button>)}
-        </div>
-        <Label htmlFor="words">Your rules, one on each line</Label>
-        <textarea id="words" name="words" value={words} onChange={(e) => { const words = e.target.value; setDrafts((d) => typing(d, here, { words })); }} rows={5} maxLength={8000} required className="w-full rounded-md border bg-transparent p-2 text-sm" placeholder="Fuel is always the van, never the owner's car." />
-        <p className="text-sm text-muted-foreground">{client === null ? "Any of your staff who may connect an AI app can load and copy these. Leave out anything about one client." : "Only staff who work on this client can load these, and they can copy them."} New rules replace the old ones, so write them all. Leave out passwords and private people's details.</p>
-        <Button type="submit" className="w-full" disabled={busy}>Save as a draft</Button>
-      </form>
+      <Section title="Rules you have" aside={waiting ? <State tone="warn">{waiting} waiting for the owner</State> : null}>
+        {names.length === 0 ? <p className="text-sm text-muted-foreground">No rules yet.</p> : null}
+        {byNeed.map((n) => {
+          const all = got.skills.filter((s) => s.name === n);
+          const used = all.find((s) => s.approved && !s.withdrawn);
+          const newest = all[0]!;
+          const waits = !newest.approved && !newest.withdrawn;
+          return (
+            <div key={n} className={cn("space-y-2 rounded-md border p-3 text-sm", waits && "border-warn/40")}>
+              <h3 className="font-medium">{about(newest)}</h3>
+              <p>{used ? `In use: version ${used.version}, approved ${day(used.approved!.at)}.` : "Nothing in use."}</p>
+              {used ? <Words s={used} label={`Read version ${used.version}`} /> : null}
+              {waits ? <p>Waiting for the owner: version {newest.version}.</p> : null}
+              {waits ? <Words key={newest.fingerprint} s={newest} label={`Read version ${newest.version}`} open /> : null}
+              {waits && got.owner ? <Button className="h-auto min-h-9 w-full whitespace-normal" disabled={busy} onClick={() => void send("approve", { name: n, version: newest.version, fingerprint: newest.fingerprint }, `Approved. AI apps get version ${newest.version} the next time they ask.`, true)}>Approve these exact words (touch your passkey)</Button> : null}
+              {got.owner && (used || waits) ? <Button className="w-full" variant="outline" disabled={busy} onClick={() => void send("withdraw", { name: n }, "Taken back. AI apps no longer get these rules. A copy already loaded can't be deleted.")}>Take these rules back</Button> : null}
+            </div>
+          );
+        })}
+      </Section>
 
-      {names.length === 0 ? <p className="text-sm text-muted-foreground">No rules yet.</p> : null}
-      {names.map((n) => {
-        const all = got.skills.filter((s) => s.name === n);
-        const used = all.find((s) => s.approved && !s.withdrawn);
-        const newest = all[0]!;
-        const waits = !newest.approved && !newest.withdrawn;
-        return (
-          <div key={n} className="space-y-2 rounded-md border p-3 text-sm">
-            <p className="font-medium">{about(newest)}</p>
-            <p>{used ? `In use: version ${used.version}, approved ${day(used.approved!.at)}.` : "Nothing in use."}</p>
-            {used ? <Words s={used} label={`Read version ${used.version}`} /> : null}
-            {waits ? <p>Waiting for the owner: version {newest.version}.</p> : null}
-            {waits ? <Words key={newest.fingerprint} s={newest} label={`Read version ${newest.version}`} open /> : null}
-            {waits && got.owner ? <Button className="w-full" disabled={busy} onClick={() => void send("approve", { name: n, version: newest.version, fingerprint: newest.fingerprint }, `Approved. AI apps get version ${newest.version} the next time they ask.`, true)}>Approve these exact words (touch your passkey)</Button> : null}
-            {got.owner && (used || waits) ? <Button className="w-full" variant="outline" disabled={busy} onClick={() => void send("withdraw", { name: n }, "Taken back. AI apps no longer get these rules. A copy already loaded can't be deleted.")}>Take these rules back</Button> : null}
+      <Section title="Write rules">
+        <form className="space-y-3" onSubmit={write}>
+          <div className="flex flex-wrap gap-1" role="radiogroup" aria-label="Who the rules are about">
+            {[null, ...got.clients].map((c) => <Button key={c ?? ""} type="button" size="sm" variant={client === c ? "default" : "outline"} role="radio" aria-checked={client === c} onClick={() => setDrafts((d) => typing(d, here, { client: c }))}>{c ?? "The whole firm"}</Button>)}
           </div>
-        );
-      })}
+          <Label htmlFor="words">Your rules, one on each line</Label>
+          <textarea id="words" name="words" value={words} onChange={(e) => { const words = e.target.value; setDrafts((d) => typing(d, here, { words })); }} rows={5} maxLength={8000} required className="w-full rounded-md border border-input bg-transparent p-2 text-sm" placeholder="Fuel is always the van, never the owner's car." />
+          <p className="text-sm text-muted-foreground">{client === null ? "Any of your staff who may connect an AI app can load and copy these. Leave out anything about one client." : "Only staff who work on this client can load these, and they can copy them."} New rules replace the old ones, so write them all. Leave out passwords and private people's details.</p>
+          <Button type="submit" variant={waiting && got.owner ? "outline" : "default"} className="w-full" disabled={busy}>Save as a draft</Button>
+        </form>
+      </Section>
 
       {got.owner ? (
-        <div className="space-y-2 rounded-md border p-3">
-          <p className="text-sm font-medium">Who may connect an AI app</p>
+        <Section title="Who may connect an AI app">
           <p className="text-sm text-muted-foreground">{got.connect ? "You chose this." : "You have not chosen, so everyone in the firm may."} A change counts at once, also for people already connected.</p>
           <div className="flex flex-wrap gap-1" role="group" aria-label="Roles that may connect an AI app">
             {FIRM_ROLES.map((r) => <Button key={r} type="button" size="sm" variant={roles.includes(r) ? "default" : "outline"} aria-pressed={roles.includes(r)} onClick={() => setDrafts((d) => choose(d, here, r, rule))}>{r === "client" ? "client's contact" : r}</Button>)}
           </div>
           {overtaken ? <p className="text-sm">This was changed somewhere else after you began. These are the saved roles now: choose again.</p> : null}
-          <Button className="w-full" disabled={busy || !changed} onClick={() => void send("connect-rule", { roles, seen: rule }, roles.length ? "Saved." : "Saved. Nobody in the firm may connect an AI app now.", true, () => setDrafts((d) => saved(d, here, "roles")))}>Save who may connect (touch your passkey)</Button>
-        </div>
+          <Button className="h-auto min-h-9 w-full whitespace-normal" variant="outline" disabled={busy || !changed} onClick={() => void send("connect-rule", { roles, seen: rule }, roles.length ? "Saved." : "Saved. Nobody in the firm may connect an AI app now.", true, () => setDrafts((d) => saved(d, here, "roles")))}>Save who may connect (touch your passkey)</Button>
+        </Section>
       ) : null}
       {home}
     </Shell>

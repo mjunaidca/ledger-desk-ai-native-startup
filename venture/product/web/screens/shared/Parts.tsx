@@ -10,7 +10,7 @@ const list = "m-0 flex list-none flex-col gap-2 p-0";
 /** What stands beside a client's row, such as its Open button. */
 export type Beside = (clientId: string) => ReactNode;
 
-const Problem = ({ say }: { say: string }) => <p className="m-0 rounded-lg bg-amber-100 p-2 text-amber-900">{say}</p>;
+const Problem = ({ say }: { say: string }) => <p className="m-0 rounded-lg bg-warn-bg p-2 text-warn">{say}</p>;
 export const Notes = ({ of }: { of: string[] }) => (of.length ? <ul aria-label="What to know about these figures" className={`${list} gap-1 text-xs ${muted}`}>{of.map((n, i) => <li key={i} className="break-words">{n}</li>)}</ul> : null);
 
 export function StatusRows({ rows, beside }: { rows: BoardRow[]; beside?: Beside }) {

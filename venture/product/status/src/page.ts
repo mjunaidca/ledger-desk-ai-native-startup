@@ -62,7 +62,15 @@ export function page(l: Look, notices: readonly Notice[]): string {
   const told = [...notices].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 20);
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ledger Desk status: ${TITLE[l.state]}</title>
-<style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem}.now{border:1px solid;border-left-width:.5rem;border-radius:.5rem;padding:1rem}.working{border-color:#15803d}.trouble{border-color:#b45309}.down{border-color:#b91c1c}h1{font-size:1.25rem}h2{font-size:1.5rem;margin:0}time{opacity:.75;font-size:.875rem}</style></head>
+<style>
+:root{color-scheme:light dark;--bg:#fafbfc;--card:#fff;--fg:#161a22;--quiet:#4b5260;--line:#dcdfe5;--working:#166238;--trouble:#8a4b00;--down:#a01c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#101318;--card:#181c22;--fg:#eef0f3;--quiet:#b3b9c4;--line:#363b45;--working:#8fdcab;--trouble:#f0cf85;--down:#f7b3ab}}
+body{font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:40rem;margin:0 auto;padding:2rem 1.25rem;color:var(--fg);background:var(--bg)}
+h1{font-size:1.15rem;margin:2.5rem 0 .75rem}h1:first-child{margin-top:0}h2{font-size:1.5rem;line-height:1.25;margin:0 0 .5rem}p{margin:.5rem 0;overflow-wrap:break-word}
+.now{background:var(--card);border:1px solid var(--line);border-left:.375rem solid;border-radius:.75rem;padding:1.25rem}
+.working{border-left-color:var(--working)}.working h2{color:var(--working)}.trouble{border-left-color:var(--trouble)}.trouble h2{color:var(--trouble)}.down{border-left-color:var(--down)}.down h2{color:var(--down)}
+h1~p{border-top:1px solid var(--line);padding-top:.75rem}time{color:var(--quiet);font-size:.875rem;font-variant-numeric:tabular-nums}
+</style></head>
 <body><h1>Ledger Desk status</h1>
 <section class="now ${l.state}"><h2>${TITLE[l.state]}</h2>${l.say.map((s) => `<p>${esc(s)}</p>`).join("")}<time datetime="${esc(l.at)}">Checked ${when(l.at)}</time></section>
 <h1>Notices from us</h1>
@@ -71,5 +79,6 @@ ${told.length ? told.map((n) => `<p><time datetime="${esc(n.at)}">${esc(when(n.a
 }
 
 // Assumed by Claude:
+// - The colours are the theme's (web/src/index.css) as hex values matched by eye, as on the public pages, because this Worker loads no build.
 // - Twenty seconds is long enough for a database that was asleep to wake.
 // - How many months are affected is ours to know, not the public's: the page says "some".

@@ -1,0 +1,58 @@
+// What the approval page says about its entries, worked out from what the server sent (design round 2, 25 December
+// 2026). Pure, so the rules run in a test without a browser. It decides nothing: the passkey does, and the server
+// checks that by itself (src/approval/page.ts).
+import { fromCents, isDecimal, sumCents } from "../../../src/dsor/money";
+import type { EntryItem } from "../../../src/needs/view";
+
+/** What the entry itself shows to be unusual, in a few words. The server's own reasons are among them. */
+export function unusual(e: EntryItem): string[] {
+  const out = [...e.reasons];
+  if (e.duplicateOf && !out.includes("possible duplicate")) out.push("possible duplicate");
+  if (e.documents?.length === 0) out.push("no document");
+  if (e.lines.some((l) => l.name === "name not found")) out.push("account name not found");
+  return out;
+}
+/** Entries with something unusual come first; otherwise the month's own order. */
+export const inOrder = (entries: readonly EntryItem[]): EntryItem[] => [...entries.filter((e) => unusual(e).length), ...entries.filter((e) => !unusual(e).length)];
+
+/** The entries with something unusual, counted and named in one sentence; empty when there are none. */
+export function oddOnes(entries: readonly EntryItem[]): string {
+  const odd = entries.map(unusual).filter((u) => u.length);
+  return odd.length ? `Look closely at ${odd.length} of them: ${[...new Set(odd.flat())].join(", ")}.` : "";
+}
+
+/** True when any entry is not as the reviewer last saw it, or one came or went. The order does not count. */
+export function changedSince(before: readonly EntryItem[], now: readonly EntryItem[]): boolean {
+  const all = (list: readonly EntryItem[]) => list.map((e) => JSON.stringify(e)).sort().join("\n");
+  return all(before) !== all(now);
+}
+
+/** An amount as people read it: 12840.5 is 12,840.5. The digits are never changed. */
+export const grouped = (amount: string) => amount.replace(/^(-?\d+)/, (whole) => whole.replace(/\B(?=(\d{3})+$)/g, ","));
+/** The debits added up, one figure for each currency; empty when an amount cannot be read exactly. */
+export function totals(entries: readonly EntryItem[]): string {
+  if (entries.some((e) => !isDecimal(e.amount))) return "";
+  return [...new Set(entries.map((e) => e.currency))].map((c) => `${grouped(fromCents(sumCents(entries.filter((e) => e.currency === c).map((e) => e.amount))))} ${c}`).join(" and ");
+}
+
+const WHY: Record<string, string> = {
+  break: "it is tied to a balance that does not agree",
+  new_vendor: "the vendor is not on this client's list of known vendors",
+  over_limit: "it is over this client's limit for a batch",
+  rule_not_batchable: "its rule always needs its own approval",
+  possible_duplicate: "it may already be recorded",
+};
+const HELD = "Held back because: ";
+/** The server's "Held back because" line with its codes in words. A code we do not know is shown as it came. */
+export const inWords = (line: string) => (line.startsWith(HELD) ? `${HELD}${line.slice(HELD.length).replace(/\.$/, "").split(", ").map((c) => WHY[c] ?? c).join("; ")}.` : line);
+
+/** What a failed press says. A cancelled passkey never reached the server; a dropped connection may have. */
+export function whyFailed(e: { name?: string; message?: string; status?: number }, sent: boolean): string {
+  if (e.status !== undefined) return e.message || "Refused.";
+  if (sent) return "The connection dropped while your decision was being sent. It may or may not have arrived.";
+  if (e.name === "NotAllowedError") return "The passkey was cancelled or took too long. Nothing was sent.";
+  return `${e.message || "The passkey did not work."} Nothing was sent.`;
+}
+
+// Assumed by Claude:
+// - One passkey press approves a whole batch, with no check of each entry first (the founder's choice, 25 December 2026).

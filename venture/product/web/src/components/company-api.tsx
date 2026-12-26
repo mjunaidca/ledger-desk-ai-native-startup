@@ -202,7 +202,7 @@ export function StopSwitch({ roles }: { roles: readonly FirmRole[] }) {
       <p className="text-sm font-medium">{stopped === null ? "Stop switch" : stopped ? "Ledger Desk is stopped for your firm" : "Stop switch: off"}</p>
       <p className="text-sm text-muted-foreground">
         {stopped
-          ? `The AI starts no new work, in months or chats. ${mayPress ? "Letting it go on does not restart a month that stopped: carry each one on from the list above." : "A reviewer can let it go on."}`
+          ? `The AI starts no new work, in months or chats. ${mayPress ? "Letting it go on does not restart a month that stopped: carry each one on from your clients' table." : "A reviewer can let it go on."}`
           : "Stopping holds back all of the AI's new work in your firm, months and chats. Nothing in the books is undone."}
       </p>
       <Note text={error} tone="error" />
