@@ -63,7 +63,7 @@
 | Firm-to-firm tests | [24 December run](../../evidence/production/cross-tenant-2026-12-24.txt) | Public | On production, before steps 43 to 51 |
 | Deletion | [deletion.md](../../product/docs/deletion.md) | Public | |
 | Outside security test, SOC 2 report | None exist | Agreement first | Not done yet |
-| Gaps a larger firm would find | `venture/docs/enterprise/gap-analysis.md` | Public | Not merged yet: it comes with step 47 |
+| Gaps a larger firm would find | [gap-analysis.md](../enterprise/gap-analysis.md) | Public | (draft) |
 
 ## 6. Legal
 
