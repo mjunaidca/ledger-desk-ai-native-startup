@@ -16,7 +16,7 @@ let failed = 0;
 const check = (name, ok) => { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"} ${name}`); };
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
 
-async function open(roles) {
+async function open(roles, path = "/") {
   const page = await (await browser.newContext({ viewport: { width: 900, height: 900 }, deviceScaleFactor: 2 })).newPage();
   const posts = [];
   const keys = [{ id: "k0", name: "old script", scope: "viewer", clientIds: ["made-up-cafe"], cancelled: true }];
@@ -44,20 +44,21 @@ async function open(roles) {
     if (path === "/api/v1/keys/k1/cancel") return (keys[0].cancelled = true), json(200, { cancelled: true });
     if (path === "/api/v1/webhooks" && !post) return json(200, { sending: true, webhooks: hooks });
     if (path === "/api/v1/webhooks") return hooks.push({ id: "h1", url: body.url, event: "close.ready", madeAt: now }), json(201, { id: "h1", secret: "made-up-signing-secret" });
+    if (path === "/api/v1/stop") return json(200, { stopped: false });
     if (path === "/api/v1/worker") return post && (month = body.state), json(200, { worker: "active", chat: "active", month });
     if (path.startsWith("/api/")) return json(404, { error: "No such route." });
     const file = join(dist, path);
     const use = extname(path) && existsSync(file) ? file : join(dist, "index.html");
     return route.fulfill({ status: 200, contentType: types[extname(use)] ?? "application/octet-stream", body: readFileSync(use) });
   });
-  await page.goto("https://ledger.test/");
+  await page.goto(`https://ledger.test${path}`);
   return { page, posts };
 }
 const sees = (page, text) => page.getByText(text).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
 const shot = async (page, name) => { if (shots) await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true }); };
 
 {
-  const { page, posts } = await open(["owner", "reviewer"]);
+  const { page, posts } = await open(["owner", "reviewer"], "/?view=settings");
   check("the owner sees the panel", await sees(page, "Your firm's own software"));
   await page.getByLabel("Make a key for a program").fill("month-end script");
   await page.getByRole("button", { name: "made-up-cafe", exact: true }).click();
@@ -73,6 +74,9 @@ const shot = async (page, name) => { if (shots) await page.screenshot({ path: jo
   check("an address is added and its signing secret shown once", await page.getByLabel("the signing secret of this address").inputValue({ timeout: 5000 }).then(Boolean, () => false));
   await page.getByRole("button", { name: "Cancel month-end script" }).click();
   check("a key can be cancelled", await sees(page, "month-end script: cancelled"));
+  // 25 December 2026: keys are on the settings view; the switches stayed on the daily view, behind the stop switch.
+  await page.goto("https://ledger.test/");
+  await page.getByRole("button", { name: /^Stop switch/ }).click();
   await page.getByRole("button", { name: "Pause month work" }).click();
   check("month work can be paused", await sees(page, "The AI's month work: paused"));
   await shot(page, "owner-month-work-paused");
@@ -81,6 +85,7 @@ const shot = async (page, name) => { if (shots) await page.screenshot({ path: jo
 }
 {
   const { page } = await open(["preparer"]);
+  await page.getByRole("button", { name: /^Stop switch/ }).click();
   check("a preparer may pause month work", await sees(page, "Pause month work"));
   check("a preparer sees no keys", (await page.getByText("Your firm's own software").count()) === 0);
   await page.getByRole("button", { name: "Pause month work" }).click();

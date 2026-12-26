@@ -3,6 +3,7 @@
 // which firm, which client they are assigned to, their role from our own records, the
 // idempotency claim, the rules, the matching approval; then the decision is recorded, then the
 // intent, and only then is an adapter asked to do anything. This does not claim full conformance.
+import { isWritten } from "../approval/outcomes";
 import { readLink, verifyLink } from "../approval/link";
 import { hasRole } from "../auth/roles";
 import { reviewList } from "../approval/sample";
@@ -371,6 +372,9 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
   }
 
   /** The batch-lane proposals a batch decision names, each checked against its stored hash. */
+  /** States in which an approval, though on record, did not lead anywhere. */
+  const NOT_APPROVED: ReadonlySet<string> = new Set(["PENDING_APPROVAL", "REJECTED", "EXPIRED"]);
+  const tooLate = (ctx: Ctx, decisionId: string): DoorErr => ({ ok: false, code: "CONFLICT", retry: "never", message: "Someone else decided on this batch first. Nothing was changed by this press.", decisionId, requestId: ctx.requestId });
   async function batchOf(ctx: Ctx, req: { clientId: string; month: string; payloadHashes: Record<string, string> }): Promise<StoredProposal[]> {
     const found: StoredProposal[] = [];
     for (const [proposalId, hash] of Object.entries(req.payloadHashes)) {
@@ -579,22 +583,30 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         }
         const approved: string[] = [];
         const now = deps.now().getTime();
+        // Only batch-lane entries ride in the batch. Exceptions keep waiting for their own approval.
+        const batch = found.filter((x) => x.lane === "batch");
+        const list = reviewList(batch);
         return {
           outcome: "APPROVED",
           value: { approved },
-          after: async () => {
-            // Only batch-lane entries ride in the batch. Exceptions keep waiting for their own approval.
-            const batch = found.filter((x) => x.lane === "batch");
-            const list = reviewList(batch);
-            for (const p of batch) {
-              if (p.state === "PENDING_APPROVAL") {
-                const shown = p.categoryChange ? "category_changed" : list.sample.includes(p) ? "sample" : "not_in_sample";
-                await store.recordApproval(ctx.caller.firmId, { proposalId: p.id, approverId: ctx.caller.userId, payloadHash: p.payloadHash, at: at(), expiresAt: now + APPROVAL_TTL_MS, shown });
-                if (await store.moveProposal(ctx.caller.firmId, p.id, ["PENDING_APPROVAL"], "APPROVED", ctx.caller.userId, "batch approval")) approved.push(p.id);
-              } else if ((await store.approval(ctx.caller.firmId, p.id))?.approverId === ctx.caller.userId) {
-                approved.push(p.id); // the same approval arriving twice gets the first's result
+          after: async (decisionId) => {
+            // All the entries that still wait are approved together, or none is (Codex, 25 December 2026, finding 1).
+            let fresh = batch;
+            for (let tries = 0; ; tries++) {
+              const waiting = fresh.filter((p) => p.state === "PENDING_APPROVAL");
+              const given = waiting.map((p) => ({ proposalId: p.id, approverId: ctx.caller.userId, payloadHash: p.payloadHash, at: at(), expiresAt: now + APPROVAL_TTL_MS, shown: p.categoryChange ? ("category_changed" as const) : list.sample.some((x) => x.id === p.id) ? ("sample" as const) : ("not_in_sample" as const) }));
+              if (waiting.length === 0 || (await store.decideTogether(ctx.caller.firmId, waiting.map((p) => p.id), "APPROVED", ctx.caller.userId, "batch approval", given))) {
+                approved.push(...waiting.map((p) => p.id));
+                break;
               }
+              if (tries === 4) return tooLate(ctx, decisionId);
+              fresh = await batchOf(ctx, req);
             }
+            for (const p of fresh) {
+              // The same approval arriving twice gets the first's result.
+              if (!NOT_APPROVED.has(p.state) && (await store.approval(ctx.caller.firmId, p.id))?.approverId === ctx.caller.userId) approved.push(p.id);
+            }
+            if (approved.length === 0 && batch.some((p) => p.state === "PENDING_APPROVAL")) return tooLate(ctx, decisionId);
           },
         };
       }),
@@ -620,14 +632,39 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
       run("reject_batch", caller, req.clientId, async (ctx) => {
         await requireApprover(ctx, req.channel, { clientId: req.clientId, month: req.month, target: { kind: "batch" }, payloadHash: await payloadHash(req.payloadHashes) });
         const found = await batchOf(ctx, req);
-        const rejected: string[] = [];
+        // Rejected whole or not at all: an entry approved already stays approved, so the rest is not called "the batch".
+        const other = found.filter((p) => p.state !== "PENDING_APPROVAL" && p.state !== "REJECTED").length;
+        if (other) throw new Refusal("CONFLICT", `${other === 1 ? "1 entry of this batch was" : `${other} entries of this batch were`} decided already, so the batch cannot be rejected as a whole. Nothing was rejected.`);
+        const waiting = found.filter((p) => p.state === "PENDING_APPROVAL").map((p) => p.id);
         return {
           outcome: "REJECTED",
-          value: { rejected },
-          after: async () => {
-            for (const p of found) {
-              if (p.state === "REJECTED" || (await store.moveProposal(ctx.caller.firmId, p.id, ["PENDING_APPROVAL"], "REJECTED", ctx.caller.userId, "batch rejected"))) rejected.push(p.id);
-            }
+          value: { rejected: found.map((p) => p.id) },
+          after: async (decisionId) => {
+            if (waiting.length === 0 || (await store.decideTogether(ctx.caller.firmId, waiting, "REJECTED", ctx.caller.userId, "batch rejected"))) return;
+            // Someone else decided between our look and our write: only the same rejection is the answer asked for.
+            if (!(await batchOf(ctx, req)).every((p) => p.state === "REJECTED")) return tooLate(ctx, decisionId);
+          },
+        };
+      }),
+
+    rejectOne: (caller, req) =>
+      run("reject_one", caller, req.clientId, async (ctx) => {
+        await requireApprover(ctx, req.channel, { clientId: req.clientId, month: req.month, target: { kind: "batch" }, payloadHash: await payloadHash(req.payloadHashes) });
+        const p = (await batchOf(ctx, req)).find((x) => x.id === req.proposalId);
+        if (!p) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND);
+        const evidence = { payloadHash: p.payloadHash, ruleIds: [p.entry.ruleId], rulebookVersion: p.entry.rulebookVersion };
+        if (!isWritten(req.why)) throw new Refusal("VALIDATION_FAILED", "Say why this entry is rejected.", evidence);
+        const done = { outcome: "REJECTED" as const, value: { rejected: p.id }, decision: { ...evidence, reason: req.why.trim() } };
+        if (p.state === "REJECTED") return done; // the same rejection arriving twice changes nothing
+        const taken = `This entry is already ${p.state.toLowerCase().replace(/_/g, " ")}.`;
+        if (p.state !== "PENDING_APPROVAL") throw new Refusal("CONFLICT", taken, evidence);
+        return {
+          ...done,
+          after: async (decisionId) => {
+            if (await store.moveProposal(ctx.caller.firmId, p.id, ["PENDING_APPROVAL"], "REJECTED", ctx.caller.userId, `rejected by itself: ${req.why.trim()}`)) return;
+            // Someone else moved it between our look and our write: only a rejection is the answer asked for.
+            if ((await store.proposal(ctx.caller.firmId, p.id))?.state === "REJECTED") return;
+            return { ok: false, code: "CONFLICT", retry: "never", message: "Someone else decided on this entry first.", decisionId, requestId: ctx.requestId };
           },
         };
       }),
@@ -649,9 +686,9 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
           outcome: "EXPIRED",
           value: { expired },
           after: async () => {
-            for (const p of found) {
-              if (p.state === "EXPIRED" || (await store.moveProposal(ctx.caller.firmId, p.id, ["PENDING_APPROVAL"], "EXPIRED", "door", "nobody decided before the approval link ran out"))) expired.push(p.id);
-            }
+            const waiting = found.filter((p) => p.state === "PENDING_APPROVAL").map((p) => p.id);
+            const done = waiting.length > 0 && (await store.decideTogether(ctx.caller.firmId, waiting, "EXPIRED", "door", "nobody decided before the approval link ran out"));
+            expired.push(...found.filter((p) => p.state === "EXPIRED" || (done && waiting.includes(p.id))).map((p) => p.id));
           },
         };
       }),
@@ -1019,3 +1056,10 @@ function entryFile(p: Proposal): string {
 
 // Assumed by Claude (step 45): an outside system that says it is busy changed nothing, so the entry goes back to approved.
 // The adapter answers for that: anything it isn't sure of must be a TIMEOUT.
+
+// Assumed by Claude (25 December 2026, one entry rejected by itself):
+// - Whoever may approve a batch may reject one entry of it; no role or permission changed.
+// - A second rejection of the same entry answers as the first did and moves nothing.
+
+// Assumed by Claude (25 December 2026, Codex's review of the new design):
+// - A batch with any entry decided another way is not rejected as a whole; approving it again approves what still waits.

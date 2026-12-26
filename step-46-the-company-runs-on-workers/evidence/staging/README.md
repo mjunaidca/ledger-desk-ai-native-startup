@@ -8,7 +8,7 @@ The checks were fixed before the run, in [the steps](../staging-steps.md).
 | --- | --- |
 | Shut without the founder's mark | **Passed.** The page said 404 |
 | Shut to a customer | **Passed, by report only.** The Claude on the founder's Mac that ran the steps reported "PASS, 404 both times" (26 December, 01:34 UTC). The output of this check was not saved |
-| Severity 1 within 35 minutes, with URGENT | **Passed for the time:** both were sent about a minute after they were written. The founder said the test messages were on the phone (00:40 UTC), not how many or what they said |
+| Severity 1 within 35 minutes, with URGENT | **Passed for the time:** both were sent about a minute after they were written. The founder said the test messages were on the phone (00:40 UTC), not how many or what they said. The founder's pictures of 26 December, 12:54 PM in Karachi, show five messages of 5:29 AM, cases 1 to 5, three of them URGENT ([1 to 3](phone-cases-1-to-3.jpg), [3 to 5](phone-cases-3-to-5.jpg)) |
 | Nothing lost | **Passed.** Of the four messages, three became cases and one was filed as small. Two older messages on staging became cases too |
 | Nothing twice | **Passed in the record.** No case was sent twice, and each open one had one reminder after an hour |
 | The late month worker | **Passed.** Two stopped months, each with a job number and no firm's name |

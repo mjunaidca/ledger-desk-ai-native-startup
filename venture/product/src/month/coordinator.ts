@@ -1024,6 +1024,21 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     if (r.wake) await this.wake(key, known);
     return r.ok ? { ok: true } : { ok: false, ...(r.reason ? { reason: r.reason } : {}) };
   }
+  async linkItems(token: string): Promise<Record<string, string> | null> {
+    return this.links.byToken(token)?.payloadHashes ?? null;
+  }
+  async rejectEntry(token: string, proposalId: string, why: string, marks?: PressMarks): Promise<{ ok: boolean; reason?: string; next?: string }> {
+    const known = this.links.byToken(token);
+    if (!known) return { ok: false, reason: "unknown_link" };
+    const key = { firmId: this.firmId(), clientId: known.clientId, month: known.month };
+    const { wake, ...r } = await inSpan({ correlation: await monthJobId(key), part: "coordinator", name: "month_link", attributes: { firm: key.firmId, step: "reject_one" } }, async (span) => {
+      const done = await this.inTurn(() => this.atDesk(key, (desk) => desk.rejectEntry(this.links.byToken(token) ?? known, proposalId, why, marks)));
+      span.set({ outcome: done.ok ? "ok" : "refused" });
+      return done;
+    });
+    if (wake) await this.wake(key, known);
+    return r;
+  }
   /**
    * Tells the month's Workflow to look. The decision is on record already, so a message that is lost
    * loses no decision: following the link again sends it again, and the end of the wait reads it too.
@@ -1231,3 +1246,6 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
 function entryOf(r: Row) {
   return { correlationId: String(r.correlation_id), proposalId: String(r.proposal_id), clientId: String(r.client_id), month: String(r.month), ...(r.proposed_at ? { proposedAt: String(r.proposed_at) } : {}) };
 }
+// Assumed by Claude (25 December 2026, one entry rejected by itself):
+// - A rejection of one entry takes the same turn and lock as any decision by link, so the two never run at once.
+// - linkItems answers with IDs and hashes only, and the page has checked the person, the firm and the client before it asks.

@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api, auth } from "@/lib/auth-client";
 import { answerWithPasskey } from "@/lib/touch";
+import { HomeLink } from "./setup/parts";
 import type { ChallengeOptions } from "../../screens/approve/passkey";
 
 /** Links the WhatsApp number or Telegram account that was sent a code to the person signed in here. */
@@ -91,7 +92,7 @@ export function Link() {
   return (
     <Shell title="Link WhatsApp or Telegram" description="Write to Ledger Desk on WhatsApp or Telegram first. It replies with a code. Enter it here within 10 minutes.">
       <form className="space-y-4" onSubmit={submit}>
-        <fieldset className="flex gap-2">
+        <fieldset className="grid grid-cols-2 gap-2">
           <legend className="sr-only">Channel</legend>
           {(["whatsapp", "telegram"] as const).map((c) => (
             <Button key={c} type="button" variant={channel === c ? "default" : "outline"} aria-pressed={channel === c} onClick={() => setChannel(c)}>
@@ -101,17 +102,17 @@ export function Link() {
         </fieldset>
         <div className="space-y-2">
           <Label htmlFor="code">Code</Label>
-          <Input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={20} required />
+          <Input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={20} className="h-11 text-center text-lg tracking-widest md:text-lg" required />
         </div>
         <Note text={note?.text ?? null} tone={note?.tone} />
         <Button type="submit" className="w-full" disabled={busy}>Continue</Button>
       </form>
       {mine.length ? (
-        <section className="space-y-2">
+        <section className="space-y-2 border-t pt-5">
           <h2 className="text-sm font-medium">Linked to you</h2>
           <ul className="space-y-2 text-sm">
             {mine.map((l) => (
-              <li key={l.id} className="flex items-center justify-between rounded-md border px-3 py-2">
+              <li key={l.id} className="flex items-center justify-between gap-2 rounded-md border px-3 py-2">
                 <span>{nameOf(l.channel)} ending {l.number}</span>
                 <Button variant="outline" size="sm" disabled={busy} onClick={() => remove(l.id)} aria-label={`Remove ${nameOf(l.channel)} ending ${l.number}`}>Remove</Button>
               </li>
@@ -120,7 +121,7 @@ export function Link() {
           <p className="text-sm text-muted-foreground">Lost a phone or changed your number? Remove it here.</p>
         </section>
       ) : null}
-      <Button variant="link" className="w-full" asChild><a href="/">Back</a></Button>
+      <HomeLink>Back</HomeLink>
     </Shell>
   );
 }

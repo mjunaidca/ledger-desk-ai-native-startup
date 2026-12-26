@@ -5,7 +5,7 @@ import { build } from "esbuild";
 
 const root = new URL("..", import.meta.url).pathname;
 const out = `${root}.wrangler/tmp/openapi.mjs`;
-await build({ entryPoints: [`${root}src/api/openapi.ts`], bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "warning", external: ["cloudflare:*"], plugins: [{ name: "cloudflare", setup(b) { b.onResolve({ filter: /^cloudflare:/ }, () => ({ path: "none", namespace: "none" })); b.onLoad({ filter: /.*/, namespace: "none" }, () => ({ contents: "export class DurableObject {}; export class WorkflowEntrypoint {}; export class RpcTarget {}; export class WorkerEntrypoint {}; export const env = {}; export const exports = {}; export const waitUntil = () => {}; export default {};" })); } }] });
+await build({ entryPoints: [`${root}src/api/openapi.ts`], bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "warning", external: ["cloudflare:*", "pg"], plugins: [{ name: "cloudflare", setup(b) { b.onResolve({ filter: /^cloudflare:/ }, () => ({ path: "none", namespace: "none" })); b.onLoad({ filter: /.*/, namespace: "none" }, () => ({ contents: "export class DurableObject {}; export class WorkflowEntrypoint {}; export class RpcTarget {}; export class WorkerEntrypoint {}; export const env = {}; export const exports = {}; export const waitUntil = () => {}; export default {};" })); } }] });
 const { openApi } = await import(out);
 writeFileSync(`${root}docs/openapi.json`, `${JSON.stringify(openApi(), null, 2)}\n`);
 console.log("docs/openapi.json written.");

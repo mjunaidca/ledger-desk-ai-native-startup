@@ -99,7 +99,7 @@ The step says to build the adapter against the vendor's sandbox. There was no In
 
 | What | What it waits for |
 | --- | --- |
-| 20 real cases, and our worker compared with a plain model on them | Working accountants. The comparison is done on the 56 AI-written cases only |
+| 20 real cases, and our worker compared with a plain model on them | Working accountants. The comparison is done on the 56 AI-written cases only. The five talks of 26 December 2026 gave [seven real mistakes](evidence/leads-from-interviews.md), and none has enough detail to be a case |
 | Rules or skills added for each case we fail | Those cases, then the expert's approval |
 | One made-up company switched to QuickBooks | The connect page, and the list below |
 | The shared checks at Intuit once more, with the adapter's newest version | One free run on the Mac, before QuickBooks is switched on |
@@ -280,7 +280,7 @@ Practice: 11 of 14 (25 December 2026; my answers, marked by Claude from the key)
 
 | Criterion | Points | Why |
 | --- | --- | --- |
-| Real evidence | 1.0 of 2 | Real runs in Intuit's sandbox, on staging and with real models, and their results went against us. No real accountant's case (0 of 20) and no customer |
+| Real evidence | 1.0 of 2 | Real runs in Intuit's sandbox, on staging and with real models, and their results went against us. No real accountant's case (0 of 20) and no customer. [Seven real mistakes told in interviews](evidence/leads-from-interviews.md) are leads and add no points |
 | Builds what the step asks | 1.25 of 2 | The case suite, the adapter, the audit, the moat page and the cut-off rehearsal are there. The cases are an AI's, no skill came from a real failed case, a second model couldn't do our main work, and the message built for others' software is switched off |
 | Tested and measured | 1.5 of 2 | 3,151 product tests and 1,162 database tests pass on the released code, and all 136 guards are caught. The adapter's newest version hasn't met Intuit again, and moving an entry by chat was never shown with a real AI |
 | Honest reasoning | 0.75 of 1 | The evidence against us is written down, and the log says who decided. The final choice on the moat and the five scores were Claude's, at my request |

@@ -20,6 +20,11 @@ export interface MonthRead {
   proposals: Proposal[];
   /** The AI preparer's own answer when asked to prepare the month, from the case file. */
   said?: string;
+  /**
+   * What the link was made for, each with its hash, as the month kept it (Codex, 25 December 2026, finding 2). The page
+   * lists only these. The app always gives it; left out, everything that waits is listed.
+   */
+  linked?: Record<string, string>;
   /** The client's documents, each with who sent it (step 24, F-20). */
   documents?: Array<EntryDocument & { documentId: string }>;
   /** Holding-account lines nobody has placed yet (the founder's decision, 18 December 2026). Their accounts are not signed. */
@@ -89,6 +94,7 @@ function paperLine(w: Workpaper): string {
 }
 
 const HELD = "a holding account that is not settled";
+const LATER = "it came to agree after this link was made";
 
 function row(w: Workpaper, m: MonthRead, why: string | null): BalanceRow {
   return {
@@ -110,7 +116,16 @@ function entryLine(p: Proposal): string {
   return `${p.id}, ${e.date}, ${who}${e.memo}: ${e.lines.map((l) => `${l.account} ${l.amount}`).join(", ")} (${e.currency}).`;
 }
 
-/** The entry's card with what the AI did not write: the document itself, who sent it and what each account is called. */
+/**
+ * The vendor's other category last time (25 December 2026). The door found it in this client's own books and entries when
+ * the entry was proposed (src/dsor/category.ts) and stored it with the entry, so nothing is looked up here.
+ */
+function lastTime(p: Proposal, m: MonthRead): Pick<EntryItem, "lastTime"> {
+  const c = p.categoryChange;
+  return c ? { lastTime: { date: c.date, memo: c.memo, accounts: c.from.map((a) => (m.accounts?.[a] ? `${a} ${m.accounts[a]}` : a)) } } : {};
+}
+
+/** The entry's card with what the AI did not write: the document itself, who sent it, what each account is called and the vendor's category last time. */
 function evidenced(p: Proposal, m: MonthRead): EntryItem {
   const e = entryItem(p);
   const ids = new Set(p.entry.evidenceIds ?? []);
@@ -118,6 +133,7 @@ function evidenced(p: Proposal, m: MonthRead): EntryItem {
     ...e,
     ...(m.accounts ? { lines: e.lines.map((l) => ({ ...l, name: m.accounts![l.account] ?? "name not found" })) } : {}),
     ...(m.documents ? { documents: m.documents.filter((d) => ids.has(d.documentId)).map(({ documentId: _d, ...d }) => d) } : {}),
+    ...lastTime(p, m),
   };
 }
 
@@ -149,7 +165,8 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
     const papers = newest(m.workpapers);
     const questions = m.openQuestions ?? [];
     const held = new Set([...(m.held ?? []), ...questions.map((q) => q.account)]);
-    const ready = papers.filter((w) => signable(w) && !w.signedBy && !held.has(w.account));
+    const agrees = (w: Workpaper) => signable(w) && !w.signedBy && !held.has(w.account);
+    const ready = papers.filter((w) => agrees(w) && (!m.linked || w.id in m.linked));
     const signed = papers.filter((w) => w.signedBy);
     const out = papers.filter((w) => !w.signedBy && !ready.includes(w));
     const drafted = m.proposals.filter((p) => p.clientId === c.clientId && p.month === c.month);
@@ -176,7 +193,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
       signing: {
         toSign: ready.map((w) => row(w, m, null)),
         // A balance that is out but has nothing wrong in its workpaper is out because its holding account is held.
-        handedOver: { balances: out.map((w) => row(w, m, notSignable(w) ?? HELD)), questions: questionLines, notes },
+        handedOver: { balances: out.map((w) => row(w, m, agrees(w) ? LATER : (notSignable(w) ?? HELD))), questions: questionLines, notes },
         openItems: itemsToAnswer({
           open: handOverItems(out.map((w) => ({ recon: w.recon, account: w.account, difference: w.difference, status: w.status })), { questions, notEmpty: m.notEmpty ?? [] }),
           notPosted: drafted.filter((p) => p.state === "FAILED").map((p) => p.id),
@@ -190,11 +207,19 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
     };
   }
   if (c.target.kind === "batch") {
-    const waiting = m.proposals.filter((p) => p.lane === "batch" && p.state === "PENDING_APPROVAL" && p.clientId === c.clientId && p.month === c.month);
+    const all = m.proposals.filter((p) => p.lane === "batch" && p.state === "PENDING_APPROVAL" && p.clientId === c.clientId && p.month === c.month);
+    // Exactly what the touch decides: the entries the link was made for, as they were then, that still wait.
+    const waiting = m.linked ? all.filter((p) => m.linked![p.id] === p.payloadHash) : all;
+    const later = all.length - waiting.length;
+    const decided = m.linked ? m.proposals.filter((p) => p.id in m.linked! && p.state !== "PENDING_APPROVAL").length : 0;
+    const apart = [
+      ...(later ? [`${plural(later, "more entry", "more entries")} arrived after this link was made. ${later === 1 ? "It is" : "They are"} not part of this decision, and you are asked about ${later === 1 ? "it by itself" : "them separately"}.`] : []),
+      ...(decided ? [`${plural(decided, "entry", "entries")} of this link ${decided === 1 ? "is decided already and is" : "are decided already and are"} not part of this decision.`] : []),
+    ];
     return {
       clientId: c.clientId,
       title: `Approve the month's entries: ${where}`,
-      lines: [`${plural(waiting.length, "entry waits", "entries wait")} in this batch:`, ...waiting.flatMap((p) => [entryLine(p), ...reportedLine(p, m), ...lookAt(p, m)]), saidLine(m.said)],
+      lines: [`${plural(waiting.length, "entry waits", "entries wait")} in this batch:`, ...apart, ...waiting.flatMap((p) => [entryLine(p), ...reportedLine(p, m), ...lookAt(p, m)]), saidLine(m.said)],
       entries: waiting.map((p) => evidenced(p, m)),
       said: saidText(m.said),
     };
@@ -209,9 +234,24 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
   };
 }
 
+/** Approved earlier and never sent, or refused before it was sent: what a month that is carried on sends next (src/month/work.ts, postEntries). */
+export const unsentEntries = (proposals: Proposal[]): EntryItem[] => proposals.filter((p) => p.state === "APPROVED").map(entryItem);
+
+/** The same batch, seen as one entry of it (25 December 2026): what a reviewer reads before rejecting that entry alone. Null when it no longer waits. */
+export function oneEntry<T extends { title: string; lines: string[]; entries?: EntryItem[] }>(d: T, id: string): (Omit<T, "said"> & { others: number }) | null {
+  const e = d.entries?.find((x) => x.id === id);
+  if (!e) return null;
+  const { said: _said, ...rest } = d as T & { said?: unknown };
+  return { ...rest, title: d.title.replace(/^[^:]*: /, "Reject one entry: "), lines: d.lines.filter((l) => l.startsWith(`${id}, `) || l.startsWith(`Entry ${id}. `)), entries: [e], others: d.entries!.length - 1 };
+}
+
 // Assumed by Claude:
 // - The page lists the balances that are signable now; the link itself is bound to their hashes, so a list that
 //   no longer matches the link is refused when the passkey is touched (the coordinator re-checks the hash).
 // - The model's answer is shown as its own words, labelled unchecked, whole: never cut (the founder, 19 December 2026).
 //   The page folds it away instead, so a long answer does not push the button down. Its length is bounded by the
 //   model's own output limit, so no cap is set here.
+// - A category last time is as the door found it when the entry was proposed; it is not worked out again on the page. An
+//   account whose name is not in this month's trial balance is shown by its number alone.
+// - Rejecting one entry shows only that entry, without the AI preparer's words about the whole batch.
+// - Entries that arrived after the link are counted on the page and not listed, so nobody takes them for approved.

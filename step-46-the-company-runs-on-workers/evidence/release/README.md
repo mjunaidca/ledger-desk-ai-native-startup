@@ -13,7 +13,7 @@
 | --- | --- |
 | Billing, corrections by chat, webhooks | Off, each by its own setting ([deploy](production-deploy.txt)) |
 | QuickBooks | Off. Nobody can connect a company |
-| Our own two workers (step 46) | Off. No firm is named as ours |
+| Our own two workers (step 46) | Off at the release. Switched on at 05:52 UTC the same day, by settings only ([steps](../production-steps.md), [what was seen](../production/README.md)) |
 | Learning (steps 43 and 44) | Not active. No firm has been given learning numbers |
 
 ## Staging, before it
@@ -42,7 +42,7 @@ The four texts were the same as before, so each stayed at version 1. A changed t
 
 - On production, nobody tried an upload by the new way, a month, or a correction. QuickBooks can't be tried there.
 - A real client's paper, a real passkey, or a real AI app on this version, on staging or production.
-- Our own workers on production, or a week without the founder.
+- A week without the founder. Our own workers were tried on production after this release, with two made-up messages ([record](../production/README.md)).
 - That the privacy filter finds everything. It doesn't: see the open list.
 - The four screens inside the AI apps. They are byte for byte the ones already on production, apart from the line that names their source files, so nobody looked again.
 

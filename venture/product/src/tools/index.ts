@@ -23,6 +23,7 @@ import { openDocument } from "../draft/open";
 import { type Action, aRoleWords, hasRole, may, whoMay } from "../auth/roles";
 import { askBooks, type BooksFigure, QUESTIONS } from "../books/ask";
 import { totalsOnly, withoutPay } from "../books/pay";
+import { readMonth } from "../needs/month-read";
 import { whatNeedsMe } from "../needs/needs";
 import { explainBalance } from "../prove/explain";
 import { proveMonth } from "../prove/prove";
@@ -215,14 +216,15 @@ async function nextFor(ctx: ToolContext, args: { clientId: string; month: string
   return { state, next, ended: state === "finished" ? signedWith(openItems, selfSigned) : null };
 }
 
-function stage(proposals: Proposal[], workpapers: Workpaper[], begun = false, next?: { stage: string } | null, ended?: string | null): string {
+/** Exported for its test only. */
+export function stage(proposals: Proposal[], workpapers: Workpaper[], begun = false, next?: { stage: string } | null, ended?: string | null): string {
   const has = (...states: string[]) => proposals.some((p) => states.includes(p.state));
   if (ended) return ended;
   if (workpapers.length === 0 && proposals.length === 0) return begun ? "under way, and the balances are not proved yet" : "not started";
   if (has("OUTCOME_UNKNOWN", "EXECUTING")) return "posting: it is not known whether an entry reached the books";
   if (has("PENDING_APPROVAL")) return next?.stage ?? "waiting for approval";
   if (has("APPROVED")) return "approved, not yet posted";
-  if (workpapers.some((w) => w.status !== "proved" || otherMonth(w))) return "proved with breaks";
+  if (workpapers.some((w) => w.status !== "proved" || otherMonth(w))) return "checked, with some balances apart";
   return workpapers.every((w) => w.signedBy) && workpapers.length > 0 ? "signed" : "ready to sign";
 }
 
@@ -409,7 +411,9 @@ export const whatNeedsMeTool = define({
   input: Month,
   readOnly: true,
   async run(ctx, args) {
-    const view = await ctx.door.month(ctx.caller, args);
+    // Read once for this answer and handed on. It was read three times for each client (status board, 25 December 2026).
+    const read = await readMonth(ctx.door, ctx.caller, args);
+    const view = read.result;
     if (!view.ok) return refused(view);
     const { proposals, workpapers } = view.value;
     const who = ctx.speaker ?? ctx.caller;
@@ -421,7 +425,7 @@ export const whatNeedsMeTool = define({
     // The client's own contact hears where the month stands, and no figure or question of the firm's.
     if (hasRole(roles, "client")) return { text: stands, facts: [{ kind: "note", say: stands }] };
     const counts = await seesTotalsOnly(ctx, args.clientId);
-    const r = await whatNeedsMe({ door: ctx.door, store: ctx.store, ...(ctx.suggest ? { suggest: ctx.suggest } : {}) }, ctx.caller, args, counts);
+    const r = await whatNeedsMe({ door: ctx.door, store: ctx.store, ...(ctx.suggest ? { suggest: ctx.suggest } : {}) }, ctx.caller, args, counts, read);
     if (!r.ok) return refused(r);
     const month: MonthView = capLists({ view: "month", clientId: args.clientId, month: args.month, stage: stage(proposals, workpapers, Boolean(brief), next, ended), ...(next ? { next: next.say } : {}), land: landOn(roles, r.view.counts), roles: [...roles], totalsOnly: counts, asOf: ctx.now().toISOString(), links: 0, ...r.view });
     // Our own chat has no screen. In another company's AI app the month may also show as a screen, which already says all of it.

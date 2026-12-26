@@ -98,7 +98,7 @@ A rollback changes the code only. Database parts stay, which is why every part o
 | `ANTHROPIC_API_KEY` | Claude, for months and chats | The founder, in their own terminal, after the first deploy: `npx cf workers secrets update ANTHROPIC_API_KEY --worker ledger-desk-prod`, pasting at its prompt |
 | `FIRM_OWNERS` | The emails that may open a firm (personal details) | The same way: `npx cf workers secrets update FIRM_OWNERS --worker ledger-desk-prod` |
 
-Production has no Telegram or WhatsApp yet: without their secrets those doors stay shut.
+Production has no Telegram or WhatsApp for customers yet: without `TELEGRAM_SECRET` and WhatsApp's secrets those doors stay shut. It has the bot's token since 26 December 2026, only to write to the founder.
 
 ### The support page's messages (step 40)
 
@@ -117,14 +117,14 @@ Production has no Telegram or WhatsApp yet: without their secrets those doors st
 ### The founder's weekly brief (step 42)
 
 - It goes to the founder's own Telegram chat, by the first 03:00 UTC run after a week ends (Monday, 08:00 in Karachi). It is off unless both secrets are set: `TELEGRAM_BOT_TOKEN` and `BRIEF_TELEGRAM_CHAT`. Any other person's chat must never be put there.
-- On staging, `node scripts/staging-brief-chat.mjs` saves the chat without showing it. Production has neither secret, so production sends no brief.
+- On staging, `node scripts/staging-brief-chat.mjs` saves the chat without showing it. Production has both since 26 December 2026, 05:52 UTC, because our own workers use the same chat. So production sends a brief too; the first is due on Monday 28 December 2026.
 - `BRIEF_FROM` is set in `cloudflare.config.ts`. Anything but `production` makes the brief start with "TEST COPY".
 - It needs its database part first (section 2). Without the part, the run fails, and on a Monday the founder gets a line saying so.
 - **To stop it:** remove `BRIEF_TELEGRAM_CHAT` and deploy. The other daily jobs go on.
 
 ### Our own company's workers (step 46)
 
-Three secrets, none set anywhere: `COMPANY_FIRM`, which turns them on for a firm that a person named as our own (`scripts/name-our-firm.mjs`), and `COMPANY_HELPER_CHAT` and `COMPANY_EXPERT_CHAT`, which no contract needs today. Without `COMPANY_FIRM` there are no such workers. The set-up, and how to turn it off, are in [internal-workers.md](internal-workers.md).
+Three secrets: `COMPANY_FIRM`, set on staging and, since 26 December 2026, on production, which turns them on for a firm that a person named as our own (`scripts/name-our-firm.mjs`), and `COMPANY_HELPER_CHAT` and `COMPANY_EXPERT_CHAT`, set nowhere, which no contract needs today. Without `COMPANY_FIRM` there are no such workers. The set-up, and how to turn it off, are in [internal-workers.md](internal-workers.md).
 
 ### Switched off until signed off (step 45)
 

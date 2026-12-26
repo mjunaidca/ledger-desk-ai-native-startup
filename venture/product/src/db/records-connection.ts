@@ -32,10 +32,10 @@ const LEARNING_ROLES: ReadonlySet<string> = new Set<LearningRole>(["lesson_dream
 export interface Meter { transactions: number; queries: number; ms: number; connections?: number }
 
 const FIRM_ID = /^[A-Za-z0-9_-]{1,64}$/;
-/** Errors that mean the database was not reached, as opposed to a statement it refused. */
-const notReached = (e: unknown) => {
+/** Errors that mean the database was not reached, as opposed to a statement it refused. Hyperdrive's words for a full pool are among them. */
+export const notReached = (e: unknown) => {
   const code = (e as { code?: string }).code ?? "";
-  return /^(ECONN|ENOTFOUND|ETIMEDOUT|EPIPE|EAI_|57P0|08)/.test(code) || /Connection terminated|not queryable|timeout|socket/i.test(String((e as Error)?.message));
+  return /^(ECONN|ENOTFOUND|ETIMEDOUT|EPIPE|EAI_|57P0|08)/.test(code) || /Connection terminated|not queryable|timeout|socket|Failed to acquire a connection/i.test(String((e as Error)?.message));
 };
 
 /**

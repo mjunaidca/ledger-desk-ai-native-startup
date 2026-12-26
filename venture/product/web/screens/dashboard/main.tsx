@@ -9,11 +9,14 @@ import "../shared/in-chat.css";
 import { countWords, type DashboardView, itemsOf, monthWords } from "../../../src/dashboard/view";
 import { oneMessageEach, openLabel, sentSays } from "../firm/open";
 import type { MonthView } from "../../../src/needs/view";
-import { ItemRows, PartView } from "../shared/Parts";
+import { PartView } from "../shared/Parts";
+import { ItemLines, ScanPart } from "./Board";
+import { stageWords } from "../shared/words";
 
 interface Shown { signed_in_as?: string; status: "ok" | "refused"; returned: string; dashboard?: DashboardView; month?: MonthView }
 const isShown = (x: unknown): x is Shown => typeof x === "object" && x !== null && typeof (x as Shown).returned === "string";
 const quiet = "inline-flex min-h-11 max-w-full items-center rounded-lg border border-[var(--color-border-primary,var(--border))] px-4 text-left text-sm font-medium aria-disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2";
+const strong = "inline-flex min-h-11 max-w-full items-center rounded-lg bg-[var(--color-text-primary,var(--foreground))] px-4 text-left text-sm font-semibold text-[var(--color-background-primary,var(--background))] aria-disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2";
 const muted = "text-[var(--color-text-secondary,var(--quiet-text))]";
 const clock = (iso: string) => `${iso.slice(11, 16)} UTC on ${iso.slice(0, 10)}`;
 
@@ -80,34 +83,40 @@ function Dashboard() {
   // aria-disabled, not disabled: a button that is switched off drops the keyboard's place on the page.
   const words = (clientId: string, month: string) => <p className={`m-0 text-xs ${muted}`}>To work on it, ask the chat what needs you in {clientId} for {monthWords(month)}.</p>;
   const inChat = (clientId: string, month: string) => canSend
-    ? <div><button type="button" className={quiet} aria-disabled={waiting.has(clientId)} onClick={() => open(clientId, month)}>Work on {clientId} for {monthWords(month)} in the chat</button></div>
+    ? <div><button type="button" className={strong} aria-disabled={waiting.has(clientId)} onClick={() => open(clientId, month)}>Work on {clientId} for {monthWords(month)} in the chat</button></div>
     : words(clientId, month);
-  const beside = (part: number) => (clientId: string, month: string) => {
-    if (!canAsk) return inChat(clientId, month);
+  /** The first word is seen, since the client's name stands beside the button; a screen reader hears all of it. */
+  const short = (label: string) => { const at = label.indexOf(" "); return <span>{label.slice(0, at)}<span className="sr-only">{label.slice(at)}</span></span>; };
+  /** `first`: the first client with something open. Its button is the filled one, until its month is open. */
+  const doing = (part: number) => (clientId: string, month: string, first = false) => {
+    if (!canAsk) return { press: null, below: inChat(clientId, month) };
     const row = `${part} ${clientId} ${month}`;
     const m = opened[row];
-    return (
-      <div className="flex flex-col gap-2">
-        <div><button type="button" className={quiet} aria-expanded={Boolean(m)} aria-disabled={waiting.has(clientId)} onClick={() => look(row, clientId, month)}>{m ? `Close ${clientId} for ${monthWords(month)}` : openLabel({ clientId, month }, waiting.has(clientId))}</button></div>
-        {m ? (
-          <div role="group" aria-label={`${clientId} for ${monthWords(month)}`} className="flex flex-col gap-2">
-            <p className="m-0">{m.stage}. {countWords(m.counts).length ? `Left: ${countWords(m.counts).join(", ")}.` : "Nothing waits for a person."}{m.totalsOnly ? " You may see how many items are open, not what they say." : ""}</p>
-            {m.totalsOnly ? null : <ItemRows items={itemsOf(m)} showClient={false} />}
-            {inChat(clientId, month)}
-          </div>
-        ) : null}
-      </div>
-    );
+    const label = m ? `Close ${clientId} for ${monthWords(month)}` : openLabel({ clientId, month }, waiting.has(clientId));
+    return {
+      press: <button type="button" className={`${first && !m ? strong : quiet} relative shrink-0`} aria-expanded={Boolean(m)} aria-disabled={waiting.has(clientId)} onClick={() => look(row, clientId, month)}>{short(label)}</button>,
+      below: m ? (
+        <div role="group" aria-label={`${clientId} for ${monthWords(month)}`} className="flex flex-col gap-2 border-l-2 border-[var(--color-border-primary,var(--border))] pl-3">
+          <p className="m-0">{stageWords(m.stage)}. {countWords(m.counts).length ? `Left: ${countWords(m.counts).join(", ")}.` : "Nothing waits for a person."}{m.totalsOnly ? " You may see how many items are open, not what they say." : ""}</p>
+          {m.totalsOnly ? null : <ItemLines items={itemsOf(m)} />}
+          {inChat(clientId, month)}
+        </div>
+      ) : null,
+    };
   };
+  const beside = (part: number) => (clientId: string, month: string) => { const d = doing(part)(clientId, month); return <div className="flex flex-col gap-2"><div>{d.press}</div>{d.below}</div>; };
 
   if (error) return <p className="p-4 text-sm" role="alert">The screen could not connect to Ledger Desk: {error.message}</p>;
   const d = shown?.dashboard;
   return (
-    <main className="[overflow-wrap:anywhere] mx-auto flex max-w-2xl flex-col gap-4 p-4 font-sans text-sm" style={{ color: "var(--color-text-primary, inherit)" }}>
+    <main className="[overflow-wrap:anywhere] mx-auto flex max-w-2xl flex-col gap-5 p-4 font-sans text-sm" style={{ color: "var(--color-text-primary, inherit)" }}>
       <h1 className="m-0 flex flex-col gap-1 text-xs font-normal"><span className={`tracking-wide ${muted}`}>LEDGER DESK</span>{shown?.signed_in_as ? <span className={muted}>{shown.signed_in_as}</span> : null}</h1>
       {!shown ? <p className={`m-0 ${muted}`}>Asking Ledger Desk…</p> : null}
-      {shown && !d ? <p className="m-0" role="alert">{shown.returned}</p> : null}
-      {d?.parts.map((p, i) => <PartView key={i} id={`part-${i}`} part={p} beside={beside(i)} />)}
+      {shown && !d ? <p className="m-0 rounded-lg bg-warn-bg p-3 text-warn" role="alert">{shown.returned}</p> : null}
+      {d?.parts.map((p, i) => p.part === "status_board" || p.part === "action_list"
+        ? <ScanPart key={i} id={`part-${i}`} part={p} act={doing(i)} />
+        : <PartView key={i} id={`part-${i}`} part={p} beside={beside(i)} />)}
+      {d && !d.parts.length ? <p className={`m-0 ${muted}`}>There is nothing to show for this question. Ask the chat for a month or a client.</p> : null}
       <p role="status" className="m-0">{said}</p>
       {d ? (
         <footer className="flex flex-wrap items-center justify-between gap-2">
@@ -124,3 +133,5 @@ createRoot(document.getElementById("root")!).render(<StrictMode><Dashboard /></S
 // Assumed by Claude:
 // - Where an app does not tell the screen which parts were asked for, there is no "Look again" button.
 // - An app that lets a screen call no tools gets the chat button instead of Open; one that takes no messages either gets the words to ask.
+// - On the board the button shows "Open" alone, because the client's name is in the same row. The firm screen keeps the
+//   client and the month on its button, as the founder asked on 19 December 2026.

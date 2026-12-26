@@ -297,6 +297,35 @@ describe("the approval pages show the entries", () => {
 // Step 24 (founder's decision, 18 December 2026): every entry records who reported the fact behind it, and the page
 // says so beside the entry. The line does not start with the entry's ID and a comma, because the page hides those
 // lines when it draws the entry as a card (web/screens/approve), and this one must still be read.
+// Codex's review of the new design, 25 December 2026, finding 2: the page listed every entry waiting now, and the touch
+// covered only the ones the link was made for.
+describe("the page shows exactly what the link's touch decides", () => {
+  const all = ["A", "B", "C"].map((id) => ({ ...entry(id, "PENDING_APPROVAL"), payloadHash: `hash-${id}` }));
+  const linked = { A: "hash-A", B: "hash-B" };
+  it("an entry that arrived after the link was made is not listed, and the page says it is asked about separately", () => {
+    const d = describeLink(claims({ kind: "batch" }), month({ proposals: all, linked }));
+    expect(d.entries.map((e) => e.id)).toEqual(["A", "B"]);
+    expect(d.lines[0]).toBe("2 entries wait in this batch:");
+    expect(d.lines.join("\n")).not.toContain("C, ");
+    expect(d.lines).toContain("1 more entry arrived after this link was made. It is not part of this decision, and you are asked about it by itself.");
+  });
+  it("an entry of the link that is decided already is not listed, and the page says how many", () => {
+    const d = describeLink(claims({ kind: "batch" }), month({ proposals: [{ ...all[0]!, state: "APPROVED" as const }, all[1]!], linked }));
+    expect(d.entries.map((e) => e.id)).toEqual(["B"]);
+    expect(d.lines).toContain("1 entry of this link is decided already and is not part of this decision.");
+  });
+  it("an entry that is not as it was when the link was made is not listed as part of it", () => {
+    const d = describeLink(claims({ kind: "batch" }), month({ proposals: [all[0]!, { ...all[1]!, payloadHash: "another" }], linked }));
+    expect(d.entries.map((e) => e.id)).toEqual(["A"]);
+  });
+  it("a balance that came to agree after the signing link was made is not in the signature, and says why", () => {
+    const d = describeLink(claims({ kind: "workpapers" }), month({ linked: { "wp-R01": "x" } }));
+    expect(d.signing!.toSign.map((r) => r.recon)).toEqual(["R01"]);
+    expect(d.signing!.handedOver.balances.find((r) => r.recon === "R04")?.why).toBe("it came to agree after this link was made");
+    expect(d.lines[0]).toBe("You sign 1 balance that agrees with its document:");
+  });
+});
+
 describe("who reported each entry", () => {
   const reported = (id: string, by: string, lane: Proposal["lane"] = "batch") => ({ ...entry(id, "PENDING_APPROVAL", lane), reportedBy: by });
   const reporters = { "u-rev-2": "Sample Reviewer (reviewer)", "u-gone": "someone no longer in the firm" };
@@ -316,5 +345,22 @@ describe("who reported each entry", () => {
   it("a reporter the app did not name is not given a name the page made up", () => {
     const d = describeLink(claims({ kind: "batch" }), month({ proposals: [reported("p1", "u-unnamed")] }));
     expect(d.lines).toContain("Entry p1. Reported by a person whose name was not looked up.");
+  });
+});
+
+// Design round 2 (25 December 2026): the chat told the reviewer that a vendor's category changed; the page they decide on did not.
+describe("a vendor that was under another category last time", () => {
+  const change = { where: "books" as const, ref: "e-1", date: "2026-10-05", memo: "Brakes", from: ["51000", "66400"], to: ["51100"] };
+  const accounts = { "51000": "Job materials", "51100": "Vehicle fuel", "21100": "Company card" };
+  it("is marked on its card, for a batch and for one held back, with the account's name where it is known", () => {
+    const m = month({ proposals: [{ ...entry("p1", "PENDING_APPROVAL"), categoryChange: change }, entry("p2", "PENDING_APPROVAL"), { ...entry("p3", "PENDING_APPROVAL", "exception"), categoryChange: change }], accounts });
+    const told = { date: "2026-10-05", memo: "Brakes", accounts: ["51000 Job materials", "66400"] };
+    expect(describeLink(claims({ kind: "batch" }), m).entries.map((e) => e.lastTime)).toEqual([told, undefined]);
+    expect(describeLink(claims({ kind: "exception", proposalId: "p3" }), m).entries[0]?.lastTime).toEqual(told);
+  });
+  it("another client's entry never reaches the page, mark or no mark", () => {
+    const other = { ...entry("p9", "PENDING_APPROVAL"), clientId: "madeup-hvac-3", categoryChange: change };
+    expect(describeLink(claims({ kind: "batch" }), month({ proposals: [other], accounts })).entries).toEqual([]);
+    expect(describeLink(claims({ kind: "exception", proposalId: "p9" }), month({ proposals: [other], accounts })).entries).toEqual([]);
   });
 });

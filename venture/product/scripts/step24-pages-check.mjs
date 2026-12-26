@@ -42,6 +42,8 @@ async function open(path, { roles = ["reviewer"], signedIn = true, answers = {} 
     if (url.pathname === "/api/auth/organization/list") return json(200, [{ id: "firm-made-up", name: "Made-up Firm", slug: "made-up", createdAt: now }]);
     if (url.pathname === "/api/v1/me") return json(200, { userId: "u1", firmId: "firm-made-up", roles });
     if (url.pathname === "/api/v1/clients") return json(200, { clients: [] });
+    // What the server answers when no page waits (src/api/v1.ts). The home page now says so when this read fails, so the made-up server answers it as the real one does.
+    if (url.pathname.endsWith("/approval-links")) return json(200, { waiting: false });
     if (url.pathname === "/api/auth/passkey-guard/begin") return json(200, { ...challenge, allowCredentials: [{ id: b64url(id), type: "public-key" }] });
     if (url.pathname === "/approve") return route.fulfill({ status: 200, contentType: "text/html", body: SCREENS.approve });
     if (url.pathname.startsWith("/api/")) return json(404, { error: "No such route." });
@@ -50,7 +52,8 @@ async function open(path, { roles = ["reviewer"], signedIn = true, answers = {} 
     await route.fulfill({ status: 200, contentType: types[extname(use)] ?? "application/octet-stream", body: readFileSync(use) });
   });
   await page.goto(`${BASE}${path}`);
-  const sees = (text) => page.getByText(text).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
+  // The first one that is shown: the approval page also lists every entry in a side list that a narrow window hides (25 December 2026).
+  const sees = (text) => page.getByText(text).filter({ visible: true }).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
   const shot = (name) => (shots ? page.screenshot({ path: `${shots}/${name}.png`, fullPage: true }) : undefined);
   return { page, sent, sees, shot, context };
 }
@@ -94,7 +97,7 @@ try {
   await up.context.close();
 
   const reviewer = (confirmed) => [{ memberId: "m1", name: "Sample Reviewer", email: "reviewer@example.test", passkeysAdded: ["2026-12-16T09:00:00.000Z"], confirmed }];
-  const h = await open("/", { roles: ["owner"], answers: { "/api/auth/reviewer-check/list": (sent) => [200, reviewer(sent.some((r) => r.path.endsWith("/confirm")))], "/api/auth/reviewer-check/confirm": [200, { confirmed: true }] } });
+  const h = await open("/?view=settings", { roles: ["owner"], answers: { "/api/auth/reviewer-check/list": (sent) => [200, reviewer(sent.some((r) => r.path.endsWith("/confirm")))], "/api/auth/reviewer-check/confirm": [200, { confirmed: true }] } });
   check("home page: the owner sees an unconfirmed reviewer", await h.sees("not confirmed, so cannot approve or sign"));
   // Step 24, item 5, found walking through staging as each person: the firm's name, never its internal ID.
   // Step 24, found walking through staging as the owner: no Start button for a role that may not start a month.
@@ -110,8 +113,8 @@ try {
   {
     const ended = { matter: { state: "finished" }, waitingFor: null, facts: [{ kind: "episode", origin: "observed", body: { step: "hand-over", openItems: 1 } }] };
     const m = await open("/", { roles: ["preparer"], answers: { "/api/v1/clients": [200, { clients: ["mock_sample"] }], "/api/v1/months/mock_sample/2026-11": [200, ended] } });
-    const says = await m.sees("State: signed with 1 open item.");
-    check("home page: an ended month says how many items are open, not only 'finished'", says && !(await m.page.getByText(/State: finished/).count()));
+    const says = await m.sees("Signed with 1 open item");
+    check("home page: an ended month says how many items are open, not only 'finished'", says && !(await m.page.getByText(/finished/i).count()));
     await m.context.close();
   }
   check("home page: says the role and the firm by name", (await h.sees("Working as owner at Made-up Firm.")) && !(await h.page.getByText("firm-made-up").count()));
@@ -120,8 +123,10 @@ try {
   {
     const both = await open("/", { roles: ["owner", "reviewer"], answers: { "/api/auth/reviewer-check/list": [200, reviewer(false)], "/api/v1/clients": [200, { clients: ["mock_sample"] }], "/api/v1/months/mock_sample/2026-11": [404, { error: "This month has not started." }] } });
     const says = await both.sees("Working as owner and reviewer at Made-up Firm.");
-    const ownerParts = await both.sees("not confirmed, so cannot approve or sign");
+    await both.sees("mock_sample");
     const start = await both.page.getByRole("button", { name: /^Start 2026-11$/ }).count();
+    await both.page.goto(`${BASE}/?view=settings`); // 25 December 2026: the owner's parts are one press away
+    const ownerParts = await both.sees("not confirmed, so cannot approve or sign");
     check("home page: an owner who is also the reviewer is told both roles, sees the owner's parts and may start a month", says && ownerParts && start === 1);
     await both.context.close();
   }
@@ -136,7 +141,7 @@ try {
   // Step 24 (founder's decision, 18 December 2026): an owner who works alone makes themselves a reviewer with their own
   // touch, and is then told on the home page that they are a self-confirmed reviewer.
   {
-    const alone = await open("/", { roles: ["owner"], answers: { "/api/auth/reviewer-check/list": [200, []], "/api/auth/reviewer-check/review-myself": [200, { reviewer: true, selfConfirmed: true }] } });
+    const alone = await open("/?view=settings", { roles: ["owner"], answers: { "/api/auth/reviewer-check/list": [200, []], "/api/auth/reviewer-check/review-myself": [200, { reviewer: true, selfConfirmed: true }] } });
     const offered = await alone.sees("Work alone, or review the work yourself too?");
     await alone.shot("5-review-myself");
     await alone.page.getByRole("button", { name: "I also review and sign (touch your passkey)" }).click();
@@ -148,20 +153,21 @@ try {
     const me = [{ memberId: "m0", name: "Made-up Owner", email: "owner@example.test", passkeysAdded: ["2026-12-18T09:00:00.000Z"], confirmed: true, self: true, selfConfirmed: true }];
     const ended = { matter: { state: "finished" }, waitingFor: null, facts: [{ kind: "episode", origin: "observed", body: { step: "hand-over", openItems: 1, signedBySelfConfirmed: true } }] };
     const solo = await open("/", { roles: ["owner", "reviewer"], answers: { "/api/auth/reviewer-check/list": [200, me], "/api/v1/clients": [200, { clients: ["mock_sample"] }], "/api/v1/months/mock_sample/2026-11": [200, ended] } });
+    const endSays = await solo.sees("Signed by a self-confirmed reviewer with 1 open item");
+    await solo.page.goto(`${BASE}/?view=settings`);
     const told = await solo.sees("You: self-confirmed reviewer");
     const noOffer = (await solo.page.getByRole("button", { name: /I also review and sign/ }).count()) === 0;
-    const endSays = await solo.sees("State: signed by a self-confirmed reviewer with 1 open item.");
     await solo.shot("6-self-confirmed");
     check("home page: a self-confirmed owner is told so, is not offered it again, and their month's end says so", told && noOffer && endSays);
     await solo.context.close();
   }
 
-  const d = await open("/", { answers: { "/api/auth/connected-apps/disconnect": [200, { disconnected: true }] } });
+  const d = await open("/?view=settings", { answers: { "/api/auth/connected-apps/disconnect": [200, { disconnected: true }] } });
   await d.page.getByRole("button", { name: "Disconnect all my AI apps" }).click();
   check("home page: one press disconnects the AI apps, and it says so", (await d.sees("Disconnected. Claude and ChatGPT")) && d.sent.filter((r) => r.path.endsWith("/connected-apps/disconnect")).length === 1);
   await d.shot("4-disconnect");
   await d.context.close();
-  const bad = await open("/");
+  const bad = await open("/?view=settings");
   await bad.page.getByRole("button", { name: "Disconnect all my AI apps" }).click();
   check("home page: a failed disconnect never says it worked", (await bad.sees("were not disconnected")) && !(await bad.page.getByText("Disconnected. Claude").count()));
   await bad.context.close();
