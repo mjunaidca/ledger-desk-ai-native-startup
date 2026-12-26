@@ -17,7 +17,7 @@ Done when: Both workers run a 5 days simulations
 | Second person | An AI, by the founder's choice, against Claude's argument. It reminds and pauses, and can't approve. **There is no second human** |
 | Five-day simulation | Run with made-up messages, recorded answers and a sped-up clock ([log](evidence/five-day-simulation.md)). It is not the week away |
 | Week away | Booked for 11 to 15 January 2027, with the founder's rules for it on [its page](../venture/docs/operations/week-away.md). Nothing of it has happened |
-| Independent review (Codex) | Done on 25 December 2026: "hold the merge", 4 of 10. Its five findings are fixed (below). Second look on 26 December 2026: "hold the merge", 5 of 10. Its six findings are fixed too (below), and it has not looked at those fixes. What it found in the whole release, what is repaired and what stays open is in [one list](evidence/codex-release-review/open-list.md) |
+| Independent review (Codex) | Done on 25 December 2026: "hold the merge", 4 of 10. Its five findings are fixed (below). Second look on 26 December 2026: "hold the merge", 5 of 10. Its six findings are fixed too (below). It read those fixes later the same day: 6.25 of 10, and one point left, that a serious message filed as small can reach the founder up to a day late. What was done about that, it has not read. What it found in the whole release, what is repaired and what stays open is in [one list](evidence/codex-release-review/open-list.md) |
 
 ## Three things that could go wrong
 
