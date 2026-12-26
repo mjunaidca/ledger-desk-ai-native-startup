@@ -20,7 +20,7 @@ export function Daily({ me, firms, error, busy, onChoose }: { me: Me | null; fir
       <div className="flex flex-wrap items-start gap-2">
         {staff ? <Stop key={`stop-${me.firmId}`} roles={me.roles} /> : null}
         <Button size="sm" variant="ghost" asChild><a href={SETTINGS}>Settings and account</a></Button>
-        {me ? others.map((f) => <Button key={f.id} size="sm" variant="ghost" disabled={busy} onClick={() => onChoose(f.id)}>Switch to {f.name}</Button>) : null}
+        {me ? others.map((f) => <Button key={f.id} size="sm" variant="ghost" className="h-auto min-h-8 max-w-full shrink py-1 text-left whitespace-normal [overflow-wrap:anywhere]" disabled={busy} onClick={() => onChoose(f.id)}>Switch to {f.name}</Button>) : null}
       </div>
       <Note text={error} tone="error" />
       {me && hasRole(me.roles, "owner") ? <OwnerAsks key={`asks-${me.firmId}`} /> : null}

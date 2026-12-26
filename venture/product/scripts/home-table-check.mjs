@@ -79,6 +79,32 @@ try {
     await context.close();
   }
   {
+    // 26 December 2026, seen on the live page: a long firm name pushed "working in" out of its button, cut off at the right edge.
+    const now = new Date().toISOString();
+    const long = "Made-up Bookkeeping and Month-End Partners of the Greater Made-up Region";
+    const firms = [long, `Second ${long}`].map((name, i) => ({ id: `f${i + 1}`, name, slug: `made-up-${i}`, createdAt: now }));
+    for (const [what, width] of [["a phone", 390], ["a desk", 1280]]) {
+      for (const path of ["/?view=settings", "/"]) {
+        const { page, context } = await openHome(browser, dist, { roles: ["owner"], path, answers: { "/api/auth/organization/list": [200, firms] }, context: { viewport: { width, height: 800 } } });
+        await page.getByText(long).first().waitFor({ timeout: 8000 });
+        const cut = await page.evaluate((name) => {
+          const out = [];
+          if (document.documentElement.scrollWidth > innerWidth) out.push(`the page is ${document.documentElement.scrollWidth} wide`);
+          for (const b of document.querySelectorAll("button, a")) {
+            if (!b.textContent.includes(name)) continue;
+            const box = b.getBoundingClientRect();
+            if (b.scrollWidth > b.clientWidth + 1 || box.right > innerWidth + 1) out.push(`"${b.textContent.slice(-24)}" runs out of its button`);
+            for (const part of b.querySelectorAll("span")) if (part.getBoundingClientRect().right > box.right + 1) out.push(`"${part.textContent.slice(0, 24)}" is past the button's edge`);
+          }
+          return out;
+        }, long);
+        check(`a long firm name stays inside its button and the page on ${what}, at ${path}`, cut.length === 0, cut);
+        await shot(page, `long-firm-${width}-${path === "/" ? "home" : "settings"}`);
+        await context.close();
+      }
+    }
+  }
+  {
     const { page, seen, context } = await openHome(browser, dist, { roles: ["owner"], firms: 2, context: { deviceScaleFactor: 2 } });
     await ready(page);
     check("an owner sees no Start, and is told who starts", (await page.getByRole("button", { name: /^Start 2/ }).count()) === 0 && (await page.getByText("Months are started by a preparer or reviewer.").isVisible()));

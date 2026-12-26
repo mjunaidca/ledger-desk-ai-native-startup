@@ -67,9 +67,10 @@ export function Home() {
         <div className="space-y-2">
           <p className="text-sm font-medium">Your firms</p>
           {list.map((f) => (
-            <Button key={f.id} variant={f.id === activeFirm ? "default" : "outline"} className="w-full justify-between" disabled={busy || f.id === activeFirm} onClick={() => choose(f.id)}>
-              <span>{f.name}</span>
-              <span className="text-xs">{f.id === activeFirm ? "working in" : "switch"}</span>
+            <Button key={f.id} variant={f.id === activeFirm ? "default" : "outline"} className="h-auto min-h-9 w-full justify-between py-1.5 text-left whitespace-normal" disabled={busy || f.id === activeFirm} onClick={() => choose(f.id)}>
+              {/* A long firm name wraps; the words beside it keep their place (seen cut off on the live page, 26 December 2026). */}
+              <span className="min-w-0 [overflow-wrap:anywhere]">{f.name}</span>
+              <span className="shrink-0 text-xs">{f.id === activeFirm ? "working in" : "switch"}</span>
             </Button>
           ))}
         </div>
