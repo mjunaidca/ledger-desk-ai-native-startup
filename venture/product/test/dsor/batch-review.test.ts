@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { reviewList, sampleSize } from "../../src/approval/sample";
 import type { EntryInput, Proposal } from "../../src/dsor/types";
 import { openApproval, type ToolContext } from "../../src/tools/index";
-import { AI, CLIENT_1, CLIENT_SHEET, FIRM_A, LINK_SECRET, MONTH, proposed, REVIEWER, routineEntry, RULES, world } from "../kit";
+import { AI, CLIENT_1, CLIENT_2, CLIENT_B, CLIENT_SHEET, FIRM_A, FIRM_B, LINK_SECRET, MONTH, proposed, REVIEWER, routineEntry, RULES, world } from "../kit";
 
 const books = { firmId: FIRM_A, clientId: CLIENT_1 };
 type W = Awaited<ReturnType<typeof world>>;
@@ -80,6 +80,19 @@ describe("the category the vendor had last time", () => {
     const gone = await proposed(v, routineEntry({ lines: cost("51100", "77.00") }));
     await v.door.rejectBatch(REVIEWER, { clientId: CLIENT_1, month: MONTH, payloadHashes: { [gone.id]: gone.payloadHash }, channel: { kind: "screen" } });
     expect((await proposed(v)).categoryChange).toBeUndefined();
+  });
+
+  it("another client's books, or another firm's, are never a last time, though the vendor has the same name", async () => {
+    const w = await world();
+    for (const other of [{ firmId: FIRM_A, clientId: CLIENT_2 }, { firmId: FIRM_B, clientId: CLIENT_B }]) {
+      await w.fake.postEntry(other, routineEntry({ clientId: other.clientId, memo: "By hand", date: "2026-11-05", lines: cost("51100", "77.00") }), crypto.randomUUID());
+    }
+    w.portCalls.length = 0;
+    expect((await proposed(w)).categoryChange).toBeUndefined();
+    expect(w.portCalls.filter((c) => !c.endsWith(`:${FIRM_A}/${CLIENT_1}`))).toEqual([]);
+    // The same line in this client's own books is a last time, so the test above can fail.
+    await inBooks(w, { date: "2026-11-25" });
+    expect((await proposed(w, routineEntry({ memo: "Another" }))).categoryChange).toMatchObject({ from: ["51100"] });
   });
 
   it("an entry with no vendor has no last time", async () => {

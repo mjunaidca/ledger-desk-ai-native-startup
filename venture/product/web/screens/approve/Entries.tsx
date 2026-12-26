@@ -2,7 +2,7 @@
 // them. Nothing here decides anything. Words from the month are shown as text only.
 import { type KeyboardEvent, type ReactNode, useEffect, useRef } from "react";
 import type { EntryItem } from "../../../src/needs/view";
-import { grouped, unusual } from "./facts";
+import { CATEGORY, grouped, lastTimeSays, unusual } from "./facts";
 
 const boxId = (e: EntryItem) => `entry-${e.id}`;
 
@@ -63,12 +63,13 @@ export function Entries({ entries, reported, draw }: {
         {many ? <p className="m-0 hidden text-xs text-muted-foreground lg:block">Keys: J and K move to the next and the previous entry, O opens the document.</p> : null}
         {entries.map((e, i) => {
           // The card shows the server's own reasons beside the vendor; what it shows lower down is said here first.
-          const odd = unusual(e).filter((t) => !e.reasons.includes(t));
+          const odd = unusual(e).filter((t) => !e.reasons.includes(t) && t !== CATEGORY);
+          const say = [odd.length ? `${odd.join(", ")}.` : "", lastTimeSays(e)].filter(Boolean).join(" ");
           const label = `Entry ${i + 1} of ${entries.length}`;
           return (
             <div key={e.id} id={boxId(e)} role="group" tabIndex={many ? -1 : undefined} aria-label={`${label}: ${e.vendor ?? e.memo}, ${e.amount} ${e.currency}`} onKeyDown={many ? (ev) => key(ev, i) : undefined} className="scroll-mt-4 rounded-xl bg-card shadow-xs focus:outline-2 focus:outline-offset-2 focus:outline-ring">
               {many ? <p className="m-0 px-4 pt-3 text-xs text-muted-foreground">{label}</p> : null}
-              {odd.length ? <p className="mx-4 mt-3 mb-0 rounded-lg bg-warn-bg px-3 py-2 text-sm text-warn"><strong>Look closely:</strong> {odd.join(", ")}.</p> : null}
+              {say ? <p className="mx-4 mt-3 mb-0 rounded-lg bg-warn-bg px-3 py-2 text-sm text-warn"><strong>Look closely:</strong> {say}</p> : null}
               {(reported[e.id] ?? []).map((l) => <p key={l} className="mx-4 mt-3 mb-0 text-sm text-muted-foreground">{l}</p>)}
               <div className="[&>article]:border-0">{draw(e)}</div>
             </div>

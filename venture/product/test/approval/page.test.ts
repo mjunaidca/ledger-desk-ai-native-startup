@@ -314,6 +314,35 @@ describe("approving, rejecting and signing on the page", () => {
     expect(s.calls).toEqual([]);
   });
 
+  // Design round 2 (25 December 2026): the page now leads to "reject", so who may is tested for it by itself.
+  it("only the reviewer the link names, still a reviewer and still assigned, may reject", async () => {
+    const s = await setUp();
+    const token = await s.link();
+    const reject = (who: Person) => s.act(who, "/approve", { link: token, decision: "reject" });
+    for (const who of [s.cy, s.pat, s.bo]) expect((await reject(who)).status).toBe(403);
+    expect((await s.post("/approve/begin", null, { link: token, decision: "reject" })).status).toBe(401);
+    expect(s.calls).toEqual([]);
+    expect((await reject(s.ana)).status).toBe(200);
+    expect(s.calls).toEqual([{ what: "follow", args: [s.firmA, token, "reject"] }]);
+    await s.demote(s.ana, "preparer");
+    expect((await reject(s.ana)).status).toBe(403);
+    expect(s.calls).toHaveLength(1);
+  });
+
+  it("a second press to reject is refused before the passkey, and one touch rejects once", async () => {
+    let open = true;
+    const s = await setUp({ stillOpen: async () => open });
+    const body = { link: await s.link(), decision: "reject" };
+    const begun = (await (await s.post("/approve/begin", s.ana, body)).json()) as { options: { challenge: string } };
+    const touch = await s.keys.get(s.ana.userId)!.answer(begun.options.challenge);
+    expect((await s.post("/approve/finish", s.ana, { ...body, touch })).status).toBe(200);
+    // The very same touch again, before the month has closed the link.
+    expect((await s.post("/approve/finish", s.ana, { ...body, touch })).status).toBe(403);
+    open = false;
+    expect((await s.post("/approve/begin", s.ana, body)).status).toBe(409);
+    expect(s.calls).toHaveLength(1);
+  });
+
   it("the decision must fit the link: a batch is approved or rejected, workpapers are signed", async () => {
     const s = await setUp();
     expect((await s.post("/approve/begin", s.ana, { link: await s.link(), decision: "sign" })).status).toBe(400);

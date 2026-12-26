@@ -2,7 +2,7 @@
 // named, amounts are added exactly, and a failed press never says more than is known.
 import { describe, expect, it } from "vitest";
 import type { EntryItem } from "../../src/needs/view";
-import { changedSince, grouped, inOrder, inWords, oddOnes, totals, unusual, whyFailed } from "../../web/screens/approve/facts";
+import { changedSince, grouped, inOrder, inWords, lastTimeSays, oddOnes, rejecting, totals, unusual, whyFailed } from "../../web/screens/approve/facts";
 
 const entry = (id: string, over: Partial<EntryItem> = {}): EntryItem => ({
   id, date: "2026-11-21", memo: "Fuel", vendor: "Sample Fuel Stop", amount: "50.00", currency: "USD", lane: "batch", reasons: [], duplicateOf: null, rule: "C1",
@@ -30,6 +30,18 @@ describe("what the approval page says about its entries", () => {
     expect(totals([entry("a", { amount: "1284.60" }), entry("b", { amount: "0.10" }), entry("c", { amount: "7.00", currency: "EUR" })])).toBe("1,284.70 USD and 7.00 EUR");
     expect(totals([entry("a", { amount: "about 5" })])).toBe("");
     expect([grouped("999.00"), grouped("-1234567.05")]).toEqual(["999.00", "-1,234,567.05"]);
+  });
+  it("a vendor that was under another category last time is unusual, and where it was is said", () => {
+    const e = entry("p2", { lastTime: { date: "2026-11-05", memo: "Brakes", accounts: ["51000 Job materials", "66400"] } });
+    expect(oddOnes([entry("p1"), e])).toBe("Look closely at 1 of them: another category last time.");
+    expect(inOrder([entry("p1"), e])[0]).toBe(e);
+    expect(lastTimeSays(e)).toBe('Last time this vendor was under 51000 Job materials and 66400 (2026-11-05, "Brakes").');
+    expect(lastTimeSays(entry("p1"))).toBe("");
+  });
+  it("says what rejecting does: a batch goes whole and may end the month, a held-back entry goes alone", () => {
+    expect(rejecting(three).join(" ")).toMatch(/All 3 entries are rejected together, the right ones too.*the month ends here and cannot be started again/);
+    expect(rejecting([entry("p1", { lane: "exception" })])).toEqual(["Only this entry is rejected. It is not posted, and the month goes on without it."]);
+    expect(rejecting([])).toEqual([]);
   });
   it("says why an entry was held back in words, and keeps a code it does not know", () => {
     expect(inWords("Held back because: new_vendor, brand_new_code.")).toBe("Held back because: the vendor is not on this client's list of known vendors; brand_new_code.");

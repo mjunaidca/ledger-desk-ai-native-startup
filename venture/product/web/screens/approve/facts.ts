@@ -4,10 +4,14 @@
 import { fromCents, isDecimal, sumCents } from "../../../src/dsor/money";
 import type { EntryItem } from "../../../src/needs/view";
 
+/** The short name for a vendor whose category changed; the card says the whole sentence. */
+export const CATEGORY = "another category last time";
+
 /** What the entry itself shows to be unusual, in a few words. The server's own reasons are among them. */
 export function unusual(e: EntryItem): string[] {
   const out = [...e.reasons];
   if (e.duplicateOf && !out.includes("possible duplicate")) out.push("possible duplicate");
+  if (e.lastTime) out.push(CATEGORY);
   if (e.documents?.length === 0) out.push("no document");
   if (e.lines.some((l) => l.name === "name not found")) out.push("account name not found");
   return out;
@@ -25,6 +29,20 @@ export function oddOnes(entries: readonly EntryItem[]): string {
 export function changedSince(before: readonly EntryItem[], now: readonly EntryItem[]): boolean {
   const all = (list: readonly EntryItem[]) => list.map((e) => JSON.stringify(e)).sort().join("\n");
   return all(before) !== all(now);
+}
+
+/** Where this vendor was last time, for an entry whose category changed; empty when it did not. */
+export const lastTimeSays = (e: EntryItem): string => (e.lastTime ? `Last time this vendor was under ${e.lastTime.accounts.join(" and ")} (${e.lastTime.date}, "${e.lastTime.memo}").` : "");
+
+/** What rejecting does, said before the passkey. It is what the month does (src/month/monthly-close.ts), not a warning. */
+export function rejecting(entries: readonly EntryItem[]): string[] {
+  if (!entries.length) return [];
+  if (entries[0]!.lane === "exception") return ["Only this entry is rejected. It is not posted, and the month goes on without it."];
+  return [
+    entries.length === 1 ? "The entry is rejected and is not posted." : `All ${entries.length} entries are rejected together, the right ones too, and none is posted. One entry of a batch cannot be rejected alone.`,
+    "Unless an earlier batch of this month was approved, the month ends here and cannot be started again.",
+    "Ledger Desk does not ask why, so tell the person who prepares this client what was wrong.",
+  ];
 }
 
 /** An amount as people read it: 12840.5 is 12,840.5. The digits are never changed. */

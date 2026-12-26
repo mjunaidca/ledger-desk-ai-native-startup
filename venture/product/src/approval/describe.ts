@@ -110,7 +110,16 @@ function entryLine(p: Proposal): string {
   return `${p.id}, ${e.date}, ${who}${e.memo}: ${e.lines.map((l) => `${l.account} ${l.amount}`).join(", ")} (${e.currency}).`;
 }
 
-/** The entry's card with what the AI did not write: the document itself, who sent it and what each account is called. */
+/**
+ * The vendor's other category last time (25 December 2026). The door found it in this client's own books and entries when
+ * the entry was proposed (src/dsor/category.ts) and stored it with the entry, so nothing is looked up here.
+ */
+function lastTime(p: Proposal, m: MonthRead): Pick<EntryItem, "lastTime"> {
+  const c = p.categoryChange;
+  return c ? { lastTime: { date: c.date, memo: c.memo, accounts: c.from.map((a) => (m.accounts?.[a] ? `${a} ${m.accounts[a]}` : a)) } } : {};
+}
+
+/** The entry's card with what the AI did not write: the document itself, who sent it, what each account is called and the vendor's category last time. */
 function evidenced(p: Proposal, m: MonthRead): EntryItem {
   const e = entryItem(p);
   const ids = new Set(p.entry.evidenceIds ?? []);
@@ -118,6 +127,7 @@ function evidenced(p: Proposal, m: MonthRead): EntryItem {
     ...e,
     ...(m.accounts ? { lines: e.lines.map((l) => ({ ...l, name: m.accounts![l.account] ?? "name not found" })) } : {}),
     ...(m.documents ? { documents: m.documents.filter((d) => ids.has(d.documentId)).map(({ documentId: _d, ...d }) => d) } : {}),
+    ...lastTime(p, m),
   };
 }
 
@@ -215,3 +225,5 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
 // - The model's answer is shown as its own words, labelled unchecked, whole: never cut (the founder, 19 December 2026).
 //   The page folds it away instead, so a long answer does not push the button down. Its length is bounded by the
 //   model's own output limit, so no cap is set here.
+// - A category last time is as the door found it when the entry was proposed; it is not worked out again on the page. An
+//   account whose name is not in this month's trial balance is shown by its number alone.

@@ -5,12 +5,12 @@
 import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../../src/index.css";
-import { afterRefusal, bodyFrom, decisionWords, SAYS } from "../../../src/approval/press-flow";
+import { afterRefusal, approvalUrl, bodyFrom, decisionWords, SAYS } from "../../../src/approval/press-flow";
 import { unanswered } from "../../../src/approval/outcomes";
 import { isSaidLine, type Signing } from "../../../src/approval/signing";
 import type { EntryItem } from "../../../src/needs/view";
 import { EntryCard } from "../shared/EntryCard";
-import { changedSince, inOrder, inWords, oddOnes, totals, whyFailed } from "./facts";
+import { changedSince, inOrder, inWords, oddOnes, rejecting, totals, whyFailed } from "./facts";
 import { Entries } from "./Entries";
 import { SaidNote, SigningParts } from "./Signing";
 import { type ChallengeOptions, passkeyRequest, touchOf } from "./passkey";
@@ -23,6 +23,9 @@ const strong = "inline-flex min-h-11 items-center justify-center rounded-lg px-5
 const quiet = "inline-flex min-h-11 items-center justify-center rounded-lg border border-input bg-card px-4 text-sm font-medium hover:bg-accent";
 /** A rejection never looks like an approval. */
 const tone = body.decision === "reject" ? "bg-destructive text-primary-foreground hover:bg-destructive/90" : "bg-primary text-primary-foreground hover:bg-primary/90";
+
+/** The same link's other decision. It opens that page and decides nothing: the passkey there does, and the server checks it all again. */
+const other = body.decision === "approve" ? { to: "reject", say: "Something is wrong: reject" } : body.decision === "reject" ? { to: "approve", say: "Back to approving" } : null;
 
 class Refused extends Error { constructor(message: string, readonly status: number) { super(message); } }
 async function send(step: "begin" | "finish", extra: object) {
@@ -92,20 +95,21 @@ function ApprovePage() {
   }, []);
 
   const press = async () => {
-    if (!options.current || !ready) return;
+    // Taken before anything is waited for, so a second press in the same moment finds nothing to send.
+    const asked = options.current;
+    if (!asked || !ready) return;
+    options.current = null;
     setBusy(true);
     setProgress(SAYS.waiting);
     let sent = false;
     try {
-      const cred = (await navigator.credentials.get(passkeyRequest(options.current))) as PublicKeyCredential;
+      const cred = (await navigator.credentials.get(passkeyRequest(asked))) as PublicKeyCredential;
       setProgress(SAYS.sending);
       sent = true;
       await send("finish", { touch: touchOf(cred), ...(signing ? { outcomes: written, seen: Object.fromEntries(signing.openItems.map((i) => [i.key, i.mark])) } : {}) });
-      options.current = null;
       setProgress(SAYS.done);
       setEnd("done");
     } catch (e) {
-      options.current = null;
       const err = e as Partial<Refused>;
       if (afterRefusal(err.status) === "stop") { setProgress(err.message ?? "Refused."); setEnd("refused"); return; }
       const why = whyFailed(err, sent);
@@ -143,6 +147,12 @@ function ApprovePage() {
           {!signing && shown.length ? <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm">{shown.map((l) => <li key={l}>{inWords(l)}</li>)}</ul> : null}
           {entries.length > 1 && total ? <p className="m-0 text-sm text-muted-foreground tabular-nums">Total of the debits: {total}</p> : null}
         </header>
+        {body.decision === "reject" && entries.length ? (
+          <section aria-label="What rejecting does" className="rounded-xl border border-destructive bg-card px-4 py-3 text-sm">
+            <h2 className="m-0 text-sm font-semibold">What rejecting does</h2>
+            <ul className="mt-1 mb-0 flex list-disc flex-col gap-1 pl-5">{rejecting(entries).map((l) => <li key={l}>{l}</li>)}</ul>
+          </section>
+        ) : null}
         {busy && end === "open" && !entries.length && !signing && !lines.length ? <div aria-hidden="true" className="flex flex-col gap-3">{[0, 1].map((n) => <div key={n} className="h-36 rounded-xl border bg-muted" />)}</div> : null}
         {signing ? <SigningParts s={signing} written={written} onWrite={(key, text) => setWritten((w) => ({ ...w, [key]: text }))} /> : null}
         {entries.length ? (
@@ -166,6 +176,7 @@ function ApprovePage() {
             {signedOut ? <a className={quiet} href="/sign-in" target="_blank" rel="noopener noreferrer">Sign in, in a new tab</a> : null}
             {end === "not_loaded" ? <button type="button" className={quiet} onClick={() => { setTitle(SAYS.loading); setProgress(""); void ask(); }}>Try again</button> : null}
             {end === "done" || end === "refused" ? <a className={quiet} href="/">Go to the home page</a> : null}
+            {other && end === "open" && entries.length && !busy ? <a id="other" className={quiet} href={approvalUrl("", body.link ?? "", other.to)}>{other.say}</a> : null}
             <button id="go" type="button" className={`${strong} ${tone} ${end === "done" ? "!hidden" : ""}`} disabled={busy || !ready || end !== "open"} aria-describedby={ready ? undefined : "missing"} onClick={press}>{words?.button ?? "Confirm with your passkey"}</button>
           </div>
         </div>
@@ -179,3 +190,4 @@ createRoot(document.getElementById("root")!).render(<StrictMode><ApprovePage /><
 // Assumed by Claude:
 // - The page follows the device's light or dark setting (web/screens/approve/index.html), as the firm's other pages do.
 // - A batch takes one passkey press, with every entry and what is unusual shown above it (the founder's choice, 25 December 2026).
+// - A wrong entry is rejected through the link the reviewer already has: the server has always taken either decision for it.

@@ -318,3 +318,20 @@ describe("who reported each entry", () => {
     expect(d.lines).toContain("Entry p1. Reported by a person whose name was not looked up.");
   });
 });
+
+// Design round 2 (25 December 2026): the chat told the reviewer that a vendor's category changed; the page they decide on did not.
+describe("a vendor that was under another category last time", () => {
+  const change = { where: "books" as const, ref: "e-1", date: "2026-10-05", memo: "Brakes", from: ["51000", "66400"], to: ["51100"] };
+  const accounts = { "51000": "Job materials", "51100": "Vehicle fuel", "21100": "Company card" };
+  it("is marked on its card, for a batch and for one held back, with the account's name where it is known", () => {
+    const m = month({ proposals: [{ ...entry("p1", "PENDING_APPROVAL"), categoryChange: change }, entry("p2", "PENDING_APPROVAL"), { ...entry("p3", "PENDING_APPROVAL", "exception"), categoryChange: change }], accounts });
+    const told = { date: "2026-10-05", memo: "Brakes", accounts: ["51000 Job materials", "66400"] };
+    expect(describeLink(claims({ kind: "batch" }), m).entries.map((e) => e.lastTime)).toEqual([told, undefined]);
+    expect(describeLink(claims({ kind: "exception", proposalId: "p3" }), m).entries[0]?.lastTime).toEqual(told);
+  });
+  it("another client's entry never reaches the page, mark or no mark", () => {
+    const other = { ...entry("p9", "PENDING_APPROVAL"), clientId: "madeup-hvac-3", categoryChange: change };
+    expect(describeLink(claims({ kind: "batch" }), month({ proposals: [other], accounts })).entries).toEqual([]);
+    expect(describeLink(claims({ kind: "exception", proposalId: "p9" }), month({ proposals: [other], accounts })).entries).toEqual([]);
+  });
+});
