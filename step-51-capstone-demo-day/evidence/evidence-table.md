@@ -46,5 +46,5 @@ Pass is 14, with at least 7 of the first 10.
 
 ## Assumed by Claude
 
-- Merge states come from main at `fe0e04d3` on 26 December. 49 steps have a tag on that commit: 0 to 50, without 34 and 45. Steps 12, 34, 40, 45, 46, 47 and this one get theirs on the last merge.
+- Merge states come from main at `fe0e04d3` on 26 December. 49 steps have a tag on that commit: 0 to 50, without 34 and 45. Steps 9, 12, 34, 40, 45, 46, 47 and this one get theirs on the last merge.
 - The founder's words "All look good for 50 and 51" (26 December) cover each page of this step as it stood then, not the lines added since.

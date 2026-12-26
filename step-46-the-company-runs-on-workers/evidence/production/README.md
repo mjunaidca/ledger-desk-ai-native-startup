@@ -26,6 +26,8 @@ The pictures show Karachi time, five hours ahead.
 
 **The two workers are still switched on.** At 11:12 UTC the three settings were there on version `eed0394b`, and `TELEGRAM_SECRET` was not. The names of all 28 settings are the same as on the version before. A customer's owner still gets nothing from our workers' page (404). The log from 10:46 to 11:12 UTC has 375 events, no exception and no answer of 500 or above ([names and check](settings-after-the-next-release.txt); the log figures are from the Mac's report). No new support message was sent through this version.
 
+**After the last release of the day (16:47 UTC, version `13aab63e`, the repaired support form)** the same 7 secrets and 28 settings were there, and a customer's owner still got 404 from our workers' page at 16:50 UTC ([names and check](../../../step-51-capstone-demo-day/evidence/production-settings-13aab63e.txt)). The log was not read after it, and no test message was sent.
+
 ## Not seen, and left so
 
 **Nobody saw the URGENT message of production on the founder's phone.** Telegram accepted it once, at 06:28 UTC, 11:28 AM in Karachi, by our own record. The founder's pictures of 07:54 UTC show staging's messages only. The one at the end of the chat was taken while Telegram said "Connecting...", and it lacks the daily line of that morning, which the founder had confirmed, so it isn't the whole chat. The founder decided on 26 December 2026 to send no more pictures.

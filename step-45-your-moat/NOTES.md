@@ -15,7 +15,7 @@
 
 The step's code went to production at 05:20 UTC (10:20 AM in Pakistan), with commit `e6e1fa42`, version `def18ec2`. After that deploy the cross-tenant suite held on all 84 checks ([record](../step-46-the-company-runs-on-workers/evidence/release/README.md)).
 
-Since 10:46 UTC the same day production runs step 47's release, which holds this step's code: commit `510d970c`, version `eed0394b`. Its [build stamp](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) starts `e2b036c3`. The 84 checks passed on that version too ([record](../step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt)). The table below was written before that release, and the switches were not read again for this page.
+Since 10:46 UTC the same day production runs step 47's release, which holds this step's code: commit `510d970c`, version `eed0394b`. Its [build stamp](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) starts `e2b036c3`. The 84 checks passed on that version too ([record](../step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt)). A last release at 16:47 UTC, version `13aab63e`, repaired the public support form only; this step's code is the same in it ([record](../step-51-capstone-demo-day/evidence/last-release.md)). The table below was written before that release, and the switches were not read again for this page.
 
 | Part | On production |
 | --- | --- |
