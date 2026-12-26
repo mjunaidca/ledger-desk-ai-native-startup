@@ -1054,8 +1054,9 @@ Claude's view, from this step's files and messages.
 | Traction | Zeros in several files | One table that says zero plainly |
 | The slow status board | "About 6 seconds for 3 clients", cause unknown | 43 database transactions for each client, one after another, and a month read three times. Not fixed |
 | Demo Day | No plan | Ten minutes planned, with made-up firms only |
+| The Scale gate | Not asked | Parked until Part II is done, chosen on 26 December after Claude argued against it |
 
-**Not changed yet:** no customer, no revenue, no week away, no gate decision and no recording.
+**Not changed yet:** no customer, no revenue, no week away and no recording.
 
 **In one line (Claude):** the page that decides is ready, and it shows a working product that no firm has used.
 

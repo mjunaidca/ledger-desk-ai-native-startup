@@ -21,19 +21,19 @@ Claude gathered the evidence from steps 9 to 50 and drafted the pages below. **T
 - [What is missing](evidence/evidence-table.md), item by item
 - [Plan for the slow status board](status-board-speed-plan.md): a plan with a first count, not a change
 - For Demo Day: [plan](evidence/demo-plan.md), [ten hard questions](evidence/hard-questions.md), [Defence 7 cues](defence-7-cues.md)
-- [After your first pick](evidence/after-your-first-pick.md): don't open it before deciding
+- [The case kept back until the first pick](evidence/after-your-first-pick.md), now copied into the gate
 
-**What was checked:** local links, 51 claims against the files they come from, and a scan for private details ([check](evidence/check-capstone.mjs), [result](evidence/check-result.txt)). It compares figures and a few key words, and can't tell whether a sentence is fair. The pages were broken on purpose in 17 ways and the check noticed each ([record](evidence/guards-broken.txt)). One test script of the product changed after Codex's review: the production isolation suite no longer counts a server error as an answer.
+**What was checked:** local links, 54 claims against the files they come from, and a scan for private details ([check](evidence/check-capstone.mjs), [result](evidence/check-result.txt)). It compares figures and a few key words, and can't tell whether a sentence is fair. The pages were broken on purpose in 17 ways and the check noticed each ([record](evidence/guards-broken.txt)). One test script of the product changed after Codex's review: the production isolation suite no longer counts a server error as an answer.
 
 ## Main decision
 
-What does the Scale gate decide? The options are in [the gate](../venture/docs/scale-gate.md#the-decision), without a recommendation.
+What does the Scale gate decide? The options are in [the gate](../venture/docs/scale-gate.md#the-decision), without a recommendation before the pick. What parking means in practice is [a proposal by Claude](../venture/docs/operations/parked.md).
 
-**My first pick, and why:**
+**My first pick, and why:** "We will put full time to complete Part II and then go for finding customers, as the industry is moving fast with Dots and Duet AI. This looks sensible." *(26 December 2026, spelling fixed only)*
 
-**Claude's argument against it:** *(written after the pick)*
+**Claude's argument against it:** in [the gate](../venture/docs/scale-gate.md#the-decision), written after the pick
 
-**My final pick:**
+**My final pick:** "E) Park the company until Part II is done." "We will be better positioned to reach firms after the next bootcamp, as it's all connected." *(26 December 2026; the first sentence is worded by Claude and picked by the founder)*
 
 ## Three things that could go wrong
 

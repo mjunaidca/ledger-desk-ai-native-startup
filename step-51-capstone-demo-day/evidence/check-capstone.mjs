@@ -8,7 +8,7 @@ import { claimProblems, linkProblems, looseNumbers, privacyProblems } from "../.
 
 const step = "step-51-capstone-demo-day", docs = "venture/docs";
 const pages = [
-  ...["scale-gate", "evidence-trail", "traction", "three-questions", "universal-ai-application", "next-90-days"].map((n) => `${docs}/${n}.md`),
+  ...["scale-gate", "evidence-trail", "traction", "three-questions", "universal-ai-application", "next-90-days", "operations/parked"].map((n) => `${docs}/${n}.md`),
   ...["NOTES", "bootcamp-feedback", "status-board-speed-plan", "defence-7-cues"].map((n) => `${step}/${n}.md`),
   ...["after-your-first-pick", "demo-plan", "evidence-table", "hard-questions"].map((n) => `${step}/evidence/${n}.md`),
 ];
@@ -44,6 +44,8 @@ const claims = {
     { says: /It takes (half) the files to be small \(\$25\) and half bigger \(\$37\)/, from: fleet, has: /if (half) are small and half are bigger/ },
     { says: /made-up jobs: (\d+) of the (\d+) decided that week/, from: "venture/evidence/step-25/weekly-report-dev-2026-12-19-2.txt", has: /^Model calls made: 59[\s\S]*?^Accepted without correction: (\d+) of (\d+) / },
     { says: /"(going back if nothing works till 30th Jan)" \(the founder's words, 24 December; "works" means (one real firm starts a month)/, from: launch, has: /"(going back if nothing works till 30th Jan)" [\s\S]*?What counts as "works": (one real firm starts a month)/ },
+    { says: /beat our worker (\d+) to (\d+) on one set/, from: "step-45-your-moat/evidence/hard-cases/README.md", has: /^\*\*Our worker loses to plain Claude: (\d+) right of \d+, against (\d+)\.\*\*/, read: swap },
+    { says: /and got (\d+) to our (\d+) on the next/, from: `${docs}/moat.md`, has: /our worker got (\d+) right with our rules and \d+ without them, and plain Claude got (\d+)/, read: swap },
     { says: /became a case after about (\d+) minutes/, from: "step-46-the-company-runs-on-workers/evidence/production/README.md", has: /About (\d+) minutes after it was sent/ },
     { says: /^\| \[Launch\]\(launch-gate\.md\), (\d+) December \| (Go on to Scale, with growth not met) \|/, from: launch, has: /^\*\*(Go on to Scale, with growth not met)\.\*\*[\s\S]*?options worded by Claude, (\d+) December/, read: swap },
   ],
@@ -73,6 +75,9 @@ const claims = {
     { says: /release of (\d+) December, (\d+) checks were made and (\d+) went wrong/, from: isolation, has: /production, \S+ 2026-12-(\d+)T[\s\S]*?^(\d+) checks, (\d+) not as they should be/ },
     { says: /A run on (\d+) December marked (\d+) of (\d+) as failed/, from: "step-34-every-client-every-release/NOTES.md", has: /(\d+) checks, \d+ held, (\d+) marked failed \(\[output\]\(evidence\/production\/cross-tenant-2026-12-(\d+)\.txt/, read: ([checks, failed, day]) => [day, failed, checks] },
     { says: /each caught (\d of \d) planted mistakes/, from: pilots, has: /^\| Rehearsal firm 1, the founder as reviewer[^|]*\|[^|]*\| (\d of \d) \|/ },
+  ],
+  [`${docs}/operations/parked.md`]: [
+    { says: /counts (\$[\d.]+) a month for all bills while no firm has started/, from: `${docs}/finance/model-output.md`, has: /^\| Bills, apart from the Claude plan \| (\$[\d.]+) \|/ },
   ],
   [ninety]: [
     { says: /^\| (\d+) December \| Look again at the speed.*?more than (eight) clients/, from: `${docs}/decision-log.md`, has: /before a firm with more than (eight) clients starts \| Record it.*?on (\d+) December/, read: swap },

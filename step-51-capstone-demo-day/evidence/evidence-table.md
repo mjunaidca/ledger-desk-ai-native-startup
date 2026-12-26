@@ -6,8 +6,8 @@
 
 | The step asks for | State | Evidence | What is missing, and who does it |
 | --- | --- | --- | --- |
-| `scale-gate.md`, three parts, with a second AI's review | Drafted | [scale-gate](../../venture/docs/scale-gate.md) | The decision (founder). Codex has reviewed it, before the fixes |
-| `evidence-trail.md`, step 9 to now | Drafted | [evidence-trail](../../venture/docs/evidence-trail.md) | Two cells in the last row (founder) |
+| `scale-gate.md`, three parts, with a second AI's review | Drafted | [scale-gate](../../venture/docs/scale-gate.md) | Decided: park until Part II is done. The restart date (founder). Codex reviewed the page before the fixes |
+| `evidence-trail.md`, step 9 to now | Drafted | [evidence-trail](../../venture/docs/evidence-trail.md) | One cell in the last row (founder) |
 | `three-questions.md` | Drafted | [three-questions](../../venture/docs/three-questions.md) | The founder reads and corrects it |
 | `universal-ai-application.md`, five tests | Drafted | [five tests](../../venture/docs/universal-ai-application.md) | The founder reads and corrects it. One made-up month recorded from start to signature in Claude, and one in ChatGPT |
 | `next-90-days.md` | Frame only | [next 90 days](../../venture/docs/next-90-days.md) | Three picks with a number and a date (founder) |
@@ -17,7 +17,7 @@
 | Defence 7, up to ten minutes | Not done yet | [cues](../defence-7-cues.md), [plan](demo-plan.md) | Founder |
 | Cross-tenant suite on the tagged commit | Not done yet. The run of 26 December covers the release up to step 46: 84 checks, none wrong | [last run](../../step-46-the-company-runs-on-workers/evidence/release/production-cross-tenant.txt) | Claude, on production, once every step is released |
 | "Done when", grades, practice, reflection | Not done yet | | Founder; Claude grades |
-| Main decision in the log | Not decided yet | | Founder |
+| Main decision in the log | Done, 26 December | [Decision log](../../venture/docs/decision-log.md) | |
 
 ## The capstone's 20 points
 

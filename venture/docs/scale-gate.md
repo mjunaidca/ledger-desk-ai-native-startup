@@ -1,6 +1,6 @@
 # Scale gate
 
-*Step 51, 24 December 2026, brought up to date on 26 December. Evidence gathered by Claude. **The decision at the end is the founder's, and is empty until they make it.***
+*Step 51, 24 December 2026, brought up to date on 26 December. Evidence gathered by Claude. **The decision at the end is the founder's: park the company until Part II is done.***
 
 > **Ledger Desk has 0 customers and has earned $0.** No real firm has started a month ([PMF verdict](pmf-verdict.md), [traction](traction.md)). Every result below comes from made-up firms, unless it says otherwise.
 
@@ -68,11 +68,27 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 | D. Pivot | Change the buyer or the problem | Which evidence points there |
 | E. Park | Keep it running for almost nothing and stop | What would reopen it |
 
-**My first pick, and why:**
+**My first pick, and why:** "We will put full time to complete Part II and then go for finding customers, as the industry is moving fast with Dots and Duet AI. This looks sensible."
 
-**Claude's argument against it:** *(written after the pick)*
+*(26 December 2026, spelling fixed only. The founder gave a direction and no letter. It fitted A or E.)*
 
-**My final decision, and why:**
+**Claude's argument against it,** written on 26 December 2026, after the pick:
+
+1. **It gives up the founder's own date without saying so.** The line about 30 January needs one real firm that starts a month. Looking for customers after Part II means that almost nobody is asked before that day. Then the date tests nothing: a miss would show that nobody was asked, not that nobody wanted it.
+2. **More building was already turned down, yesterday.** For the weakest moat the founder agreed to "one firm's real month", with "more building" as the option not taken ([decision log](decision-log.md), 25 December). Part II is more building.
+3. **A fast industry makes building worth less, not more.** Plain Claude already beat our worker 20 to 5 on one set of made-up cases ([what happened](../../step-45-your-moat/evidence/hard-cases/README.md)), and got 30 to our 29 on the next ([moat](moat.md)). What the big labs can't ship is a firm that trusts us with its books, and its corrections.
+4. **Part II can't close any open part of this gate.** Real hard cases, a real cost for each month and a firm that stays all need a firm.
+5. **The newest talks changed the question.** Three of three firms said the slow part is waiting for the client. Asking what that waiting costs takes hours, and the answer could change what is worth building in Part II.
+
+**For the founder's side:** a worker that acts by itself could chase the client's papers, which is the slow part those firms named. No customer is let down by the wait, and the bills are small.
+
+**The question to answer:** what would you see by a named day that makes you stop building and go and ask?
+
+**After the argument, the founder kept the direction:** "We will be better positioned to reach firms after the next bootcamp, as it's all connected." *(26 December 2026, spelling fixed only.)*
+
+**My final decision, and why:** "E) Park the company until Part II is done." "We will be better positioned to reach firms after the next bootcamp, as it's all connected."
+
+*(26 December 2026. The first sentence is option E, worded by Claude and picked by the founder after the argument. The day the search for customers starts again isn't named yet. How the company is kept while it is parked is [Claude's proposal](operations/parked.md).)*
 
 **What would change my mind, with a date:**
 
@@ -80,7 +96,13 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 
 ## The strongest case that the company can't run without me yet
 
-The step asks for this case. Because it argues about the decision, it waits in [a separate file](../../step-51-capstone-demo-day/evidence/after-your-first-pick.md) until the founder has picked. Copy it here afterwards.
+*Written by Claude, and kept in [a separate file](../../step-51-capstone-demo-day/evidence/after-your-first-pick.md) until the founder had given a first direction. That file also says what speaks the other way.*
+
+1. **There is no company to run yet.** Without a customer, five quiet days would show that nothing happened, not that the work went on.
+2. **Every important path ends with one person.** Releases, severe faults, sales, the accountant's questions and the passkeys all need the founder. The [incident drill](../product/docs/incident-drill.md) had an AI as the helper, and nobody else has access.
+3. **The operating rules are days old.** The brief has arrived on its own schedule once, about made-up firms, and the two weeks of work behind the audit were rebuilt from records.
+4. **The accountant is a second single point.** One person approves the rules and there is nobody to stand in.
+5. **The way back is close.** By 30 January one real firm must have started a month. Calling the company ready before then would contradict the founder's own line.
 
 ## Second AI review
 
