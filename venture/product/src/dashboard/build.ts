@@ -2,6 +2,7 @@
 // client at a time as the signed-in person, so the role, the assignment, the pay rule and the client's own AI identity
 // are the ones those tools already check. Nothing here reads a store or the books, and nothing is added across clients.
 import { fromCents, toCents } from "../dsor/money";
+import { StoreUnavailable } from "../dsor/store";
 import type { ToolResult } from "../tools/index";
 import { MAX_RANKED, COSTS, type Cost, type Figure, monthsIn, type PartAsked } from "./layout";
 import { type AmountRow, type BoardRow, cut, type DashboardPart, type DashboardView, itemsOf, leftOf, monthWords, periodWords, rowOf } from "./view";
@@ -30,6 +31,11 @@ async function each<T, R>(all: readonly T[], f: (x: T) => Promise<R>): Promise<R
   return out;
 }
 
+/** One client whose records were not reached is said on its own row; the other clients still show. Any other failure stays a failure. */
+const NOT_REACHED = "Our records could not be reached for this client just now. Ask again in a moment.";
+const NO_MONTH: ToolResult = { text: NOT_REACHED, facts: [{ kind: "stopped", say: NOT_REACHED }] };
+const reached = <T, E>(p: Promise<T>, otherwise: E): Promise<T | E> => p.catch((e: unknown) => { if (e instanceof StoreUnavailable) return otherwise; throw e; });
+
 const NAMES: Record<Figure, string> = { spend: "Spending", profit: "Profit (income less costs)", cash: "Cash in the books", customers_owe: "What customers owe", suppliers_owed: "What is owed to suppliers" };
 const named = (show: Figure, cost: Cost) => (show === "spend" && cost !== "all" ? `Spending on ${cost.replace(/_/g, " ")}` : NAMES[show]);
 const when = (show: Figure, p: { from: string; to: string }) => (show === "spend" || show === "profit" ? periodWords(p) : `end of ${monthWords(p.to)}`);
@@ -45,7 +51,7 @@ export async function buildDashboard(asked: Array<PartAsked & { on: string[]; mo
   const kept = new Map<string, Promise<unknown>>();
   // Two parts about the same month read it once, so they also agree with each other.
   const once = <T>(key: string, f: () => Promise<T>) => { if (!kept.has(key)) kept.set(key, f()); return kept.get(key) as Promise<T>; };
-  const month = (c: string, m: string) => once(`month:${c}:${m}`, () => reads.month(c, m));
+  const month = (c: string, m: string) => once(`month:${c}:${m}`, () => reached(reads.month(c, m), NO_MONTH));
   const parts: DashboardPart[] = [];
   for (const p of asked) {
     const cutNote = p.more ? [`Showing ${p.on.length} of your ${p.on.length + p.more} clients, in order of ID. Name the others to see them.`] : [];
@@ -53,7 +59,9 @@ export async function buildDashboard(asked: Array<PartAsked & { on: string[]; mo
       const rows = await each(p.on, async (clientId): Promise<BoardRow> => {
         const r = await month(clientId, p.month);
         if (!r.month) return { clientId, stage: null, next: null, counts: null, left: null, job: null, problem: `Could not be read: ${cut(r.text)}` };
-        const j = await once(`job:${clientId}:${p.month}`, () => reads.job(clientId, p.month));
+        const j = await once(`job:${clientId}:${p.month}`, () => reached(reads.job(clientId, p.month), "not_reached" as const));
+        // Without its job a month would look not started, so the row says it was not read.
+        if (j === "not_reached") return { clientId, stage: null, next: null, counts: null, left: null, job: null, problem: `Could not be read: ${NOT_REACHED}` };
         return rowOf(r.month, j ? { taskId: j.taskId, status: j.status, message: j.statusMessage } : null);
       });
       parts.push({ part: p.part, heading: `Closes for ${monthWords(p.month)}`, month: p.month, rows: rows.sort(behind), notes: [...(rows.length > 1 ? ["Furthest behind first: not started, then the most left to do."] : []), ...anyMonth(rows.map((r) => r.counts)), ...cutNote] });

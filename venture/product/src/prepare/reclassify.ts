@@ -10,6 +10,7 @@ import { fromCents, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
 import type { AccountBalance, Caller, DocumentInput, Door, EntryInput, LedgerLine, Proposal } from "../dsor/types";
 import type { Suggester } from "../learning/suggest";
+import { type MonthRead, monthOnce } from "../needs/month-read";
 import { type OpenQuestion, openQuestionsOf } from "../month/end-state";
 
 export interface MisfiledLine {
@@ -66,8 +67,14 @@ export function alsoNamed(line: LedgerLine, lines: LedgerLine[]): string {
 /** Step 43: a line's words for a lesson: the supplier the books name, and the memo. */
 export const wordsOfLine = (l: Pick<LedgerLine, "vendor" | "memo">) => [l.vendor, l.memo].filter(Boolean).join(" ").trim();
 
-/** The month's lines that sit in one of this client's holding accounts, and a question for a person about each. */
-export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store" | "suggest">, caller: Caller, req: { clientId: string; month: string }): Promise<{ lines: MisfiledLine[]; questions: string[] }> {
+/** A move that may be posted at any moment, so the ledger lines may already hold it when the month read says it is not. */
+const ON_ITS_WAY: ReadonlySet<string> = new Set(["APPROVED", "EXECUTING", "OUTCOME_UNKNOWN"]);
+
+/**
+ * The month's lines that sit in one of this client's holding accounts, and a question for a person about each.
+ * `monthRead` is this answer's own read of the month, when it has one. Whoever signs or posts passes none, so it is read again.
+ */
+export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store" | "suggest">, caller: Caller, req: { clientId: string; month: string }, monthRead?: MonthRead): Promise<{ lines: MisfiledLine[]; questions: string[] }> {
   const holding = (await deps.store.client(caller.firmId, req.clientId))?.holdingAccounts ?? [];
   if (holding.length === 0) return { lines: [], questions: [] };
   // The door checks the caller's assignment to this client before anything is read.
@@ -75,13 +82,14 @@ export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store" |
   if (!read.ok) return { lines: [], questions: read.code === "RESOURCE_NOT_FOUND" || read.code === "AUTHORIZATION_DENIED" ? [] : [`The month's ledger lines could not be read, so holding accounts were not checked: ${read.message}`] };
   // Found on staging, 18 December 2026: a line already moved (its move waiting or posted) is not asked about again,
   // and neither is the posted move's own line in the holding account (same memo, the opposite amount, from a real move).
-  const month = await deps.door.month(caller, req);
+  const month = await monthOnce(deps.door, caller, req, monthRead);
   const moves = month.ok ? month.value.proposals.filter((p) => p.entry.ruleId === RECLASSIFICATION_RULE && LIVE.has(p.state)) : [];
   // The line a move is for, from the proposal's own subject (a line ID may hold colons: Codex finding 2).
   const subjectOf = `reclassify:${req.month}:`;
   const movedIds = new Set(moves.flatMap((p) => (p.entry.subject?.startsWith(subjectOf) ? [p.entry.subject.slice(subjectOf.length)] : [])));
   // A posted move's own lines, by the ledger entry it was posted as, never by memo or amount (Codex finding 3).
-  const posted = await Promise.all(moves.filter((p) => p.state === "COMMITTED").map(async (p) => (await deps.store.proposal(caller.firmId, p.id))?.entryId));
+  // One on its way is looked up again: a month read before the lines may not know yet that it was posted.
+  const posted = await Promise.all(moves.filter((p) => p.state === "COMMITTED" || ON_ITS_WAY.has(p.state)).map(async (p) => (await deps.store.proposal(caller.firmId, p.id))?.entryId));
   const postedEntries = new Set(posted.filter((e): e is string => Boolean(e)));
   const ownLine = (l: LedgerLine) => Boolean(l.entryId && postedEntries.has(l.entryId));
   const all = read.value.data as LedgerLine[];
@@ -112,9 +120,9 @@ export interface HoldingCheck {
  * signing page and the month screen (Codex's second review, 18 December 2026). A holding account is held when a line
  * of this month in it is unplaced, when its balance is not zero, or when it could not be checked.
  */
-export async function holdingCheck(deps: Pick<ReclassifyDeps, "door" | "store" | "suggest">, caller: Caller, req: { clientId: string; month: string }): Promise<HoldingCheck> {
+export async function holdingCheck(deps: Pick<ReclassifyDeps, "door" | "store" | "suggest">, caller: Caller, req: { clientId: string; month: string }, monthRead?: MonthRead): Promise<HoldingCheck> {
   const holding = (await deps.store.client(caller.firmId, req.clientId))?.holdingAccounts ?? [];
-  const found = await findMisfiled(deps, caller, req);
+  const found = await findMisfiled(deps, caller, req, monthRead);
   if (holding.length === 0) return { questions: [], notEmpty: [], held: new Set(), found };
   const questions = openQuestionsOf(found);
   const asked = new Set(questions.map((q) => q.account));

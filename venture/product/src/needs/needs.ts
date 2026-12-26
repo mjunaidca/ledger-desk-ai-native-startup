@@ -7,6 +7,7 @@ import type { Caller, Door, DoorErr, Proposal } from "../dsor/types";
 import type { Suggester } from "../learning/suggest";
 import { holdingCheck } from "../prepare/reclassify";
 import { otherMonth, type Workpaper } from "../prove/types";
+import { type MonthRead, monthOnce } from "./month-read";
 import { entryItem, type MonthView } from "./view";
 
 const many = (n: number, one: string, more: string) => `${n} ${n === 1 ? one : more}`;
@@ -18,16 +19,17 @@ function openQuestions(questions: SavedQuestion[], used: Set<string>): SavedQues
   return [...newest.values()].filter((q) => !used.has(q.sha256) && !q.answer?.nothingToBook);
 }
 
-export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?: Suggester }, caller: Caller, on: { clientId: string; month: string }, countsOnly = false): Promise<{ ok: true; say: string; view: Omit<MonthView, "view" | "clientId" | "month" | "stage" | "land" | "roles" | "totalsOnly" | "asOf" | "links"> } | DoorErr> {
+export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?: Suggester }, caller: Caller, on: { clientId: string; month: string }, countsOnly = false, read?: MonthRead): Promise<{ ok: true; say: string; view: Omit<MonthView, "view" | "clientId" | "month" | "stage" | "land" | "roles" | "totalsOnly" | "asOf" | "links"> } | DoorErr> {
   // The door first: nothing is looked up for a client the caller may not see.
-  const month = await deps.door.month(caller, on);
+  const month = await monthOnce(deps.door, caller, on, read);
   if (!month.ok) return month;
   const { proposals } = month.value;
   const papers: Workpaper[] = [...new Map(month.value.workpapers.map((w) => [w.recon, w])).values()];
   const [questions, documents, holding] = await Promise.all([
     deps.store.questionsFor(caller.firmId, on.clientId, on.month),
     deps.store.documentsFor(caller.firmId, on.clientId),
-    holdingCheck(deps, caller, on),
+    // The same read goes on, so one answer reads the month once (status board, 25 December 2026).
+    holdingCheck(deps, caller, on, { by: caller, on, result: month }),
   ]);
   const used = new Set(documents.filter((d) => d.usedBy).map((d) => d.sha256));
   const open = openQuestions(questions, used);

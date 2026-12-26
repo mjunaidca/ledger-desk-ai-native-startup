@@ -66,6 +66,7 @@ import { companyApi } from "./api/company";
 import { controlsApi } from "./api/controls";
 import { accessReviews, activityLog, type Noted, notedFile } from "./controls/records";
 import { publicApi } from "./api/public";
+import { extraLines, type LineParts } from "./mcp/lines";
 import type { Connection } from "./mcp/server";
 import { apiKeys } from "./platform/api-keys";
 import { KEY_USER, keyPerson } from "./platform/key-caller";
@@ -183,6 +184,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
       // Step 30: every file a request keeps is written through this, so none can land behind a firm's deletion.
       const evidence = env.EVIDENCE && filesOfStayingFirms(records, env.EVIDENCE);
       let later: Promise<unknown> | undefined;
+      let lines: ReturnType<typeof extraLines> | undefined;
       try {
         const auth: LedgerAuth = await keptAuth.get(authSettings, buildAuth);
         const store = recordsStore(records);
@@ -333,17 +335,22 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         });
 
         // The door for a call that reaches the books from outside our own chat: a channel's document or an AI app's tool.
-        const door = createDoor({
-          store,
-          adapterFor: withQuickbooks(env, records, chooseAdapter({ "native-postgres": () => nativeLedgerAdapter(records.ledger) })),
+        const doorOver: LineParts["door"] = (kept, sql) => createDoor({
+          store: kept,
+          adapterFor: withQuickbooks(env, sql, chooseAdapter({ "native-postgres": () => nativeLedgerAdapter(sql.ledger) })),
           rules: admittedRules(),
           linkSecret,
           now: () => new Date(),
         });
+        const door = doorOver(store, records);
+        // The status board reads up to three clients side by side, each over its own connection (src/mcp/lines.ts).
+        lines = extraLines(recordsUrl, { store: recordsStore, door: doorOver, suggest: (sql) => suggesterIn(env, sql, (firmId) => coordinator(firmId)) });
+        const { open } = lines;
 
         // One way into the shared tools for everyone outside our own chat: a person's AI app (step 21), and a firm's own
         // software (step 29). The records answer for a key as they do for a person (src/platform/key-caller.ts).
         const connectionFor = (person: Caller, stands?: () => Promise<boolean>): Connection => ({
+        beside: open,
         // Step 24, item 5: the firm's own name, read from sign-in's records for the person's own firm.
         firmName: async () => (await (await auth.$context).adapter.findOne<{ name: string }>({ model: "organization", where: [{ field: "id", value: person.firmId }] }))?.name ?? null,
         person, ...(stands ? { stands } : {}), store, door, linkSecret, origin,
@@ -516,7 +523,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
       } finally {
         const close = async () => {
           await later?.catch(() => undefined);
-          await Promise.allSettled([records.close(), authDb.end()]);
+          await Promise.allSettled([records.close(), lines?.close(), authDb.end()]);
         };
         ctx.waitUntil(close());
       }
