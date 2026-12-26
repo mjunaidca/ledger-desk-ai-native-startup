@@ -465,7 +465,7 @@ describe("approving, rejecting and signing on the page", () => {
     it("a touch to carry a month on is bound to the firm: the same client ID and month in another firm needs its own", async () => {
       const s = await setUp();
       let firmId = s.firmA;
-      const page = approvalPage({ ...s.deps, caller: async () => ({ ok: true, caller: { userId: s.ana.userId, firmId, roles: ["reviewer"], kind: "human" } }) as never, assigned: async () => true });
+      const page = approvalPage({ ...s.deps, caller: async () => ({ ok: true, caller: { userId: s.ana.userId, firmId, roles: ["reviewer"], kind: "human" } }) as never, memberFor: async () => ({ roles: ["reviewer"], kind: "human" }) });
       const send = (step: string, body: object) => page.handle(new Request(`${BASE}/resume/${step}`, { method: "POST", headers: { "content-type": "application/json", origin: BASE }, body: JSON.stringify({ clientId: "client-1", month: "2026-11", ...body }) })) as Promise<Response>;
       const { options } = (await (await send("begin", {})).json()) as { options: { challenge: string } };
       const touch = await s.keys.get(s.ana.userId)!.answer(options.challenge);

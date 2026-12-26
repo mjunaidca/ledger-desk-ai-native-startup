@@ -58,6 +58,8 @@ it("SAID: the reviewer who presses approve reads the reason, not a code", async 
   const page = approvalPage({
     origin: "https://ledger.test", caller: async () => ({ ok: true, caller: REVIEWER }), assigned: w.store.assigned, memberFor: w.store.memberFor, linkSecret: LINK_SECRET, now: () => NOW.getTime(), confirmed: async () => ["key"],
     stepUp: { finish: async () => ({ ok: true }) }, follow: async () => did,
+    // The new approval page reads what the link is about before it follows it.
+    describe: async () => ({ title: "One entry", lines: [] }),
   } as unknown as ApprovalPageDeps);
   const r = await page.handle(new Request("https://ledger.test/approve/finish", { method: "POST", headers: { origin: "https://ledger.test", "content-type": "application/json" }, body: JSON.stringify({ link: token, decision: "approve", touch: {} }) }));
   expect([r!.status, ((await r!.json()) as { error: string }).error]).toEqual([409, "This document needs other entries that belong with this one, and not all of them are here, so nothing was approved. Have the rest drafted first, or reject this one."]);
