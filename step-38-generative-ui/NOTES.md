@@ -8,7 +8,7 @@
 
 ## Where it stands (Claude's log, 24 December 2026)
 
-On staging since 24 December; production does not have it. Six paid or deploy steps were made that day, each with my yes: two staging deploys, two runs of the twenty questions and two recordings, about $1.37 in all.
+On staging since 24 December; production did not have it then. *(Added by Claude, 26 December 2026: it is on production since 25 December 2026 at the latest, version `a7ba3d74`, [deploy](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt).)* Six paid or deploy steps were made that day, each with my yes: two staging deploys, two runs of the twenty questions and two recordings, about $1.37 in all.
 
 | Part of the step | Now |
 | --- | --- |

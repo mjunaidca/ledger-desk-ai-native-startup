@@ -20,7 +20,7 @@ My answer, 23 December 2026: all three can go wrong.
 
 ## What there is now
 
-Written by Claude from this step's files and runs, 23 December 2026. On staging since 23 December 2026; not in production.
+Written by Claude from this step's files and runs, 23 December 2026. On staging since 23 December 2026; not in production that day. *(Added by Claude, 26 December 2026: it is on production since 25 December 2026 at the latest, version `a7ba3d74`, [deploy](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt).)*
 
 | Part of the step | What there is now | Shown by |
 | --- | --- | --- |
