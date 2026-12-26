@@ -6,6 +6,8 @@ Done when: Step 42 is done when I can ignore the company from Friday to Monday a
 
 # Step 42 notes: The Founder Operating System
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 ## Where this step stands
 
 *Written by Claude, 24 December 2026.*

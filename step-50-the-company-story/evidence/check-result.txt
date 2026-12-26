@@ -1,5 +1,5 @@
 $ node step-50-the-company-story/evidence/check-story.mjs
-Run on 26 December 2026 on branch rest47 (0d4dd55) with step 49's answers of that day.
+Run on 26 December 2026 on branch rest47 (0d4dd55) with step 49's answers of that day, after the repairs that followed Codex's second look.
 
-5 story files. 40 claims compared with the file each one links to.
+5 story files. 42 claims compared with the file each one links to.
 No problems found.

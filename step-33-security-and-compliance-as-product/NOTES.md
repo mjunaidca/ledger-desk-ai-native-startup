@@ -1,5 +1,7 @@
 # Step 33 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when** (my choice, 23 December 2026): Step 33 is done when:
 
 1. A firm's owner can see who did what, and confirm who has access.

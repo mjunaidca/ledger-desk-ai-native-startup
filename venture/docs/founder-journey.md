@@ -969,7 +969,7 @@ Assumed by Claude: the "Before" column is the state after step 43.
 
 ## Step 47: Enterprise ready (24 December 2026)
 
-Claude's view, from this step's files. Built and tested on Claude's cloud machine; on staging since 26 December, not on production.
+Claude's view, from this step's files. Built and tested on Claude's cloud machine; on staging and production since 26 December, with the sandbox switched off on production.
 
 | | Before | After |
 | --- | --- | --- |

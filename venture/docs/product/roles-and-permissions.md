@@ -21,7 +21,7 @@
 
 ## Single sign-on
 
-*Built and tested, **not released**, and never tried with a real identity provider.*
+*Live since 26 December 2026, and never tried with a real identity provider.*
 
 Your people sign in with your firm's own identity provider, by OpenID Connect or SAML.
 

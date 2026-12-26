@@ -1,5 +1,7 @@
 # Step 31 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when** (22 December 2026, before any score was looked at; picked by me from options worded by Claude; the opening words are mine, spelling fixed):
 
 > We add the privacy filter and it works: a planted made-up name or number never shows up in our logs and the gateway's log, those logs, and any test file we commit, and any message sent to an AI model where I chose to hide it. On our made-up bookkeeping texts, the filter finds at least 90 of every 100 names and numbers. When the filter is down it depends on the path, but the text never goes out unfiltered. It is shown by tests on this Mac and on GitHub.

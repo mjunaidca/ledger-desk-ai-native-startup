@@ -21,7 +21,7 @@ noticed: the day for asking 10 people moves on one page only (venture/docs/scale
 noticed: an email address (venture/docs/evidence-trail.md: an email address)
 noticed: no list of assumptions (venture/docs/evidence-trail.md: no list of assumptions)
 19 of 19 noticed.
-right: with --filled, 4 open lines, 4 of them listed, exit 1.
+right: with --filled, 2 open lines, 2 of them listed, exit 1.
 
 The production isolation suite, broken the same way on 25 December and not run again on the 26th. Command, in venture/product: node scripts/break-guards-35.mjs "production suite"
 

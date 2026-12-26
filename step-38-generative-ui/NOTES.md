@@ -1,5 +1,7 @@
 # Step 38 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when** (three lines drafted by Claude as options; I accepted all three on 24 December 2026): step 38 is done when
 
 - a person asks one of these in Claude and in ChatGPT and gets the right screen, and the same answer in text;

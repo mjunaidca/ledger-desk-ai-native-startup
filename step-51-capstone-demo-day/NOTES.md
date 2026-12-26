@@ -91,8 +91,8 @@ Not done yet on this step's commit. The last run on production was on 26 Decembe
 
 ## Practice questions
 
-Score:
-Domains missed:
+Score: 8 of 10, 26 December 2026. Answered by me and sent as letters; Claude scored them from the answer key and the domain lines.
+Domains missed: question 8, Domain 8, Scaling a Company That Runs Without Its Founder (8.1); question 9, Domain 4, Building Universal AI Applications (4.1).
 
 *For the record: while Claude searched this step's README for the exit test, some practice answers were printed in the output. Claude has not used or repeated them.*
 

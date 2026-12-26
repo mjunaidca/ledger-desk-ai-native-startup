@@ -86,7 +86,7 @@ Claude's own grade, on the drafts only, before my part and before Codex's review
 | Honest reasoning | 1 | 1 | Every number has a label, and the missing ones are named |
 | Safety, isolation, privacy and spend | 2 | 2 | No personal or client data, no key, nothing spent. The product itself did not change |
 | NOTES in my own words | 1 | 0.25 | "Done when", both reasons and the three reflection lines are picked from options Claude worded, not written by me |
-| **Total** | **10** | **7.5** | **Just over the pass mark of 7. It leans on Claude's picks, and my own lines are still empty** |
+| **Total** | **10** | **7.5** | **Just over the pass mark of 7. It leans on lines I picked from options Claude worded** |
 
 ## Not done yet
 

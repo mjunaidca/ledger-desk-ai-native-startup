@@ -1,5 +1,7 @@
 # Step 39 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when** (typed by me on 24 December 2026, built from the step's own sentences): Done when we serve our versioned skills from your MCP server with the Skills over MCP extension and Keep a shared skill and per-company skills apart. Along this we Cache per-company answers privately, so no shared cache serves the wrong company and Let each customer's administrator decide which employees connect.
 
 ## My guess before the options

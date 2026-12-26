@@ -1,5 +1,7 @@
 # Step 43 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when:** On this Mac, two made-up firms each run one dream and one gate, and neither firm's lesson reaches the other. *(Option a of three worded by Claude; I picked it on 24 December 2026.)*
 
 My first draft, spelling fixed only: "When we have first part of self improvement platform live."
@@ -144,7 +146,7 @@ One more florist proposal was refused by our code before the gate. The dream lef
 | Main decision is mine, made before my AI argued | **Not in that order.** I accepted Claude's suggestion |
 | Practice score | Yes, 7 of 10 |
 | Reflection in my own words | Picked by me from Claude's options |
-| Tag | Not done yet |
+| Tag | `step-43-done`, then `step-43-done-v2` |
 
 Also not built: a recurring way of working drafted as a document for the expert to approve (`venture/ksor/`).
 

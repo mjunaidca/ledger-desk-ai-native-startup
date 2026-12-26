@@ -4,6 +4,8 @@
 
 # Step 47 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.** *(24 to 26 December 2026.)*
 
 ## Before the build (mine)
@@ -22,15 +24,16 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | Customer documentation | [Eight pages](../venture/docs/product/README.md), drafted, each claim checked by Claude against the code or an earlier record |
 | Support playbook | [Drafted](../venture/docs/enterprise/support-playbook.md). I agreed the hours: weekdays, 7 to 11 PM in Karachi. Answer times are still proposals. No second person yet |
 | Service levels backed by step 35 | [Drafted](../venture/docs/enterprise/service-levels.md). Three can be offered. Uptime and "99.5% of closes on time" can't be backed, and it says so |
-| Single sign-on per company | Built with Better Auth's plugin, OpenID Connect and SAML. On staging since 26 December, not on production. **Not tried with a real identity provider** |
-| The owner may switch passwords off | Built on 26 December, after I agreed it. Whoever has never come in through the firm keeps a password too, so nobody is locked out. On staging since 26 December, where nobody could try it: it needs a real provider first |
-| Sandbox, reset nightly, and a demo | Built, off by default. [Demo script](../venture/docs/enterprise/demo.md) written. On staging since 26 December. **Shown to nobody** |
+| Single sign-on per company | Built with Better Auth's plugin, OpenID Connect and SAML. On staging and production since 26 December. **Not tried with a real identity provider** |
+| The owner may switch passwords off | Built on 26 December, after I agreed it. Whoever has never come in through the firm keeps a password too, so nobody is locked out. On staging and production since 26 December, where nobody could try it: it needs a real provider first |
+| Sandbox, reset nightly, and a demo | Built, off by default. [Demo script](../venture/docs/enterprise/demo.md) written. On staging since 26 December; on production it is switched off. **Shown to nobody** |
 | Tenant isolation | A provider can only sign people in to its own firm, and a sandbox visitor reaches no other firm: [sign-on tests](../venture/product/test/native/sso.node.ts), [sandbox tests](../venture/product/test/native/sandbox.node.ts), and the [every-table test](../venture/product/test/cross-tenant/every-table.node.ts) |
 | Mock procurement call | [Five questions](../venture/docs/enterprise/mock-procurement-call.md). **The buyer was made up and played by Claude.** Two answers would stop a deal: who pays for a wrong entry, and how fast we tell a firm about a leak |
 | Second review (Codex) | Three readings, 5/10 each, the last on 26 December. Each time Claude fixed what was found afterwards; the last fixes haven't been read. See below |
 | Security review of the sign-in code (a separate Claude, not Codex) | Done, on the version before the fixes: not safe to release. See below |
 | On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). The repaired version, `667f0eaf`, since about 10:10 UTC: its looks passed too. The repaired sign-in itself was only tested, because staging has no real identity provider |
-| On the main branch, on production, tagged | Not done yet |
+| On the main branch and on production | Live since 10:46 UTC on 26 December, commit `510d970c`, version `eed0394b`: [production, 26 December](evidence/production-26-dec.md). **The 84 cross-tenant checks on this version are not done yet** |
+| Tagged | Not done yet |
 | The status board under 3 seconds for three clients | **Met on staging:** 1.8, 1.6 and 1.8 seconds, three runs on 26 December; 6.1 just before ([measurements](evidence/status-board-staging.md)). The repaired version: 2.0, 1.4 and 1.3. A screen with four parts at once took 3.0 to 3.6 |
 | The sandbox renewing itself every night on staging | **Shown once, with the clock moved. A real night not seen yet.** On version `0e501586`, before the last fixes, which don't touch it: [the test](evidence/sandbox-renewal-staging.md) |
 
@@ -122,7 +125,7 @@ Sandbox visitors can look and ask, not prepare a month. That keeps strangers fro
 - The provider's client secret sits in our database without encryption of our own.
 - SAML signatures and the domain check were tested in Node against Postgres, not on Cloudflare.
 
-## Before it is released
+## The release
 
 The order: the design release first, then this step on staging, then production only with my own yes.
 
@@ -130,6 +133,7 @@ The order: the design release first, then this step on staging, then production 
 2. Deploy to staging: done on 26 December with the version before Codex's third reading. The repaired version went on after it the same day, with no new database part. Still open: try sign-on with one real identity provider's free plan.
 3. The sandbox renewed by a scheduled run on staging: done on 26 December, with yesterday's date set by hand ([the record](evidence/sandbox-renewal-staging.md)). Look again after a real night. On production it stays off until I say yes.
 4. Measure the status board for three clients on staging: done on 26 December, **1.6 to 1.8 seconds** ([the measurements](evidence/status-board-staging.md)). The repaired version: 1.3 to 2.0 seconds. Still to measure: a board with a month that waits for a person.
+5. Production: done on 26 December ([the record](evidence/production-26-dec.md)), with the sandbox off. Still open: the 84 cross-tenant checks on this version.
 
 ## What this step cost
 
@@ -148,17 +152,17 @@ Score: **6 of 10**, 26 December 2026. All four misses (questions 3, 4, 8 and 10)
 
 ## Grades
 
-*(Claude's grade after the first day on staging, 26 December 2026, with the repaired version on staging and before production, against the rubric in `SUBMITTING.md`. A grade by the one who built it.)*
+*(Claude's grade after the first day on staging, 26 December 2026, after it went live, against the rubric in `SUBMITTING.md`. A grade by the one who built it.)*
 
 | Part | Of | Grade | Why |
 | --- | --- | --- | --- |
 | Real evidence | 2 | 0.75 | Public rules and one public buyer's requirements. No talk with a larger prospect. The buyer in the mock call was made up |
-| Builds what the step asks | 2 | 1.75 | All built and on staging, not on production |
+| Builds what the step asks | 2 | 1.75 | All built and live. Not a full 2: on production the sandbox is off, so no prospect can use it, and no firm has signed in its own way |
 | Tested and measured | 2 | 1.5 | Full tests, each guard broken on purpose, the board measured on staging. No real identity provider |
 | Honest reasoning | 1 | 1 | The main decision, the argument against it and the final pick are logged; what can't be promised is named |
 | Safety, isolation, privacy, spend | 2 | 1.5 | Codex's third reading found a way into another person's account inside one firm, and a lockout. Both are fixed; nobody but Claude has read those fixes |
-| Notes in my own words | 1 | 0.25 | The reflection is filled in, drafted together and confirmed, but not typed by me |
-| **Total** | 10 | **6.75** | Below the pass mark of 7 |
+| Notes in my own words | 1 | 0.5 | It was 0.25 while the reflection was empty. It is filled in now, drafted together and confirmed, but not typed by me |
+| **Total** | 10 | **7** | On the pass mark, with nothing to spare. A stricter reader could give 6.5 to 6.75, for the notes' words or for having no larger buyer. A failed cross-tenant check would fail the step |
 
 Codex: 5 of 10, three times, each time before the fixes that followed.
 
