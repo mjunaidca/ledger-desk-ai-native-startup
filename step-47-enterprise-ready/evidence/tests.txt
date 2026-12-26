@@ -45,6 +45,9 @@ Codex read that repair and found that a place that can't be read counted as anot
 After it: product's own tests, 3,334 run: all passed. Typecheck and architecture check: clean. The database tests don't use this file and were not run again.
 This version is not on staging or production yet.
 
+The service levels' report, the same day: its test failed on the old query (5 months late instead of 3), and passes on the new one, 2 of 2.
+Three guards of the query broken, all noticed. No code that runs was changed, so the full suites were not run again.
+
 Not run: a real identity provider, the paid model tests.
 
 Assumed by Claude: None

@@ -1,0 +1,119 @@
+All 106 guards of step 47 broken on purpose, one at a time, each in a throwaway copy, on a local database only.
+26 December 2026, 14:59 to 15:21 UTC, on Claude's cloud machine: node scripts/break-guards-47.mjs (venture/product).
+"ok" is followed by the one test that is named in the script for that guard, and by how many others failed with it.
+If only another test failed, it would say MISSED. The build stamp at the end is the released code's.
+
+ok     (nothing broken) test/dashboard/one-read.test.ts: all tests pass
+ok     (nothing broken) test/support-contact.test.ts: all tests pass
+ok     (nothing broken) test/dashboard/desk-once.test.ts: all tests pass
+ok     (nothing broken) test/native/sandbox.node.ts: all tests pass
+ok     (nothing broken) test/native/sso.node.ts: all tests pass
+ok     contact: a message that is here already: the same message sent again > after an answer that was lost, is kept once, and the sender hears that we have it (and 8 more)
+ok     contact: a place lost to another is read: the same message sent again > when both senders saw the same free place, one message is kept if they are the same, and both if they are not
+ok     contact: a place is written only when free: the same message sent again > when both senders saw the same free place, one message is kept if they are the same, and both if they are not
+ok     contact: yesterday is looked through too: the same message sent again > just after midnight, is kept once (and 6 more)
+ok     contact: a closed day takes no more: the same message sent again > one just before midnight and one just after, at the same moment, is kept once, whichever is faster (and 4 more)
+ok     contact: a message for a closed day goes on: the same message sent again > a message that comes for a day that was closed meanwhile is not lost: it goes to the next day (and 3 more)
+ok     contact: another person's same words are another message: the same message sent again > the same words from another person, or for another firm, still arrive
+ok     contact: another firm's same words are another message: the same message sent again > the same words from another person, or for another firm, still arrive
+ok     contact: a place that can't be read is never a new message: the same message sent again > when the first one can't be read just then, is not kept again: the sender hears that we are not sure, and the next try meets it (and 1 more)
+ok     contact: a mark that can't be read is no message for our worker: the same message sent again > our worker doesn't take a mark it couldn't read for a message: that look doesn't count, and the next one alerts nobody
+ok     contact: what was read and is no JSON stops nobody: the same message sent again > a place that was read and holds no JSON is another message, and stops nobody
+ok     contact: the closing mark alerts nobody: the same message sent again > alerts the founder once, also when our worker stopped between the message and the alert, and nobody hears of a closed day (and 1 more)
+ok     contact: the founder's script stops at the closing mark: the same message sent again > the founder's script stops at the mark that closes a day, and shows no empty message
+ok     sso: another firm's domain: a firm's provider lets people into that firm and no other > it cannot name a person of another firm: not by email, not by a look-alike domain (and 1 more)
+ok     sso: a person of two firms: a firm's provider lets people into that firm and no other > a person of two firms is refused, so one firm's IT team cannot reach the other through them (and 1 more)
+ok     sso: a stranger's account: a firm's provider lets people into that firm and no other > a member who joined with a password is signed in to the same account; a stranger's account with that email is not handed over
+ok     sso: an address given to a new person: the tie to one firm outlasts the link to its provider > an address given to a new person: once the old member is removed and the email invited again, they get their own account (and 1 more)
+ok     sso: a removed member: a firm's provider lets people into that firm and no other > removed from the firm, their provider no longer opens it; a new invitation does (and 1 more)
+ok     sso: a former member's account is closed, not given back: the tie to one firm outlasts the link to its provider > a new provider does not hand a leaver's account to the next holder of the address (Codex, 26 December 2026) (and 2 more)
+ok     sso: the tie outlasts the link, in the database: the tie to one firm outlasts the link to its provider > with the link gone, or the whole provider, Mo still can't join a second firm, so the first firm's operator is never in it
+ok     sso: the tie holds on the account side too: the tie to one firm outlasts the link to its provider > with the link gone, or the whole provider, Mo still can't join a second firm, so the first firm's operator is never in it
+ok     sso: nobody writes the tie but the database: the tie to one firm outlasts the link to its provider > with the link gone, or the whole provider, Mo still can't join a second firm, so the first firm's operator is never in it
+ok     sso: the link can't be unlinked: the tie to one firm outlasts the link to its provider > the link cannot be unlinked, whoever asks
+ok     sso: a removed provider ends its sessions: the tie to one firm outlasts the link to its provider > removing the provider signs out everyone it signed in, and ends their AI apps, at that moment (and 1 more)
+ok     sso: a removed provider's AI apps are cut off: the tie to one firm outlasts the link to its provider > removing the provider signs out everyone it signed in, and ends their AI apps, at that moment
+ok     sso: a SAML answer in another browser: the same with SAML > an answer brought by another browser signs nobody in, so a stranger's page can't put you in their account
+ok     sso: the way back is a page of ours: whose domain it is > the way back is a page of ours, also when the sign-in works (and 1 more)
+ok     sso: no hidden tab in the way back: setting up a firm's sign-in > what we do not offer is shut: changing a provider in place, single logout, sending people elsewhere (and 1 more)
+ok     sso: the secret isn't sent back: setting up a firm's sign-in > the owner sets it up with a passkey touch, for the firm they are working in, and it waits for the domain's proof
+ok     sso: a touch is for one firm: a passkey touch for the firm's sign-in > is for the firm the page shows and for the one change it named
+ok     sso: a touch is for the firm it named: a passkey touch for the firm's sign-in > is for the firm the page shows and for the one change it named
+ok     sso: a touch is for one change: a passkey touch for the firm's sign-in > is for the firm the page shows and for the one change it named (and 1 more)
+ok     sso: a leaving firm sets up no provider: whose domain it is > a firm that leaves takes the people it removed earlier, and cannot set a provider up again
+ok     sso: a leaving firm's former members go too: whose domain it is > a firm that leaves takes the people it removed earlier, and cannot set a provider up again
+ok     sso: a domain already proved is said so: whose domain it is > without the DNS record it stays closed, and a stranger's unproven claim to a domain does not get in its owner's way
+ok     sso: no invitation: a firm's provider lets people into that firm and no other > someone it knows but the firm did not invite is not let in, and no account is made
+ok     sso: only the owner: setting up a firm's sign-in > an admin cannot, though the plugin alone would let one (and 1 more)
+ok     sso: the request names no firm: setting up a firm's sign-in > the request cannot name a firm, a provider or a role: anything we did not ask for is refused
+ok     sso: a passkey touch to set up: setting up a firm's sign-in > a session alone cannot: not to set it up, prove it or remove it (and 1 more)
+ok     sso: a SAML answer nobody asked for: the same with SAML > refuses an answer nobody asked for, one changed after signing, one out of date, one for another audience, and one unsigned
+ok     sso: an unproven domain: whose domain it is > without the DNS record it stays closed, and a stranger's unproven claim to a domain does not get in its owner's way (and 1 more)
+ok     sso: joining another firm, in code: a firm's provider lets people into that firm and no other > a person signed in this way can join or open no other firm, and the database says so too (and 1 more)
+ok     sso: joining another firm, account side: a firm's provider lets people into that firm and no other > a person signed in this way can join or open no other firm, and the database says so too (and 9 more)
+ok     sso: joining another firm, member side: a firm's provider lets people into that firm and no other > a person signed in this way can join or open no other firm, and the database says so too (and 3 more)
+ok     sso: two changes at the same moment: a firm's provider lets people into that firm and no other > joining another firm and being tied to a provider at the same moment: one of them loses (READ COMMITTED) (and 1 more)
+ok     sso: two changes at the same moment, each with a fixed view: a firm's provider lets people into that firm and no other > joining another firm and being tied to a provider at the same moment: one of them loses (REPEATABLE READ)
+ok     sso: the provider is the firm's, not its setter's: whose domain it is > the person who set a firm's provider up is not its owner: deleted with another firm, they take nothing of this firm's (and 1 more)
+ok     sso: an invitation is the firm's, not its sender's: whose domain it is > the person who set a firm's provider up is not its owner: deleted with another firm, they take nothing of this firm's
+ok     sso: a leaving firm doesn't stop another's deletion: whose domain it is > and a firm that is itself leaving does not stop them being deleted with the other
+ok     sso: one domain, one firm: whose domain it is > without the DNS record it stays closed, and a stranger's unproven claim to a domain does not get in its owner's way
+ok     sso: a leaving firm's secret: whose domain it is > the table is sign-in's alone, and a firm that leaves takes its provider and the secret with it (and 1 more)
+ok     passwords: off is asked at each sign-in: passwords switched off by the firm's owner > a member with the firm's email needs the firm's sign-in or a passkey; a wrong password learns nothing, and nobody is signed in (and 2 more)
+ok     sso: an address alone links no account that is already here: a firm's provider lets people into that firm and no other > a member who joined with a password is signed in to the same account; a stranger's account with that email is not handed over (and 3 more)
+ok     sso: being signed in as somebody else is no proof: a firm's provider lets people into that firm and no other > being signed in to the account counts only for that account, while that session is open, and only as we wrote it
+ok     sso: a session that ran out is no proof: a firm's provider lets people into that firm and no other > being signed in to the account counts only for that account, while that session is open, and only as we wrote it
+ok     sso: only a cookie we signed says who was signed in: a firm's provider lets people into that firm and no other > being signed in to the account counts only for that account, while that session is open, and only as we wrote it
+ok     sso: a SAML answer brings the proof along: the same with SAML > a member who joined with a password: only the browser signed in to that account links it
+ok     passwords: only whoever has come in through the firm: the tie to one firm outlasts the link to its provider > with the link gone, or the whole provider, Mo still can't join a second firm, so the first firm's operator is never in it (and 5 more)
+ok     passwords: the owner sees who keeps one: passwords switched off by the firm's owner > nobody is locked out: a person of two firms and a client with the firm's own kind of address keep the password, and the owner sees their names before switching (and 3 more)
+ok     passwords: everybody in a large firm is on that list: passwords switched off by the firm's owner > the owner sees every one of them in a firm of more than a hundred people, and nobody who came in through the firm
+ok     passwords: the owner's way back: passwords switched off by the firm's owner > the owner keeps the password as the way back, and so do people the firm's sign-in can't know: a client, and someone invited who hasn't joined yet
+ok     passwords: not before the domain is proved: passwords switched off by the firm's owner > only once somebody has signed in through the firm, so a sign-in that never worked locks nobody out (and 1 more)
+ok     passwords: not before one person came in through the firm: passwords switched off by the firm's owner > only once somebody has signed in through the firm, so a sign-in that never worked locks nobody out
+ok     passwords: only the owner may switch them: switching the firm's passwords off or on > is the owner's, with a touch for that change and that firm, and the request names nothing (and 6 more)
+ok     passwords: a touch to switch them off: switching the firm's passwords off or on > is the owner's, with a touch for that change and that firm, and the request names nothing
+ok     passwords: a touch to switch them on: switching the firm's passwords off or on > is the owner's, with a touch for that change and that firm, and the request names nothing
+ok     passwords: back when the provider goes: passwords switched off by the firm's owner > switched on again, or the firm's sign-in removed, the password works at once
+ok     board: balances that were not read are said: holding accounts that could not be read > the lines were read and the balances were not: an amount left from an earlier month may be there, so it counts as open and is said (Codex, 26 December 2026)
+ok     board: a lost database is not hidden: holding accounts that could not be read > both failed for two reasons: the lost database is not hidden behind the books' own refusal
+ok     board: a month that waits is told from pages asked after it: the fast board shows the same as today's > a page used while the board is being made is not asked for again: the job looks once more while a month waits for a person (Codex, 26 December 2026) (and 3 more)
+ok     board: asked now is not a kept answer: the fast board shows the same as today's > a page used while the board is being made is not asked for again: the job looks once more while a month waits for a person (Codex, 26 December 2026) (and 3 more)
+ok     board: a tool that writes keeps no answers: the coordinator is asked once for each month > kept answers are for tools that only read: the very same tool, marked as one that writes, asks anew each time
+ok     sandbox: turned off ends the visits: the switch > turned off again, the next run ends every visit
+ok     sandbox: off by default: the switch > is off until the founder turns it on: the nightly run makes nothing and nobody can walk in
+ok     sandbox: yesterday's visitors go: the nightly reset > the next night there is a new firm, yesterday's visitors are gone, and their sessions open nothing (and 1 more)
+ok     sandbox: two runs at once: the nightly reset > makes one firm with the two made-up clients; a second run the same night, or two at once, changes nothing (and 1 more)
+ok     sandbox: scheduled jobs leave it: the nightly reset > the scheduled jobs leave sandboxes alone, and still see every other firm
+ok     sandbox: made by the reset only: a visitor > and no account of anyone else's can be put in a sandbox, no role raised, and no sandbox made by hand (and 1 more)
+ok     sandbox: the wall around its members: a visitor > cannot reach another firm: not by switching to it, and the database refuses a place in it (and 5 more)
+ok     sandbox: a visitor stays a viewer: a visitor > and no account of anyone else's can be put in a sandbox, no role raised, and no sandbox made by hand
+ok     sandbox: no password for a visitor: a visitor > and no account of anyone else's can be put in a sandbox, no role raised, and no sandbox made by hand
+ok     sandbox: no passkey for a visitor: a visitor > and no account of anyone else's can be put in a sandbox, no role raised, and no sandbox made by hand
+ok     sandbox: no invitations: a visitor > and no account of anyone else's can be put in a sandbox, no role raised, and no sandbox made by hand
+ok     sandbox: no typed words: a visitor > and no account of anyone else's can be put in a sandbox, no role raised, and no sandbox made by hand
+ok     sandbox: a visitor changes nothing in sign-in: a visitor > cannot open or join a firm, add a sign-in, change their name or invite anyone: sign-in refuses
+ok     sandbox: the day's limit: a visitor > two people at the same moment get two visits, and the day's limit holds
+ok     sandbox: one address's burst: a visitor > one address cannot take the day's places in a burst
+ok     sandbox: off lets nobody in: the switch > turned off, it lets nobody in and ends every visit at that moment, before any run
+ok     sandbox: nobody in before the balances are checked: the nightly reset > takes no visitor until both clients' balances are checked, so nobody finds books with nothing said about them (and 1 more)
+ok     sandbox: on again starts empty: the switch > turned off and on again before any run, no old visit comes back, and new people can walk in
+ok     sandbox: a failed check doesn't open it: the nightly reset > a check that failed keeps it shut and can be tried again at once (and 1 more)
+ok     sandbox: one run checks at a time: the nightly reset > two runs at the same moment check each balance once
+ok     sandbox: a failed check can be tried at once: the nightly reset > a check that failed keeps it shut and can be tried again at once (and 2 more)
+ok     sandbox: only the newest one lets people in: what could stop the night's run, or half finish it > a visit ends after its next day, also when no run comes; and only the newest sandbox takes visitors
+ok     sandbox: a look keeps no release: a visitor > looks at everything through an AI app and changes nothing: only the door's record of the look is added
+ok     sandbox: nobody else holds its slug: what could stop the night's run, or half finish it > nobody can hold the name or the email the reset needs
+ok     sandbox: off ends the visits at once: the switch > turned off, it lets nobody in and ends every visit at that moment, before any run
+ok     sandbox: a visit ends when its sandbox shuts: the nightly reset > a night that was missed shuts the door instead of showing an old sandbox
+ok     sandbox: nobody else holds its host's email: what could stop the night's run, or half finish it > nobody can hold the name or the email the reset needs
+ok     sandbox: a visitor's tools: a visitor > has only the tools that look: none that costs a model call or keeps their words, however it is called
+ok     sandbox: a visitor leaves no address: a visitor > is shown only those tools by the connector
+ok     sandbox: the balances are checked: the nightly reset > checks both clients' balances against their made-up statements, so a visitor finds what agrees and what does not (and 19 more)
+ok     sandbox: a visitor's list of tools: a visitor > is shown only those tools by the connector
+ok     sandbox: a half-checked night is finished: what could stop the night's run, or half finish it > a run that stopped after some of the balances is finished by the next
+ok     sandbox: no paid chat for a visitor: a visitor > cannot use our own chat, which runs the model on our key
+ok     sandbox: checked once a night: what could stop the night's run, or half finish it > a run that stopped after some of the balances is finished by the next
+111 of 111 as they should be (5 of them with nothing broken). Build stamp of the code: e23dd5740ceceef50e81bd2816578ff8
+
+Assumed by Claude: the named tests were picked by Claude from the ones that failed in the earlier runs, by what their names say.

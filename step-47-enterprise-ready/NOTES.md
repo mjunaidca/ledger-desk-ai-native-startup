@@ -36,7 +36,7 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | The status board under 3 seconds for three clients | **Met on staging:** 1.8, 1.6 and 1.8 seconds, three runs on 26 December; 6.1 just before ([measurements](evidence/status-board-staging.md)). The repaired version: 2.0, 1.4 and 1.3. A screen with four parts at once took 3.0 to 3.6 |
 | The sandbox renewing itself every night on staging | **Shown once, with the clock moved. A real night not seen yet.** On version `0e501586`, before the last fixes, which don't touch it: [the test](evidence/sandbox-renewal-staging.md) |
 
-**Tests, on Claude's cloud machine with a local database only:** [results](evidence/tests.txt). **Guards broken on purpose:** [each one](evidence/guards-broken.txt).
+**Tests, on Claude's cloud machine with a local database only:** [results](evidence/tests.txt). **Guards broken on purpose:** [the last full run](evidence/guards-full-run.txt), [the earlier ones](evidence/guards-broken.txt).
 
 **The pages, with made-up answers in place of the server:** [sign-in](evidence/sign-in-sandbox.png), [proving the domain](evidence/firm-sign-in-prove.png), [SAML set-up](evidence/firm-sign-in-saml.png), [the passwords switch](evidence/passwords-switch.png).
 
@@ -99,6 +99,7 @@ Not fixed, and why:
 | --- | --- |
 | **A message from the support page could be kept twice and alert me twice:** when the store's answer was lost the page said "send it again", and a second sending or a double press took a new place | **Fixed.** The same reply address, firm and words count once on their day and the next, also at the same moment and on both sides of midnight. Eight tests failed before the fix. Codex then read the fix and found one hole in it: a place that couldn't be read counted as another message. Closed too, with five more tests that failed first. Thirteen guards were broken on purpose. **What stays:** the same words sent again on the same or the next day, because the trouble is back, count as the first message; the Thank-you page asks for new words in that case |
 | The trial's guide and the customer pages were loose about the sandbox link, "under three minutes" and the deletion dates | **Fixed** in those pages |
+| The script that breaks the guards took any failing test as proof | **Fixed.** Each of the 106 guards names the test that must notice it, and each test file also runs once with nothing broken. [The full run](evidence/guards-full-run.txt): all 106 noticed. It carries the build stamp of the released code |
 
 Left open from the third and fourth readings, and why:
 
@@ -108,13 +109,12 @@ Left open from the third and fourth readings, and why:
 | If a connection drops while the board reads a client, that client is read again, and a lesson may be looked up twice | It costs a fraction of a cent and changes nothing |
 | A sandbox visitor's look still adds to the count of tool uses | It is our own meter, with no words of theirs. The sandbox is off on production |
 | A sandbox check that takes longer than ten minutes could overlap with the next | Not seen: in our tests a check takes seconds. The repair is a database change; to be done before the sandbox is switched on in production |
-| The service levels' report has no column for credits, and counts a month that a firm stopped as late | The page is a draft and promised to nobody. To be done before the first contract |
+| The service levels' report shows no calls and no credits. The weekly brief still counts a month that a firm stopped itself as a broken promise | The product records neither calls nor credits, so I add them by hand; the report says so. In the report itself a month the firm stopped in its first 4 hours is counted apart since 26 December. The brief's count is a database change, for the next product release |
 | The deletion page can still be read as a deadline | It says that deletion is started by hand. A lawyer should read it with the contract |
 | If the old holder of an address only ever used a password here, the new holder can't get an account at that address without writing to us | Nobody gets in who shouldn't; it costs one message |
 | An amount left in a holding account from an earlier month is held back from signing, but isn't counted as an open question on the board | Found by Claude on the way, not by Codex. It was so before this step |
 | From the fourth reading: a claim on a sandbox check that has run out, and how long old sandboxes stay | With the overlap named above, before the sandbox is switched on in production |
 | From the fourth reading: a way back after a firm's own provider was broken into, and that provider's secret kept unencrypted in the database | Before the first firm uses its own sign-in |
-| From the fourth reading: the script that breaks the guards accepts any failing test in the guard's file, not one named test | The record names the tests that noticed. To be done with the next change to that script |
 
 ## Deviations
 

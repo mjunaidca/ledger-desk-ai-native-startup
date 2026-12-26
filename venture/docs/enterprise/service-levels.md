@@ -36,7 +36,7 @@ The 600 is the "rule of three": 3 divided by 0.005.
 
 ## How a firm sees whether we kept them
 
-Each month the founder runs [`service-levels.sql`](../../product/docs/service-levels.sql) and sends the firm its own months: how many started, how many reached a person in 4 hours, the slowest, and any credit. The query gives one line for each firm and calendar month, by the day each month's work started. Send a firm **only its own lines**. Our own sample clients stand apart, at the end.
+Each month the founder runs [`service-levels.sql`](../../product/docs/service-levels.sql) and sends the firm its own months: how many started, how many reached a person in 4 hours, how many the firm stopped itself (these are not late), and the slowest. **The report doesn't show our calls or any credit,** because the product records neither: the founder adds them by hand, from their own notes and from Stripe. The query gives one line for each firm and calendar month, by the day each month's work started. Send a firm **only its own lines**. Our own sample clients stand apart, at the end.
 
 ## Never write
 
