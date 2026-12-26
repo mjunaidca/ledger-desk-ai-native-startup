@@ -14,7 +14,7 @@ const HOOK = "src/platform/webhook.ts", CO = "src/month/coordinator.ts", COMPANY
 const SIGN = T("test/cross-tenant/ready-to-sign.test.ts"), OWNER = T("test/api/company.test.ts");
 const KIT = "test/edge-cases/kit.ts", EDGE = T("test/edge-cases");
 const DOOR = "src/dsor/door.ts", CORR = "src/dsor/correction.ts", CHAT = "src/worker/close-worker.ts", FOR = T("test/quickbooks/approved-for.test.ts");
-const SWITCH = T("test/long-work/webhook-switch.test.ts"), IN = "src/mcp/deliver-in.ts";
+const SWITCH = T("test/long-work/webhook-switch.test.ts"), IN = "src/mcp/deliver-in.ts", SAVED = T("--config", "vitest.native.config.ts", "test/native/webhook-switch.node.ts");
 const GUARDS = [
   ["an approved entry goes only to the books it was approved for", DOOR, "const port = deps.adapterFor(b, p.books);", "const port = deps.adapterFor(b, client.adapter);", T("test/dsor/approval-books.test.ts")],
   ["the month's worker can still draft on the stand-in books", "src/worker/dev-world.ts", "whichBooks: undefined, ", "", T("test/month/chat-expense.test.ts", "-t", "same message again")],
@@ -145,6 +145,8 @@ const GUARDS = [
   ["webhooks are off unless the setting is exactly on", "src/mcp/webhooks.ts", 'env.WEBHOOKS === "on"', "Boolean(env.WEBHOOKS)", SWITCH],
   ["nothing is posted to an AI app while webhooks are off", IN, '"RECORDS_DB" | "WEBHOOKS">, firmId: string): Promise<void> {\n  if (!webhooksOn(env) || !env.RECORDS_DB) return;\n  const sql', '"RECORDS_DB" | "WEBHOOKS">, firmId: string): Promise<void> {\n  if (!env.RECORDS_DB) return;\n  const sql', SWITCH],
   ["nothing is posted to a firm's own address while webhooks are off", IN, "if (!webhooksOn(env) || !env.RECORDS_DB) return;\n  const hooks", "if (!env.RECORDS_DB) return;\n  const hooks", SWITCH],
+  ["a saved AI app's address gets nothing from a delivery already queued (database)", IN, '"RECORDS_DB" | "WEBHOOKS">, firmId: string): Promise<void> {\n  if (!webhooksOn(env) || !env.RECORDS_DB) return;\n  const sql', '"RECORDS_DB" | "WEBHOOKS">, firmId: string): Promise<void> {\n  if (!env.RECORDS_DB) return;\n  const sql', SAVED],
+  ["a firm's own saved address gets nothing from a delivery already queued (database)", IN, "if (!webhooksOn(env) || !env.RECORDS_DB) return;\n  const hooks", "if (!env.RECORDS_DB) return;\n  const hooks", SAVED],
   ["an AI app is told that webhooks are off", "src/mcp/server.ts", "if (c.webhooks !== true) throw", "if (false) throw", SWITCH],
   ["an AI app is not offered a webhook while they are off", "src/mcp/events.ts", 'delivery: webhooks ? ["poll", "webhook"] : ["poll"],', 'delivery: ["poll", "webhook"],', SWITCH],
   ["the owner is told that webhooks are off", COMPANY, "if (d.webhooks !== true) return refuse(409, WEBHOOKS_OFF);", "", OWNER],

@@ -148,7 +148,7 @@ Two settings in `cloudflare.config.ts`. For both, only the exact word `on` turns
 1. A named firm or app wants to use one.
 2. Its receiver has been seen to drop a repeat: the same message sent twice to it acts once.
 3. The founder has accepted in writing that a lost answer means the same notice is sent again with the same ID, and that one can still leave in the moment after its address is removed.
-4. Addresses kept on production from before are listed and wanted. **When it goes on, a firm's own kept address gets every notice it missed while it was off.** Remove an old one first if that isn't wanted.
+4. Addresses kept on production from before are listed and wanted. There is no way to list them for all firms today: they sit in each firm's own storage, so that way is made first. **When it goes on, a firm's own kept address gets every notice it missed while it was off.** Remove an old one first if that isn't wanted.
 
 **To stop either:** set it to `off` and deploy. Nothing that was kept is lost, and an address can still be removed.
 

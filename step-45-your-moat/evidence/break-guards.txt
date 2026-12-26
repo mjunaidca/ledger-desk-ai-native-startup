@@ -256,9 +256,13 @@ caught  the owner is told that webhooks are off
         by: off: adding an address is refused in words, nobody is posted to and nothing is kept
 caught  production carries webhooks off
         by: webhooks are off on production, and moving a booked entry by chat is off everywhere
+caught  a saved AI app's address gets nothing from a delivery already queued (database)
+        by: set to "off": a delivery already in the queue posts to none of them, is not tried again, and they stay as they were
+caught  a firm's own saved address gets nothing from a delivery already queued (database)
+        by: set to "off": a delivery already in the queue posts to none of them, is not tried again, and they stay as they were
 
-129 of 129 guards caught when taken out, 26 December 2026, on the code after the last round.
-In two runs of the same script, because one user can't run both kinds of test here: 125 in the Worker's own runtime, 4 on a real database.
+131 of 131 guards caught when taken out, 26 December 2026, on the code after the last round.
+In two runs of the same script, because one user can't run both kinds of test here: 125 in the Worker's own runtime, 6 on a real database.
 
 
 25 December 2026. 70 were run together after the 26 simulated cases went in. The other four need a real database, which
