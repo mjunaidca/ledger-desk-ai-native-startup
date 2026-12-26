@@ -18,7 +18,7 @@ function bucket(kept = new Map<string, string>()) {
   const get = vi.fn(async (key: string) => {
     await Promise.resolve();
     const text = kept.get(key);
-    return text === undefined ? null : { json: async () => JSON.parse(text) as unknown };
+    return text === undefined ? null : { text: async () => text, json: async () => JSON.parse(text) as unknown };
   });
   /** The messages, without the mark that closes a day. */
   const messages = () => [...kept].map(([key, text]) => ({ key, ...(JSON.parse(text) as { reply?: string; message?: string }) })).filter((m) => m.message !== undefined);
@@ -143,6 +143,57 @@ describe("the same message sent again", () => {
     await receiveContact(send({ ...good, message: "the first of the new day" }), b.store, MIDNIGHT + 1);
     expect((await receiveContact(send(good), b.store, MIDNIGHT - 1)).status).toBe(200);
     expect(b.messages().map((m) => m.key)).toEqual(["support/2026-12-25/01.json", "support/2026-12-25/02.json"]);
+  });
+  /** The place is found, but the connection breaks while what it holds is read, `times` times. */
+  const readBreaks = (b: ReturnType<typeof bucket>, key: string, times = 1) => {
+    const breaks = async () => { throw new TypeError("the connection broke"); };
+    return { put: b.put, get: async (k: string) => { const r = await b.get(k); return r && k === key && times-- > 0 ? { text: breaks, json: breaks } : r; } } as unknown as R2Bucket;
+  };
+  it("when the first one can't be read just then, is not kept again: the sender hears that we are not sure, and the next try meets it", async () => {
+    const b = bucket();
+    await receiveContact(send(good), b.store, NOW);
+    const store = readBreaks(b, "support/2026-12-24/01.json");
+    const unsure = await receiveContact(send(good), store, NOW);
+    expect([unsure.status, (await unsure.text()).includes("not sure it arrived"), b.messages().length]).toEqual([503, true, 1]);
+    expect([(await receiveContact(send(good), store, NOW)).status, b.messages().length]).toEqual([200, 1]);
+  });
+  it("when the mark of a closed day can't be read just then, nothing is kept behind it, where nobody would look", async () => {
+    const b = bucket();
+    await receiveContact(send({ ...good, message: "the first of the new day" }), b.store, MIDNIGHT + 1);
+    const store = readBreaks(b, "support/2026-12-24/01.json");
+    expect([(await receiveContact(send(good), store, MIDNIGHT - 1)).status, b.messages().length]).toEqual([503, 1]);
+    expect((await receiveContact(send(good), store, MIDNIGHT - 1)).status).toBe(200);
+    expect(b.messages().map((m) => m.key)).toEqual(["support/2026-12-25/01.json", "support/2026-12-25/02.json"]);
+  });
+  it("a place that was read and holds no JSON is another message, and stops nobody", async () => {
+    const b = bucket();
+    b.kept.set(contactKey("2026-12-24", 1), "not json");
+    expect((await receiveContact(send(good), b.store, NOW)).status).toBe(200);
+    expect(b.kept.has(contactKey("2026-12-24", 2))).toBe(true);
+    expect(await messagesIn(b.store)("2026-12-24", 1)).toBe("unreadable");
+  });
+  it("our worker doesn't take a mark it couldn't read for a message: that look doesn't count, and the next one alerts nobody", () => world(async (w) => {
+    const b = bucket();
+    await receiveContact(send(good), b.store, NOW + DAY);
+    const store = readBreaks(b, "support/2026-12-24/01.json");
+    const look = () => lookAtSupport({ now: () => NOW + 1, read: messagesIn(store), clean: async (_u, text) => ({ ok: true, text }) }, w.desk);
+    await expect(look()).rejects.toThrow("the connection broke");
+    await look();
+    expect(w.desk.cases()).toEqual([]);
+  }, [supportSort], NOW, ["founder"]));
+  it("the page says how to tell us that the trouble is back, the first time and the second alike", async () => {
+    const b = bucket();
+    const [first, second] = [await receiveContact(send(good), b.store, NOW), await receiveContact(send(good), b.store, NOW)];
+    const words = await first.text();
+    expect(words).toContain("If you wrote before and the same trouble is back, please say so in new words");
+    expect(await second.text()).toBe(words);
+  });
+  it("when no day can take it, the page doesn't say why: a day may be over and not full", async () => {
+    const b = bucket();
+    for (const day of ["2026-12-24", "2026-12-25"]) b.kept.set(contactKey(day, 1), JSON.stringify({ closed: true }));
+    const r = await receiveContact(send(good), b.store, NOW);
+    const words = await r.text();
+    expect([r.status, words.includes("Nothing was kept"), /as many messages|[Ff]ull/.test(words), b.messages().length]).toEqual([429, true, false, 0]);
   });
   it("the same words from another person, or for another firm, still arrive", async () => {
     const b = bucket();

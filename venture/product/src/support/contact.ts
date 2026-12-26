@@ -16,6 +16,11 @@ type Store = Pick<R2Bucket, "get" | "put">;
 type Sent = Record<"reply" | "firm" | "message", string>;
 /** Takes the first free place of a day that is over, so that no message can come after it there. It holds no message. */
 const CLOSED = JSON.stringify({ closed: true });
+/** What a place holds, or null when that was read and is no JSON. A read that breaks off throws: then nobody knows what is there. */
+const held = async (place: R2ObjectBody): Promise<unknown> => {
+  const text = await place.text();
+  try { return JSON.parse(text) as unknown; } catch { return null; }
+};
 
 /**
  * Puts `text` in the day's first free place, unless a place before it already holds this message. Places are taken in order
@@ -33,7 +38,7 @@ async function putOnce(store: Store, at: number, text: string, sent: Sent): Prom
       taken = await store.get(key);
       if (!taken) throw new Error("A place that is taken could not be read.");
     }
-    const was = (await taken.json().catch(() => null)) as (Partial<Sent> & { closed?: unknown }) | null;
+    const was = (await held(taken)) as (Partial<Sent> & { closed?: unknown }) | null;
     if (was?.closed) return "closed";
     if (was?.reply === sent.reply && was.firm === sent.firm && was.message === sent.message) return "here";
   }
@@ -51,7 +56,7 @@ export type ReadMessage = (day: string, n: number) => Promise<Said | "unreadable
 export const messagesIn = (store: Pick<R2Bucket, "get">): ReadMessage => async (day, n) => {
   const found = await store.get(contactKey(day, n));
   if (!found) return null;
-  const kept = (await found.json().catch(() => null)) as { at?: unknown; message?: unknown; closed?: unknown } | null;
+  const kept = (await held(found)) as { at?: unknown; message?: unknown; closed?: unknown } | null;
   if (kept?.closed) return null;
   return typeof kept?.at === "string" && typeof kept.message === "string" ? { at: kept.at, message: kept.message } : "unreadable";
 };
@@ -94,16 +99,17 @@ export async function receiveContact(request: Request, store: Store | undefined,
     if (how !== "here") how = await putOnce(store, now, text, message);
     // Somebody whose clock was past midnight closed our day just now: it goes to the next one.
     if (how === "closed") how = await putOnce(store, now + DAY, text, message);
-    if (how === "kept" || how === "here") return page(200, "Thank you", "We have your message, and a person will read it.");
+    if (how === "kept" || how === "here") return page(200, "Thank you", "We have your message, and a person will read it. If you wrote before and the same trouble is back, please say so in new words: the same words sent again soon after count as one message.");
   } catch (e) {
     console.error("contact form: the message could not be kept", e instanceof Error ? e.name : "unknown");
     return page(503, "We are not sure it arrived", "Something went wrong while keeping your message. Please send the same message again in a few minutes. If the first one did arrive, we keep it only once.");
   }
-  return page(429, "Full for today", "We have had as many messages as we take in a day. Nothing was kept. Please try again tomorrow.");
+  return page(429, "Not sent", "We can't take any more messages right now. Nothing was kept. Please try again tomorrow.");
 }
 
 // Assumed by Claude:
 // - The same message is the same reply address, firm and words, letter for letter. It counts once on its own day and the next
 //   (UTC); after that it is a new message, because the trouble may be back.
-// - 50 messages a day is plenty while we have no customers. Someone could fill a day's places on purpose; the page then says so.
+//   A message that went to the next day because its own was closed counts from there, so for one day more.
+// - 50 messages a day is plenty while we have no customers. Someone could fill a day's places on purpose; the page then takes no more.
 // - What is typed isn't checked for private details: the page asks people not to send them.

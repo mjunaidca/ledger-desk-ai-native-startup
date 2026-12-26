@@ -19,7 +19,7 @@ export function mailbox() {
     raw,
     put: (day: string, message: string, at: number, who: { reply?: string; firm?: string } = {}) => raw(day, JSON.stringify({ at: new Date(at).toISOString(), reply: "someone@example.test", firm: "", ...who, message })),
     get bucket() {
-      return { get: async (key: string) => { if (this.down) throw new Error("the store is down"); const t = kept.get(key); return t === undefined ? null : { json: async () => JSON.parse(t) as unknown }; } } as unknown as Pick<R2Bucket, "get">;
+      return { get: async (key: string) => { if (this.down) throw new Error("the store is down"); const t = kept.get(key); return t === undefined ? null : { text: async () => t }; } } as unknown as Pick<R2Bucket, "get">;
     },
   };
 }
