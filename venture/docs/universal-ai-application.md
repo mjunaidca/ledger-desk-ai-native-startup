@@ -31,7 +31,7 @@
 ## 4. You own it
 
 - **For:** the hosting, database and sign-in run in the founder's own accounts ([architecture](../product/docs/architecture.md)). The harness is open source ([foundation memo](foundation-memo.md)).
-- **Against:** no other model is allowed the main work ([model trial](model-trial.md)). One was tried on it on 26 December, on a test branch and not in the live product: 7 of 30 cases answered, 7 of them right, on made-up cases, not finished, so no verdict ([result](../../step-45-your-moat/evidence/second-model/second-try/README.md)). The adapter for QuickBooks would rest on Intuit's terms ([risk](growth-and-platform-risk.md)).
+- **Against:** no other model is allowed the main work ([model trial](model-trial.md)). One was tried on it on 26 December, on a test branch and not in the live product: 23 of 30 right, 27 needed, on made-up cases, so not a stand-in today ([result](../../step-45-your-moat/evidence/second-model/second-try/README.md)). The adapter for QuickBooks would rest on Intuit's terms ([risk](growth-and-platform-risk.md)).
 - **To close the gap:** pass one second model on the main job, then switch to it once as a drill.
 
 ## 5. Safe for every company, in every channel

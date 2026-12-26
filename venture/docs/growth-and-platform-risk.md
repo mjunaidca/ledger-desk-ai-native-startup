@@ -68,7 +68,7 @@ So **we depend on one provider.**
 
 **Tried once on 25 December 2026, and nothing was shown.** Our worker ran the 30 newest AI-written cases on GLM-5.3, by Z.ai: 8 right, 17 wrong, 5 without an answer ([result](../../step-45-your-moat/evidence/second-model/README.md)). The model never saw a paper, because our worker hands PDFs over in a form only Claude takes. **So the dependence is deeper than we had written:** we can't switch until our worker can give a paper to another model.
 
-**Tried again on 26 December 2026, on a test branch that is not in the live product: not finished, so no verdict.** There the same model gets the words of each PDF. 7 of 30 cases answered, 7 of them right, 2 broken off, 21 never asked ([result](../../step-45-your-moat/evidence/second-model/second-try/README.md)). It still can't read a photo or a scan. The live product still depends on one provider.
+**Tried again on 26 December 2026, on a test branch that is not in the live product: not a stand-in today.** There the same model gets the words of each PDF. 23 of 30 right, and 27 were needed. Of the other seven, 3 asked when they should have recorded, 1 asked the wrong question, 1 drafted a wrong entry and 2 broke off when our computer's disk was full ([result](../../step-45-your-moat/evidence/second-model/second-try/README.md)). It still can't read a photo or a scan. The live product still depends on one provider.
 
 ## Assumed by Claude
 
