@@ -1,4 +1,4 @@
-Done when:
+Done when: a stranger can read it in five minutes and see what each claim does and doesn't prove, and I've picked where I go next. *(Picked by me on 26 December 2026 from options Claude worded.)*
 
 Route: On my own
 Hours:
@@ -45,7 +45,7 @@ Which claims does our evidence support? The memo keeps the ones below. Strike ou
 
 **Claude's argument against it** (written by Claude after the pick, 26 December 2026): All three say the product works, and none says anyone wants it, so a partner hears "a working demo" and asks the question that was left out. They are also the three safest claims: each was tested on made-up books by our own tests. The claims that cost something to say are the ones that make the memo believable: 0 customers, the loss to plain Claude on 26 cases (5 right against 20), and money that covers the running bills only. Claude would swap one of the three for one of those.
 
-**My final pick:**
+**My final pick** (26 December 2026): claims 1 and 2, and "we have 0 customers" in place of claim 3. This is the swap Claude suggested after my first pick, and I agreed to it in the project chat.
 
 ## Where I go next
 
@@ -53,7 +53,9 @@ Which claims does our evidence support? The memo keeps the ones below. Strike ou
 
 **Claude's argument against it** (written by Claude after the pick, 26 December 2026): Part II teaches ambient workers and changing the model, and it holds the full practice exams, so it makes me a better builder and gets me ready for the certificate. It does not put the product in front of one accounting firm, and the memo's biggest gap is that nobody has used it on a real month. I already chose to go back if nothing works by 30 January, and Part II would use up that window. If I pick it, I should name the hours a week it gets and the hours the first real firm gets.
 
-**My final pick, with a first action and a date:**
+**My final pick** (26 December 2026, my words, spelling fixed only): "We will put full time to complete Part II and then go for finding customers, as industry is moving fast with Dots and Duet AI. This looks sensible."
+
+**First action and date:**
 
 ## Three things that could go wrong
 
@@ -140,11 +142,14 @@ Domains missed:
 
 ## Assumed by Claude
 
+- My message of 26 December said "step 5 looks good". It is read as agreeing to the suggestion for step 50: keep claims 1 and 2, and swap 3 for "we have 0 customers".
+- Full time on Part II means the search for a first firm stops until Part II is done. No date for starting again is set, and the goal of a real firm by 30 January has no hours.
+
 - The reader of the memo is a partner firm, because the current plan is to raise no money yet.
 - The founder's reports about the accountant's approval are accurate.
 
 ## Reflection
 
-- **What I learned:**
-- **What was hard and how I got past it:**
+- **What I learned:** I have a working product and no evidence that anyone wants it. *(Picked from options Claude worded.)*
+- **What was hard and how I got past it:** The money figures changed three times, so a check now fails when they disagree. *(Picked from options Claude worded.)*
 - **What I will learn next:**
