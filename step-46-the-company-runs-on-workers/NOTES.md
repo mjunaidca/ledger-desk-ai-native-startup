@@ -1,6 +1,6 @@
 Done when: Both workers run a 5 days simulations
 
-**Live, 26 December 2026:** this step's code is on production, release `43ce95f0`, commit `e6e1fa42` ([record](evidence/release/README.md)). **Our two workers are switched on there since 05:52 UTC**, by the report of the Claude session on the founder's Mac: three settings, no new code. The same session reported that customers are still shut out of our page and that 84 of 84 cross-tenant checks passed. **The founder's own checks on production are not in yet** ([steps](evidence/production-steps.md)). Checked by Claude from outside at 05:55 UTC: [production](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) still shows that release.
+**Live, 26 December 2026:** this step's code is on production, release `43ce95f0`, commit `e6e1fa42` ([record](evidence/release/README.md)). **Our two workers are switched on there since 05:52 UTC**, by the report of the Claude session on the founder's Mac: three settings, no new code. The same session reported that customers are still shut out of our page and that 84 of 84 cross-tenant checks passed. **Then it was tried with two made-up messages** ([record](evidence/production/README.md)): the serious one became a case after about 28 minutes, and the small one was filed. Claude did this in the founder's Chrome, at the founder's request. **Not confirmed yet:** that the message reached the founder's phone, and only once. Checked by Claude from outside at 05:55 UTC: [production](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) still shows that release.
 
 **Waiting on time:** the real week away. It needs five working days with the founder unreachable, and is booked for 11 to 15 January 2027. The log in [week-away.md](../venture/docs/operations/week-away.md) will be ready on 18 January 2027.
 
@@ -14,7 +14,7 @@ Done when: Both workers run a 5 days simulations
 | --- | --- |
 | Bottleneck map | Drafted by Claude ([map](../venture/docs/operations/bottleneck-map.md)). On 25 December 2026 the founder agreed that severity 1 comes first; the order below it is Claude's. Confirmed by the founder on a card, 26 December 2026, with the week's page and these notes |
 | Main decision: which two operations | The founder's, 25 December 2026. First pick all five; Claude argued for two; final pick support messages and late months |
-| The two workers | Built, tested from recorded answers. Claude Haiku 5.5 passed the paid test of sorting support messages on 25 December 2026 ([result](evidence/test-runs.md)). Tried on staging on 26 December 2026 with made-up messages: passed, the daily line included ([record](evidence/staging/README.md)). **On in production since 26 December 2026, 05:52 UTC**, by the founder's decision of the same day. The checks there are still open |
+| The two workers | Built, tested from recorded answers. Claude Haiku 5.5 passed the paid test of sorting support messages on 25 December 2026 ([result](evidence/test-runs.md)). Tried on staging on 26 December 2026 with made-up messages: passed, the daily line included ([record](evidence/staging/README.md)). **On in production since 26 December 2026, 05:52 UTC**, by the founder's decision of the same day, and tried there with two made-up messages ([record](evidence/production/README.md)). Claude did that check, not the founder. The founder's word on the phone message and the first daily line are still open |
 | Their role contracts | Worded by Claude from the founder's picks, in [internal-workers.md](../venture/product/docs/internal-workers.md). The founder read them and confirmed both on 25 December 2026: "contracts ok". One line was added to Worker 2 afterwards, and the founder confirmed it on a card the same day: an entry with an unknown outcome says URGENT |
 | Second person | An AI, by the founder's choice, against Claude's argument. It reminds and pauses, and can't approve. **There is no second human** |
 | Five-day simulation | Run with made-up messages, recorded answers and a sped-up clock ([log](evidence/five-day-simulation.md)). It is not the week away |
@@ -116,20 +116,18 @@ Practice: 9 of 10 (25 December 2026; my answers, marked by Claude from the key).
 
 ## Gilsdorf grades
 
-**Graded before the workers were switched on in production. To be graded again when the founder's checks there are in.**
-
-*(Written by Claude, 26 December 2026.)* **Claude: 7.25 of 10. Codex: 6.5 of 10**, on the version before the last two repairs, or 7.5 with the founder's own notes and the week booked. This is close to the pass mark of 7, and a strict grader could go below it.
+*(Written by Claude, 26 December 2026, after the workers were tried on production.)* **Claude: 7.5 of 10**, up from 7.25 before the switch-on. **Codex: 6.5 of 10**, on the version before the last two repairs and before the switch-on, or 7.5 with the founder's own notes and the week booked. It has not graded this state. This is close to the pass mark of 7, and a strict grader could go below it.
 
 | Rubric | Claude | Why |
 | --- | --- | --- |
-| Real evidence, 2 | 1 | A real model was tested, both workers ran on staging, and alerts and the daily line reached the founder's phone. But every message was made up, and the workers watch nothing real yet |
-| Builds what the step asks, 2 | 1.5 | The map, two workers, their contracts and the page for the week are there. The two jobs are not handed over on production, where the workers are off |
-| Tested and measured, 2 | 1.75 | 3,114 tests passed on the last change to this step, and 119 guards were broken on purpose and caught. The last two repairs were not tried on staging with a case |
+| Real evidence, 2 | 1 | A real model was tested, and both workers run on production. On staging, alerts and the daily line reached the founder's phone. But every test message was made up, no real client uses the product yet, and Claude closed the first case on production, not the founder |
+| Builds what the step asks, 2 | 1.75 | The map, two workers, their contracts and the page for the week are there, and the two jobs are handed over on production. The late month worker has had no case there yet |
+| Tested and measured, 2 | 1.75 | 3,114 tests passed on the last change to this step, and 119 guards were broken on purpose and caught. One case ran from start to end on production, on the last version. The two last repairs were not made to happen there |
 | Honest reasoning, 1 | 1 | First picks, final picks, the arguments against them and the open limits are written down |
-| Safety, isolation, privacy and spend, 2 | 1.5 | Our workers can't reach a customer's firm, nothing is sent twice, and $0.0179 was spent on the test. A serious message that the AI takes for a small one can still be seen up to a day late |
+| Safety, isolation, privacy and spend, 2 | 1.5 | Our workers can't reach a customer's firm, nothing is sent twice, and $0.0179 was spent on the test. A serious message that the AI takes for a small one can still be seen up to a day late. And the workers were on before the public privacy page said that Claude may read a support message; the founder approved the words the same day |
 | NOTES in my own words, 1 | 0.5 | I picked my lines from options that Claude worded |
 
-**Three risks.** No marks come off for the week away only if nothing else is left, and the workers are still off on production. The rule also asks for a booking with a partner or helper, and here that is an AI. And the week is weaker proof, because the founder breaks it for any severity 1 and for a question about price, terms or money back.
+**Three risks.** No marks come off for the week away only if nothing else is left, and the founder has not yet answered a case on production themselves. The rule also asks for a booking with a partner or helper, and here that is an AI. And the week is weaker proof, because the founder breaks it for any severity 1 and for a question about price, terms or money back.
 
 ## What I would do differently
 

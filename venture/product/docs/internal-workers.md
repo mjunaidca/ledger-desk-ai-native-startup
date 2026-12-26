@@ -2,7 +2,7 @@
 
 *Step 46, 24 December 2026. The rules and the set-up are written by Claude and describe code that is on production since 26 December 2026. The founder chose the two workers on 25 December 2026; their contracts are at the end.*
 
-Two workers are registered: support messages and late months. **They ran on staging first** (26 December 2026, [record](../../../step-46-the-company-runs-on-workers/evidence/staging/README.md)) and are on in production since the same day, 05:52 UTC ([steps](../../../step-46-the-company-runs-on-workers/evidence/production-steps.md)). What the founder saw there is not recorded yet. Claude Haiku 5.5 passed the paid test for the support messages on 25 December 2026, so it is the one model that may sort them. Without a model, every message goes to the founder unsorted.
+Two workers are registered: support messages and late months. **They ran on staging first** (26 December 2026, [record](../../../step-46-the-company-runs-on-workers/evidence/staging/README.md)) and are on in production since the same day, 05:52 UTC ([steps](../../../step-46-the-company-runs-on-workers/evidence/production-steps.md)). They were tried there with two made-up messages ([record](../../../step-46-the-company-runs-on-workers/evidence/production/README.md)). Claude Haiku 5.5 passed the paid test for the support messages on 25 December 2026, so it is the one model that may sort them. Without a model, every message goes to the founder unsorted.
 
 ## The rules every worker of ours runs by
 

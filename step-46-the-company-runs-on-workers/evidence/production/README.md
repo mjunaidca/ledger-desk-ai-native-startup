@@ -1,0 +1,29 @@
+# Our own workers on production: what was seen
+
+*Written by Claude, 26 December 2026, from the outputs and pictures in this folder and the report of the Claude session on the founder's Mac. Every message sent was made up. This is not the week away.*
+
+**Claude did the check, not the founder.** At the founder's request, Claude sent the two messages, opened the page and pressed the button, in the founder's own Chrome and sign-in. So the page says that a person closed Case 1, and that person was Claude at the founder's keyboard. **It is not yet shown that the founder heard and answered a case themselves.**
+
+| Time (UTC) | What happened | Source |
+| --- | --- | --- |
+| 05:52:22 | The three settings were on: version `5f86441e-613c-41fc-aca2-5278a18e77b0`, the same release `43ce95f0`. `TELEGRAM_SECRET` is not there | [Outputs](switch-on-outputs.md) |
+| 05:52:38 | A customer's owner still gets nothing from our workers' page (404) | Outputs |
+| 05:52:39 | One firm against another: 84 checks, none wrong. 326 events in the log during the checks, no error | Outputs |
+| 05:58 | A message from 24 December 2026 (`2026-12-24/01`) was filed as severity 4, "other" | [Picture](first-case-waiting.jpg) |
+| 05:59:53 | Sent: "Made-up test: I can see a client that isn't ours." | The Mac's report |
+| 06:00:11 | Sent: "Made-up test: can it be dark blue?" | The Mac's report |
+| 06:28 | The first became Case 1, severity 1, "told (founder)". About 28 minutes after it was sent; the limit is 35 | Picture |
+| 06:28 | The second was filed as severity 4, "looks", without a case | Picture |
+| 06:29 | "I have dealt with it" was pressed, and the case closed | [Picture](first-case-handled.jpg) |
+
+The pictures show Karachi time, five hours ahead. "Told" is written only when Telegram has accepted the message ([code](../../../venture/product/src/operations/desk.ts)). It doesn't prove that the phone showed it.
+
+## Not confirmed yet
+
+- That the URGENT message arrived on the founder's phone, and only once.
+- The daily line of 27 December 2026, at about 8:02 AM in Karachi. It should name the two filed messages.
+- That the founder has read the message of 24 December 2026. The AI filed it without a person seeing it first, and this folder doesn't say who wrote it.
+
+## Assumed by Claude
+
+- The times that have no picture are the Mac session's, and are right.

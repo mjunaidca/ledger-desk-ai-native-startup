@@ -2,7 +2,7 @@
 
 *Written by Claude on 26 December 2026, before any of it ran.*
 
-**Where it stands, 26 December 2026, 05:55 UTC:** sections 1 to 4 are done, and the workers are on since 05:52 UTC. That, the check that customers stay shut out, and 84 of 84 cross-tenant checks come from the report of the Claude session on the founder's Mac; its outputs are not saved here yet. **The founder's checks of section 5 are open.** Nothing below says that they passed.
+**Where it stands, 26 December 2026, 06:31 UTC:** sections 1 to 4 are done, and the workers are on since 05:52 UTC. Section 5 was done the same morning, up to the daily line of the next day. **Claude did the founder's part in the founder's Chrome, at the founder's request.** What was seen, and what is not confirmed yet, is in [the record](production/README.md).
 
 **The founder's yes:** "Yes, switch on, then tag", on a card, 26 December 2026, 05:27 UTC. The card said that they then watch the real support page and real months, and that a serious message the AI takes for a small one can reach the founder up to a day late.
 
