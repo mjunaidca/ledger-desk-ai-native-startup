@@ -1,6 +1,18 @@
 # Test runs, 24 to 26 December 2026
 
-## Newest: after Codex's third look
+## Newest: after Codex's last round
+
+*Claude, in the cloud, 26 December 2026, 03:05 to 03:20 UTC, on commit `41214ca` plus this change. Made-up data, no model call, no message sent.*
+
+| What | Result |
+| --- | --- |
+| Tests that failed first | The mark, and a wake-up cut off in two places ([list](codex-fixes.md)) |
+| Main suite (`vitest run`) | 3,114 of 3,114 passed |
+| Our own firm on a real Postgres | 4 of 4 passed. The rest of the database suite was not run |
+| Guards broken on purpose | 7 new ones and 8 run again, all caught. 119 in all ([output](guards-broken.txt)) |
+| Architecture check, types | Pass |
+
+## Before that: after Codex's third look
 
 *Claude, in the cloud, 26 December 2026, 02:20 to 02:35 UTC, on commit `62f0cc24` plus this change. Made-up data, no model call, no message sent.*
 

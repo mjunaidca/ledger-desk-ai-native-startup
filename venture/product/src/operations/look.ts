@@ -46,7 +46,10 @@ export async function runDesk(env: Env, desk: OperationsDesk, o: Ours, looks: Re
         console.error(JSON.stringify({ event: "operations_look_failed", worker, error: e instanceof Error ? e.name : "unknown" }));
       }
     }));
-  if (mine.length) await desk.daily(await markedRead(env.EVIDENCE, o.now()));
+  if (!mine.length) return;
+  const line = await desk.daily(await markedRead(env.EVIDENCE, o.now()));
+  // "yes": Telegram took it. "refused": it is tried again. "unknown": it may have arrived, and is not sent again.
+  if (line) console.log(JSON.stringify({ event: "operations_daily_line", sent: line }));
 }
 
 // Assumed by Claude: half an hour, because severity 1 must reach the founder within the hour and a late month is late after 30 minutes.

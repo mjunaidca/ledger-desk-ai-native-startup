@@ -33,6 +33,18 @@
 
 *Claude, in the cloud, on commit `62f0cc24`.* Point 6: past 50, a filed message could fall off the daily line unread. Three tests failed on the old rule and pass now: "the daily line asks the founder to read each one, every day until they say they have", "past 50 filed messages none falls out" (`support.test.ts`) and "the daily line stops naming what the founder has marked as read" (`look.test.ts`). The script's question was tried with a stand-in for the store: "no" marks nothing, "read" marks up to the last one shown, and without a keyboard it refuses. It has not run against a real store. **Not repaired, and said in the contract instead:** a serious message misread as small can still be seen up to a day late.
 
+## The last round, 26 December 2026
+
+*Claude, in the cloud, on commit `41214ca`. Made-up data, no model call, no message sent.*
+
+| Finding | Tests that failed first |
+| --- | --- |
+| Codex: a mark covers messages that were never shown | "a mark covers only the messages that were shown" (`support.test.ts`), with the old rule put back. "One that was never read before the store deleted it is counted" is new behavior |
+| Staging's log: a wake-up that is cut off leaves no next one | "a wake-up that is cut off while it reads whose firm it is" and "while it reads a message" (`coordinator-looks.test.ts`), on the old coordinator |
+| Neither page nor log said how the daily line ended | "the log says how the daily line ended, once, and never what it said" (`look.test.ts`), with the log line taken out |
+
+The script was tried again with a stand-in for the store and a real keyboard line: "no" marked nothing; "read" marked the two shown, one of them 70 days old, though a newer one had been marked before; a third run had nothing left to show. It has not marked anything in a real store.
+
 ## Assumed by Claude
 
 - None

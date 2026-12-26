@@ -7,6 +7,8 @@ import type { FirmRole } from "../auth/roles";
 import type { Assignment, Decision } from "../platform/types";
 import type { AssignAsk } from "../platform/control-plane";
 import type { ActState, Answer, Answered, Case, CaseState, CompanyRole, Details, Filed, NextRole, Taken } from "./case";
+import { KEPT_DAYS } from "../support/contact";
+import { isRead, type Marks } from "../support/read-mark";
 import { CUT_OFF, notesIn, type Note, TRY_AGAIN } from "./notes";
 import { COMPANY_ROLES, faultsOf, NotDone, OWN_REASONS, type Path, type Registered, rule } from "./contract";
 
@@ -244,22 +246,28 @@ export function operationsDesk(d: DeskDeps) {
     await tellTogether();
   }
 
-  /** The daily line. It comes every day, also when nothing happened, so that silence always means that something is wrong. */
-  async function daily(read = ""): Promise<void> {
+  /** The daily line. It comes every day, also when nothing happened, so that silence always means that something is wrong.
+   *  Answers how today's sending ended, when this call sent it. */
+  async function daily(read: Marks = new Map()): Promise<string | null> {
     const now = d.now();
     const day = new Date(now).toISOString().slice(0, 10);
     if (new Date(now).getUTCHours() >= DAILY_HOUR) notes.keep(`day:${day}`, "day", "founder");
     // A line of the day before that never got through is out of date: today's says how things stand.
+    const before = notes.state(`day:${day}`);
     await notes.send(["day"], (n) => (n.key === `day:${day}` ? dailyText(now, read) : null));
+    const after = notes.state(`day:${day}`);
+    return after === before ? null : after;
   }
   /** What a model called small is only its opinion, so a person is asked to read each one. It stays here until that person
-   *  says so: `read` is the last message they have read, and everything filed up to it. The oldest are named first. */
-  function toRead(worker: string, read: string): string {
-    const items = sql.exec<Row>("SELECT w.item FROM operation_acts a JOIN operation_work w ON w.id = a.id WHERE w.worker = ? AND a.state = 'done' AND w.item > ? AND NOT EXISTS (SELECT 1 FROM operation_cases c WHERE c.id = a.id) ORDER BY w.item", worker, read).toArray().map((r) => String(r.item));
+   *  says so (`read`). The oldest are named first. One that was never read before the store deleted it is counted for good. */
+  function toRead(worker: string, read: Marks, now: number): string {
+    const unread = sql.exec<Row>("SELECT w.item FROM operation_acts a JOIN operation_work w ON w.id = a.id WHERE w.worker = ? AND a.state = 'done' AND NOT EXISTS (SELECT 1 FROM operation_cases c WHERE c.id = a.id) ORDER BY w.item", worker).toArray().map((r) => String(r.item)).filter((item) => !isRead(read, item));
+    const oldest = new Date(now - KEPT_DAYS * DAY).toISOString().slice(0, 10);
+    const items = unread.filter((item) => item >= oldest), gone = unread.length - items.length;
     const more = items.length - MOST_NAMED;
-    return items.length ? `\nPLEASE READ THESE YOURSELF. The AI only thinks that they are small: ${items.slice(0, MOST_NAMED).join(", ")}${more > 0 ? `, and ${more} newer ${more === 1 ? "one" : "ones"}, named when these are read` : ""}. They stay here until you say that you have read them.` : "";
+    return `${items.length ? `\nPLEASE READ THESE YOURSELF. The AI only thinks that they are small: ${items.slice(0, MOST_NAMED).join(", ")}${more > 0 ? `, and ${more} newer ${more === 1 ? "one" : "ones"}, named when these are read` : ""}. They stay here until you say that you have read them.` : ""}${gone ? `\n${gone} filed as small WERE NEVER READ by you, and are deleted by now.` : ""}`;
   }
-  function dailyText(now: number, read: string): string {
+  function dailyText(now: number, read: Marks): string {
     const count = (q: string, ...p: SqlStorageValue[]) => Number(one(q, ...p)!.n);
     const day = `day:${new Date(now).toISOString().slice(0, 10)}`;
     const last = notes.before("day", day);
@@ -270,7 +278,7 @@ export function operationsDesk(d: DeskDeps) {
       const looked = at === undefined ? "IT HAS NEVER BEEN ABLE TO LOOK." : now - Number(at) >= LOOK_LOST ? `IT HAS NOT BEEN ABLE TO LOOK SINCE ${time(Number(at))}.` : `Last look ${time(Number(at))}.`;
       const paused = count("SELECT count(*) AS n FROM operation_pauses WHERE worker = ?", o.worker) ? " PAUSED until you handle its case." : "";
       const faults = faultsOf({ operation: o, acts }, d.reachable);
-      return `${o.job}: ${alone} done alone, ${cases} for you. ${looked}${paused}${faults.length ? ` IT CAN'T TAKE ANY WORK: ${faults.join("; ")}.` : ""}${o.readBack ? toRead(o.worker, read) : ""}`;
+      return `${o.job}: ${alone} done alone, ${cases} for you. ${looked}${paused}${faults.length ? ` IT CAN'T TAKE ANY WORK: ${faults.join("; ")}.` : ""}${o.readBack ? toRead(o.worker, read, now) : ""}`;
     });
     const open = count("SELECT count(*) AS n FROM operation_cases WHERE state = 'open'");
     // The urgent ones first, so that "and more" never hides one.

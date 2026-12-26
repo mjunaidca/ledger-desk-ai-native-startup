@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, syml
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const RULES = "src/operations/contract.ts", DESK = "src/operations/desk.ts", WORKER = "src/operations/in-worker.ts", CO = "src/month/coordinator.ts", API = "src/api/operations.ts", SUPPORT = "src/operations/support.ts", MONTHS = "src/operations/late-months.ts", LOOK = "src/operations/look.ts", OURS = "src/operations/ours.ts", NOTES = "src/operations/notes.ts", INDEX = "src/index.ts", MODEL = "src/operations/model.ts", CASES = "evals/support-sort/cases.ts";
+const RULES = "src/operations/contract.ts", MARK = "src/support/read-mark.ts", DESK = "src/operations/desk.ts", WORKER = "src/operations/in-worker.ts", CO = "src/month/coordinator.ts", API = "src/api/operations.ts", SUPPORT = "src/operations/support.ts", MONTHS = "src/operations/late-months.ts", LOOK = "src/operations/look.ts", OURS = "src/operations/ours.ts", NOTES = "src/operations/notes.ts", INDEX = "src/index.ts", MODEL = "src/operations/model.ts", CASES = "evals/support-sort/cases.ts";
 const BREAKS = [
   ["(nothing broken)", RULES, "", ""],
   ["an action outside the contract is done", RULES, 'if (!alone && !Object.hasOwn(o.asks, action)) return over("outside_contract");\n  const details = acts[action]!.details.safeParse(said.details);\n  if (!details.success) return over("wrong_details");\n  return alone ?', 'const details = { success: true as const, data: said.details };\n  return !Object.hasOwn(o.asks, action) ?'],
@@ -71,10 +71,10 @@ const BREAKS = [
   ["a late month is not seen", MONTHS, "age >= LATE_MS ?", "age >= 100 * LATE_MS ?"],
   ["one look that fails stops the other", LOOK, "} catch (e) {\n        console.error(", "} catch (e) {\n        throw e;\n        console.error("],
   ["a failed look counts as a look", LOOK, "await looks[worker]!(env, desk, o);\n        desk.looked(worker);", "desk.looked(worker);\n        await looks[worker]!(env, desk, o);"],
-  ["the daily line comes only when there is news", DESK, "async function daily(read = \"\"): Promise<void> {\n    const now = d.now();", "async function daily(read = \"\"): Promise<void> {\n    const now = d.now();\n    if (!one(\"SELECT id FROM operation_work\")) return;"],
+  ["the daily line comes only when there is news", DESK, "async function daily(read: Marks = new Map()): Promise<string | null> {\n    const now = d.now();", "async function daily(read: Marks = new Map()): Promise<string | null> {\n    const now = d.now();\n    if (!one(\"SELECT id FROM operation_work\")) return;"],
   // After the Codex review of 25 December 2026.
   ["the setting alone opens the desk", CO, "if (!(await this.ours(late)).ok) throw", "if (!isOurFirm(this.env, firmId)) throw"],
-  ["the setting alone starts the half-hour wake-ups", CO, "if ((await this.ours(true)).ok) await", "if (isOurFirm(this.env, this.firmId())) await"],
+  ["the setting alone starts the half-hour wake-ups", CO, "if (!(await this.ours(true)).ok) await this.ctx.storage.deleteAlarm();\n    else await", "await"],
   ["the platform knows our workers before the check", CO, "...(this.oursNow ? companyDefinitions", "...(true ? companyDefinitions"],
   ["a firm without the founder's mark is ours", OURS, 'if (!facts.marked) return no("not_marked");', ""],
   ["a firm with clients is ours", OURS, 'if (facts.clients > 0) return no("has_clients");', ""],
@@ -121,10 +121,17 @@ const BREAKS = [
   ["the first look goes back a week only", SUPPORT, "last === null ? KEPT_DAYS", "last === null ? 7"],
   ["the worker is handed who sent a message", "src/support/contact.ts", "? { at: kept.at, message: kept.message }", "? { ...kept, at: kept.at, message: kept.message }"],
   ["nobody is asked to read what the model called small", SUPPORT, "  readBack: true,\n", ""],
-  ["what was filed is named once and not until it is read", DESK, "a.state = 'done' AND w.item > ? AND", "a.state = 'done' AND w.item > ? AND a.at > (SELECT coalesce(max(at), 0) FROM operation_notes WHERE kind = 'day' AND state = 'yes') AND"],
+  ["what was filed is named once and not until it is read", DESK, "w.worker = ? AND a.state = 'done' AND NOT", "w.worker = ? AND a.state = 'done' AND a.at > (SELECT coalesce(max(at), 0) FROM operation_notes WHERE kind = 'day' AND state = 'yes') AND NOT"],
   ["the founder's mark is not asked for", LOOK, "await desk.daily(await markedRead(env.EVIDENCE, o.now()));", "await desk.daily();"],
-  ["a mark in the future hides messages", "src/support/contact.ts", " && said.slice(0, 10) <= new Date(now).toISOString().slice(0, 10)", ""],
-  ["the late months wait for the support messages", LOOK, "await Promise.all(mine.map(async (worker) => {", "for (const worker of mine) await (async () => {", null, ["}));\n  if (mine.length) await desk.daily", "})();\n  if (mine.length) await desk.daily"]],
+  ["a mark in the future hides messages", MARK, " && day <= today", ""],
+  ["marking a newer message covers an older one that was not shown", MARK, 'item <= (marks.get(item.slice(0, 10)) ?? "")', 'item <= ([...marks.values()].sort().at(-1) ?? "")'],
+  ["marking again forgets what was marked before", MARK, "new Map(marks);", "new Map<string, string>();"],
+  ["one that was deleted unread is dropped in silence", DESK, "${gone ? `", "${gone < 0 ? `"],
+  ["a wake-up that is cut off leaves no next one", CO, "    await this.ctx.storage.setAlarm(Date.now() + CUT_OFF);\n", ""],
+  ["the wake-up is set only after the firm was checked", CO, "    await this.ctx.storage.setAlarm(Date.now() + CUT_OFF);\n    if (!(await this.ours(true)).ok) await this.ctx.storage.deleteAlarm();\n    else await", "    if (!(await this.ours(true)).ok) return;\n    await this.ctx.storage.setAlarm(Date.now() + CUT_OFF);\n    await"],
+  ["a firm that is no longer ours goes on waking itself", CO, "if (!(await this.ours(true)).ok) await this.ctx.storage.deleteAlarm();\n    else await", "if ((await this.ours(true)).ok) await"],
+  ["the log doesn't say how the daily line ended", LOOK, "if (line) console.log", "if (!line) console.log"],
+  ["the late months wait for the support messages", LOOK, "await Promise.all(mine.map(async (worker) => {", "for (const worker of mine) await (async () => {", null, ["}));\n  if (!mine.length) return;", "})();\n  if (!mine.length) return;"]],
 ];
 
 // The fifth part of a line, where there is one, names the tests to run, and the sixth a second change that belongs to it: without its guard, the five-day simulation never ends.

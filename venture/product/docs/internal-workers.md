@@ -24,9 +24,9 @@ Two workers are registered: support messages and late months. **They have run on
 | **Silence means something is wrong.** One line every day after 03:00 UTC, also when nothing happened, with the last time each worker could look | `desk.ts`, `look.ts` |
 | **A worker that can tell nobody says so.** If a person has no address, what it finds doesn't count as seen, the look counts as failed, and the page and the daily line say that it can take no work | `support.ts`, `late-months.ts`, `desk.ts` |
 | **A model is asked once about each message.** The asking is kept first. If its answer was lost, the founder gets the message unsorted, and nobody pays twice | `support.ts`, `desk.ts` |
-| **A model's "small" is only an opinion.** The daily line names each message that the AI filed, the 50 oldest first and then how many more, and asks the founder to read them. **They stay there every day until the founder says that they have read them:** `node scripts/support-inbox.mjs staging read` (or `production`) shows them and then asks | `desk.ts`, `support.ts` |
+| **A model's "small" is only an opinion.** The daily line names each message that the AI filed, the 50 oldest first and then how many more, and asks the founder to read them. **They stay there every day until the founder says that they have read them:** `node scripts/support-inbox.mjs staging read` (or `production`) shows them and then asks. Only the messages it showed are marked, day by day. One that the store deleted before anybody read it is counted on the line for good | `desk.ts`, `support.ts`, `read-mark.ts` |
 | **A pile holds nothing up.** The two workers look side by side. Our own words are checked in every message before any model is asked. The model gets five minutes in each look, and what is left goes to the founder unsorted. A look goes back past the last good one, up to the 90 days that messages are kept | `look.ts`, `support.ts` |
-| **It wakes itself.** Our own firm's object looks for new work every half hour. Opening `/operations` or the daily check at 03:00 UTC starts it, and starts it again if a wake-up was lost | `look.ts`, `coordinator.ts` |
+| **It wakes itself.** Our own firm's object looks for new work every half hour. Opening `/operations` or the daily check at 03:00 UTC starts it, and starts it again if a wake-up was lost. Each wake-up first sets another one five minutes later, so that one cut off by the platform is made up for | `look.ts`, `coordinator.ts` |
 | **Pausing holds it.** The stop switch or a pause holds every action. A yes that couldn't be used for a day becomes a new case | `desk.ts` |
 | **Messages carry our own words only**: a case number, the reason, the time and a link. Never what a customer or the worker wrote | `desk.ts` |
 
@@ -55,7 +55,7 @@ By role, never by name. The role is read from our own firm's records on each ans
 
 **To move them to another firm:** answer every open case, delete `operations/our-firm` from the private file store, name the new firm with the script, and change `COMPANY_FIRM`. Until then the new firm gets nothing. The new firm's workers have never looked, so every message still kept (90 days) comes there as a new case or a filed one.
 
-**What it can't do:** if Cloudflare or Telegram is down, nobody hears. The next daily run (03:00 UTC) catches up on a lost wake-up. Nothing outside checks that this ran: the founder has to notice that the daily line didn't come.
+**What it can't do:** if Cloudflare or Telegram is down, nobody hears. The next daily run (03:00 UTC) catches up on a lost wake-up. Nothing outside checks that this ran: the founder has to notice that the daily line didn't come. The log then says how its sending ended: `operations_daily_line` with `yes`, `refused` (tried again) or `unknown` (may have arrived, not sent again).
 
 ## What a contract must say
 

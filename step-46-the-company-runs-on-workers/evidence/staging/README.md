@@ -13,7 +13,7 @@ The checks were fixed before the run, in [the steps](../staging-steps.md).
 | Nothing twice | **Passed in the record.** No case was sent twice, and each open one had one reminder after an hour |
 | The late month worker | **Passed.** Two stopped months, each with a job number and no firm's name |
 | A person's answer | **Passed, but not by the founder.** Staging refused the founder's invitation as owner, so the made-up owner answered all seven cases |
-| The daily line | Not known yet: it is due after 03:00 UTC, 8 AM in Karachi |
+| The daily line | **Passed, by the founder's word.** On the newer version `cdd07497`, the daily job started by itself at 03:00:59 UTC on 26 December and did our own firm's desk at 03:02:16 without an error ([log](daily-log.txt)). Asked "Did one Telegram message from Ledger Desk arrive at about 8:02 AM?" (Karachi time, 03:02 UTC), the founder answered "1 yes" at 03:11 UTC. What it said was not recorded, and that version's log doesn't show the sending |
 
 **Three reminders came, not one.** One was for the severity 1 case left open on purpose. The other two were for the stopped months: the five messages of that hour were already used, so they were first on the page only, and the phone heard of them an hour later. That is the rule working as written, and it also shows its price.
 

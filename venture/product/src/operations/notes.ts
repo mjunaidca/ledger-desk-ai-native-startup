@@ -24,6 +24,7 @@ export function notesIn(sql: SqlStorage, now: () => number, send: (role: Company
   return {
     /** Keeps a note to send. The same key again changes nothing. Call it in one step with what the note is about. */
     keep: (key: string, kind: NoteKind, role: CompanyRole, cases: number[] = []): void => void sql.exec("INSERT OR IGNORE INTO operation_notes (key, kind, who, cases, state, since, at) VALUES (?, ?, ?, ?, 'kept', ?, ?)", key, kind, role, JSON.stringify(cases), now(), now()),
+    state: (key: string): string | null => { const r = sql.exec<Row>("SELECT state FROM operation_notes WHERE key = ?", key).toArray()[0]; return r ? String(r.state) : null; },
     /** Whether such a note was kept for this role after `after`. */
     keptSince: (kind: NoteKind, role: CompanyRole, after: number): boolean => sql.exec("SELECT 1 FROM operation_notes WHERE kind = ? AND who = ? AND since > ? LIMIT 1", kind, role, after).toArray().length > 0,
     /** The newest note of this kind before `key`, with when its sending ended. */

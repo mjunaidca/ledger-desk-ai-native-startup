@@ -1,8 +1,8 @@
-import { READ_UP_TO } from "../../src/support/contact";
+import { READ_UP_TO } from "../../src/support/read-mark";
 import { FILE } from "./feeds";
 // Step 46: the order of one waking of the desk, and what it does when a look fails.
 import { env } from "cloudflare:test";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { runDesk } from "../../src/operations/look";
 import { registered } from "../../src/operations/register";
 import { MIN, START, world } from "./world";
@@ -43,5 +43,14 @@ it("the daily line stops naming what the founder has marked as read", () => worl
   const EVIDENCE = { get: async (k: string) => (k === READ_UP_TO ? new Response("2026-12-23/01") : null) };
   await runDesk({ ...env, EVIDENCE } as unknown as Env, w.desk, { firmId: "us", now: () => START, spend }, { support_sort: async () => undefined });
   expect(w.sent.at(-1)).toContain("small: 2026-12-24/01. They stay");
+}, [...registered(env)], START, ["founder"]));
+it("the log says how the daily line ended, once, and never what it said", () => world(async (w) => {
+  const log = vi.spyOn(console, "log").mockImplementation(() => {});
+  const wake = (m: number) => (w.at(m), runDesk(env, w.desk, { firmId: "us", now: () => START + m * MIN, spend }, { support_sort: async () => undefined }));
+  w.mail.founder = "refused"; await wake(0);
+  delete w.mail.founder; await wake(5); await wake(10);
+  const said = log.mock.calls.map(([l]) => JSON.parse(String(l)) as { event: string }).filter((l) => l.event === "operations_daily_line");
+  log.mockRestore();
+  expect(said).toEqual([{ event: "operations_daily_line", sent: "refused" }, { event: "operations_daily_line", sent: "yes" }]);
 }, [...registered(env)], START, ["founder"]));
 // Assumed by Claude: none.

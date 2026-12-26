@@ -1,6 +1,7 @@
 26 December 2026, after the repairs of the second look by Codex. Two runs, put together by Claude: in the first, 26 broken copies
 stopped without a word about the tests and 5 were not caught, so tests were added or the line was changed. The second run is those 31.
 After the third look by Codex the same day, 3 guards were added, 1 taken out and 2 run again; the others are from before that change.
+After the last round by Codex the same day, 7 guards were added and 8 run again, on commit 41214ca plus this change.
 
 ok  (nothing broken)
       238 passed (238)
@@ -188,19 +189,19 @@ ok  a failed look counts as a look
       1 failed | 232 passed (238)
       first failing test: each worker looks once in a half hour; one that fails doesn't stop the other, and the daily line names it
 ok  the daily line comes only when there is news
-      7 failed | 240 passed (247)
+      1 failed | 41 passed | 10 skipped (57)
       first failing test: the daily line > is sent at most once when the send died, and the next day says that it may not have arrived
 ok  the setting alone opens the desk
       1 failed | 5 passed | 31 skipped (56)
       first failing test: our own firm's coordinator > lets our worker do what its contract allows, tells the right person, and wakes itself for the deadline
 ok  the setting alone starts the half-hour wake-ups
-      5 failed | 235 passed (240)
+      1 failed | 42 passed | 5 skipped (57)
       first failing test: a wrong COMPANY_FIRM > that names a customer's firm opens no desk, no page and no alarm there
 ok  the platform knows our workers before the check
       1 failed | 176 passed (192)
       first failing test: a wrong COMPANY_FIRM > that names a customer's firm opens no desk, no page and no alarm there
 ok  a firm without the founder's mark is ours
-      3 failed | 237 passed (240)
+      1 failed | 33 passed | 14 skipped (57)
       first failing test: a wrong COMPANY_FIRM > that names a customer's firm opens no desk, no page and no alarm there
 ok  a firm with clients is ours
       2 failed | 238 passed (240)
@@ -242,8 +243,8 @@ ok  an urgent case counts as told when the message was refused
       1 failed | 37 passed | 12 skipped (56)
       first failing test: an urgent case > counts as told only when the message was taken
 ok  severity 1 is not marked as urgent
-      1 failed | 46 passed | 9 skipped (56)
-      first failing test: SIMULATION: five made-up days, with the founder silent until the end
+      3 failed | 250 passed (253)
+      first failing test: opened by several people at once, also while it is waking: one look, one message, and a wake-up that stays set
 ok  a paused worker reads a message for the model
       1 failed | 239 passed (240)
       first failing test: a look > while it is paused, a message still reaches the founder, unsorted
@@ -329,16 +330,37 @@ ok  nobody is asked to read what the model called small
       1 failed | 58 passed (130)
       first failing test: SIMULATION: five made-up days, with the founder silent until the end
 ok  what was filed is named once and not until it is read
-      1 failed | 94 passed (131)
+      1 failed | 94 passed (136)
       first failing test: a look > what the model called small is only its opinion: the daily line asks the founder to read each one, every day until they say they have
 ok  the founder's mark is not asked for
-      1 failed | 147 passed (173)
+      1 failed | 177 passed (204)
       first failing test: the daily line stops naming what the founder has marked as read
 ok  a mark in the future hides messages
-      1 failed | 216 passed (247)
-      first failing test: a look > the founder's mark "2099-01-01/01" counts as read up to ""
+      1 failed | 252 passed (253)
+      first failing test: a look > the founder's mark "2099-01-01/01" counts as []
 ok  the late months wait for the support messages
-      1 failed | 238 passed (239)
+      1 failed | 221 passed (228)
       first failing test: a pile of support messages never holds up the late months: both look side by side
+ok  marking a newer message covers an older one that was not shown
+      1 failed | 46 passed | 12 skipped (93)
+      first failing test: a look > a mark covers only the messages that were shown: an older one, on a day nobody was shown, stays on the daily line
+ok  marking again forgets what was marked before
+      1 failed | 101 passed (138)
+      first failing test: a look > marking again keeps what was marked before, and never moves a day back
+ok  one that was deleted unread is dropped in silence
+      1 failed | 68 passed | 26 skipped (128)
+      first failing test: a look > one that was never read before the store deleted it is counted, never dropped in silence
+ok  a wake-up that is cut off leaves no next one
+      1 failed | 250 passed (253)
+      first failing test: a wake-up that is cut off while it reads whose firm it is still leaves the next one set, five minutes later, and that one does the work
+ok  the wake-up is set only after the firm was checked
+      1 failed | 225 passed (253)
+      first failing test: a wake-up that is cut off while it reads whose firm it is still leaves the next one set, five minutes later, and that one does the work
+ok  a firm that is no longer ours goes on waking itself
+      5 failed | 248 passed (253)
+      first failing test: a wrong COMPANY_FIRM > that names a customer's firm opens no desk, no page and no alarm there
+ok  the log doesn't say how the daily line ended
+      1 failed | 139 passed (166)
+      first failing test: the log says how the daily line ended, once, and never what it said
 
-Every guard has a test that fails without it (112 broken on purpose).
+Every guard has a test that fails without it (119 broken on purpose).

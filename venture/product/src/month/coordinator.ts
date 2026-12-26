@@ -53,6 +53,7 @@ import { coordinatorPlaneStore, type Refusal } from "../platform/coordinator-sto
 import { DEFINITIONS } from "../platform/definitions";
 import type { Assignment, Decision, Lifecycle, Place } from "../platform/types";
 import { companyDefinitions, companyDesk, isOurFirm } from "../operations/in-worker";
+import { CUT_OFF } from "../operations/notes";
 import { checkOurs, type Facts, factsFrom, type Ours } from "../operations/ours";
 import type { Answer, Answered, Case, Filed, Taken } from "../operations/case";
 import { runDesk } from "../operations/look";
@@ -471,7 +472,12 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   }
   /** Only our own firm's object ever sets an alarm. One that is no longer ours stops waking itself. */
   override async alarm(): Promise<void> {
-    if ((await this.ours(true)).ok) await this.atOperations(this.firmId(), (desk) => runDesk(this.env, desk, { firmId: this.firmId(), now: () => this.now(), spend: this }), true);
+    if (!isOurFirm(this.env, this.firmId())) return;
+    // First of all, because a wake-up that the platform cuts off never reaches the end of atOperations, where the next one is
+    // set. Without this, nobody would be told of anything until the next daily check.
+    await this.ctx.storage.setAlarm(Date.now() + CUT_OFF);
+    if (!(await this.ours(true)).ok) await this.ctx.storage.deleteAlarm();
+    else await this.atOperations(this.firmId(), (desk) => runDesk(this.env, desk, { firmId: this.firmId(), now: () => this.now(), spend: this }), true);
   }
   /** Whether the worker's month work is paused or retired in this firm. */
   private monthsPaused(): boolean {

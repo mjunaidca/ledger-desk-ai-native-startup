@@ -1,0 +1,8 @@
+Staging's log around the daily job, 26 December 2026, times in UTC. Our own company's coordinator only.
+03:00:08 FirmCoordinator {"scheduledTime": "2026-12-26T02:58:47.844Z"} canceled 12 ms
+03:00:59 default {"cron": "0 3 * * *", "scheduledTime": 1798254058000} ok 78894 ms
+03:02:16 FirmCoordinator {"rpcMethod": "checkMonths"} ok 4138 ms
+03:02:17 FirmCoordinator {"rpcMethod": "operationOurs"} ok 2987 ms
+03:02:21 FirmCoordinator {"rpcMethod": "readyList"} ok 210 ms
+03:02:21 FirmCoordinator {"rpcMethod": "hookList"} ok 208 ms
+429 events 02:58:52 to 03:02:38 {'canceled': 1}

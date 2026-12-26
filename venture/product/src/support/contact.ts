@@ -2,6 +2,8 @@
 // touches no firm's data and does only one thing: keeps the message in our private bucket for the founder to read
 // (scripts/support-inbox.mjs). Each day has a fixed number of places, taken one by one, so nobody can fill the store.
 // The bucket's own rule deletes messages after KEPT_DAYS days (docs/deploy.md).
+import { type Marks, marksIn, READ_UP_TO } from "./read-mark";
+
 export const CONTACT_PATH = "/contact";
 export const PLACES_A_DAY = 50;
 export const KEPT_DAYS = 90;
@@ -11,13 +13,9 @@ const MOST_BYTES = 20_000;
 export const contactKey = (day: string, n: number) => `support/${day}/${String(n).padStart(2, "0")}.json`;
 type Store = Pick<R2Bucket, "put">;
 
-/** Where the founder's own script (scripts/support-inbox.mjs) keeps the last message they said they have read. Our code only reads it. */
-export const READ_UP_TO = "operations/read-up-to";
-/** That message as "day/number", or "" when nobody has said so, the store is down, or it can't be true: then nothing counts as read. */
-export async function markedRead(store: Pick<R2Bucket, "get"> | undefined, now: number): Promise<string> {
-  const said = (await store?.get(READ_UP_TO).then((o) => o?.text()).catch(() => undefined))?.trim() ?? "";
-  return /^\d{4}-\d{2}-\d{2}\/\d{2}$/.test(said) && said.slice(0, 10) <= new Date(now).toISOString().slice(0, 10) ? said : "";
-}
+/** What the founder has marked as read. When nobody has said so, or the store is down, nothing counts as read. */
+export const markedRead = async (store: Pick<R2Bucket, "get"> | undefined, now: number): Promise<Marks> =>
+  marksIn((await store?.get(READ_UP_TO).then((o) => o?.text()).catch(() => undefined)) ?? "", now);
 
 /** One message as our support worker may see it: when it came and what it says. Never who sent it, or their firm. */
 export interface Said { at: string; message: string }

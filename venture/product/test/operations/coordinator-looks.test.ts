@@ -9,7 +9,7 @@ import { NOW } from "../kit";
 import { coordinator, monthWorld } from "../month-kit";
 import { mailbox } from "./feeds";
 
-interface Ops { operationCases(f: string): Promise<Case[]> }
+interface Ops { operationCases(f: string): Promise<Case[]>; setClock(at: number): Promise<void> }
 let sent: string[];
 beforeEach(() => {
   sent = [];
@@ -48,6 +48,24 @@ it("opened by several people at once, also while it is waking: one look, one mes
   expect(sent.filter((t) => t.includes("the last 24 hours"))).toHaveLength(1);
   expect(await co.operationCases(firmId)).toHaveLength(1);
   expect(await alarm()).not.toBeNull();
+});
+it.each([["whose firm it is", STARTED_IN], ["a message", contactKey(TODAY, 1)]])("a wake-up that is cut off while it reads %s still leaves the next one set, five minutes later, and that one does the work", async (_what, stuck) => {
+  const { co, firmId, wake, alarm } = await us(["I can see a client that isn't ours"]);
+  const back = await runInDurableObject(co, (o) => {
+    const me = o as unknown as { env: { EVIDENCE: { get(k: string): Promise<unknown> } }; alarm(): Promise<void> };
+    const get = me.env.EVIDENCE.get;
+    // The platform stopped it here: nothing after this ever runs, no `finally` either.
+    me.env.EVIDENCE.get = (k) => (k === stuck ? new Promise(() => {}) : get(k));
+    void me.alarm();
+    return () => void (me.env.EVIDENCE.get = get);
+  });
+  await vi.waitFor(async () => expect(await alarm()).not.toBeNull());
+  expect((await alarm())! - Date.now()).toBeLessThanOrEqual(5 * 60_000);
+  await runInDurableObject(co, () => back());
+  await co.setClock(NOW.getTime() + 31 * 60_000);
+  await wake();
+  expect((await co.operationCases(firmId)).map((c) => c.reason)).toEqual(["severity_1"]);
+  expect(sent.filter((t) => t.includes("the last 24 hours"))).toHaveLength(1);
 });
 it("a whole day's pile is worked through in one wake-up, and each message becomes one case", async () => {
   const { co, firmId, wake } = await us([...Array.from({ length: 49 }, () => "Can it be dark blue?"), "I can see a client that isn't ours"]);
