@@ -24,7 +24,8 @@ const channels = {
   reported_elsewhere: { as_of: '2026-12-20', warm_introductions: 2, engagements_in_talks: 1 },
 };
 const NAME = ['Example', 'Person'].join(' ');
-const AS_OF = '2027-01-15';
+const AS_OF = '2027-01-18'; // a Monday: the week it counts is 11 to 17 January
+const PHONE = Number(['555', '0100', '199'].join('')); // shaped like a phone number, made here
 const HEADER = Object.keys(COLUMNS).join(',');
 const DEALS = 'deal_id,stage,stage_date';
 
@@ -43,21 +44,27 @@ const refused = (over, words) => assert.throws(() => make(over), (e) => words.te
 
 // --- the real files ---
 
-test("the December cold sends agree with step 41's funnel page, number for number", () => {
+test("step 41's baseline agrees with its funnel page, and with the December sends in the tracker, whatever happened to them since", () => {
   const funnel = read('../../docs/funnel.md');
   const cells = (name) => funnel.split('\n').find((l) => l.startsWith(`| ${name} |`)).split('|').map((c) => c.trim());
   const both = (name) => Number(cells(name)[2]) + Number(cells(name)[4]);
   const [, , owners, , practices] = cells('Reached with a first message');
-  const sentInDecember = read('../../evidence/discovery-tracker.csv').trim().split('\n').filter((l, i) => i === 0 || /,2026-12-0[78],/.test(l));
-  const r = build({ tracker: sentInDecember.join('\n') + '\n', deals: deals(), channels: { ...channels, baseline: live.baseline }, asOf: '2026-12-24' });
-  const cold = r.byChannel.find((c) => c.id === 'cold');
-  assert.equal(r.segments.find((s) => s.id === 'trades').now.contacted, Number(owners));
-  assert.equal(r.segments.find((s) => s.id === 'us').now.contacted, Number(practices));
-  assert.equal(cold.contacted, r.baseline.contacted);
-  const b = r.baseline;
+  const b = live.baseline;
   assert.deepEqual([b.contacted, b.replied, b.talk, b.paying], ['Reached with a first message', 'Replied', 'Call', 'Paying'].map(both));
-  assert.deepEqual([cold.replied, cold.talk, cold.paying], [b.replied, b.talk, b.paying]);
-  assert.ok(funnel.includes(`= **$${r.baseline.known_spend_usd}**`));
+  assert.ok(funnel.includes(`= **$${b.known_spend_usd}**`));
+  // Only the day of the first message and the kind of firm are read: a later reply, a "no" or a talk changes neither.
+  const [head, ...lines] = read('../../evidence/discovery-tracker.csv').trim().split('\n');
+  const col = (name) => head.split(',').indexOf(name);
+  const december = lines.map((l) => l.split(',')).filter((c) => /^2026-12-0[78]$/.test(c[col('first_sent_date')]));
+  const ofPractices = december.filter((c) => c[col('profile')] === 'practice').length;
+  assert.deepEqual([december.length - ofPractices, ofPractices], [Number(owners), Number(practices)]);
+});
+
+test('the counting itself gives step 41 its numbers: cold firms with no reply, spend from hours', () => {
+  const r = make({ tracker: tracker(firm(), firm({ interview_id: 'H-002' }), practice()) });
+  const cold = r.byChannel.find((c) => c.id === 'cold');
+  assert.deepEqual([cold.contacted, cold.replied, cold.talk, cold.paying, cold.spent], [3, 0, 0, 0, 25]);
+  assert.deepEqual(['trades', 'us'].map((id) => r.segments.find((x) => x.id === id).now.contacted), [2, 1]);
 });
 
 test('the committed files make a report', () => {
@@ -69,12 +76,13 @@ test('an ordinary update of the committed costs, states and asks still makes a r
   const next = structuredClone(live);
   const of = (id) => next.channels.find((c) => c.id === id);
   of('cold').hours = (of('cold').hours ?? 0) + 1;
+  of('cold').money_usd = (of('cold').money_usd ?? 0) + 12;
   Object.assign(of('warm'), { hours: 3, money_usd: 10, state: 'active' });
-  next.introduction_asks.push({ date: '2027-01-12', count: 4 });
-  const r = build({ tracker: read('../../evidence/discovery-tracker.csv'), deals: read('./deals.csv'), channels: next, asOf: AS_OF });
-  assert.equal(r.byChannel.find((c) => c.id === 'cold').spent, of('cold').hours * next.hourly_rate_usd);
-  assert.equal(r.byChannel.find((c) => c.id === 'warm').spent, 3 * next.hourly_rate_usd + 10);
+  next.introduction_asks.push({ date: '2098-12-30', count: 4 });
+  const r = build({ tracker: read('../../evidence/discovery-tracker.csv'), deals: read('./deals.csv'), channels: next, asOf: '2099-01-01' });
+  for (const id of ['cold', 'warm']) assert.equal(r.byChannel.find((c) => c.id === id).spent, of(id).hours * next.hourly_rate_usd + of(id).money_usd);
   assert.match(render(r), /People the founder knows \| active /);
+  assert.doesNotMatch(render(r), /Infinity|NaN|undefined|null/);
 });
 
 // --- cost per customer ---
@@ -131,9 +139,14 @@ test('a firm that says no after a trial is closed, keeps its talk and its deals,
   assert.equal(make({ tracker: tracker(met({ status: 'replied_no' })) }).byChannel.find((c) => c.id === 'warm').talk, 1);
 });
 
-test('a week is the seven days before the report, both ends included', () => {
-  const at = (d) => make({ tracker: tracker(firm({ first_sent_date: d })) }).week.sent;
-  assert.deepEqual(['2027-01-07', '2027-01-08', '2027-01-14', '2027-01-15'].map(at), [0, 1, 1, 0]);
+test('the week counted is the last full Monday to Sunday, on whichever day the report is made', () => {
+  const at = (d, asOf = AS_OF) => make({ asOf, tracker: tracker(firm({ first_sent_date: d })) }).week.sent;
+  assert.deepEqual(['2027-01-10', '2027-01-11', '2027-01-17', '2027-01-18'].map((d) => at(d)), [0, 1, 1, 0]);
+  // Monday's scheduled run and a run by hand later that week count the same week, so nothing is in two different weeks.
+  for (const asOf of ['2027-01-18', '2027-01-19', '2027-01-22', '2027-01-24']) assert.equal(at('2027-01-13', asOf), 1, asOf);
+  assert.equal(at('2027-01-13', '2027-01-25'), 0);
+  const r = make({ asOf: '2027-01-21' });
+  assert.deepEqual([r.from, r.to], ['2027-01-11', '2027-01-17']);
 });
 
 test('each day is in exactly one weekly report, also a Monday after 07:30', () => {
@@ -146,8 +159,8 @@ test('each day is in exactly one weekly report, also a Monday after 07:30', () =
 
 test('eight quiet days are flagged, seven are not', () => {
   const at = (d) => render(make({ tracker: tracker(firm({ first_sent_date: d })) }));
-  assert.match(at('2027-01-07'), /Nothing dated has been recorded for 8 days/);
-  assert.doesNotMatch(at('2027-01-08'), /Nothing dated/);
+  assert.match(at('2027-01-10'), /Nothing dated has been recorded for 8 days/);
+  assert.doesNotMatch(at('2027-01-11'), /Nothing dated/);
 });
 
 // --- what is refused ---
@@ -237,9 +250,44 @@ test('people asked for an introduction are counted on the day of the ask, before
   assert.doesNotMatch(render(make({ tracker: old, channels: asked })), /Nothing dated has been recorded/);
 });
 
+test('one day has one entry of asks, so the same ask is not counted twice', () => {
+  const twice = { ...channels, introduction_asks: [{ date: '2027-01-17', count: 1 }, { date: '2027-01-17', count: 1 }] };
+  refused({ channels: twice }, /two entries for one day/);
+  const once = { ...channels, introduction_asks: [{ date: '2027-01-17', count: 2 }] };
+  // Sunday's asks are in Monday's report and in a run by hand on Tuesday, as the same week; the next Monday's week no longer has them.
+  assert.deepEqual(['2027-01-18', '2027-01-19', '2027-01-25'].map((asOf) => make({ asOf, channels: once }).week.asks), [2, 2, 0]);
+});
+
+test('a number shaped like a phone number is refused wherever it is typed, and not repeated', () => {
+  const places = [
+    (c) => c.introduction_asks.push({ date: '2027-01-12', count: PHONE }),
+    (c) => (c.channels[0].hours = PHONE),
+    (c) => (c.channels[1].money_usd = PHONE),
+    (c) => (c.hourly_rate_usd = PHONE),
+    (c) => (c.baseline.contacted = PHONE),
+    (c) => (c.baseline.known_spend_usd = PHONE),
+    (c) => (c.reported_elsewhere.warm_introductions = PHONE),
+  ];
+  for (const change of places) {
+    const c = structuredClone(channels);
+    change(c);
+    assert.throws(() => make({ channels: c }), (e) => /too large/.test(e.message) && !e.message.includes(String(PHONE)), String(change));
+  }
+});
+
+test('an error about the tracker names the row, never what the row says', () => {
+  const said = (over) => { try { make({ tracker: tracker(firm(over)) }); } catch (e) { return e.message; } return ''; };
+  const wrongDay = said({ first_sent_date: '2027-02-30' });
+  assert.match(wrongDay, /row 2, first_sent_date: not a real calendar date/);
+  assert.doesNotMatch(wrongDay, /2027-02-30/);
+  const future = said({ first_sent_date: '2027-01-19' });
+  assert.match(future, /row 2 has a first_sent_date after the report date/);
+  assert.doesNotMatch(future, /H-001/);
+});
+
 test('an ask needs a real date that is not in the future and a whole number of people', () => {
   const ask = (a, words) => refused({ channels: { ...channels, introduction_asks: [a] } }, words);
-  ask({ date: '2027-01-16', count: 1 }, /after the report date/);
+  ask({ date: '2027-01-19', count: 1 }, /after the report date/);
   ask({ date: '2027-02-30', count: 1 }, /not a real date/);
   for (const count of [0, 1.5, '3', null]) ask({ date: '2027-01-11', count }, /count must be a whole number/);
   refused({ channels: { ...channels, reported_elsewhere: { as_of: '2026-12-20', warm_introductions: -1, engagements_in_talks: 1 } } }, /warm_introductions must be/);
@@ -255,10 +303,10 @@ test('the same stage twice, a step back, and a move after closing are refused', 
 
 test('dates in the future, before the talk or not real are refused', () => {
   const t = tracker(met());
-  refused({ tracker: t, deals: deals('L-001,trial,2027-01-16') }, /after the report date/);
+  refused({ tracker: t, deals: deals('L-001,trial,2027-01-19') }, /after the report date/);
   refused({ tracker: t, deals: deals('L-001,trial,2027-01-10') }, /before the talk/);
   refused({ tracker: t, deals: deals('L-001,trial,2027-02-30') }, /not a real date/);
-  refused({ tracker: tracker(firm({ first_sent_date: '2027-01-16' })) }, /after the report date/);
+  refused({ tracker: tracker(firm({ first_sent_date: '2027-01-19' })) }, /after the report date/);
   refused({ asOf: 'tomorrow' }, /not a real date/);
 });
 

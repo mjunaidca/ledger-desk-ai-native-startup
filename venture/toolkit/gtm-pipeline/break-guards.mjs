@@ -9,6 +9,8 @@ const VENTURE = new URL('../../', import.meta.url).pathname;
 const R = 'toolkit/gtm-pipeline/report.mjs';
 const T = 'toolkit/discovery-tracker-check/check.mjs';
 const J = 'toolkit/gtm-pipeline/channels.json';
+const K = 'evidence/discovery-tracker.csv';
+const D = 'toolkit/gtm-pipeline/deals.csv';
 const BREAKS = [
   ['No customer: divide anyway', R, 'cac: paying > 0 && spent !== null ? spent / paying : null', 'cac: spent / paying'],
   ['Cost not divided by customers', R, '? spent / paying : null', '? spent : null'],
@@ -31,8 +33,13 @@ const BREAKS = [
   ['Error repeats the typed value', R, "'deal_id is not a firm in the tracker (value hidden)'", '`deal_id ${r.deal_id} is not a firm`'],
   ['Tracker not checked', R, 'if (trackerErrors.length)', 'if (false)'],
   ['A firm that said no is not closed', R, 'closed: SAID_NO.includes(r.status) || ', 'closed: '],
-  ['The week includes the day of the report', R, '[back(7), back(1)]', '[back(6), back(0)]'],
-  ['A week of eight days', R, '[back(7), back(1)]', '[back(8), back(1)]'],
+  ['The week includes the day of the report', R, 'back(sinceMonday + 1)]', 'back(sinceMonday)]'],
+  ['A week of eight days', R, '[back(sinceMonday + 7),', '[back(sinceMonday + 8),'],
+  ['The week moves with the day the report is made', R, '(new Date(asOf).getUTCDay() + 6) % 7', '0'],
+  ['Two entries of asks for one day', R, 'c.introduction_asks.findIndex((y) => y.date === x.date) !== i', 'false'],
+  ['A number shaped like a phone number is printed', R, "typeof n === 'number' && n > MOST", 'false'],
+  ['A tracker error repeats the row ID', R, 'tracker: row ${i + 2} has a ${c} after the report date', 'tracker: ${r.interview_id} has a ${c} after the report date'],
+  ['A tracker error repeats a typed date', T, 'not a real calendar date (value hidden)', '${r[col]} is not a real calendar date'],
   ['Quiet weeks not flagged', R, 'r.quietDays > 7', 'false'],
   ['Two channels with one ID', R, 'c.channels.findIndex((y) => y.id === x.id) !== i', 'false'],
   ['Hours that are not a number', R, 'if (!cost(x[k]))', 'if (false)'],
@@ -59,7 +66,23 @@ const ORDINARY = [
   ['Hours and money for the people the founder knows', J, '"id": "warm", "hours": null, "money_usd": null,', '"id": "warm", "hours": 4, "money_usd": 20,'],
   ['A channel becomes active', J, '"state": "no_plan_yet"', '"state": "active"'],
   ['Ten people asked for an introduction', J, '"introduction_asks": []', '"introduction_asks": [{ "date": "2026-12-28", "count": 10 }]'],
+  ['Twelve dollars spent on the cold channel', J, '"id": "cold", "hours": 5, "money_usd": null,', '"id": "cold", "hours": 5, "money_usd": 12,'],
+  ['An ask recorded in the second half of January', J, '"introduction_asks": []', '"introduction_asks": [{ "date": "2027-01-20", "count": 3 }]'],
+  ['A December prospect replies late with a no', K, (t) => change(t, (c) => c[12].startsWith('2026-12-0') && c[11] === 'sent', (c) => { c[11] = 'replied_no'; })],
+  ['A December prospect opts out', K, (t) => change(t, (c) => c[12].startsWith('2026-12-0') && c[11] === 'sent', (c) => { c[11] = 'opted_out'; })],
+  ['A listed firm gets its first message on 20 January', K, (t) => change(t, (c) => c[11] === 'listed', (c) => { c[11] = 'sent'; c[12] = '2027-01-20'; c[18] = '1'; })],
+  ['A firm tries a made-up month on 20 January', D, (t) => `${t}L-001,trial,2027-01-20\n`],
 ];
+// Changes the first tracker row that fits.
+function change(text, fits, how) {
+  const lines = text.split('\n');
+  const i = lines.findIndex((l, n) => n > 0 && fits(l.split(',')));
+  if (i === -1) throw new Error('no row fits');
+  const cells = lines[i].split(',');
+  how(cells);
+  lines[i] = cells.join(',');
+  return lines.join('\n');
+}
 
 const run = (name, file, from, to, keep = false) => {
   const dir = mkdtempSync(join(tmpdir(), 'break-48-'));
@@ -69,8 +92,9 @@ const run = (name, file, from, to, keep = false) => {
   }
   if (file) {
     const text = readFileSync(join(dir, file), 'utf8');
-    if (text.split(from).length !== 2) return { name, ok: false, why: `the text to break is not in ${file} exactly once` };
-    writeFileSync(join(dir, file), text.replace(from, () => to));
+    if (typeof from === 'function') writeFileSync(join(dir, file), from(text));
+    else if (text.split(from).length !== 2) return { name, ok: false, why: `the text to break is not in ${file} exactly once` };
+    else writeFileSync(join(dir, file), text.replace(from, () => to));
   }
   const { stdout } = spawnSync(process.execPath, ['--test', '--test-reporter=tap', 'toolkit/gtm-pipeline/report.test.mjs', 'toolkit/discovery-tracker-check/check.test.mjs'], { cwd: dir, encoding: 'utf8' });
   const failed = [...stdout.matchAll(/^\s*not ok \d+ - (.*)$/gm)].map((m) => m[1]);
@@ -84,7 +108,7 @@ console.log(`${whole.ok ? 'ALL PASS' : 'FAILING '} | ${whole.name} | ${whole.why
 for (const r of results) console.log(`${r.ok ? 'NOTICED ' : 'MISSED  '} | ${r.name} | ${r.why}`);
 const noticed = results.filter((r) => r.ok).length;
 console.log(`${noticed} of ${results.length} broken guards made a test fail`);
-const ordinary = ORDINARY.map((b) => run(...b, true));
+const ordinary = ORDINARY.map(([name, file, from, to]) => run(name, file, from, to, true));
 for (const r of ordinary) console.log(`${r.ok ? 'STILL OK' : 'STOPPED '} | ${r.name} | ${r.why}`);
 const fine = ordinary.filter((r) => r.ok).length;
 console.log(`${fine} of ${ordinary.length} ordinary updates left every test passing`);

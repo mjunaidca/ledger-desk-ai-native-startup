@@ -103,7 +103,7 @@ export function check(text) {
     if (warm && (r.first_sent_date !== '' || r.booked_date !== '' || r.follow_ups !== '0')) errors.push(`row ${row}: a warm_intro row has no first_sent_date, booked_date or follow_ups (it is not cold outreach)`);
 
     for (const col of ['first_sent_date', 'booked_date', 'held_date']) {
-      if (!realDate(r[col])) errors.push(`row ${row}, ${col}: ${r[col]} is not a real calendar date`);
+      if (!realDate(r[col])) errors.push(`row ${row}, ${col}: not a real calendar date (value hidden)`);
     }
 
     // Dates must be in order: the first message, then the day a time was agreed, then the conversation.

@@ -90,6 +90,7 @@ export function checkDeals(text, trackerRows, asOf) {
 
 const only = (o, keys) => o !== null && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).every((k) => keys.includes(k));
 const count = (n) => Number.isInteger(n) && n >= 0;
+const MOST = 99_999;
 
 /** Problems in channels.json. It holds numbers, dates and states from a list. A message never repeats what was typed. */
 export function checkChannels(c, asOf) {
@@ -115,12 +116,16 @@ export function checkChannels(c, asOf) {
   if (!(Number.isFinite(c.baseline.known_spend_usd) && c.baseline.known_spend_usd >= 0)) say('baseline: known_spend_usd must be a number, 0 or more');
   c.introduction_asks.forEach((x, i) => {
     if (!realDate(x.date)) return say(`introduction_asks ${i + 1}: date is not a real date (value hidden)`);
+    if (c.introduction_asks.findIndex((y) => y.date === x.date) !== i) say(`introduction_asks ${i + 1}: there are two entries for one day. Keep one, with that day's whole count`);
     if (x.date > asOf) say(`introduction_asks ${i + 1}: date is after the report date`);
     if (!(Number.isInteger(x.count) && x.count >= 1)) say(`introduction_asks ${i + 1}: count must be a whole number, 1 or more`);
   });
   const e = c.reported_elsewhere;
   if (!realDate(e.as_of) || e.as_of > asOf) say('reported_elsewhere: as_of must be a real date, not after the report date (value hidden)');
   for (const k of ['warm_introductions', 'engagements_in_talks']) if (!count(e[k])) say(`reported_elsewhere: ${k} must be a whole number, 0 or more`);
+  // Every number here ends up in a public sum. None of them is ever this large, and a phone number is.
+  const numbers = [c.hourly_rate_usd, ...c.channels.flatMap((x) => [x.hours, x.money_usd]), ...Object.values(c.baseline), ...c.introduction_asks.map((x) => x.count), e.warm_introductions, e.engagements_in_talks];
+  if (numbers.some((n) => typeof n === 'number' && n > MOST)) say(`a number is too large to be hours, money or a count here (hidden). Nothing above ${MOST} is taken`);
   return errors;
 }
 
@@ -133,8 +138,10 @@ export function build({ tracker, deals, channels, asOf }) {
   const trackerErrors = checkTracker(tracker);
   if (trackerErrors.length) throw problem(trackerErrors.map((e) => `tracker: ${e}`));
   const firms = rowsOf(tracker).rows;
-  for (const r of firms) for (const c of ['first_sent_date', 'held_date'])
-    if (r[c] > asOf) throw problem([`tracker: ${r.interview_id} has a ${c} after the report date`]);
+  firms.forEach((r, i) => {
+    for (const c of ['first_sent_date', 'held_date'])
+      if (r[c] > asOf) throw problem([`tracker: row ${i + 2} has a ${c} after the report date`]);
+  });
   const dealErrors = checkDeals(deals, firms, asOf);
   if (dealErrors.length) throw problem(dealErrors);
   const dealRows = rowsOf(deals).rows;
@@ -142,11 +149,11 @@ export function build({ tracker, deals, channels, asOf }) {
   const channelOf = new Map();
   for (const c of CHANNELS) for (const t of c.tracker) channelOf.set(t, c.id);
 
-  const all = firms.map((r) => {
+  const all = firms.map((r, i) => {
     const segment = SEGMENTS.find((s) => s.profiles.includes(r.profile));
-    if (!segment) throw problem([`tracker: ${r.interview_id} belongs to no segment`]);
+    if (!segment) throw problem([`tracker: row ${i + 2} belongs to no segment`]);
     const channel = channelOf.get(r.channel);
-    if (!channel) throw problem([`tracker: ${r.interview_id} came by a first contact that the report has in no channel`]);
+    if (!channel) throw problem([`tracker: row ${i + 2} came by a first contact that the report has in no channel`]);
     const mine = dealRows.filter((d) => d.deal_id === r.interview_id);
     const moved = mine.filter((d) => d.stage !== CLOSED);
     return {
@@ -182,9 +189,11 @@ export function build({ tracker, deals, channels, asOf }) {
     };
   });
 
-  // The seven days before the report's own day. That day isn't over at 07:30, so it belongs to the next report.
+  // The last full week, Monday to Sunday, before the report's own day. Monday's scheduled run and a run by hand on any
+  // later day of that week count the same seven days, so no day is in two different weeks or in none.
   const back = (days) => new Date(Date.parse(asOf) - days * DAY).toISOString().slice(0, 10);
-  const [from, to] = [back(7), back(1)];
+  const sinceMonday = (new Date(asOf).getUTCDay() + 6) % 7;
+  const [from, to] = [back(sinceMonday + 7), back(sinceMonday + 1)];
   const inWeek = (d) => d !== '' && d >= from && d <= to;
   const asks = channels.introduction_asks;
   const newest = [...all.flatMap((f) => f.dates), ...asks.map((a) => a.date)].sort().at(-1) ?? null;
@@ -238,7 +247,7 @@ export function render(r) {
   const later = STAGES.slice(order('trial'));
   return `# Weekly pipeline report
 
-*Made on ${r.asOf}. "This week" is ${r.from} to ${r.to}; anything dated today is in the totals now and in next week's count. Made by \`venture/toolkit/gtm-pipeline/report.mjs\` from the tracker, the deals file and the channel costs; don't edit by hand. Counts only: no firm or person is named. Rehearsals with made-up firms are never counted.*
+*Made on ${r.asOf}. "This week" is the last full week, Monday ${r.from} to Sunday ${r.to}; anything dated after it is in the totals now and in a later week's count. Made by \`venture/toolkit/gtm-pipeline/report.mjs\` from the tracker, the deals file and the channel costs; don't edit by hand. Counts only: no firm or person is named. Rehearsals with made-up firms are never counted.*
 
 **${paying} paying ${paying === 1 ? 'customer' : 'customers'}. ${talks} talks held, ${contacted} firms contacted or met.** This week: ${r.week.sent} first messages, ${r.week.asks} people asked for an introduction, ${r.week.talks} talks, ${r.week.moves} deals moved.${r.undatedTalks ? ` ${r.undatedTalks} talk(s) have no date, so they are in no week.` : ''} ${quiet}
 
@@ -289,8 +298,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 }
 
 // Assumed by Claude:
-// - One report covers seven days, ending the day before the report. Something written down late for an earlier week is in
-//   the totals and in no week's count.
+// - One report covers the last full week, Monday to Sunday. Something written down after that week's Monday report is in
+//   the totals, and in the week's count only if the report for that week is made again.
+// - One ask written under two different days is counted twice. The file can't know; one day has one entry.
+// - No real count, hour or amount of money here is above 99,999.
 // - The consent to notes is asked at the talk, so a firm that said no and has an answer there did have a talk.
 // - Eight days with nothing dated is worth a warning. An ask for an introduction is dated activity.
 // - Six states are enough for a channel. A new one is added here, with its words, not typed into channels.json.

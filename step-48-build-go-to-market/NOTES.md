@@ -1,6 +1,8 @@
-Done when: By 30 January 2027 one real firm has started a month.
+Done when: Done when a stranger can read who we sell to first, what we say to them and how a sale moves from first contact to a signed order; I have approved every word; a weekly report shows the pipeline and what each channel costs; and a Monday task drafts the next messages for me and sends nothing.
 
-*(Picked by the founder from options worded by Claude, 26 December 2026.)* **The step closes with this still open.** 30 January is five weeks after the step's work ended, and on 26 December no real firm has started a month. Whether it was met is written here on that day, yes or no.
+*(Picked by the founder on 26 December 2026 from two versions worded by Claude.)* **Changed on 26 December.** The founder's first pick that morning was "By 30 January 2027 one real firm has started a month". That line can't be met before January, so the founder replaced it with one that can be checked now. Where it stands: the pages are written and the founder approved their wording; the weekly report is built and tested, and its first scheduled run comes on the first Monday after the merge; the Monday drafting task was set up on 26 December at 09:40 UTC and **has not run yet**: its first run is due on Monday 28 December 2026 at 8:47 am in Karachi.
+
+Next goal, kept from the first pick: by 30 January 2027 one real firm has started a month. On 26 December none has. Whether it was met is written here on that day, yes or no.
 
 Route: On my own
 Hours: 1 to 2 of my own time
@@ -20,9 +22,9 @@ Claude drafted the go-to-market documents and built the weekly report. On 25 Dec
 - [Pipeline](../venture/docs/gtm/pipeline.md), with two content drafts and a weekly schedule for the report
 - [Weekly report, 25 December](../venture/docs/gtm/pipeline-report.md), from [this tool](../venture/toolkit/gtm-pipeline/README.md)
 
-**What the report says:** 0 paying customers, 5 talks, 137 firms contacted or met. Every stage after the first talk is empty. Step 41's cold email won no customer, so its cost per customer is "none won yet".
+**What the report says:** 0 paying customers, 8 talks, 140 firms contacted or met (on the newer main, which has three more talks without a date; on 25 December it was 5 and 137). Every stage after the first talk is empty. Step 41's cold email won no customer, so its cost per customer is "none won yet".
 
-**What was checked:** 25 of 25 report tests pass, and the tracker checker's 50. Each guard was broken on purpose and a test caught it, 43 of 43, and four ordinary updates of the cost file left every test passing ([record](evidence/broken-guards.txt), 25 December, after Codex's second review). The report's numbers match step 41's funnel. Both commands of the proposed schedule ran by hand; with a name typed into the deals file, both failed and no report came out.
+**What was checked:** 29 of 29 report tests pass, and the tracker checker's 50. Each guard was broken on purpose and a test caught it, 48 of 48, and ten ordinary updates of the cost file, the tracker and the deals file left every test passing ([record](evidence/broken-guards.txt), 26 December, after Codex's third review). The report's numbers match step 41's funnel. Both commands of the proposed schedule ran by hand; with a name typed into the deals file, both failed and no report came out.
 
 ## Claims we can't prove
 
@@ -64,8 +66,9 @@ The step wants the founder to choose the segments and their order before the AI 
 
 ## Not done yet
 
-- **The "Done when": no real firm has started a month.** Due 30 January 2027
-- A drafting task for content or outreach: the founder decided on 26 December not to set one up now
+- The Monday drafting task's first run, due 28 December 2026. Set up, not run
+- The next goal: no real firm has started a month. Due 30 January 2027
+- Cold outreach and its three older scheduled tasks: paused until the founder says "resume"
 - The report's first scheduled run (the first Monday after the push)
 - The co-founder talk ([questions ready](evidence/first-salesperson-questions.md))
 - The brand voice skill in the founder's own session and in Codex, and whether it loads unasked. Its three tests passed on 26 December in new cloud sessions that were told to read it ([record](evidence/brand-voice-tests-2026-12-26.md))
@@ -115,6 +118,20 @@ Not fixed, and why:
 | A name typed into a `source` line of the cost file | The report never prints it, and a test shows that. The file itself is public in Git like every other file, so the rule "no names in Git" covers it, and the file's first line says so |
 | The academy's own example says Ledger Desk "sells to three segments" | It is in the academy's README, which this fork doesn't edit |
 
+## Codex's third review, 26 December 2026
+
+Codex read the fixes and the founder's lines and graded the step **6 out of 10**. It agreed with 3 of 3 on the brand voice tests and held the merge for three things. Claude tried each, found each true, and repaired them in one round, each with a test that failed first ([the four tests that failed](evidence/codex-third-review-failing-first.txt), [the guards](evidence/broken-guards.txt)). Codex has not read these repairs.
+
+| # | What Codex found | What was done |
+| --- | --- | --- |
+| 1 | Ordinary updates still stopped the Monday report at its own tests: $12 of spend on the cold channel, a valid entry after 15 January, a late reply from a December prospect | **Fixed.** The test of step 41's baseline now reads only the day of the first message and the kind of firm, which a later reply doesn't change. The tests on the committed files no longer assume hours-only spend or a fixed date. Ten ordinary updates of the three files are now tried on purpose, and all tests must pass |
+| 2 | Typed values could still reach the report or its log: a phone-shaped number in a count, a wrong date in the tracker, a row's ID | **Fixed.** No number above 99,999 is taken anywhere in the cost file, and the error doesn't repeat it. Tracker errors name the row number, never the date typed or the ID |
+| 3 | One ask could be counted twice, or in two different weeks | **Fixed in part.** One day has one entry; a second entry for the same day is refused. "This week" is now the last full week, Monday to Sunday, on whichever day the report is made, so Monday's run and a run by hand on Tuesday count the same week. **Not fixable in code:** the same ask written under two different days, and an ask written down after that week's report. Both are said in the report tool's notes |
+| | The reflection line "five talks with no request at the end" says more than the records, which show only that no next step was recorded | **Not changed by Claude:** it is the founder's line. One corrected option was sent to the founder |
+| | Smaller points: the outreach instructions both skipped and retried a firm marked "started"; the toolkit page told the founder to add a channel in a file that now refuses it; "a name anywhere in the file stops the report" was too broad | **Fixed** in the wording |
+
+Still open after it: the two local drafts say "[city]" where the brand rule says Pakistan, and two drafts for trades owners give no place. The founder approved the messages as written on 26 December, so Claude left them.
+
 ## Dr. Gilsdorf rounds
 
 *Claude's grades, 24 December 2026.* Round 1: 5/10, the messages mixed proven and unproven claims, a content draft said something the rehearsal record doesn't show, and the playbook had one session count wrong. Round 2: 6/10, those are fixed; what is left needs the founder. Round 3, 25 December: 6.25/10, after Claude argued for another plan and the founder decided. Second AI: 5/10, before the fixes above.
@@ -122,12 +139,12 @@ Not fixed, and why:
 | Rubric line | Points | Claude | Why |
 | --- | --- | --- | --- |
 | Real evidence | 2 | 1.25 | Real sends and talks, no customer; no segment has proof |
-| Builds what the step asks | 2 | 1.5 | Every document exists; the report's schedule hasn't run yet |
+| Builds what the step asks | 2 | 1.5 | Every document exists. A drafting task is set up; neither it nor the report has made a scheduled run yet |
 | Tested and measured | 2 | 1.5 | The report is tested and matches step 41. The skill's three tests passed once each on 26 December. The messages are tried on nobody |
 | Honest reasoning | 1 | 0.5 | Gaps are stated. The founder chose between two plans, against Claude's second recommendation; the reason was picked from options that Claude worded |
 | Safety, isolation, privacy and spend | 2 | 1.75 | Nothing sent, IDs only, no key, no AI cost for the report |
 | NOTES in my own words | 1 | 0.5 | On 26 December the founder picked every line from options that Claude worded |
-| **Total** | **10** | **7** | At the pass mark, by Claude's own count. The grade before 26 December was 6.25. Codex has not graded this version |
+| **Total** | **10** | **7** | At the pass mark, by Claude's own count, against the "Done when" of 26 December. The grade before 26 December was 6.25. Codex gave 6 on 26 December, before the repairs of its third review and before the new "Done when"; it has not graded this version |
 
 ## Practice
 
@@ -146,7 +163,9 @@ Missed: question 10, Domain 7, Unit Economics, Pricing and Growth (7.3 Channels 
 - The founder's second answer of 26 December, "A1 B2 C2 D3", is the same as the example line in the question. The coordinator asked the founder to correct any letter that isn't theirs; none was corrected when this was written.
 - "Approved as written" covers the three pages as they were on 26 December, with claim C5 unchanged.
 - The lawyer's date was dropped on the coordinator's report of the founder's step 49 answer (wait until a firm is close to signing). Claude did not see that answer itself.
-- "4 b" is about the drafting task only. The Monday report, accepted on 24 December, stays.
+- "4 b" (no drafting task now) was the founder's answer at 09:14 UTC on 26 December. Picking the new "Done when" at 09:38 UTC replaced it: the question said so. The Monday report, accepted on 24 December, stays.
+- The Monday task writes its drafts into the project's files, not into Git, because Claude doesn't commit. It uses placeholders, never a name.
+- The third Codex review is reported from its written answer. Claude tried its three findings itself before repairing them.
 - Claude marked the practice answers from the key's letters and domain lines, without reading the questions for this.
 
 ## Reflection

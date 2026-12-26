@@ -18,7 +18,7 @@ Then:
 2. Who gets a draft depends on the segment:
    - Firms near the founder: only the people in the founder's private list whom the founder marked "ask for an introduction" or "go back to". Don't look for new firms.
    - Any other segment: firms with the status "listed" in the tracker, in that segment. If there are fewer than the batch needs, draft for those and say how many are missing. Don't look for new firms: finding them is its own job, which the founder starts.
-   Leave out anybody who said no or opted out, and every ID that already has a line in the private file drafts.csv (id, date). That file is the record of what was drafted, also by a run that stopped halfway.
+   Leave out anybody who said no or opted out, and every ID whose line in the private file drafts.csv (id, date, state) says "drafted". An ID whose line says "started" is not left out: step 3 says what to do with it. That file is the record of what was drafted, also by a run that stopped halfway.
 3. For each firm, in this order:
    a. Open the firm's own site and read [one fact from their site] today. If the site doesn't open, write nothing for this firm, in no file: it stays free for the next run. Count it as skipped.
    b. Add its line to drafts.csv with the state "started" (id, date, state).

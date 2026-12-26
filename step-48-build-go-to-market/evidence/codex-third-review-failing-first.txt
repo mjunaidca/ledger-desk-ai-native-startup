@@ -1,0 +1,29 @@
+Codex's third review, 26 December 2026: the new tests, run before the repair.
+Run by Claude in the cloud, 26 December 2026, about 09:38 UTC. The tests were written first and run on the code as Codex read it.
+
+not ok 12 - the week counted is the last full Monday to Sunday, on whichever day the report is made
+not ok 22 - one day has one entry of asks, so the same ask is not counted twice
+not ok 23 - a number shaped like a phone number is refused wherever it is typed, and not repeated
+not ok 24 - an error about the tracker names the row, never what the row says
+# pass 25
+# fail 4
+
+After the repair: 29 of 29 pass (see broken-guards.txt).
+
+Finding 1 was tried another way: the ten ordinary updates of break-guards.mjs, run against the report and the tests as Codex read them.
+
+STILL OK | One more hour on the cold channel | 75 tests pass
+STILL OK | Hours and money for the people the founder knows | 75 tests pass
+STILL OK | A channel becomes active | 75 tests pass
+STILL OK | Ten people asked for an introduction | 75 tests pass
+STOPPED  | Twelve dollars spent on the cold channel | an ordinary update of the committed costs, states and asks still makes a report
+STOPPED  | An ask recorded in the second half of January | an ordinary update of the committed costs, states and asks still makes a report
+STOPPED  | A December prospect replies late with a no | the December cold sends agree with step 41's funnel page, number for number
+STOPPED  | A December prospect opts out | the December cold sends agree with step 41's funnel page, number for number
+STOPPED  | A listed firm gets its first message on 20 January | an ordinary update of the committed costs, states and asks still makes a report
+STOPPED  | A firm tries a made-up month on 20 January | an ordinary update of the committed costs, states and asks still makes a report
+
+After the repair all ten leave every test passing (the end of broken-guards.txt).
+
+Assumed by Claude:
+- A test that fails before the repair and passes after it is enough to show the repair.

@@ -2,15 +2,15 @@
 
 *Step 48, 24 December 2026. Drafted by Claude. No message was sent and nothing was published. The founder paused all outreach and its scheduled tasks on 9 December 2026, and only the founder can restart them.*
 
-**What is scheduled, plainly: one thing.** The weekly report runs on a timer once it is on main. **The content task and the outreach task have no schedule, and none is set up,** by Claude or by anyone, until the founder writes "resume". The days and times beside them in the table are a proposal, not a timer. **On 26 December 2026 the founder decided against a drafting task for now:** the other steps are finished first, and a schedule can be set up after that ([decision log](../decision-log.md)).
+**What is scheduled, plainly: two things.** The weekly report runs on a timer once it is on main. Since 26 December 2026 a **Monday drafting task** is set up as well: every Monday at 8:47 am in Karachi it drafts one short piece and up to 5 requests for an introduction, with placeholders instead of names, into the project's files, and tells the founder. It sends nothing and uses no mailbox. **Set up on 26 December 2026 at 09:40 UTC. It has not run yet; its first run is due on 28 December 2026.** Its instructions are in [monday-drafts.prompt.md](../../toolkit/gtm-pipeline/tasks/monday-drafts.prompt.md). **Cold outreach and its three older scheduled tasks stay paused,** and the outreach task below has no schedule, until the founder writes "resume". The days and times beside them in the table are a proposal, not a timer. On 26 December 2026 the founder first decided against a drafting task, and later the same day chose a "Done when" that includes one ([decision log](../decision-log.md)).
 
 ## What runs, and who decides
 
 | Part | When (proposed, Karachi time) | Claude does | The founder does | State |
 | --- | --- | --- | --- | --- |
 | **Weekly report** | Monday 07:30 | Counts firms by segment and stage, and cost by channel. Uses no AI and no key | Reads it, picks one number to move | Built, run by hand ([25 December](pipeline-report.md)). **Starts when the founder pushes it to main** |
-| **Content** | Monday 09:00, proposed only | Drafts one short piece from a result already in the repo | Approves, changes or rejects it. Publishes it themselves | Two examples below. **No schedule. None is made while the pause lasts** |
-| **Outreach** | Tuesday 09:00, proposed only | Drafts up to 10 messages for the open segment | Approves each one | **Paused, no schedule.** Needs "resume" and the checklist below |
+| **Content, and requests for an introduction** | Monday 8:47 am, the Monday drafting task | Drafts one short piece from a result already in the repo, and up to 5 requests for an introduction with placeholders | Approves, changes or rejects each. Publishes and sends them themselves | **Set up 26 December 2026. First run due 28 December; not run yet** |
+| **Outreach to firms the founder doesn't know** | Tuesday 09:00, proposed only | Drafts up to 10 messages for the open segment | Approves each one | **Paused, no schedule.** Needs "resume" and the checklist below |
 
 Every draft stops at the founder. No part of this can send or publish: the task instructions forbid it, and the report has no way to.
 
@@ -18,7 +18,7 @@ Every draft stops at the founder. No part of this can send or publish: the task 
 
 The [tool](../../toolkit/gtm-pipeline/) reads the tracker, a list of stages reached after the first talk, and the hours and money of each channel. It compares each channel's cost per customer with step 41.
 
-The report is public. So every label it prints is fixed in its code, and the file the founder updates holds only numbers, dates and a state from a short list. A name typed into that file stops the report, and the error doesn't repeat it. Writing down an hour, some money or an ask doesn't stop it: the tests that run before the report use their own fixed figures.
+The report is public. So every label it prints is fixed in its code, and the file the founder updates holds only numbers, dates and a state from a short list. A name typed there as a label, a state, a note or any new field stops the report, and the error doesn't repeat it. A `source` line in that file is never printed, but the file itself is public in Git, so no name goes there either. Writing down an hour, some money or an ask doesn't stop it: the tests that run before the report use their own fixed figures.
 
 **Step 41 won no customer, so its cost per customer is "none won yet", not $0 and not $25.** The report says this until a firm pays.
 

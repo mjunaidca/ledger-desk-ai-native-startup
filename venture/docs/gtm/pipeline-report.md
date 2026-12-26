@@ -1,8 +1,8 @@
 # Weekly pipeline report
 
-*Made on 2026-12-25. "This week" is 2026-12-18 to 2026-12-24; anything dated today is in the totals now and in next week's count. Made by `venture/toolkit/gtm-pipeline/report.mjs` from the tracker, the deals file and the channel costs; don't edit by hand. Counts only: no firm or person is named. Rehearsals with made-up firms are never counted.*
+*Made on 2026-12-25. "This week" is the last full week, Monday 2026-12-14 to Sunday 2026-12-20; anything dated after it is in the totals now and in a later week's count. Made by `venture/toolkit/gtm-pipeline/report.mjs` from the tracker, the deals file and the channel costs; don't edit by hand. Counts only: no firm or person is named. Rehearsals with made-up firms are never counted.*
 
-**0 paying customers. 5 talks held, 137 firms contacted or met.** This week: 0 first messages, 0 people asked for an introduction, 0 talks, 0 deals moved. **Nothing dated has been recorded for 15 days** (last: 2026-12-10). Either nothing happened or the files are behind.
+**0 paying customers. 8 talks held, 140 firms contacted or met.** This week: 0 first messages, 0 people asked for an introduction, 0 talks, 0 deals moved. 3 talk(s) have no date, so they are in no week. **Nothing dated has been recorded for 15 days** (last: 2026-12-10). Either nothing happened or the files are behind.
 
 ## Where each firm is now, by segment and stage
 
@@ -11,14 +11,14 @@
 | Listed | 0 | 106 | 0 |
 | Contacted | 0 | 117 | 15 |
 | Replied | 0 | 0 | 0 |
-| Talk held | 4 | 1 | 0 |
+| Talk held | 7 | 1 | 0 |
 | Tried a made-up month | 0 | 0 | 0 |
 | Pilot agreed | 0 | 0 | 0 |
 | First month signed | 0 | 0 | 0 |
 | Order form signed | 0 | 0 | 0 |
 | Paying | 0 | 0 | 0 |
 | Closed (said no, or we stopped) | 0 | 0 | 0 |
-| **All firms** | **4** | **224** | **15** |
+| **All firms** | **7** | **224** | **15** |
 
 Every stage after the first talk is empty in every segment.
 
@@ -27,7 +27,7 @@ Every stage after the first talk is empty in every segment.
 | Channel | State | Contacted or met | Replied or met | Talks | Paying | Known spend | CAC | Against step 41 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cold email and contact forms | paused | 132 | 0 | 0 | 0 | At least $25.00 | None won yet | This is the baseline channel |
-| People the founder knows | no plan yet | 5 | 5 | 5 | 0 | Not recorded | None won yet | Nothing to compare yet |
+| People the founder knows | no plan yet | 8 | 8 | 8 | 0 | Not recorded | None won yet | Nothing to compare yet |
 | Other first contacts (phone, LinkedIn, communities, Facebook) | not started | 0 | 0 | 0 | 0 | Not recorded | None won yet | Nothing to compare yet |
 | AI app directories | submitted, in review | 0 | 0 | 0 | 0 | Not recorded | None won yet | Nothing to compare yet |
 | *Baseline: step 41, cold email, 24 December 2026* |  | 132 | 0 | 0 | 0 | At least $25.00 | None won |  |

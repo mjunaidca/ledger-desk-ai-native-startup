@@ -1,6 +1,6 @@
 # Weekly content draft
 
-***This task has no schedule, and none is set up.** The founder paused outreach and its scheduled tasks on 9 December 2026, and no new scheduled task is made until the founder says "resume". Until then the founder starts a run by hand, if at all ([pipeline.md](../../../docs/gtm/pipeline.md)).*
+***This task has no schedule of its own.** Since 26 December 2026 the weekly piece is drafted by the Monday drafting task ([monday-drafts.prompt.md](monday-drafts.prompt.md)), into the project's files. This older text is kept for a run by hand that writes into the repository. The founder paused outreach and its scheduled tasks on 9 December 2026, and no new scheduled task is made until the founder says "resume". Until then the founder starts a run by hand, if at all ([pipeline.md](../../../docs/gtm/pipeline.md)).*
 
 ```text
 Draft one short piece (120 to 200 words) for Ledger Desk. You draft only: never publish, send, post, commit or push.

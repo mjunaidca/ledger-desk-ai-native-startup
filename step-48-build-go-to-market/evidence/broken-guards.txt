@@ -1,8 +1,8 @@
 Each guard of the weekly report and of the tracker's talk dates was broken on purpose, one at a time, in a throwaway copy.
-25 December 2026, about 11:04 UTC, after the fixes that followed Codex's second review. Again: node venture/toolkit/gtm-pipeline/break-guards.mjs
-The last four lines are not breaks: they are ordinary updates of channels.json, and every test has to stay green.
+26 December 2026, about 09:40 UTC, after the repairs that followed Codex's third review. Again: node venture/toolkit/gtm-pipeline/break-guards.mjs
+The last ten lines are not breaks: they are ordinary updates of channels.json, the tracker and deals.csv, and every test has to stay green.
 
-ALL PASS | Nothing broken | 75 tests pass
+ALL PASS | Nothing broken | 79 tests pass
 NOTICED  | No customer: divide anyway | with no paying customer the report says none won yet, never $0 or infinity; an unrecorded cost is said, and is never treated as zero
 NOTICED  | Cost not divided by customers | two paying customers: hours at the rate plus money, divided by both
 NOTICED  | Unrecorded cost treated as 0 | an unrecorded cost is said, and is never treated as zero
@@ -20,12 +20,17 @@ NOTICED  | Straight to paying | no stage is skipped: a firm cannot go straight t
 NOTICED  | Move after closing accepted | the same stage twice, a step back, and a move after closing are refused
 NOTICED  | Future deal date accepted | dates in the future, before the talk or not real are refused
 NOTICED  | Date before the talk accepted | dates in the future, before the talk or not real are refused
-NOTICED  | Future tracker date accepted | dates in the future, before the talk or not real are refused
+NOTICED  | Future tracker date accepted | an error about the tracker names the row, never what the row says; dates in the future, before the talk or not real are refused
 NOTICED  | Error repeats the typed value | a deal needs a firm we have talked with; a name typed into the deals file is refused and never repeated
-NOTICED  | Tracker not checked | a broken tracker stops the report
+NOTICED  | Tracker not checked | an error about the tracker names the row, never what the row says; a broken tracker stops the report
 NOTICED  | A firm that said no is not closed | each firm is in exactly one stage of one segment; a firm that says no after a trial is closed, keeps its talk and its deals, and does not stop the report
-NOTICED  | The week includes the day of the report | a week is the seven days before the report, both ends included
-NOTICED  | A week of eight days | a week is the seven days before the report, both ends included; each day is in exactly one weekly report, also a Monday after 07:30
+NOTICED  | The week includes the day of the report | the week counted is the last full Monday to Sunday, on whichever day the report is made; each day is in exactly one weekly report, also a Monday after 07:30
+NOTICED  | A week of eight days | the week counted is the last full Monday to Sunday, on whichever day the report is made; each day is in exactly one weekly report, also a Monday after 07:30; one day has one entry of asks, so the same ask is not counted twice
+NOTICED  | The week moves with the day the report is made | the week counted is the last full Monday to Sunday, on whichever day the report is made
+NOTICED  | Two entries of asks for one day | one day has one entry of asks, so the same ask is not counted twice
+NOTICED  | A number shaped like a phone number is printed | a number shaped like a phone number is refused wherever it is typed, and not repeated
+NOTICED  | A tracker error repeats the row ID | an error about the tracker names the row, never what the row says
+NOTICED  | A tracker error repeats a typed date | an error about the tracker names the row, never what the row says
 NOTICED  | Quiet weeks not flagged | eight quiet days are flagged, seven are not; people asked for an introduction are counted on the day of the ask, before any talk
 NOTICED  | Two channels with one ID | channel costs and the baseline must be numbers, and one ID is one channel
 NOTICED  | Hours that are not a number | channel costs and the baseline must be numbers, and one ID is one channel
@@ -35,20 +40,26 @@ NOTICED  | A baseline cost that is not a number | channel costs and the baseline
 NOTICED  | A name typed into a new field of channels.json is let through | a person's or a firm's name typed anywhere in channels.json never reaches the public report or the log; every label of a channel is one of the fixed ones, and a state comes from the list; which first contact belongs to which channel is fixed in code: a file cannot move firms between channels
 NOTICED  | A name as a channel state is printed | a person's or a firm's name typed anywhere in channels.json never reaches the public report or the log; an ask needs a real date that is not in the future and a whole number of people
 NOTICED  | A channel with no row | every label of a channel is one of the fixed ones, and a state comes from the list
-NOTICED  | One first contact in two channels | the December cold sends agree with step 41's funnel page, number for number; a firm that said no still counts as contacted and replied; which first contact belongs to which channel is fixed in code: a file cannot move firms between channels
+NOTICED  | One first contact in two channels | the counting itself gives step 41 its numbers: cold firms with no reply, spend from hours; a firm that said no still counts as contacted and replied; which first contact belongs to which channel is fixed in code: a file cannot move firms between channels
 NOTICED  | A first contact in no channel | which first contact belongs to which channel is fixed in code: a file cannot move firms between channels
 NOTICED  | An ask dated after the report | an ask needs a real date that is not in the future and a whole number of people
 NOTICED  | An ask without a real date | an ask needs a real date that is not in the future and a whole number of people
 NOTICED  | An ask for half a person | an ask needs a real date that is not in the future and a whole number of people
-NOTICED  | Every ask counted in this week | people asked for an introduction are counted on the day of the ask, before any talk
+NOTICED  | Every ask counted in this week | people asked for an introduction are counted on the day of the ask, before any talk; one day has one entry of asks, so the same ask is not counted twice
 NOTICED  | An ask is not dated activity | people asked for an introduction are counted on the day of the ask, before any talk
 NOTICED  | A count reported elsewhere that is not a number | an ask needs a real date that is not in the future and a whole number of people
-NOTICED  | The baseline's replies differ from step 41's page | the December cold sends agree with step 41's funnel page, number for number
-NOTICED  | The baseline's talks differ from step 41's page | the December cold sends agree with step 41's funnel page, number for number
-NOTICED  | The baseline's customers differ from step 41's page | the December cold sends agree with step 41's funnel page, number for number
-43 of 43 broken guards made a test fail
-STILL OK | One more hour on the cold channel | 75 tests pass
-STILL OK | Hours and money for the people the founder knows | 75 tests pass
-STILL OK | A channel becomes active | 75 tests pass
-STILL OK | Ten people asked for an introduction | 75 tests pass
-4 of 4 ordinary updates left every test passing
+NOTICED  | The baseline's replies differ from step 41's page | step 41's baseline agrees with its funnel page, and with the December sends in the tracker, whatever happened to them since
+NOTICED  | The baseline's talks differ from step 41's page | step 41's baseline agrees with its funnel page, and with the December sends in the tracker, whatever happened to them since
+NOTICED  | The baseline's customers differ from step 41's page | step 41's baseline agrees with its funnel page, and with the December sends in the tracker, whatever happened to them since
+48 of 48 broken guards made a test fail
+STILL OK | One more hour on the cold channel | 79 tests pass
+STILL OK | Hours and money for the people the founder knows | 79 tests pass
+STILL OK | A channel becomes active | 79 tests pass
+STILL OK | Ten people asked for an introduction | 79 tests pass
+STILL OK | Twelve dollars spent on the cold channel | 79 tests pass
+STILL OK | An ask recorded in the second half of January | 79 tests pass
+STILL OK | A December prospect replies late with a no | 79 tests pass
+STILL OK | A December prospect opts out | 79 tests pass
+STILL OK | A listed firm gets its first message on 20 January | 79 tests pass
+STILL OK | A firm tries a made-up month on 20 January | 79 tests pass
+10 of 10 ordinary updates left every test passing
