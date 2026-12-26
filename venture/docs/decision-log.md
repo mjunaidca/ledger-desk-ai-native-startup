@@ -1016,6 +1016,16 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 - "What would change it" for the main decision and the AI expert is Claude's wording, for the founder to change.
 - "What would change it" for the choice after the test, and for the four rows after it, is Claude's wording too.
 
+## The design release (26 December 2026)
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-26 | A reviewer may reject one entry of a month and still approve the rest | Reject the whole list (how it was); reject one entry (used) | Me, a yes at 03:11 UTC to Claude's question | No reason of mine is recorded | `venture/product/src/month/work.ts`, `venture/product/test/approval/` | Nobody has tried it yet on an entry whose document is not complete |
+
+### Assumed by Claude (the design release)
+
+- The yes and its time are taken from the coordinator's report, another Claude.
+
 ## Step 12: five more talks (26 December 2026)
 
 | Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
