@@ -213,7 +213,7 @@ export function SetUp() {
         <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
           <li>Ledger Desk compares the books with outside statements and drafts the entries that are missing.</li>
           <li>It asks about what it can't settle.</li>
-          <li>A reviewer approves each entry and signs, on our own page, with a passkey. The AI never does.</li>
+          <li>A reviewer approves the entries on our own page, with a passkey. One touch can approve a whole list. Then the reviewer signs the month. The AI never does.</li>
         </ul>
       </section>
       {now < 0 ? <Button className="w-full" asChild><a href="/">See how it stands</a></Button> : <HomeLink>Go to the home page</HomeLink>}

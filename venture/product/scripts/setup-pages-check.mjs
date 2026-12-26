@@ -140,6 +140,9 @@ try {
     await page.waitForURL("**/start");
     await sees("Your firm's name");
     check("setup: a new person sees all five steps from the start", (await page.locator("ol > li").count()) === 5);
+    // 26 December 2026: one touch approves a list since 25 December, so the page no longer says each entry is approved by itself.
+    const words = await page.locator("body").innerText();
+    check("setup: it says one touch can approve a list and the reviewer then signs, not that each entry is approved", words.includes("One touch can approve a whole list") && words.includes("signs the month") && !words.includes("approves each entry"));
     await shot("start-1-firm");
     await page.getByLabel("Your firm's name").fill("Made-up Books");
     await press("Open the firm");

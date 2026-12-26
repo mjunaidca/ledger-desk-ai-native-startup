@@ -57,7 +57,7 @@ function StartMonth() {
           <ol className="list-decimal space-y-1 pl-5">
             <li>Ledger Desk compares the books with outside statements and drafts the entries that are missing.</li>
             <li>It asks about what it can't settle.</li>
-            <li>A reviewer approves each entry and signs, on our own page.</li>
+            <li>A reviewer approves the entries on our own page. One touch can approve a whole list. Then the reviewer signs the month.</li>
           </ol>
         </div>
       )}
