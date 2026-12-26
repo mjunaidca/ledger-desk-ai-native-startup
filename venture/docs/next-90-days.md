@@ -1,6 +1,6 @@
 # The next ninety days
 
-*Step 51, 24 December 2026, brought up to date on 26 December. **The three things are the founder's to choose, and are empty.** Claude has listed only what is already promised and what is open.*
+*Step 51, 24 December 2026, brought up to date on 26 December. The founder chose the three things on 26 December, from picks and reasons worded by Claude. The rest is what is already promised and what is open.*
 
 Ninety days from 26 December 2026 end on 26 March 2027.
 
@@ -8,9 +8,9 @@ Ninety days from 26 December 2026 end on 26 March 2027.
 
 | | What | Why it matters most | How I will know it worked (a number and a date) |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Finish Part II | It restarts the company | Part II is done by 10 January 2027 |
+| 2 | Take the week away | Nobody has tested whether the company runs without me | Away 11 to 15 January. What stopped is listed by 18 January |
+| 3 | Ask 10 people for an introduction to a firm | Whether a firm will pay is still open | 10 asks on record by 31 January 2027 |
 
 ## Dates that already bind
 
@@ -30,7 +30,7 @@ Ninety days from 26 December 2026 end on 26 March 2027.
 
 ## What is open, to choose from
 
-In no order. Claude recommends none before the founder picks.
+Listed by Claude before the founder picked, in no order.
 
 - **Selling:** ask firms for a first month; submit the directory listing; phone ten firms
 - **Proof:** collect 20 real hard cases with the accountant; time one reviewer's month; ask firms what waiting for the client costs them, which three of three named as the slow part ([synthesis](../evidence/interviews/synthesis-2.md))
