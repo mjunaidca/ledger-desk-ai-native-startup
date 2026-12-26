@@ -33,7 +33,6 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | Security review of the sign-in code (a separate Claude, not Codex) | Done, on the version before the fixes: not safe to release. See below |
 | On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). The repaired version, `667f0eaf`, since about 10:10 UTC: its looks passed too. The repaired sign-in itself was only tested, because staging has no real identity provider |
 | On the main branch and on production | Live since 10:46 UTC on 26 December, commit `510d970c`, version `eed0394b`: [production, 26 December](evidence/production-26-dec.md). The 84 cross-tenant checks on this version [all passed](evidence/cross-tenant-production-2026-12-26.txt) |
-| Tagged | Not done yet |
 | The status board under 3 seconds for three clients | **Met on staging:** 1.8, 1.6 and 1.8 seconds, three runs on 26 December; 6.1 just before ([measurements](evidence/status-board-staging.md)). The repaired version: 2.0, 1.4 and 1.3. A screen with four parts at once took 3.0 to 3.6 |
 | The sandbox renewing itself every night on staging | **Shown once, with the clock moved. A real night not seen yet.** On version `0e501586`, before the last fixes, which don't touch it: [the test](evidence/sandbox-renewal-staging.md) |
 
