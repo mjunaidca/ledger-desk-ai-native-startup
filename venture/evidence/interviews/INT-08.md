@@ -4,7 +4,7 @@
 
 | Tracker ID | Role | Segment | State | Size band | Date held | Channel | Group (variant) | Said they set up the guide | Consent: notes / recording |
 |---|---|---|---|---|---|---|---|---|---|
-| L-007 | Not stated. The answers show someone who does the only check on a junior's work | Local accounting firm that keeps books for at least one US client, reported beside profile 4 (`venture/docs/discovery/target-profile.md`) | Pakistan: inferred by Claude from the Urdu in the answers, not said by me | Not stated | Not stated; left empty in the tracker | Not stated. `unknown` in the tracker since 26 December 2026; before that it said `warm_intro`, which Claude had inferred | Does not apply (no outreach message) | Does not apply | Notes: yes, public and without the person's name (my answer above, 26 December 2026). Whether they were told that a course reviewer and an AI read the notes is not stated / Recording: not stated |
+| L-007 | Chartered accountant (CA), working in a job: the founder's report of 26 December 2026. It was first given as "CA Internee" and corrected the same day: "I mean those are CAs on jobs..." Whether they are a qualified member wasn't checked. The answers show someone who does the only check on a junior's work | Local accounting firm that keeps books for at least one US client, reported beside profile 4 (`venture/docs/discovery/target-profile.md`) | Pakistan: inferred by Claude from the Urdu in the answers, not said by me | Not stated | Not stated; left empty in the tracker | By phone: the founder's report of 26 December 2026 ("Verbal on phone"). The tracker's column is about the first contact, which is still not recorded: `unknown` since 26 December 2026; before that it said `warm_intro`, which Claude had inferred | Does not apply (no outreach message) | Does not apply | Notes: yes, public and without the person's name (my answer above, 26 December 2026). Whether they were told that a course reviewer and an AI read the notes is not stated / Recording: not stated |
 
 Whether this person is my student, someone I knew before or new to me is not stated, and neither is how we met.
 
@@ -49,3 +49,4 @@ Whether this person is my student, someone I knew before or new to me is not sta
 - "O" in my notes labels the person speaking. It is not read as "owner".
 - "Before that a receipt app, we stopped" means the firm had paid for the app.
 - "One loan payment was sitting fully in expense" means the part that repays the loan should not have been an expense.
+- (26 December 2026, evening) "Those are CAs on jobs" covers INT-06 to INT-09, and "verbal" by phone or at a place is how the talk was held, not how we first met.

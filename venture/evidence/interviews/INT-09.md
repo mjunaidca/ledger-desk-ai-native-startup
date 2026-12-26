@@ -4,7 +4,7 @@
 
 | Tracker ID | Role | Segment | State | Size band | Date held | Channel | Group (variant) | Said they set up the guide | Consent: notes / recording |
 |---|---|---|---|---|---|---|---|---|---|
-| None. The tracker has no profile for a company's own finance team, and `local_firm` means an accounting firm | Not stated. The answers show someone who reviews the month after the accounts manager, with directors above them | A retailer with several stores: its own books, no client. It fits none of the profiles in `venture/docs/discovery/target-profile.md` | Pakistan: inferred by Claude from the Urdu in the answers, not said by me | Not stated | Not stated | Not stated | Does not apply (no outreach message) | Does not apply | Notes: yes, public and without the person's name (my answer above, 26 December 2026, as Claude reads it). Whether they were told that a course reviewer and an AI read the notes is not stated / Recording: not stated |
+| None. The tracker has no profile for a company's own finance team, and `local_firm` means an accounting firm | Chartered accountant (CA), working in a job: the founder's report of 26 December 2026. It was first given as "CA Internee" and corrected the same day: "I mean those are CAs on jobs..." Whether they are a qualified member wasn't checked. The answers show someone who reviews the month after the accounts manager, with directors above them | A retailer with several stores: its own books, no client. It fits none of the profiles in `venture/docs/discovery/target-profile.md` | Pakistan: inferred by Claude from the Urdu in the answers, not said by me | Not stated | Not stated | By phone: the founder's report of 26 December 2026 ("Verbal on phone"). | Does not apply (no outreach message) | Does not apply | Notes: yes, public and without the person's name (my answer above, 26 December 2026, as Claude reads it). Whether they were told that a course reviewer and an AI read the notes is not stated / Recording: not stated |
 
 Whether this person is my student, someone I knew before or new to me is not stated, and neither is how we met.
 
@@ -44,3 +44,4 @@ Whether this person is my student, someone I knew before or new to me is not sta
 - It is in Pakistan, because the answers mix in Urdu.
 - Q1 to Q5 are the order of the pasted questions, not the guide's own numbers.
 - "They fixed it" means the supplier's bill was booked in November.
+- (26 December 2026, evening) "Those are CAs on jobs" covers INT-06 to INT-09, and "verbal" by phone or at a place is how the talk was held, not how we first met.

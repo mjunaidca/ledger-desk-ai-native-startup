@@ -23,7 +23,7 @@ These counts cover all ten files, and each answers a different question.
 | Reported, with a file | 10 | INT-01 to INT-10 |
 | With local accounting firms, the kind of firm the local firm profile names | 7 | INT-01 to INT-04, INT-06 to INT-08 |
 | Of those 7, role and work on client closes stated by the founder | 4 | INT-01 to INT-04. For INT-04 the last three months aren't mentioned |
-| Of those 7, seen only from the answers | 3 | INT-06 to INT-08: a client month that was checked is described, but the job and the day aren't stated |
+| Of those 7, work on client closes seen only from the answers | 3 | INT-06 to INT-08: a client month that was checked is described. The founder said on 26 December 2026 that all three are chartered accountants working in jobs; the day isn't stated |
 | Beside every written profile | 3 | INT-05, INT-09, INT-10 |
 | Counted toward the ten that step 12 asks for | 8 | The 7, and INT-05 by the founder's decision of 11 December 2026 |
 
