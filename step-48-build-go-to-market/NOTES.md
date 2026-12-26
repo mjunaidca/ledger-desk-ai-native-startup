@@ -145,6 +145,7 @@ Missed: question 10, Domain 7, Unit Economics, Pricing and Growth (7.3 Channels 
 - "30 January" and "10 January" in those options mean 2027.
 - The founder's second answer of 26 December, "A1 B2 C2 D3", is the same as the example line in the question. The coordinator asked the founder to correct any letter that isn't theirs; none was corrected when this was written.
 - "Approved as written" covers the three pages as they were on 26 December, with claim C5 unchanged.
+- The lawyer's date was dropped on the coordinator's report of the founder's step 49 answer (wait until a firm is close to signing). Claude did not see that answer itself.
 - "4 b" is about the drafting task only. The Monday report, accepted on 24 December, stays.
 - Claude marked the practice answers from the key's letters and domain lines, without reading the questions for this.
 

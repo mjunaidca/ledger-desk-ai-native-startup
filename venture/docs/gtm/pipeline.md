@@ -63,7 +63,7 @@ So the two kinds of message in [messages.md](messages.md) stay apart. The resear
 4. Each talk follows the talk sheet of 25 December and ends with [the pilot request](sales-playbook.md#the-talk). The sheet is in the project's files, not in Git yet.
 5. Record every ask on the day it is made, also the ones that go nowhere: a date and a count in `introduction_asks` in [channels.json](../../toolkit/gtm-pipeline/channels.json), never a name. The weekly report then shows the asks before any talk happens; a firm enters its tables only once it is met. In December nobody recorded the asks, so we can't say how well introductions work.
 
-**Lawyer:** a local lawyer who works on data and contracts reads the [pilot terms](../pilot-terms.md) and the [privacy notice](../privacy-notice.md) by 10 January 2027. That leaves three weeks before the 31 January test. The founder asks a qualified accountant they know for a name. Until then, made-up books only.
+**Lawyer:** no real client's books before a local lawyer who works on data and contracts has read the [pilot terms](../pilot-terms.md) and the [privacy notice](../privacy-notice.md). Until then, made-up books only. **Changed on 26 December 2026:** this page used to say "by 10 January 2027". The founder decided in step 49 to wait with the lawyer until a firm is close to signing, so that the money is spent only when a firm needs it ([decision log](../decision-log.md)). The rule itself is unchanged. What the change costs: a firm that is ready has to wait for the lawyer's reading before its first real month, and nobody knows yet how long that takes. The founder still asks a qualified accountant they know for a lawyer's name now, so that the reading can start the day a firm is close.
 
 ## 3. Content
 
@@ -85,7 +85,8 @@ One short piece a week. Its job is to give the people who look us up something t
 ## Assumed by Claude
 
 - "What 0 replies suggest" uses a 95% limit for zero replies: 1 − 0.05^(1/n), which is 18% for 15 firms and 2.5% for 117. It assumes that the messages arrived and that these firms are like the others in the segment. We checked neither.
-- Three weeks is enough to go from a lawyer's reading to a first real month.
+- "Close to signing" means a firm has agreed to a pilot and named a reviewer and a client. The founder didn't define it.
+- How long a lawyer's reading takes is not known. If it takes more than about two weeks, a firm that agrees after mid-January can't start a real month by 30 January 2027.
 - The batch sizes, the hours and the Monday and Tuesday times are Claude's suggestions.
 - Finding 40 US practices takes about 4 hours. Nobody measured it; step 12's lists were built by a scheduled task that is paused.
 - A research email that sells nothing isn't an advertisement under the US rules. That is Claude's reading, not a lawyer's. The FTC guide looks at a message's primary purpose, and a founder's research could be read as the start of a sale.
