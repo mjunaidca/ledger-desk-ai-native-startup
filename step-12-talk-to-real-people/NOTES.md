@@ -39,7 +39,10 @@ I asked on 26 December to close this step now. It closes with **8 interviews of 
 - **Not met, and it stays that way:** ten interviews by 19 December, and a same-day debrief for each. Nothing has been added to make up the difference: no made-up or practice talk is counted.
 - **Now there:** an interview file for each talk, and both syntheses.
 
-**Why I stopped at 8:** *(mine to write or pick; not answered yet)*
+**Why I stopped at 8** (my pick on 26 December 2026, "both", from two options worded by Claude):
+
+1. None of the 132 firms I wrote to replied, so I spoke to people I could reach.
+2. I chose to ship the product instead of holding two more talks.
 
 ## Why five, not ten (worked out together, 11 December 2026)
 

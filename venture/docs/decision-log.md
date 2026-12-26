@@ -1031,6 +1031,8 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 | Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-26 | The talks with a retailer's own finance person and a restaurant's own accountant don't count toward the ten interviews step 12 asks for, so step 12 stands at 8 of 10 | Count them; don't count them (used) | Claude; not yet confirmed by the founder | Neither person fits a target profile: my "local firms count" of 10 December 2026 was about accounting firms. They are still written up and reported beside the firms | `venture/evidence/interviews/INT-09.md`, `venture/evidence/interviews/INT-10.md`, `venture/evidence/interviews/synthesis-2.md` | I decide to count them, with a reason, or I make companies' own accountants a target profile |
+| 2026-12-26 | Step 12 closes with 8 of the 10 interviews | Close at 8 with the reason (chosen); hold two more | Me, from Claude's options | Both reasons I was offered: none of the 132 firms replied, so I spoke to people I could reach; and I chose to ship the product instead of two more talks | `step-12-talk-to-real-people/NOTES.md` | A firm that wants to talk |
+| 2026-12-26 | Step 14 closes as it is, with one of the five sessions on the page we built, at Claude's grade of 6.5 | Close it (chosen); two more real people try it the same day | Me, from Claude's options | Not said | `step-14-the-prototype-as-a-prop/NOTES.md` | Two people who use the cash note while I watch |
 
 ### Assumed by Claude (step 12, 26 December 2026)
 

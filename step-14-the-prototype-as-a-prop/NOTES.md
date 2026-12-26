@@ -97,7 +97,7 @@ Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. W
 
 ## Closing the step (written by Claude, 26 December 2026)
 
-I asked on 26 December to close this step now. This is what it closes with:
+I asked on 26 December to close this step now. Claude offered one other way, two more real people trying the note the same day, and I chose to close it as it is. This is what it closes with:
 
 - **Only one of the five sessions was on the page we built.** That is S-01, a manager who is not an owner, on the Monday cash note. The other four saw a different page and didn't use it.
 - **No session was with the buyer the page was made for,** and none is counted as watched live.
