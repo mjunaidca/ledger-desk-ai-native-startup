@@ -1,33 +1,33 @@
-Done when:
+Done when: the gate has my reason, my three picks have numbers and dates, a stranger can open my recording, and the test of one firm against another passes on the version I tag.
 
 Defence 7 (Demo Day recording): not done yet
 Production: https://ledger-desk-prod.mr-junaid-ca.workers.dev   Staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev
 Route: On my own
-Hours:
+Hours: 10 so far (26 December 2026)
 
 # Step 51 notes: Capstone Demo Day
 
-*Set up by Claude on 24 December 2026 while the founder was away. The empty lines are the founder's.*
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.** *(24 to 26 December 2026.)*
 
 ## What was done
 
 *Written by Claude, 24 December 2026, and brought up to date on 26 December.*
 
-Claude gathered the evidence from steps 9 to 50 and drafted the pages below. **The product itself was not changed, nothing was released, sent or recorded, and no money was spent.** The founder has not read them yet.
+Claude gathered the evidence from steps 9 to 50 and drafted the pages below. **The product itself was not changed, nothing was released, sent or recorded, and no money was spent.**
 
-- [Scale gate](../venture/docs/scale-gate.md): evidence for and against; the decision is empty
+- [Scale gate](../venture/docs/scale-gate.md): evidence for and against, and the decision
 - [Evidence trail](../venture/docs/evidence-trail.md), [three questions](../venture/docs/three-questions.md), [five tests](../venture/docs/universal-ai-application.md), [traction](../venture/docs/traction.md)
-- [Next ninety days](../venture/docs/next-90-days.md): dates that bind; the three picks are empty
+- [Next ninety days](../venture/docs/next-90-days.md): the three picks, and the dates that bind
 - [What is missing](evidence/evidence-table.md), item by item
 - [Plan for the slow status board](status-board-speed-plan.md): a plan with a first count, not a change
 - For Demo Day: [plan](evidence/demo-plan.md), [ten hard questions](evidence/hard-questions.md), [Defence 7 cues](defence-7-cues.md)
 - [The case kept back until the first pick](evidence/after-your-first-pick.md), now copied into the gate
 
-**What was checked:** local links, 54 claims against the files they come from, and a scan for private details ([check](evidence/check-capstone.mjs), [result](evidence/check-result.txt)). It compares figures and a few key words, and can't tell whether a sentence is fair. The pages were broken on purpose in 17 ways and the check noticed each ([record](evidence/guards-broken.txt)). One test script of the product changed after Codex's review: the production isolation suite no longer counts a server error as an answer.
+**What was checked:** local links, 56 claims against the files they come from, and a scan for private details ([check](evidence/check-capstone.mjs), [result](evidence/check-result.txt)). It compares figures and a few key words, and can't tell whether a sentence is fair. The pages were broken on purpose in 19 ways and the check noticed each ([record](evidence/guards-broken.txt)). One test script of the product changed after Codex's review: the production isolation suite no longer counts a server error as an answer.
 
 ## Main decision
 
-What does the Scale gate decide? The options are in [the gate](../venture/docs/scale-gate.md#the-decision), without a recommendation before the pick. What parking means in practice is [a proposal by Claude](../venture/docs/operations/parked.md).
+What does the Scale gate decide? The options are in [the gate](../venture/docs/scale-gate.md#the-decision), without a recommendation before the pick. What parking means in practice is [on its own page](../venture/docs/operations/parked.md), which I agreed to.
 
 **My first pick, and why:** "We will put full time to complete Part II and then go for finding customers, as the industry is moving fast with Dots and Duet AI. This looks sensible." *(26 December 2026, spelling fixed only)*
 
@@ -37,23 +37,23 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 
 ## Three things that could go wrong
 
-1.
-2.
-3.
+1. Somebody takes the made-up firms for real customers.
+2. I say more than the evidence shows.
+3. My recording is missing.
 
 ## The Scale exit test
 
 *For each part: does it pass, and which evidence convinced you?*
 
-1. **Runs without me:**
-2. **The moat holds:**
-3. **Earns more than it costs, and keeps improving:**
+1. **Runs without me:** No. Every release, every severe fault and every sale still needs me, and nobody else has access. The week away is planned for 11 to 15 January and hasn't happened yet ([gate, part 1](../venture/docs/scale-gate.md#1-the-company-runs-without-its-founder)).
+2. **The moat holds:** Not shown yet. We have 0 of 20 real hard cases, and no customer uses an integration. On made-up cases plain Claude got 20 of 26 right and our worker 5; on 30 easier ones it was 30 against 29 ([gate, part 2](../venture/docs/scale-gate.md#2-the-moat-holds)).
+3. **Earns more than it costs, and keeps improving:** No. 0 firms have paid, so what we keep from a month is only an estimate, and there is no trend ([gate, part 3](../venture/docs/scale-gate.md#3-it-earns-more-than-it-costs-and-keeps-improving)).
 
 ## Required reading: Sell the work, not the software
 
-*The founder writes this paragraph after rereading [the page](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/): which service or product, to whom, at what price per result, and how that changed since step 7. The capstone is returned without it.*
+*After rereading [the page](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/), which I have done many times: which service or product, to whom, at what price per result, and how that changed since step 7.*
 
-**My paragraph:**
+**My paragraph:** I sell one client's month, prepared so that a reviewer can check and sign it, to accounting firms, at $25 for each month they sign, or $37 above 200 transactions and $0.25 more for each one above 400. In step 7 I planned to sell finished books and a weekly cash note to US contractors, for a monthly fee. That changed because 132 firms were written to and none replied, and the people I could really talk to were mostly accountants. Nobody has paid yet.
 
 **Facts to check it against** *(gathered by Claude)*
 
@@ -66,7 +66,7 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 
 ## Grades
 
-Claude has given no grade: half of what is graded is mine and is empty. **Codex gave 4.5 out of 10 for the step and 8.5 out of 20 for the capstone** on 24 December, before the fixes below, and nobody has graded it since.
+Claude has given no grade yet. It comes after my recording and the test on the final version, because both are part of what is graded. **Codex gave 4.5 out of 10 for the step and 8.5 out of 20 for the capstone** on 24 December, before the fixes below, and nobody has graded it since.
 
 ## Codex's review, and what was done about it
 
@@ -98,6 +98,8 @@ Domains missed:
 
 ## What I would do differently
 
+Talk to people I know in the first week, and send fewer cold emails.
+
 ## Assumed by Claude
 
 - The step's file names follow its README.
@@ -105,6 +107,6 @@ Domains missed:
 
 ## Reflection
 
-- **What I learned:**
-- **What was hard and how I got past it:**
-- **What I will learn next:**
+- **What I learned:** A product can be live and tested and still show nothing about whether anyone wants it.
+- **What was hard and how I got past it:** 132 messages brought 0 replies, so I talked to accountants directly.
+- **What I will learn next:** By 18 January 2027 I will read the log of the week away and name the 3 jobs that stopped most.

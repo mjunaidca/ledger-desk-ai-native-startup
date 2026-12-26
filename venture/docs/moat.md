@@ -24,6 +24,8 @@
 
 **Date I will score it again:** 30 January 2027, the day I already set for going back if nothing works.
 
+**Moved on 26 December 2026:** now 28 February 2027, because the day for going back moved too ([launch gate](launch-gate.md)). Proposed by Claude, agreed by me.
+
 ## The feature test
 
 *If OpenAI, Anthropic or Google shipped month-end bookkeeping in its own app next month, what would customers still need us for?*

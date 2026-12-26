@@ -66,9 +66,7 @@ No investor is listed. The [current plan](../finance/raising.md) (draft) raises 
 
 **My final pick** (26 December 2026, my words, spelling fixed only): "We will put full time to complete Part II and then go for finding customers, as industry is moving fast with Dots and Duet AI. This looks sensible."
 
-**First action and date:**
-
-**First action and date:**
+**First action and date:** start Part II's first step by 28 December 2026. Asking firms starts again by 22 January 2027.
 
 ## Assumed by Claude
 

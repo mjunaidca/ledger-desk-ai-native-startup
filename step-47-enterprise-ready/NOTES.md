@@ -29,9 +29,9 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | Mock procurement call | [Five questions](../venture/docs/enterprise/mock-procurement-call.md). **The buyer was made up and played by Claude.** Two answers would stop a deal: who pays for a wrong entry, and how fast we tell a firm about a leak |
 | Second review (Codex) | Three readings, 5/10 each, the last on 26 December. Each time Claude fixed what was found afterwards; the last fixes haven't been read. See below |
 | Security review of the sign-in code (a separate Claude, not Codex) | Done, on the version before the fixes: not safe to release. See below |
-| On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). That is the version **before** the fixes that followed Codex's third reading; the repaired one (`667f0eaf`, stamp `e2b036c3`) is there since about 10:10 UTC, and what was looked at on it is written down afterwards |
+| On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). The repaired version, `667f0eaf`, since about 10:10 UTC: its looks passed too. The repaired sign-in itself was only tested, because staging has no real identity provider |
 | On the main branch, on production, tagged | Not done yet |
-| The status board under 3 seconds for three clients | **Met on staging:** 1.8, 1.6 and 1.8 seconds, three runs on 26 December; 6.1 just before ([measurements](evidence/status-board-staging.md)). To be measured again on the repaired version |
+| The status board under 3 seconds for three clients | **Met on staging:** 1.8, 1.6 and 1.8 seconds, three runs on 26 December; 6.1 just before ([measurements](evidence/status-board-staging.md)). The repaired version: 2.0, 1.4 and 1.3. A screen with four parts at once took 3.0 to 3.6 |
 | The sandbox renewing itself every night on staging | **Shown once, with the clock moved. A real night not seen yet.** On version `0e501586`, before the last fixes, which don't touch it: [the test](evidence/sandbox-renewal-staging.md) |
 
 **Tests, on Claude's cloud machine with a local database only:** [results](evidence/tests.txt). **Guards broken on purpose:** [each one](evidence/guards-broken.txt).
@@ -127,9 +127,9 @@ Sandbox visitors can look and ask, not prepare a month. That keeps strangers fro
 The order: the design release first, then this step on staging, then production only with my own yes.
 
 1. Run the new database parts before the new code, in this order: `src/auth/sso-schema.generated.sql`, `src/auth/sso.sql`, `src/sandbox/schema.sql`.
-2. Deploy to staging: done on 26 December with the version before Codex's third reading. The repaired version goes on after it, with no new database part. Still open: try sign-on with one real identity provider's free plan.
+2. Deploy to staging: done on 26 December with the version before Codex's third reading. The repaired version went on after it the same day, with no new database part. Still open: try sign-on with one real identity provider's free plan.
 3. The sandbox renewed by a scheduled run on staging: done on 26 December, with yesterday's date set by hand ([the record](evidence/sandbox-renewal-staging.md)). Look again after a real night. On production it stays off until I say yes.
-4. Measure the status board for three clients on staging: done on 26 December, **1.6 to 1.8 seconds** ([the measurements](evidence/status-board-staging.md)). Measure it again on the repaired version, with a month among them that waits for a person.
+4. Measure the status board for three clients on staging: done on 26 December, **1.6 to 1.8 seconds** ([the measurements](evidence/status-board-staging.md)). The repaired version: 1.3 to 2.0 seconds. Still to measure: a board with a month that waits for a person.
 
 ## What this step cost
 
@@ -148,7 +148,7 @@ Score: **6 of 10**, 26 December 2026. All four misses (questions 3, 4, 8 and 10)
 
 ## Grades
 
-*(Claude's grade after the first day on staging, 26 December 2026, after the sandbox's renewal and before the repaired version is there, against the rubric in `SUBMITTING.md`. A grade by the one who built it.)*
+*(Claude's grade after the first day on staging, 26 December 2026, with the repaired version on staging and before production, against the rubric in `SUBMITTING.md`. A grade by the one who built it.)*
 
 | Part | Of | Grade | Why |
 | --- | --- | --- | --- |

@@ -1,0 +1,36 @@
+ROUTING REPORT, staging, seven full days of 24 hours: 19 December 2026 10:23 UTC to 26 December 2026 10:23 UTC.
+This is not the Monday-to-Monday week that scripts/weekly-report.sh --routing prints. Same query, different window.
+All of it is our own made-up test work: every firm on staging is made up, and no real firm has used it. Sample clients and rehearsals are included.
+Run read only on 2026-12-26T10:24:04.140Z. Rows before the window: 0.
+
+| Worker | Model | Work | Data | Calls | Tokens in | Tokens out | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| close v2 | claude-sonnet-5-5 | prepare_month | personal | 108 | 742936 | 37553 | 0.940910 USD |
+| not recorded | claude-sonnet-5-5 | not recorded | not recorded | 35 | 247896 | 13951 | 0.366052 USD |
+| close v2 | claude-sonnet-5-5 | chat | personal | 134 | 851132 | 17985 | 0.320800 USD |
+| close v3 | claude-sonnet-5-5 | chat | personal | 11 | 156399 | 4468 | 0.184683 USD |
+| not recorded | claude-haiku-5-5 | check_answer | personal | 468 | 452787 | 141383 | 0.116179 USD |
+| close v3 | claude-sonnet-5-5 | prepare_month | personal | 10 | 69478 | 3872 | 0.106223 USD |
+| close v1 | claude-sonnet-5-5 | chat | personal | 17 | 159454 | 3206 | 0.088674 USD |
+| close v1 | claude-sonnet-5-5 | prepare_month | personal | 7 | 48524 | 2551 | 0.069757 USD |
+| not recorded | claude-sonnet-5-5 | judge_lesson | personal | 4 | 1194 | 392 | 0.006308 USD |
+| not recorded | claude-haiku-5-5 | dream | personal | 4 | 2693 | 2035 | 0.001289 USD |
+| support_sort v1 | claude-haiku-5-5 | sort_support | personal | 3 | 1673 | 1146 | 0.000741 USD |
+| not recorded | @cf/baai/bge-m3 | embed | personal | 509 | 17573 | 0 | 0.000552 USD |
+Total: 1310 calls, 2.202168 USD
+Hand-overs: none.
+
+Each 24-hour day (UTC):
+| Day | Starts | Calls | USD | First call | Last call |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-19 10:23 | 32 | 0.333372 | 2026-12-19 10:23:43 | 2026-12-20 10:00:29 |
+| 2 | 2026-12-20 10:23 | 3 | 0.032680 | 2026-12-21 08:33:48 | 2026-12-21 08:33:53 |
+| 3 | 2026-12-21 10:23 | 24 | 0.158431 | 2026-12-21 14:39:17 | 2026-12-21 14:53:39 |
+| 4 | 2026-12-22 10:23 | 174 | 0.131395 | 2026-12-22 15:28:19 | 2026-12-23 10:12:13 |
+| 5 | 2026-12-23 10:23 | 577 | 0.923055 | 2026-12-23 10:52:21 | 2026-12-24 09:09:59 |
+| 6 | 2026-12-24 10:23 | 242 | 0.207507 | 2026-12-24 10:43:40 | 2026-12-25 10:14:05 |
+| 7 | 2026-12-25 10:23 | 258 | 0.415728 | 2026-12-25 12:08:55 | 2026-12-26 10:19:17 |
+
+Assumed by Claude:
+- Seven full days means seven times 24 hours from the first call's minute, as asked, not a calendar week.
+- Every firm on staging is made up, as the report of 25 December says; this run did not check it again.

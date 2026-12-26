@@ -75,6 +75,8 @@ Every measure missed (so far), because no firm started.
 - 2 reviewers sign their first month within 14 days of starting, by 31 January 2027, **and** at least one of Day 30, the $25 line or a referral is met: launch.
 - 0 reviewers sign a first month by 31 January 2027: back to step 26 or step 15, as metrics.md says.
 
+**Moved on 26 December 2026:** both days are now **28 February 2027**, in line with [metrics.md](metrics.md). The company is parked until Part II is done, by 10 January, and the first firm is asked by 22 January. Proposed by Claude, agreed by the founder. The verdict and the lines above stay as they were written.
+
 **Next cycle:** if both warm introductions say no, firm number three comes from the 15 bookkeeping practices emailed in step 12. Every firm is asked: why pay us when QuickBooks in Claude is free? We don't know yet.
 **How I continue:** steps 28 to 51 on Ledger Desk while the pilot runs (SUBMITTING section 9: a learner who doesn't launch continues and says so). Step 28 asks for "a decision to launch"; its NOTES will explain that deviation. `step-27-done-v2` when real data is in.
 

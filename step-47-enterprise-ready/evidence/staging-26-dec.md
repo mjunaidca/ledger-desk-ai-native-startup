@@ -22,6 +22,24 @@
 
 **Not checked:** a real identity provider, so also not the passwords switch in use; a real passkey; and Claude or ChatGPT themselves.
 
+## The repaired version, after Codex's third reading
+
+Version `667f0eaf`, commit `15bae52d`, build stamp `e2b036c3ad093ea0792c981c408542e6` (the one staging serves), looked at from 10:10 to 10:16 UTC the same day.
+
+| What | Result |
+| --- | --- |
+| A new made-up firm, "Made-up Release Firm 47b", with an owner, a reviewer, a preparer, a client and two sample clients | Made |
+| Sign-in with a password, and with a passkey | Both work. The passkey was a browser's virtual one |
+| "Sign in with your firm" with an unknown email | It says that this isn't set up for that email |
+| The sign-in page after `SIGN_IN_FIRST` | A plain text, shown once, asks for the old way of signing in first |
+| The owner's form for the firm's own sign-in | Opens. Nothing was saved |
+| Asking about passwords without being signed in | 401 |
+| Eight pages, the owner's at 1280 pixels wide and the reviewer's at 390 | All answered 200; nothing runs off the side |
+| The status board, three clients | [1.3 to 2.0 seconds](status-board-staging.md#the-repaired-version-26-december-2026-1012-to-1013-utc) |
+| The log, 10:10 to 10:16 UTC | 508 events, no exception and no answer of 500 or more. One 429, "too many tries", after five test sign-ins close together |
+
+**Not seen on staging:** a real identity provider, so also not the repair that matters most: a leaver's account refused to the next holder of the address, or tied to its owner after signing in the old way. Only tests show that.
+
 ## Assumed by Claude
 
 - None

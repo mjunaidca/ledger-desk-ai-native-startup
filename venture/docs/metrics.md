@@ -4,6 +4,10 @@
 
 **Changed:** 19 December 2026, still before any pilot firm: Day 7 counts from the firm's first month-end week (change A), and the 14-day question was added (change B). Both are mine, from my co-founder's suggestion, and are in the decision log.
 
+**Moved on 26 December 2026:** the pilot and the targets below now end on **28 February 2027**, not 31 January. The company is parked until Part II is done, by 10 January, and the first firm is asked by 22 January. No firm had started when the date moved, and no target changed, only the day. Proposed by Claude, agreed by me ([decision log](decision-log.md)). The older date stays below as it was written.
+
+**What the new day still can't show:** a month signed within 14 days, and signed by 28 February, has to start by about 14 February. Day 30 needs a second month, so a firm that starts in February can't show it by then.
+
 *Drafted by Claude from my picks in the step 25 thread (19 December 2026, 11:01 to 11:17 UTC); confirmed by me.*
 
 Product: Ledger Desk prepares a client's month for an accounting firm. The firm's reviewer approves and signs on our page.
@@ -30,7 +34,7 @@ After 14 days with no activity from an activated firm, I ask one question by han
 
 ## What would make me change course
 
-- Activation 0 by 31 January 2027: go back to step 26 or step 15 (wrong buyer, or the month is too hard to finish).
+- Activation 0 by 31 January 2027: go back to step 26 or step 15 (wrong buyer, or the month is too hard to finish). *Now by 28 February 2027.*
 - Activation met but Day 30 at 0: the work isn't needed every month. Talk to each firm before building more.
 - Revenue line signed by nobody: the price or the buyer is wrong (step 13 again).
 

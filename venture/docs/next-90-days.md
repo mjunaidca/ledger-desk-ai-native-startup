@@ -1,6 +1,6 @@
 # The next ninety days
 
-*Step 51, 24 December 2026, brought up to date on 26 December. **The three things are the founder's to choose, and are empty.** Claude has listed only what is already promised and what is open.*
+*Step 51, 24 December 2026, brought up to date on 26 December. The founder chose the three things on 26 December, from picks and reasons worded by Claude. The rest is what is already promised and what is open.*
 
 Ninety days from 26 December 2026 end on 26 March 2027.
 
@@ -8,9 +8,9 @@ Ninety days from 26 December 2026 end on 26 March 2027.
 
 | | What | Why it matters most | How I will know it worked (a number and a date) |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Finish Part II | It restarts the company | Part II is done by 10 January 2027 |
+| 2 | Take the week away | Nobody has tested whether the company runs without me | Away 11 to 15 January. What stopped is listed by 18 January |
+| 3 | Ask 10 people for an introduction to a firm | Whether a firm will pay is still open | 10 asks on record by 31 January 2027 |
 
 ## Dates that already bind
 
@@ -22,13 +22,15 @@ Ninety days from 26 December 2026 end on 26 March 2027.
 | 10 January | Part II is done and the company starts again, or the founder looks at the gate again | [scale gate](scale-gate.md#the-decision) |
 | 11 to 15 January | The week away. Its log is due by 18 January | [week away](operations/week-away.md) |
 | 22 January | The first firm has been asked | [parked](operations/parked.md) |
-| 31 January | The PMF targets end. 0 signed months sends the company back to step 26 or 15 | [PMF verdict](pmf-verdict.md) |
 | 31 January | 10 people have been asked for an introduction (10 January before) | [pipeline](gtm/pipeline.md) |
 | 28 February | Back to Launch if no real firm has started a month (30 January before) | [launch gate](launch-gate.md) |
+| 28 February | The PMF targets end. 0 signed months sends the company back to step 26 or 15 (31 January before) | [PMF verdict](pmf-verdict.md) |
+| 28 February | US practices open if fewer than 3 made-up months were tried (31 January before) | [segments](gtm/segments.md) |
+| 28 February | The moat is scored again (30 January before) | [moat](moat.md) |
 
 ## What is open, to choose from
 
-In no order. Claude recommends none before the founder picks.
+Listed by Claude before the founder picked, in no order.
 
 - **Selling:** ask firms for a first month; submit the directory listing; phone ten firms
 - **Proof:** collect 20 real hard cases with the accountant; time one reviewer's month; ask firms what waiting for the client costs them, which three of three named as the slow part ([synthesis](../evidence/interviews/synthesis-2.md))

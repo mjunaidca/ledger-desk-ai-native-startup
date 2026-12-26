@@ -22,8 +22,24 @@ Commit `509ebea2`, build stamp `8e43d8c7`, version `0e501586`. The same script, 
 
 What this doesn't say: more than three clients, a real firm, production, or how fast it is inside Claude or ChatGPT, which add their own time.
 
-**Which version:** version `0e501586` (commit `509ebea2`), before the repairs that followed Codex's third reading. The repaired version has to be measured again: its board asks the firm's coordinator once more for each month that waits for a person.
+**Which version:** version `0e501586` (commit `509ebea2`), before the repairs that followed Codex's third reading. The repaired version is measured below.
+
+## The repaired version, 26 December 2026, 10:12 to 10:13 UTC
+
+Version `667f0eaf`. Made-up firms, from the Mac.
+
+| Who | Clients | The status board, three runs |
+| --- | --- | --- |
+| A preparer at one made-up firm | 3 | **2,017, 1,383 and 1,289** |
+| The other firm | 2 | 1,172, 1,234 and 1,863 |
+
+**Met again: under 3,000 each time.** The log shows three requests to the firm's coordinator for three clients.
+
+Two things this leaves open:
+
+- The repaired board asks once more for each month that waits for an approval or a signature. **No month there waited for one**, so that extra request is covered by tests only and its time isn't measured.
+- **A screen that asks for four parts at once took 3.0 to 3.6 seconds** inside the server. That isn't what "Done when" names, but it is over 3 seconds.
 
 ## Assumed by Claude
 
-- The numbers are copied from that thread's record of the run, which is kept outside this repository, and those of 09:06 UTC from the report of the thread that works on the Mac.
+- The numbers are copied from that thread's record of the run, which is kept outside this repository, and those of 09:06 and 10:12 UTC from the reports of the thread that works on the Mac.

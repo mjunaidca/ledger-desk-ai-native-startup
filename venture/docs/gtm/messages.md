@@ -157,6 +157,8 @@ One message for all segments, because an investor buys the company, not a segmen
 >
 > **What would prove us wrong:** no reviewer signs a first month by 31 January 2027.
 
+*(Note by Claude, 26 December 2026: this date moved to 28 February 2027 after the wording was approved. Use the new date when this is sent.)*
+
 **If we open one segment first,** add one line: "We start with [segment], because [the founder's reason]."
 
 **Approved by the founder as written, 26 December 2026,** together with the brand voice and the sales playbook. The approval is of the wording. It is not a "resume": nothing is sent until the founder says so.

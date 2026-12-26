@@ -78,7 +78,7 @@
 
 | Document | Where | Who may see it | State |
 | --- | --- | --- | --- |
-| Founder | [founder-bio.md](../../founder-bio.md) | Public | Out of date: still written for US shops |
+| Founder | [founder-bio.md](../../founder-bio.md) | Public | Revised 26 December 2026 for accounting firms |
 | Roles and decisions | [founders.md](../founders.md) | Public | Roles only |
 
 ## What a reader would ask for and not find

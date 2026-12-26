@@ -1033,9 +1033,9 @@ Claude's view, from this step's files and messages.
 | Case study | Not mentioned | Marked "not done yet", with what one real firm would have to do |
 | What a buyer or investor could ask for | Never listed | An index of what exists, who may see it, and what is missing |
 | What a stranger can check about the founder | A bio written for US shops | A list of links opened that day, and the ones that need a look |
-| Where to go next | No list | Programmes, partners and paths from their own pages, waiting for a pick |
+| Where to go next | No list | Programmes, partners and paths from their own pages, and the pick: Part II first |
 
-**Not changed yet:** there is still no customer, nothing has been sent, and the founder has not approved a word of the memo.
+**Not changed yet:** there is still no customer and nothing has been sent. On 26 December 2026 the founder made the step's decisions and confirmed its lines: the founder defends claims 1 and 2 and "we have 0 customers", and goes to Part II full time before finding customers.
 
 **In one line (Claude):** the story is honest and ready to read, and its weakest page is the empty case study.
 

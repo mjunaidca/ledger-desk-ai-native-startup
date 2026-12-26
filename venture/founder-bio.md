@@ -2,26 +2,30 @@
 
 **Muhammad Junaid**, founder of Ledger Desk (working name)
 
-*Written for: owners of small US shops and the people who keep their books.*
+*Written for: accounting firms that keep clients' books, and the reviewers who sign them. Revised 26 December 2026; the earlier version was written for owners of small US shops.*
 
 ## Why I'm building this
 
-Small shop owners already have a till system, a pile of receipts and, at tax time, someone who files for them. In the shops I have watched (in Pakistan, so I still have to check this with US owners), what they rarely had was a clear answer to "how did I actually do this week?" without logging in to yet another piece of software. I'm building Ledger Desk so an owner can just ask Claude or ChatGPT that question. It keeps the books in the background, shows the receipt or transaction behind every number, and only reads their records. It is not a tax tool and doesn't replace their accountant: it hands their tax preparer cleaner books.
+A firm's month-end for a client is mostly careful, repeated work: reading documents, drafting entries, and proving each balance before a reviewer signs. I'm building Ledger Desk as an AI worker that prepares that month for the firm. It drafts each entry with the document behind it, and a person at the firm approves every entry and signs. It runs today on made-up books only. It is not a tax tool, and it doesn't replace the reviewer.
 
 ## What I bring
 
 - **Finance first.** I studied chartered accountancy before moving into technology, and left before completing the qualification. Before tech, I watched closely how small shops in Pakistan keep their books, and where they lose track of them.
 - **I build AI applications.** I hold Anthropic's [Claude Certified Associate - Foundations](https://www.credly.com/badges/b7e8cd0c-bd02-49e7-a96a-30b0c4ee6d49) (August 2026), and I recently built [StockRoom](https://github.com/mjunaidca/stockroom-mcp-app), an inventory app for multiple companies that works inside Claude and ChatGPT.
 - **I explain technical things plainly.** As a [Stanford Code in Place section leader](https://digitalcredential.stanford.edu/check/1E16484E45DD3FBFA780518F0CA0D8C95E13589A63BE9DAF022E490A9ECF85ECV25PUmdiOGdYay9GbWlSUk5YdzBkTFY5TkpFT3czdGw0V0RBbjdDaTBHNGVlK3Zs) (2024), I taught a small group of beginners from around the world through an introductory Python course.
-- **US hours.** I work from Pakistan on US time, so calls fit your business day.
 
 ## What I haven't done yet
 
-- Ledger Desk has no US customers and no revenue yet. It is self-funded and run by me alone, so I am designing it so that your books always stay yours to export, even if Ledger Desk stops.
-- I am not a CPA or a qualified accountant. A qualified accountant will review what customers rely on, and I am looking for that partner now.
+- Ledger Desk has no customers, no revenue and no signed pilot. It is self-funded and run by me alone.
+- I am not a qualified accountant. A qualified chartered accountant approved the rules the worker follows, unpaid. In a real pilot, the firm's own reviewer signs the month.
+- No lawyer has read our terms, and no firm's real books have been used.
 
 ## What I'm asking for
 
-Twenty minutes on a call. If you run a small shop, or keep the books for one, tell me how month-end works for you today. I'm not selling anything yet: I'm learning how the work is really done.
+Twenty minutes, to watch one made-up client's month and tell me where it fails. I'm not selling anything yet: I'm learning how the work is really done in your firm.
 
 You can find me on GitHub as [@mjunaidca](https://github.com/mjunaidca).
+
+## Assumed by Claude
+
+- None. Every line restates the earlier bio or the [memo](docs/story/memo.md); nothing new is claimed about the founder.
