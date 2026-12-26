@@ -16,6 +16,7 @@ const gate = `${docs}/scale-gate.md`, trail = `${docs}/evidence-trail.md`, tract
 const questions = `${docs}/three-questions.md`, ninety = `${docs}/next-90-days.md`, notes = `${step}/NOTES.md`, plan = `${step}/status-board-speed-plan.md`, demo = `${step}/evidence/demo-plan.md`;
 const funnel = `${docs}/funnel.md`, fleet = `${docs}/finance/fleet-and-price.md`, pricing = `${docs}/pricing.md`, costs = `${docs}/unit-economics.md`, launch = `${docs}/launch-gate.md`;
 const pilots = "venture/evidence/pilots/week-01.md", isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt";
+const released = "step-47-enterprise-ready/evidence/production-26-dec.md", suite = `${step}/evidence/tests-fe0e04d3.txt`;
 const rehearsal = "step-29-the-worker-platform/evidence/staging/month-2026-12-21.txt", counted = `${step}/evidence/status-board/result.txt`;
 
 const sent = /^\| Reached with a first message \| (\d+) \| \| (\d+) \|\n(?:\|[^\n]*\n)?\| Replied \| (\d+) \| \S+ \| (\d+) \|/;
@@ -49,6 +50,7 @@ const claims = {
     { says: /beat our worker (\d+) to (\d+) on one set/, from: "step-45-your-moat/evidence/hard-cases/README.md", has: /^\*\*Our worker loses to plain Claude: (\d+) right of \d+, against (\d+)\.\*\*/, read: swap },
     { says: /and got (\d+) to our (\d+) on the next/, from: `${docs}/moat.md`, has: /our worker got (\d+) right with our rules and \d+ without them, and plain Claude got (\d+)/, read: swap },
     { says: /became a case after about (\d+) minutes/, from: "step-46-the-company-runs-on-workers/evidence/production/README.md", has: /About (\d+) minutes after it was sent/ },
+    { says: /after the fixes: ([\d.]+) out of 10 for the step and ([\d.]+) out of 20/, from: notes, has: /^\| 26 December, on main `fe0e04d3` \| Codex \| ([\d.]+) \| ([\d.]+) \|/ },
     { says: /^\| \[Launch\]\(launch-gate\.md\), (\d+) December \| (Go on to Scale, with growth not met) \|/, from: launch, has: /^\*\*(Go on to Scale, with growth not met)\.\*\*[\s\S]*?Picked by the founder, (\d+) December/, read: swap },
   ],
   [trail]: [
@@ -81,6 +83,12 @@ const claims = {
   [`${docs}/operations/parked.md`]: [
     { says: /counts (\$[\d.]+) a month for all bills while no firm has started/, from: `${docs}/finance/model-output.md`, has: /^\| Bills, apart from the Claude plan \| (\$[\d.]+) \|/ },
   ],
+  [notes]: [
+    { says: /^\| Production \| `(\w+)` \| `(\w+)`, build `(\w+)` \| One firm against another, (\d+) checks/, from: released, has: /^\| Commit and build stamp \| `(\w+)` \(pull request 39\), `(\w{8})\w+`[\s\S]*?^\| Version \| `(\w{8})-[\s\S]*?: (\d+) checks on this version/, read: ([commit, build, version, checks]) => [version, commit, build, checks] },
+    { says: /^\| Staging \| `(\w+)` \| `(\w+)`, build `(\w+)` \|/, from: "step-47-enterprise-ready/evidence/staging-26-dec.md", has: /^Version `(\w+)`, commit `(\w+)`, build stamp `(\w{8})\w+`/ },
+    { says: /^\| Main, before this step's last pages \| not deployed \| `(\w+)` \|/, from: suite, has: /^Commit (\w+)/ },
+    { says: /([\d,]+) tests passed, none failed and none were skipped/, from: suite, has: /^ +Tests +(\d+) passed \(\d+\)$/ },
+  ],
   [ninety]: [
     { says: /^\| (\d+) December \| Look again at the speed.*?more than (eight) clients/, from: `${docs}/decision-log.md`, has: /before a firm with more than (eight) clients starts \| Record it.*?on (\d+) December/, read: swap },
     { says: /^\| (\d+ February) \| Back to Launch if no real firm has started a month/, from: launch, has: /the day is now \*\*(\d+ \w+) 2027\*\*/ },
@@ -90,7 +98,7 @@ const claims = {
     { says: /it would be about (\d+) seconds/, from: "step-38-generative-ui/NOTES.md", has: /Twenty would take about (\d+)/ },
   ],
   [demo]: [
-    { says: /^\| Firm \| "([^"]+)", which ran/, from: rehearsal, has: /^\+ +\d+s firm: (.+)$/ },
+    { says: /^\| Ran before \| "([^"]+)", which ran/, from: rehearsal, has: /^\+ +\d+s firm: (.+)$/ },
   ],
 };
 // What a table or a paragraph takes from a file named above it, so the link isn't on the same line: [page, words, file, words].
@@ -102,7 +110,7 @@ const elsewhere = [
 // Phrases a person has read whose numbers are dates, step numbers, counts of parts, or the founder's own.
 const known = {
   [gate]: ["My guess is 10 days, so Jan 10th is right.", "**Ledger Desk has 0 customers and has earned $0.**", "0 of 20 real hard cases, 0 integrations used", "3 of 15 on the five moats", "is planned for 11 to", "**0 customers use any of them.**", "4.5 out of 10 for the step and 8.5 out of 20 for the capstone"],
-  [traction]: ["accounting firms | **0** |", "trades owners | **0** (no longer", "started a month | **0** |", "letters of intent | **0** |", "| Revenue | **$0** |", "without its founder | **0**;", "five days are planned for 11 to", "([synthesis 1", "[synthesis 2", "Of the 5 written up on", "8 of the 10 count toward", "| Prototype sessions | 5 |", '"Signed pilots: 0"'],
+  [traction]: ["accounting firms | **0** |", "trades owners | **0** (no longer", "started a month | **0** |", "letters of intent | **0** |", "| Revenue | **$0** |", "without its founder | **0**;", "five days are planned for 11 to", "([synthesis 1", "[synthesis 2", "Of the 5 written up on", "8 of the 10 count toward", "| Prototype sessions | 5, as the founder reported them.", '"Signed pilots: 0"'],
 };
 
 const problems = [];
@@ -126,6 +134,11 @@ for (const [page, says, from, has] of elsewhere) {
 const run = read(isolation) ?? "";
 const held = run.split("\n").filter((l) => /^HELD /.test(l)).length, other = run.split("\n").filter((l) => /^(FAILED|NO ANSWER) /.test(l)).length;
 if (`${held + other} checks, ${other} not` !== run.match(/^\d+ checks, \d+ not/m)?.[0]) problems.push(`${isolation}: its lines say ${held} held and ${other} not, and its summary says something else`);
+
+// The isolation run has to be production's, and named after the version that the release record says is live.
+const live = (read(released) ?? "").match(/^\| Version \| `(\w{8})-/m)?.[1];
+if (!live || !isolation.includes(live)) problems.push(`${isolation}: ${released} says version ${live}, so this run is for another one`);
+if (!/^Cross-tenant suite against production, https:\/\/ledger-desk-prod\./.test(run)) problems.push(`${isolation}: it doesn't say that it ran against production`);
 
 // The founder's lines: each must exist, and may be empty only until --filled.
 const OWN = [

@@ -23,7 +23,7 @@ Claude gathered the evidence from steps 9 to 50 and drafted the pages below. **T
 - For Demo Day: [plan](evidence/demo-plan.md), [ten hard questions](evidence/hard-questions.md), [Defence 7 cues](defence-7-cues.md)
 - [The case kept back until the first pick](evidence/after-your-first-pick.md), now copied into the gate
 
-**What was checked:** local links, 56 claims against the files they come from, and a scan for private details ([check](evidence/check-capstone.mjs), [result](evidence/check-result.txt)). It compares figures and a few key words, and can't tell whether a sentence is fair. The pages were broken on purpose in 19 ways and the check noticed each ([record](evidence/guards-broken.txt)). One test script of the product changed after Codex's review: the production isolation suite no longer counts a server error as an answer.
+**What was checked:** local links, 61 claims against the files they come from, and a scan for private details ([check](evidence/check-capstone.mjs), [result](evidence/check-result.txt)). It compares figures and a few key words, and can't tell whether a sentence is fair. The pages were broken on purpose in 24 ways and the check noticed each ([record](evidence/guards-broken.txt)). One test script of the product changed after Codex's review: the production isolation suite no longer counts a server error as an answer.
 
 ## Main decision
 
@@ -66,7 +66,32 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 
 ## Grades
 
-Claude has given no grade yet. It comes after my recording and the test on the final version, because both are part of what is graded. **Codex gave 4.5 out of 10 for the step and 8.5 out of 20 for the capstone** on 24 December, before the fixes below, and nobody has graded it since.
+**Not a pass yet.** The capstone passes at 14 of 20, and Defence 7 must be there. No grade below counts it as done unless the table says so, and none is raised before my recordings are in.
+
+| When | Who graded | The step, of 10 | The capstone, of 20 |
+| --- | --- | --- | --- |
+| 24 December, before the fixes below | Codex | 4.5 | 8.5 |
+| 26 December, 11:10 UTC | Claude, grading all steps together | not given here | 13.75, **counting Defence 7 as done** |
+| 26 December, 11:38 UTC | A second Claude reading, which had not seen that grade | not given here | 12.75 |
+| 26 December, on main `fe0e04d3` | Codex | 7 | 12.5 |
+
+**The full reports are kept outside Git, on purpose.** So a reader can't check these figures here. What Codex found, and what was done about it, is below.
+
+Codex's marks of 26 December, line by line. The first six lines are the step's ten points:
+
+| Line | Of | Codex | Why not more, in short |
+| --- | --- | --- | --- |
+| Real evidence | 2 | 1.5 | Two accounts of the prototype sessions that don't agree |
+| Builds what the step asks | 2 | 1 | No recording, no review on file, and a table that still waited for my reading |
+| Tested and measured | 2 | 1.5 | Two test totals that didn't match, and no run on the final tag |
+| Honest reasoning | 1 | 1 | |
+| Safety, isolation, privacy and spend | 2 | 1.5 | Gaps in the production test, and one post the watch couldn't trace |
+| Notes | 1 | 0.5 | Grades without a report beside them |
+| The whole product, five tests | 3 | 2 | No whole month recorded in Claude or ChatGPT; no second model |
+| Evidence trail | 2 | 1.5 | A decision that rests on a chat message, and the prototype's limits not carried over |
+| The five money figures | 2 | 1 | Four were never measured |
+| Moat and week away | 2 | 1 | No real hard cases, and the week hasn't happened |
+| Demo Day recording | 1 | 0 | Not done yet |
 
 ## Codex's review, and what was done about it
 
@@ -81,15 +106,40 @@ Claude has given no grade yet. It comes after my recording and the test on the f
 | 5 | Two dates went past their source | **Fixed.** My words of 23 December are quoted, with where they come from. On 27 December I look at the speed again; the fix is live since step 47's release on 26 December. It is due before a firm with more than eight clients starts |
 | 6 | "132 firms" mixed two groups | **Fixed:** 117 trades owners and 15 accounting practices |
 | 7 | The gate left out the extra price and the mix of files | **Fixed** |
-| 8 | The speed test would accept a failed board | **Fixed,** and run again on the joined code: the same counts. Asked for a client that isn't theirs, it now fails |
-| | The sealed file, line 3 | **Not changed.** Codex gave no reason, because it was asked not to describe the file |
+| 8 | The speed test would accept a failed board | **Fixed.** Claude ran it again on the joined code and saw the same counts, but didn't save that output: [the saved file](evidence/status-board/result.txt) is the first count, of 24 December. Asked for a client that isn't theirs, it now fails |
+| | The sealed file, line 3 | **Not changed, and unresolved.** Codex gave no reason, because it was asked not to describe the file |
 | | One shared test that every path uses the door, and a drill that switches to a second model | **The first half was done on 26 December.** While the product's whole test suites ran, every call to a client's books was watched. From the product's own code, every one that could be traced was asked for by the door, and one could not be traced ([what was watched, and what it can't show](evidence/door-paths/README.md)). The drill that switches to a second model is **not done** |
+
+**Codex's second look, 26 December 2026,** on main `fe0e04d3`:
+
+| What it found | What was done |
+| --- | --- |
+| Two test totals that don't match, and versions mixed together | **Fixed** under "Tenant isolation": one sentence, a clean run, and one row for each version |
+| Grades quoted without a report, and a table that still waited for my reading | **Fixed:** who graded what is above, with where the reports are. I confirmed this step's pages on 26 December |
+| The prototype sessions read as if I had watched them | **Fixed** in the [trail](../venture/docs/evidence-trail.md) and in [traction](../venture/docs/traction.md): it is feedback I reported, not sessions I watched |
+| In the production test, an empty answer or an error passes the check "holds nothing of the other firm" | **Not fixed, on the [open list](../step-46-the-company-runs-on-workers/evidence/codex-release-review/open-list.md#on-may-stay-open).** The script belongs to the product, so it waits for the next release. What the test still proves is below |
+| One post the watch couldn't trace, and direct reads of the database | **Not fixed, on the same list** |
+| The demo started in the middle of a job | **Fixed in the [plan](evidence/demo-plan.md):** two whole months, one in each app |
+| The check didn't look at version numbers, and its record named an older run | **Fixed:** it compares the versions below with their release records, and was broken on purpose again |
 
 ## Tenant isolation
 
-**The product's own tests on this version:** on 26 December, 11:23 to 11:36 UTC, both suites were run in full on commit `e76f8b1`: 1,280 passed and 1 skipped on a real Postgres, and 3,315 in the Worker's own runtime, where one test failed only because of the watch that ran with it and passed without it ([record](evidence/door-paths/README.md)). The product's source, tests and pages are the same in that commit, in the version on production (`510d970c`) and on main (`34e2b58a`).
+**Which version is which**
+
+| Where | Version | Commit and build | What was tested on it |
+| --- | --- | --- | --- |
+| Staging | `667f0eaf` | `15bae52d`, build `e2b036c3` | Looks at the pages, and the status board's time ([record](../step-47-enterprise-ready/evidence/staging-26-dec.md)) |
+| Production | `eed0394b` | `510d970c`, build `e2b036c3` | One firm against another, 84 checks ([release](../step-47-enterprise-ready/evidence/production-26-dec.md)) |
+| Main, before this step's last pages | not deployed | `fe0e04d3` | The product's tests, in full ([clean run](evidence/tests-fe0e04d3.txt)) |
+| The final tag | **not made yet** | the last merge | Nothing yet. The product's files must be the same as on `510d970c` |
+
+The product's [verification page](../venture/product/docs/VERIFICATION.md) opens with step 34's staging version of 23 December, and says nothing about these. It is one of the product's files, so it is brought up to date with the next release.
+
+**The product's own tests, in full on `fe0e04d3`:** 3,315 tests passed, none failed and none were skipped in the Worker's own runtime; on a real Postgres 1,280 passed and 1 was skipped ([clean run](evidence/tests-fe0e04d3.txt)). The other total on file, 3,312, is from the run with the watch on: one test failed there because it reads the watch's own printed lines ("every log line of the month carries the month's correlation ID", in `usage-rows.test.ts`), and the 2 tests of `worker-without-lessons.test.ts` could not start, which makes 3,315 ([record](evidence/door-paths/README.md)). `git diff` shows no difference in the product's folder between `510d970c`, which is on production, and `fe0e04d3`.
 
 The test of one firm against another passed on 26 December, 11:09 to 11:12 UTC, on the version now on production (`eed0394b`, up to step 47): 84 checks, none wrong ([run](evidence/production-cross-tenant-eed0394b.txt)). This step changes documents only, so the tagged commit has the same product. The test browser on the Mac used TLS 1.2 without QUIC, because of that Mac's network. Nothing else was different. The demo will show made-up firms only.
+
+**A weakness in that test.** For each of the 5 made-up people it signs in as, the check "and holds nothing of the other firm" only looks for the other firm's ID in the answer. An empty page or an error doesn't hold that ID either, so it would pass. The check beside it allows only 200 or 404, or 403 for a client's contact, so a server error fails there. In this run it answered 200 for the 4 people at a firm and 403 for the contact. And in the AI apps' connector the same month had to give a real answer to the same 4 people. **What it doesn't prove:** that the page itself held the right books, because both firms have the same made-up sample. That needs different made-up records in each firm.
 
 ## Practice questions
 
@@ -107,7 +157,8 @@ Talk to people I know in the first week, and send fewer cold emails.
 - The step's file names follow its README.
 - The founder's route is "On my own", as in earlier notes.
 - Watching the tests counts as "one shared test that every path uses the door" for the paths the tests walk, and not for others.
-- The tests were run by Claude on its cloud machine, not on the version tag itself; the product's files were compared with git and are the same.
+- The tests ran on `fe0e04d3`, on Claude's cloud machine and on GitHub, not on the final tag, which isn't made yet.
+- Claude's own two grades of 26 December, and Codex's, are copied from reports outside Git.
 
 ## Reflection
 
