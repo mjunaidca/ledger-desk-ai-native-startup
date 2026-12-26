@@ -8,9 +8,10 @@
 // 4. The press comes from our own page (its Origin), not from another website carrying the cookie.
 // Checks 1 and 2 run when the challenge is asked for and again when the touch arrives, because a role or
 // an assignment can change in between. Only then is the month's coordinator told.
-import { may } from "../auth/roles";
+import { type Action, may } from "../auth/roles";
 import type { StepUp } from "../auth/step-up";
 import type { Resolved } from "../auth/tenant";
+import type { DoorStore } from "../dsor/store";
 import type { Caller } from "../dsor/types";
 import type { MonthKey, PressMarks } from "../month/contract";
 import { SCREENS } from "../mcp/screens.generated";
@@ -29,7 +30,8 @@ export interface ApprovalPageDeps {
   stepUp: StepUp;
   linkSecret: string;
   now(): number;
-  assigned(firmId: string, userId: string, clientId: string): Promise<boolean>;
+  /** The person's role, given only when this client is theirs: one look at our records (DoorStore.memberFor). */
+  memberFor: DoorStore["memberFor"];
   /** The passkeys (credential IDs) the firm's owner has confirmed for this reviewer; none when not confirmed (step 24, F-17 and F-24; src/auth/reviewer-check.ts). */
   confirmed(firmId: string, userId: string): Promise<string[]>;
   /**
@@ -56,6 +58,7 @@ const MONTH = /^\d{4}-\d{2}$/;
 const MONTH_SAYS: Record<string, string> = {
   already_signed: "This month is already signed. Nothing more is needed here.",
   books_changed: "The books changed after a balance was checked, so it was not signed. The month checks it again and then asks you with a new link, on your home page.",
+  part_missing: "This document needs other entries that belong with this one, and not all of them are here, so nothing was approved. Have the rest drafted first, or reject this one.",
   new_entry: "A new entry arrived that nobody has decided on, so nothing was signed. The month asks about it first.",
   holding_question_open: "A holding account in this signature is not settled now, so nothing was signed. The month asks you again with a new link, without that balance, on your home page.",
   open_item_unanswered: "An open item has no written outcome, so nothing was signed. Open the signing page again from your home page and write what happens to each one.",
@@ -75,6 +78,13 @@ const fits = (decision: PageDecision, target: LinkClaims["target"]) => (target.k
 type Gate = { ok: true; caller: Caller; purpose: string; keys: string[]; run(): Promise<{ ok: boolean; reason?: string }>; what(): Promise<{ title: string; lines: string[] }> } | { ok: false; res: Response };
 
 export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request): Promise<Response | null> } {
+  /** Why not, or null. The role counts as it is read together with the client; the session's was read earlier (Codex, 26 December 2026). */
+  async function notForThem({ firmId, userId }: Caller, clientId: string, action: Action, theirRole: string): Promise<Response | null> {
+    const member = await deps.memberFor(firmId, userId, clientId);
+    if (!member) return refuse(403, "You are not assigned to this client.");
+    return may(member.roles, action) ? null : refuse(403, theirRole);
+  }
+
   async function linkGate(caller: Caller, body: Record<string, unknown>): Promise<Gate> {
     const { link, decision } = body;
     if (typeof link !== "string" || (decision !== "approve" && decision !== "reject" && decision !== "sign")) return { ok: false, res: refuse(400, "The page needs a link and a decision.") };
@@ -89,8 +99,10 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
     if (!fits(decision, c.target)) return { ok: false, res: refuse(400, c.target.kind === "workpapers" ? "This link is for signing the workpapers." : "This link is for approving or rejecting entries.") };
     if (c.firmId !== caller.firmId) return { ok: false, res: refuse(403, "This link is for another firm.") };
     if (c.reviewerId !== caller.userId) return { ok: false, res: refuse(403, "This link was made for another reviewer.") };
-    if (!may(caller.roles, decision === "sign" ? "sign" : "approve")) return { ok: false, res: refuse(403, "Only a reviewer can do this.") };
-    if (!(await deps.assigned(caller.firmId, caller.userId, c.clientId))) return { ok: false, res: refuse(403, "You are not assigned to this client.") };
+    const act = decision === "sign" ? "sign" : "approve";
+    if (!may(caller.roles, act)) return { ok: false, res: refuse(403, "Only a reviewer can do this.") };
+    const no = await notForThem(caller, c.clientId, act, "Only a reviewer can do this.");
+    if (no) return { ok: false, res: no };
     const { keys, self } = deps.confirmation ? await deps.confirmation(caller.firmId, caller.userId) : { keys: await deps.confirmed(caller.firmId, caller.userId), self: false };
     if (keys.length === 0) return { ok: false, res: refuse(403, UNCONFIRMED) };
     if (deps.stillOpen && !(await deps.stillOpen(caller.firmId, { clientId: c.clientId, month: c.month }, link))) {
@@ -113,7 +125,8 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
     const { clientId, month } = body;
     if (typeof clientId !== "string" || typeof month !== "string" || !MONTH.test(month)) return { ok: false, res: refuse(400, "The page needs a client and a month (YYYY-MM).") };
     if (!may(caller.roles, "resume_month")) return { ok: false, res: refuse(403, "Only a reviewer can carry a month on.") };
-    if (!(await deps.assigned(caller.firmId, caller.userId, clientId))) return { ok: false, res: refuse(403, "You are not assigned to this client.") };
+    const no = await notForThem(caller, clientId, "resume_month", "Only a reviewer can carry a month on.");
+    if (no) return { ok: false, res: no };
     const keys = await deps.confirmed(caller.firmId, caller.userId);
     if (keys.length === 0) return { ok: false, res: refuse(403, UNCONFIRMED) };
     return {
@@ -162,7 +175,8 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
     if (!who.ok) return refuse(who.status, who.reason);
     const { firmId, userId, roles } = who.caller;
     if (!may(roles, "open_document")) return refuse(403, "Your role cannot open documents.");
-    if (!(await deps.assigned(firmId, userId, clientId))) return refuse(403, "You are not assigned to this client.");
+    const no = await notForThem(who.caller, clientId, "open_document", "Your role cannot open documents.");
+    if (no) return no;
     const bytes = await deps.document(firmId, clientId, sha256);
     // A voice note is kept as Ogg; anything that is not a picture, a PDF or a voice note is not shown at all.
     const ogg = bytes?.[0] === 0x4f && bytes[1] === 0x67 && bytes[2] === 0x67 && bytes[3] === 0x53;

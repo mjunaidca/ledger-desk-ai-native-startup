@@ -5,6 +5,7 @@ import { handOverItems, itemsToAnswer, type OpenQuestion } from "../month/end-st
 import { describeDuplicates } from "../dsor/duplicates";
 import type { Proposal } from "../dsor/types";
 import { describeChange } from "../dsor/category";
+import { missingOfSet, othersOfSet } from "../dsor/parts";
 import { NOT_AN_ACCOUNT, otherMonth, type Workpaper } from "../prove/types";
 import { entryItem, type EntryDocument, type EntryItem } from "../needs/view";
 import type { LinkClaims } from "./link";
@@ -47,12 +48,11 @@ function reportedLine(p: Proposal, m: MonthRead): string[] {
 /** Step 45: what the AI's own accounting gives the reviewer to look at, on lines of their own for the same reason. */
 function lookAt(p: Proposal, m: MonthRead): string[] {
   const { part, notes = [] } = p.forReviewer ?? {};
-  const from = (x: Proposal) => x.entry.subject?.split("#")[0];
   // The others of the set, with their figures and where each stands: they are decided one at a time, on links of their own.
-  const others = part && from(p) ? m.proposals.filter((x) => x.id !== p.id && x.forReviewer?.part && from(x) === from(p) && x.state !== "INVALIDATED") : [];
-  const missing = part && from(p) ? part.of - new Set([part.n, ...others.map((x) => x.forReviewer!.part!.n)]).size : 0;
+  const others = othersOfSet(p, m.proposals);
+  const missing = missingOfSet(p, m.proposals);
   return [
-    ...(missing > 0 ? [`Entry ${p.id}. ${missing} of this document's ${part!.of} entries ${missing === 1 ? "is" : "are"} missing: drafting stopped before the end. Don't approve this one until the rest ${missing === 1 ? "is" : "are"} here.`] : []),
+    ...(missing > 0 ? [`Entry ${p.id}. ${missing} of this document's ${part!.of} entries ${missing === 1 ? "is" : "are"} missing: nothing of this document can be approved until the rest ${missing === 1 ? "is" : "are"} here. You can reject this one.`] : []),
     ...(part ? [`Entry ${p.id}. It is ${part.n} of ${part.of} entries from one document: decide them together.`] : []),
     ...others.map((x) => `Entry ${p.id}. From the same document, number ${x.forReviewer!.part!.n}, ${x.state.toLowerCase().replace(/_/g, " ")}: ${entryLine(x)}`),
     // Every one the door found, not only the first: the approval counts for all of them.

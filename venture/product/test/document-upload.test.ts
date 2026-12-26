@@ -191,7 +191,7 @@ describe("POST /api/v1/clients/:clientId/documents", () => {
       origin: "https://desk.test",
       mayBring: async () => over.approved ?? true,
       caller: async () => ({ ok: true, caller: { userId: "u1", firmId: "firm-a", roles, kind: "human" } }),
-      assigned: async (firm: string, _user: string, client: string) => firm === "firm-a" && client === "client-1",
+      memberFor: async (firm: string, _user: string, client: string) => (firm === "firm-a" && client === "client-1" ? { roles, kind: "human" as const } : null),
       addDocument: async (caller: { firmId: string }, clientId: string, upload: unknown) => { taken.push([caller.firmId, clientId, upload]); return { ok: true, uploadId: "x", say: "received" }; },
     } as unknown as ApiDeps);
     const r = await api.handle(new Request(`https://desk.test/api/v1/clients/${over.clientId ?? "client-1"}/documents${over.to ?? ""}`, { method: "POST", headers: { origin: over.origin ?? "https://desk.test" }, body: JSON.stringify(over.body ?? { uploadId: "press-1", name: "expense-policy", title: "Expense policy", text: "Words.", firmId: "firm-b" }) }));

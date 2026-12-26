@@ -12,6 +12,7 @@ import { changeSince, earlierOf, monthsBack } from "./category";
 import { CORRECTIONS_OFF, couldRepeat, isCorrection, isCost, repeats, sayRepeat, whyNotByJournal, whyNotCorrect } from "./correction";
 import { matchesInBooks, matchesWaiting, MATCH_TEST, monthsToRead } from "./duplicates";
 import { fingerprintOf, isDecimal, sumCents, toCents } from "./money";
+import { missingOfSet } from "./parts";
 import { type Approval, type DoorStore, type LastLook, StoreUnavailable, type StoredProposal, SYSTEM_NAMES } from "./store";
 import {
   type AdapterName,
@@ -692,6 +693,8 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
           if (!same) throw new Refusal("CONFLICT", `This proposal is already ${p.state.toLowerCase().replace(/_/g, " ")}.`, evidence);
           return { outcome: to, value: plain(p), decision: evidence };
         }
+        const missing = to === "APPROVED" ? missingOfSet(p, await store.proposalsFor(ctx.caller.firmId, p.clientId, p.month)) : 0;
+        if (missing > 0) throw new Refusal("POLICY_DENIED", `This document needs ${p.forReviewer!.part!.of} entries that belong together, and ${missing} ${missing === 1 ? "is" : "are"} missing, so this one was not approved. Have the rest drafted first, or reject this one.`, evidence);
         return {
           outcome: to,
           value: { ...plain(p), state: to },

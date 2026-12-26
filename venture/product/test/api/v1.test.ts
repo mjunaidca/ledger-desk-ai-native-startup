@@ -32,7 +32,7 @@ async function setUp() {
     mayBring: async () => true,
     origin: BASE,
     caller: (h) => resolveCaller(a.auth, h, a.store),
-    assigned: (f, u, c) => a.store.assigned(f, u, c),
+    memberFor: a.store.memberFor,
     coordinator: (firmId) => ({
       brief: async (key) => {
         calls.push({ what: "brief", firmId, args: [key] });

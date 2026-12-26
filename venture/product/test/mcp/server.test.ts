@@ -647,7 +647,7 @@ describe("from the sign-in to the answer", () => {
     await w.auth.api.setActiveOrganization({ headers: p.headers, body: { organizationId: id } });
     let open = true;
     const f = await firm();
-    const slow: Connection["store"] = { ...w.store, assigned: async (...a) => { await new Promise((r) => setTimeout(r, 20)); if (!open) throw new Error("closed"); return w.store.assigned(...a); } };
+    const slow: Connection["store"] = { ...w.store, memberFor: async (...a) => { await new Promise((r) => setTimeout(r, 20)); if (!open) throw new Error("closed"); return w.store.memberFor(...a); } };
     const route = connectorRoute({ auth: w.auth, store: w.store, connection: (person) => ({ ...f.connection(person), store: slow }) });
     const { access } = await connect(w, p.headers);
     const headers = { authorization: `Bearer ${access}` };

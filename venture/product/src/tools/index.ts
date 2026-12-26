@@ -191,7 +191,12 @@ const paper = (w: Workpaper) =>
   `, difference ${w.difference}, ${w.status.replace(/_/g, " ")}${w.draft ? ", draft: built on a reported figure" : ""}${w.booksMoved ? ", the books have moved since" : ""}${w.signedBy ? `, signed by ${w.signedBy}` : ""}`;
 
 /** True when the person being answered may see totals only. Read from our own records; the month's own worker, with nobody to answer, sees all. */
-const seesTotalsOnly = async (ctx: ToolContext) => Boolean(ctx.speaker) && totalsOnly((await ctx.store.member(ctx.speaker!.firmId, ctx.speaker!.userId))?.roles);
+const seesTotalsOnly = async (ctx: ToolContext, clientId: string) => {
+  if (!ctx.speaker) return false;
+  // Their role for this client. Someone who has just lost the client sees no more than totals.
+  const member = await ctx.store.memberFor(ctx.speaker.firmId, ctx.speaker.userId, clientId);
+  return !member || totalsOnly(member.roles);
+};
 
 /** One note for each balance that does not agree or has no document, so the reply always carries it. */
 const breakNotes = (workpapers: Workpaper[]): Fact[] => workpapers.filter((w) => w.status !== "proved").map((w) => ({ kind: "note", say: `Not agreed: ${paper(w)}.` }));
@@ -343,7 +348,7 @@ export const monthStatus = define({
     // Asked only after the door has let this caller see the month.
     const brief = await ctx.brief?.(args.clientId, args.month);
     // The case file's records hold people's words and single amounts: a role that sees totals only gets the product's lines.
-    const file = caseFileText(brief && (await seesTotalsOnly(ctx)) ? { ...brief, facts: [] } : brief);
+    const file = caseFileText(brief && (await seesTotalsOnly(ctx, args.clientId)) ? { ...brief, facts: [] } : brief);
     const { next, ended } = await nextFor(ctx, args, proposals);
     const count = (state: string) => proposals.filter((p) => p.state === state).length;
     return {
@@ -378,7 +383,7 @@ export const listAccounts = define({
     const r = await ctx.door.read(ctx.caller, { clientId: args.clientId, month: args.month, what: "trial_balance" });
     if (!r.ok) return refused(r);
     const all = r.value.data as AccountBalance[];
-    const rows = (await seesTotalsOnly(ctx)) ? withoutPay(all) : all;
+    const rows = (await seesTotalsOnly(ctx, args.clientId)) ? withoutPay(all) : all;
     return { text: rows.map((a) => `${a.account} ${a.name}: ${a.balance} ${a.currency}`).join("\n") || "This client's chart has no accounts.", facts: [] };
   },
 });
@@ -393,7 +398,7 @@ export const getWorkpaper = define({
     if (!view.ok) return refused(view);
     const w = view.value.workpapers.filter((x) => x.recon === args.recon).at(-1);
     if (!w) return { text: `There is no workpaper for ${args.recon} in ${args.month}.`, facts: [] };
-    const items = (await seesTotalsOnly(ctx)) ? (w.reconcilingItems.length ? [`  ${w.reconcilingItems.length} in all. This role sees totals only.`] : []) : w.reconcilingItems.map((i) => `  ${i.date} ${i.amount} ${i.memo}, ${i.ageDays} days old`);
+    const items = (await seesTotalsOnly(ctx, args.clientId)) ? (w.reconcilingItems.length ? [`  ${w.reconcilingItems.length} in all. This role sees totals only.`] : []) : w.reconcilingItems.map((i) => `  ${i.date} ${i.amount} ${i.memo}, ${i.ageDays} days old`);
     return { text: [`Workpaper ${w.id}. ${paper(w)}`, `Rules: ${w.ruleIds.join(", ")} (${w.rulebookVersion}). Prepared by ${w.preparedBy}.`, items.length ? "Reconciling items:" : "No reconciling items.", ...items].join("\n"), facts: [] };
   },
 });
@@ -409,13 +414,13 @@ export const whatNeedsMeTool = define({
     const { proposals, workpapers } = view.value;
     const who = ctx.speaker ?? ctx.caller;
     // Step 24 (founder's decision, 18 December 2026): roles are a list, from our own records.
-    const roles = (await ctx.store.member(who.firmId, who.userId))?.roles ?? [];
+    const roles = (await ctx.store.memberFor(who.firmId, who.userId, args.clientId))?.roles ?? [];
     const brief = await ctx.brief?.(args.clientId, args.month);
     const { state, next, ended } = await nextFor(ctx, args, proposals);
     const stands = `${args.month}: ${stage(proposals, workpapers, Boolean(brief), next, ended)}.${next ? ` ${next.say}` : ""}`;
     // The client's own contact hears where the month stands, and no figure or question of the firm's.
     if (hasRole(roles, "client")) return { text: stands, facts: [{ kind: "note", say: stands }] };
-    const counts = await seesTotalsOnly(ctx);
+    const counts = await seesTotalsOnly(ctx, args.clientId);
     const r = await whatNeedsMe({ door: ctx.door, store: ctx.store, ...(ctx.suggest ? { suggest: ctx.suggest } : {}) }, ctx.caller, args, counts);
     if (!r.ok) return refused(r);
     const month: MonthView = capLists({ view: "month", clientId: args.clientId, month: args.month, stage: stage(proposals, workpapers, Boolean(brief), next, ended), ...(next ? { next: next.say } : {}), land: landOn(roles, r.view.counts), roles: [...roles], totalsOnly: counts, asOf: ctx.now().toISOString(), links: 0, ...r.view });
@@ -477,7 +482,7 @@ export const answerQuestionTool = define({
 /** A person's answer about a line in a holding account drafts the move itself (D3.16). The reviewer still decides it. */
 async function moveLine(ctx: ToolContext, person: Caller, args: { clientId: string; month: string; questionId: string; answer: string; moveTo: { account: string; sha256: string } | null }): Promise<ToolResult> {
   const say = (text: string, drafted = false): ToolResult => ({ text, facts: [{ kind: drafted ? "drafted" : "note", say: text }] });
-  const roles = (await ctx.store.member(person.firmId, person.userId))?.roles;
+  const roles = (await ctx.store.memberFor(person.firmId, person.userId, args.clientId))?.roles;
   // Step 24 (founder's decision, 18 December 2026): a reviewer may report facts too, so a reviewer's answer moves a line
   // as a preparer's does. The AI drafts the move (the door proposes as ctx.caller) and a reviewer decides it, so rule
   // 0.3.1 holds. A viewer, an owner or admin who is not a reviewer, and a client contact are still refused.
@@ -511,8 +516,8 @@ export const askBooksTool = define({
   async run(ctx, args) {
     // What is shown depends on the role in our own records, never on what the caller claims.
     const who = ctx.speaker ?? ctx.caller;
-    const member = await ctx.store.member(who.firmId, who.userId);
-    if (!member) return { text: "This person is not a member of the firm.", facts: [{ kind: "refused", say: "This person is not a member of the firm." }] };
+    const member = await ctx.store.memberFor(who.firmId, who.userId, args.clientId);
+    if (!member) return { text: "You are not assigned to this client.", facts: [{ kind: "refused", say: "You are not assigned to this client." }] };
     const r = await askBooks({ door: ctx.door, store: ctx.store }, ctx.caller, args, member.roles);
     return { text: r.say, facts: [{ kind: "note", say: r.say }], ...(r.ok ? { books: r.figure } : {}) };
   },
@@ -526,7 +531,7 @@ export const explainBalanceTool = define({
   }),
   readOnly: true,
   async run(ctx, args) {
-    const r = await explainBalance({ door: ctx.door, store: ctx.store }, ctx.caller, args, await seesTotalsOnly(ctx));
+    const r = await explainBalance({ door: ctx.door, store: ctx.store }, ctx.caller, args, await seesTotalsOnly(ctx, args.clientId));
     return { text: r.say, facts: [{ kind: r.ok ? "note" : "refused", say: r.say }] };
   },
 });

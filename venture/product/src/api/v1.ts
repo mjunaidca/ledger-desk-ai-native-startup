@@ -23,9 +23,11 @@ import { NO_REAL_PAPERS, NOT_APPROVED } from "../auth/open-sign-up";
 import { approvalUrl } from "../approval/press-flow";
 import { billingPage, NOT_PAID } from "../billing/gate";
 import type { TouchOptions } from "../channels/link-touch";
+import { clientsWhere } from "../auth/clients-where";
 import { type Action, may } from "../auth/roles";
 import type { Resolved } from "../auth/tenant";
 import type { Caller } from "../dsor/types";
+import type { DoorStore } from "../dsor/store";
 import type { TouchedImports } from "../import/touched";
 import type { MonthBrief, MonthKey } from "../month/contract";
 import type { OpensOn } from "../month/opens-on";
@@ -37,7 +39,8 @@ export interface ApiDeps {
   /** This Worker's own origin. A press with a cookie from anywhere else is refused. */
   origin: string;
   caller(headers: Headers): Promise<Resolved>;
-  assigned(firmId: string, userId: string, clientId: string): Promise<boolean>;
+  /** The person's role, given only when this client is theirs: one look at our records (DoorStore.memberFor). */
+  memberFor: DoorStore["memberFor"];
   /** The clients this person is assigned to in their own firm, read from the records each time. */
   myClients(firmId: string, userId: string): Promise<string[]>;
   /** Which month to open this client on: the one that waits for a person, if any (src/month/opens-on.ts). */
@@ -108,7 +111,11 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
   /** The person, and for a client's month: the role table and the assignment. */
   async function allowed(caller: Caller, action: Action, clientId?: string): Promise<Response | null> {
     if (!may(caller.roles, action)) return refuse(403, "Your role cannot do this.");
-    if (clientId !== undefined && !(await deps.assigned(caller.firmId, caller.userId, clientId))) return refuse(403, "You are not assigned to this client.");
+    if (clientId === undefined) return null;
+    // The role counts as it is read together with the client. The one the session brought was read earlier (Codex, 26 December 2026).
+    const member = await deps.memberFor(caller.firmId, caller.userId, clientId);
+    if (!member) return refuse(403, "You are not assigned to this client.");
+    if (!may(member.roles, action)) return refuse(403, "Your role cannot do this.");
     return null;
   }
 
@@ -162,9 +169,10 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
       if (route === "stopped") {
         const no = await allowed(caller, "get_job_status");
         if (no) return no;
-        const mine = await deps.myClients(caller.firmId, caller.userId);
+        const mine = (action: Action) => clientsWhere({ clientsOf: deps.myClients, memberFor: deps.memberFor }, caller, action);
         // The reason can hold amounts and people's words, so it goes to those who work on the month.
-        return json(200, { months: await deps.stopped(caller.firmId, mine, may(caller.roles, "answer_question")) });
+        const working = await mine("answer_question");
+        return json(200, { months: working.length ? await deps.stopped(caller.firmId, working, true) : await deps.stopped(caller.firmId, await mine("get_job_status"), false) });
       }
       if (route === "spending") {
         // The firm's own figure, for the people who run the firm (the same roles that change its settings).

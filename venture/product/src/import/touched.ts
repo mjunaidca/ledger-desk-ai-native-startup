@@ -24,7 +24,7 @@ export type ConfirmRefusal = { ok: false; code: "TOUCH_NEEDED" | "NO_CONFIRMED_P
 
 export interface TouchedImportsDeps {
   door: Pick<Door, "importMonth" | "confirmSource">;
-  store: Pick<DoorStore, "client" | "sourceConfirmed" | "assigned" | "member">;
+  store: Pick<DoorStore, "client" | "sourceConfirmed" | "memberFor">;
   stepUp: Pick<StepUp, "begin" | "finish">;
   /** The passkeys the firm confirmed for this reviewer (src/auth/reviewer-check.ts); none when not confirmed. */
   confirmedKeys(firmId: string, userId: string): Promise<string[]>;
@@ -39,14 +39,15 @@ export function touchedImports(d: TouchedImportsDeps) {
     },
 
     async show(caller: Caller, clientId: string): Promise<ImportShown | null> {
-      if (!(await d.store.assigned(caller.firmId, caller.userId, clientId))) return null;
+      // Their role with this client, in one look: it decides below whether they may confirm.
+      const me = await d.store.memberFor(caller.firmId, caller.userId, clientId);
+      if (!me) return null;
       const from = (await d.store.client(caller.firmId, clientId))?.import;
       if (!from) return null;
       const confirmed = await d.store.sourceConfirmed(caller.firmId, clientId, from.month, from.fingerprint);
       const shown: ImportShown = { clientId, ...from, confirmed };
       if (confirmed) return { ...shown, cannotConfirm: "already_confirmed" };
-      const me = await d.store.member(caller.firmId, caller.userId);
-      if (!me || me.kind !== "human" || !hasRole(me.roles, "reviewer")) return { ...shown, cannotConfirm: "not_a_reviewer" };
+      if (me.kind !== "human" || !hasRole(me.roles, "reviewer")) return { ...shown, cannotConfirm: "not_a_reviewer" };
       const keys = await d.confirmedKeys(caller.firmId, caller.userId);
       if (keys.length === 0) return { ...shown, cannotConfirm: "no_confirmed_passkey" };
       const began = await d.stepUp.begin(caller.userId, confirmSourcePurpose(caller.firmId, clientId, from.month, from.fingerprint), keys);

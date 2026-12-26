@@ -46,7 +46,7 @@ describe("the page for one entry shows everything the approval counts for", () =
   it.each(["slip", "BILL 4471", "last time this vendor was under 62100", "number 2, approved: prop_2", "The second half", "A guess"])("%s", (words) => expect(text).toContain(words));
   it("PART: when the rest of the set was never drafted, the page says so before anything else", () => {
     const alone = describeLink(claims({ kind: "exception", proposalId: "prop_1" }), month({ proposals: [p, stranger] })).lines.join("\n");
-    expect(alone).toContain("1 of this document's 2 entries is missing: drafting stopped before the end. Don't approve this one");
+    expect(alone).toContain("1 of this document's 2 entries is missing: nothing of this document can be approved until the rest is here");
     expect(text).not.toContain("missing");
   });
   it("and nothing of another document's set", () => expect(text).not.toContain("Another paper"));

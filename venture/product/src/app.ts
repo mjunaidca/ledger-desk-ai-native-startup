@@ -21,6 +21,7 @@ import { keptOne, requestPool, requestScope } from "./auth/shared-auth";
 import { betterAuthChallenges, betterAuthPasskeys, createStepUp } from "./auth/step-up";
 import { ownersFrom } from "./auth/invite-only";
 import { confirmedPasskeys, reviewerConfirmation } from "./auth/reviewer-check";
+import { clientsWhere } from "./auth/clients-where";
 import { roleWords } from "./auth/roles";
 import { resolveCaller, sessionIdOf } from "./auth/tenant";
 import { connectorRoute } from "./mcp/route";
@@ -189,7 +190,6 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         const activity = activityLog(records);
         // Pausing or stopping the work is never held up by the log: it is done first, and a failure to keep it is told to us.
         const noteAfter = (firmId: string, n: Noted) => activity.note(firmId, n).catch(() => console.error(JSON.stringify({ event: "activity_not_kept", what: n.what })));
-        const assigned = (firmId: string, userId: string, clientId: string) => store.assigned(firmId, userId, clientId);
         const coordinator = (firmId: string): Coordinator => env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`));
         // Step 43: approved lessons, for a question about a line.
         const lessons = suggesterIn(env, records, (firmId) => coordinator(firmId));
@@ -221,7 +221,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         const api = apiV1({
           origin,
           caller,
-          assigned,
+          memberFor: store.memberFor,
           myClients: async (firmId, userId) => {
             const rows = await records.tx(firmId, (q) => q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = $2 ORDER BY client_id", [firmId, userId]));
             return rows.map((r) => String(r.client_id));
@@ -277,7 +277,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           stepUp,
           linkSecret,
           now: () => Date.now(),
-          assigned,
+          memberFor: store.memberFor,
           confirmed: (firmId, userId) => confirmedPasskeys(auth, firmId, userId),
           // Step 24 (founder's decision, 18 December 2026): a self-confirmed reviewer's press carries the mark to the month.
           confirmation: (firmId, userId) => reviewerConfirmation(auth, firmId, userId),
@@ -452,7 +452,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         const operations = operationsApi({ origin, caller, stepUp, isOurFirm: async (firmId) => isOurFirm(env, firmId) && (await coordinator(firmId).operationOurs(firmId)).ok, desk: (firmId) => ({ cases: () => coordinator(firmId).operationCases(firmId), filed: () => coordinator(firmId).operationFiled(firmId), faults: () => coordinator(firmId).operationFaults(firmId), answer: (userId, n, answer) => coordinator(firmId).operationAnswer(firmId, userId, n, answer) }) });
         const skills = skillsApi({ origin, caller, store: skillStore(records), stepUp, clients: async (firmId, userId, all) => (all ? (await records.tx(firmId, (q) => q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId]))).map((r) => String(r.client_id)) : store.clientsOf(firmId, userId)) });
         // Step 44: a reviewer approves the lessons the worker proposed, and says which release of them the firm's jobs get.
-        const lessonsPage = lessonsApi({ origin, caller, clientsOf: (firmId, userId) => store.clientsOf(firmId, userId), confirmedKeys: (firmId, userId) => confirmedPasskeys(auth, firmId, userId), stepUp, signOff: async (headers, o) => {
+        const lessonsPage = lessonsApi({ origin, caller, clientsOf: (firmId, userId) => clientsWhere(store, { firmId, userId }, "review_lessons"), confirmedKeys: (firmId, userId) => confirmedPasskeys(auth, firmId, userId), stepUp, signOff: async (headers, o) => {
           const session = await sessionIdOf(auth, headers);
           if (!session) throw new Error("SIGNOFF_NOBODY: there is no session.");
           return signOff((text, params) => authDb.query(text, params), { sessionId: session, ...o });

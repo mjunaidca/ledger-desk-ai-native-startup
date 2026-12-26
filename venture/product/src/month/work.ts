@@ -662,7 +662,8 @@ export class MonthDesk {
       : decision === "approve"
         ? await door.approveBatch(reviewer, batch)
         : await door.rejectBatch(reviewer, batch);
-    if (!r.ok) return { ok: false, reason: r.code };
+    // The door's only reason of this kind for one entry: others of its document are not there.
+    if (!r.ok) return { ok: false, reason: link.proposalId && r.code === "POLICY_DENIED" ? "part_missing" : r.code };
     await this.noteDecision(link, decision === "approve" ? "approved" : "rejected", r.decisionId, marks);
     return { ok: true, wake: true };
   }
