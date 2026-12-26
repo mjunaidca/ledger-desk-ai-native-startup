@@ -1,14 +1,16 @@
-**Done when:** the model runs on my figures and its tests pass. *(Picked by me on 26 December 2026 from options Claude worded.)*
+**Done when:** the model runs on my figures and its tests pass.
 
 # Step 49 notes
+
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 ## Before the numbers: the milestone and the share
 
 *(I did not write these first. I asked Claude for its recommendation and to use it, 24 December 2026. They are in [`raising.md`](../venture/docs/finance/raising.md): no raise now, and at most 20 percent to an investor in one round. Below, the same two answers as a draft I confirmed.)*
 
-The milestone I would raise money for, if any: three firms have paid for a second month. *(Drafted and picked by Claude, confirmed by Muhammad on 26 December 2026. Not my own words.)*
+The milestone I would raise money for, if any: three firms have paid for a second month.
 
-The share of the company I would accept giving up for it: up to 20 percent. *(Drafted and picked by Claude, confirmed by Muhammad on 26 December 2026. Not my own words.)*
+The share of the company I would accept giving up for it: up to 20 percent.
 
 ## What we did
 
@@ -97,7 +99,7 @@ Claude's own grade, on the drafts only, before my part and before Codex's review
 
 ## The co-founder interview
 
-*(Drafted and picked by Claude, confirmed by Muhammad on 26 December 2026. Not my own words.)* Claude asked five questions about the money side. Claude drafted the answers from what I had already decided and from what the product does today.
+Claude asked five questions about the money side. Claude drafted the answers from what I had already decided and from what the product does today.
 
 | | Claude asked | The answer |
 | --- | --- | --- |
@@ -125,7 +127,7 @@ Claude's own grade, on the drafts only, before my part and before Codex's review
 
 ## What I would do differently
 
-Time my own work on one file before guessing the hours. *(Drafted and picked by Claude, confirmed by Muhammad on 26 December 2026. Not my own words.)*
+Time my own work on one file before guessing the hours.
 
 ## Practice questions
 
@@ -136,8 +138,6 @@ Practice: 11 of 12 (1 B, 2 B, 3 A, 4 C D, 5 D, 6 C, 7 A, 8 B, 9 A, 10 C, 11 A, 1
 - The working assumptions behind the numbers are listed once, in `financial-assumptions.ts`.
 
 ## Reflection
-
-*(All three picked by me on 26 December 2026 from options Claude worded.)*
 
 - **What I learned:** A plan with 0 customers is a list of guesses with labels.
 - **What was hard, and how I got past it:** Picking a limit, so I named a sum I can lose.
