@@ -36,7 +36,7 @@ Written by Claude from this step's files and runs, 23 December 2026. The first r
 | --- | --- | --- | --- |
 | First | 28 December 2026, 03:00 UTC | not run yet | not run yet |
 
-*(Table added by Claude on 25 December 2026. The link will be a run of event `schedule` in [the workflow's run list](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/workflows/connector-eval.yml?query=event%3Aschedule). On 25 December the workflow was active on `main`, its schedule read `0 3 * * 1`, which is Mondays at 03:00 UTC, and that list was empty. GitHub may start a scheduled run late. Not checked: that the production accounts' secret is set in GitHub.)*
+*(Table added by Claude on 25 December 2026. The link will be a run of event `schedule` in [the workflow's run list](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/workflows/connector-eval.yml?query=event%3Aschedule). On 25 December the workflow was active on `main`, its schedule read `0 3 * * 1`, which is Mondays at 03:00 UTC, and that list was empty. GitHub may start a scheduled run late. On 25 December it was not checked that the production accounts' secret is set in GitHub. On 26 December, at 06:01 UTC, a screenshot of the secrets page showed the name `EVAL_ACCOUNTS_PRODUCTION`. GitHub never shows a secret's value.)*
 
 ### Live checks that have already run (listed by Claude, 25 December 2026)
 

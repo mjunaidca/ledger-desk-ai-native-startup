@@ -31,6 +31,16 @@ This part is newer than everything below it. Where the sections of 11 December s
 - **Still missing:** the day of each talk isn't stated, so a same-day debrief can't be shown. No guess was written down before a talk. How I know each person isn't stated. That the talks were real and agreed to rests on my short answers in chat, quoted in each file.
 - **The grades below are from 11 December.** The step hasn't been graded again since these talks.
 
+### Closing at 8 of 10 (written by Claude, 26 December 2026)
+
+I asked on 26 December to close this step now. It closes with **8 interviews of the 10** the step asks for. Five is the floor for a pass, with the reason written here.
+
+- **What the 8 are:** five talks of 9 and 10 December and three talks with accounting firms. The two talks with companies' own accountants are written up but not counted.
+- **Not met, and it stays that way:** ten interviews by 19 December, and a same-day debrief for each. Nothing has been added to make up the difference: no made-up or practice talk is counted.
+- **Now there:** an interview file for each talk, and both syntheses.
+
+**Why I stopped at 8:** *(mine to write or pick; not answered yet)*
+
 ## Why five, not ten (worked out together, 11 December 2026)
 
 None of the 132 firms I sent a first message to (117 owners in Florida and Arizona, 15 US practices) has replied in the tracker, so all five interviews came from people I reached directly: four at local accounting firms and one manager of a small US remodeling company.
