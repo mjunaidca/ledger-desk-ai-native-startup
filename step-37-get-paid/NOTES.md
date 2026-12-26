@@ -1,5 +1,7 @@
 # Step 37 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when:** I can show one test firm go from agreeing to the price to a credit after a dispute in under 10 minutes, with no payment inside a chat.
 
 *(Worded by Claude, picked by me on 23 December 2026 after the run. **Met:** it took 9 minutes 13 seconds, about 9 of them waiting for the payment.)*

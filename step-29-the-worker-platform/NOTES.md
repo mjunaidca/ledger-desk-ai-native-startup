@@ -1,5 +1,7 @@
 # Step 29 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when** (my choice): Step 29 is done when, by 24 December 2026:
 
 1. a worker alone in a month is refused any tool outside its list, client data never reaches an AI company I didn't allow, and I can show both tests failing first and then passing;
@@ -92,7 +94,7 @@ One afternoon of made-up work, standing in for a week ([report](evidence/staging
 
 Hand-overs between models: none.
 
-**The whole week (not done yet, 25 December 2026):** the table above is one afternoon. The report for the week of 21 December 2026 is run on or after 28 December 2026, 00:00 UTC, and its table goes here, under this line, with a link to its saved output. How: [`evidence/staging/week-of-2026-12-21/README.md`](evidence/staging/week-of-2026-12-21/README.md).
+**The whole week (written on 25 December 2026; replaced on 26 December by "Seven full days" below):** the table above is one afternoon. The report for the week of 21 December 2026 is run on or after 28 December 2026, 00:00 UTC, and its table goes here, under this line, with a link to its saved output. How: [`evidence/staging/week-of-2026-12-21/README.md`](evidence/staging/week-of-2026-12-21/README.md).
 
 **The days so far (25 December 2026, added by Claude):** read only, on staging, at 08:08 UTC. From the first usage row on 19 December 2026 (10:23 UTC) to the last on 25 December (07:28 UTC): 1,031 calls, 1.747256 USD, no hand-overs. Every firm on staging is made up, so all of it is our own test work, later steps' work included. Calls per day: 16, 16, 27, 22, 575, 288 and 87. This is seven calendar days with two part days, not the Monday-to-Monday week ([output](evidence/staging/routing-seven-days-2026-12-19-to-25.txt)). The week so far, from Monday 21 December to 08:05 UTC on 25 December: 999 calls, 1.413884 USD ([output](evidence/staging/week-of-2026-12-21/part-week-2026-12-25.txt), [as data](evidence/staging/week-of-2026-12-21/part-week-2026-12-25.json)). The self-grade below was written before this and is not changed.
 

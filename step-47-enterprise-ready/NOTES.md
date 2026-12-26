@@ -4,6 +4,8 @@
 
 # Step 47 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.** *(24 to 26 December 2026.)*
 
 ## Before the build (mine)

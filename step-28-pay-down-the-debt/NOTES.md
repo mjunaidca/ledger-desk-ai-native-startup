@@ -1,5 +1,7 @@
 # Step 28 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when** (my words): Step 28 is done when 12 (all of A1–A12) debt items are fixed, each with a test I saw fail first; CI runs type check, boundary check, both test suites, also naming the cross-tenant suite and the recorded tool-choice eval on every push and a ruleset on main stops a pull request with a broken guard from merging, shown in evidence/ci-blocks-merge.png, a link to refused PR; and all tests pass on the tagged commit, by 21 Dec. *("type check, boundary check, both test suites" drafted by Claude, confirmed by me, 21 Dec 2026.)*
 
 We worked on this step together: I decided; Claude researched, drafted, built, checked and argued. Sections marked "my words" are mine; the rest was worked out between us and written down by Claude.

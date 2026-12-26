@@ -1,5 +1,7 @@
 # Step 34 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when:** the tool-selection eval from step 21 is now an automated eval set that calls the staging deployed connector through the Claude API's MCP connector, covering tools, screens and confirmations. And we have a documented cross-client test plan for Claude on the web, Claude Desktop and ChatGPT, with what each supports today.
 
 ## Which failure would lose us a firm

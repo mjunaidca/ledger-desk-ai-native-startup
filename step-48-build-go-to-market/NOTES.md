@@ -11,7 +11,7 @@ Hours: 1 to 2 of my own time
 
 # Step 48 notes: Build go-to-market
 
-*Set up by Claude on 24 December 2026 while the founder was away. The empty lines are the founder's.*
+*Set up by Claude on 24 December 2026 while the founder was away. The founder's answers were added on 25 and 26 December.*
 
 ## What was done
 

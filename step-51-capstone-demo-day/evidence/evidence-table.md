@@ -41,10 +41,10 @@ Claude gives no score yet: the recording and the test on the final version are s
 | Defences 1 to 6 | All six links are at the top of their steps' notes. They were planned and reviewed by the founder and presented by Claude | Nothing new. The academy's rule asks for a screen recording "with your voice", and a grader decides whether these meet it |
 | 43, 44, 45 | Merged, tagged, and on production since 25 and 26 December. Learning, QuickBooks, messages and corrections by chat are off there | Nothing here |
 | 46 | Merged. Its two workers run on production since 26 December, 05:52 UTC | Its tag. The week away is planned for 11 to 15 January 2027 |
-| 47 | Built, not merged. The faster status board comes with it | Staging, the board measured there, production, then the tag |
-| 48, 49, 50 | Drafts | The founder's open answers, then merge and tag |
+| 47 | Merged on 26 December, with the faster status board (1.3 to 2.0 seconds for three clients on staging) | Production, then the tag |
+| 48, 49, 50 | Merged on 26 December, with the founder's answers | Their tags |
 
 ## Assumed by Claude
 
 - Tags were read from GitHub on 26 December: 0 to 45 have one.
-- Merge states come from main at `1a61591` and the project folder on 26 December.
+- Merge states come from main at `29e2f24` and the project folder on 26 December.

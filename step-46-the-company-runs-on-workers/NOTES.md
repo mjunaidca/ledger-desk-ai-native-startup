@@ -6,6 +6,8 @@ Done when: Both workers run a 5 days simulations
 
 # Step 46 notes: The Company Runs on Workers
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 ## Where this step stands
 
 *Written by Claude, 24 December 2026.*

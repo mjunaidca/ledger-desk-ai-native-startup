@@ -1,5 +1,7 @@
 # Step 44 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when:** Step 44 is done when a lesson a reviewer approved comes back as the right suggestion in a later month, and I can see it on staging.
 
 *(I picked this sentence on 25 December 2026 from options Claude worded.)*

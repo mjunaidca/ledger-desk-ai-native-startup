@@ -4,6 +4,8 @@
 
 # Step 40 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 ## Before the build (my answers, 24 December 2026)
 
 **Main decision, first pick:** Claude and ChatGPT, as soon as the packages are ready. "this means we make all public pages as well". **Final pick:** the same. "we submit now and that is all". The options and Claude's argument are in the [decision log](../venture/docs/decision-log.md).

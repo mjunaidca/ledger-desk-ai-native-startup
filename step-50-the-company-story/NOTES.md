@@ -10,7 +10,7 @@ Hours: about 10 so far (26 December 2026)
 ## What was done
 
 
-Claude drafted the five story files from evidence already in the repository. **Nothing was sent, published or applied for.** The founder has not read or approved them yet.
+Claude drafted the five story files from evidence already in the repository. **Nothing was sent, published or applied for.** The founder confirmed the step's lines and decisions on 26 December 2026.
 
 - [Memo](../venture/docs/story/memo.md), two pages, for a partner firm
 - [Case study](../venture/docs/story/case-study.md): says there isn't one, and what would fill it
@@ -102,7 +102,7 @@ Claude graded the memo in three rounds. These are Claude's own grades, from befo
 
 **My answers of 26 December 2026** (four letters in the project chat): the finance pages may be public; the money is $500 for the year, on top of the Claude plan at $220 a month; the firm's own reviewer signs a real pilot's month; the public links about me are fine. All four are in the files now, and the memo's money rows follow step 49's run of 26 December. Later that day I decided in step 49 that the lawyer waits until a firm is close to signing, so the memo's year with no customer is $280.56 and the first firm's month is $1,151.80.
 
-**Claude's grade after these answers: about 7 out of 10**, with safety, privacy and spend at 2. Codex's second look gave 6.5 before the repairs of 26 December, and my own lines are still empty.
+**Claude's grade after these answers: about 7 out of 10**, with safety, privacy and spend at 2. Codex's second look gave 6.5 before the repairs of 26 December. The grade was given before I answered the rest of the step's lines later that day.
 
 ## Codex's review, and what was done about it
 

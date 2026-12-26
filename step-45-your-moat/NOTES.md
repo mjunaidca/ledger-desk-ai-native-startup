@@ -1,11 +1,13 @@
 # Step 45 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when** (mine, picked on 25 December 2026 from options Claude wrote):
 
 - I can say with evidence whether users would stay if a rival copied us, even if the answer is no.
 - Our worker and plain Claude have answered the same 20 or more hard cases, and the result is written down whoever wins.
 
-> **Not tagged yet.** Claude built the parts that need neither me nor my expert on 24 December 2026, while I was away. **It started before I had given my "Done when", my three risks or my first pick.** I gave the "Done when" the day after, when some of the results were already in.
+> **Tagged `step-45-done` on 26 December 2026.** Claude built the parts that need neither me nor my expert on 24 December 2026, while I was away. **It started before I had given my "Done when", my three risks or my first pick.** I gave the "Done when" the day after, when some of the results were already in.
 
 ## What is live, 26 December 2026
 

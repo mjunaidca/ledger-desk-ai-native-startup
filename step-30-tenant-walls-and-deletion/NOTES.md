@@ -1,5 +1,7 @@
 # Step 30 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when** (my choice, C, 22 December 2026): Step 30 is done when:
 
 1. the cross-firm suite covers every store in stores.md and passes in CI, and a made-up firm has been deleted on staging and on production, with a record saying nothing is left except the copies deletion.md lists;

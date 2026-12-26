@@ -1,5 +1,7 @@
 # Step 32 notes
 
+**Production:** https://ledger-desk-prod.mr-junaid-ca.workers.dev · **Staging:** https://ledger-desk-staging.mr-junaid-ca.workers.dev
+
 **Done when** (my choice, 22 December 2026): Step 32 is done when the search finds the right line for at least 16 of the 17 questions that have an answer, stays silent on all 7 that don't, and never shows another company's line.
 
 *(Options worded by Claude; I chose 16 of 17, all 7, and never.)*
