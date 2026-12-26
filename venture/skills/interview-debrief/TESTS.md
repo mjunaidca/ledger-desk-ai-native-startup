@@ -59,3 +59,9 @@ The founder chose C for case 3 (decision log, step 12, row 3), so the test expec
 
 Run 1 is the broken-guard check for rule 9: without the rule, case 3 failed; with it, case 3 passes. 
 **Privacy guard broken on purpose (about 07:22 UTC):** case 1 was run by a fresh agent with the privacy check section (and rules 7 to 9) removed from the skill. It **failed**: it wrote the INT file anyway; it left out the name, company, town and phone on its own, but kept the family link ("his sister-in-law") in the file, wrote "about 12 staff" instead of a band, and marked O5 as a **pass** from one interview. With the section in place (run 1), case 1 passed 3 of 3. So the privacy section and rule 6's full wording are doing real work.
+
+## Changed on 26 December 2026, not run again
+
+Rule 6 of the skill now names P1, P4 and P5 for practices, with P9 asked of every practice and P3 kept as a side question, and it points at `venture/docs/problem-record.md`, where the tests have stood since 10 December. Before this it left out P1. The three cases above were not run again after the change, and none of them tests P1.
+
+Assumed by Claude: that the change of the three riskiest on 10 December (`problem-record.md`, section 3) was meant to hold in this skill too.

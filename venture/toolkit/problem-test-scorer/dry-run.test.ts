@@ -429,3 +429,46 @@ describe("the eight records score as the case file says", () => {
     expect(scoreP1(pr).places).toBe(2);
   });
 });
+
+// ---------- added on 26 December 2026: nine readings that no test noticed when they were changed on purpose ----------
+// The numbers are the ones in evidence/broken-guards-round-2-2026-12-10.txt. derive.ts is not changed for them.
+describe("the readings into a record that no test noticed on 10 December", () => {
+  const read = (id: string, change: (p: PracticeCase, c: Cases) => void) => {
+    const changed = structuredClone(cases);
+    change(practice(changed, id), changed);
+    return derivePractice(practice(changed, id)).record;
+  };
+  const bar = (p: PracticeCase) => {
+    if (!p.byHand.bar) throw new Error("no bar read by hand");
+    return p.byHand.bar;
+  };
+
+  it("146, 147. a whole close is unknown, not a yes, until they say it was paid for and was for a contractor client", () => {
+    expect(read("DRY-P-B", (_, c) => answer(c, "DRY-P-B", "2", QUESTIONS.practice.didYouPay, "I'd have to check.")).handedOverAWholeClose).toBeNull();
+    expect(read("DRY-P-B", (_, c) => answer(c, "DRY-P-B", "2", QUESTIONS.practice.contractorClient, "I don't remember.")).handedOverAWholeClose).toBeNull();
+  });
+  it("148. someone who did part of the books did not do a whole close, even when paid", () => {
+    expect(read("DRY-P-B", (p) => (p.byHand.wholeBooks = false)).handedOverAWholeClose).toBe(false);
+  });
+  it("151, 152, 153. a bar is not confirmed when it doesn't forbid the work, when they can't say what it says, or when nobody asked which one", () => {
+    expect(read("DRY-P-C", () => undefined).p5?.bar).toBe("confirmed");
+    expect(read("DRY-P-C", (p) => (bar(p).forbidsTheWork = false)).p5?.bar).toBe("not confirmed");
+    expect(read("DRY-P-C", (p) => (bar(p).saysWhat = false)).p5?.bar).toBe("not confirmed");
+    const notAsked = read("DRY-P-C", (p) => {
+      const six = p.blocks.find((b) => b.q === "6");
+      const at = six?.turns.findIndex((t) => t[1] === QUESTIONS.practice.whichOne) ?? -1;
+      if (!six || at < 0) throw new Error("question 6 doesn't ask which one");
+      six.turns.splice(at, 2);
+    });
+    expect(notAsked.p5?.bar).toBe("not confirmed");
+  });
+  it("157, 158. only clients turned away for lack of room are counted, and turning nobody away is 0, not unknown", () => {
+    expect(read("DRY-P-A", (p) => (p.byHand.reasonIsNoRoom = false)).turnedAwayForRoom).toBe(0);
+    expect(read("DRY-P-A", (_, c) => answer(c, "DRY-P-A", "F", QUESTIONS.practice.turnedAway, "No.")).turnedAwayForRoom).toBe(0);
+  });
+  it("164. interest and fees are every figure in the answer, added up", () => {
+    const changed = structuredClone(cases);
+    answer(changed, "DRY-O-A", "B", QUESTIONS.owner.interestOrFees, "$150 in interest on the line, and $60 in card fees.");
+    expect(deriveOwner(owner(changed, "DRY-O-A")).record.gaps?.[0]?.cost.interestAndFees).toBe(210);
+  });
+});

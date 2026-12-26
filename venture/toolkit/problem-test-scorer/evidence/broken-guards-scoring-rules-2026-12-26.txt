@@ -1,0 +1,103 @@
+Broken guards, the scoring rules and nine readings: venture/toolkit/problem-test-scorer (26 December 2026, by Claude)
+
+On 10 December, 74 of 256 deliberate breaks made no test fail (broken-guards-round-2-2026-12-10.txt). This run is for 27 of
+them: all 18 in score.ts, and the 9 in derive.ts that would put a wrong value into a record. The numbers are the ones in
+that list. 22 already had its test since the afternoon of 10 December; the other 26 got tests today. score.ts and derive.ts
+are as they were. Each break was made again from its short wording in that list (that day's script is not in the repo), on a
+scratch copy, one at a time; all tests were run, and the file was put back. 127 is broken in each round apart, as 127 and 127b.
+All people in the tests are made up. No key, no network, no cost.
+
+Before any test was added: Tests  160 passed (160). With the new tests: Tests  180 passed (180).
+
+22. score.ts: O1: the guard not read again after the extra round
+   Tests  1 failed | 179 passed (180)
+   caught by: the guard is read again after the extra round, on the owners of the two rounds together
+47. score.ts: O2: after the extra round needs more than half
+   Tests  1 failed | 179 passed (180)
+   caught by: 47. O2, after the extra round: exactly half still passes, and under half fails
+50. score.ts: O2: an extra round that closed short of 5 still waits
+   Tests  1 failed | 179 passed (180)
+   caught by: 50. O2: an extra round that closes short of 5 owners is not tested, and one still open waits
+58. score.ts: O5: an extra round that closed short of 5 still waits
+   Tests  1 failed | 179 passed (180)
+   caught by: 58. O5: an extra round that closes short of 5 owners is not tested, and one still open waits
+62. score.ts: the group: no staff number needed
+   Tests  1 failed | 179 passed (180)
+   caught by: 62. the group: a practice whose number of staff isn't known is not in it, and neither is one with 0
+68. score.ts: P1: a month with no client closed is a late month
+   Tests  1 failed | 179 passed (180)
+   caught by: 68. P1: a month in which no client was closed is not a late month
+77. score.ts: P1: 'mostly no dates' read from the newest month alone
+   Tests  1 failed | 179 passed (180)
+   caught by: 77. P1, mostly no dates: read over all the months given, not the newest alone
+85. score.ts: P1: an extra round that closed short of 5 still waits
+   Tests  1 failed | 179 passed (180)
+   caught by: 85. P1: an extra round that closes short of 5 practices is not tested, and one still open waits
+91. score.ts: the hand-over sign: a practice whose answer is unknown counted as a yes
+   Tests  1 failed | 179 passed (180)
+   caught by: 91. the hand-over sign: a practice that couldn't say is not counted as a yes
+95. score.ts: P1's figures: the fee holds from $3,000
+   Tests  1 failed | 179 passed (180)
+   caught by: 95, 96. P1's fee holds from $4,000 to $6,000, both ends in, and is rewritten just outside
+96. score.ts: P1's figures: the fee holds up to $7,000
+   Tests  1 failed | 179 passed (180)
+   caught by: 95, 96. P1's fee holds from $4,000 to $6,000, both ends in, and is rewritten just outside
+97. score.ts: P1's figures: the yearly total holds from $10,000
+   Tests  1 failed | 179 passed (180)
+   caught by: 97, 98. P1's yearly total holds from $12,000 to $18,000, both ends in, and is rewritten just outside
+98. score.ts: P1's figures: the yearly total holds up to $20,000
+   Tests  1 failed | 179 passed (180)
+   caught by: 97, 98. P1's yearly total holds from $12,000 to $18,000, both ends in, and is rewritten just outside
+105. score.ts: P4: late closes needn't have ended, by what the practice says
+   Tests  1 failed | 179 passed (180)
+   caught by: 105. P4: a practice that says closes are still late doesn't count, even when its own months show none
+107. score.ts: P4: no turned-away work before the tool needed
+   Tests  1 failed | 179 passed (180)
+   caught by: 107. P4: a practice that turned nobody away before the tool doesn't count: that problem had nothing to end
+127. score.ts: P4 and P5: practices outside the group put in the share (first round)
+   Tests  1 failed | 179 passed (180)
+   caught by: 127. P4 and P5: a practice outside the group is in no share, in either round
+127b. score.ts: P4 and P5: practices outside the group put in the share (extra round)
+   Tests  2 failed | 178 passed (180)
+   caught by: P4, an extra round with no answer that can be scored: not tested, and the result says why; 127. P4 and P5: a practice outside the group is in no share, in either round
+130. score.ts: P4 and P5: an extra round read while it is open and short of 5
+   Tests  1 failed | 179 passed (180)
+   caught by: 130. P4 and P5: an extra round still open and short of 5 is not read yet
+131. score.ts: P4 and P5: an extra round with its 5 not read until its closing day
+   Tests  1 failed | 179 passed (180)
+   caught by: 131. P4 and P5: an extra round that has its 5 practices is read at once, before its closing day
+146. derive.ts: record: a whole close counted without knowing it was paid for
+   Tests  1 failed | 179 passed (180)
+   caught by: 146, 147. a whole close is unknown, not a yes, until they say it was paid for and was for a contractor client
+147. derive.ts: record: a whole close counted without knowing it was for a contractor client
+   Tests  1 failed | 179 passed (180)
+   caught by: 146, 147. a whole close is unknown, not a yes, until they say it was paid for and was for a contractor client
+148. derive.ts: record: someone who did part of the books counted as a whole close
+   Tests  2 failed | 178 passed (180)
+   caught by: reads the record the case file holds from each of the eight conversations, with no problem found on the way; 148. someone who did part of the books did not do a whole close, even when paid
+151. derive.ts: record: a bar confirmed though it doesn't forbid the work
+   Tests  1 failed | 179 passed (180)
+   caught by: 151, 152, 153. a bar is not confirmed when it doesn't forbid the work, when they can't say what it says, or when nobody asked which one
+152. derive.ts: record: a bar confirmed though they can't say what it says
+   Tests  1 failed | 179 passed (180)
+   caught by: 151, 152, 153. a bar is not confirmed when it doesn't forbid the work, when they can't say what it says, or when nobody asked which one
+153. derive.ts: record: a bar confirmed without asking which one
+   Tests  1 failed | 179 passed (180)
+   caught by: 151, 152, 153. a bar is not confirmed when it doesn't forbid the work, when they can't say what it says, or when nobody asked which one
+157. derive.ts: record: a turn-away for another reason counted as lack of room
+   Tests  1 failed | 179 passed (180)
+   caught by: 157, 158. only clients turned away for lack of room are counted, and turning nobody away is 0, not unknown
+158. derive.ts: record: nobody turned away not read as 0
+   Tests  1 failed | 179 passed (180)
+   caught by: 157, 158. only clients turned away for lack of room are counted, and turning nobody away is 0, not unknown
+164. derive.ts: record: interest and fees read from the first figure only
+   Tests  1 failed | 179 passed (180)
+   caught by: 164. interest and fees are every figure in the answer, added up
+
+Breaks that no test noticed: 0 of 28
+Scratch copy put back, run once more: Tests 180 passed (180)
+
+Not in this run, and still without a test: 19 in derive.ts (167, 169 to 183, 185, 186, 189) and 28 in dry-run.ts. They are
+checks that look for slips in the made-up conversations; none of them scores a person.
+
+Assumed by Claude: that the short wording in the list of 10 December is enough to make the same change again.
