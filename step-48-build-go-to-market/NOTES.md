@@ -24,7 +24,7 @@ Claude drafted the go-to-market documents and built the weekly report. On 25 Dec
 - [Segments](../venture/docs/gtm/segments.md), [messages](../venture/docs/gtm/messages.md), [brand voice](../venture/docs/gtm/brand-voice.md) and its [skill](../venture/skills/brand-voice/SKILL.md)
 - [Sales playbook](../venture/docs/gtm/sales-playbook.md)
 - [Pipeline](../venture/docs/gtm/pipeline.md), with two content drafts and a weekly schedule for the report
-- [Weekly report, 25 December](../venture/docs/gtm/pipeline-report.md), from [this tool](../venture/toolkit/gtm-pipeline/README.md)
+- [Weekly report, made again 26 December](../venture/docs/gtm/pipeline-report.md), from [this tool](../venture/toolkit/gtm-pipeline/README.md)
 
 **What the report says:** 0 paying customers, 8 talks, 140 firms contacted or met (on the newer main, which has three more talks without a date; on 25 December it was 5 and 137). Every stage after the first talk is empty. Step 41's cold email won no customer, so its cost per customer is "none won yet".
 

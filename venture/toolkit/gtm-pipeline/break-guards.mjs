@@ -57,6 +57,7 @@ const BREAKS = [
   ['A name as a channel state is printed', R, 'if (!Object.hasOwn(STATES, x.state)) say(', 'if (false) say('],
   ['A channel with no row', R, 'if (!c.channels.some((x) => x.id === k.id)) say(', 'if (false) say('],
   ['One first contact in two channels', R, "tracker: ['warm_intro'] }", "tracker: ['warm_intro', 'email'] }"],
+  ['An unrecorded first contact counted as someone the founder knows', R, "tracker: ['warm_intro'] }", "tracker: ['warm_intro', 'unknown'] }"],
   ['A first contact in no channel', R, "'community', 'facebook_dm'] }", "'community'] }"],
   ['An ask dated after the report', R, 'if (x.date > asOf) say(', 'if (false) say('],
   ['An ask without a real date', R, 'if (!realDate(x.date)) return say(', 'if (false) return say('],
@@ -71,7 +72,7 @@ const BREAKS = [
 const ORDINARY = [
   ['One more hour on the cold channel', J, '"id": "cold", "hours": 5,', '"id": "cold", "hours": 6,'],
   ['Hours and money for the people the founder knows', J, '"id": "warm", "hours": null, "money_usd": null,', '"id": "warm", "hours": 4, "money_usd": 20,'],
-  ['A channel becomes active', J, '"state": "no_plan_yet"', '"state": "active"'],
+  ['A channel becomes active', J, '"state": "no_plan_yet", "source": "venture/docs/funnel.md', '"state": "active", "source": "venture/docs/funnel.md'],
   ['Ten people asked for an introduction', J, '"introduction_asks": []', '"introduction_asks": [{ "date": "2026-12-28", "count": 10 }]'],
   ['Twelve dollars spent on the cold channel', J, '"id": "cold", "hours": 5, "money_usd": null,', '"id": "cold", "hours": 5, "money_usd": 12,'],
   ['An ask recorded in the second half of January', J, '"introduction_asks": []', '"introduction_asks": [{ "date": "2027-01-20", "count": 3 }]'],

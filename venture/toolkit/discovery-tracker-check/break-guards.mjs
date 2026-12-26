@@ -13,7 +13,7 @@ const original = readFileSync(join(here, 'check.mjs'), 'utf8');
 
 const GUARDS = [
   ['role accepts anything', 'role: /^(owner|co_owner|manager|partner|other|unknown)$/,', 'role: /.*/,'],
-  ['channel accepts anything', 'channel: /^(phone|web_form|email|linkedin|community|facebook_dm|warm_intro)$/,', 'channel: /.*/,'],
+  ['channel accepts anything', 'channel: /^(phone|web_form|email|linkedin|community|facebook_dm|warm_intro|unknown)$/,', 'channel: /.*/,'],
   ['interview_id accepts anything', 'interview_id: /^[HPEARLC]-\\d{3}$/,', 'interview_id: /.*/,'],
   ['variant accepts anything', 'variant: /^(plain|video|tip_video|guide|n_a)$/,', 'variant: /.*/,'],
   ['touches accepts anything', 'touches: /^\\d{1,2}$/,', 'touches: /.*/,'],
@@ -45,6 +45,9 @@ const GUARDS = [
   ['an HVAC firm can be filed under construction', "construction_firm: ['construction_and_remodeling'],", "construction_firm: ['construction_and_remodeling', 'hvac'],"],
   ['warm-intro-and-group check removed', "if (warm !== (r.variant === 'n_a'))", 'if (false)'],
   ['a warm introduction can carry outreach dates', "if (warm && (r.first_sent_date !== '' || r.booked_date !== '' || r.follow_ups !== '0'))", 'if (false)'],
+  // added 26 December 2026 (step 12): how the founder met the person was never recorded
+  ['a firm that was only written to can hide its channel', "if (r.channel === 'unknown' && r.status !== 'held')", 'if (false)'],
+  ['an unknown first contact is treated as outreach', " || r.channel === 'unknown';", ';'],
   ['the n_a error calls every firm an owner again', 'must be n_a for profile ${r.profile} (practices only)`', 'must be n_a for an owner`'],
 ];
 

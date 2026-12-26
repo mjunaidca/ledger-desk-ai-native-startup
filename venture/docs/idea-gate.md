@@ -68,7 +68,7 @@ What the interviews add to gate 2 (the talks, not only the sessions):
 | For | Against |
 | --- | --- |
 | The firms prepare and review financial statements and do audits ([INT-01](../evidence/interviews/INT-01.md) to [INT-03](../evidence/interviews/INT-03.md)): a correct, checked month is work they already sell, so S-03's "correct close" fits how they earn | They already use AI chat tools with saved prompts, skills and templates (INT-01 to INT-03), so a product has to beat their own setup, which neither prop showed |
-| At the remodeler, the books are a Google Sheet a manager keeps among much other work, and an accountant friend adjusts them once a year ([INT-05](../evidence/interviews/INT-05.md)): a small business with no bookkeeper, where current books could help | The owner there "redirects all to manager" and won't hire an accountant (INT-05): the person who would pay never spoke to me |
+| At the remodeler, the books are a Google Sheet a manager keeps among other work, and an outside accountant adjusts them once a year ([INT-05](../evidence/interviews/INT-05.md)): a small business with no bookkeeper, where current books could help | The owner there "redirects all to manager" and won't hire an accountant (INT-05): the person who would pay never spoke to me |
 | | The employed CA uses whatever software his firm provides (INT-04): he doesn't choose tools, so he can't buy |
 
 ### Gate 3: enough signal to build

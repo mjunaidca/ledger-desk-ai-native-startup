@@ -4,7 +4,9 @@ Usage: python3 -I morning_report.py TRACKER.csv YYYY-MM-DD [number_of_INT_files]
 Written with Claude, my developer, on 7 December 2026. It prints tracker IDs and counts only.
 Changed on 11 December 2026 (step 12), with Claude, my developer: warm-introduction rows
 (channel warm_intro) are left out of the outreach counts and shown on their own line, and
-the number of held rows of every kind is compared with the number of interview files (test_morning_report.py)."""
+the number of held rows of every kind is compared with the number of interview files (test_morning_report.py).
+Changed on 26 December 2026 (step 12): held talks whose first contact was never recorded (channel unknown)
+are left out in the same way, on a line of their own."""
 import csv, sys, datetime as dt, collections
 
 AFTER_SENT = {"sent","replied_no","replied_yes","answered_full","answered_partial","booked","held","no_show","opted_out"}
@@ -24,10 +26,12 @@ def main():
     path, today = sys.argv[1], dt.date.fromisoformat(sys.argv[2])
     ints = int(sys.argv[3]) if len(sys.argv) > 3 else None
     rows = list(csv.DictReader(open(path, newline="")))
-    errors, good, warm = [], [], []
+    errors, good, warm, unrecorded = [], [], [], []
     for r in rows:
         if r.get("channel") == "warm_intro":  # met through someone I know, not outreach: no first_sent_date by rule
             warm.append(r); continue
+        if r.get("channel") == "unknown":  # a held talk; how I met the person was never recorded
+            unrecorded.append(r); continue
         st, d = r["status"], r["first_sent_date"].strip()
         if st in AFTER_SENT and not d:
             errors.append(f'{r["interview_id"]}: status {st} but no first_sent_date (left out of every count)'); continue
@@ -61,6 +65,8 @@ def main():
     print("Calls booked for today: " + (", ".join(today_calls) if today_calls else "none"))
     if warm:
         print(f"Warm introductions, left out of the counts above: {len(warm)} ({sum(r['status'] == 'held' for r in warm)} held)")
+    if unrecorded:
+        print(f"How we met not recorded, left out of the counts above: {len(unrecorded)} ({sum(r['status'] == 'held' for r in unrecorded)} held)")
     all_held = sum(r["status"] == "held" for r in rows)  # every held talk has an interview file, whatever its profile or channel
     if ints is not None and all_held != ints:
         print(f"FLAG: {all_held} held rows but {ints} interview files")

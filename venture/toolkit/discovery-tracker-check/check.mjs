@@ -25,7 +25,7 @@ export const COLUMNS = {
   multi_site: /^(yes|no|unknown)$/,
   offshore: /^(yes|no|unknown|n_a)$/, // practices only
   trades_clients_band: /^(0|1-4|5-9|10_plus|unknown|n_a)$/, // practices only (assumption B4)
-  channel: /^(phone|web_form|email|linkedin|community|facebook_dm|warm_intro)$/, // the channel of the first message (facebook_dm added 9 Dec 2026, step 12: a Facebook message sent by hand; warm_intro added 11 Dec 2026: met through someone the founder knows, not from the outreach lists)
+  channel: /^(phone|web_form|email|linkedin|community|facebook_dm|warm_intro|unknown)$/, // unknown added 26 Dec 2026: a held talk, and how the founder met the person was never recorded; the channel of the first message (facebook_dm added 9 Dec 2026, step 12: a Facebook message sent by hand; warm_intro added 11 Dec 2026: met through someone the founder knows, not from the outreach lists)
   variant: /^(plain|video|tip_video|guide|n_a)$/, // outreach groups (decision log, 6 Dec 2026; guide added 7 Dec 2026, step 12); n_a (added 11 Dec 2026) only for a warm introduction, which is in no group
   status: /^(listed|sent|replied_no|replied_yes|answered_full|answered_partial|booked|held|no_show|opted_out)$/,
   first_sent_date: DATE,
@@ -98,9 +98,11 @@ export function check(text) {
     // Added 11 December 2026 (step 12). A warm introduction is not cold outreach: it has no outreach group,
     // no first-message or booking date and no follow-ups, so it never enters a reply or booking rate.
     // Its talk may be undated when the day isn't remembered; its INT file says so.
-    const warm = r.channel === 'warm_intro';
-    if (warm !== (r.variant === 'n_a')) errors.push(`row ${row}: variant n_a goes with channel warm_intro, and only with it`);
-    if (warm && (r.first_sent_date !== '' || r.booked_date !== '' || r.follow_ups !== '0')) errors.push(`row ${row}: a warm_intro row has no first_sent_date, booked_date or follow_ups (it is not cold outreach)`);
+    // Added 26 December 2026 (step 12). The same holds for a talk whose first contact was never recorded.
+    const warm = r.channel === 'warm_intro' || r.channel === 'unknown';
+    if (r.channel === 'unknown' && r.status !== 'held') errors.push(`row ${row}: channel unknown is only for a talk that was held (status held)`);
+    if (warm !== (r.variant === 'n_a')) errors.push(`row ${row}: variant n_a goes with channel warm_intro or unknown, and only with them`);
+    if (warm && (r.first_sent_date !== '' || r.booked_date !== '' || r.follow_ups !== '0')) errors.push(`row ${row}: a warm_intro or unknown row has no first_sent_date, booked_date or follow_ups (it is not cold outreach)`);
 
     for (const col of ['first_sent_date', 'booked_date', 'held_date']) {
       if (!realDate(r[col])) errors.push(`row ${row}, ${col}: not a real calendar date (value hidden)`);
@@ -119,7 +121,7 @@ export function check(text) {
     const needsBooking = ['booked', 'held', 'no_show'].includes(r.status);
     if (needsBooking && !warm && r.booked_date === '') errors.push(`row ${row}: status ${r.status} needs booked_date`);
     if (r.status === 'held' && r.consent_notes === '') errors.push(`row ${row}: status held needs consent_notes (yes or no)`);
-    if (r.status === 'held' && r.held_date === '' && !warm) errors.push(`row ${row}: status held needs held_date (only a warm_intro talk may leave it empty, when its day is not remembered)`);
+    if (r.status === 'held' && r.held_date === '' && !warm) errors.push(`row ${row}: status held needs held_date (only a warm_intro or unknown talk may leave it empty, when its day is not remembered)`);
     // Changed 24 December 2026 (step 48): a firm that says no after a talk keeps the date of its talk.
     if (!['held', 'replied_no', 'opted_out'].includes(r.status) && r.held_date !== '') errors.push(`row ${row}: held_date is set but status is ${r.status}`);
   });

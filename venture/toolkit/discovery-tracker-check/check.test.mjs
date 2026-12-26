@@ -201,9 +201,9 @@ test('an ID letter that is not on the list is still refused', () => {
 // have no outreach group and no first-message or booking date, and a talk whose day isn't remembered may have
 // no held_date. The rows below are shaped like INT-01 to INT-05; synthetic, like every row in this file.
 
-const WARM_DATES = 'row 2: a warm_intro row has no first_sent_date, booked_date or follow_ups (it is not cold outreach)';
+const WARM_DATES = 'row 2: a warm_intro or unknown row has no first_sent_date, booked_date or follow_ups (it is not cold outreach)';
 const PK_RULE = 'row 2: state PK is for local_firm rows only, and a local_firm row needs state PK';
-const GROUP_RULE = 'row 2: variant n_a goes with channel warm_intro, and only with it';
+const GROUP_RULE = 'row 2: variant n_a goes with channel warm_intro or unknown, and only with them';
 
 const localFirm = (over = {}) => row({
   interview_id: 'L-001', profile: 'local_firm', trade: 'accounting', state: 'PK', role: 'unknown',
@@ -213,7 +213,7 @@ const localFirm = (over = {}) => row({
 });
 const builder = (over = {}) => row({
   interview_id: 'C-001', profile: 'construction_firm', trade: 'construction_and_remodeling', state: 'US_unknown',
-  role: 'manager', size_band: '5-9', multi_site: 'unknown', channel: 'warm_intro', variant: 'n_a', status: 'held',
+  role: 'manager', size_band: 'unknown', multi_site: 'unknown', channel: 'warm_intro', variant: 'n_a', status: 'held',
   first_sent_date: '', follow_ups: '0', booked_date: '', consent_notes: 'yes', consent_recording: '',
   held_date: '', touches: '1', ...over,
 });
@@ -277,7 +277,7 @@ test('a warm introduction with a first-message date, a booking date or a follow-
 
 test('a cold-outreach talk with no held_date is still refused', () => {
   assert.deepEqual(check(file(row({ status: 'held', consent_notes: 'yes' }))), [
-    'row 2: status held needs held_date (only a warm_intro talk may leave it empty, when its day is not remembered)',
+    'row 2: status held needs held_date (only a warm_intro or unknown talk may leave it empty, when its day is not remembered)',
   ]);
 });
 
@@ -293,6 +293,22 @@ test('a city in the state column is refused, and the error does not repeat it', 
   const errors = check(file(localFirm({ state: 'Springfield' })));
   assert.deepEqual(errors, ['row 2, state: value not allowed (value hidden in case it is personal)']);
   assert.doesNotMatch(errors[0], /Springfield/);
+});
+
+// --- added 26 December 2026 (step 12): how the founder met the person was never recorded ---
+test('a talk whose first contact was never recorded says unknown, and passes (like INT-06 to INT-08)', () => {
+  assert.deepEqual(check(file(localFirm({ interview_id: 'L-005', channel: 'unknown' }))), []);
+});
+
+test('unknown is for talks held: a firm we wrote to, or only listed, must name its channel', () => {
+  const rule = 'row 2: channel unknown is only for a talk that was held (status held)';
+  assert.deepEqual(check(file(localFirm({ channel: 'unknown', status: 'replied_no' }))), [rule]);
+  assert.deepEqual(check(file(localFirm({ channel: 'unknown', status: 'listed', consent_notes: '', touches: '0' }))), [rule]);
+});
+
+test('an unknown first contact stays out of every outreach group and rate', () => {
+  assert.deepEqual(check(file(localFirm({ channel: 'unknown', variant: 'guide' }))), [GROUP_RULE]);
+  assert.deepEqual(check(file(localFirm({ channel: 'unknown', first_sent_date: '2026-12-08' }))), [WARM_DATES]);
 });
 
 // Step 48: what happens to a firm's talk when the firm later says no.
