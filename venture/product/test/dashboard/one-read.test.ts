@@ -125,7 +125,9 @@ describe("the walls hold on every request", () => {
   it("the role and the assignment are read for each client, so one taken away while the board is being made is not read", async () => {
     // The person's list still names client two, as it stood a moment ago; the check for that client says no.
     const f = await firm();
-    const store = new Proxy(f.store, { get: (t, k) => (k === "assigned" ? async (fi: string, u: string, c: string) => !(u === REVIEWER.userId && c === CLIENT_2) && t.assigned(fi, u, c) : Reflect.get(t, k)) });
+    // Since the release up to step 46 the role and the client are read in one look (memberFor), so the assignment is taken away there too.
+    const gone = (u: string, c: string) => u === REVIEWER.userId && c === CLIENT_2;
+    const store = new Proxy(f.store, { get: (t, k) => (k === "assigned" ? async (fi: string, u: string, c: string) => !gone(u, c) && t.assigned(fi, u, c) : k === "memberFor" ? async (fi: string, u: string, c: string) => (gone(u, c) ? null : t.memberFor(fi, u, c)) : Reflect.get(t, k)) });
     const g = await plainFirm({ store, door: f.door });
     const kept = await recordsOf(f, async () => {
       const r = await g.show(REVIEWER, board());
@@ -138,7 +140,8 @@ describe("the walls hold on every request", () => {
   it("a role taken away while the board is being made is not read either", async () => {
     const f = await firm();
     let asked = 0;
-    const store = new Proxy(f.store, { get: (t, k) => (k === "member" ? async (fi: string, u: string) => (u === REVIEWER.userId && ++asked > 1 ? null : t.member(fi, u)) : Reflect.get(t, k)) });
+    // The first look lets the board start; every look after it, the one-look read of role and client too, finds the role gone.
+    const store = new Proxy(f.store, { get: (t, k) => (k === "member" ? async (fi: string, u: string) => (u === REVIEWER.userId && ++asked > 1 ? null : t.member(fi, u)) : k === "memberFor" ? async (fi: string, u: string, c: string) => (u === REVIEWER.userId && ++asked > 1 ? null : t.memberFor(fi, u, c)) : Reflect.get(t, k)) });
     const g = await plainFirm({ store, door: f.door });
     const kept = await recordsOf(f, async () => { for (const r of rows(await g.show(REVIEWER, board()))) expect(r).toMatchObject({ counts: null, problem: expect.stringMatching(/not open to your role/) }); });
     expect(kept).toEqual([]);
