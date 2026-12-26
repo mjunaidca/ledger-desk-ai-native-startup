@@ -3,6 +3,7 @@
 // which firm, which client they are assigned to, their role from our own records, the
 // idempotency claim, the rules, the matching approval; then the decision is recorded, then the
 // intent, and only then is an adapter asked to do anything. This does not claim full conformance.
+import { isWritten } from "../approval/outcomes";
 import { readLink, verifyLink } from "../approval/link";
 import { hasRole } from "../auth/roles";
 import { reviewList } from "../approval/sample";
@@ -632,6 +633,28 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         };
       }),
 
+    rejectOne: (caller, req) =>
+      run("reject_one", caller, req.clientId, async (ctx) => {
+        await requireApprover(ctx, req.channel, { clientId: req.clientId, month: req.month, target: { kind: "batch" }, payloadHash: await payloadHash(req.payloadHashes) });
+        const p = (await batchOf(ctx, req)).find((x) => x.id === req.proposalId);
+        if (!p) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND);
+        const evidence = { payloadHash: p.payloadHash, ruleIds: [p.entry.ruleId], rulebookVersion: p.entry.rulebookVersion };
+        if (!isWritten(req.why)) throw new Refusal("VALIDATION_FAILED", "Say why this entry is rejected.", evidence);
+        const done = { outcome: "REJECTED" as const, value: { rejected: p.id }, decision: { ...evidence, reason: req.why.trim() } };
+        if (p.state === "REJECTED") return done; // the same rejection arriving twice changes nothing
+        const taken = `This entry is already ${p.state.toLowerCase().replace(/_/g, " ")}.`;
+        if (p.state !== "PENDING_APPROVAL") throw new Refusal("CONFLICT", taken, evidence);
+        return {
+          ...done,
+          after: async (decisionId) => {
+            if (await store.moveProposal(ctx.caller.firmId, p.id, ["PENDING_APPROVAL"], "REJECTED", ctx.caller.userId, `rejected by itself: ${req.why.trim()}`)) return;
+            // Someone else moved it between our look and our write: only a rejection is the answer asked for.
+            if ((await store.proposal(ctx.caller.firmId, p.id))?.state === "REJECTED") return;
+            return { ok: false, code: "CONFLICT", retry: "never", message: "Someone else decided on this entry first.", decisionId, requestId: ctx.requestId };
+          },
+        };
+      }),
+
     // Anyone assigned to the client may ask, the AI included, because nothing here is a judgement:
     // the deadline is the one inside the link we signed, and the door's own clock must have passed it.
     expireBatch: (caller, req) =>
@@ -1019,3 +1042,7 @@ function entryFile(p: Proposal): string {
 
 // Assumed by Claude (step 45): an outside system that says it is busy changed nothing, so the entry goes back to approved.
 // The adapter answers for that: anything it isn't sure of must be a TIMEOUT.
+
+// Assumed by Claude (25 December 2026, one entry rejected by itself):
+// - Whoever may approve a batch may reject one entry of it; no role or permission changed.
+// - A second rejection of the same entry answers as the first did and moves nothing.

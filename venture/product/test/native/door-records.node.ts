@@ -22,6 +22,8 @@ afterEach(async () => {
 
 await import("../dsor/door.test");
 await import("../cross-client.test");
+// 25 December 2026: one entry of a batch rejected by itself, over the same Postgres records.
+await import("../dsor/reject-one.test");
 // Step 21: the worker's questions and "what needs me?", over the same Postgres records.
 await import("../needs.test");
 // Step 21: the connector's tools, resources and walls, over the same Postgres records.

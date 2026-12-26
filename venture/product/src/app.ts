@@ -282,6 +282,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           // Step 24 (founder's decision, 18 December 2026): a self-confirmed reviewer's press carries the mark to the month.
           confirmation: (firmId, userId) => reviewerConfirmation(auth, firmId, userId),
           follow: (firmId, token, decision, marks) => (marks ? coordinator(firmId).followLink(token, decision, marks) : coordinator(firmId).followLink(token, decision)),
+          rejectEntry: (firmId, token, entry, why, marks) => (marks ? coordinator(firmId).rejectEntry(token, entry, why, marks) : coordinator(firmId).rejectEntry(token, entry, why)),
           resume: (firmId, month, by) => coordinator(firmId).resumeMonth({ firmId, ...month }, by),
           stillOpen: async (firmId, month, token) => (await coordinator(firmId).openPages({ firmId, ...month })).some((p) => p.token === token),
           // Only a document this client of this firm received; its file is found by the session's firm, never by the address alone.
@@ -528,3 +529,4 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
 // - The Worker's own fetch is used for WhatsApp and Telegram; Cloudflare's outbound limits were not checked here.
 // - Step 25: the connector's usage rows go to the signed-in person's own firm's coordinator, never to one named in input.
 // - Step 30 (22 December 2026): noting a conversation costs one call to the firm's coordinator before each chat answer; a failure there stops the answer, so no conversation exists that the firm's deletion cannot find.
+// - One entry rejected by itself goes to the same firm coordinator as every other decision, for the signed-in person's own firm.

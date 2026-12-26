@@ -42,6 +42,8 @@ describe("what the approval page says about its entries", () => {
     expect(rejecting(three).join(" ")).toMatch(/All 3 entries are rejected together, the right ones too.*the month ends here and cannot be started again/);
     expect(rejecting([entry("p1", { lane: "exception" })])).toEqual(["Only this entry is rejected. It is not posted, and the month goes on without it."]);
     expect(rejecting([])).toEqual([]);
+    expect(rejecting([three[0]!], { others: 9 }).join(" ")).toMatch(/Only this entry is rejected.*cannot be approved afterwards.*The other 9 entries are not approved by this/);
+    expect(rejecting([three[0]!], { others: 0 }).join(" ")).toMatch(/the month goes on without it/);
   });
   it("says why an entry was held back in words, and keeps a code it does not know", () => {
     expect(inWords("Held back because: new_vendor, brand_new_code.")).toBe("Held back because: the vendor is not on this client's list of known vendors; brand_new_code.");

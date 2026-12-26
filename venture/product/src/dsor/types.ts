@@ -432,6 +432,14 @@ export interface Door {
     caller: Caller,
     req: { clientId: string; month: string; payloadHashes: Record<string, string>; channel: ApprovalChannel },
   ): Promise<DoorResult<{ rejected: string[] }>>;
+  /**
+   * The reviewer rejects one entry of the batch and nothing else, with why (25 December 2026). The same authority as
+   * rejecting the batch: their own link for exactly this batch, or the screen. The other entries keep waiting.
+   */
+  rejectOne(
+    caller: Caller,
+    req: { clientId: string; month: string; payloadHashes: Record<string, string>; proposalId: string; why: string; channel: ApprovalChannel },
+  ): Promise<DoorResult<{ rejected: string }>>;
   /** Marks a batch nobody decided as expired. Only once the deadline inside our own signed link has passed. */
   expireBatch(caller: Caller, req: { clientId: string; month: string; payloadHashes: Record<string, string>; token: string }): Promise<DoorResult<{ expired: string[] }>>;
   /** Marks one exception nobody decided as expired. Only once the deadline inside its own signed link has passed. */
@@ -496,3 +504,6 @@ export interface ImportResult {
 }
 
 // Assumed by Claude (step 45): two new codes, BUSY and REFUSED, are enough to say an outside system wrote nothing.
+
+// Assumed by Claude (25 December 2026, one entry rejected by itself):
+// - The caller sends the whole batch's hashes, so the door can check the link against them.

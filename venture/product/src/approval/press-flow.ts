@@ -29,13 +29,14 @@ export function decisionWords(decision: string | null): { heading: string; butto
  * The address of the page for one signed link. The link is after the #, which a browser keeps to itself: it never reaches a
  * server, so no log of addresses can hold it (step 35; Codex found half of one in staging's stored logs).
  */
-export const approvalUrl = (origin: string, link: string, decision: string) => `${origin}/approve?decision=${decision}#link=${encodeURIComponent(link)}`;
+export const approvalUrl = (origin: string, link: string, decision: string, entry?: string) => `${origin}/approve?decision=${decision}${entry ? `&entry=${encodeURIComponent(entry)}` : ""}#link=${encodeURIComponent(link)}`;
 
 /** What the page sends, read from its own address. A firm is never read from the address. A link sent before step 35 has its token before the #. */
 export function bodyFrom(mode: "approve" | "resume", at: { search: string; hash: string }): Record<string, string | null> {
   const q = new URLSearchParams(at.search);
-  return mode === "approve" ? { link: new URLSearchParams(at.hash.slice(1)).get("link") ?? q.get("link"), decision: q.get("decision") } : { clientId: q.get("client"), month: q.get("month") };
+  return mode === "approve" ? { link: new URLSearchParams(at.hash.slice(1)).get("link") ?? q.get("link"), decision: q.get("decision"), ...(q.get("entry") ? { entry: q.get("entry") } : {}) } : { clientId: q.get("client"), month: q.get("month") };
 }
 
 // Assumed by Claude:
 // - The steps are the step 20 page's, unchanged; only where they live moved.
+// - The entry named by a rejection is in the address before the #; it is only an ID, and the link stays after the #.

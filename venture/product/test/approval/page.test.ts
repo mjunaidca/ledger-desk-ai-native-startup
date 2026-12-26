@@ -64,6 +64,10 @@ async function setUp(over: Partial<ApprovalPageDeps> = {}) {
       calls.push({ what: "follow", args });
       return { ok: true };
     },
+    rejectEntry: async (...args) => {
+      calls.push({ what: "rejectEntry", args });
+      return { ok: true, next: "the-next-link" };
+    },
     resume: async (...args) => {
       calls.push({ what: "resume", args });
       return { ok: true };
@@ -341,6 +345,77 @@ describe("approving, rejecting and signing on the page", () => {
     open = false;
     expect((await s.post("/approve/begin", s.ana, body)).status).toBe(409);
     expect(s.calls).toHaveLength(1);
+  });
+
+  describe("one entry of a batch, rejected by itself (25 December 2026)", () => {
+    const item = (id: string) => ({ id, date: "2026-11-21", memo: "Fuel", vendor: "Sample Fuel Stop", amount: "50.00", currency: "USD", lane: "batch" as const, reasons: [], duplicateOf: null, rule: "C1", lines: [] });
+    const describe_ = async () => ({ title: "Approve the month's entries: 2026-11, client client-1", lines: ["2 entries wait in this batch:", "p1, 2026-11-21: x.", "p2, 2026-11-21: y."], entries: [item("p1"), item("p2")], said: "All fine." });
+    const WHY = "The owner's own fuel.";
+    const ready = async (over: Partial<ApprovalPageDeps> = {}) => {
+      const s = await setUp({ describe: describe_, ...over });
+      const link = await s.link();
+      return { ...s, body: { link, decision: "reject", entry: "p1", why: WHY } };
+    };
+
+    it("the named reviewer's own touch rejects that entry, with why, and gets the link for the rest", async () => {
+      const s = await ready();
+      const begun = (await (await s.post("/approve/begin", s.ana, s.body)).json()) as { what: { title: string; entries: Array<{ id: string }>; others: number } };
+      expect(begun.what).toMatchObject({ title: "Reject one entry: 2026-11, client client-1", lines: ["p1, 2026-11-21: x."], entries: [{ id: "p1" }], others: 1 });
+      expect(begun.what).not.toHaveProperty("said");
+      const res = await s.act(s.ana, "/approve", s.body);
+      expect([res.status, await res.json()]).toEqual([200, { done: true, next: "the-next-link" }]);
+      expect(s.calls).toEqual([{ what: "rejectEntry", args: [s.firmA, s.body.link, "p1", WHY] }]);
+    });
+    it("nobody else may: another reviewer, a preparer, another firm, signed out, no longer a reviewer", async () => {
+      const s = await ready();
+      for (const who of [s.cy, s.pat, s.bo]) expect((await s.act(who, "/approve", s.body)).status).toBe(403);
+      expect((await s.post("/approve/begin", null, s.body)).status).toBe(401);
+      await s.demote(s.ana, "preparer");
+      expect((await s.act(s.ana, "/approve", s.body)).status).toBe(403);
+      expect(s.calls).toEqual([]);
+    });
+    it("a touch counts once, for this entry only: not for another, not for the whole batch, and not the other way round", async () => {
+      const s = await ready();
+      const touchFor = async (body: Record<string, unknown>) => s.keys.get(s.ana.userId)!.answer(((await (await s.post("/approve/begin", s.ana, body)).json()) as { options: { challenge: string } }).options.challenge);
+      const whole = { link: s.body.link, decision: "reject" };
+      expect((await s.post("/approve/finish", s.ana, { ...s.body, entry: "p2", touch: await touchFor(s.body) })).status).toBe(403);
+      expect((await s.post("/approve/finish", s.ana, { ...whole, touch: await touchFor(s.body) })).status).toBe(403);
+      expect((await s.post("/approve/finish", s.ana, { ...s.body, touch: await touchFor(whole) })).status).toBe(403);
+      expect(s.calls).toEqual([]);
+      const touch = await touchFor(s.body);
+      expect((await s.post("/approve/finish", s.ana, { ...s.body, touch })).status).toBe(200);
+      expect((await s.post("/approve/finish", s.ana, { ...s.body, touch })).status).toBe(403);
+      expect(s.calls).toHaveLength(1);
+    });
+    it("without a reason nothing is rejected, and the touch is not used up", async () => {
+      const s = await ready();
+      const begun = (await (await s.post("/approve/begin", s.ana, s.body)).json()) as { options: { challenge: string } };
+      const touch = await s.keys.get(s.ana.userId)!.answer(begun.options.challenge);
+      for (const why of [undefined, "", " - ", "x".repeat(501), 7]) expect((await s.post("/approve/finish", s.ana, { ...s.body, why, touch })).status).toBe(400);
+      expect(s.calls).toEqual([]);
+      expect((await s.post("/approve/finish", s.ana, { ...s.body, touch })).status).toBe(200);
+    });
+    it("only a rejection names an entry, only of a batch, and only one that still waits in it", async () => {
+      const s = await ready();
+      expect((await s.post("/approve/begin", s.ana, { ...s.body, decision: "approve" })).status).toBe(400);
+      expect((await s.post("/approve/begin", s.ana, { ...s.body, entry: "../p1" })).status).toBe(400);
+      expect((await s.post("/approve/begin", s.ana, { ...s.body, link: await s.link({ target: { kind: "exception", proposalId: "p1" } }) })).status).toBe(400);
+      expect((await s.post("/approve/begin", s.ana, { ...s.body, entry: "p9" })).status).toBe(409);
+    });
+    it("a self-confirmed reviewer's press carries the mark, and a closed batch is told in plain words", async () => {
+      const s: Awaited<ReturnType<typeof ready>> = await ready({ confirmation: async (_f, userId) => ({ keys: [s.keys.get(userId)!.credentialID], self: true }) });
+      expect((await s.act(s.ana, "/approve", s.body)).status).toBe(200);
+      expect(s.calls[0]!.args.at(-1)).toEqual({ selfConfirmed: true });
+      const t = await ready({ rejectEntry: async () => ({ ok: false, reason: "already_closed" }) });
+      const res = await t.act(t.ana, "/approve", t.body);
+      expect(res.status).toBe(409);
+      expect(((await res.json()) as { error: string }).error).toMatch(/entries that still wait are on your home page/);
+    });
+    it("the page's address names the entry, and the link stays after the #", () => {
+      const u = new URL(approvalUrl(BASE, "a+b", "reject", "p1"));
+      expect(u.search).toBe("?decision=reject&entry=p1");
+      expect(fromAddress("approve", u)).toEqual({ link: "a+b", decision: "reject", entry: "p1" });
+    });
   });
 
   it("the decision must fit the link: a batch is approved or rejected, workpapers are signed", async () => {

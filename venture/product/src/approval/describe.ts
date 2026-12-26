@@ -219,6 +219,14 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
   };
 }
 
+/** The same batch, seen as one entry of it (25 December 2026): what a reviewer reads before rejecting that entry alone. Null when it no longer waits. */
+export function oneEntry<T extends { title: string; lines: string[]; entries?: EntryItem[] }>(d: T, id: string): (Omit<T, "said"> & { others: number }) | null {
+  const e = d.entries?.find((x) => x.id === id);
+  if (!e) return null;
+  const { said: _said, ...rest } = d as T & { said?: unknown };
+  return { ...rest, title: d.title.replace(/^[^:]*: /, "Reject one entry: "), lines: d.lines.filter((l) => l.startsWith(`${id}, `) || l.startsWith(`Entry ${id}. `)), entries: [e], others: d.entries!.length - 1 };
+}
+
 // Assumed by Claude:
 // - The page lists the balances that are signable now; the link itself is bound to their hashes, so a list that
 //   no longer matches the link is refused when the passkey is touched (the coordinator re-checks the hash).
@@ -227,3 +235,4 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
 //   model's own output limit, so no cap is set here.
 // - A category last time is as the door found it when the entry was proposed; it is not worked out again on the page. An
 //   account whose name is not in this month's trial balance is shown by its number alone.
+// - Rejecting one entry shows only that entry, without the AI preparer's words about the whole batch.

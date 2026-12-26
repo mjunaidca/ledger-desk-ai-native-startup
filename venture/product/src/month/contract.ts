@@ -225,7 +225,8 @@ export interface Halt {
   /** The approved entries this stop is about: they are not in the books. */
   entries?: string[];
 }
-export type Decision = "approved" | "rejected" | "signed" | "expired";
+/** "rejected_alone": every entry left in a batch was rejected one by one, each with why. The month goes on without them. */
+export type Decision = "approved" | "rejected" | "rejected_alone" | "signed" | "expired";
 
 /** What is kept with a reviewer's press. Step 24 (founder's decision, 18 December 2026): a self-confirmed reviewer's press says so. */
 export interface PressMarks {
@@ -387,6 +388,11 @@ export interface Coordinator {
   inspect(clientId: string, month: string): Promise<MonthView>;
   /** What the link's route does when the reviewer follows it. Stands in for the route until sign-in (step 20). */
   followLink(token: string, decision: "approve" | "reject" | "sign", marks?: PressMarks): Promise<{ ok: boolean; reason?: string }>;
+  /**
+   * One entry of a batch is rejected, with why, through the batch's own link (25 December 2026). That link then counts no
+   * more: `next` is the new one, for exactly the entries left. Absent when none is left.
+   */
+  rejectEntry(token: string, proposalId: string, why: string, marks?: PressMarks): Promise<{ ok: boolean; reason?: string; next?: string }>;
 }
 
 /** The body of the signed web event "a new export arrived". */
@@ -419,3 +425,5 @@ export type MonthStep =
   | "hand-over"
   | "announce-finished"
   | "end-month";
+// Assumed by Claude (25 December 2026, one entry rejected by itself):
+// - A batch whose entries were all rejected by themselves lets the month go on; rejecting a whole batch still ends it, as before.

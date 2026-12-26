@@ -10,7 +10,7 @@ import { fingerprintOf } from "../dsor/money";
 import type { Approval, DoorStore } from "../dsor/store";
 import type { Caller, Door, DoorErr, EntryInput, LedgerLine, Proposal } from "../dsor/types";
 import { findMisfiled, type HoldingCheck, holdingCheck } from "../prepare/reclassify";
-import { unanswered as unansweredItems } from "../approval/outcomes";
+import { isWritten, unanswered as unansweredItems } from "../approval/outcomes";
 import { countOpen, handOverItems, itemsToAnswer, openKey } from "./end-state";
 import { proveMonth, recheckWorkpaper } from "../prove/prove";
 import type { SourceDocument, Workpaper } from "../prove/types";
@@ -309,12 +309,22 @@ export class MonthDesk {
       await this.noteDecision(l, "signed", v.decisionId);
       return "signed";
     }
-    const states = v.proposals.filter((p) => ids.includes(p.id)).map((p) => p.state);
+    // An entry rejected by itself decides nothing about the others: they are what the link still asks about.
+    const alone = l.kind === "batch" ? await this.rejectedAlone(v.proposals) : new Set<string>();
+    if (ids.every((id) => alone.has(id))) return "rejected_alone";
+    const states = v.proposals.filter((p) => ids.includes(p.id) && !alone.has(p.id)).map((p) => p.state);
     const decided = states.filter((s) => s !== "PENDING_APPROVAL");
     if (decided.length === 0) return l.status === "expired" ? "expired" : undefined;
     const decision = decided.some((s) => s !== "REJECTED" && s !== "EXPIRED") ? "approved" : decided.includes("REJECTED") ? "rejected" : "expired";
     if (decision !== "expired") await this.noteDecision(l, decision, v.decisionId);
     return decision;
+  }
+  /** The entries a reviewer rejected one by one: rejected at the door, with their reason in the case file. */
+  private async rejectedAlone(proposals: Proposal[]): Promise<Set<string>> {
+    const rejected = proposals.filter((p) => p.state === "REJECTED").map((p) => p.id);
+    if (rejected.length === 0) return new Set();
+    const asked = new Set((await this.records()).filter((r) => r.body.action === "entry-reject-asked").map((r) => r.body.proposalId));
+    return new Set(rejected.filter((id) => asked.has(id)));
   }
   private async noteDecision(l: MonthLink, decision: "approved" | "rejected" | "signed", decisionId: string, given?: PressMarks) {
     // Codex's review of the solo change, 18 December 2026, finding 1: a decision read back from the door has no press with it; the link kept who pressed.
@@ -653,6 +663,16 @@ export class MonthDesk {
       await this.noteDecision(link, "signed", r.decisionId, marks);
       return { ok: true, wake: true };
     }
+    // A batch that lost an entry since this link was made is asked about again: nobody approves another list than the one left.
+    if (link.kind === "batch") {
+      const { proposals } = await this.view();
+      const alone = await this.rejectedAlone(proposals);
+      if (Object.keys(link.payloadHashes).some((id) => alone.has(id))) {
+        this.d.links.mark(link.token, "closed");
+        await this.openApproval();
+        return { ok: false, reason: "batch_changed", wake: !this.batchOpen() };
+      }
+    }
     const channel = { kind: "signed_link" as const, token: link.token };
     const batch = { ...this.scope, payloadHashes: link.payloadHashes, channel };
     // Codex's review of the solo change, 18 December 2026, finding 1: who pressed is kept before the door decides.
@@ -667,9 +687,46 @@ export class MonthDesk {
     await this.noteDecision(link, decision === "approve" ? "approved" : "rejected", r.decisionId, marks);
     return { ok: true, wake: true };
   }
+
+  /** While a batch still waits, the month's Workflow waits for its newest link by itself. A wake for each entry rejected would use up its wakes. */
+  private batchOpen(): boolean {
+    return this.d.links.latest(this.key.clientId, this.key.month, "batch")?.status === "open";
+  }
+
+  /**
+   * The reviewer rejects one entry of the batch (25 December 2026). The link was given for the whole batch, so it is
+   * closed, and the month asks at once with a new link for exactly the entries left. A press that was cut off part-way
+   * may be made again: each part says the same thing twice without doing it twice.
+   */
+  async rejectEntry(link: MonthLink, proposalId: string, why: string, marks?: PressMarks): Promise<{ ok: boolean; reason?: string; next?: string; wake?: boolean }> {
+    const { door, reviewer, linkSecret, now, links } = this.d;
+    const check = await verifyLink(link.token, linkSecret, now().getTime());
+    if (!check.ok) return { ok: false, reason: check.reason };
+    if (link.kind !== "batch" || !(proposalId in link.payloadHashes)) return { ok: false, reason: "wrong_link" };
+    const waiting = (await this.d.caseFile.matter(this.key))?.state === "waiting_approval";
+    if (link.status !== "open") return { ok: false, reason: `already_${link.status}`, wake: waiting && !this.batchOpen() };
+    if (!waiting) return { ok: false, reason: "month_not_waiting" };
+    if (check.claims.reviewerId !== reviewer.userId) return { ok: false, reason: "not_this_reviewer" };
+    if (!isWritten(why)) return { ok: false, reason: "no_reason_given" };
+    const said = { proposalId, why: why.trim(), by: reviewer.userId, ...(marks?.selfConfirmed ? { selfConfirmed: true } : {}) };
+    // Kept before the door decides, as a signature's words are: a rejection is never on record with its reason lost.
+    await this.note(`entry-reject-asked:${await fingerprintOf(said)}`, { kind: "episode", source: "reviewer_link", body: { action: "entry-reject-asked", ...said } });
+    const r = await door.rejectOne(reviewer, { ...this.scope, payloadHashes: link.payloadHashes, proposalId, why: said.why, channel: { kind: "signed_link", token: link.token } });
+    if (!r.ok) return { ok: false, reason: r.code };
+    await this.note(`rejected-alone:${proposalId}`, { kind: "episode", source: "reviewer_link", evidence: [r.decisionId], body: { action: "rejected", what: "entry", items: [proposalId], ...said } });
+    links.mark(link.token, "closed");
+    await this.openApproval();
+    const next = links.latest(this.key.clientId, this.key.month, "batch");
+    const theirs = next?.status === "open" ? await verifyLink(next.token, linkSecret, now().getTime()) : null;
+    // The new link goes to the page only when it names the same reviewer.
+    return { ok: true, wake: !this.batchOpen(), ...(next && theirs?.ok && theirs.claims.reviewerId === reviewer.userId ? { next: next.token } : {}) };
+  }
 }
 
 // Assumed by Claude (step 25): usageFacts reads through the door like any other read, so it adds one read decision to
 // the door's record at the month's end.
 // Assumed by Claude (step 25, activation): usageFacts also says whether the month was signed (src/usage/outcome.ts
 // monthSigned), from the same records, so activation costs no extra read.
+// Assumed by Claude (25 December 2026, one entry rejected by itself):
+// - The old link is closed and a new one made at once; the reviewer is also sent the new link, as for any new batch.
+// - What was asked is noted before the door is called, so a crash in between leaves a record. The next press on the old link then closes it and asks for the entries left.

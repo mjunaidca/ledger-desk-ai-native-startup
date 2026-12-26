@@ -6,7 +6,7 @@ import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../../src/index.css";
 import { afterRefusal, approvalUrl, bodyFrom, decisionWords, SAYS } from "../../../src/approval/press-flow";
-import { unanswered } from "../../../src/approval/outcomes";
+import { isWritten, OUTCOME_MAX, unanswered } from "../../../src/approval/outcomes";
 import { isSaidLine, type Signing } from "../../../src/approval/signing";
 import type { EntryItem } from "../../../src/needs/view";
 import { EntryCard } from "../shared/EntryCard";
@@ -24,8 +24,10 @@ const quiet = "inline-flex min-h-11 items-center justify-center rounded-lg borde
 /** A rejection never looks like an approval. */
 const tone = body.decision === "reject" ? "bg-destructive text-primary-foreground hover:bg-destructive/90" : "bg-primary text-primary-foreground hover:bg-primary/90";
 
+/** The entry of the batch this page rejects by itself; undefined on every other page. */
+const one = body.decision === "reject" ? (body.entry ?? undefined) : undefined;
 /** The same link's other decision. It opens that page and decides nothing: the passkey there does, and the server checks it all again. */
-const other = body.decision === "approve" ? { to: "reject", say: "Something is wrong: reject" } : body.decision === "reject" ? { to: "approve", say: "Back to approving" } : null;
+const other = body.decision === "approve" ? { to: "reject" } : body.decision === "reject" ? { to: "approve" } : null;
 
 class Refused extends Error { constructor(message: string, readonly status: number) { super(message); } }
 async function send(step: "begin" | "finish", extra: object) {
@@ -45,6 +47,10 @@ function ApprovePage() {
   const [written, setWritten] = useState<Record<string, string>>({});
   // A batch link's AI note, folded like the signing page's; undefined on a page that has none.
   const [said, setSaid] = useState<string | null | undefined>(undefined);
+  // One entry rejected by itself: why, how many others wait, and the link for them once it is done.
+  const [why, setWhy] = useState("");
+  const [others, setOthers] = useState(0);
+  const [next, setNext] = useState("");
   const [client, setClient] = useState("");
   const [progress, setProgress] = useState("");
   const [busy, setBusy] = useState(true);
@@ -64,12 +70,13 @@ function ApprovePage() {
       options.current = out.options;
       // The decision leads the heading, in place of the link's own verb: a reject link reads "Reject the month's entries…".
       const t = String(out.what.title);
-      setTitle(!words?.heading ? t : /^(Approve|Sign) /.test(t) ? t.replace(/^(Approve|Sign) /, `${words.heading} `) : `${words.heading}: ${t}`);
+      setTitle(!words?.heading || one ? t : /^(Approve|Sign) /.test(t) ? t.replace(/^(Approve|Sign) /, `${words.heading} `) : `${words.heading}: ${t}`);
       setLines(out.what.lines);
       latest.current = inOrder(out.what.entries ?? []);
       setEntries(latest.current);
       setSigning(out.what.signing ?? null);
       setSaid(out.what.said);
+      setOthers(Number(out.what.others ?? 0));
       setClient(String(out.what.clientId ?? ""));
       setBusy(false);
       return true;
@@ -106,8 +113,9 @@ function ApprovePage() {
       const cred = (await navigator.credentials.get(passkeyRequest(asked))) as PublicKeyCredential;
       setProgress(SAYS.sending);
       sent = true;
-      await send("finish", { touch: touchOf(cred), ...(signing ? { outcomes: written, seen: Object.fromEntries(signing.openItems.map((i) => [i.key, i.mark])) } : {}) });
-      setProgress(SAYS.done);
+      const out = await send("finish", { touch: touchOf(cred), ...(one ? { why } : {}), ...(signing ? { outcomes: written, seen: Object.fromEntries(signing.openItems.map((i) => [i.key, i.mark])) } : {}) });
+      setNext(String(out.next ?? ""));
+      setProgress(!one ? SAYS.done : `Done. This entry is rejected and will not be posted.${others ? ` ${others === 1 ? "1 other entry still waits" : `${others} other entries still wait`} for you.` : " You can close this page."}`);
       setEnd("done");
     } catch (e) {
       const err = e as Partial<Refused>;
@@ -123,7 +131,8 @@ function ApprovePage() {
   const missing = signing ? unanswered(signing.openItems, written).length : 0;
   // A link whose entries are gone, or not in the month's record, has nothing to press for.
   const nothing = mode === "approve" && !signing && !entries.length;
-  const ready = !nothing && missing === 0;
+  const unsaid = one !== undefined && !isWritten(why);
+  const ready = !nothing && missing === 0 && !unsaid;
   // With entries as cards, their text lines are not repeated; what is not an entry is kept.
   // The note is folded below the entries, so it is not listed here as well.
   const listed = said === undefined ? lines : lines.filter((l) => !isSaidLine(l));
@@ -150,7 +159,7 @@ function ApprovePage() {
         {body.decision === "reject" && entries.length ? (
           <section aria-label="What rejecting does" className="rounded-xl border border-destructive bg-card px-4 py-3 text-sm">
             <h2 className="m-0 text-sm font-semibold">What rejecting does</h2>
-            <ul className="mt-1 mb-0 flex list-disc flex-col gap-1 pl-5">{rejecting(entries).map((l) => <li key={l}>{l}</li>)}</ul>
+            <ul className="mt-1 mb-0 flex list-disc flex-col gap-1 pl-5">{rejecting(entries, one ? { others } : undefined).map((l) => <li key={l}>{l}</li>)}</ul>
           </section>
         ) : null}
         {busy && end === "open" && !entries.length && !signing && !lines.length ? <div aria-hidden="true" className="flex flex-col gap-3">{[0, 1].map((n) => <div key={n} className="h-36 rounded-xl border bg-muted" />)}</div> : null}
@@ -158,8 +167,18 @@ function ApprovePage() {
         {entries.length ? (
           <Entries
             entries={entries} reported={reported}
-            draw={(e) => <EntryCard key={e.id} e={e} documentHref={(sha256) => `/approve/document?${new URLSearchParams({ client, sha256 })}`} />}
+            draw={(e) => (
+              <EntryCard key={e.id} e={e} documentHref={(sha256) => `/approve/document?${new URLSearchParams({ client, sha256 })}`}>
+                {body.decision === "approve" && e.lane === "batch" && end === "open" ? <div><a className={quiet} href={approvalUrl("", body.link ?? "", "reject", e.id)} aria-label={`Reject only this entry: ${e.vendor ?? e.memo}, ${e.amount} ${e.currency}`}>Reject only this entry</a></div> : null}
+              </EntryCard>
+            )}
           />
+        ) : null}
+        {one && entries.length && end === "open" ? (
+          <div className="flex flex-col gap-1">
+            <label htmlFor="why" className="text-sm font-semibold">Why is it wrong? This is kept with your decision.</label>
+            <textarea id="why" rows={3} maxLength={OUTCOME_MAX} required value={why} onChange={(e) => setWhy(e.target.value)} className="w-full rounded-lg border border-input bg-card p-2 text-base text-foreground" />
+          </div>
         ) : null}
         {!signing && said !== undefined ? <SaidNote said={said} /> : null}
       </main>
@@ -167,6 +186,7 @@ function ApprovePage() {
         <div className={`mx-auto flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6 ${entries.length > 1 ? "max-w-6xl" : signing ? "max-w-4xl" : "max-w-2xl"}`}>
           <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1 text-sm">
             {end === "open" && missing && !busy ? <p id="missing" className="m-0">{missing === 1 ? "1 open item still needs" : `${missing} open items still need`} what happens to {missing === 1 ? "it" : "them"}, in words, before you can sign.</p> : null}
+            {end === "open" && !busy && unsaid && !nothing ? <p id="missing" className="m-0">Write why this entry is wrong before you can reject it.</p> : null}
             {end === "open" && !busy && nothing ? <p id="missing" className="m-0">There is no entry here to decide on, so the button is off.</p> : null}
             {end === "open" && ready && covers ? <p className="m-0">{covers}{entries.length > 1 && oddOnes(entries) ? <strong className="block font-medium text-warn">{oddOnes(entries)}</strong> : null}</p> : null}
             <p id="progress" role="status" aria-live="polite" className={`m-0 empty:hidden ${end === "done" ? "rounded-lg bg-ok-bg px-3 py-2 font-medium text-ok" : end !== "open" ? "rounded-lg bg-warn-bg px-3 py-2 text-warn" : "text-muted-foreground"}`}>{progress}</p>
@@ -176,7 +196,8 @@ function ApprovePage() {
             {signedOut ? <a className={quiet} href="/sign-in" target="_blank" rel="noopener noreferrer">Sign in, in a new tab</a> : null}
             {end === "not_loaded" ? <button type="button" className={quiet} onClick={() => { setTitle(SAYS.loading); setProgress(""); void ask(); }}>Try again</button> : null}
             {end === "done" || end === "refused" ? <a className={quiet} href="/">Go to the home page</a> : null}
-            {other && end === "open" && entries.length && !busy ? <a id="other" className={quiet} href={approvalUrl("", body.link ?? "", other.to)}>{other.say}</a> : null}
+            {next && end === "done" ? <a id="next" className={`${strong} bg-primary text-primary-foreground hover:bg-primary/90`} href={approvalUrl("", next, "approve")}>{others === 1 ? "Go on to the other entry" : `Go on to the other ${others} entries`}</a> : null}
+            {other && !(body.decision === "approve" && entries.length === 1 && entries[0]!.lane === "batch") && end === "open" && entries.length && !busy ? <a id="other" className={quiet} href={approvalUrl("", body.link ?? "", other.to)}>{other.to === "approve" ? "Back to approving" : entries.length === 1 ? "Reject this entry" : `Reject all ${entries.length} entries`}</a> : null}
             <button id="go" type="button" className={`${strong} ${tone} ${end === "done" ? "!hidden" : ""}`} disabled={busy || !ready || end !== "open"} aria-describedby={ready ? undefined : "missing"} onClick={press}>{words?.button ?? "Confirm with your passkey"}</button>
           </div>
         </div>
@@ -191,3 +212,4 @@ createRoot(document.getElementById("root")!).render(<StrictMode><ApprovePage /><
 // - The page follows the device's light or dark setting (web/screens/approve/index.html), as the firm's other pages do.
 // - A batch takes one passkey press, with every entry and what is unusual shown above it (the founder's choice, 25 December 2026).
 // - A wrong entry is rejected through the link the reviewer already has: the server has always taken either decision for it.
+// - Rejecting one entry needs a reason, up to 500 characters; rejecting a whole batch still asks for none.

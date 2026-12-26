@@ -35,13 +35,14 @@ export function changedSince(before: readonly EntryItem[], now: readonly EntryIt
 export const lastTimeSays = (e: EntryItem): string => (e.lastTime ? `Last time this vendor was under ${e.lastTime.accounts.join(" and ")} (${e.lastTime.date}, "${e.lastTime.memo}").` : "");
 
 /** What rejecting does, said before the passkey. It is what the month does (src/month/monthly-close.ts), not a warning. */
-export function rejecting(entries: readonly EntryItem[]): string[] {
+export function rejecting(entries: readonly EntryItem[], alone?: { others: number }): string[] {
   if (!entries.length) return [];
+  if (alone) return ["Only this entry is rejected. It is not posted, and it cannot be approved afterwards.", alone.others ? `The other ${alone.others === 1 ? "entry is" : `${alone.others} entries are`} not approved by this. You approve ${alone.others === 1 ? "it" : "them"} next, on a new page.` : "No other entry waits in this batch, and the month goes on without it."];
   if (entries[0]!.lane === "exception") return ["Only this entry is rejected. It is not posted, and the month goes on without it."];
   return [
-    entries.length === 1 ? "The entry is rejected and is not posted." : `All ${entries.length} entries are rejected together, the right ones too, and none is posted. One entry of a batch cannot be rejected alone.`,
+    entries.length === 1 ? "The entry is rejected and is not posted." : `All ${entries.length} entries are rejected together, the right ones too, and none is posted. To reject only a wrong one, go back and use the button on that entry.`,
     "Unless an earlier batch of this month was approved, the month ends here and cannot be started again.",
-    "Ledger Desk does not ask why, so tell the person who prepares this client what was wrong.",
+    "Ledger Desk does not ask why here, so tell the person who prepares this client what was wrong.",
   ];
 }
 
@@ -74,3 +75,4 @@ export function whyFailed(e: { name?: string; message?: string; status?: number 
 
 // Assumed by Claude:
 // - One passkey press approves a whole batch, with no check of each entry first (the founder's choice, 25 December 2026).
+// - The reviewer goes on to the other entries on a new page, because the old link named the rejected entry too.
