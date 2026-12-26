@@ -1,0 +1,25 @@
+{
+  "about": "Numbers only. What each channel cost, its state, how many people were asked for an introduction, and step 41's result as the baseline. null means nobody recorded it, and the report says so: never write 0 for a figure nobody recorded. The report is public, so its labels are fixed in report.mjs: a name, a note or any other new field here stops the report. state is one of: paused, active, no_plan_yet, not_started, in_review, listed. Never put a person's or a firm's name in this file, also not in a source line: the file is public even though the report doesn't print it.",
+  "hourly_rate_usd": 5,
+  "hourly_rate_source": "venture/docs/funnel.md, set by the founder",
+  "channels": [
+    { "id": "cold", "hours": 5, "money_usd": null, "state": "paused", "source": "venture/docs/funnel.md: about 5 hours, the founder's estimate; money not recorded" },
+    { "id": "warm", "hours": null, "money_usd": null, "state": "no_plan_yet", "source": "venture/docs/funnel.md: hours were not recorded" },
+    { "id": "other", "hours": null, "money_usd": null, "state": "not_started", "source": "none used so far" },
+    { "id": "directory", "hours": null, "money_usd": null, "state": "in_review", "source": "step-40-plugins-and-the-directories/NOTES.md, 25 December 2026: submitted to Claude's directory" }
+  ],
+  "introduction_asks": [],
+  "baseline": {
+    "source": "venture/docs/funnel.md",
+    "contacted": 132,
+    "replied": 0,
+    "talk": 0,
+    "paying": 0,
+    "known_spend_usd": 25
+  },
+  "reported_elsewhere": {
+    "as_of": "2026-12-20",
+    "warm_introductions": 2,
+    "engagements_in_talks": 1
+  }
+}

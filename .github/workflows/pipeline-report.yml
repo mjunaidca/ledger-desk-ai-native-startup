@@ -1,0 +1,31 @@
+# Step 48: the weekly pipeline report, by segment and stage. Accepted by the founder on 24 December 2026.
+# It holds no key, calls no AI, sends nothing and changes no file. The report is on the run's page, as counts only.
+name: weekly pipeline report
+
+on:
+  schedule:
+    # Monday 07:30 in Karachi (02:30 UTC), before step 42's morning brief at 08:00.
+    - cron: "30 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test the report
+        run: node --test venture/toolkit/gtm-pipeline/report.test.mjs
+      - name: Make this week's report
+        run: |
+          node venture/toolkit/gtm-pipeline/report.mjs > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+# Assumed by Claude:
+# - The runner's own Node (version 20 or later) is enough.
+# - GitHub may start a scheduled run late, and turns the schedule off after 60 days without activity in a public repository
+#   (from the note in status-watch.yml, 23 December 2026).
+# - The repository is public, so anyone can read the report. It has only counts.

@@ -44,7 +44,7 @@ Results on 11 December 2026, 08:09 UTC, after local accounting firms, a construc
 | `follow_ups` | `0`, `1`, `2` | At most 2; `0` on a `warm_intro` row |
 | `booked_date` | A real date or empty | The day a time was agreed. Needed for `booked`, `held`, `no_show`, except on a `warm_intro` row, where it is always empty; never before `first_sent_date` |
 | `consent_notes`, `consent_recording` | `yes`, `no` or empty | `held` needs `consent_notes` |
-| `held_date` | A real date or empty | Only with `held`, and needed there, except on a `warm_intro` row whose day isn't remembered; never before `booked_date` or `first_sent_date` |
+| `held_date` | A real date or empty | Needed with `held`; also kept when a firm says no (`replied_no`, `opted_out`) after its talk (step 48). May be missing with `held` only on a `warm_intro` row whose day isn't remembered; never before `booked_date` or `first_sent_date` |
 | `touches` | A whole number, 0 to 99 | First messages, calls and follow-ups to this firm (added 7 December 2026): 0 while `listed`, then at least 1 plus `follow_ups` |
 
 ## Limits

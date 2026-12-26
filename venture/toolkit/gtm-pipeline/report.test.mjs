@@ -1,0 +1,271 @@
+// Run with: node --test venture/toolkit/gtm-pipeline/report.test.mjs
+// Made-up rows and made-up costs only, except the three tests that read the committed files. Those three pass for any
+// allowed update of channels.json, so that writing down an hour or an ask never stops Monday's report.
+// No real person or company appears here.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { COLUMNS } from '../discovery-tracker-check/check.mjs';
+import { build, render, checkDeals, STAGES, CHANNELS, STATES } from './report.mjs';
+
+const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+const live = JSON.parse(read('./channels.json'));
+// Fixed costs for the tests. The committed file's hours, money, states and asks change every week.
+const channels = {
+  hourly_rate_usd: 5,
+  channels: [
+    { id: 'cold', hours: 5, money_usd: null, state: 'paused' },
+    { id: 'warm', hours: null, money_usd: null, state: 'no_plan_yet' },
+    { id: 'other', hours: null, money_usd: null, state: 'not_started' },
+    { id: 'directory', hours: null, money_usd: null, state: 'in_review' },
+  ],
+  introduction_asks: [],
+  baseline: { contacted: 132, replied: 0, talk: 0, paying: 0, known_spend_usd: 25 },
+  reported_elsewhere: { as_of: '2026-12-20', warm_introductions: 2, engagements_in_talks: 1 },
+};
+const NAME = ['Example', 'Person'].join(' ');
+const AS_OF = '2027-01-15';
+const HEADER = Object.keys(COLUMNS).join(',');
+const DEALS = 'deal_id,stage,stage_date';
+
+const firm = (over = {}) => ({
+  interview_id: 'H-001', profile: 'hvac_owner', trade: 'hvac', state: 'FL', role: 'owner', size_band: 'unknown', multi_site: 'unknown',
+  offshore: 'n_a', trades_clients_band: 'n_a', channel: 'email', variant: 'plain', status: 'sent', first_sent_date: '2027-01-04',
+  follow_ups: '0', booked_date: '', consent_notes: '', consent_recording: '', held_date: '', touches: '1', ...over,
+});
+const practice = (over) => firm({ interview_id: 'A-001', profile: 'practice', trade: 'accounting', state: 'US_other', offshore: 'unknown', trades_clients_band: 'unknown', ...over });
+const met = (over) => firm({ interview_id: 'L-001', profile: 'local_firm', trade: 'accounting', state: 'PK', channel: 'warm_intro', variant: 'n_a', status: 'held', first_sent_date: '', consent_notes: 'yes', held_date: '2027-01-11', ...over });
+const tracker = (...rows) => [HEADER, ...rows.map((r) => Object.values(r).join(','))].join('\n') + '\n';
+const deals = (...rows) => [DEALS, ...rows].join('\n') + '\n';
+const make = (over = {}) => build({ tracker: tracker(firm()), deals: deals(), channels, asOf: AS_OF, ...over });
+const paid = ['L-001,trial,2027-01-11', 'L-001,pilot,2027-01-12', 'L-001,signed_month,2027-01-13', 'L-001,order_form,2027-01-13', 'L-001,paying,2027-01-14'];
+const refused = (over, words) => assert.throws(() => make(over), (e) => words.test(e.errors.join('\n')));
+
+// --- the real files ---
+
+test("the December cold sends agree with step 41's funnel page, number for number", () => {
+  const funnel = read('../../docs/funnel.md');
+  const cells = (name) => funnel.split('\n').find((l) => l.startsWith(`| ${name} |`)).split('|').map((c) => c.trim());
+  const both = (name) => Number(cells(name)[2]) + Number(cells(name)[4]);
+  const [, , owners, , practices] = cells('Reached with a first message');
+  const sentInDecember = read('../../evidence/discovery-tracker.csv').trim().split('\n').filter((l, i) => i === 0 || /,2026-12-0[78],/.test(l));
+  const r = build({ tracker: sentInDecember.join('\n') + '\n', deals: deals(), channels: { ...channels, baseline: live.baseline }, asOf: '2026-12-24' });
+  const cold = r.byChannel.find((c) => c.id === 'cold');
+  assert.equal(r.segments.find((s) => s.id === 'trades').now.contacted, Number(owners));
+  assert.equal(r.segments.find((s) => s.id === 'us').now.contacted, Number(practices));
+  assert.equal(cold.contacted, r.baseline.contacted);
+  const b = r.baseline;
+  assert.deepEqual([b.contacted, b.replied, b.talk, b.paying], ['Reached with a first message', 'Replied', 'Call', 'Paying'].map(both));
+  assert.deepEqual([cold.replied, cold.talk, cold.paying], [b.replied, b.talk, b.paying]);
+  assert.ok(funnel.includes(`= **$${r.baseline.known_spend_usd}**`));
+});
+
+test('the committed files make a report', () => {
+  const text = render(build({ tracker: read('../../evidence/discovery-tracker.csv'), deals: read('./deals.csv'), channels: live, asOf: '2099-01-01' }));
+  assert.match(text, /# Weekly pipeline report/);
+});
+
+test('an ordinary update of the committed costs, states and asks still makes a report', () => {
+  const next = structuredClone(live);
+  const of = (id) => next.channels.find((c) => c.id === id);
+  of('cold').hours = (of('cold').hours ?? 0) + 1;
+  Object.assign(of('warm'), { hours: 3, money_usd: 10, state: 'active' });
+  next.introduction_asks.push({ date: '2027-01-12', count: 4 });
+  const r = build({ tracker: read('../../evidence/discovery-tracker.csv'), deals: read('./deals.csv'), channels: next, asOf: AS_OF });
+  assert.equal(r.byChannel.find((c) => c.id === 'cold').spent, of('cold').hours * next.hourly_rate_usd);
+  assert.equal(r.byChannel.find((c) => c.id === 'warm').spent, 3 * next.hourly_rate_usd + 10);
+  assert.match(render(r), /People the founder knows \| active /);
+});
+
+// --- cost per customer ---
+
+test('with no paying customer the report says none won yet, never $0 or infinity', () => {
+  const r = make();
+  assert.equal(r.byChannel[0].cac, null);
+  const text = render(r);
+  assert.match(text, /None won yet/);
+  assert.doesNotMatch(text, /Infinity|NaN|undefined|null/);
+});
+
+test('an unrecorded cost is said, and is never treated as zero', () => {
+  const text = render(make({ tracker: tracker(met()), deals: deals(...paid) }));
+  assert.match(text, /People the founder knows .*Unknown: the cost was not recorded/);
+  assert.match(text, /At least \$25\.00/);
+});
+
+test('two paying customers: hours at the rate plus money, divided by both', () => {
+  const costed = structuredClone(channels);
+  Object.assign(costed.channels.find((c) => c.id === 'warm'), { hours: 6, money_usd: 12 });
+  const r = make({ tracker: tracker(met(), met({ interview_id: 'L-002' }), met({ interview_id: 'L-003' })), deals: deals(...paid, ...paid.map((d) => d.replace('L-001', 'L-002'))), channels: costed });
+  assert.equal(r.byChannel.find((c) => c.id === 'warm').cac, 21);
+  assert.match(render(r), /\$21\.00 \| Ahead: step 41 won 0/);
+});
+
+test('a signed order form is not a customer until the firm pays', () => {
+  const r = make({ tracker: tracker(met()), deals: deals(...paid.slice(0, 4)) });
+  assert.equal(r.byChannel.find((c) => c.id === 'warm').paying, 0);
+  assert.equal(r.segments.find((s) => s.id === 'local').now.order_form, 1);
+});
+
+// --- counting ---
+
+test('each firm is in exactly one stage of one segment', () => {
+  const r = make({ tracker: tracker(firm(), firm({ interview_id: 'H-002', status: 'opted_out' }), practice(), met()), deals: deals(paid[0]) });
+  for (const s of r.segments) assert.equal(STAGES.reduce((n, g) => n + s.now[g.id], 0) + s.closed, s.total);
+  assert.equal(r.segments.find((s) => s.id === 'trades').closed, 1);
+  assert.equal(r.segments.reduce((n, s) => n + s.total, 0), 4);
+});
+
+test('a firm that said no still counts as contacted and replied', () => {
+  const cold = make({ tracker: tracker(firm({ status: 'replied_no' })) }).byChannel[0];
+  assert.deepEqual([cold.contacted, cold.replied, cold.talk], [1, 1, 0]);
+});
+
+test('a firm that says no after a trial is closed, keeps its talk and its deals, and does not stop the report', () => {
+  for (const status of ['replied_no', 'opted_out']) for (const over of [{}, { held_date: '' }]) {
+    const r = make({ tracker: tracker(met({ status, ...over })), deals: deals(paid[0], paid[1]) });
+    assert.equal(r.segments.find((s) => s.id === 'local').closed, 1);
+    assert.deepEqual([r.byChannel.find((c) => c.id === 'warm').talk, r.week.moves], [1, 2]);
+  }
+  // Without deals it still counts as a talk.
+  assert.equal(make({ tracker: tracker(met({ status: 'replied_no' })) }).byChannel.find((c) => c.id === 'warm').talk, 1);
+});
+
+test('a week is the seven days before the report, both ends included', () => {
+  const at = (d) => make({ tracker: tracker(firm({ first_sent_date: d })) }).week.sent;
+  assert.deepEqual(['2027-01-07', '2027-01-08', '2027-01-14', '2027-01-15'].map(at), [0, 1, 1, 0]);
+});
+
+test('each day is in exactly one weekly report, also a Monday after 07:30', () => {
+  const mondays = ['2027-01-04', '2027-01-11', '2027-01-18'];
+  for (const d of ['2027-01-04', '2027-01-08', '2027-01-10', '2027-01-11']) {
+    const got = mondays.filter((asOf) => asOf >= d).map((asOf) => make({ asOf, tracker: tracker(met({ held_date: d })) }).week.talks);
+    assert.equal(got.reduce((a, b) => a + b, 0), 1, d);
+  }
+});
+
+test('eight quiet days are flagged, seven are not', () => {
+  const at = (d) => render(make({ tracker: tracker(firm({ first_sent_date: d })) }));
+  assert.match(at('2027-01-07'), /Nothing dated has been recorded for 8 days/);
+  assert.doesNotMatch(at('2027-01-08'), /Nothing dated/);
+});
+
+// --- what is refused ---
+
+test('a deal needs a firm we have talked with', () => {
+  refused({ deals: deals('H-001,trial,2027-01-11') }, /no talk held/);
+  refused({ deals: deals('L-009,trial,2027-01-11') }, /not a firm in the tracker/);
+});
+
+test('no stage is skipped: a firm cannot go straight to paying', () => {
+  const t = tracker(met());
+  refused({ tracker: t, deals: deals('L-001,paying,2027-01-12') }, /each is taken in turn/);
+  refused({ tracker: t, deals: deals(paid[0], paid[2]) }, /each is taken in turn/);
+});
+
+test('channel costs and the baseline must be numbers, and one ID is one channel', () => {
+  const bad = (change, words) => { const c = structuredClone(channels); change(c); refused({ channels: c }, words); };
+  bad((c) => (c.channels[1].id = 'cold'), /ID of another channel/);
+  for (const hours of ['six', NaN, -1, undefined]) bad((c) => (c.channels[1].hours = hours), /hours must be a number/);
+  bad((c) => (c.channels[1].money_usd = '12'), /money_usd must be a number/);
+  bad((c) => (c.hourly_rate_usd = '5'), /hourly_rate_usd/);
+  bad((c) => (c.baseline.replied = -1), /baseline: replied/);
+  bad((c) => (c.baseline.known_spend_usd = null), /known_spend_usd/);
+});
+
+// --- nothing typed into channels.json is printed ---
+
+test("a person's or a firm's name typed anywhere in channels.json never reaches the public report or the log", () => {
+  const stopped = [
+    (c) => (c.channels[1].name = NAME),
+    (c) => (c.channels[1].state = NAME),
+    (c) => (c.channels[1].id = NAME),
+    (c) => (c.channels[1][NAME] = 1),
+    (c) => (c.baseline.name = NAME),
+    (c) => (c.reported_not_counted = [`Met ${NAME} of Example Books LLC`]),
+    (c) => (c.reported_elsewhere.note = NAME),
+    (c) => (c.reported_elsewhere.as_of = NAME),
+    (c) => c.introduction_asks.push({ date: '2027-01-11', count: 1, who: NAME }),
+    (c) => c.introduction_asks.push({ date: NAME, count: 1 }),
+    (c) => (c.channels[0].tracker_channels = [NAME]),
+  ];
+  for (const change of stopped) {
+    const c = structuredClone(channels);
+    change(c);
+    assert.throws(() => make({ channels: c }), (e) => e.errors.length > 0 && !/Example/.test(e.message), String(change));
+  }
+  // Text in a field the report knows but never prints: the report is made, and the text is not in it.
+  const c = structuredClone(channels);
+  Object.assign(c, { about: NAME, hourly_rate_source: NAME });
+  c.channels.forEach((x) => (x.source = NAME));
+  c.baseline.source = NAME;
+  assert.doesNotMatch(render(make({ channels: c })), /Example/);
+});
+
+test('every label of a channel is one of the fixed ones, and a state comes from the list', () => {
+  const r = make();
+  assert.deepEqual(r.byChannel.map((c) => c.name), CHANNELS.map((c) => c.name));
+  for (const c of r.byChannel) assert.ok(Object.values(STATES).includes(c.state));
+  refused({ channels: { ...channels, channels: channels.channels.slice(1) } }, /has no row/);
+  for (const broken of [null, [], 'text', { ...channels, channels: null }, { ...channels, channels: [null] }, { ...channels, baseline: undefined }, { ...channels, introduction_asks: {} }])
+    refused({ channels: broken }, /a part is missing/);
+});
+
+test('which first contact belongs to which channel is fixed in code: a file cannot move firms between channels', () => {
+  const inTracker = COLUMNS.channel.source.replace(/[\^$()]/g, '').split('|');
+  for (const t of inTracker) assert.equal(CHANNELS.filter((c) => c.tracker.includes(t)).length, 1, t);
+  const swapped = structuredClone(channels);
+  swapped.channels[0].tracker_channels = ['warm_intro'];
+  swapped.channels[1].tracker_channels = ['email', 'web_form'];
+  refused({ channels: swapped }, /a part is missing/);
+  const r = make({ tracker: tracker(firm(), met()) });
+  assert.deepEqual(['cold', 'warm'].map((id) => r.byChannel.find((c) => c.id === id).contacted), [1, 1]);
+});
+
+// --- asking for an introduction ---
+
+test('people asked for an introduction are counted on the day of the ask, before any talk', () => {
+  const asked = { ...channels, introduction_asks: [{ date: '2027-01-05', count: 3 }, { date: '2027-01-12', count: 6 }, { date: '2027-01-14', count: 4 }] };
+  const r = make({ channels: asked });
+  assert.deepEqual([r.asks, r.week.asks], [13, 10]);
+  assert.match(render(r), /10 people asked for an introduction/);
+  assert.match(render(r), /People asked for an introduction: 13 in all, 10 this week/);
+  assert.match(render(make()), /People asked for an introduction: none recorded/);
+  // An ask is dated activity: with it the week is not quiet.
+  const old = tracker(firm({ first_sent_date: '2026-12-01' }));
+  assert.match(render(make({ tracker: old })), /Nothing dated has been recorded/);
+  assert.doesNotMatch(render(make({ tracker: old, channels: asked })), /Nothing dated has been recorded/);
+});
+
+test('an ask needs a real date that is not in the future and a whole number of people', () => {
+  const ask = (a, words) => refused({ channels: { ...channels, introduction_asks: [a] } }, words);
+  ask({ date: '2027-01-16', count: 1 }, /after the report date/);
+  ask({ date: '2027-02-30', count: 1 }, /not a real date/);
+  for (const count of [0, 1.5, '3', null]) ask({ date: '2027-01-11', count }, /count must be a whole number/);
+  refused({ channels: { ...channels, reported_elsewhere: { as_of: '2026-12-20', warm_introductions: -1, engagements_in_talks: 1 } } }, /warm_introductions must be/);
+  refused({ channels: { ...channels, channels: channels.channels.map((c) => ({ ...c, state: 'busy' })) } }, /state is not one of/);
+});
+
+test('the same stage twice, a step back, and a move after closing are refused', () => {
+  const t = tracker(met());
+  refused({ tracker: t, deals: deals(paid[0], paid[0]) }, /move forward/);
+  refused({ tracker: t, deals: deals(paid[0], paid[1], 'L-001,trial,2027-01-13') }, /move forward/);
+  refused({ tracker: t, deals: deals('L-001,closed,2027-01-12', 'L-001,pilot,2027-01-13') }, /already closed/);
+});
+
+test('dates in the future, before the talk or not real are refused', () => {
+  const t = tracker(met());
+  refused({ tracker: t, deals: deals('L-001,trial,2027-01-16') }, /after the report date/);
+  refused({ tracker: t, deals: deals('L-001,trial,2027-01-10') }, /before the talk/);
+  refused({ tracker: t, deals: deals('L-001,trial,2027-02-30') }, /not a real date/);
+  refused({ tracker: tracker(firm({ first_sent_date: '2027-01-16' })) }, /after the report date/);
+  refused({ asOf: 'tomorrow' }, /not a real date/);
+});
+
+test('a name typed into the deals file is refused and never repeated', () => {
+  const errors = checkDeals(deals('Example Air LLC,trial,2027-01-11', 'L-001,Example Person,2027-01-11'), [met()], AS_OF);
+  assert.equal(errors.length, 2);
+  assert.doesNotMatch(errors.join(), /Example/);
+});
+
+test('a broken tracker stops the report', () => refused({ tracker: tracker(firm({ state: 'Texas' })) }, /tracker: row 2, state/));

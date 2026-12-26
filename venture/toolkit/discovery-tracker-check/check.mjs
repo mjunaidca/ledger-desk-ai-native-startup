@@ -120,7 +120,8 @@ export function check(text) {
     if (needsBooking && !warm && r.booked_date === '') errors.push(`row ${row}: status ${r.status} needs booked_date`);
     if (r.status === 'held' && r.consent_notes === '') errors.push(`row ${row}: status held needs consent_notes (yes or no)`);
     if (r.status === 'held' && r.held_date === '' && !warm) errors.push(`row ${row}: status held needs held_date (only a warm_intro talk may leave it empty, when its day is not remembered)`);
-    if (r.status !== 'held' && r.held_date !== '') errors.push(`row ${row}: held_date is set but status is ${r.status}`);
+    // Changed 24 December 2026 (step 48): a firm that says no after a talk keeps the date of its talk.
+    if (!['held', 'replied_no', 'opted_out'].includes(r.status) && r.held_date !== '') errors.push(`row ${row}: held_date is set but status is ${r.status}`);
   });
   return errors;
 }

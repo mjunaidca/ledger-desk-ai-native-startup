@@ -983,6 +983,22 @@ Claude's view, from this step's files. Built and tested on Claude's cloud machin
 
 **In one line (Claude):** the code was the smaller half; most of what a larger buyer asks for is a person, a lawyer or a measurement.
 
+## Step 48: Build Go-To-Market (24 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| Who we sell to | Written in several files, with trades owners and firms mixed | Three segments compared, and an order: firms near the founder first |
+| What we may claim | Decided message by message | One list: what we can say, what we can say only about made-up books, and what we can't |
+| How we sound | Corrections spread over December's experiments | Eleven rules with right and wrong lines, and a skill Claude can follow |
+| How a stranger would sell it | Only the founder could | A playbook with stages, questions and objections |
+| Where every firm stands | A tracker that stops at the first talk | A report by segment and stage, up to the first payment |
+
+**Not changed yet:** no message is approved or sent, the first segment hasn't been contacted, and there is still no customer.
+
+**In one line (Claude):** the machine for selling is drafted; whether anybody wants to buy is still the open question.
+
 **In my words:**
 
 Assumed by Claude: the "Before" column is the state at `d645ba7`.

@@ -1083,3 +1083,12 @@ How it went: I first listed A, B and D, then asked which of A or C was more reas
 - "Best of both" accepts all of the version proposed just before it.
 - These choices can be changed before release without touching stored data, because nothing is deployed.
 - "Your time" in the support hours means Karachi. "5 looks ok" accepts all six suggestions on the sheet the founder answered.
+
+## Step 48 (24 December 2026)
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | Step 48's main decision: open accounting firms near the founder first, then US practices; US trades owners stay closed | A. Firms near the founder, then US practices; B. US practices, then firms near the founder; C. reopen US trades owners first; D. one segment only | My AI's suggestion I accepted ("use them", 24 December 2026) | All 5 talks came through people the founder knows; cold messages brought none | [segments.md](gtm/segments.md), [pipeline report](gtm/pipeline-report.md) | 10 people asked and fewer than 3 made-up months tried by 31 January 2027 |
+| 2026-12-24 | Step 48: the pipeline report runs every Monday at 07:30 in Karachi | A. That; B. by hand; C. inside step 42's morning brief | My AI's suggestion I accepted | It needs no key and no AI, and shows a week with no activity by itself | [pipeline.md](gtm/pipeline.md) | Nobody reads it for four weeks |
+| 2026-12-24 | Step 48: a local lawyer reads the pilot terms and privacy notice by 10 January 2027; no US adverts until there is a business address; content goes on the founder's LinkedIn | Leave them open | My AI's suggestion I accepted | The first segment needs a lawyer, not a US address | [pipeline.md](gtm/pipeline.md) | A US practice asks for the product |
+| 2026-12-25 | Step 48's main decision, confirmed: keep the order of 24 December. Accounting firms near the founder first, then US practices; US trades owners closed | A. Introductions only, to firms known to keep clients' books every month, with one aim, a real month signed by 30 January 2027, and no cold email (Claude's recommendation after the rethink I asked for); B. keep the order of 24 December (chosen); C. US practices first, by cold email; D. wait for the QuickBooks connection | Me, on a card, against Claude's recommendation of A | *(my reason)* | [segments.md](gtm/segments.md#the-order) | A first batch of 10 asks with fewer than 3 made-up months tried by 31 January 2027, or talks showing that firms nearby don't keep clients' books |
