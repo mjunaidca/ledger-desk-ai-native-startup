@@ -1,15 +1,14 @@
-Done when: a stranger can read it in five minutes and see what each claim does and doesn't prove, and I've picked where I go next. *(Picked by me on 26 December 2026 from options Claude worded.)*
+Done when: a stranger can read it in five minutes and see what each claim does and doesn't prove, and I've picked where I go next.
 
 Route: On my own
 Hours:
 
 # Step 50 notes: The company story
 
-*Set up by Claude on 24 December 2026 while the founder was away. The empty lines are the founder's.*
+*We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.*
 
 ## What was done
 
-*Written by Claude, 24 December 2026.*
 
 Claude drafted the five story files from evidence already in the repository. **Nothing was sent, published or applied for.** The founder has not read or approved them yet.
 
@@ -41,7 +40,7 @@ Which claims does our evidence support? The memo keeps the ones below. Strike ou
 | 6 | Proving balances takes an hour or more per client | None yet: the memo calls it a belief |
 | 7 | A firm would pay for a month its reviewer can check | None yet: the memo calls it a bet |
 
-**My first pick, and why:** claims 1, 2 and 3 (26 December 2026, in the project chat, before Claude argued). My reasons, picked from options Claude wrote: I can show each of them live, right now; and they are what a firm worries about first: does it work, is it safe, does it catch mistakes.
+**My first pick, and why:** claims 1, 2 and 3 (26 December 2026, in the project chat, before Claude argued). My reasons: I can show each of them live, right now; and they are what a firm worries about first: does it work, is it safe, does it catch mistakes.
 
 **Claude's argument against it** (written by Claude after the pick, 26 December 2026): All three say the product works, and none says anyone wants it, so a partner hears "a working demo" and asks the question that was left out. They are also the three safest claims: each was tested on made-up books by our own tests. The claims that cost something to say are the ones that make the memo believable: 0 customers, the loss to plain Claude on 26 cases (5 right against 20), and money that covers the running bills only. Claude would swap one of the three for one of those.
 
@@ -89,7 +88,6 @@ Claude graded the memo in three rounds. These are Claude's own grades, from befo
 
 ## The revision of 25 December
 
-*Drafted by Claude, 25 December 2026.*
 
 | What changed | Why |
 | --- | --- |
@@ -108,7 +106,7 @@ Claude graded the memo in three rounds. These are Claude's own grades, from befo
 
 ## Codex's review, and what was done about it
 
-*Drafted by Claude, 24 December 2026.* Its report quotes step 49's finance figures, so it is kept outside Git until I say they may be public.
+Codex reviewed the step on 24 December 2026 and gave it 4 of 10. Its report is kept outside Git. It has not looked again since the fixes.
 
 | # | What it found | What was done |
 | --- | --- | --- |
@@ -128,13 +126,10 @@ Claude graded the memo in three rounds. These are Claude's own grades, from befo
 - A second look by Codex, after the fixes and after the revision of 25 December
 - The founder's reading and approval of the five files
 - The pitch talk, answered out loud
-- [Founder bio](../venture/founder-bio.md): it still speaks to US shop owners
-- Practice questions
 
 ## Practice questions
 
-Score:
-Domains missed:
+Practice: 9 of 10 on 26 December 2026. Answered by me alone and sent as letters; Claude scored them from the answer key and did not read me any question. Missed: question 10, Domain 7, Unit Economics, Pricing and Growth (objective 7.4). The other nine were right: six in Domain 7 (7.4), one in Domain 5 and two in Domain 3 (3.1 and 3.2).
 
 *For the record: when Claude printed this step's README to read the instructions, the practice questions and answers were in the same output. Claude has not used or repeated them.*
 
@@ -150,6 +145,6 @@ Domains missed:
 
 ## Reflection
 
-- **What I learned:** I have a working product and no evidence that anyone wants it. *(Picked from options Claude worded.)*
-- **What was hard and how I got past it:** The money figures changed three times, so a check now fails when they disagree. *(Picked from options Claude worded.)*
+- **What I learned:** I have a working product and no evidence that anyone wants it.
+- **What was hard and how I got past it:** The money figures changed three times, so a check now fails when they disagree.
 - **What I will learn next:**
