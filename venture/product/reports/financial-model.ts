@@ -72,7 +72,8 @@ export interface Model {
   files: { small: FileSize; bigger: FileSize };
   fixed: FixedCost[];
   oneOff: OneOff[];
-  training: { price: string; cost: string };
+  /** cost is our time, paid in the month of the session. fee is what the processor keeps back when the firm pays. */
+  training: { price: string; cost: string; fee?: string };
   /** A firm's signed months count as services before this month of its life, and as recurring from it. */
   recurringFromMonth: number;
 }
@@ -141,6 +142,7 @@ export function run(m: Model, s: Scenario, level: Pays[]): Run {
       if (life === s.trainingInMonth) {
         training += count * nano(m.training.price);
         work += count * nano(m.training.cost);
+        taken += count * nano(m.training.fee ?? "0");
       }
     }
     const first: boolean = !started && firms > 0;

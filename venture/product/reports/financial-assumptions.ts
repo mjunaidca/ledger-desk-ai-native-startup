@@ -30,7 +30,8 @@ export const TOP_OF_SMALL: FileSize = { transactions: 200, price: priceOf(OFFER,
 export const BIGGEST: FileSize = { transactions: 800, price: priceOf(OFFER, 800), models: "7.8875" };
 /** Step 13 counts ten minutes of support at 800 transactions, not five (venture/docs/first-price.md). */
 export const BIGGEST_UNIT: Unit = { ...UNIT, supportMinutes: 10 };
-export const TRAINING = { price: "150.00", cost: "78.33" };
+/** Three hours at the support wage, and the card and invoicing fees on $150: 4.35 + 0.30 + 0.60. */
+export const TRAINING = { price: "150.00", cost: "73.08", fee: "5.25" };
 export const RECURRING_FROM_MONTH = 4;
 
 // ----- fixed costs -----
@@ -121,7 +122,7 @@ export const ASSUMPTIONS: Assumption[] = [
   { what: "Files a firm grows to", value: SCENARIOS.map((s) => `${s.name} ${s.filesAtMost}`).join(", "), label: "assumed", from: "5 is step 10's guess, venture/docs/market.md" },
   { what: "How long a firm stays", value: SCENARIOS.map((s) => `${s.name} ${s.staysMonths === null ? "past the end of the year" : `${s.staysMonths} months`}`).join(", "), label: "assumed", from: `nothing shows it; "12 months" is a guess in ${STEP13}` },
   { what: "When income counts as recurring", value: `from a firm's ${RECURRING_FROM_MONTH}th month`, label: "assumed", from: "after the first three-month check in venture/docs/renewal.md" },
-  { what: "A training session", value: `$${TRAINING.price}, costing $${TRAINING.cost} (3 hours at $${UNIT.supportHourly}, and fees)`, label: "assumed", from: "no price is set and nobody has asked for one" },
+  { what: "A training session", value: `$${TRAINING.price}, costing $${TRAINING.cost} of our time (3 hours at $${UNIT.supportHourly}) and $${TRAINING.fee} in fees, kept back when the firm pays`, label: "assumed", from: "no price is set and nobody has asked for one" },
   { what: "The founder's time selling", value: "$0", label: "assumed", from: "inside the founder's pay; no money for advertising or travel is counted" },
   { what: "The three rounds", value: "$250,000 at $1 million, $1 million at $4 million, $3 million at $12 million, each before the money", label: "assumed", from: "round numbers to show the sums, not offers or market rates" },
   { what: "Option pool", value: "10 percent after each round", label: "assumed", from: "a round number to show the sums" },

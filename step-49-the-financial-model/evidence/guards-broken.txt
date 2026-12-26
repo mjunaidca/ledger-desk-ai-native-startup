@@ -1,4 +1,4 @@
-Run on 26 December 2026, after the founder's picks (the lawyer waits for the first firm).
+Run on 26 December 2026, after Codex's second look.
 Command, in venture/product: node scripts/break-financial-guards.mjs
 
 noticed: the invoicing fee is forgotten (small file at today's price: $17.55)
@@ -9,6 +9,9 @@ noticed: insurance is paid before any firm starts (adds only the costs the level
 noticed: break-even rounds down (rounds up to a whole file)
 noticed: a file that loses money breaks even (has no break-even when a file loses money or earns nothing)
 noticed: customers pay at once (one firm with one file, worked out by hand)
+noticed: a training session costs us nothing (a training session costs our time in its month, and its fee is kept back when the firm pays)
+noticed: the training fee is never kept back (a training session costs our time in its month, and its fee is kept back when the firm pays)
+noticed: the real lawyer is paid in month 1 again (the founder's choices of 26 December 2026: the lawyer waits for the first firm, and the limit holds until then)
 noticed: the one-off costs are left out (one firm with one file, worked out by hand)
 noticed: refunds and fees reach us after all (only what is left after refunds and fees arrives, a month after the work)
 noticed: the limit on spending reads our cash (money spent and money out of pocket are two different numbers)
@@ -37,6 +40,6 @@ noticed: the option pool is not refilled (one round with an option pool)
 noticed: a cap table that is not whole is accepted (refuses a round that leaves the owners nothing, or a table that is not whole)
 noticed: a round may leave the owners nothing (refuses a round that leaves the owners nothing, or a table that is not whole)
 noticed: a cost is missing from the list of assumptions (every fixed cost and one-off cost is in the list)
-36 of 36 noticed.
+39 of 39 noticed.
 
 Assumed by Claude: None

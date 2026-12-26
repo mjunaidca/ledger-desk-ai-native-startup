@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { nano, usd } from "../../reports/contribution";
 import source from "../../reports/financial-assumptions.ts?raw";
-import { ASSUMPTIONS, BIGGEST, BIGGEST_UNIT, FILES, FIXED, ONE_OFF, RECURRING_FROM_MONTH, SCENARIOS, TOP_OF_SMALL, TRAINING, UNIT } from "../../reports/financial-assumptions";
+import { ASSUMPTIONS, BIGGEST, BIGGEST_UNIT, FILES, FIXED, LIMIT, NOBODY, ONE_OFF, RECURRING_FROM_MONTH, SCENARIOS, TOP_OF_SMALL, TRAINING, UNIT } from "../../reports/financial-assumptions";
 import { breakEven, change, fileMonth, firmOf, fixedPerMonth, fleet, passes, payback, pct, POOL, round, run, runway, type Holder, type Model, type Scenario } from "../../reports/financial-model";
 
 const $ = (v: bigint) => usd(v);
@@ -69,8 +69,10 @@ describe("fixed costs and break-even", () => {
     // 3 x 17.55125 + 2 x 25.8365 = 104.32675; 3 x 25 + 2 x 37 = 149.
     const f = fleet(firmOf(FILES, 5), UNIT);
     expect([$(f.contribution), $(f.revenue)]).toEqual(["104.33", "149.00"]);
-    // So 20 such firms (2,086.54) do not cover 2,099.88, and 21 do.
-    expect(breakEven(nano("2099.88"), f.contribution)).toBe(21);
+    // Everyone paid is 2,219.88 a month. 21 such firms leave 2,190.86, which is short, and 22 leave 2,295.19.
+    const everyone = fixedPerMonth(FIXED, ["bills", "plan", "expert", "founder"], true);
+    expect($(everyone)).toBe("2219.88");
+    expect(breakEven(everyone, f.contribution)).toBe(22);
   });
   it("what a firm pays back includes its set-up and its free month", () => {
     // One file: 100 + 12.18 + 5.07375 = 117.25375; / 17.55125 = 6.68. Five: 100 + 60.90 + 5.07375 = 165.97375; / 104.32675 = 1.59.
@@ -137,6 +139,15 @@ describe("twelve months", () => {
     expect(r.months.map((m) => $(m.recurring))).toEqual(["0.00", "0.00", "0.00", "0.00", ...Array(8).fill("10.00")]);
     // Its 6th month is month 7.
     expect(r.months.map((m) => $(m.training))).toEqual([...Array(6).fill("0.00"), "30.00", ...Array(5).fill("0.00")]);
+  });
+  it("a training session costs our time in its month, and its fee is kept back when the firm pays", () => {
+    const m = { ...toy, training: { price: "30", cost: "10", fee: "2" } };
+    const r = run(m, { ...quiet, trainingInMonth: 6 }, ["bills"]);
+    // Month 7: last month's 10 comes in. Out: 4 of work, 10 for the session, 8 fixed. 10 - 22 = -12.
+    // Month 8: 10 + 30 - 2 of fee comes in. Out: 4 + 8. 38 - 12 = 26.
+    expect([$(r.months[6]!.cash), $(r.months[7]!.cash)]).toEqual(["-12.00", "26.00"]);
+    // What the session leaves: 30 - 2 - 10 = 18, on top of the file's 6.
+    expect($(r.months[6]!.contribution)).toBe("24.00");
   });
   it("a firm adds files up to its limit, small and bigger by turns, and only its first file's first month is free", () => {
     const r = run(toy, { ...quiet, filesAtMost: 3, filesAddedAMonth: 1 }, ["bills"]);
@@ -252,6 +263,21 @@ describe("the assumptions", () => {
       expect(["measured", "founder", "quoted", "estimated", "assumed"]).toContain(a.label);
       expect(a.from.length, a.what).toBeGreaterThan(5);
     }
+  });
+  it("the founder's choices of 26 December 2026: the lawyer waits for the first firm, and the limit holds until then", () => {
+    const model = { unit: UNIT, files: FILES, fixed: FIXED, oneOff: ONE_OFF, training: TRAINING, recurringFromMonth: RECURRING_FROM_MONTH };
+    expect(ONE_OFF.map((c) => c.when)).toEqual(["first firm", "first firm"]);
+    // Nobody buys: no one-off cost all year, and everything paid out stays under the limit.
+    const nobody = run(model, NOBODY, ["bills"]);
+    expect(nobody.months.every((x) => x.oneOff === 0n)).toBe(true);
+    expect(passes(nano(LIMIT), nobody.months, "money spent")).toBeNull();
+    // Slow: month 1 pays out 23.38, and the limit is passed in month 4, when the first firm starts.
+    const slow = run(model, SCENARIOS[0]!, ["bills"]);
+    expect($(slow.months[0]!.spent)).toBe("23.38");
+    expect(passes(nano(LIMIT), slow.months, "money spent")).toBe(4);
+    // Expected, month 8: one session sold. 62 + 273 + 150 of revenue leaves 281.80, and the cash is -92.63 less the fee kept back later.
+    const expected = run(model, SCENARIOS[1]!, ["bills"]);
+    expect([$(expected.months[7]!.cash), $(expected.months[8]!.cash)]).toEqual(["-87.38", "192.93"]);
   });
   it("every fixed cost and one-off cost is in the list", () => {
     for (const c of [...FIXED, ...ONE_OFF]) expect(ASSUMPTIONS.map((a) => a.what)).toContain(c.name);

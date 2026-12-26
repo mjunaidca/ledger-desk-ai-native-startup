@@ -99,11 +99,11 @@ The year: $372.00 of revenue (services $248.00, recurring $124.00, training $0.0
 | 5 | 2 | 4 | $87.00 | $0.00 | $0.00 | $31.51 | $134.55 | -$125.67 | -$1,483.83 | $1,540.08 | -$11,213.16 |
 | 6 | 2 | 6 | $62.00 | $124.00 | $0.00 | $105.80 | $134.55 | -$118.63 | -$1,602.46 | $1,737.59 | -$13,417.12 |
 | 7 | 3 | 9 | $87.00 | $149.00 | $0.00 | $123.65 | $134.55 | -$56.15 | -$1,658.61 | $1,962.50 | -$15,558.60 |
-| 8 | 3 | 11 | $62.00 | $273.00 | $150.00 | $281.80 | $134.55 | -$92.63 | -$1,751.24 | $2,269.15 | -$17,736.56 |
-| 9 | 4 | 14 | $87.00 | $298.00 | $0.00 | $227.98 | $134.55 | $198.18 | -$1,553.06 | $2,524.86 | -$19,623.71 |
-| 10 | 4 | 16 | $62.00 | $422.00 | $150.00 | $386.13 | $134.55 | $11.69 | -$1,541.37 | $2,862.32 | -$21,697.35 |
-| 11 | 5 | 19 | $87.00 | $447.00 | $0.00 | $332.31 | $134.55 | $302.51 | -$1,238.86 | $3,148.84 | -$23,480.17 |
-| 12 | 5 | 21 | $62.00 | $571.00 | $150.00 | $490.45 | $134.55 | $116.02 | -$1,122.84 | $3,517.10 | -$25,449.48 |
+| 8 | 3 | 11 | $62.00 | $273.00 | $150.00 | $281.80 | $134.55 | -$87.38 | -$1,745.99 | $2,263.90 | -$17,731.31 |
+| 9 | 4 | 14 | $87.00 | $298.00 | $0.00 | $227.98 | $134.55 | $192.93 | -$1,553.06 | $2,519.61 | -$19,623.71 |
+| 10 | 4 | 16 | $62.00 | $422.00 | $150.00 | $386.13 | $134.55 | $16.94 | -$1,536.12 | $2,851.82 | -$21,692.10 |
+| 11 | 5 | 19 | $87.00 | $447.00 | $0.00 | $332.31 | $134.55 | $297.26 | -$1,238.86 | $3,138.34 | -$23,480.17 |
+| 12 | 5 | 21 | $62.00 | $571.00 | $150.00 | $490.45 | $134.55 | $121.27 | -$1,117.59 | $3,501.35 | -$25,444.23 |
 
 The year: $3,392.00 of revenue (services $658.00, recurring $2,284.00, training $450.00).
 
@@ -114,15 +114,15 @@ The year: $3,392.00 of revenue (services $658.00, recurring $2,284.00, training 
 | 1 | 1 | 1 | $0.00 | $0.00 | $0.00 | -$17.25 | $1,134.55 | -$1,151.80 | -$1,151.80 | $1,151.80 | -$3,237.13 |
 | 2 | 2 | 4 | $87.00 | $0.00 | $0.00 | $19.33 | $134.55 | -$194.10 | -$1,345.91 | $1,345.91 | -$5,516.57 |
 | 3 | 3 | 9 | $236.00 | $0.00 | $0.00 | $99.29 | $134.55 | -$170.39 | -$1,516.30 | $1,595.18 | -$7,772.29 |
-| 4 | 4 | 16 | $236.00 | $211.00 | $150.00 | $294.32 | $134.55 | -$181.62 | -$1,697.92 | $1,990.81 | -$10,039.24 |
-| 5 | 5 | 25 | $236.00 | $484.00 | $150.00 | $461.06 | $134.55 | $78.87 | -$1,619.05 | $2,467.34 | -$12,045.70 |
-| 6 | 6 | 35 | $236.00 | $794.00 | $150.00 | $665.82 | $134.55 | $250.00 | -$1,369.05 | $3,020.38 | -$13,881.03 |
-| 7 | 8 | 46 | $236.00 | $1,104.00 | $150.00 | $865.50 | $134.55 | $449.68 | -$919.37 | $3,655.01 | -$15,516.68 |
-| 8 | 10 | 59 | $323.00 | $1,414.00 | $150.00 | $1,119.02 | $134.55 | $624.32 | -$295.05 | $4,396.27 | -$16,977.69 |
-| 9 | 12 | 74 | $472.00 | $1,724.00 | $150.00 | $1,415.93 | $134.55 | $864.97 | $569.92 | $5,257.03 | -$18,198.05 |
-| 10 | 14 | 91 | $472.00 | $2,245.00 | $300.00 | $1,827.89 | $134.55 | $1,070.68 | $1,640.60 | $6,328.48 | -$19,212.70 |
-| 11 | 16 | 110 | $472.00 | $2,828.00 | $300.00 | $2,211.57 | $134.55 | $1,548.11 | $3,188.71 | $7,545.16 | -$19,749.92 |
-| 12 | 18 | 130 | $472.00 | $3,448.00 | $300.00 | $2,633.27 | $134.55 | $1,936.18 | $5,124.89 | $8,902.68 | -$19,899.07 |
+| 4 | 4 | 16 | $236.00 | $211.00 | $150.00 | $294.32 | $134.55 | -$176.37 | -$1,692.67 | $1,985.56 | -$10,033.99 |
+| 5 | 5 | 25 | $236.00 | $484.00 | $150.00 | $461.06 | $134.55 | $78.87 | -$1,613.80 | $2,456.84 | -$12,040.45 |
+| 6 | 6 | 35 | $236.00 | $794.00 | $150.00 | $665.82 | $134.55 | $250.00 | -$1,363.80 | $3,004.63 | -$13,875.78 |
+| 7 | 8 | 46 | $236.00 | $1,104.00 | $150.00 | $865.50 | $134.55 | $449.68 | -$914.12 | $3,634.01 | -$15,511.43 |
+| 8 | 10 | 59 | $323.00 | $1,414.00 | $150.00 | $1,119.02 | $134.55 | $624.32 | -$289.80 | $4,370.02 | -$16,972.44 |
+| 9 | 12 | 74 | $472.00 | $1,724.00 | $150.00 | $1,415.93 | $134.55 | $864.97 | $575.17 | $5,225.53 | -$18,192.80 |
+| 10 | 14 | 91 | $472.00 | $2,245.00 | $300.00 | $1,827.89 | $134.55 | $1,075.93 | $1,651.10 | $6,286.48 | -$19,202.20 |
+| 11 | 16 | 110 | $472.00 | $2,828.00 | $300.00 | $2,211.57 | $134.55 | $1,548.11 | $3,199.21 | $7,492.66 | -$19,739.42 |
+| 12 | 18 | 130 | $472.00 | $3,448.00 | $300.00 | $2,633.27 | $134.55 | $1,936.18 | $5,135.39 | $8,839.68 | -$19,888.57 |
 
 The year: $19,530.00 of revenue (services $3,478.00, recurring $14,252.00, training $1,800.00).
 
@@ -134,8 +134,8 @@ The year: $19,530.00 of revenue (services $3,478.00, recurring $14,252.00, train
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | nobody buys | $280.56 | not in 12 months | not in 12 months | $2,920.56 | not in 12 months | not in 12 months | $2,920.56 | not in 12 months | not in 12 months | $21,120.60 | not in 12 months | not in 12 months |
 | slow | $2,096.88 | not in 12 months | not in 12 months | $4,736.88 | not in 12 months | not in 12 months | $7,874.82 | not in 12 months | not in 12 months | $26,074.86 | not in 12 months | not in 12 months |
-| expected | $1,751.24 | month 8 | from month 9 | $3,762.84 | month 12 | not in 12 months | $7,249.44 | not in 12 months | not in 12 months | $25,449.48 | not in 12 months | not in 12 months |
-| fast | $1,697.92 | month 4 | from month 5 | $2,719.05 | month 5 | from month 6 | $4,899.99 | month 7 | from month 8 | $19,899.07 | month 12 | not in 12 months |
+| expected | $1,745.99 | month 8 | from month 9 | $3,757.59 | month 12 | not in 12 months | $7,244.19 | not in 12 months | not in 12 months | $25,444.23 | not in 12 months | not in 12 months |
+| fast | $1,692.67 | month 4 | from month 5 | $2,713.80 | month 5 | from month 6 | $4,894.74 | month 7 | from month 8 | $19,888.57 | month 12 | not in 12 months |
 
 ## The $500 limit, read two ways
 
@@ -145,8 +145,8 @@ The founder can commit $500 for the whole year, on top of the Claude plan (26 De
 | --- | --- | --- | --- | --- | --- | --- |
 | nobody buys | $280.56 | not in 12 months | $280.56 | not in 12 months | $280.56 | not in 12 months |
 | slow | $2,434.41 | month 4 | $2,096.88 | month 4 | $2,153.14 | month 4 |
-| expected | $3,517.10 | month 3 | $1,751.24 | month 3 | $2,006.96 | month 3 |
-| fast | $8,902.68 | month 1 | $1,697.92 | month 1 | $2,174.45 | month 1 |
+| expected | $3,501.35 | month 3 | $1,745.99 | month 3 | $2,001.71 | month 3 |
+| fast | $8,839.68 | month 1 | $1,692.67 | month 1 | $2,163.95 | month 1 |
 
 ## Runway in whole months
 
@@ -192,15 +192,15 @@ The founder can commit $500 for the whole year, on top of the Claude plan (26 De
 
 | Change | Files in month 12 | Revenue, the year | Left before fixed costs, month 12 | Money needed, the working plan |
 | --- | --- | --- | --- | --- |
-| as it is | 21 | $3,392.00 | $490.45 | $1,751.24 |
+| as it is | 21 | $3,392.00 | $490.45 | $1,745.99 |
 | nobody buys | 0 | $0.00 | $0.00 | $280.56 |
-| only the first firm comes | 5 | $1,317.00 | $104.33 | $1,733.74 |
-| twice the firms | 42 | $6,784.00 | $980.91 | $1,648.42 |
-| each firm stays at 1 file | 5 | $1,075.00 | $159.43 | $2,087.86 |
+| only the first firm comes | 5 | $1,317.00 | $104.33 | $1,728.49 |
+| twice the firms | 42 | $6,784.00 | $980.91 | $1,637.92 |
+| each firm stays at 1 file | 5 | $1,075.00 | $159.43 | $2,082.61 |
 | each firm leaves after 4 months | 6 | $1,154.00 | $105.80 | $1,997.83 |
-| half the price | 21 | $1,921.00 | $200.22 | $2,181.52 |
-| twice the AI cost | 21 | $3,392.00 | $433.57 | $1,837.53 |
-| support takes 30 minutes a file, not 5 | 21 | $3,392.00 | $277.30 | $2,180.82 |
+| half the price | 21 | $1,921.00 | $200.22 | $2,176.27 |
+| twice the AI cost | 21 | $3,392.00 | $433.57 | $1,832.28 |
+| support takes 30 minutes a file, not 5 | 21 | $3,392.00 | $277.30 | $2,175.57 |
 
 ## Dilution: one round and two more
 
@@ -272,7 +272,7 @@ At 2.6 times a year's revenue (the founder's assumption in step 10) and $31.00 a
 | Files a firm grows to | slow 2, expected 5, fast 10 | assumed | 5 is step 10's guess, venture/docs/market.md |
 | How long a firm stays | slow 4 months, expected past the end of the year, fast past the end of the year | assumed | nothing shows it; "12 months" is a guess in venture/docs/first-price.md |
 | When income counts as recurring | from a firm's 4th month | assumed | after the first three-month check in venture/docs/renewal.md |
-| A training session | $150.00, costing $78.33 (3 hours at $24.36, and fees) | assumed | no price is set and nobody has asked for one |
+| A training session | $150.00, costing $73.08 of our time (3 hours at $24.36) and $5.25 in fees, kept back when the firm pays | assumed | no price is set and nobody has asked for one |
 | The founder's time selling | $0 | assumed | inside the founder's pay; no money for advertising or travel is counted |
 | The three rounds | $250,000 at $1 million, $1 million at $4 million, $3 million at $12 million, each before the money | assumed | round numbers to show the sums, not offers or market rates |
 | Option pool | 10 percent after each round | assumed | a round number to show the sums |

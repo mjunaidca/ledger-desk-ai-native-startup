@@ -16,9 +16,9 @@ So the plan runs on this: **no raise now. The founder pays the Claude plan anywa
 | --- | --- | --- |
 | The running bills for a whole year with no firm | $280.56 | Yes, with $219.44 left |
 | The month the first firm starts | $1,151.80, of which $500 is forming a company and $500 a lawyer reading the terms, both assumed | **No.** More than twice the whole $500 |
-| The expected year, everything paid out | $3,517.10 | **No** |
+| The expected year, everything paid out | $3,501.35 | **No** |
 
-**The $500 pays for a year of searching and nothing else.** The founder decided on 26 December 2026 that the $500 counts everything paid out, and that the lawyer waits until a firm is close to signing. So nothing is due in January, and the limit holds for as long as there is no firm. **It is passed in the month the first firm starts.** That is the plan's weak point. Before a firm signs, one of these has to be true: real quotes for the lawyer and the company come in far below the $1,000 assumed here, or a qualified adviser says the company can wait, or the founder sets a new limit. Both one-off figures are still unchecked.
+**The $500 pays for a year of searching and nothing else.** The founder decided on 26 December 2026 that the $500 counts everything paid out, and that the lawyer waits until a firm is close to signing. **The limit is passed in the month the first firm starts, in every scenario with a customer.** Until then only the running bills go out, $23.38 a month. So on these costs and this limit the three-firm milestone can't be reached: the plan stops at firm one. That is the plan's weak point. Before a firm signs, one of these has to be true: real quotes for the lawyer and the company come in far below the $1,000 assumed here, or a qualified adviser says the company can wait, or the founder sets a new limit. Both one-off figures are still unchecked.
 
 **What waiting with the lawyer means:** step 48 planned to have the pilot terms and the privacy notice read by 10 January, before any real books ([pipeline.md](../gtm/pipeline.md)). That date no longer holds. The rule behind it does: no firm's real books before a lawyer has read the terms.
 
@@ -46,11 +46,11 @@ So the plan runs on this: **no raise now. The founder pays the Claude plan anywa
 | **Cash holds, Claude plan counted** | never | never | not in the year | from month 6 |
 | **Cash holds, expert paid too** | never | never | not in the year | from month 8 |
 | **Cash holds, founder paid too** | never | never | not in the year | not in the year |
-| **Money spent in the year, the working plan** | $280.56 | $2,434.41 | $3,517.10 | $8,902.68 |
-| **Money needed, the working plan** | $280.56 | $2,096.88 | $1,751.24 | $1,697.92 |
-| **Money needed, Claude plan counted** | $2,920.56 | $4,736.88 | $3,762.84 | $2,719.05 |
-| **Money needed, expert paid too** | $2,920.56 | $7,874.82 | $7,249.44 | $4,899.99 |
-| **Money needed, founder paid too** | $21,120.60 | $26,074.86 | $25,449.48 | $19,899.07 |
+| **Money spent in the year, the working plan** | $280.56 | $2,434.41 | $3,501.35 | $8,839.68 |
+| **Money needed, the working plan** | $280.56 | $2,096.88 | $1,745.99 | $1,692.67 |
+| **Money needed, Claude plan counted** | $2,920.56 | $4,736.88 | $3,757.59 | $2,713.80 |
+| **Money needed, expert paid too** | $2,920.56 | $7,874.82 | $7,244.19 | $4,894.74 |
+| **Money needed, founder paid too** | $21,120.60 | $26,074.86 | $25,444.23 | $19,888.57 |
 
 "The work covers the costs" is the usual break-even: from that month a month's work leaves more than the fixed costs, to the end of the year. "Cash holds" is about the bank account: from that month nothing more goes out than comes in. It comes later, because customers pay a month after the work. "Money needed" is the lowest point of our cash in the year. "Money spent" is everything we pay out, before anything customers pay us. Slow needs more than expected because its firms leave before they pay back what starting them costs.
 
@@ -84,15 +84,15 @@ One change at a time, on the expected case and the working plan:
 
 | Change | Files in month 12 | Revenue in the year | Money needed |
 | --- | --- | --- | --- |
-| As it is | 21 | $3,392 | $1,751.24 |
+| As it is | 21 | $3,392 | $1,745.99 |
 | Nobody buys | 0 | $0 | $280.56 |
-| Only the first firm comes | 5 | $1,317 | $1,733.74 |
-| Each firm stays at 1 file | 5 | $1,075 | $2,087.86 |
+| Only the first firm comes | 5 | $1,317 | $1,728.49 |
+| Each firm stays at 1 file | 5 | $1,075 | $2,082.61 |
 | Each firm leaves after 4 months | 6 | $1,154 | $1,997.83 |
-| Half the price | 21 | $1,921 | $2,181.52 |
-| Support takes 30 minutes a file, not 5 | 21 | $3,392 | $2,180.82 |
-| Twice the AI cost | 21 | $3,392 | $1,837.53 |
-| Twice the firms | 42 | $6,784 | $1,648.42 |
+| Half the price | 21 | $1,921 | $2,176.27 |
+| Support takes 30 minutes a file, not 5 | 21 | $3,392 | $2,175.57 |
+| Twice the AI cost | 21 | $3,392 | $1,832.28 |
+| Twice the firms | 42 | $6,784 | $1,637.92 |
 
 **It rests on firms: that they come, bring several files and stay.** Doubling the AI cost adds $86 to the money needed. Losing the other firms, or their other files, takes away 61 to 68 percent of the revenue.
 
@@ -131,7 +131,7 @@ Bootstrapping means growing on our own money and customers' money. Raising means
 
 | | Bootstrap | Raise |
 | --- | --- | --- |
-| **What speaks for it** | A year with no firm costs $281 beyond the Claude plan, and the expected year $1,751. Every share stays with the founder. There is no investor's clock while we find out if anyone buys | It could pay the founder and the expert, about $25,200 over the year in the expected case. It could pay for selling in person, which this plan has no money for |
+| **What speaks for it** | A year with no firm costs $281 beyond the Claude plan, and the expected year $1,746. Every share stays with the founder. There is no investor's clock while we find out if anyone buys | It could pay the founder and the expert: $21,686.64 over the year in the expected case, which is twelve months of the founder and ten of the expert. It could pay for selling in person, which this plan has no money for |
 | **What speaks against it** | The founder and the expert carry the cost, unpaid. If a rival moves faster, we can't answer with money | Money does not fix the missing piece, which is a first firm that says yes. With 0 customers we have nothing to show for a value. An investor expects growth like the step 10 targets |
 | **What it asks of us** | A sum we can afford to lose, and a date to stop | A company to invest in, which is not formed yet, a lawyer, and months of the founder's time |
 
@@ -160,8 +160,8 @@ Bootstrapping means growing on our own money and customers' money. Raising means
 | --- | --- | --- |
 | Nobody buys | $280.56 | not in the year |
 | Slow | $2,434.41 | in month 4, when the first firm starts |
-| Expected | $3,517.10 | in month 3, when the first firm starts |
-| Fast | $8,902.68 | in month 1, when the first firm starts |
+| Expected | $3,501.35 | in month 3, when the first firm starts |
+| Fast | $8,839.68 | in month 1, when the first firm starts |
 
 Counting everything paid out is the stricter rule: money that customers pay us does not stretch it.
 
@@ -169,7 +169,7 @@ Counting everything paid out is the stricter rule: money that customers pay us d
 
 **What would change it:** three firms pay for a second month and we turn others away for lack of people or money. Or a first firm is ready to sign and the $1,000 for a company and a lawyer can't be found or cut.
 
-**Claude's argument against it:** the plan is cheap only because two people work unpaid. With everyone paid, the expected year needs $25,449. And the $500 does not reach the first firm's door: the month a firm starts costs about $1,150, so the stop rule fires at the very moment the plan starts to work. Waiting with the lawyer also means the terms are unread on the day a firm says yes, and that firm then waits for a lawyer. If the founder's or the expert's time runs out before firm three, "bootstrapping" was only a slow way to stop. An investor's money would buy that time.
+**Claude's argument against it:** the plan is cheap only because two people work unpaid. With everyone paid, the expected year needs $25,444. And the $500 does not reach the first firm's door: the month a firm starts costs about $1,150, so the stop rule fires at the very moment the plan starts to work. Waiting with the lawyer also means the terms are unread on the day a firm says yes, and that firm then waits for a lawyer. If the founder's or the expert's time runs out before firm three, "bootstrapping" was only a slow way to stop. An investor's money would buy that time.
 
 My reason: Money can't buy the first yes. *(Picked by me on 26 December 2026 from options Claude worded.)*
 
@@ -187,7 +187,7 @@ My reason: Money can't buy the first yes. *(Picked by me on 26 December 2026 fro
 ## Assumed by Claude
 
 - The three-firm milestone.
-- The lawyer is paid in the month the first firm starts. The founder chose to wait until a firm is close to signing, and the model has no earlier month for that.
+- The lawyer's cost is put in the month the first firm starts. The founder's choice is to call the lawyer when a firm is close to signing, which can be a month earlier. The limit would then be passed a month earlier too.
 - The late-payment case moves every payment one month, for the whole year.
 - Selling nearby costs about the same AI and support time as selling to US practices.
 - Every number of firms, files and months stayed, in all three scenarios.

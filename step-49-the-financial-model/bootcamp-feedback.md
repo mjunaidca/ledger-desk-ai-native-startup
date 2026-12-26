@@ -11,6 +11,7 @@
 | 2026-12-25 | The fixes made after Codex's review (6 of 10) were in another folder and not in this one. They were joined with the founder's figures: 42 tests, 36 broken rules noticed. With the lawyer paid in month 1, $500 no longer covers month 1 and $700 lasts eight months with no customer. | |
 | 2026-12-26 | The founder corrected both figures: the Claude plan is $220 a month, and $500 is for the whole year. He also said the finance pages may be public. The model was run again. $500 covers a year of running bills with no customer ($280.56), and not the assumed $500 lawyer in month 1. | |
 | 2026-12-26 | The founder picked from options: the $500 counts everything paid out, the lawyer waits until a firm is close to signing, and "Done when" is the model running on his figures with its tests passing. The model was run again. The limit now holds all year with no customer and is passed in the month a first firm starts. | |
+| 2026-12-26 | Codex's second look gave 7 of 10. It got two wrong sums past the tests: a training session's cost, and the lawyer moved back to month 1. Two tests were added and seen failing first, and a session's fee is now kept back when the firm pays, as for every other bill. 44 tests, 39 broken rules noticed. | |
 
 ## Assumed by Claude
 
