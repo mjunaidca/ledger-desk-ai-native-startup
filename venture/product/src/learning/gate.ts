@@ -57,13 +57,12 @@ async function whyKept(clean: Clean, why: string): Promise<string> {
  * `attempt`: the week, or whatever else names this run. A judge is paid once for a candidate in one attempt.
  * A pass that no longer holds, because the cases or the lessons in use changed, is tried again by the code checks alone: the
  * judge never saw either, so its yes stands. A no is final.
- * `anew`: try it again although its pass still holds, because today's privacy filter found something in it (approve.ts).
  */
-export async function runGate(deps: GateDeps, books: BooksRef, candidateId: string, attempt: string, anew = false): Promise<GateReport> {
+export async function runGate(deps: GateDeps, books: BooksRef, candidateId: string, attempt: string): Promise<GateReport> {
   type Seen = { had: Row } | { last?: Row; c: Row; cases: Row[]; read: Row[]; lines: Row[]; baseline: Lesson[] };
   const seen = await deps.sql.learning.tx<Seen>("lesson_gate", books, async (q) => {
     const [had] = await q("SELECT *, lesson_report_current(candidate_id) AS current FROM lesson_gate_reports WHERE candidate_id = $1::uuid ORDER BY try DESC LIMIT 1", [candidateId]);
-    if (had && (had.result === "rejected" || (had.current && !anew))) return { had };
+    if (had && (had.result === "rejected" || had.current)) return { had };
     const [c] = await q("SELECT match_words, to_account, lesson, proposer_model FROM lesson_candidates WHERE candidate_id = $1::uuid", [candidateId]);
     if (!c) throw new Error("There is no such candidate for this client.");
     const cases = await q("SELECT set_version, case_id, about, words, expected_account FROM lesson_cases WHERE split = 'held_out' AND set_version = (SELECT max(set_version) FROM lesson_cases) ORDER BY case_id");
@@ -111,6 +110,20 @@ export async function runGate(deps: GateDeps, books: BooksRef, candidateId: stri
     return report((await q("SELECT * FROM lesson_gate_reports WHERE candidate_id = $1::uuid ORDER BY try DESC LIMIT 1", [candidateId]))[0]!);
   });
 }
+
+/**
+ * Today's filter found something in a lesson whose pass still holds (approve.ts): the finding is kept as a new try, a no, beside the
+ * numbers of that pass. From then on the page shows neither the lesson nor the judge's words about it.
+ */
+export const keepUnclean = (sql: GateDeps["sql"], books: BooksRef, candidateId: string, hidden: readonly string[]): Promise<void> =>
+  sql.learning.tx("lesson_gate", books, async (q) => {
+    await q(
+      `INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, try, set_version, baseline, cases, targets, targets_right, fixed, broken, proposer_model, result, hidden_why)
+       SELECT r.firm_id, r.client_id, r.candidate_id, r.try + 1, r.set_version, r.baseline, r.cases, r.targets, r.targets_right, r.fixed, r.broken, r.proposer_model, 'rejected', $2::text[]
+       FROM (SELECT * FROM lesson_gate_reports WHERE candidate_id = $1::uuid ORDER BY try DESC LIMIT 1) r WHERE r.result = 'passed' ON CONFLICT DO NOTHING`,
+      [candidateId, hidden],
+    );
+  });
 
 // Assumed by Claude:
 // - A client with no held-out cases gets no lessons: with nothing to try it on, a candidate is rejected.

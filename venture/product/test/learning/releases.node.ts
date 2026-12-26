@@ -311,6 +311,22 @@ describe("the comparison and the stop rules", () => {
       if (!promoted) expect((await measure(w.sql, f.id, two)).canary.critical).toBe(0);
     }
   });
+  it("a second trial of the same release has another number, so a refusal of the first is never told with its counts", async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id, { canary_percent: 50 });
+    await past(w, f.one);
+    const old = await learn(w, f.one, "tolvane");
+    const one = await releaseToAll(w, f.id);
+    await revokeLesson({ sql: w.sql }, f.one, { memoryId: old, by: f.rev });
+    await learn(w, f.one, "quillmere");
+    const two = await tried(w, f.id, one);
+    const first = await firmReleases(w.sql, f.id);
+    await rollBack(w.sql, f.id, { no: one, by: f.rev });
+    await startCanary(w.sql, f.id, { no: two, over: 0, by: f.rev });
+    const second = await firmReleases(w.sql, f.id);
+    expect([first.canary, second.canary]).toEqual([two, two]);
+    expect(second.trial).toBeGreaterThan(first.trial!);
+  });
   it("with nothing in use and nothing tried, an error in such a month is kept and there is nothing to take back", async () => {
     const f = await newFirm(w);
     await settings(w, f.id, { canary_percent: 50 });
@@ -622,7 +638,7 @@ describe("what the reviewer's page shows", () => {
     expect(await lessonLines(w.sql, f.two)).toEqual([]);
     expect(await firmReleases(w.sql, f.id)).toMatchObject({ active: 0, canary: no, canTry: true, compared: { canary: { jobs: 3, corrected: 3 }, current: { jobs: 3, corrected: 0 } }, all: [{ no, tried: true, rolledBack: false }] });
     const other = await newFirm(w);
-    expect(await firmReleases(w.sql, other.id)).toEqual({ active: 0, canary: null, compared: null, all: [], canTry: false, needs: null });
+    expect(await firmReleases(w.sql, other.id)).toEqual({ active: 0, canary: null, trial: null, compared: null, all: [], canTry: false, needs: null });
   });
 });
 

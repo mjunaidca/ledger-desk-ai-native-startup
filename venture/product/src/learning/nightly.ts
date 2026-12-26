@@ -7,6 +7,8 @@ import type { MonthKey } from "../month/contract";
 export interface NightlyDeps {
   firmIds(): Promise<string[]>;
   /** The firm's months that ended and are not in its experience yet, the oldest first. */
+  /** Whether the firm's learning is on. A firm where it is off is left alone the whole night. */
+  isOn(firmId: string): Promise<boolean>;
   notKept(firmId: string): Promise<Array<{ clientId: string; month: string }>>;
   keep(key: MonthKey): Promise<unknown>;
   /** Absent while no model has passed the dream's test: experience is still kept, and nothing is paid for. */
@@ -33,6 +35,7 @@ export async function learnTonight(d: NightlyDeps, at: Date): Promise<{ kept: nu
   const n = { kept: 0, started: 0, failed: 0 };
   for (const firmId of await d.firmIds()) {
     try {
+      if (!(await d.isOn(firmId))) continue;
       const waiting = await d.notKept(firmId);
       // More than a night's worth: each night starts further on, so months that always fail never hold up the others.
       const from = waiting.length > MONTHS_A_NIGHT ? (Math.floor(at.getTime() / 86_400_000) * MONTHS_A_NIGHT) % waiting.length : 0;

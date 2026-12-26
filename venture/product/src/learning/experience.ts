@@ -1,9 +1,11 @@
 // Step 43: one row for every finished job, and what a person answered in it. Its words go through step 31's privacy module
 // first, names hidden too, as the search index does. Experience is evidence for the dream, never an instruction.
+import type { RecordsConnection } from "../db/records-connection";
 import type { LedgerSql } from "../dsor/adapters/native-postgres";
 import type { Approval } from "../dsor/store";
 import type { BooksRef, LedgerLine, Proposal } from "../dsor/types";
 import type { Clean } from "../privacy/clean";
+import { learningOn } from "./budget";
 import { isMoveMemo, RECLASSIFICATION_RULE, wordsOfLine } from "../prepare/reclassify";
 
 export interface ExperienceItem {
@@ -74,6 +76,16 @@ export function itemsFrom(month: string, proposals: readonly Proposal[], lines: 
   });
 }
 
+/**
+ * One ended month, for a firm whose learning is on (budget.ts). For any other firm nothing is read, passed on or kept.
+ * `facts`: reads the month; null while it is not over.
+ */
+export async function keepMonth(deps: { sql: Pick<RecordsConnection, "tx" | "ledger">; clean: Clean; facts(): Promise<MonthFacts | null> }, books: BooksRef): Promise<"kept" | "already" | "not_over" | "off"> {
+  if (!(await learningOn(deps.sql, books.firmId))) return "off";
+  const facts = await deps.facts();
+  return facts ? recordExperience({ sql: deps.sql.ledger, clean: deps.clean }, books, facts) : "not_over";
+}
+
 /** Keeps one job once. The same job again, or two at the same moment, adds nothing. Throws when the words can't be checked. */
 export async function recordExperience(deps: { sql: LedgerSql; clean: Clean }, books: BooksRef, f: MonthFacts): Promise<"kept" | "already"> {
   const items: ExperienceItem[] = [];
@@ -105,4 +117,5 @@ export async function recordExperience(deps: { sql: LedgerSql; clean: Clean }, b
 // - Names are hidden, as in the search index, so a supplier the filter takes for a person can't become a lesson.
 // - A reviewer who rejects a move and later approves the same account for that line has shown nothing opposite; the last word counts.
 // - A correction made in a later month, or straight in the books, is not followed back: the later month's own answers count then.
+// - Once a firm's learning is on, its months that ended before that day are kept too. Before that day nothing is.
 // - The cost is what the job's usage rows add up to at that moment; a row that arrives later is not in it.

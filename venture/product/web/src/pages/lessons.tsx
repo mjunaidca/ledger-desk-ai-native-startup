@@ -53,6 +53,9 @@ export function LessonsPage() {
         touch = { touch: await answerWithPasskey(t.data.touch) };
       }
       const r = await api<T>(`/api/v1/lessons/${act}`, { method: "POST", body: { firmId: got.firmId, ...body, ...touch } }).catch(() => null);
+      // A yes that was refused, or whose answer was lost: the reason may be a private detail in that lesson. So it leaves the page now, and
+      // comes back only as the server shows it, if the page can be read again.
+      if (act === "approve" && !r?.ok) setGot({ ...got, clients: got.clients.map((c) => ({ ...c, lessons: c.lessons.filter((l) => l.candidateId !== body.candidateId) })) });
       if (!r) throw new Error("We could not tell whether that worked. Reload this page to see.");
       if (!r.ok) throw new Error(r.error);
       setNote({ text: typeof done === "string" ? done : done(r.data), tone: "info" });

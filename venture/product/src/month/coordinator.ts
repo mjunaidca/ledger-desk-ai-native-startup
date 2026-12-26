@@ -40,7 +40,7 @@ import { eventFrom, signedBy } from "./events";
 import { monthBefore } from "./schedule";
 import { eventOf, type MonthLink, MonthLinks } from "./links";
 import { MonthDesk } from "./work";
-import { recordExperience } from "../learning/experience";
+import { keepMonth } from "../learning/experience";
 import { suggesterIn } from "../learning/in-worker";
 import { cleaner } from "../privacy/clean";
 import { filterFrom, hasFilter } from "../privacy/filter";
@@ -837,16 +837,14 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       await this.monthOutcomes(key, await monthJobId(key));
     }
   }
-  /** Step 43: the 03:00 run keeps an ended month's experience. Its words pass the privacy filter first, or nothing is kept. */
-  async keepExperience(key: MonthKey): Promise<"kept" | "already" | "not_over"> {
+  /** Step 43: the 03:00 run keeps an ended month's experience, once the firm's learning is on. Its words pass the privacy filter first, or nothing is kept. */
+  async keepExperience(key: MonthKey): Promise<"kept" | "already" | "not_over" | "off"> {
     this.own(key.firmId);
     const url = this.env.RECORDS_DB?.connectionString;
     if (!url || !hasFilter(this.env)) throw new Error("Experience needs the records database and the privacy filter.");
-    const facts = await this.atDesk(key, (desk) => desk.experienceFacts());
-    if (!facts) return "not_over";
     const sql = recordsOver(url);
     try {
-      return await recordExperience({ sql: sql.ledger, clean: cleaner(filterFrom(this.env)) }, key, facts);
+      return await keepMonth({ sql, clean: cleaner(filterFrom(this.env)), facts: () => this.atDesk(key, (desk) => desk.experienceFacts()) }, key);
     } finally {
       await sql.close();
     }

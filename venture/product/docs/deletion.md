@@ -6,6 +6,8 @@ How Ledger Desk deletes what it holds for a firm, what it keeps and for how long
 
 > When a firm leaves, it first takes an export of its workpapers, case files and approved entries. Within 30 days we delete its clients' figures, documents, chats and names. The record of who approved and signed what is kept, with everything private in it erased, for another 30 days, for the firm's admin; then it is deleted too. We confirm each stage in writing. This covers everything we hold, except the copies listed under "What stays elsewhere" below.
 
+The second 30 days are the shortest time, not the longest: the founder starts the last stage by hand (below), so a late start keeps the record longer. The privacy texts say so since 26 December 2026.
+
 The decision and the founder's first and final picks are in `../../docs/decision-log.md` (step 30 row). The founder's one-line reason is not given yet.
 
 ## The two stages

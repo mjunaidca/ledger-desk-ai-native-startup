@@ -17,7 +17,7 @@ const check = (name, ok) => { if (!ok) failed++; console.log(`${ok ? "PASS" : "F
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
 
 const gate = (over = {}) => ({ result: "passed", cases: 9, targets: 2, targetsRight: 2, broken: 0, judgeWhy: "Every line names the same made-up supplier.", hidden: [], ...over });
-async function open(width) {
+async function open(width, over) {
   const page = await (await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 2 })).newPage();
   const posts = [];
   const lessons = [
@@ -38,6 +38,8 @@ async function open(width) {
     const now = new Date().toISOString();
     const body = req.method() === "POST" ? JSON.parse(req.postData() || "{}") : {};
     if (req.method() === "POST") posts.push({ path, body });
+    const other = over?.(path, req.method(), json, route);
+    if (other) return other;
     if (path === "/api/auth/get-session") return json(200, { session: { id: "s1", userId: "u1", activeOrganizationId: "f1", expiresAt: "2099-01-01T00:00:00.000Z", createdAt: now, updatedAt: now, token: "made-up" }, user: { id: "u1", name: "Made-up Reviewer", email: "reviewer@example.test", emailVerified: true, createdAt: now, updatedAt: now } });
     if (path === "/api/auth/organization/list") return json(200, [{ id: "f2", name: "Another Made-up Firm", slug: "b", createdAt: now }, { id: "f1", name: "Made-up Firm", slug: "a", createdAt: now }]);
     if (path === "/api/v1/lessons") return json(200, { firmId: "f1", clients: [{ clientId: "made-up-florist", lessons }], releases });
@@ -92,6 +94,19 @@ check("a critical error is reported for that month", (await sees(page, "Noted. T
 await page.getByLabel("Which month").fill("2026-10");
 await press(page, "Report it");
 check("where a month had two releases the page says none was taken back", await sees(page, /more than one release, so none was taken back/));
+// Codex's final look, 26 December 2026, follow-ups 1: the privacy check finds something at the yes, and then the page can't be read again.
+for (const [how, again] of [["is refused", (json) => json(503, { error: "Busy." })], ["is lost", (_json, route) => route.abort()]]) {
+  let refused = false;
+  const { page: late } = await open(900, (path, method, json, route) => {
+    if (path === "/api/v1/lessons/approve") return (refused = true), json(409, { error: "Our privacy check now finds something in this lesson that it would hide. Nothing was approved." });
+    if (path === "/api/v1/lessons" && refused) return again(json, route);
+  });
+  await sees(late, /Passed its test/);
+  await press(late, /Approve this lesson/);
+  await late.waitForTimeout(700);
+  const left = await Promise.all([late.getByText(/quillmere/i).count(), late.getByText(/same made-up supplier/).count(), late.getByRole("button", { name: /Approve this lesson/ }).count()]);
+  check(`a lesson the yes was refused for is off the page, also when reading the page again ${how}`, refused && left.join() === "0,0,0");
+}
 const phone = await open(390);
 check("nothing runs off the side of a phone", (await sees(phone.page, /Passed its test/)) && (await phone.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)));
 await browser.close();

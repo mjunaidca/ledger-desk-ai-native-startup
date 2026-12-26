@@ -17,6 +17,9 @@ export const learningBudget = (sql: Sql): LearningBudget => ({
   settle: (firmId, callId, micros) => sql.tx<void>(firmId, async (q) => void (await q("SELECT learning_settle($1, $2)", [callId, micros.toString()]))),
 });
 
+/** Whether Ledger Desk switched learning on for this firm: its numbers are set. Until then nothing of the firm is collected, proposed or tried. */
+export const learningOn = (sql: Sql, firmId: string) => sql.tx<boolean>(firmId, async (q) => (await q("SELECT EXISTS (SELECT 1 FROM learning_settings WHERE firm_id = $1) AS yes", [firmId]))[0]!.yes === true);
+
 /** Whether the firm may dream now, or which stop rule holds. */
 export const mayDreamNow = (sql: Sql, firmId: string) => sql.tx<MayDream>(firmId, async (q) => (await q("SELECT learning_may_dream() AS said"))[0]!.said as MayDream);
 

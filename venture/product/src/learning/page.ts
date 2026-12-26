@@ -48,6 +48,8 @@ export async function lessonLines(sql: Pick<RecordsConnection, "ledger">, books:
 export interface FirmReleases {
   active: number;
   canary: number | null;
+  /** Which trial that is. The same release tried a second time has a higher number. Null while none is tried. */
+  trial: number | null;
   /** How the jobs on the release being tried compare with the others. Null while none is tried. */
   compared: { canary: Side; current: Side } | null;
   /** The newest first. What is in one shows only beside the lessons of one's own clients. */
@@ -65,9 +67,13 @@ export async function firmReleases(sql: Pick<RecordsConnection, "tx">, firmId: s
       EXISTS (SELECT 1 FROM release_events e WHERE e.release_no = r.release_no AND e.kind = 'rollback') AS rolled_back
     FROM releases r WHERE r.firm_id = $1 ORDER BY r.release_no DESC LIMIT 20`, [firmId])) as Array<Record<string, unknown>>;
   const [set] = await sql.tx(firmId, (q) => q("SELECT (SELECT s.min_jobs FROM learning_settings s ORDER BY s.n DESC LIMIT 1) AS needs")) as Array<Record<string, unknown>>;
+  const compared = now.canary === null ? null : await measure(sql, firmId, now.canary);
+  // Read last. Trials only count up, so a number that is still the one read before means that nothing above is from a later trial.
+  const [last] = await sql.tx(firmId, (q) => q("SELECT max(e.n) AS n FROM release_events e WHERE e.firm_id = $1 AND e.kind = 'canary'", [firmId])) as Array<Record<string, unknown>>;
   return {
     ...now,
-    compared: now.canary === null ? null : await measure(sql, firmId, now.canary),
+    trial: now.canary === null ? null : Number(last!.n),
+    compared,
     all: rows.map((r) => ({ no: Number(r.no), at: new Date(r.at as string).toISOString(), tried: r.tried === true, rolledBack: r.rolled_back === true })),
     canTry: set!.needs !== null,
     needs: set!.needs === null ? null : Number(set!.needs),

@@ -179,11 +179,19 @@ const BREAKS = [
   ["hidden: only the mark for an account number is ours", /3b: on our own code/, [[B, ' && after === "[ACCOUNT_NUMBER]"', ""]], BACK],
   ["hidden: the page doesn't pass the words on", /doesn't say in which lesson/i, [["src/learning/page.ts", " && !(r.hidden_why as string[]).length;", ";"]]],
   ["hidden: the judge's reason goes with the lesson", /doesn't say in which lesson/i, [["src/learning/page.ts", "judgeWhy: shown ? (r.judge_why as string | null) : null", "judgeWhy: r.judge_why as string | null"]]],
-  ["approve: a test that fails today sends nothing", /the test before the yes finds a name/, [["src/learning/approve.ts", 'if (result !== "passed") return false;', ""], ["src/learning/approve.ts", "if ((await hiddenIn(clean, lesson)).length) {", "if (false as boolean) {"]], L],
-  ["approve: today's filter reads it again", /today's filter finds a name/, [["src/learning/approve.ts", "if ((await hiddenIn(clean, lesson)).length) {", "if (false as boolean) {"]], L],
+  ["approve: a lesson is tried and read again", /the test before the yes finds a name/, [["src/learning/approve.ts", "if (c.tested && !c.known) await readAgain(deps, books, o.candidateId, lesson);", ""]], L],
+  ["approve: today's filter reads it again", /today's filter finds a name/, [["src/learning/approve.ts", "if (!hidden.length) return;", "return;"]], L],
+  // Codex's final look, 26 December 2026. In brackets: the number of its finding on the follow-ups.
+  ["approve: every refusal comes before the embeddings model (4)", /newer answer shows the opposite|person may not approve|never tested, or it is known already/, [["src/learning/approve.ts", "if (!onlyTheVectorIsMissing(e)) throw e;", ""]], L],
+  ["approve: a lesson that is known is not tried again", /never tested, or it is known already/, [["src/learning/approve.ts", "c.tested && !c.known", "c.tested"]], L],
+  ["approve: the finding is kept as a no (1)", /finds a name once and then goes down/, [["src/learning/approve.ts", "await keepUnclean(deps.sql, books, candidateId, hidden);", ""]], L],
+  ["approve: the finding is kept before the filter is asked again (1)", /finds a name once and then goes down/, [["src/learning/approve.ts", "await keepUnclean(deps.sql, books, candidateId, hidden);", "await keepUnclean(deps.sql, books, candidateId, await hiddenIn(clean, lesson));"]], L],
+  ["learning off: nothing of a month is read or kept (2)", /not even read/, [["src/learning/experience.ts", 'if (!(await learningOn(deps.sql, books.firmId))) return "off";', ""]], L],
+  ["learning off: another firm's numbers don't count (2)", /not even read/, [["src/learning/budget.ts", "SELECT EXISTS (SELECT 1 FROM learning_settings WHERE firm_id = $1) AS yes", "SELECT $1::text IS NOT NULL AS yes"]], L],
+  ["learning off: the night leaves the firm alone (2)", /left alone the whole night/, [["src/learning/nightly.ts", "if (!(await d.isOn(firmId))) continue;", ""]], "test/learning/wiring.node.ts"],
+  ["why: a second trial of the same release (6)", /second trial of the same release that began meanwhile/, [[A, "if (r.trial !== trial) return", "if (false as boolean) return"]], API],
+  ["why: a second trial has another number (6)", /second trial of the same release has another number/, [["src/learning/page.ts", "SELECT max(e.n) AS n", "SELECT max(e.release_no) AS n"]]],
   ["approve: with the filter down nothing is sent", /embeddings model the filter is down|the filter is down/, [["src/learning/approve.ts", 'if (!c?.ok) throw new Error("LESSON_NOT_CHECKED: the privacy filter could not read this lesson or its test cases");', "if (!c?.ok) return { ok: true as const, text };"]], L],
-  ["approve: a lesson that is known is not sent again", /never tested, or it is known already/, [["src/learning/approve.ts", "c.tested && !c.known &&", "c.tested &&"]], L],
-  ["approve: a lesson never tested is not sent", /never tested, or it is known already/, [["src/learning/approve.ts", "const [v] = wanted ? await", "const [v] = wanted || !c.tested ? await"]], L],
   ["hidden: only a chart code is ours", /3: only a chart code/, [[B, " && CHART_CODE.test(before)", ""]], BACK],
   ["hidden: a name that reads like a person's", /2: a name that reads/, [[B, "before === after ||", 'before === after || where === "name" ||']], BACK],
   ["hidden: a mark over more than one part", /4: a mark that begins/, [[B, "if (!ours || !read) return", "if (!read) return []; if (!ours) return"]], BACK],
@@ -203,8 +211,6 @@ const BREAKS = [
   ["why: the others' review minutes", /minutes not known there/, [[A, "if (b.withMinutes < r.needs) return", "if (false as boolean) return"]], API],
   ["count: not in use before the yes", /only when the list of tools/, [["src/learning/dream.ts", "TYPED_TOOLS.some((t) => t.name === countFilings.name)", "true"]], "test/learning/count-tool.node.ts"],
   // A second reading, 25 December 2026: the page went on showing a lesson that today's filter had refused.
-  ["approve: what today's filter finds is kept as a no", /today's filter finds a name/, [["src/learning/approve.ts", "await again(true);", ""]], L],
-  ["approve: a pass that still holds is tried again then", /today's filter finds a name/, [["src/learning/gate.ts", "(had.current && !anew)", "had.current"]], L],
 ];
 
 function run(dir, file) {

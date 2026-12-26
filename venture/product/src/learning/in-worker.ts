@@ -12,6 +12,7 @@ import type { SpendDesk } from "../search/check-model";
 import { countedEmbedder } from "../search/embed-spend";
 import { postgresCaseFile } from "../ssor/postgres-case-file";
 import { approveLesson, revokeLesson } from "./approve";
+import { learningOn } from "./budget";
 import { mayDream } from "./model";
 import { dreamIdFor, learnTonight } from "./nightly";
 import { firmReleases, lessonLines } from "./page";
@@ -71,8 +72,9 @@ export async function runLearning(env: Env): Promise<void> {
   try {
     await learnTonight({
       firmIds: () => sql.firmIds(),
+      isOn: (firmId) => learningOn(sql, firmId),
       notKept: async (firmId) => {
-        // Every month that ended, however long ago; those of each client that have a row are then left out.
+        // Every month that ended, however long ago, also before learning was switched on; those of each client that have a row are then left out.
         const ended = (await postgresCaseFile(sql).monthsToCheck(firmId, "2000-01-01T00:00:00Z")).filter(({ matter: m }) => m.state === "finished" || m.state === "rejected" || m.state === "expired").map(({ matter: m }) => m);
         const out: Array<{ clientId: string; month: string }> = [];
         for (const clientId of new Set(ended.map((m) => m.clientId))) {

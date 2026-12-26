@@ -3,7 +3,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { testEmbedder } from "../../src/search/embed";
 import { runDream, type DreamDeps, type Item, weigh } from "../../src/learning/dream";
-import { recordExperience } from "../../src/learning/experience";
+import { keepMonth, recordExperience } from "../../src/learning/experience";
 import { runGate, type GateDeps } from "../../src/learning/gate";
 import { approveLesson, revokeLesson } from "./as-person";
 import { type Clean, cleaner } from "../../src/privacy/clean";
@@ -13,6 +13,7 @@ import { learnThisWeek, waitingForGate } from "../../src/learning/week";
 import { matches, wordsOf } from "../../src/learning/words";
 import { PLANTED, stoppedClean, testClean } from "../privacy/kit";
 import { A, A2, addCase, B, facts, keep, MONTHS, printOf, said, type World, world } from "./kit";
+import { newFirm, settings } from "./release-kit";
 
 let w: World;
 beforeAll(async () => { w = await world(); }, 120_000);
@@ -73,6 +74,28 @@ describe("experience: what happened in every finished job", () => {
       await expect(w.sql.ledger.tx(A, (q) => q(change)), change).rejects.toThrow(new RegExp(`permission denied for table ${t}$`));
       await expect(w.q(change), `the owner: ${change}`).rejects.toThrow(/IMMUTABLE/);
     }
+  });
+});
+
+// Codex's final look, 26 December 2026, follow-ups 2: a firm's answers were kept before its learning was switched on.
+describe("nothing is collected from a firm until its learning is on", () => {
+  it("the month is not even read; once it is on, the same month is kept, and the other firm's is still not", async () => {
+    let read = 0;
+    const month = (books = A, clean = testClean) => keepMonth({ sql: w.sql, clean: async (use, text) => { read += 1; return clean(use, text); }, facts: async () => { read += 1; return facts(books, "2026-06", [said("Tolvane Fuel stop", "52000")]); } }, books);
+    expect(await month()).toBe("off");
+    expect([read, await count("experience"), await count("experience_items")]).toEqual([0, 0, 0]);
+    // Settings are never deleted, so this test has a firm of its own to switch on.
+    const f = await newFirm(w);
+    expect(await month(f.one)).toBe("off");
+    await settings(w, f.id);
+    expect(await month(f.one)).toBe("kept");
+    expect(await month()).toBe("off");
+    expect((await w.q("SELECT DISTINCT firm_id FROM experience")).map((r) => r.firm_id)).toEqual([f.id]);
+  });
+  it("a month that is not over is not kept", async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id);
+    expect(await keepMonth({ sql: w.sql, clean: testClean, facts: async () => null }, f.one)).toBe("not_over");
   });
 });
 
@@ -394,6 +417,36 @@ describe("memory: only what passed and a reviewer of that client approved", () =
       // The page no longer shows the lesson, the judge's words or a button, also when the filter changes its mind.
       expect(await line()).toMatchObject({ state: "rejected", lesson: null, gate: { result: "rejected", judgeWhy: null, hidden: ["name: private_person"] } });
       await expect(approve(id)).rejects.toThrow(/LESSON_NOT_PASSED/);
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    // Codex's final look, 26 December 2026, follow-ups 1: the filter was asked a second time before the finding was kept.
+    it("the filter finds a name once and then goes down: the first finding is kept, and the page shows nothing of the lesson", async () => {
+      const { sent, approve } = watched();
+      const id = await passed();
+      let found = 0;
+      const once: Clean = async (use, text) => {
+        if (found) return stoppedClean(use, text);
+        const c = await sees(use, text);
+        if (c.ok && c.text !== text) found += 1;
+        return c;
+      };
+      await expect(approve(id, once)).rejects.toThrow(/LESSON_UNCLEAN/);
+      expect((await lessonLines(w.sql as never, A)).find((l) => l.candidateId === id)).toMatchObject({ state: "rejected", lesson: null, gate: { result: "rejected", judgeWhy: null, hidden: ["name: private_person"] } });
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    // Follow-ups 4: what the database would refuse anyway was found out only after the lesson had been sent.
+    it("a reviewer's newer answer shows the opposite", async () => {
+      const { sent, approve } = watched();
+      const id = await passed();
+      await keep(w, A, facts(A, MONTHS[3], [said("Tolvane Fuel", "61000")]));
+      await expect(approve(id)).rejects.toThrow(/LESSON_EVIDENCE/);
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    it("the person may not approve for this client", async () => {
+      const { sent } = watched();
+      const id = await passed();
+      const embedder = { ...testEmbedder(), embed: async (t: string[]) => { sent.push(...t); return testEmbedder().embed(t); } };
+      for (const by of ["prep-learn-a", "away-learn-a"]) await expect(approveLesson({ sql: w.sql, clean: testClean, embedder }, A, { candidateId: id, by }), by).rejects.toThrow(/LESSON_NOT_ALLOWED/);
       expect([sent, await count("memory")]).toEqual([[], 0]);
     });
     it("the filter is down", async () => {
