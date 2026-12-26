@@ -85,7 +85,7 @@ Nobody has timed those hours, and the $2.10 is the widest gap in that one compar
 | Scale: enough work to pay for running it | 0 files |
 | Data must stay where you say | On our own, a conversation stays in our Cloudflare account. Rented, Anthropic keeps the session's history. Either way the model reads the client's figures |
 | Choosing a model for each job | We already use three (Sonnet, Haiku and Whisper). No open model did the main job as well ([model-trial.md](../model-trial.md)). Rented means Claude only |
-| Owning what the worker learns | Built in step 43: a correction can become a lesson the expert approves. Not yet seen working on staging |
+| Owning what the worker learns | Built in steps 43 and 44: a correction can become a lesson a reviewer approves. Seen once on staging, with made-up books |
 
 **What else weighs on it:**
 

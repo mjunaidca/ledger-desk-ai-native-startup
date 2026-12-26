@@ -1,6 +1,6 @@
 # Scale gate
 
-*Step 51, 24 December 2026, brought up to date on 25 December. Evidence gathered by Claude. **The decision at the end is the founder's, and is empty until they make it.***
+*Step 51, 24 December 2026, brought up to date on 26 December. Evidence gathered by Claude. **The decision at the end is the founder's, and is empty until they make it.***
 
 > **Ledger Desk has 0 customers and has earned $0.** No real firm has started a month ([PMF verdict](pmf-verdict.md), [traction](traction.md)). Every result below comes from made-up firms, unless it says otherwise.
 
@@ -21,7 +21,7 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 | Cadence, spec template and bug triage are written ([cadence](operations/cadence.md), [triage](operations/bug-triage.md)) | Used for hours, not weeks. No real report has met the triage ([launch gate](launch-gate.md)) |
 | A weekly brief is built and on staging since 24 December ([release](../../step-42-the-founder-operating-system/evidence/staging/release.txt)) | Its first scheduled run was due on 25 December at 08:00 in Pakistan, and no file here records it. Production doesn't send it |
 | Two weeks of the founder's work are sorted into what only they can do and what a worker could ([audit](operations/founder-audit.md)) | Rebuilt from records, not a log kept at the time |
-| Two workers for our own company are built, for support messages and for late months. A five-day simulation lost no message ([log](../../step-46-the-company-runs-on-workers/evidence/five-day-simulation.md), draft) | **Neither is released,** and no model has been tried on the support messages. The five days away are booked for 11 to 15 January 2027 and have not happened ([week away](operations/week-away.md), draft). The second person is an AI, which can remind and pause but not approve, by the founder's choice |
+| Two workers for our own company are built, for support messages and for late months. A five-day simulation lost no message ([log](../../step-46-the-company-runs-on-workers/evidence/five-day-simulation.md)) | **Both are on in production since 26 December, with made-up messages only** ([record](../../step-46-the-company-runs-on-workers/evidence/production/README.md)). Claude, not the founder, closed the first case there. The five days away are booked for 11 to 15 January 2027 and have not happened ([week away](operations/week-away.md)). The second person is an AI, which can remind and pause but not approve, by the founder's choice |
 | | Every release and every severe fault still needs the founder. No second person has access ([incident drill](../product/docs/incident-drill.md)) |
 
 ## 2. The moat holds
@@ -29,9 +29,9 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 | For | Against |
 | --- | --- |
 | 143 rule documents, approved by a qualified accountant on the founder's report ([index](../ksor/knowledge/index.md)) | A stranger can't check that approval |
-| A runner for the hard cases is built and tested ([moat](moat.md), draft) | **0 of 20 real hard cases** are in it, so "better than a plain assistant" is not shown. Cases from an AI playing the expert are counted apart. On those our worker did worse than plain Claude: 5 right of 26, against 20 ([what happened](../../step-45-your-moat/evidence/hard-cases/README.md), draft). On 30 new ones, after it was given freer tools, it got 29 right and plain Claude 30, and the cases were too easy to tell them apart ([result](../../step-45-your-moat/evidence/three-way-test/README.md)) |
-| A public API, two signed messages and a QuickBooks adapter exist ([integration audit](integration-audit.md), draft) | **0 customers use any of them.** The adapter passed our full test only against our own stand-in. In Intuit's practice company 13 of its 17 checks passed, and the rest need a second company there ([all runs](../../step-45-your-moat/evidence/sandbox/README.md), draft). It is switched off, with no page to connect it |
-| Sign-up, billing and records are ours, not an AI app's ([growth and platform risk](growth-and-platform-risk.md), draft) | Intuit's own tool has been inside Claude since 8 December ([PMF verdict](pmf-verdict.md), section 5) |
+| A runner for the hard cases is built and tested ([moat](moat.md)) | **0 of 20 real hard cases** are in it, so "better than a plain assistant" is not shown. Cases from an AI playing the expert are counted apart. On those our worker did worse than plain Claude: 5 right of 26, against 20 ([what happened](../../step-45-your-moat/evidence/hard-cases/README.md)). On 30 new ones, after it was given freer tools, it got 29 right and plain Claude 30, and the cases were too easy to tell them apart ([result](../../step-45-your-moat/evidence/three-way-test/README.md)) |
+| A public API, two signed messages and a QuickBooks adapter exist ([integration audit](integration-audit.md)) | **0 customers use any of them.** The adapter passed all 17 shared checks in Intuit's practice companies, on one run, before one later change to it ([all runs](../../step-45-your-moat/evidence/sandbox/README.md)). It is switched off, with no page to connect it |
+| Sign-up, billing and records are ours, not an AI app's ([growth and platform risk](growth-and-platform-risk.md)) | Intuit's own tool has been inside Claude since 8 December ([PMF verdict](pmf-verdict.md), section 5) |
 | | The five moats' scores and the answer to the rival were proposed by Claude and agreed by the founder. Nobody has challenged them independently |
 
 ## 3. It earns more than it costs, and keeps improving
@@ -45,7 +45,7 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 | AI cost of one month | $0.033 to $0.046, measured in rehearsals on small made-up books | [unit economics](unit-economics.md) |
 | Files needed to break even, on estimates, quotes and assumptions | 7 for the bills apart from the founder's $220 Claude plan, after a first firm starts; 17 with that plan, 33 with the expert paid too, 103 with the founder paid as well. It takes half the files to be small ($25) and half bigger ($37), and no firm has told us its mix | [fleet and price](finance/fleet-and-price.md) (draft) |
 | Autonomy rate (work accepted without correction) | **No real rate, so no trend.** One reading on made-up jobs: 8 of the 10 decided that week | [report](../evidence/step-25/weekly-report-dev-2026-12-19-2.txt) |
-| Cost per job over time | **No trend.** Learning (step 43) and safe releases of what is learned (step 44) are built. No lesson has been seen working on staging, and no real job has used one | [step 44's notes](../../step-44-releases-and-typed-tools/NOTES.md) |
+| Cost per job over time | **No trend.** Learning (step 43) and safe releases of what is learned (step 44) are built. One approved lesson came back as the right suggestion on staging, with made-up books. No real job has used one | [step 44's notes](../../step-44-releases-and-typed-tools/NOTES.md) |
 
 ## How far the gates have come
 

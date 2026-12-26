@@ -11,7 +11,7 @@
 | Revenue | **$0** | [unit economics](unit-economics.md) |
 | Measured contribution per client month | **None** | [unit economics](unit-economics.md) |
 | Autonomy rate on real work | **None** | [PMF verdict](pmf-verdict.md), section 4 |
-| Days the company ran without its founder | **0**; five days are booked for 11 to 15 January 2027 | [week away](operations/week-away.md) (draft) |
+| Days the company ran without its founder | **0**; five days are booked for 11 to 15 January 2027 | [week away](operations/week-away.md) |
 
 ## What did happen
 

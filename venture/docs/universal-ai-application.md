@@ -26,12 +26,12 @@
 ## 3. One core
 
 - **For:** the chat, the connector and the API use the same tools and the same door to the books. An automatic check fails the build if a tool's file loads the books without that door ([architecture](../product/docs/architecture.md)).
-- **Against:** the check reads which files load which, so it can't prove that every path goes through the door. The new code in steps 45 to 50 has been joined and tested on one computer only. It has not run together on staging or production.
+- **Against:** the check reads which files load which, so it can't prove that every path goes through the door. The code up to step 46 runs on production, with made-up firms only. Step 47's code is not there yet.
 
 ## 4. You own it
 
 - **For:** the hosting, database and sign-in run in the founder's own accounts ([architecture](../product/docs/architecture.md)). The harness is open source ([foundation memo](foundation-memo.md)).
-- **Against:** no other model was allowed the main work ([model trial](model-trial.md)). The adapter for QuickBooks would rest on Intuit's terms ([risk](growth-and-platform-risk.md), draft).
+- **Against:** no other model was allowed the main work ([model trial](model-trial.md)). The adapter for QuickBooks would rest on Intuit's terms ([risk](growth-and-platform-risk.md)).
 - **To close the gap:** pass one second model on the main job, then switch to it once as a drill.
 
 ## 5. Safe for every company, in every channel

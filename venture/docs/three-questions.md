@@ -27,7 +27,7 @@ Evidence: [the five tests](universal-ai-application.md), [the live product](http
 | | What we planned | What happened |
 | --- | --- | --- |
 | **Piggyback** | Reach firms inside the AI apps they use, on books they already keep ([route chosen 11 December](vertical-decision.md)) | The connector works in Claude and ChatGPT. It is in no directory: the listing is written but not submitted ([step 40](../../step-40-plugins-and-the-directories/NOTES.md)) |
-| **Protocol** | One contract, with an adapter for each system | Our own ledger works. A spreadsheet export can be read, and we can't write back to it. The QuickBooks adapter passes our full test on our own stand-in, and a smaller one in Intuit's practice company; it is switched off ([integration audit](integration-audit.md), draft) |
+| **Protocol** | One contract, with an adapter for each system | Our own ledger works. A spreadsheet export can be read, and we can't write back to it. The QuickBooks adapter passed our 17 shared checks in Intuit's practice companies, on one run; it is switched off ([integration audit](integration-audit.md)) |
 | **Pivot** | Move to independence when the evidence says so | Not decided. The founder has not set the measures ([growth and platform risk](growth-and-platform-risk.md), draft) |
 
 **The channel's numbers:** 132 firms written to, 117 trades owners and 15 accounting practices, with different messages. 0 replies, 0 customers, no cost per customer ([channel](channel.md), [funnel](funnel.md)). The owners' messages asked about late payments and didn't offer Ledger Desk.

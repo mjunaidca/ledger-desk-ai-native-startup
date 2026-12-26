@@ -49,7 +49,7 @@ No investor is listed. The [current plan](../finance/raising.md) (draft) raises 
 ## Looked at and left out
 
 - **AICPA and CPA.com accelerator, 2027.** The closest match to our field, with a $25,000 grant. [A trade news report](https://www.cpapracticeadvisor.com/2026/08/04/aicpa-and-cpa-com-open-applications-for-2027-startup-accelerator/187919/) says applications closed on 30 November 2026, and that it wants active users and, with some exceptions, seed funding. The official page didn't open for us. Worth a look for 2028.
-- **Intuit's partner programme.** Its page didn't load. Step 45 notes that it lists the US, UK, Australia and Canada only ([risk notes](../growth-and-platform-risk.md), draft).
+- **Intuit's partner programme.** Its page didn't load. Step 45 notes that it lists the US, UK, Australia and Canada only ([risk notes](../growth-and-platform-risk.md)).
 - **NIC Islamabad.** Its site showed nothing readable.
 
 ## Three questions that separate the options

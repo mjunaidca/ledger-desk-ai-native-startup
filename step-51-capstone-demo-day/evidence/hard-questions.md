@@ -10,7 +10,7 @@
 | 4 | Investor | Intuit is already in Claude. Why you? | [PMF verdict](../../venture/docs/pmf-verdict.md), section 5: an answer marked unverified |
 | 5 | Buyer | Who is responsible when a signed number is wrong? | [Terms](../../venture/docs/terms.md), which no lawyer has read |
 | 6 | Buyer | Who else can open my clients' books? | [Security page](../../venture/docs/security/security-page.md); our own tests; no outside test |
-| 7 | Buyer | Does it work with my QuickBooks? | Not yet. The adapter passed 13 of our 17 shared checks in Intuit's practice company, and is switched off ([runs](../../step-45-your-moat/evidence/sandbox/README.md), draft) |
+| 7 | Buyer | Does it work with my QuickBooks? | Not yet. The adapter passed all 17 of our shared checks in Intuit's practice companies, on one run, and is switched off ([runs](../../step-45-your-moat/evidence/sandbox/README.md)) |
 | 8 | Buyer | I have 40 clients. How fast is the first screen? | [6.1 seconds for 3](../status-board-speed-plan.md); 40 was never tried |
 | 9 | Accountant | What does it get wrong on a real, messy month? | Nothing. 0 of 20 real cases. On 26 cases an AI wrote, our worker got 5 right and plain Claude 20. After it was given freer tools it got 29 of 30 new ones, and plain Claude 30. It asked in all ten cases that needed an entry |
 | 10 | Grader | Which claim in your story would you take back first? | [The seven claims](../../step-50-the-company-story/NOTES.md) (draft) |

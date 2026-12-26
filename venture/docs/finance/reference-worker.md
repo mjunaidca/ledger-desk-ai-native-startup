@@ -20,14 +20,14 @@
 | Several firms at once, apart | **Works** on staging at ten months together | [Load report](../../product/docs/load-report.md): 10 of 10 months, no other firm's data seen |
 | Measured cost | **Partly.** AI cost is measured: $0.033 to $0.046 for a rehearsal month, on small made-up books | [unit-economics.md](../unit-economics.md). Support, runtime and database per file are estimates |
 | Measured value | **Not done yet** | Needs a firm that tells us its hours before and after |
-| One improvement it learned, approved by a person | **Built, not yet seen working** on staging | Step 43 ([its notes](../../../step-43-the-worker-that-learns/NOTES.md)) |
-| Taking a learned improvement back | **Not done yet** | Step 44. Putting back an older version of the code is written down ([deploy.md](../../product/docs/deploy.md)); that is a different thing |
+| One improvement it learned, approved by a person | **Works** on staging, once, with made-up books | An approved lesson came back as the right suggestion ([the showing](../../../step-44-releases-and-typed-tools/evidence/staging-third/README.md)) |
+| Taking a learned improvement back | **Works** in tests. Not needed on a real firm yet | Step 44 ([its notes](../../../step-44-releases-and-typed-tools/NOTES.md)) |
 
 ## What it can't do
 
 1. **It has no real customer.** Nobody outside has used it for their own work.
-2. **It can't write to QuickBooks.** It posts to our own ledger, or gives approved entries back as a file. Step 45 built a QuickBooks connection and tested it against a pretend QuickBooks only. It is switched off.
-3. **Nobody has seen it learn.** Step 43 built the way from a correction to a lesson that the expert approves. No lesson has gone all the way through on staging.
+2. **It can't write to QuickBooks.** It posts to our own ledger, or gives approved entries back as a file. Step 45 built a QuickBooks connection. It passed our 17 shared checks in Intuit's practice companies, on one run ([runs](../../../step-45-your-moat/evidence/sandbox/README.md)). It is switched off, and has no page to connect it.
+3. **It has learned only on made-up books.** One lesson went all the way through on staging. A lesson reaches the reviewer, never the month's AI worker, and no real firm has one.
 4. **It has not been checked by an accountant on real books.** The rulebook is approved by a qualified accountant. The worker's results on a real client are not checked by anyone, because there are none.
 5. **It can be wrong.** An entry in the wrong account can still pass when the totals agree. That is why a person approves.
 6. **It can be slow to answer.** The check that hides personal details sleeps after a quiet spell, and the first question can then take about 40 seconds.

@@ -28,8 +28,8 @@ In no order. Claude recommends none before the founder picks.
 
 - **Selling:** ask firms for a first month; submit the directory listing; phone ten firms
 - **Proof:** collect 20 real hard cases with the accountant; time one reviewer's month
-- **Running without me:** the week away and two internal workers (step 46); a second person with access
-- **Product:** the slow status board, on staging; a page to connect QuickBooks; a lesson seen working on staging (step 44); our own two workers released (step 46)
+- **Running without me:** the week away, with two internal workers on (step 46); a second person with access
+- **Product:** the slow status board, on staging; a page to connect QuickBooks; a lesson used in a real firm's month (step 44)
 - **Protection:** a lawyer reads the terms; an outsider tests the security
 
 **One test for each pick:** would it still matter if no firm says yes by 30 January?

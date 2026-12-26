@@ -29,7 +29,7 @@ const claims = {
     { says: /\*\*(\d+ of \d+) real hard cases\*\* are in it/, from: `${docs}/moat.md`, has: /Real cases from a working accountant: (\d+ of \d+)\./ },
     { says: /On (\d+) new ones, after it was given freer tools, it got (\d+) right and plain Claude (\d+)/, from: `${docs}/moat.md`, has: /On (\d+) new cases by an AI expert our worker got (\d+) right with our rules and \d+ without them, and plain Claude got (\d+)/ },
     { says: /our worker did worse than plain Claude: (\d+) right of (\d+), against (\d+)/, from: "step-45-your-moat/evidence/hard-cases/README.md", has: /^\*\*Our worker loses to plain Claude: (\d+) right of (\d+), against (\d+)\.\*\*/ },
-    { says: /(\d+) of its (\d+) checks (passed)/, from: "step-45-your-moat/evidence/sandbox/README.md", has: /\*\*Pass on its one run: (\d+) of the (\d+) shared checks\*\*/, read: ([a, b]) => [a, b, "passed"] },
+    { says: /passed all (\d+) shared checks in Intuit's practice companies, on (one) run/, from: "step-45-your-moat/evidence/sandbox/README.md", has: /\*\*Pass on its (one) run: all (\d+) shared checks\.\*\*/, read: ([n, count]) => [count, n] },
     { says: /^\| Price \| (\$\d+) a signed client month up to (\d+) transactions, (\$\d+) above/, from: pricing, has: /^\| Price \| \*\*(\$\d+)\.00\*\* for each signed client month of up to (\d+) bank and card transactions, \*\*(\$\d+)\.00\*\* above/ },
     { says: /and (\$[\d.]+) for each transaction above (\d+)\. Nobody/, from: pricing, has: /^\| Above (\d+) \| \*\*(\$[\d.]+)\*\*/, read: swap },
     { says: /The estimate is (\$[\d.]+) left of (\$\d+) \((\d+) transactions\)/, from: fleet, has: /^\| Small, (\d+) transactions \| (\$\d+)\.00 \| \S+ \| \S+ \| (\$[\d.]+) \|/, read: ([size, price, left]) => [left, price, size] },
