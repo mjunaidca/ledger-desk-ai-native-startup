@@ -29,7 +29,7 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | Sandbox, reset nightly, and a demo | Built, off by default. [Demo script](../venture/docs/enterprise/demo.md) written. On staging since 26 December; on production it is switched off. **Shown to nobody** |
 | Tenant isolation | A provider can only sign people in to its own firm, and a sandbox visitor reaches no other firm: [sign-on tests](../venture/product/test/native/sso.node.ts), [sandbox tests](../venture/product/test/native/sandbox.node.ts), and the [every-table test](../venture/product/test/cross-tenant/every-table.node.ts) |
 | Mock procurement call | [Five questions](../venture/docs/enterprise/mock-procurement-call.md). **The buyer was made up and played by Claude.** Two answers would stop a deal: who pays for a wrong entry, and how fast we tell a firm about a leak |
-| Second review (Codex) | Three readings, 5/10 each, the last on 26 December. Each time Claude fixed what was found afterwards; the last fixes haven't been read. See below |
+| Second review (Codex) | Four readings: 5/10 three times, then 6.75 with an automatic fail on 26 December. Each time Claude fixed what was found afterwards; the last fix hasn't been read. See below |
 | Security review of the sign-in code (a separate Claude, not Codex) | Done, on the version before the fixes: not safe to release. See below |
 | On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). The repaired version, `667f0eaf`, since about 10:10 UTC: its looks passed too. The repaired sign-in itself was only tested, because staging has no real identity provider |
 | On the main branch and on production | Live since 10:46 UTC on 26 December, commit `510d970c`, version `eed0394b`: [production, 26 December](evidence/production-26-dec.md). The 84 cross-tenant checks on this version [all passed](evidence/cross-tenant-production-2026-12-26.txt) |
@@ -93,7 +93,14 @@ Not fixed, and why:
 | A test stayed green with its guard removed | **Fixed.** A second test sees it |
 | Staging had not been measured | Measured since, on the version before these fixes. Keycloak, a real provider's software, was tried on 26 December ([record](evidence/real-provider/README.md)). A firm's own provider: still not tried |
 
-Left open from that reading, and why:
+**Codex, fourth reading, 26 December 2026: 6.75 out of 10, and an automatic fail** for one fault, on the version that was live. Claude checked it against the code, and it was real, though nobody had seen it happen:
+
+| What it found | What was done |
+| --- | --- |
+| **A message from the support page could be kept twice and alert me twice:** when the store's answer was lost the page said "send it again", and a second sending or a double press took a new place | **Fixed.** The same reply address, firm and words count once on their day and the next, also at the same moment and on both sides of midnight. Eight tests failed before the fix, and ten guards were broken on purpose. After those two days the same words are a new message, because the trouble may be back |
+| The trial's guide and the customer pages were loose about the sandbox link, "under three minutes" and the deletion dates | **Fixed** in those pages |
+
+Left open from the third and fourth readings, and why:
 
 | What | Why it stays |
 | --- | --- |
@@ -104,6 +111,9 @@ Left open from that reading, and why:
 | The deletion page can still be read as a deadline | It says that deletion is started by hand. A lawyer should read it with the contract |
 | If the old holder of an address only ever used a password here, the new holder can't get an account at that address without writing to us | Nobody gets in who shouldn't; it costs one message |
 | An amount left in a holding account from an earlier month is held back from signing, but isn't counted as an open question on the board | Found by Claude on the way, not by Codex. It was so before this step |
+| From the fourth reading: a claim on a sandbox check that has run out, and how long old sandboxes stay | With the overlap named above, before the sandbox is switched on in production |
+| From the fourth reading: a way back after a firm's own provider was broken into, and that provider's secret kept unencrypted in the database | Before the first firm uses its own sign-in |
+| From the fourth reading: the script that breaks the guards accepts any failing test in the guard's file, not one named test | The record names the tests that noticed. To be done with the next change to that script |
 
 ## Deviations
 
@@ -159,11 +169,11 @@ Score: **6 of 10**, 26 December 2026. All four misses (questions 3, 4, 8 and 10)
 | Builds what the step asks | 2 | 1.75 | All built and live. Not a full 2: on production the sandbox is off, so no prospect can use it, and no firm has signed in its own way |
 | Tested and measured | 2 | 1.5 | Full tests, each guard broken on purpose, the board measured on staging. When this was graded, no real identity provider had been tried. Keycloak was tried later the same day ([record](evidence/real-provider/README.md)); the grade is not changed |
 | Honest reasoning | 1 | 1 | The main decision, the argument against it and the final pick are logged; what can't be promised is named |
-| Safety, isolation, privacy, spend | 2 | 1.5 | Codex's third reading found a way into another person's account inside one firm, and a lockout. Both are fixed; nobody but Claude has read those fixes |
+| Safety, isolation, privacy, spend | 2 | 1.5 | Codex's third reading found a way into another person's account inside one firm, and a lockout. Both are fixed. The fourth found a support message that could arrive twice; fixed too, after this grade. Nobody but Claude has read that last fix |
 | Notes in my own words | 1 | 0.5 | It was 0.25 while the reflection was empty. It is filled in now, drafted together and confirmed, but not typed by me |
 | **Total** | 10 | **7** | On the pass mark, with nothing to spare. A stricter reader could give 6.5 to 6.75, for the notes' words or for having no larger buyer. |
 
-Codex: 5 of 10, three times, each time before the fixes that followed.
+Codex: 5 of 10 three times, then 6.75 with an automatic fail for the support message that could arrive twice. Each time before the fixes that followed.
 
 ## Reflection
 

@@ -20,7 +20,7 @@ While you are a customer. Used-up things go sooner: sign-in codes after 7 days, 
 
 1. We give you a copy: workpapers, case files, approved entries. **By hand today; there is no export button.** Check it before the next step.
 2. Within **30 days** we delete your clients' figures, documents, conversations and names.
-3. The bare record of who approved and signed stays **30 more days**, with private parts erased. Then that goes too.
+3. The bare record of who approved and signed stays **at least 30 more days**, with private parts erased. Then we delete that too.
 4. We confirm each stage in writing.
 
 We start each stage by hand, on the dates above; no clock does it for us. So far it has been practised on made-up firms only: no real firm has left.

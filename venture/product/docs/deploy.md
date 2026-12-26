@@ -102,7 +102,8 @@ Production has no Telegram or WhatsApp for customers yet: without `TELEGRAM_SECR
 
 ### The support page's messages (step 40)
 
-- The form on `/support` keeps each message in the environment's evidence bucket under `support/<day>/`. Nobody is told when one arrives: read them with `node scripts/support-inbox.mjs staging` (or `production`).
+- The form on `/support` keeps each message in the environment's evidence bucket under `support/<day>/`. Our support worker tells the founder about a serious one (step 46). Read them all with `node scripts/support-inbox.mjs staging` (or `production`).
+- The same message sent again is kept once, on its own day and the next (UTC). For that, a day that is over gets a mark in its first free place, `{"closed":true}`, which is no message. The version before 26 December's repair doesn't know the mark: after going back to it, our support worker may ask you once to look at such a place. Nothing is wrong then.
 - The privacy page says they are deleted after 90 days. A rule on the bucket does it, set once per bucket before the page goes live: `npx wrangler r2 bucket lifecycle add <bucket> support-90-days support/ --expire-days 90`. Set on both on 24 December 2026.
 
 ### Open sign-up's settings (step 40)
