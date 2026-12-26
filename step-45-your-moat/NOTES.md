@@ -285,13 +285,14 @@ Practice: 11 of 14 (25 December 2026; my answers, marked by Claude from the key)
 | Tested and measured | 1.5 of 2 | 3,151 product tests and 1,162 database tests pass on the released code, and all 136 guards are caught. The adapter's newest version hasn't met Intuit again, and moving an entry by chat was never shown with a real AI |
 | Honest reasoning | 0.75 of 1 | The evidence against us is written down, and the log says who decided. The final choice on the moat and the five scores were Claude's, at my request |
 | Safety, isolation, privacy and spend | 1.5 of 2 | 84 of 84 isolation checks on production, nothing deployed sends a message twice, and spending has limits. One way to correct a protected account still gets a warning only, and no accountant has checked the eleven rules behind it |
-| NOTES.md | 0.5 of 1 | Complete, but my lines were chosen from options Claude wrote |
-| **Total** | **6.5 of 10** | **Below the pass mark of 7** |
+| NOTES.md | 0.75 of 1 | Everything the step asks for is here, and my reflection is in my own words. But what I would do differently is picked from Claude's options with no reason of mine, and the first line claims a moat that our tests don't show |
+| **Total** | **6.75 of 10** | **Below the pass mark of 7** |
 
-**What would raise it:** my reflection in words I write myself (up to half a point), and one real accountant's hard cases. With webhooks off, Claude sees no automatic fail left. No second reviewer has confirmed that.
+**What would raise it:** one real accountant's hard cases, most of all. Then one firm's real month, and my own reason for what I would do differently. With webhooks off, Claude sees no automatic fail left. No second reviewer has confirmed that.
 
 ## Assumed by Claude
 
+- In my second reflection line, "xchange ddesign" was read as "change design"; in the third, "int live fo" as "it live for".
 - A case the simulated expert drafted doesn't turn CI red when our worker misses it, because no person has said its answer is right.
 - A QuickBooks company is told apart by its number and by which Intuit service it is on, sandbox or live.
 - A reviewer who has looked in QuickBooks may settle an unknown outcome alone. The page can ask for a second person if I want one.
@@ -302,15 +303,24 @@ Practice: 11 of 14 (25 December 2026; my answers, marked by Claude from the key)
 - Removing Ledger Desk inside QuickBooks counts as disconnecting the old firm.
 - A typed "yes" to our exact question shows that the preparer asked for that move, and nothing about whether it is right.
 - Cost accounts are the ones numbered 5, 6 or 7, as in our own chart.
-- Codex's newest score, 5.5, stands until Codex looks again. Claude's 6.5 is its own reading and not a second opinion.
+- Codex's newest score, 5.5, stands until Codex looks again. Claude's 6.75 is its own reading and not a second opinion.
 - Switching webhooks off on staging takes nothing from step 23's evidence, because no webhook to ChatGPT was ever shown there.
 - An entry that takes back exactly what was booked in an account with its own form, with no money moving, is a correction whatever rule it names. A part of it is one too, unless the rule it names does that in its own posting.
 - The rules that do that are these, read from our rulebook by Claude: C1.4, C1.7, C1.13, C1.18, C1.19, C1.20, C2.13, C2.14, C3.4, C5.6 and D3.13.
 
+## What I would do differently
+
+*Picked by me on 26 December 2026 from three options Claude wrote about things that happened in this step. I gave no reason of my own.*
+
+- Run plain Claude first, before building our own worker.
+- Let the AI lead from the start, and use code only for safety.
+
 ## Reflection
 
-*I chose these three lines, and my journey line, on 25 December 2026 from options Claude offered.*
+*These are my words of 26 December 2026, with the spelling fixed by Claude. The first two sentences of the first line are joined by Claude, with my OK: my guess about the moat from 3 December ([decision log](../venture/docs/decision-log.md), step 4, in slightly other words) and my answer of today to "what stops a competitor from copying it?" Claude added "Before this step I thought our moat was" and "Now I think". They replace the ones I had chosen from Claude's options the day before.*
 
-- What I learned: I used to think our rules were the moat. Now I think the moat is what real firms teach us, and no firm has taught us anything yet, because the worker did as well without them.
-- What was hard and how I got past it: Seeing our worker lose 5 to 20. I got past it by asking why it lost instead of defending it, and freeing the worker.
-- What I will learn next on my own: I will get one firm to finish one real month by 30 January, and I'll know it worked when the firm asks for a second month.
+*Claude's view: what is true today of the first line is this. The rulebook in KSoR was delivered and approved by a real accountant, by the founder's report. Learning is built, and off on production: no firm has it switched on, so nothing has been learned from a real firm. Real accountant's hard cases are 0 of 20. Our own tests don't show a moat yet. Plain Claude did as well as our worker on the 30 newest cases, no firm uses us, and the one model tried that isn't Claude couldn't read our papers. [The moat page](../venture/docs/moat.md) says we have no moat today, as the founder agreed on 25 December.*
+
+- What I learned: Before this step I thought our moat was a "reliable way to know where I stand + connect to real sales systems". Now I think anyone can build a ledger; we have a self-improving app with real accountants' knowledge. Building a governed headless app that works in Claude and all AI vendors is our moat, giving acc firms and small SMBs all.
+- What was hard and how I got past it: Plain Claude beating our worker 20 to 5, and we change design.
+- What I will learn next on my own: I will improve and get it live for a business by 10 Jan.
