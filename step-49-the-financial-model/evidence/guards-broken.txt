@@ -1,4 +1,4 @@
-Run on 26 December 2026, after the fixes that followed Codex's review and with the founder's own figures.
+Run on 26 December 2026, after the founder's picks (the lawyer waits for the first firm).
 Command, in venture/product: node scripts/break-financial-guards.mjs
 
 noticed: the invoicing fee is forgotten (small file at today's price: $17.55)

@@ -71,7 +71,7 @@ We have 0 files. The fast scenario ends its year with 130, about an eighth of wh
 | --- | --- |
 | Nobody has paid yet, so the money would buy a search, not growth | **Yes:** 0 customers |
 | We can't say what one firm costs to win | **Yes:** none won in any channel |
-| The gap is small enough to cover ourselves | **Partly:** the founder can commit $500 for the year beyond the Claude plan. That covers a year of searching ($281). It does not cover a lawyer reading the terms ($500, assumed) or starting the first firm (about $650 in its first month) |
+| The gap is small enough to cover ourselves | **Partly:** the founder can commit $500 for the year beyond the Claude plan. That covers a year of searching ($281). It does not cover the month a first firm starts (about $1,150, with a company and a lawyer at $500 each, both assumed) |
 | We can't name one thing the money buys that we can't do without it | **Partly:** a seller's and the expert's time, but only after three firms pay |
 | Each file loses money, so growth makes the loss bigger | **No**, on estimates: each leaves $17.55 or more |
 | The business could be good and still too small for an investor | **Possibly:** in step 10 the founder chose "a strong profitable company in a smaller market" |

@@ -1010,12 +1010,12 @@ Claude's view, from this step's files and messages.
 | | Before | After |
 | --- | --- | --- |
 | How many client files pay for everyone | Not known | 103, on labelled assumptions. We have 0 |
-| What a year with no customer costs | Not worked out | $780.56 beyond the Claude plan, of which $500 is an assumed lawyer, and $3,420.56 with it |
+| What a year with no customer costs | Not worked out | $280.56 beyond the Claude plan, and $2,920.56 with it |
 | What is left of $37 | $25.99 | $25.84, with an invoicing fee we had missed |
 | What an investor's money costs us | Not worked out | On round numbers, the founder goes from 100 to 70 percent in one round, and to 42.3 after three |
 | What the worker can't do | Spread over many files | One page |
 
-**Not changed yet:** no customer, no way yet to pay for a lawyer or for starting a first firm out of the $500 I can commit for the year, and both main decisions are Claude's suggestions the founder accepted.
+**Not changed yet:** no customer, no way yet to pay for the month a first firm starts (about $1,150) out of the $500 I can commit for the year, and both main decisions are Claude's suggestions the founder accepted, with reasons picked from options.
 
 **In one line (Claude):** the plan rests on firms coming, bringing several files and staying, and none of the three is known.
 

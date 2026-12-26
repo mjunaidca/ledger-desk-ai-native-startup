@@ -1,4 +1,4 @@
-**Done when** (my words):
+**Done when:** the model runs on my figures and its tests pass. *(Picked by me on 26 December 2026 from options Claude worded.)*
 
 # Step 49 notes
 
@@ -28,16 +28,17 @@ A twelve-month plan for Ledger Desk's money, on assumptions, because there are 0
 
 To print the model again, in `venture/product`: `bash scripts/financial-model.sh`. It uses no key and spends nothing.
 
-**What the numbers say:** 103 files pay everyone, 33 pay all bills and the expert, 17 pay all bills, and 7 pay the bills apart from my $220 Claude plan. We have 0. The $500 I can commit for the year pays for a year of searching ($280.56). It does not pay for a lawyer to read the terms ($500, assumed), for forming a company, or for the month a first firm starts.
+**What the numbers say:** 103 files pay everyone, 33 pay all bills and the expert, 17 pay all bills, and 7 pay the bills apart from my $220 Claude plan. We have 0. The $500 I can commit for the year pays for a year of searching ($280.56). It does not pay for the month a first firm starts: about $1,150, with a company and a lawyer at $500 each, both assumed. I chose that the $500 counts everything paid out, and that the lawyer waits until a firm is close to signing.
 
 ## Tested
 
-- The 42 tests pass. The first 29 were seen [failing first](evidence/failing-first.txt), and so was the one for break-even. That first record shows only a missing file, not 29 answers that were wrong. The others were added after the code, ten of them after Codex's review and one on 25 December, for my Claude plan. On 26 December the model was run again with my two figures: $220 a month for the Claude plan and $500 for the year.
+- The 42 tests pass. The first 29 were seen [failing first](evidence/failing-first.txt), and so was the one for break-even. That first record shows only a missing file, not 29 answers that were wrong. The others were added after the code, ten of them after Codex's review and one on 25 December, for my Claude plan. On 26 December the model was run again with my two figures, $220 a month for the Claude plan and $500 for the year, and with the lawyer moved to the month the first firm starts. No test changed for that: the rule that a cost starting now is paid in month 1 is tested on a made-up cost.
 - [36 rules broken on purpose, 36 noticed](evidence/guards-broken.txt), run again on 26 December.
 - The other report tests pass too, 86 in all with these, and so does the typecheck.
 
 ## Where this differs from the step
 
+- **The lawyer and step 48.** Step 48 planned a lawyer's reading by 10 January. On 26 December I chose to wait until a firm is close to signing, so this plan pays the lawyer in the month the first firm starts. No firm's real books come before that reading.
 - **The order.** I was away and asked for as much as possible to be done without me. So the model came before my "Done when", my three fears and my own assumptions. Every number I had not set is Claude's placeholder, labelled "assumed". 
 - **Who picked.** I was asked for my own first pick on both main decisions. I asked for Claude's recommendation on every question and to use it, so both are Claude's suggestions I accepted, not my first picks. Claude's argument against each is on the same page as the decision.
 - **The step says "customers from my funnel".** The funnel has none: 132 firms, 0 replies. The model shows that as its own line, "nobody buys", beside the three scenarios.
@@ -49,7 +50,7 @@ To print the model again, in `venture/product`: `bash scripts/financial-model.sh
 
 | What could go wrong | What the model says |
 | --- | --- |
-| No firm ever says yes | A year costs $780.56 beyond the Claude plan, of which $500 is an assumed lawyer |
+| No firm ever says yes | A year costs $280.56 beyond the Claude plan |
 | Firms bring one file each, not five | 8 firms are needed to cover the working plan's bills, not 2 |
 | The founder or the expert can't go on unpaid | Paying both, and counting the Claude plan, takes the expected year from $1,751 to $25,449 |
 
@@ -59,8 +60,8 @@ To print the model again, in `venture/product`: `bash scripts/financial-model.sh
 
 | # | What it found | What was done |
 | --- | --- | --- |
-| 1 | The $2,600 stop rule (now my own $500 for the year, since 26 December) said "spend" and was tested on another number | **Fixed as far as Claude can.** The model prints both readings and a late-payment case. Which one counts is my decision, and the line for it is empty in [`plan.md`](../venture/docs/finance/plan.md) |
-| 2 | The plan is priced for US practices, and step 48 starts nearby | **Fixed in part.** It is labelled the US plan, the lawyer is paid in month 1, and a table lists what we don't know about firms nearby. There is no local scenario, because no local price is set |
+| 1 | The $2,600 stop rule (now my own $500 for the year, since 26 December) said "spend" and was tested on another number | **Fixed as far as Claude can.** The model prints both readings and a late-payment case. I chose on 26 December: everything paid out |
+| 2 | The plan is priced for US practices, and step 48 starts nearby | **Fixed in part.** It is labelled the US plan, the lawyer was paid in month 1 (since 26 December, by my choice, in the month the first firm starts), and a table lists what we don't know about firms nearby. There is no local scenario, because no local price is set |
 | 3 | Break-even and cash were mixed | **Fixed.** Two separate rows, and the bills-only cash month by month |
 | 4 | The $5 Workers plan is counted twice, and some labels were too strong | **Labels fixed, the double count kept.** It is up to $0.50 a file and makes costs look higher. Changing it would change step 13's sums, which steps 36 and 37 also use |
 | 5 | The tables that turn files into firms disagreed | **Fixed.** Every table uses three small files and two bigger ones: 21 firms, and 216, 861 and 2,582. Earning back a firm counts its set-up |
@@ -82,17 +83,16 @@ Claude's own grade, on the drafts only, before my part and before Codex's review
 | Tested and measured | 2 | 1.75 | Tests first and every break noticed. One test came after the code |
 | Honest reasoning | 1 | 1 | Every number has a label, and the missing ones are named |
 | Safety, isolation, privacy and spend | 2 | 2 | No personal or client data, no key, nothing spent. The product itself did not change |
-| NOTES in my own words | 1 | 0 | My lines are empty |
-| **Total** | **10** | **7.25** | **Just over the pass mark of 7. It leans on Claude's picks, and my own lines are still empty** |
+| NOTES in my own words | 1 | 0.25 | "Done when" and both reasons are picked from options Claude worded. The reflection is still empty |
+| **Total** | **10** | **7.5** | **Just over the pass mark of 7. It leans on Claude's picks, and my own lines are still empty** |
 
 ## Not done yet
 
-- My "Done when", my own reasons for both decisions, and the reflection
+- The reflection and the practice questions
 - The ten-run kill test, due before the first real firm starts
-- A way to pay the $500 lawyer in month 1 and about $650 in the month a first real firm starts, or an adviser's word that they can wait
+- A way to pay about $1,150 in the month a first real firm starts, or real quotes and an adviser's word that bring it down
 - A second look by Codex, after the fixes and after my figures of 26 December
-- What my $500 counts: all the money paid out, or the most out of pocket at once
-- A lawyer's real quote, because the assumed $500 alone would use up the whole year's money in month 1
+- A lawyer's real quote, asked for once a firm is close to signing. Step 48's date of 10 January no longer holds
 - The co-founder interview
 
 ## What I would do differently

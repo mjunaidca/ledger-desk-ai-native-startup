@@ -73,10 +73,10 @@ The working plan pays the bills apart from the Claude plan. The expert and the f
 
 | Month | Firms | Files | Services | Recurring | Training | Left before fixed costs | Fixed and one-off | Cash this month | Cash so far, the working plan | Money spent so far, the working plan | Cash so far, everyone paid |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 0 | 0 | $0.00 | $0.00 | $0.00 | $0.00 | $523.38 | -$523.38 | -$523.38 | $523.38 | -$2,260.05 |
-| 2 | 0 | 0 | $0.00 | $0.00 | $0.00 | $0.00 | $23.38 | -$23.38 | -$546.76 | $546.76 | -$4,020.10 |
-| 3 | 0 | 0 | $0.00 | $0.00 | $0.00 | $0.00 | $23.38 | -$23.38 | -$570.14 | $570.14 | -$5,780.15 |
-| 4 | 1 | 1 | $0.00 | $0.00 | $0.00 | -$17.25 | $634.55 | -$651.80 | -$1,221.94 | $1,221.94 | -$8,517.28 |
+| 1 | 0 | 0 | $0.00 | $0.00 | $0.00 | $0.00 | $23.38 | -$23.38 | -$23.38 | $23.38 | -$1,760.05 |
+| 2 | 0 | 0 | $0.00 | $0.00 | $0.00 | $0.00 | $23.38 | -$23.38 | -$46.76 | $46.76 | -$3,520.10 |
+| 3 | 0 | 0 | $0.00 | $0.00 | $0.00 | $0.00 | $23.38 | -$23.38 | -$70.14 | $70.14 | -$5,280.15 |
+| 4 | 1 | 1 | $0.00 | $0.00 | $0.00 | -$17.25 | $1,134.55 | -$1,151.80 | -$1,221.94 | $1,221.94 | -$8,517.28 |
 | 5 | 1 | 2 | $62.00 | $0.00 | $0.00 | $31.21 | $134.55 | -$159.60 | -$1,381.54 | $1,381.54 | -$10,762.21 |
 | 6 | 1 | 2 | $62.00 | $0.00 | $0.00 | $43.39 | $134.55 | -$91.16 | -$1,472.70 | $1,528.96 | -$12,938.70 |
 | 7 | 1 | 2 | $0.00 | $62.00 | $0.00 | $43.39 | $134.55 | -$91.16 | -$1,563.86 | $1,676.37 | -$15,115.19 |
@@ -92,9 +92,9 @@ The year: $372.00 of revenue (services $248.00, recurring $124.00, training $0.0
 
 | Month | Firms | Files | Services | Recurring | Training | Left before fixed costs | Fixed and one-off | Cash this month | Cash so far, the working plan | Money spent so far, the working plan | Cash so far, everyone paid |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 0 | 0 | $0.00 | $0.00 | $0.00 | $0.00 | $523.38 | -$523.38 | -$523.38 | $523.38 | -$2,260.05 |
-| 2 | 0 | 0 | $0.00 | $0.00 | $0.00 | $0.00 | $23.38 | -$23.38 | -$546.76 | $546.76 | -$4,020.10 |
-| 3 | 1 | 1 | $0.00 | $0.00 | $0.00 | -$17.25 | $634.55 | -$651.80 | -$1,198.56 | $1,198.56 | -$6,757.23 |
+| 1 | 0 | 0 | $0.00 | $0.00 | $0.00 | $0.00 | $23.38 | -$23.38 | -$23.38 | $23.38 | -$1,760.05 |
+| 2 | 0 | 0 | $0.00 | $0.00 | $0.00 | $0.00 | $23.38 | -$23.38 | -$46.76 | $46.76 | -$3,520.10 |
+| 3 | 1 | 1 | $0.00 | $0.00 | $0.00 | -$17.25 | $1,134.55 | -$1,151.80 | -$1,198.56 | $1,198.56 | -$6,757.23 |
 | 4 | 1 | 2 | $62.00 | $0.00 | $0.00 | $31.21 | $134.55 | -$159.60 | -$1,358.16 | $1,358.16 | -$9,002.16 |
 | 5 | 2 | 4 | $87.00 | $0.00 | $0.00 | $31.51 | $134.55 | -$125.67 | -$1,483.83 | $1,540.08 | -$11,213.16 |
 | 6 | 2 | 6 | $62.00 | $124.00 | $0.00 | $105.80 | $134.55 | -$118.63 | -$1,602.46 | $1,737.59 | -$13,417.12 |
@@ -132,20 +132,20 @@ The year: $19,530.00 of revenue (services $3,478.00, recurring $14,252.00, train
 
 | Scenario | Bills, apart from the Claude plan: money needed | Bills, apart from the Claude plan: breaks even | Bills, apart from the Claude plan: cash holds | All bills: money needed | All bills: breaks even | All bills: cash holds | All bills and the expert: money needed | All bills and the expert: breaks even | All bills and the expert: cash holds | All bills, the expert and the founder: money needed | All bills, the expert and the founder: breaks even | All bills, the expert and the founder: cash holds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| nobody buys | $780.56 | not in 12 months | not in 12 months | $3,420.56 | not in 12 months | not in 12 months | $3,420.56 | not in 12 months | not in 12 months | $21,620.60 | not in 12 months | not in 12 months |
+| nobody buys | $280.56 | not in 12 months | not in 12 months | $2,920.56 | not in 12 months | not in 12 months | $2,920.56 | not in 12 months | not in 12 months | $21,120.60 | not in 12 months | not in 12 months |
 | slow | $2,096.88 | not in 12 months | not in 12 months | $4,736.88 | not in 12 months | not in 12 months | $7,874.82 | not in 12 months | not in 12 months | $26,074.86 | not in 12 months | not in 12 months |
 | expected | $1,751.24 | month 8 | from month 9 | $3,762.84 | month 12 | not in 12 months | $7,249.44 | not in 12 months | not in 12 months | $25,449.48 | not in 12 months | not in 12 months |
 | fast | $1,697.92 | month 4 | from month 5 | $2,719.05 | month 5 | from month 6 | $4,899.99 | month 7 | from month 8 | $19,899.07 | month 12 | not in 12 months |
 
 ## The $500 limit, read two ways
 
-The founder can commit $500 for the whole year, on top of the Claude plan (26 December 2026). It can mean all the money we pay out, or the most we are out of pocket at once. **Which reading is meant is the founder's to say.** The working plan: bills, apart from the Claude plan.
+The founder can commit $500 for the whole year, on top of the Claude plan (26 December 2026). It can mean all the money we pay out, or the most we are out of pocket at once. **The founder chose reading 1 on 26 December 2026: everything paid out.** The working plan: bills, apart from the Claude plan.
 
 | Scenario | Money spent in the year | Reading 1: money spent passes the limit | Most we are out of pocket at once | Reading 2: money out of pocket passes the limit | Most out of pocket if every customer pays a month later still | Then it passes the limit |
 | --- | --- | --- | --- | --- | --- | --- |
-| nobody buys | $780.56 | month 1 | $780.56 | month 1 | $780.56 | month 1 |
-| slow | $2,434.41 | month 1 | $2,096.88 | month 1 | $2,153.14 | month 1 |
-| expected | $3,517.10 | month 1 | $1,751.24 | month 1 | $2,006.96 | month 1 |
+| nobody buys | $280.56 | not in 12 months | $280.56 | not in 12 months | $280.56 | not in 12 months |
+| slow | $2,434.41 | month 4 | $2,096.88 | month 4 | $2,153.14 | month 4 |
+| expected | $3,517.10 | month 3 | $1,751.24 | month 3 | $2,006.96 | month 3 |
 | fast | $8,902.68 | month 1 | $1,697.92 | month 1 | $2,174.45 | month 1 |
 
 ## Runway in whole months
@@ -156,27 +156,27 @@ The founder can commit $500 for the whole year, on top of the Claude plan (26 De
 
 | Scenario | $500 | $1,000 | $3,000 | $10,000 |
 | --- | --- | --- | --- | --- |
-| nobody buys | 0 | 12 or more | 12 or more | 12 or more |
-| slow | 0 | 3 | 12 or more | 12 or more |
-| expected | 0 | 2 | 12 or more | 12 or more |
+| nobody buys | 12 or more | 12 or more | 12 or more | 12 or more |
+| slow | 3 | 3 | 12 or more | 12 or more |
+| expected | 2 | 2 | 12 or more | 12 or more |
 | fast | 0 | 0 | 12 or more | 12 or more |
 
 **All bills**
 
 | Scenario | $500 | $1,000 | $3,000 | $10,000 |
 | --- | --- | --- | --- | --- |
-| nobody buys | 0 | 2 | 10 | 12 or more |
-| slow | 0 | 2 | 6 | 12 or more |
-| expected | 0 | 2 | 6 | 12 or more |
+| nobody buys | 2 | 4 | 12 or more | 12 or more |
+| slow | 2 | 3 | 6 | 12 or more |
+| expected | 2 | 2 | 6 | 12 or more |
 | fast | 0 | 0 | 12 or more | 12 or more |
 
 **All bills and the expert**
 
 | Scenario | $500 | $1,000 | $3,000 | $10,000 |
 | --- | --- | --- | --- | --- |
-| nobody buys | 0 | 2 | 10 | 12 or more |
-| slow | 0 | 2 | 4 | 12 or more |
-| expected | 0 | 2 | 4 | 12 or more |
+| nobody buys | 2 | 4 | 12 or more | 12 or more |
+| slow | 2 | 3 | 4 | 12 or more |
+| expected | 2 | 2 | 4 | 12 or more |
 | fast | 0 | 0 | 2 | 12 or more |
 
 **All bills, the expert and the founder**
@@ -193,7 +193,7 @@ The founder can commit $500 for the whole year, on top of the Claude plan (26 De
 | Change | Files in month 12 | Revenue, the year | Left before fixed costs, month 12 | Money needed, the working plan |
 | --- | --- | --- | --- | --- |
 | as it is | 21 | $3,392.00 | $490.45 | $1,751.24 |
-| nobody buys | 0 | $0.00 | $0.00 | $780.56 |
+| nobody buys | 0 | $0.00 | $0.00 | $280.56 |
 | only the first firm comes | 5 | $1,317.00 | $104.33 | $1,733.74 |
 | twice the firms | 42 | $6,784.00 | $980.91 | $1,648.42 |
 | each firm stays at 1 file | 5 | $1,075.00 | $159.43 | $2,087.86 |
@@ -267,7 +267,7 @@ At 2.6 times a year's revenue (the founder's assumption in step 10) and $31.00 a
 | The expert's review time | $348.66 a month, from the first firm | estimated | 2 hours a week for a whole year. The expert agreed to that for two to three weeks only (venture/docs/founders.md). At $40.23, https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm. The expert stays unpaid for now (24 December 2026) |
 | The founder's pay | $1,516.67 a month | estimated | $5 an hour (venture/docs/funnel.md) x 70 hours a week (venture/docs/founders.md), both set by the founder. Not paid today |
 | Forming a US company | $500.00 once, when the first firm starts | quoted | https://stripe.com/atlas |
-| A lawyer reads the terms | $500.00 once, in month 1 | assumed | no quote asked for yet. Due by 10 January 2027, before any real books (venture/docs/gtm/pipeline.md), so it is paid in month 1 whether or not a firm comes |
+| A lawyer reads the terms | $500.00 once, when the first firm starts | assumed | no quote asked for yet. The founder chose on 26 December 2026 to wait with the lawyer until a firm is close to signing, so it is paid in the month the first firm starts. venture/docs/gtm/pipeline.md still names 10 January 2027 |
 | Firms that start each month | slow 3, expected 5, fast 18 in the year | assumed | what we measured is 0 from 132 firms written to |
 | Files a firm grows to | slow 2, expected 5, fast 10 | assumed | 5 is step 10's guess, venture/docs/market.md |
 | How long a firm stays | slow 4 months, expected past the end of the year, fast past the end of the year | assumed | nothing shows it; "12 months" is a guess in venture/docs/first-price.md |

@@ -112,7 +112,7 @@ Nobody has timed those hours, and the $2.10 is the widest gap in that one compar
 
 **Claude's argument against it:** renting hands the night-time failures to Anthropic, and the founder's hours are the scarcest thing we have. The five hours is also a number nobody has measured, so without a time log this test never fires.
 
-My reason, in my own words:
+My reason: The gap is about $2 a file, so my hours decide. *(Picked by me on 26 December 2026 from options Claude worded.)*
 
 ## Not checked yet
 

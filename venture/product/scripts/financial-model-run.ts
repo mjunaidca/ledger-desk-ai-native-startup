@@ -99,7 +99,7 @@ table(["Scenario", ...LEVELS.flatMap(([n]) => [`${n}: money needed`, `${n}: brea
   return [money(r.moneyNeeded), r.breakEvenMonth === null ? "not in 12 months" : `month ${r.breakEvenMonth}`, r.cashHoldsFrom === null ? "not in 12 months" : `from month ${r.cashHoldsFrom}`];
 })]));
 
-p(`## The ${round$(nano(LIMIT))} limit, read two ways`, "", "The founder can commit $500 for the whole year, on top of the Claude plan (26 December 2026). It can mean all the money we pay out, or the most we are out of pocket at once. **Which reading is meant is the founder's to say.** The working plan: bills, apart from the Claude plan.");
+p(`## The ${round$(nano(LIMIT))} limit, read two ways`, "", "The founder can commit $500 for the whole year, on top of the Claude plan (26 December 2026). It can mean all the money we pay out, or the most we are out of pocket at once. **The founder chose reading 1 on 26 December 2026: everything paid out.** The working plan: bills, apart from the Claude plan.");
 const when = (n: number | null) => (n === null ? "not in 12 months" : `month ${n}`);
 table(["Scenario", "Money spent in the year", "Reading 1: money spent passes the limit", "Most we are out of pocket at once", "Reading 2: money out of pocket passes the limit", "Most out of pocket if every customer pays a month later still", "Then it passes the limit"], all.map((s) => {
   const r = run(model, s, ["bills"]);

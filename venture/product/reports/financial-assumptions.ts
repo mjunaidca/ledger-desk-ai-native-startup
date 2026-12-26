@@ -48,7 +48,7 @@ export const FIXED: FixedCost[] = [
 ];
 export const ONE_OFF: OneOff[] = [
   { name: "Forming a US company", amount: "500.00", when: "first firm" },
-  { name: "A lawyer reads the terms", amount: "500.00", when: "start" },
+  { name: "A lawyer reads the terms", amount: "500.00", when: "first firm" },
 ];
 
 // ----- three scenarios -----
@@ -116,7 +116,7 @@ export const ASSUMPTIONS: Assumption[] = [
   { what: "The expert's review time", value: monthly("The expert's review time"), label: "estimated", from: "2 hours a week for a whole year. The expert agreed to that for two to three weeks only (venture/docs/founders.md). At $40.23, https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm. The expert stays unpaid for now (24 December 2026)" },
   { what: "The founder's pay", value: monthly("The founder's pay"), label: "estimated", from: "$5 an hour (venture/docs/funnel.md) x 70 hours a week (venture/docs/founders.md), both set by the founder. Not paid today" },
   { what: "Forming a US company", value: once("Forming a US company"), label: "quoted", from: "https://stripe.com/atlas" },
-  { what: "A lawyer reads the terms", value: once("A lawyer reads the terms"), label: "assumed", from: "no quote asked for yet. Due by 10 January 2027, before any real books (venture/docs/gtm/pipeline.md), so it is paid in month 1 whether or not a firm comes" },
+  { what: "A lawyer reads the terms", value: once("A lawyer reads the terms"), label: "assumed", from: "no quote asked for yet. The founder chose on 26 December 2026 to wait with the lawyer until a firm is close to signing, so it is paid in the month the first firm starts. venture/docs/gtm/pipeline.md still names 10 January 2027" },
   { what: "Firms that start each month", value: `${SCENARIOS.map((s) => `${s.name} ${s.firmsStarting.reduce((a, b) => a + b, 0)}`).join(", ")} in the year`, label: "assumed", from: "what we measured is 0 from 132 firms written to" },
   { what: "Files a firm grows to", value: SCENARIOS.map((s) => `${s.name} ${s.filesAtMost}`).join(", "), label: "assumed", from: "5 is step 10's guess, venture/docs/market.md" },
   { what: "How long a firm stays", value: SCENARIOS.map((s) => `${s.name} ${s.staysMonths === null ? "past the end of the year" : `${s.staysMonths} months`}`).join(", "), label: "assumed", from: `nothing shows it; "12 months" is a guess in ${STEP13}` },

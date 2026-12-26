@@ -15,17 +15,17 @@ So the plan runs on this: **no raise now. The founder pays the Claude plan anywa
 | What the $500 has to cover | Cost | Covered? |
 | --- | --- | --- |
 | The running bills for a whole year with no firm | $280.56 | Yes, with $219.44 left |
-| A lawyer reading the terms by 10 January | $500.00, assumed | **No, not together with the bills.** Month 1 alone would be $523.38 |
-| A whole year with no firm, lawyer included | $780.56 | **No.** $280.56 short |
-| The month the first firm starts | $651.80 in the expected case, of which $500 is forming a company | **No** |
-| The expected year, at its lowest point | $1,751.24 | **No.** $1,251.24 short |
+| The month the first firm starts | $1,151.80, of which $500 is forming a company and $500 a lawyer reading the terms, both assumed | **No.** More than twice the whole $500 |
+| The expected year, everything paid out | $3,517.10 | **No** |
 
-**The $500 pays for a year of searching and nothing else.** It does not pay for the lawyer, for forming a company, or for the bills a first firm starts. That is the plan's weak point, and the lawyer comes first: step 48 wants the terms read by 10 January. Before then one of these has to be true: a lawyer's quote is far below the $500 assumed here, or the reading waits until a firm is close to signing, or the founder adds money. Both one-off figures are still unchecked.
+**The $500 pays for a year of searching and nothing else.** The founder decided on 26 December 2026 that the $500 counts everything paid out, and that the lawyer waits until a firm is close to signing. So nothing is due in January, and the limit holds for as long as there is no firm. **It is passed in the month the first firm starts.** That is the plan's weak point. Before a firm signs, one of these has to be true: real quotes for the lawyer and the company come in far below the $1,000 assumed here, or a qualified adviser says the company can wait, or the founder sets a new limit. Both one-off figures are still unchecked.
+
+**What waiting with the lawyer means:** step 48 planned to have the pilot terms and the privacy notice read by 10 January, before any real books ([pipeline.md](../gtm/pipeline.md)). That date no longer holds. The rule behind it does: no firm's real books before a lawyer has read the terms.
 
 ## In short
 
-1. **What we have measured is that nobody has bought, not what a year of it costs.** The model puts that year at $780.56 beyond the Claude plan: $60.00 measured (Cloudflare), $220.56 estimated (the Claude API) and $500.00 assumed (the lawyer). With the Claude plan, which the founder told us, it is $3,420.56.
-2. **The first firm makes us poorer before it makes us richer.** It starts $500 of one-off costs and $111.17 a month of new bills ($459.83 with the expert paid), and one file leaves about $22.
+1. **What we have measured is that nobody has bought, not what a year of it costs.** The model puts that year at $280.56 beyond the Claude plan: $60.00 measured (Cloudflare) and $220.56 estimated (the Claude API). With the Claude plan, which the founder told us, it is $2,920.56.
+2. **The first firm makes us poorer before it makes us richer.** It starts $1,000 of one-off costs (a company and a lawyer, both assumed) and $111.17 a month of new bills ($459.83 with the expert paid), and one file leaves about $22.
 3. **Only the fast scenario earns enough to pay the founder, in month 12, and even there the bank account does not hold within the year.** Customers pay a month after the work. The expected case ends the year with 21 files. Paying everyone needs 103.
 4. **The expert's time is the biggest cost after the founder's pay.** Two hours a week comes to $348.66 a month at a US wage. The expert stays unpaid for now, by this plan.
 
@@ -46,11 +46,11 @@ So the plan runs on this: **no raise now. The founder pays the Claude plan anywa
 | **Cash holds, Claude plan counted** | never | never | not in the year | from month 6 |
 | **Cash holds, expert paid too** | never | never | not in the year | from month 8 |
 | **Cash holds, founder paid too** | never | never | not in the year | not in the year |
-| **Money spent in the year, the working plan** | $780.56 | $2,434.41 | $3,517.10 | $8,902.68 |
-| **Money needed, the working plan** | $780.56 | $2,096.88 | $1,751.24 | $1,697.92 |
-| **Money needed, Claude plan counted** | $3,420.56 | $4,736.88 | $3,762.84 | $2,719.05 |
-| **Money needed, expert paid too** | $3,420.56 | $7,874.82 | $7,249.44 | $4,899.99 |
-| **Money needed, founder paid too** | $21,620.60 | $26,074.86 | $25,449.48 | $19,899.07 |
+| **Money spent in the year, the working plan** | $280.56 | $2,434.41 | $3,517.10 | $8,902.68 |
+| **Money needed, the working plan** | $280.56 | $2,096.88 | $1,751.24 | $1,697.92 |
+| **Money needed, Claude plan counted** | $2,920.56 | $4,736.88 | $3,762.84 | $2,719.05 |
+| **Money needed, expert paid too** | $2,920.56 | $7,874.82 | $7,249.44 | $4,899.99 |
+| **Money needed, founder paid too** | $21,120.60 | $26,074.86 | $25,449.48 | $19,899.07 |
 
 "The work covers the costs" is the usual break-even: from that month a month's work leaves more than the fixed costs, to the end of the year. "Cash holds" is about the bank account: from that month nothing more goes out than comes in. It comes later, because customers pay a month after the work. "Money needed" is the lowest point of our cash in the year. "Money spent" is everything we pay out, before anything customers pay us. Slow needs more than expected because its firms leave before they pay back what starting them costs.
 
@@ -60,11 +60,11 @@ Whole months the money lasts on the working plan:
 
 | Money committed | Nobody buys | Slow | Expected | Fast |
 | --- | --- | --- | --- | --- |
-| $500 (the founder's figure) | 0 | 0 | 0 | 0 |
+| $500 (the founder's figure) | 12 or more | 3 | 2 | 0 |
 | $1,000 (an example) | 12 or more | 3 | 2 | 0 |
 | $3,000 (an example) | 12 or more | 12 or more | 12 or more | 12 or more |
 
-$500 does not cover month 1, because the lawyer is paid then: $523.38. Without the lawyer it would last the whole year with no customer. With $1,000 the money runs out in the month the first firm starts: month 4, 3 or 1.
+With no customer the $500 lasts the whole year. In every scenario with a customer it runs out in the month the first firm starts: month 4, 3 or 1. $1,000 would not change that, because that month costs $1,151.80.
 
 Of the $134.55 a month of bills once a firm has started, $5.00 is measured, $37.00 is quoted (insurance, at what US bookkeepers pay) and $92.55 is estimated (the Claude API, the database, the privacy filter and company upkeep). The Claude plan's $220.00 is the founder's own figure. The label of each is in [the output](model-output.md).
 
@@ -85,7 +85,7 @@ One change at a time, on the expected case and the working plan:
 | Change | Files in month 12 | Revenue in the year | Money needed |
 | --- | --- | --- | --- |
 | As it is | 21 | $3,392 | $1,751.24 |
-| Nobody buys | 0 | $0 | $780.56 |
+| Nobody buys | 0 | $0 | $280.56 |
 | Only the first firm comes | 5 | $1,317 | $1,733.74 |
 | Each firm stays at 1 file | 5 | $1,075 | $2,087.86 |
 | Each firm leaves after 4 months | 6 | $1,154 | $1,997.83 |
@@ -120,7 +120,7 @@ Even the fast case ends the year at about 13 percent of the first target.
 | How they pay, and what it costs us | Stripe: 2.9 percent and $0.30, and 0.4 percent for the bill | **Not known** |
 | The company | A US one: $500 to form, $27.08 a month to keep | **Not known.** Where to form it is a question for a qualified adviser |
 | Insurance | $37 a month, what US bookkeepers pay | **Not known** |
-| A lawyer reads the terms | $500, assumed | Needed by 10 January ([pipeline.md](../gtm/pipeline.md)). The price is not known |
+| A lawyer reads the terms | $500, assumed | Needed before any firm's real books. The price is not known |
 | What one file's work costs us | $5.07 to $7.79 | The AI, the computers and our support minutes should be alike. Nothing has shown it |
 
 So there is no local scenario yet, and the US numbers must not be read as one.
@@ -131,7 +131,7 @@ Bootstrapping means growing on our own money and customers' money. Raising means
 
 | | Bootstrap | Raise |
 | --- | --- | --- |
-| **What speaks for it** | A year with no firm costs $781 beyond the Claude plan, and the expected year $1,751. Every share stays with the founder. There is no investor's clock while we find out if anyone buys | It could pay the founder and the expert, about $25,200 over the year in the expected case. It could pay for selling in person, which this plan has no money for |
+| **What speaks for it** | A year with no firm costs $281 beyond the Claude plan, and the expected year $1,751. Every share stays with the founder. There is no investor's clock while we find out if anyone buys | It could pay the founder and the expert, about $25,200 over the year in the expected case. It could pay for selling in person, which this plan has no money for |
 | **What speaks against it** | The founder and the expert carry the cost, unpaid. If a rival moves faster, we can't answer with money | Money does not fix the missing piece, which is a first firm that says yes. With 0 customers we have nothing to show for a value. An investor expects growth like the step 10 targets |
 | **What it asks of us** | A sum we can afford to lose, and a date to stop | A company to invest in, which is not formed yet, a lawyer, and months of the founder's time |
 
@@ -152,27 +152,24 @@ Bootstrapping means growing on our own money and customers' money. Raising means
 
 **Choice: C.** Bootstrap until three firms have each paid for their second month, then look at raising. Two limits: commit no more than $500 in the year beyond the Claude plan (the founder's own figure, 26 December 2026), and if nothing works by 30 January 2027, stop spending on Scale and go back to Launch. That date is the one the founder already set in step 42.
 
-**What does the $500 count? The founder decides, and this stays open until then.** It can mean all the money we pay out, or the most we are out of pocket at once. They are two different stop rules. On the working plan:
+**What the $500 counts: everything paid out.** The founder chose this on 26 December 2026, from two readings Claude worded. The other was the most we are out of pocket at once. On the working plan:
 
-| Scenario | Reading 1: all the money we pay out | Reading 2: the most we are out of pocket at once |
+| Scenario | Everything paid out in the year | The limit is passed |
 | --- | --- | --- |
-| Nobody buys | $780.56, passed in month 1 | $780.56, passed in month 1 |
-| Slow | $2,434.41, passed in month 1 | $2,096.88, passed in month 1 |
-| Expected | $3,517.10, passed in month 1 | $1,751.24, passed in month 1 |
-| Expected, and every customer pays a month later | | $2,006.96, passed in month 1 |
-| Fast | $8,902.68, passed in month 1 | $1,697.92, passed in month 1 |
+| Nobody buys | $280.56 | not in the year |
+| Slow | $2,434.41 | in month 4, when the first firm starts |
+| Expected | $3,517.10 | in month 3, when the first firm starts |
+| Fast | $8,902.68 | in month 1, when the first firm starts |
 
-At $500 the two readings stop us in the same month, month 1, because the lawyer and the first bills together pass it before any customer has paid. They part only at a larger amount. **So as the plan stands, the limit is broken in month 1 unless the lawyer costs less or waits.**
-
-The founder's answer:
+Counting everything paid out is the stricter rule: money that customers pay us does not stretch it.
 
 **Reason (Claude's):** the missing piece is a first firm that says yes, and money does not buy that. The search costs little enough to try without selling a share.
 
-**What would change it:** three firms pay for a second month and we turn others away for lack of people or money. Or a first firm is ready to sign and the $500 to form a company can't be found or cut.
+**What would change it:** three firms pay for a second month and we turn others away for lack of people or money. Or a first firm is ready to sign and the $1,000 for a company and a lawyer can't be found or cut.
 
-**Claude's argument against it:** the plan is cheap only because two people work unpaid. With everyone paid, the expected year needs $25,449. And the $500 does not reach the first firm's door: the lawyer alone would take all of it in month 1, and starting a firm costs about $650 more in its first month. If the founder's or the expert's time runs out before firm three, "bootstrapping" was only a slow way to stop. An investor's money would buy that time.
+**Claude's argument against it:** the plan is cheap only because two people work unpaid. With everyone paid, the expected year needs $25,449. And the $500 does not reach the first firm's door: the month a firm starts costs about $1,150, so the stop rule fires at the very moment the plan starts to work. Waiting with the lawyer also means the terms are unread on the day a firm says yes, and that firm then waits for a lawyer. If the founder's or the expert's time runs out before firm three, "bootstrapping" was only a slow way to stop. An investor's money would buy that time.
 
-My reason, in my own words:
+My reason: Money can't buy the first yes. *(Picked by me on 26 December 2026 from options Claude worded.)*
 
 ## Not checked yet
 
@@ -188,8 +185,7 @@ My reason, in my own words:
 ## Assumed by Claude
 
 - The three-firm milestone.
-- Whether the $500 means all the money paid out or the most out of pocket at once. That is the founder's to say.
-- The lawyer is paid in month 1, whether or not a firm comes.
+- The lawyer is paid in the month the first firm starts. The founder chose to wait until a firm is close to signing, and the model has no earlier month for that.
 - The late-payment case moves every payment one month, for the whole year.
 - Selling nearby costs about the same AI and support time as selling to US practices.
 - Every number of firms, files and months stayed, in all three scenarios.
