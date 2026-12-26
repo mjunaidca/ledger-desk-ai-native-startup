@@ -15,8 +15,8 @@ const pages = [
 const gate = `${docs}/scale-gate.md`, trail = `${docs}/evidence-trail.md`, traction = `${docs}/traction.md`, tests = `${docs}/universal-ai-application.md`;
 const questions = `${docs}/three-questions.md`, ninety = `${docs}/next-90-days.md`, notes = `${step}/NOTES.md`, plan = `${step}/status-board-speed-plan.md`, demo = `${step}/evidence/demo-plan.md`;
 const funnel = `${docs}/funnel.md`, fleet = `${docs}/finance/fleet-and-price.md`, pricing = `${docs}/pricing.md`, costs = `${docs}/unit-economics.md`, launch = `${docs}/launch-gate.md`;
-const pilots = "venture/evidence/pilots/week-01.md", isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt";
-const released = "step-47-enterprise-ready/evidence/production-26-dec.md", suite = `${step}/evidence/tests-fe0e04d3.txt`;
+const pilots = "venture/evidence/pilots/week-01.md", isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-13aab63e.txt";
+const released = `${step}/evidence/last-release.md`, suite = `${step}/evidence/tests-last-release.txt`;
 const rehearsal = "step-29-the-worker-platform/evidence/staging/month-2026-12-21.txt", counted = `${step}/evidence/status-board/result.txt`;
 
 const sent = /^\| Reached with a first message \| (\d+) \| \| (\d+) \|\n(?:\|[^\n]*\n)?\| Replied \| (\d+) \| \S+ \| (\d+) \|/;
@@ -84,9 +84,10 @@ const claims = {
     { says: /counts (\$[\d.]+) a month for all bills while no firm has started/, from: `${docs}/finance/model-output.md`, has: /^\| Bills, apart from the Claude plan \| (\$[\d.]+) \|/ },
   ],
   [notes]: [
-    { says: /^\| Production \| `(\w+)` \| `(\w+)`, build `(\w+)` \| One firm against another, (\d+) checks/, from: released, has: /^\| Commit and build stamp \| `(\w+)` \(pull request 39\), `(\w{8})\w+`[\s\S]*?^\| Version \| `(\w{8})-[\s\S]*?: (\d+) checks on this version/, read: ([commit, build, version, checks]) => [version, commit, build, checks] },
-    { says: /^\| Staging \| `(\w+)` \| `(\w+)`, build `(\w+)` \|/, from: "step-47-enterprise-ready/evidence/staging-26-dec.md", has: /^Version `(\w+)`, commit `(\w+)`, build stamp `(\w{8})\w+`/ },
-    { says: /^\| Main, before this step's last pages \| not deployed \| `(\w+)` \|/, from: suite, has: /^Commit (\w+)/ },
+    { says: /^\| Production \| `(\w+)` \| `(\w+)`, build `(\w+)` \| One firm against another, (\d+) checks/, from: released, has: /^\| Commit and build stamp \| `(\w+)` \(pull request 47\), `(\w{8})\w+`[\s\S]*?^\| Version on production \| `(\w{8})-[\s\S]*?: (\d+) checks on this version/, read: ([commit, build, version, checks]) => [version, commit, build, checks] },
+    { says: /^\| Staging \| `(\w+)` \| `(\w+)`, build `\w+` \|/, from: released, has: /^\| Version on staging \| `(\w{8})-\S+, since [^|]* from commit `(\w+)`/ },
+    { says: /^\| Staging, until [^|]*\| `(\w+)` \| `(\w+)`, build `(\w+)` \|/, from: "step-47-enterprise-ready/evidence/staging-26-dec.md", has: /^Version `(\w+)`, commit `(\w+)`, build stamp `(\w{8})\w+`/ },
+    { says: /The product's own tests, in full on `(\w+)`/, from: suite, has: /^Commit (\w+)/ },
     { says: /([\d,]+) tests passed, none failed and none were skipped/, from: suite, has: /^ +Tests +(\d+) passed \(\d+\)$/ },
   ],
   [ninety]: [
@@ -136,7 +137,7 @@ const held = run.split("\n").filter((l) => /^HELD /.test(l)).length, other = run
 if (`${held + other} checks, ${other} not` !== run.match(/^\d+ checks, \d+ not/m)?.[0]) problems.push(`${isolation}: its lines say ${held} held and ${other} not, and its summary says something else`);
 
 // The isolation run has to be production's, and named after the version that the release record says is live.
-const live = (read(released) ?? "").match(/^\| Version \| `(\w{8})-/m)?.[1];
+const live = (read(released) ?? "").match(/^\| Version on production \| `(\w{8})-/m)?.[1];
 if (!live || !isolation.includes(live)) problems.push(`${isolation}: ${released} says version ${live}, so this run is for another one`);
 if (!/^Cross-tenant suite against production, https:\/\/ledger-desk-prod\./.test(run)) problems.push(`${isolation}: it doesn't say that it ran against production`);
 

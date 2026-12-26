@@ -15,7 +15,7 @@
 | Scale exit test answered in NOTES | Done, 26 December: no, not shown, no | [NOTES](../NOTES.md) | Nothing |
 | Required-reading paragraph | Done, 26 December | [NOTES](../NOTES.md) | Nothing |
 | Defence 7, up to ten minutes | Not done yet | [cues](../defence-7-cues.md), [plan](demo-plan.md) | Founder |
-| Cross-tenant suite on the tagged commit | Done on 26 December, on the version now on production (`eed0394b`, up to step 47): 84 checks, none wrong. The tag isn't made yet ([the versions, and a weakness in the test](../NOTES.md#tenant-isolation)) | [the run](production-cross-tenant-eed0394b.txt) | Nothing, unless the product changes before the tag. The test browser on the Mac used TLS 1.2 without QUIC, because of that Mac's network. Nothing else was different |
+| Cross-tenant suite on the tagged commit | Done on 26 December, on the version now on production (`13aab63e`): 84 checks, none wrong. The tag isn't made yet ([the versions](../NOTES.md#tenant-isolation)) | [the run](production-cross-tenant-13aab63e.txt) | Nothing, unless the product changes before the tag |
 | "Done when", grades, practice, reflection | "Done when", practice score (8 of 10) and reflection done, 26 December | [NOTES](../NOTES.md) | Final grades, after the recordings |
 | Main decision in the log | Done, 26 December | [Decision log](../../venture/docs/decision-log.md) | |
 
@@ -46,5 +46,5 @@ Pass is 14, with at least 7 of the first 10.
 
 ## Assumed by Claude
 
-- Merge states come from main at `fe0e04d3` on 26 December. 49 steps have their final tag on that commit: 0 to 50, without 34 and 45. Those two and this step get theirs on the last merge.
+- Merge states come from main at `fe0e04d3` on 26 December. 49 steps have a tag on that commit: 0 to 50, without 34 and 45. Steps 12, 34, 40, 45, 46, 47 and this one get theirs on the last merge.
 - The founder's words "All look good for 50 and 51" (26 December) cover each page of this step as it stood then, not the lines added since.
