@@ -1,6 +1,6 @@
 # Synthesis 2: INT-06 to INT-10
 
-*Written by Claude on 26 December 2026 from [INT-06](INT-06.md) to [INT-10](INT-10.md) and [`problem.md`](../../docs/problem.md). I haven't reviewed it yet. The five talks are two different groups, so they are never added together here.*
+*Written by Claude on 26 December 2026 from [INT-06](INT-06.md) to [INT-10](INT-10.md) and [`problem.md`](../../docs/problem.md). I have read it (my answer on 26 December 2026). The five talks are two different groups, so they are never added together here.*
 
 ## Who the five are
 

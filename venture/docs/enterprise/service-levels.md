@@ -16,7 +16,7 @@ The third line is agreed by the founder: a month that has reached nobody within 
 
 The 4 hours count from the start of the month to the first moment it waits for a person. Months the firm stopped itself, or that wait for the firm's answer, don't count.
 
-**No number of hours for telling a firm** that something went wrong: one person, an alert for serious messages that was tried once and not seen on the phone, and no notice period agreed with a lawyer. The [support playbook](support-playbook.md) lists what must be in place first.
+**How fast we tell a firm** that a wrong entry or a leak happened: within one hour after we have seen it. That is our own rule since 26 December 2026 ([runbook](../../product/docs/runbook.md), incident 5), and it is in no contract. **We don't promise how fast we see it,** at night above all: one person, an alert for serious messages that was tried once and not seen on the phone, and no notice period agreed with a lawyer. The [support playbook](support-playbook.md) lists what must be in place first.
 
 **One weak point in the third line:** we learn of a late month from an outside check that should run every 15 minutes. In its first four hours it ran once. Until a better check is in place, "we have called" rests on the firm calling us.
 
@@ -47,3 +47,4 @@ Each month the founder runs [`service-levels.sql`](../../product/docs/service-le
 
 - The first two remedies are Claude's proposals. The call in the third line is Claude's too: the founder agreed that a month which reaches nobody in 4 hours is free. The founder's step 37 rule already credits a month in full when a dispute is right.
 - The $28 a month comes from `privacy-filter-eval.md`, by way of the load report.
+- (26 December 2026) The hour counts from when we have seen the fault. The founder's words were "Makes sense to tell", to the question whether we tell the firm within the hour.

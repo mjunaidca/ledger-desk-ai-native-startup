@@ -28,7 +28,7 @@ This part is newer than everything below it. Where the sections of 11 December s
 - **Two talks with companies' own accountants:** [INT-09](../venture/evidence/interviews/INT-09.md) and [INT-10](../venture/evidence/interviews/INT-10.md). They fit no target profile, so they have no tracker row and don't count toward the ten. That was Claude's pick, and I confirmed it on 26 December ([decision log](../venture/docs/decision-log.md), 26 December).
 - **[Synthesis 2](../venture/evidence/interviews/synthesis-2.md)** covers all five and keeps the two groups apart. All three firms named waiting for the client's side as the slowest part, not checking. No test in `problem.md` has moved, because no US owner or US practice was interviewed.
 - **Better than the first five:** each talk used the same five questions about the last month closed, and the files quote the pasted answers. Whether those are the people's exact words isn't stated.
-- **Still missing:** the day of each talk isn't stated, so a same-day debrief can't be shown. No guess was written down before a talk. How I know each person isn't stated. That the talks were real and agreed to rests on my short answers in chat, quoted in each file.
+- **Still missing:** the day of each talk isn't stated, so a same-day debrief can't be shown. No guess was written down before a talk. How I know each person isn't stated. *(Asked again on 26 December for the day, the job and how I reached each person: still not recorded.)* That the talks were real and agreed to rests on my short answers in chat, quoted in each file.
 - **The grades below are from 11 December.** The step hasn't been graded again since these talks.
 
 ### Closing at 8 of 10 (26 December 2026)

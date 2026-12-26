@@ -80,7 +80,7 @@ Not fixed, and why:
 | A sandbox visitor's look added two rows for step 44's releases | **Fixed.** A look adds only the door's record that it happened |
 | When the database or the books didn't answer, a month's counts looked complete | **Fixed.** A lost database: "could not be read". Books that don't answer: counted as an open question |
 | The sandbox opened before its balances were checked, a half-finished night waited a day, and old visits came back when it was switched off and on | **Fixed** |
-| Promises ran ahead: telling a firm within the hour, a monthly report for each firm, deletion dates | **Fixed.** The hour is gone, the report has a line for each firm and month, and the page says deletion is started by hand and was practised on made-up firms only |
+| Promises ran ahead: telling a firm within the hour, a monthly report for each firm, deletion dates | **Fixed.** The hour was taken out of the service page. *(Later on 26 December I decided that we do tell a firm within one hour after we have seen it. How fast we see it, at night above all, is not promised.)* The report has a line for each firm and month, and the page says deletion is started by hand and was practised on made-up firms only |
 
 **Codex, third reading, 26 December 2026: 5 out of 10**, 6 with my own lines filled in, and "holds the release". It read a version from before staging. Claude checked each finding against the code: all four faults were real. Each has a test that failed before the fix.
 
