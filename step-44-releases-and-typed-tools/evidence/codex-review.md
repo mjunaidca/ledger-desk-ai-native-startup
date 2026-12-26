@@ -255,6 +255,8 @@ On the earlier eight, its "partly fixed" for 4, 5, 6 and 8 was checked only wher
 
 **No real firm's learning numbers are set on production until the separate change is in.** It is the database part `src/learning/release-fixes-2.sql` with a small change to the page, for the release right after this step.
 
+*(Added 26 December 2026.)* Points 1, 2 and 3 are fixed and on production since 26 December, about 05:20 UTC. Codex's later answers, on the whole release, are in [step 46's evidence](../../step-46-the-company-runs-on-workers/evidence/codex-release-review/). They hold no new grade for this step.
+
 ## Assumed by Claude
 
 - In the second look, no two calls had met at the same moment until our own tests made them.
