@@ -282,7 +282,7 @@ describe("the chat", () => {
     const s = await setUp();
     const res = await s.call("POST", "/api/v1/chat", s.pat, { ...nov, conversationId: "nov", text: "Where does November stand?", requestId: "r1" });
     expect(res.status).toBe(200);
-    expect(s.calls).toEqual([{ what: "chat", firmId: s.firmA, args: [s.pat.userId, nov, `chat:${s.firmA}:${s.pat.userId}:client-1:2026-11:nov`, { text: "Where does November stand?", requestId: "r1" }] }]);
+    expect(s.calls).toEqual([{ what: "chat", firmId: s.firmA, args: [s.pat.userId, nov, `chat:${s.firmA}:${s.pat.userId}:client-1:2026-11:nov`, { text: "Where does November stand?", requestId: "r1", typed: "Where does November stand?" }] }]);
   });
 
   it("two people using the same conversation ID reach two different conversations", async () => {

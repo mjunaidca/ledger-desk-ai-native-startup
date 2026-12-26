@@ -63,6 +63,8 @@ export interface EntryInput {
   breakId?: string;
   /** Set on a correction: the ID of the posted entry this one reverses, line for line. */
   reverses?: string;
+  /** Step 45, set on a correction without a document: the ID of the booked entry it moves. The door checks it (correction.ts). */
+  corrects?: string;
   /** Documents kept as evidence for this entry (IDs from `attachDocument`). */
   evidenceIds?: string[];
 }

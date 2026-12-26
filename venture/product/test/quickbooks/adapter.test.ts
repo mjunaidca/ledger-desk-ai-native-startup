@@ -127,6 +127,11 @@ describe("what QuickBooks says it kept is what is reported", () => {
     const port = answering(w, (e) => { e.TxnDate = "2026-11-01"; for (const l of e.Line) l.Amount = 9.99; });
     expect(await port.postEntry(BOOKS_1, routineEntry(), "k1")).toMatchObject({ date: "2026-11-01", lines: [{ amount: "9.99" }, { amount: "-9.99" }] });
   });
+  // Codex, 26 December 2026: a missing amount was read as zero, and an unknown side as a debit.
+  it.each<[string, (l: any) => void]>([["no amount", (l) => delete l.Amount], ["an empty amount", (l) => (l.Amount = "")], ["no side", (l) => delete l.JournalEntryLineDetail.PostingType], ["a side we don't know", (l) => (l.JournalEntryLineDetail.PostingType = "Both")]])("a line with %s is never read as zero or as a debit", async (_n, change) => {
+    const w = await world();
+    expect((await failed(answering(w, (e) => change(e.Line[0])).postEntry(BOOKS_1, routineEntry(), "k1"))).code).toBe("UNSURE");
+  });
   it("an answer we can't read is not 'refused': the entry is there, so the outcome is unknown", async () => {
     const w = await world();
     expect((await failed(answering(w, (e) => (e.Line[0].Amount = "1.234,00")).postEntry(BOOKS_1, routineEntry(), "k1"))).code).toBe("UNSURE");

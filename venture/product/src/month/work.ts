@@ -405,6 +405,12 @@ export class MonthDesk {
   private async askAgain(): Promise<Told> {
     for (const p of (await this.view()).proposals.filter((x) => x.state === "INVALIDATED")) {
       const r = await this.d.door.propose(this.d.ai, await againRequest(p, async (userId) => (await this.d.store.member(this.key.firmId, userId))?.kind === "human"));
+      // Step 45: another entry stands for the same item or correction, or the entry it corrects has changed. It isn't asked
+      // again, and the month's other work goes on.
+      if (!r.ok && (r.code === "IDEMPOTENCY_CONFLICT" || (p.entry.corrects !== undefined && r.code === "POLICY_DENIED"))) {
+        await this.note(`not-again:${p.id}`, { kind: "episode", source: "door", body: { action: "held-back", proposalId: p.id, why: r.message }, evidence: [r.decisionId] });
+        continue;
+      }
       if (!r.ok) return this.refused(r);
       await this.note(`held-back:${p.id}`, { kind: "episode", source: "door", body: { action: "held-back", proposalId: p.id, proposedAgainAs: r.value.id, looksLike: r.value.possibleDuplicates ?? [] }, evidence: [r.decisionId] });
     }

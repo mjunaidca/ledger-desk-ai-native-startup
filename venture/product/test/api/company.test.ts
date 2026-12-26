@@ -27,7 +27,7 @@ async function setUp() {
     keys,
     clients: async () => ["client-1", "client-2"],
     stepUp: { begin: async (_u, purpose) => ({ ok: true, options: { challenge: purpose } as never }), finish: async (u, purpose, touch) => (touch === `touched:${u}:${purpose}` ? { ok: true } : { ok: false, reason: "not_verified" }) },
-    hooks: (firmId) => ({ list: async () => hooks.get(firmId) ?? [], put: async (h) => void hooks.set(firmId, [...(hooks.get(firmId) ?? []), h]), drop: async (id: string) => void hooks.set(firmId, (hooks.get(firmId) ?? []).filter((h) => h.id !== id)) }),
+    hooks: (firmId) => ({ list: async () => hooks.get(firmId) ?? [], put: async (h) => Boolean(hooks.set(firmId, [...(hooks.get(firmId) ?? []), h])), drop: async (id: string) => void hooks.set(firmId, (hooks.get(firmId) ?? []).filter((h) => h.id !== id)) }),
     newest: async () => ({ at: "2026-12-01T00:00:00.000Z", matterId: "m", step: 3 }),
     fetch: async (_u, init) => Response.json({ challenge: echoes ? (JSON.parse(String(init.body)) as { challenge: string }).challenge : "no" }),
     now: () => Date.now(),
@@ -116,6 +116,24 @@ describe("webhook addresses on the owner's page", () => {
     expect((await add(s.olu, { event: "month.everything", clientIds: ["client-1"] })).status).toBe(400);
     expect((await add(s.pat, { event: "month.ready_to_sign", clientIds: ["client-1"] })).status).toBe(403);
     expect((await s.call("GET", "/api/v1/webhooks", s.olu)).body.webhooks).toHaveLength(1);
+  });
+  it("the same registration sent again, its first answer lost, adds nothing: one address and event is one subscription", async () => {
+    const s = await setUp();
+    const add = (body: object) => s.call("POST", "/api/v1/webhooks", s.olu, body);
+    const ready = { event: "month.ready_to_sign", clientIds: ["client-1"] };
+    const url = "https://hooks.example.com/ledger";
+    expect((await add({ url, ...ready })).status).toBe(201);
+    // The same address however it is written, and whichever clients are named the second time.
+    for (const body of [{ url, ...ready }, { url: "https://HOOKS.example.com:443/ledger", ...ready }, { url: `${url}#again`, ...ready }, { url, ...ready, clientIds: ["client-1", "client-2"] }]) {
+      const again = await add(body);
+      expect(again.status, JSON.stringify(body)).toBe(409);
+      expect(JSON.stringify(again.body)).not.toContain("whsec_");
+    }
+    expect((await s.call("GET", "/api/v1/webhooks", s.olu)).body.webhooks).toHaveLength(1);
+    expect(s.noted).toHaveLength(1);
+    // Another event, or another path, is another subscription.
+    expect((await add({ url })).status).toBe(201);
+    expect((await add({ url: `${url}/two`, ...ready })).status).toBe(201);
   });
   it("refuses an address that does not answer the check, or one inside a network", async () => {
     const s = await setUp();

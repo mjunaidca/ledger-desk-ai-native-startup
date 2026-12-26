@@ -254,12 +254,12 @@ describe("the second sample's month, a posted move put right on the preparer's w
     const read = await door.read(ai, { ...scope, what: "ledger_lines" });
     if (!read.ok) throw new Error(read.message);
     const booked = (read.value.data as Array<{ account: string; amount: string; date: string; entryId?: string }>).find((l) => l.account === "62100" && l.amount === "87.50")!;
-    const say = (to: string, attemptId: string) => correctEntry({ door, store, rulebookVersion: rules.version, isAdmitted: () => true }, ai, { ...scope, corrects: booked.entryId!, attemptId, reportedBy: "u-prep", said: ["it was pipe for a job, not fuel"], entry: { date: booked.date, vendor: null, lines: [{ account: "62100", side: "credit", amount: "87.50" }, { account: to, side: "debit", amount: "87.50" }], ruleId: "D3.16", reason: "Pipe for a job, not fuel", working: null, openQuestion: null, confidence: 0.97 } });
+    const say = (to: string, attemptId: string) => correctEntry({ door, store, rulebookVersion: rules.version, isAdmitted: () => true }, ai, { ...scope, corrects: booked.entryId!, attemptId, reportedBy: "u-prep", said: ["it was pipe for a job, not fuel"], agreed: () => ({ asked: "Is that right?", answer: "yes" }), entry: { date: booked.date, vendor: null, lines: [{ account: "62100", side: "credit", amount: "87.50" }, { account: to, side: "debit", amount: "87.50" }], ruleId: "D3.16", reason: "Pipe for a job, not fuel", working: null, openQuestion: null, confidence: 0.97 } });
     const none = await say("69200", "a0");
-    expect(none.ok ? "" : none.say).toContain("51100 Job materials");
+    expect("say" in none ? none.say : "").toContain("51100 Job materials");
 
     const two = await Promise.all([say("51100", "a1"), say("51100", "a2")]);
-    const ids = new Set(two.map((r) => (r.ok ? r.proposals[0]!.proposal.id : r.say)));
+    const ids = new Set(two.map((r) => (r.ok ? r.proposals[0]!.proposal.id : JSON.stringify(r))));
     expect(ids.size, [...ids].join(" | ")).toBe(1);
     const p = two[0]!.ok ? two[0]!.proposals[0]!.proposal : undefined;
     expect(p).toMatchObject({ lane: "exception", reportedBy: "u-prep" });

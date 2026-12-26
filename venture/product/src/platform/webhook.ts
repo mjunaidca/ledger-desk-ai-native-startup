@@ -63,6 +63,12 @@ async function messageFor(hook: ReadyHook, firmId: string, t: Transition): Promi
 }
 
 /** One address the firm's owner added, with the secret we made for it. Kept in the firm's own coordinator. */
+/** One address and one event, however the address is written. */
+export const addressOf = (h: Pick<ReadyHook, "url" | "tells">) => {
+  const url = new URL(h.url);
+  url.hash = "";
+  return `${h.tells?.event ?? ""} ${url.href}`;
+};
 export interface ReadyHook {
   id: string;
   url: string;
@@ -80,7 +86,8 @@ export interface ReadyHook {
 }
 export interface ReadyStore {
   list(firmId: string): Promise<ReadyHook[]>;
-  put(firmId: string, hook: ReadyHook): Promise<void>;
+  /** False, and nothing kept, when the firm already tells this address of this event: two would each send every message. */
+  put(firmId: string, hook: ReadyHook): Promise<boolean>;
   drop(firmId: string, id: string): Promise<void>;
   /** Moves the position only if the address is still there and still where this round found it. */
   advance(firmId: string, id: string, from: Position | null, to: Position, sent: string[]): Promise<boolean>;

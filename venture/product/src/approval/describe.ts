@@ -50,7 +50,9 @@ function lookAt(p: Proposal, m: MonthRead): string[] {
   const from = (x: Proposal) => x.entry.subject?.split("#")[0];
   // The others of the set, with their figures and where each stands: they are decided one at a time, on links of their own.
   const others = part && from(p) ? m.proposals.filter((x) => x.id !== p.id && x.forReviewer?.part && from(x) === from(p) && x.state !== "INVALIDATED") : [];
+  const missing = part && from(p) ? part.of - new Set([part.n, ...others.map((x) => x.forReviewer!.part!.n)]).size : 0;
   return [
+    ...(missing > 0 ? [`Entry ${p.id}. ${missing} of this document's ${part!.of} entries ${missing === 1 ? "is" : "are"} missing: drafting stopped before the end. Don't approve this one until the rest ${missing === 1 ? "is" : "are"} here.`] : []),
     ...(part ? [`Entry ${p.id}. It is ${part.n} of ${part.of} entries from one document: decide them together.`] : []),
     ...others.map((x) => `Entry ${p.id}. From the same document, number ${x.forReviewer!.part!.n}, ${x.state.toLowerCase().replace(/_/g, " ")}: ${entryLine(x)}`),
     // Every one the door found, not only the first: the approval counts for all of them.

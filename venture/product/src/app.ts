@@ -44,7 +44,7 @@ import { createDoor } from "./dsor/door";
 import { touchedImports } from "./import/touched";
 import { challengeAnswer, mayBringBooks, openSignUpFrom } from "./auth/open-sign-up";
 import { postgresKeyStore, recordsStore } from "./platform/postgres-api-keys";
-import { checkedChat } from "./privacy/chat";
+import { type Asked, checkedChat } from "./privacy/chat";
 import { cleaner } from "./privacy/clean";
 import { filterFrom } from "./privacy/filter";
 import { postgresFeedback } from "./feedback/postgres-feedback";
@@ -142,7 +142,7 @@ type Coordinator = ReturnType<Env["COORDINATOR"]["get"]>;
 // the kept Better Auth reaches only through the request it is answering.
 const authScope = requestScope<{ pool: AuthPool; env: Env }>("Sign-in's database");
 const keptAuth = keptOne<LedgerAuth>({ ready: (auth) => auth.$context, waitMs: 5_000 });
-type Chat = { askAsIn(person: Caller, key: MonthKey, input: { text: string; requestId: string }): Promise<CloseReply> };
+type Chat = { askAsIn(person: Caller, key: MonthKey, input: Asked): Promise<CloseReply> };
 
 export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Handler | null {
   const origin = originOf(env.APP_ORIGIN);
@@ -195,7 +195,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         const lessons = suggesterIn(env, records, (firmId) => coordinator(firmId));
         // A conversation is about one client's month; the worker binds it to that desk on first use (askAsIn).
         // Step 30: the firm's coordinator notes each conversation first, so a firm that leaves can have every one deleted.
-        const chat = async (person: Caller, desk: { clientId: string; month: string }, conversation: string, input: { text: string; requestId: string }) => {
+        const chat = async (person: Caller, desk: { clientId: string; month: string }, conversation: string, input: Asked) => {
           await env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${person.firmId}`)).noteConversation(person.firmId, conversation);
           return (env.CLOSE_WORKER.get(env.CLOSE_WORKER.idFromName(conversation)) as unknown as Chat).askAsIn(person, { firmId: person.firmId, ...desk }, input);
         };

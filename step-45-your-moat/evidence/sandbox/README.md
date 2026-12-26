@@ -1,17 +1,19 @@
 # QuickBooks: the runs in Intuit's practice company
 
-*Written by Claude, 25 December 2026. Only the runner's folder path was taken out of the outputs.*
+*Written by Claude, 25 and 26 December 2026. Only the runner's folder path was taken out of the outputs.*
 
 | Run | Code | Result |
 | --- | --- | --- |
 | [Setup](setup.txt) | `a81a555e` | 89 of 90 accounts were given a number; the other had one |
 | [Run 1](run-1.txt) | `a81a555e` | **Not a pass: 4 of 8.** Test 5 failed and the run stopped. It was not repeated with the same code |
 | [Run 2](run-2.txt) | `8783a4d7` | **Pass: 8 of 8**, with the fault below fixed |
-| [Run 3, the whole shared contract](run-3-whole-contract.txt) | `25048b7e` | **Pass on its one run: 13 of the 17 shared checks**, and the entry taken back. The other 4 can't be shown there |
+| [Run 3, the whole shared contract](run-3-whole-contract.txt) | `25048b7e` | **Pass on its one run: 13 of the 17 shared checks**, and the entry taken back. The other 4 can't be shown there with one company |
+| [Setup of the second company](setup-second.txt) | `66fb5f81` | 89 of 90 accounts were given a number, and one entry of 7.77 was left there on purpose |
+| [Run 4, two companies](run-4-two-companies.txt) | `66fb5f81` | **Pass on its one run: all 17 shared checks.** 19 of 19 tests, none skipped |
 
 **Proven in Intuit's sandbox:** sign-in; a trial balance and a month's lines that agree; an unknown account refused; the same entry sent again, also by a later run, making only one; the entry read back as it was sent; the entry taken back by a second one; and the lists of who owes (20 rows) and who is owed (5 rows), each adding up to its account.
 
-**Not proven there:** 4 of the 17 shared checks (below), a lost answer or a slow QuickBooks, a sign-in lasting for days, and a real company. There is no connect page, and QuickBooks stays switched off.
+**Not proven there:** the check added to the adapter after run 4 (below), a company handed from one firm to another, a lost answer or a slow QuickBooks, a sign-in lasting for days, and a real company. There is no connect page, and QuickBooks stays switched off.
 
 ## The fault in run 1
 
@@ -54,7 +56,7 @@ Our made-up books can't be put into Intuit's company without leaving them there.
 | **Can be shown** | 13 of 17 |
 | **Can't be shown there: 4** | Different books give a different fingerprint. One client's read never returns another's lines. A key used for one client finds nothing through another. A post to one client leaves the other's books untouched |
 
-**Why those 4 can't:** each needs two clients with a QuickBooks company each, and this run may use one company. They pass on our fake only.
+**Why those 4 can't:** each needs two clients with a QuickBooks company each, and this run may use one company. On 25 December they had passed on our fake only. Run 4 closed that.
 
 **Shown there only in part:**
 
@@ -65,6 +67,20 @@ Our made-up books can't be put into Intuit's company without leaving them there.
 **Rehearsed on our fake:** 13 passed and 4 were marked "not shown", also with an entry left behind by an earlier run. [14 of 14 things broken on purpose were caught](break-whole.txt). One was missed at first, because the made-up company had no account standing at zero; it has one now.
 
 **What it writes:** one cost still to be paid of 125.50, as in the shared contract, and its reversal. The 8 checks used the bank account, so this is the first entry to accounts payable at Intuit. 
+
+## Two companies: all 17 checks
+
+**Run 4, 26 December 2026, 05:57 to 05:58 PKT.** It was run once. The pass marks were set before it: 19 tests, none skipped, the entry posted and taken back, and a second company of its own.
+
+- **Two clients, two companies.** Intuit fills every practice company with the same sample books, so one entry of 7.77 was left in the second one first. Different books then gave a different fingerprint.
+- **Nothing crossed.** One client's read returned none of the other's lines. A key used for one client found nothing through the other. A post to one left the other's books untouched.
+- **What it wrote:** entry 149 in the first company, taken back by entry 150.
+
+**What it doesn't show:**
+
+- **It ran on the adapter before Codex's last review.** That folder is the same in `66fb5f81` and in the release `020f9226`. One check was added after the run: an answer to a post with an amount or a side missing is no longer taken as good. That has met only our fake. The run is free and should be made once more before QuickBooks is switched on.
+- Handing a company from one firm to another. Codex found two faults there, still open ([notes](../../NOTES.md#one-quickbooks-company-one-accounting-firm-at-a-time)).
+- That a customer can use it. There is no page to connect QuickBooks, and it is switched off.
 
 ## Assumed by Claude
 

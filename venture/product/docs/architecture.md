@@ -201,7 +201,7 @@ Every command, in this order (DSoR specification, section 21): identity; firm fr
 
 | Adapter | What it is | Slice or later |
 | --- | --- | --- |
-| `quickbooks-online` | A client's QuickBooks company through our own developer app, signed in per client; Intuit's sandbox first | Written in step 45 (24 December 2026) and tested against our own fake. **In Intuit's sandbox 13 of the 17 shared checks pass (25 December 2026); the other 4 need a second company there. It is switched off** until four settings and a connect page exist. Until then a client on QuickBooks comes in through Intuit's own connector in Claude or an export file, read by `spreadsheet-export`, and the reviewer confirms the source |
+| `quickbooks-online` | A client's QuickBooks company through our own developer app, signed in per client; Intuit's sandbox first | Written in step 45 (24 December 2026) and tested against our own fake. **In Intuit's sandbox all 17 shared checks passed (the last 4 on 26 December 2026, before one later check was added). It is switched off** until four settings and a connect page exist. Until then a client on QuickBooks comes in through Intuit's own connector in Claude or an export file, read by `spreadsheet-export`, and the reviewer confirms the source |
 | `fake` | In memory, for tests; can fail after the side effect on purpose | Slice |
 | `spreadsheet-export` | Reads an export of a client's spreadsheet books. Read and prove only: `post` is refused, and the approved entries are returned as a file for the firm to enter. Added on 12 December 2026 as a deliberate exception to my evidence rule (`decision-log.md`); it replaces the tests-only CSV loader, and tests load the made-up client through it | Slice |
 | `native-postgres` | Our own ledger in Postgres (Neon in production), for a client with no books system. Back in the slice by my step 18 Done when (12 December 2026). For these clients we hold the master copy of the books | Slice |
@@ -397,8 +397,8 @@ It also needs numbered accounts, one currency, and a vendor that already exists 
 | --- | --- |
 | The page where an owner connects a company. The sign-in functions exist; the page doesn't | Claude, after the app exists |
 | The page where a reviewer says what became of an entry that can't be found. The door's part exists and is tested; the page doesn't | Claude, with the page above |
-| The last 4 of the 17 shared checks in Intuit's sandbox: they need a second practice company. The other 13 pass there since 25 December 2026, by hand: `QUICKBOOKS_SANDBOX_STEP=setup` once, then `QUICKBOOKS_SANDBOX_STEP=whole npx vitest run --config vitest.sandbox.config.ts` | Claude, with the founder |
-| Intuit's app assessment, which production keys need | The founder. No date set yet |
+| The 17 shared checks at Intuit once more, with the adapter's newest version. They passed on 26 December 2026, before one later check was added. By hand: `QUICKBOOKS_SANDBOX_STEP=setup` once, then `QUICKBOOKS_SANDBOX_STEP=whole npx vitest run --config vitest.sandbox.config.ts` | Claude, with the founder |
+| Intuit's app assessment, which production keys need | The founder. Ask Intuit by 5 January 2027 whether a founder in this country may apply; if yes, start by 30 January 2027 |
 
 ## Boundaries the code must keep
 
@@ -424,7 +424,7 @@ My requirement (9 December 2026, `NOTES.md`): the product must grow towards a fu
 | Setting | In the slice | Later |
 | --- | --- | --- |
 | Rule set | Rulebook v1 (a US contractor on QuickBooks) | Other approved rule sets, each written and approved by a qualified person first |
-| Ledger adapter | `native-postgres` or `spreadsheet-export` | `quickbooks-online` (step 45: 13 of 17 shared checks pass in the sandbox, off); others on evidence |
+| Ledger adapter | `native-postgres` or `spreadsheet-export` | `quickbooks-online` (step 45: all 17 shared checks passed in the sandbox, off); others on evidence |
 | Currency | `USD` | A client's home currency; foreign-currency lines need an approved rule first |
 | Rulebook version | The admitted build | Pinned per client, so a new version is adopted on purpose |
 | The firm's limit for exceptions | One figure per firm | Per client |

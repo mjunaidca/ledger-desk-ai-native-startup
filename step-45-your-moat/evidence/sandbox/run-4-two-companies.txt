@@ -1,0 +1,33 @@
+
+ RUN  v4.1.12 (path removed)/venture/product
+
+stdout | test/quickbooks/sandbox.whole.ts
+The four sandbox settings are there.
+
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > answers every check of the shared contract, and no other 2ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > says its own name and whether it can post 6721ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > the trial balance returns every account with exact decimals and sums to zero 3125ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > every read carries the adapter's name, the time observed and a fingerprint 4674ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > the same books read twice give the same fingerprint 3203ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > different books give a different fingerprint 6836ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > ledger lines can be read for the month and narrowed to one account 6290ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > the aging lists return each party with an exact amount and an age in days 4038ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > books that were never loaded are NOT_FOUND, with nothing about any other books in the message 1ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > TENANT: one client's read never returns another client's lines 3626ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > TENANT: the same client ID under another firm reaches nothing 1203ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > a balanced entry posts, can be found by its key, and moves the balances it names 12652ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > the same key again returns the first entry and posts nothing more 6414ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > an entry whose lines do not sum to zero is refused as UNBALANCED and changes nothing 5551ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > a key that was never used finds nothing 949ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > TENANT: a key used for one client finds nothing when asked through another client 5009ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > TENANT: a post to one client leaves the other client's books untouched 5534ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > a document can be attached and gets an ID 493ms
+stdout | test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox
+SANDBOXWHOLE {"rehearsal":false,"month":"2026-12","company":"Sandbox Company US b6a6","accounts":89,"assetAccountsCompared":10,"secondCompany":"Sandbox Company US f5a0","linesInMonth":22,"journalLinesCompared":8,"receivable":{"rows":20,"openDocuments":20},"payable":{"rows":7,"openDocuments":5},"leftByAnEarlierRun":null,"entry":"149","takenBackBy":"150","ourRowsStillInWhoIsOwed":4,"checks":17,"notShown":0}
+
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > afterwards: the entry is taken back, and every balance is what it was 7197ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:57:23
+   Duration  83.87s (transform 125ms, setup 0ms, import 166ms, tests 83.52s, environment 0ms)

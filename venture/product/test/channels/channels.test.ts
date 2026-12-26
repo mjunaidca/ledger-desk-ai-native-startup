@@ -37,7 +37,7 @@ async function setUp() {
   let now = NOW;
   const sent: Array<{ channel: string; to: string; text: string }> = [];
   const kept = new Map<string, { bytes: Uint8Array; mimeType: string }>();
-  const chats: Array<{ caller: Caller; desk: { clientId: string; month: string }; conversation: string; text: string; requestId: string }> = [];
+  const chats: Array<{ caller: Caller; desk: { clientId: string; month: string }; conversation: string; text: string; requestId: string; typed?: string }> = [];
   const documents: Array<{ caller: Caller; clientId: string; doc: Record<string, unknown> }> = [];
   const received: Array<{ caller: Caller; clientId: string; sha256: string }> = [];
   const media = new Map<string, { bytes: Uint8Array; mimeType: string }>([
@@ -150,6 +150,8 @@ describe("a number not linked to a member", () => {
     // Found live on staging, 14 December 2026: the worker asked the sender which client; the message now names the desk.
     expect(s.chats[0]?.text.split("\n")[0]).toBe(`This conversation is about client ${CLIENT_1}, month 2026-12 (from the sender's own assignment).`);
     expect(s.chats[0]?.conversation).toBe(`chat:${FIRM_A}:${PREPARER.userId}:${CLIENT_1}:2026-12:whatsapp`);
+    // Step 45: only the person's own words are kept as theirs, without the lines our server writes round them.
+    expect(s.chats[0]?.typed).toBe("Where does November stand?");
     expect(s.sent.at(-1)).toMatchObject({ channel: "whatsapp", to: PHONE, text: "Proposed as prop_1, in the batch." });
   });
 
@@ -345,6 +347,7 @@ describe("photos, PDFs and voice notes", () => {
     const sha = key!.split("/").at(-1)!;
     expect(s.chats[0]?.text).toContain(sha);
     expect(s.chats[0]?.text).toContain("image/jpeg");
+    expect(s.chats[0]?.typed).toBeUndefined();
     // Step 20 review fix: the kept file is added to the client's documents, as the member, before the
     // worker hears of it, so only a file we really received can back an expense.
     expect(s.received).toEqual([{ caller: expect.objectContaining({ userId: PREPARER.userId, firmId: FIRM_A }), clientId: CLIENT_1, sha256: sha }]);
@@ -411,6 +414,7 @@ describe("photos, PDFs and voice notes", () => {
     expect(keys[1]).toBe(`${keys[0]}.txt`);
     expect(new TextDecoder().decode(s.kept.get(keys[1]!)!.bytes)).toContain("Fuel for the van");
     expect(s.chats[0]?.text).toContain("Fuel for the van");
+    expect(s.chats[0]?.typed).toBeUndefined();
   });
 
   it("the client's own owner sends a bill: it goes to their one client, as a document; their words reach no tool", async () => {

@@ -94,7 +94,7 @@ The firm's owner adds an address and names the clients it may hear about. It hea
 { "type": "month.ready_to_sign", "version": 1, "data": { "clientId": "client-1", "month": "2026-11", "at": "2026-12-05T08:03:00.000Z", "link": "/api/v1/months/client-1/2026-11" } }
 ```
 
-- **Adding one:** on the owner's page, or `POST /api/v1/webhooks` with `{ "url": "...", "event": "month.ready_to_sign", "clientIds": ["client-1"] }`. The address must first echo our check. Its secret is shown once.
+- **Adding one:** on the owner's page, or `POST /api/v1/webhooks` with `{ "url": "...", "event": "month.ready_to_sign", "clientIds": ["client-1"] }`. The address must first echo our check. Its secret is shown once. The same address and event a second time answers 409 and adds nothing, so a retry after a lost answer never doubles the messages: if you never saw the secret, remove the address and add it again.
 - **Checking one:** [Standard Webhooks](https://www.standardwebhooks.com/) headers `webhook-id`, `webhook-timestamp` and `webhook-signature`. Act on each ID once.
 - **It may be late.** The month may be signed by the time it arrives, so fetch the link, with a key for that client, before you act.
 - **If a month waits for a signature again,** a new message comes with a new ID.

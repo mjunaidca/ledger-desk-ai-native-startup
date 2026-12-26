@@ -48,6 +48,14 @@ describe("month.ready_to_sign", () => {
     expect(a.got[0]!.body).toEqual({ type: READY_TO_SIGN, version: READY_TO_SIGN_VERSION, data: { clientId: ONE, month: "2026-11", at: change(3, "started").at, link: `/api/v1/months/${ONE}/2026-11` } });
   });
 
+  it("the same address registered twice at the same moment is kept once, and gets one message", async () => {
+    const a = firm(FIRM_A, [change(1, "waiting_signature")]);
+    const twice = await Promise.all([a.store.put(a.firmId, hook("accountant", forClients(ONE))), a.store.put(a.firmId, { ...hook("accountant", forClients(ONE)), id: "again" })]);
+    expect(twice.sort()).toEqual([false, true]);
+    expect(await a.round()).toMatchObject({ posted: 1, failed: 0 });
+    expect(a.got).toHaveLength(1);
+  });
+
   it("an address removed while a round is under way gets no further message", async () => {
     const a = firm(FIRM_A, [change(1, "waiting_signature"), change(5, "waiting_signature")]);
     await a.store.put(a.firmId, hook("accountant", forClients(ONE)));

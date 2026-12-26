@@ -13,6 +13,7 @@
 // Step 20, main decision C+ (14 December 2026): the chat drives the month and never writes to the
 // books. Its approve_batch and decide_exception tools, its own approval links, their deadlines and
 // its own reconciliation are gone: the month's Workflow does all of that (src/month/).
+import type { Asked } from "../privacy/chat";
 import { activityLog, notedFile } from "../controls/records";
 import { DurableObject } from "cloudflare:workers";
 import { conversationOfFirm } from "../month/ids";
@@ -239,7 +240,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           door: this.drafting(this.door(), attemptId),
           store: w.store,
           caller: w.world.conversationCaller,
-          ...(this.speaker() ? { speaker: this.speaker(), said: () => (this.setting<Said[]>("said") ?? []).map((s) => s.text) } : {}),
+          ...(this.speaker() ? { speaker: this.speaker(), move: this.moveByChat() } : {}),
           rulebookVersion: admittedRules().version,
           linkSecret: w.world.linkSecret,
           now: () => this.now(),
@@ -326,7 +327,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
    * made-up firm, or the real firm from its records. The caller (the API or a channel) has already checked that
    * the person is assigned to the client; every tool checks it again.
    */
-  async askAsIn(person: Caller, key: MonthKey, input: { text: string; requestId: string }): Promise<CloseReply> {
+  async askAsIn(person: Caller, key: MonthKey, input: Asked): Promise<CloseReply> {
     const no = (answer: string): CloseReply => ({ status: "stopped", answer });
     if (person.kind !== "human" || person.firmId !== key.firmId) return no("This conversation is not in your firm.");
     const desk = this.setting<MonthKey>("desk");
@@ -575,17 +576,52 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     return { status, answer, ...(unfinished ? { notDone: true as const } : {}), ...(link ? { approvalLink: link } : {}), ...(sign ? { signLink: sign } : {}), ...(single.size ? { exceptionLinks: [...single].map(([proposalId, l]) => ({ proposalId, link: l })) } : {}) };
   }
 
-  async askAs(person: Caller, input: { text: string; requestId: string }): Promise<CloseReply> {
+  async askAs(person: Caller, input: Asked): Promise<CloseReply> {
     const no = (answer: string): CloseReply => ({ status: "stopped", answer });
     const w = this.world();
     if (person.kind !== "human" || person.firmId !== w.world.firm.firmId) return no("This conversation is not in your firm.");
     const owner = this.setting<{ firmId: string; userId: string }>("speaker");
     if (owner && (owner.firmId !== person.firmId || owner.userId !== person.userId)) return no("This conversation belongs to another person.");
     if (!owner) this.ctx.storage.kv.put("speaker", { firmId: person.firmId, userId: person.userId });
-    // Step 45: what the person wrote, for a reviewer to read beside an entry that rests on it. The same request again is kept once.
+    this.heard(input);
+    const reply = await this.ask({ text: input.text, requestId: input.requestId });
+    // A question counts as asked only when the person really gets it.
+    const put = this.setting<Move>("move");
+    if (put && put.in === input.requestId && !put.yes) {
+      if (reply.answer.includes(put.say)) this.ctx.storage.kv.put("move", { ...put, shown: true } satisfies Move);
+      else this.ctx.storage.kv.delete("move");
+    }
+    return reply;
+  }
+  /**
+   * Step 45: keeps what the person typed, and whether it is their yes to the move we just put to them. Only their next
+   * message can be that yes, once. The same request arriving again changes nothing.
+   */
+  private heard(input: Asked): void {
     const said = this.setting<Said[]>("said") ?? [];
-    if (!said.some((s) => s.requestId === input.requestId)) this.ctx.storage.kv.put("said", [...said, { requestId: input.requestId, text: input.text }].slice(-SAID_KEPT));
-    return this.ask(input);
+    if (this.setting(`job:${input.requestId}`) || said.some((s) => s.requestId === input.requestId)) return;
+    const kv = this.ctx.storage.kv;
+    kv.put("said", [...said, { requestId: input.requestId, text: input.typed ?? "" }].slice(-SAID_KEPT));
+    const put = this.setting<Move>("move");
+    if (put?.shown && !put.yes && input.typed !== undefined && isYes(input.typed)) kv.put("move", { ...put, yes: input.typed.trim(), in: input.requestId } satisfies Move);
+    else kv.delete("move");
+  }
+  private moveByChat(): NonNullable<ToolContext["move"]> {
+    const now = () => (this.setting<Said[]>("said") ?? []).at(-1)?.requestId;
+    return {
+      said: () => (this.setting<Said[]>("said") ?? []).map((s) => s.text).filter((t) => t !== ""),
+      ask: (key, say) => {
+        const put = this.setting<Move>("move");
+        const [request, same] = [now(), put?.key === key];
+        if (!request || (put && put.in === request && !put.yes && !same)) return false;
+        this.ctx.storage.kv.put("move", { key, say, in: request } satisfies Move);
+        return true;
+      },
+      agreed: (key) => {
+        const put = this.setting<Move>("move");
+        return put?.yes && put.key === key && put.in === now() ? { asked: put.say, answer: put.yes } : null;
+      },
+    };
   }
   /**
    * A file a member sent and we kept, added to their client's documents through this conversation's door,
@@ -847,6 +883,11 @@ function toolsFor(place: Place): ToolDef[] {
 /** Step 45: a person's own messages, kept so a reviewer can read them beside an entry that rests on them. */
 interface Said { requestId: string; text: string }
 const SAID_KEPT = 3;
+/** One move put to the person: in which request it was asked, and later the request that said yes. */
+interface Move { key: string; say: string; in: string; shown?: true; yes?: string }
+const YES = new Set(["yes", "yes please", "yes thanks", "yes thank you", "yes do it", "yes go ahead", "yes that is right", "yes thats right", "yes correct", "yep", "yeah", "ok", "okay", "confirm", "confirmed", "go ahead", "do it"]);
+/** A plain yes and nothing more. "Yes, but only half" is not one, so the person is asked again. */
+const isYes = (typed: string) => YES.has(typed.toLowerCase().replace(/['’]/g, "").replace(/[\s\p{P}\p{S}]+/gu, " ").trim());
 /** Step 45: whose month this chat is about, from what we stored when it was opened, never from a message. The tools enforce it. */
 const aboutDesk = (desk: MonthKey | undefined) => desk && `This conversation is about the client whose ID is ${desk.clientId}, and the month ${desk.month}. Give those to every tool that asks for a client or a month, and read a day without a year as a day of that month. Never ask the person for either.`;
 

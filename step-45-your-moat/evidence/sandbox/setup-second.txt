@@ -1,0 +1,19 @@
+
+ RUN  v4.1.12 (path removed)/venture/product
+
+stdout | test/quickbooks/sandbox.setup.ts
+The four sandbox settings are there.
+
+stdout | test/quickbooks/sandbox.setup.ts > the practice company's account numbers > are given to every account that has none, and no other is changed
+SANDBOXSETUP {"company":"Sandbox Company US f5a0","accounts":90,"given":89,"withoutNumber":[],"refused":[]}
+
+ ✓ test/quickbooks/sandbox.setup.ts > the practice company's account numbers > are given to every account that has none, and no other is changed 78655ms
+stdout | test/quickbooks/sandbox.setup.ts > the practice company's account numbers > the second company keeps one entry of its own
+SANDBOXSECOND {"company":"Sandbox Company US f5a0","entry":"145"}
+
+ ✓ test/quickbooks/sandbox.setup.ts > the practice company's account numbers > the second company keeps one entry of its own 4573ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  05:55:46
+   Duration  83.59s (transform 93ms, setup 0ms, import 125ms, tests 83.23s, environment 0ms)

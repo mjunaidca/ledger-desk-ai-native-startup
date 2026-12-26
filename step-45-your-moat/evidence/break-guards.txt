@@ -135,7 +135,7 @@ caught  'not posted' is refused while one just like it is there
 caught  the first answer's own amounts are what is compared
         by: the first answer holds other amounts than were approved: not recorded as posted
 caught  an entry we can't read is unknown, not refused
-        by: an answer we can't read is not 'refused': the entry is there, so the outcome is unknown
+        by: a line with no amount is never read as zero or as a debit
 caught  an amount JSON would change is not sent
         by: an amount that a JSON number would change is not sent
 caught  a long window's middle months are read
@@ -146,8 +146,92 @@ caught  a case tied to an older rule is sent back
         by: a rule that was reworded, or is gone, sends its case back to be read again
 caught  a paid run's cap holds inside a case
         by: a paid run stops before the request that could pass its cap, inside a case too
+caught  an entry asked again keeps its warning and its own decision
+        by: keeps what the reviewer was told and that it needs a decision of its own, however often it is asked
+caught  only what is paid from a bank, a card or a supplier's account is plain
+        by: without a name it is not plain by itself either, whatever else is said of it
+caught  the reviewer hears that nobody could look for the same cost
+        by: an entry that names nobody tells the reviewer that nobody looked for the same cost
+caught  the page shows every possible duplicate
+        by: slip
+caught  the page shows a change of category
+        by: last time this vendor was under 62100
+caught  the page shows the other entries of the document
+        by: number 2, approved: prop_2
+caught  and only of that document
+        by: PART: when the rest of the set was never drafted, the page says so before anything else
+caught  a move by chat takes no more than was booked
+        by: move more than was booked
+caught  a move by chat stays on the booked side
+        by: add to the wrong account instead of taking from it
+caught  a move by chat takes from one booked account only
+        by: take from two of its accounts at once
+caught  a move by chat can't touch money, payables or holding accounts
+        by: touch the bank
+caught  a move by chat has the booked entry's date
+        by: change the day
+caught  a move by chat needs a person's own words
+        by: come with no words of theirs
+caught  one booked entry has one correction at a time
+        by: it is filed with no document, waits for the reviewer's own decision, and posts nothing
+caught  a move by chat is never in the batch
+        by: it is filed with no document, waits for the reviewer's own decision, and posts nothing
+caught  the reviewer is told there is no document
+        by: EVIDENCE: it claims no document, and the approval page says so, shows the booked entry and the person's own words
+caught  an AI app can't correct a booked entry
+        by: come through an AI app outside our own chat
+caught  only a person can say that an entry is wrong
+        by: come from an AI, not a person
+caught  the person's words are cleaned before the reviewer reads them
+        by: EVIDENCE: the words are the ones we kept, whatever the AI says the person said, and personal details are taken out
+caught  the chat tells the AI its client and month
+        by: the AI is told the client's ID and the month, from what we stored and not from the message
+caught  nothing the chat's AI drafts rides in the batch
+        by: BATCH: nothing the AI drafts here rides in the batch, not even a plain purchase
+caught  the person is asked about the exact move first
+        by: ASK FIRST: without their yes nothing is saved, and our code asks about the exact move
+caught  a yes is to one move, not to another
+        by: END TO END: when the AI files another move than the one they said yes to, they are asked about that one
+caught  only a plain yes is a yes
+        by: END TO END: a move the AI thought of itself is only a question, and nothing but a plain yes files it
+caught  only the very next message can be the yes
+        by: END TO END: a yes counts only as the very next message
+caught  a yes the person did not type is none
+        by: END TO END: words that are not the person's own typing, such as a voice note's, ask for nothing and agree to nothing
+caught  an old request arriving again is not new
+        by: END TO END: an old yes arriving again is not a new one
+caught  a phone's file or voice note is not the person's typing
+        by: a receipt photo is kept as evidence under its fingerprint, and handed to the worker as data
+caught  the client's own cash account is protected
+        by: touch the client's own cash account, whatever its number
+caught  only costs move without a document
+        by: touch the bank
+caught  the door checks a correction itself
+        by: DOOR: it refuses a correction with a protected account, whoever calls it
+caught  the door wants the person and the reviewer's own decision
+        by: DOOR: it refuses a correction with nobody who asked for it, whoever calls it
+caught  the same correction is not drafted by two ways
+        by: TWICE: after the paper's correction the chat's is refused, and the other way round
+caught  the same correction is not posted twice
+        by: POST: two that were both approved are posted once
+caught  a correction of an entry that changed is not posted
+        by: CHANGED: when the booked entry was changed after the draft, nothing is posted
+caught  a correction that fell away does not stop the month
+        by: a correction that no longer holds, or whose place was taken, is not asked again and doesn't stop the month (step 45)
+caught  the page says that part of a document is missing
+        by: PART: when the rest of the set was never drafted, the page says so before anything else
+caught  one address and event is one subscription, on the page
+        by: the same registration sent again, its first answer lost, adds nothing: one address and event is one subscription
+caught  one address and event is one subscription, at the same moment
+        by: the same address registered twice at the same moment is kept once, and gets one message
+caught  a missing amount is not zero
+        by: a line with no amount is never read as zero or as a debit
+caught  an unknown side is not a debit
+        by: a line with no side is never read as zero or as a debit
 
-74 of 74 guards caught when taken out.
+115 of 115 guards caught when taken out, 26 December 2026, on the code after Codex's last review.
+In two runs of the same script, because one user can't run both kinds of test here: 111 in the Worker's own runtime, 4 on a real database.
+
 
 25 December 2026. 70 were run together after the 26 simulated cases went in. The other four need a real database, which
 that run did not have. They are the earlier result of the same day, and nothing they cover has changed since.

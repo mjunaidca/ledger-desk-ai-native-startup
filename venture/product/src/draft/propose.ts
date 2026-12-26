@@ -4,6 +4,7 @@
 // entry: a received document of this client, exact amounts that balance, accounts the client has, an admitted rule, a day
 // in the open month, and nothing recorded twice. What an accountant could argue about is told to the reviewer beside the
 // entry, which then waits for its own decision. It refuses nothing for its accounting.
+import { OWN_PROCEDURE, repeats, sayRepeat } from "../dsor/correction";
 import { LIVE } from "../dsor/duplicates";
 import { fromCents, isDecimal, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
@@ -54,10 +55,7 @@ const figures = (p: Proposal) => `${p.id}: ${p.entry.date}, ${p.entry.vendor ?? 
 
 /** What a bill or receipt is paid from in the rulebook's chart: a bank account or petty cash (10), what we owe a supplier (20000), or a card (21). */
 export const PAYS = /^(10\d{3}|20000|21\d{3})$/;
-/**
- * One bill or receipt with somebody: costs on one side, one account that paid on the other. Only this may ride in the
- * batch. An entry that names nobody can't be looked up as already recorded or as a new vendor, so it never does.
- */
+/** One bill or receipt with somebody: costs on one side, one account that paid on the other. Its accounts need no note. */
 export function isPlainPurchase({ lines, vendor }: Pick<EntryInput, "lines" | "vendor">): boolean {
   const credits = lines.filter((l) => l.amount.startsWith("-"));
   return Boolean(vendor?.trim()) && credits.length === 1 && PAYS.test(credits[0]!.account) && lines.every((l) => l === credits[0] || /^[567]/.test(l.account));
@@ -104,7 +102,7 @@ export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: Propo
   if (new Set(wanted.map((e) => JSON.stringify([e.date, byAccount(e.lines)]))).size !== of) return no("Two of the entries are the same. Nothing was drafted. Give each entry once.");
 
   /** What this document already has waiting or in the books, by its place in the set. Null: it stands in the way. */
-  const standing = async (): Promise<{ at: Map<number, Proposal> } | { stop: string }> => {
+  const standing = async (): Promise<{ at: Map<number, Proposal>; all: Proposal[] } | { stop: string }> => {
     const month = await deps.door.month(caller, { clientId: r.clientId, month: r.month });
     if (!month.ok) return { stop: month.message };
     const used = (await deps.store.documentBySha(caller.firmId, r.clientId, r.sha256))?.usedBy;
@@ -121,14 +119,17 @@ export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: Propo
       }
       at.set(n, p);
     }
-    return { at };
+    return { at, all: month.value.proposals };
   };
   const before = await standing();
   if ("stop" in before) return no(before.stop);
+  // The door refuses this too. Asked here first, so that a set isn't left half drafted.
+  const twice = wanted.map((e, i) => (before.at.has(i + 1) ? undefined : repeats(e, before.all))).find((x) => x);
+  if (twice) return no(`${sayRepeat(twice)} Nothing was drafted.`);
 
   const client = await deps.store.client(caller.firmId, r.clientId);
   const needed = client?.rulebookSettings?.S18 ?? DEFAULT_CONFIDENCE;
-  const byForm = new Set([client?.mappingCheckAccounts[1], client?.mappingCheckAccounts[2], ...(client?.formOnlyAccounts ?? [])]);
+  const byForm = new Set([...OWN_PROCEDURE, client?.mappingCheckAccounts[1], client?.mappingCheckAccounts[2], ...(client?.formOnlyAccounts ?? [])]);
   const books = await deps.door.read(caller, { clientId: r.clientId, month: r.month, what: "ledger_lines" });
   const earlier = (await deps.store.documentBySha(caller.firmId, r.clientId, r.sha256))?.usedBy;
   /** What the reviewer is told beside the entry. None of it stops the entry. */
@@ -139,7 +140,7 @@ export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: Propo
     return [
       ...(given.confidence >= Number(needed) ? [] : [`The AI is ${given.confidence} sure of it, below the ${needed} the rulebook asks for (A2.6).`]),
       ...[...accounts].filter((a) => client?.holdingAccounts.includes(a)).map((a) => `It uses ${a}, a holding account, which is cleared only on an answer or a document (A4.4).`),
-      ...(plain ? [] : [...accounts].filter((a) => byForm.has(a)).map((a) => `It uses ${a}. If it corrects a booked entry, the rulebook corrects that account through its own form and not by a journal (D3.16).`)),
+      ...(plain ? [] : [...accounts].filter((a) => byForm.has(a)).map((a) => `It uses ${a}. If it corrects a booked entry, the rulebook corrects that account through its own form or procedure and not by a journal (D3.16).`)),
       ...(e.vendor?.trim() ? [] : ["It names nobody it is with, so nobody could check whether the same cost is already recorded, now or when it is posted. Look for it in the books first."]),
       ...(books.ok ? [] : ["The month's booked entries could not be read, so nobody has checked whether this is already in them."]),
       ...e.lines.flatMap((l) => booked.filter((b) => b.account === l.account && toCents(b.amount) === toCents(l.amount)).slice(0, 1).map((b) => `The books already have ${b.amount} in ${b.account} on ${b.date} ("${b.memo.replace(/\s+/g, " ")}").`)),
@@ -159,7 +160,8 @@ export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: Propo
       entry,
       idempotencyKey: `entries:${r.attemptId}:${i + 1}`,
       ...(r.reportedBy !== undefined ? { reportedBy: r.reportedBy } : {}),
-      forReviewer: { ownDecision: of > 1 || notes.length > 0 || given.working !== null || given.openQuestion !== null || !isPlainPurchase(entry), notes: [...(given.working ? [`The AI's working: ${given.working}`] : []), ...notes], ...(of > 1 ? { part: { n: i + 1, of } } : {}) },
+      // Always decided alone: code can't tell a category or a figure the AI worked out from one the paper shows (Codex, 26 December 2026).
+      forReviewer: { ownDecision: true, notes: [...(given.working ? [`The AI's working: ${given.working}`] : []), ...notes], ...(of > 1 ? { part: { n: i + 1, of } } : {}) },
     });
     if (!proposed.ok) {
       // Another call drafted it between the look and the save: the door let only one through.
@@ -183,5 +185,5 @@ export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: Propo
 // - Confidence below the rulebook's setting S18 no longer stops a draft here. A2.6 says such an entry is never posted by itself,
 //   and none is: it waits for the reviewer's own decision, with the figure beside it. The expert has not been asked about this reading.
 // - A plain purchase is told by the approved chart's numbers: costs in 5, 6 and 7, paid from a bank account, a card or accounts payable (B2.1, B2.2).
-//   A client whose chart is numbered another way gets every entry on its own, never in the batch.
+//   It only decides which notes the reviewer gets.
 // - The same account and amount in the month's books is worth a sentence, even when it is another cost.

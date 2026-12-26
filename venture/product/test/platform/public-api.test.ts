@@ -169,7 +169,7 @@ describe("close.ready, from the month's own changes", () => {
     return {
       list: async () => [...at.values()],
       drop: async (_f, id) => void at.delete(id),
-      put: async (_f, h) => void at.set(h.id, h),
+      put: async (_f, h) => Boolean(at.set(h.id, h)),
       advance: async (_f, id, from, to, sent) => {
         const h = at.get(id);
         if (!h || JSON.stringify(h.after) !== JSON.stringify(from)) return false;

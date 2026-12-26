@@ -7,6 +7,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { MonthKey, MonthView, MonthWorld } from "../../src/month/contract";
 import { startMonthIn, workflowIdFor } from "../../src/month/start";
 import type { CloseScript, CloseWorker } from "../../src/worker/contract";
+import { payloadHash } from "../../src/dsor/door";
+import type { Proposal } from "../../src/dsor/types";
 import { CLIENT_1, CLIENT_2, MONTH, NOW, REVIEWER } from "../kit";
 import { ANSWERED, loaded, monthlyClose, SCRIPT } from "../month-kit";
 
@@ -54,10 +56,17 @@ const arrivals = (v: MonthView) => v.records.filter((r) => r.body.action === "en
 const stateOf = (state: string) => (v: MonthView) => v.matter?.state === state;
 
 describe("an expense told while the month waits for approval", () => {
-  it("a routine one joins the batch: the batch gets a new link, and the old one approves nothing", async () => {
+  // Since 26 December 2026 nothing our chat drafts is routine. A person's own AI app still drafts with draft_entry, which can be.
+  it("a routine one from an AI app joins the batch: the batch gets a new link, and the old one approves nothing", async () => {
     const r = await waiting();
     const old = (await r.view()).links.batch as string;
-    await tell(r.key);
+    const { firmId } = r.key;
+    const kept = (await r.co.shared(r.key, "store", "proposalsFor", [firmId, CLIENT_1, MONTH])) as unknown as { value: Proposal[] };
+    const model = kept.value[0]!;
+    const entry = { ...model.entry, vendor: undefined, memo: "From an AI app", evidenceIds: undefined, subject: "document:app" };
+    const hash = await payloadHash(entry);
+    const made = (await r.co.shared(r.key, "store", "claimProposal", [{ firmId, clientId: CLIENT_1, callerId: model.preparedBy, operation: "propose", key: "app" }, hash, { clientId: CLIENT_1, month: MONTH, entry, payloadHash: hash, state: "PENDING_APPROVAL", lane: "batch", exceptionReasons: [], preparedBy: model.preparedBy, books: "fake" }])) as unknown as { value: { proposal: { id: string } } };
+    expect(await r.co.entryArrived(r.key, made.value.proposal.id)).toBe("told");
     const v = await until(r.view, (x) => !!x.links.batch && x.links.batch !== old);
     expect(v.proposals).toHaveLength(3);
     expect(v.posted).toEqual([]);
@@ -66,6 +75,18 @@ describe("an expense told while the month waits for approval", () => {
     const after = await until(r.view, stateOf("waiting_signature"));
     expect(after.posted).toHaveLength(3);
     expect(new Set(after.posted.map((p) => p.idempotencyKey)).size).toBe(3);
+  });
+
+  it("a routine one told in our chat gets its own link: what the AI drafts never rides in the batch", async () => {
+    const r = await waiting();
+    const old = (await r.view()).links.batch as string;
+    await tell(r.key);
+    const v = await until(r.view, (x) => x.links.exceptions.length === 1);
+    expect(v.links.batch).toBe(old);
+    expect(await r.co.followLink(old, "approve")).toEqual({ ok: true });
+    expect((await r.view()).posted.length).toBeLessThan(3);
+    expect(await r.co.followLink(v.links.exceptions[0]?.link as string, "approve")).toEqual({ ok: true });
+    expect((await until(r.view, stateOf("waiting_signature"))).posted).toHaveLength(3);
   });
 
   it("one that needs its own decision gets its own link, and the batch's link stays as it was", async () => {
@@ -113,6 +134,7 @@ describe("an expense told while the month waits for approval", () => {
       const now = await r.view();
       if (now.matter?.state === "waiting_signature") break;
       if (now.links.batch) await r.co.followLink(now.links.batch, "approve");
+      for (const x of now.links.exceptions) await r.co.followLink(x.link, "approve");
       await new Promise((done) => setTimeout(done, 100));
     }
     expect((await until(r.view, stateOf("waiting_signature"))).posted).toHaveLength(25);
@@ -123,8 +145,8 @@ describe("an expense told while the month waits for approval", () => {
     await r.co.followLink((await r.view()).links.batch as string, "approve");
     await until(r.view, stateOf("waiting_signature"));
     await tell(r.key);
-    const v = await until(r.view, (x) => x.matter?.state === "waiting_approval" && !!x.links.batch);
-    expect(await r.co.followLink(v.links.batch as string, "reject")).toEqual({ ok: true });
+    const v = await until(r.view, (x) => x.matter?.state === "waiting_approval" && x.links.exceptions.length === 1);
+    expect(await r.co.followLink(v.links.exceptions[0]!.link, "reject")).toEqual({ ok: true });
     const after = await until(r.view, (x) => x.matter?.state === "waiting_signature" && !!x.links.signature);
     expect(after.posted).toHaveLength(2);
     await r.co.followLink(after.links.signature as string, "sign", ANSWERED);
@@ -138,9 +160,9 @@ describe("an expense told while the month waits for the signature", () => {
     await r.co.followLink((await r.view()).links.batch as string, "approve");
     const before = await until(r.view, (v) => v.matter?.state === "waiting_signature" && !!v.links.signature);
     await tell(r.key);
-    const asked = await until(r.view, (v) => v.matter?.state === "waiting_approval" && !!v.links.batch);
+    const asked = await until(r.view, (v) => v.matter?.state === "waiting_approval" && v.links.exceptions.length === 1);
     expect(await r.co.followLink(before.links.signature as string, "sign", ANSWERED)).toMatchObject({ ok: false });
-    await r.co.followLink(asked.links.batch as string, "approve");
+    await r.co.followLink(asked.links.exceptions[0]!.link, "approve");
     const again = await until(r.view, (v) => v.matter?.state === "waiting_signature" && !!v.links.signature);
     expect(again.posted).toHaveLength(3);
     expect(again.links.signature).not.toBe(before.links.signature);
@@ -227,6 +249,7 @@ describe("when the month cannot take it", () => {
     const v = await r.view();
     expect(v.proposals).toHaveLength(3);
     await r.co.followLink(v.links.batch as string, "approve");
+    await r.co.followLink(v.links.exceptions[0]!.link, "approve");
     expect((await until(r.view, stateOf("waiting_signature"))).posted).toHaveLength(3);
   });
 

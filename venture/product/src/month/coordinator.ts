@@ -11,7 +11,7 @@
 // Until sign-in exists (step 20), only tests load a firm.
 import type { Hook } from "../mcp/webhooks";
 import { conversationOfFirm } from "./ids";
-import type { ReadyHook } from "../platform/webhook";
+import { addressOf, type ReadyHook } from "../platform/webhook";
 import type { Position } from "../mcp/events";
 import { applyChange, draftKey, type Mark, type Marks } from "../needs/drafts";
 import type { ApprovalRequest } from "../tools/index";
@@ -183,12 +183,18 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     return [...this.ctx.storage.kv.list<Hook>({ prefix: "hook:" })].map(([, h]) => h);
   }
   // ----- Step 29: the firm's own software: webhook addresses for close.ready, and each key's calls this minute -----
-  async readyPut(firmId: string, hook: ReadyHook): Promise<void> {
+  /** Step 45: looked for and kept with nothing awaited between, so the same address sent twice at once is kept once. */
+  async readyPut(firmId: string, hook: ReadyHook): Promise<boolean> {
     this.own(firmId);
+    if (this.readyAll().some((h) => h.id !== hook.id && addressOf(h) === addressOf(hook))) return false;
     this.ctx.storage.kv.put(`${hook.tells ? "readysign" : "ready"}:${hook.id}`, hook);
+    return true;
   }
   async readyList(firmId: string): Promise<ReadyHook[]> {
     this.own(firmId);
+    return this.readyAll();
+  }
+  private readyAll(): ReadyHook[] {
     // Step 45: an accountant's address has a key of its own, which the release before this one never reads. Going back a
     // release then tells it nothing, instead of every client's months.
     return ["ready:", "readysign:"].flatMap((prefix) => [...this.ctx.storage.kv.list<ReadyHook>({ prefix })].map(([, h]) => h));

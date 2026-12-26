@@ -1,6 +1,6 @@
-# Moving a booked entry by chat: three failed tries, and the fix
+# Moving a booked entry by chat: three failed tries, a fix, and a repair of the fix
 
-25 December 2026. Written by Claude. Made-up firm, made-up client, staging.
+25 and 26 December 2026. Written by Claude. Made-up firm, made-up client, staging.
 
 **What happened.** After the freed worker went on staging, a made-up preparer asked our chat three times to move a booked 87.50 out of vehicle fuel. **None of the three tries proposed anything.** Nothing was booked either. The step's promise, "tell the worker and it files the entry for the reviewer", was not met there.
 
@@ -17,20 +17,38 @@
 3. That November was already signed. A signed month takes no entry. This is on purpose, and it stays.
 4. The made-up client has no office supplies account, only job materials and vehicle fuel. The AI had no way to see that.
 
-**What changed.**
+## The first fix was not safe enough
 
-- A preparer's message can now correct one booked entry. The AI names the entry; our code looks it up and checks it.
-- The entry goes to the reviewer alone, marked "No document", with the preparer's own words and the name of the paper first used. It is never approved in a batch.
-- It can only move an amount out of the account it was booked to. It can't touch the bank, the card, what is owed to suppliers or the holding account. It must have the same date, and one booked entry can have one correction at a time.
+Codex read the fix on 26 December 2026, before any release, and held it. Claude checked each finding in the code. These were real:
+
+| What could happen | What was done |
+| --- | --- |
+| The AI could file a move in the preparer's name that they never asked for. We only checked that they had written something | **The worker now asks first.** It names the amount and both accounts. Only a plain, typed "yes" in the very next message files it. Any other answer, a voice message or a photo files nothing |
+| Undeposited funds (14000), sales tax, or a bank account with an unusual number could be moved | **Only cost accounts** (numbers starting with 5, 6 or 7), and none that the client's month proves by a balance or keeps for a form |
+| The same move could be drafted twice, once by chat and once from a paper, and approved twice | **One correction for one booked entry, however it is drafted.** The door refuses the second draft, and refuses again just before posting |
+| The booked entry could change after the draft | The door reads it again just before posting, and stops if it is not the same |
+| Our instructions told the AI that a person's word satisfies rule D3.16 | **Taken out.** No expert approved that. What the preparer says is a request, nothing more |
+
+The checks sit in the door, where an entry is saved and posted, not in the AI's instructions.
+
+## How it works now
+
+- The preparer asks. The AI finds the booked entry, and our code checks it. The worker asks "Shall I file this?" with the exact move, and the preparer types yes.
+- The entry goes to the reviewer alone, marked "No document". The page shows our question, the preparer's yes, their earlier words and the AI's own working, each apart from the others. It is never approved in a batch.
+- It has the same date as the entry it corrects, only moves an amount, and never more than was booked.
 - If the client has no such account, the answer lists the ones it has.
-- The chat tells the AI the client and the month, from what we stored, never from the person's words.
+- The chat tells the AI the client and the month, from what we stored.
 - Only a person in our own chat can do this, not an AI app.
 
-**What was checked.** 28 of the first 29 new tests failed before the fix; 30 of 30 pass now. The same story passes on a real database: wrong account, corrected, approved, posted once. Each guard was broken on purpose and a test noticed. All 2,943 product tests pass. In the database tests two script tests fail on the cloud computer used here, with and without this change; everything else passes.
+**A cost of this.** Every expense told in our own chat, and every document sent there, now waits for its own approval. The server can't tell what the AI read from what it worked out, so nothing the AI drafts in the chat joins the batch.
 
-**What is not shown.** No real AI has been asked since the fix. `scripts/staging-move-by-chat.mjs` asks it on staging, and has not been run yet. A signed month still can't be corrected by chat: the worker says that the month is signed and that the reviewer must say how.
+**What was checked.** The new tests were run on the old code first: 59 of 314 failed. All pass now. The same story passes on a real database: wrong account, question, yes, approved, posted once. [Each new guard was broken on purpose](../break-guards.txt).
+
+**What is not shown.** No real AI has been asked since the fix or the repair. `scripts/staging-move-by-chat.mjs` asks it on staging, and has not been run. A signed month still can't be corrected by chat: the worker says that the month is signed and that the reviewer must say how.
 
 ## Assumed by Claude
 
-- A preparer's word is enough to propose a correction in an open month, because rule D3.16 speaks of "the flag answer". The expert has not been asked about this reading.
+- A typed "yes" to our exact question shows that the person asked for that move. It does not show that the move is right: the reviewer decides that.
+- Cost accounts are the ones numbered 5, 6 or 7, as in our own chart. A client with other numbers can't use this.
 - A correction without a paper goes to the reviewer with "No document", as rule A4.8.1 does for other entries.
+- Two moves of the same amount between the same accounts for one booked entry are the same correction.

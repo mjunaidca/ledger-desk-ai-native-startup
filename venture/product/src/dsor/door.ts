@@ -9,6 +9,7 @@ import { reviewList } from "../approval/sample";
 import { otherMonth } from "../prove/types";
 import { checkImport } from "../import/package";
 import { changeSince, earlierOf, monthsBack } from "./category";
+import { couldRepeat, repeats, sayRepeat, whyNotCorrect } from "./correction";
 import { matchesInBooks, matchesWaiting, MATCH_TEST, monthsToRead } from "./duplicates";
 import { fingerprintOf, isDecimal, sumCents, toCents } from "./money";
 import { type Approval, type DoorStore, StoreUnavailable, type StoredProposal, SYSTEM_NAMES } from "./store";
@@ -36,6 +37,7 @@ import {
   type MappingCheck,
   type MayStillPost,
   type Proposal,
+  type ProposalState,
   type RetryClass,
   type Role,
 } from "./types";
@@ -93,6 +95,8 @@ const OTHER_COMPANY_NOW = "The client is connected to another company than the o
 
 /** One message for "it does not exist" and "you may not see it", so neither reveals the other (DSOR-ERR-01b). */
 const NOT_FOUND = "Not found.";
+/** An entry in one of these states was sent to the books or handed over, or may have been. */
+const SENT: ReadonlySet<ProposalState> = new Set(["EXECUTING", "OUTCOME_UNKNOWN", "COMMITTED", "HANDED_OVER"]);
 const SAME_COST_CAUSE = "the books now show what looks like the same cost";
 const SAME_COST_SINCE = "The books now show what looks like the same cost, entered after this was drafted. Nothing was posted. The reviewer must decide on it again.";
 
@@ -351,6 +355,10 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
     if ((await store.client(firmId, p.clientId))?.adapter !== p.books) {
       return { to: "INVALIDATED", cause: "the client's books are not the ones this was drafted for", code: "STALE_STATE", message: "The client's books are not the ones this entry was drafted for. Nothing was posted. The reviewer must decide on it again." };
     }
+    // Step 45: two approved entries can be the same correction, one with a document and one without. Only the first is posted.
+    if (couldRepeat(p.entry) && repeats(p.entry, await store.proposalsFor(firmId, p.clientId, p.month), SENT, p.id)) {
+      return { to: "INVALIDATED", cause: "another entry already makes this correction", code: "STALE_STATE", message: "Another entry already makes this correction, so this one was not posted. The reviewer must look at both." };
+    }
     if (deps.now().getTime() >= approval.expiresAt) return { to: "EXPIRED", cause: "approval expired", code: "APPROVAL_EXPIRED", message: "The approval has expired. Propose the entry again." };
     return undefined;
   }
@@ -498,6 +506,19 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         // Which company answers is kept with the entry, and everything read for it below comes from that one.
         const company = await port.whichBooks?.(books(ctx, entry.clientId));
         const b: BooksRef = { ...books(ctx, entry.clientId), ...(company ? { company } : {}) };
+        // Step 45: a correction without a document is checked here, where it is saved, and not only in the chat's tool.
+        if (entry.corrects !== undefined || entry.subject?.startsWith("corrects:")) {
+          const deny = (why: string) => new Refusal("POLICY_DENIED", why, evidence);
+          if (entry.corrects === undefined) throw deny("A correction must name the booked entry it corrects.");
+          if (req.reportedBy === undefined || !req.forReviewer?.ownDecision) throw deny("A correction without a document needs the person who asked for it and the reviewer's own decision.");
+          const wrong = whyNotCorrect(entry, (await port.ledgerLines(b, entry.month)).data, client);
+          if (wrong) throw deny(wrong);
+        }
+        if (couldRepeat(entry)) {
+          const others = await store.proposalsFor(b.firmId, entry.clientId, entry.month);
+          const twice = repeats(entry, others);
+          if (twice) throw new Refusal("IDEMPOTENCY_CONFLICT", sayRepeat(twice), evidence);
+        }
         const duplicates = await possibleDuplicates(b, port, entry);
         const changed = await categoryChange(b, port, entry);
         if (duplicates.length) reasons.push("possible_duplicate");
@@ -715,6 +736,12 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         if (since.length) {
           await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", SAME_COST_CAUSE);
           throw new Refusal("STALE_STATE", SAME_COST_SINCE, { ...evidence, ruleIds: [p.entry.ruleId, MATCH_TEST] });
+        }
+        // Step 45: the entry a correction moves may have been changed or corrected in the books since it was drafted.
+        const moved = p.entry.corrects === undefined ? null : whyNotCorrect(p.entry, (await port.ledgerLines(b, p.month)).data, client);
+        if (moved) {
+          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", "the entry it corrects is not as it was");
+          throw refuse("STALE_STATE", `The entry this one corrects has changed since it was drafted, so nothing was posted. ${moved}`);
         }
         return {
           outcome: "COMMITTED",

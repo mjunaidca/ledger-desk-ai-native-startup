@@ -54,10 +54,11 @@ describe("the AI does the accounting", () => {
   const known = new Set<string>(EDGE_CHART.map(([a]) => a));
   it("the accounts these tests use are on the chart", () => expect([LOAN, MIXED, one()].flatMap((e) => e.lines.map((l) => l.account)).filter((a) => !known.has(a))).toEqual([]));
 
-  it("a plain purchase still rides in the batch, with nothing for the reviewer to weigh", async () => {
+  // Codex, 26 December 2026: a category or a figure the AI only inferred could ride in the batch, because code sees no difference.
+  it("BATCH: nothing the AI drafts here rides in the batch, not even a plain purchase", async () => {
     const { proposals: [p] } = await ok(ask([one()]));
-    expect(p!.proposal).toMatchObject({ lane: "batch", exceptionReasons: [], state: "PENDING_APPROVAL", entry: { lines: [{ account: "51100", amount: "310.00" }, { account: "20000", amount: "-310.00" }] } });
-    expect(p!.proposal.forReviewer).toEqual({ ownDecision: false, notes: [] });
+    expect(p!.proposal).toMatchObject({ lane: "exception", exceptionReasons: ["accounting_judgement"], state: "PENDING_APPROVAL", entry: { lines: [{ account: "51100", amount: "310.00" }, { account: "20000", amount: "-310.00" }] } });
+    expect(p!.proposal.forReviewer).toEqual({ ownDecision: true, notes: [] });
   });
 
   // A second reading, 25 December 2026: each of these had landed in the batch, and nobody was told anything.
@@ -75,8 +76,11 @@ describe("the AI does the accounting", () => {
   it("without a name it is not plain by itself either, whatever else is said of it", () => {
     const lines = [{ account: "51100", amount: "310.00" }, { account: "10100", amount: "-310.00" }];
     expect([isPlainPurchase({ lines, vendor: "Made-up Depot" }), isPlainPurchase({ lines, vendor: " " }), isPlainPurchase({ lines })]).toEqual([true, false, false]);
+    // A cost against receivables writes a debt off: it is not paid from anything.
+    expect(isPlainPurchase({ lines: [lines[0]!, { account: "11000", amount: "-310.00" }], vendor: "Made-up Depot" })).toBe(false);
   });
-  it.each(["10100", "20000", "21100"])("a purchase paid from %s is plain", async (from) => expect((await ok(ask([one({ lines: [dr("51100", "310.00"), cr(from, "310.00")] })]))).proposals[0]!.proposal.lane).toBe("batch"));
+  it.each(["10100", "20000", "21100"])("a purchase paid from %s is plain, so its accounts need no note", async (from) => expect((await ok(ask([one({ lines: [dr("51100", "310.00"), cr(from, "310.00")] })]))).proposals[0]!.proposal.forReviewer!.notes).toEqual([]));
+  it.each(["11000", "14000", "20000", "24100"])("a document that corrects %s tells the reviewer it has a form or procedure of its own", async (on) => expect((await ok(ask([one({ lines: [dr(on, "310.00"), cr("51100", "310.00")], ruleId: "D3.16" })]))).proposals[0]!.proposal.forReviewer!.notes.join(" ")).toContain(`It uses ${on}. If it corrects a booked entry`));
   it("an entry that names nobody tells the reviewer that nobody looked for the same cost", async () => expect((await ok(ask([one({ vendor: null })]))).proposals[0]!.proposal.forReviewer?.notes.join(" ")).toContain("nobody could check whether the same cost is already recorded"));
 
   it("two entries with several credits from one document, each waiting for its own decision and posting nothing", async () => {

@@ -54,7 +54,7 @@ export const readRulesTool: ToolDef<typeof RulesInput> = {
 const Amount = z.string().regex(/^\d+\.\d{2}$/);
 const ProposeInput = MonthInput.extend({
   sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable().describe("The document's sha256, exactly as the message gives it. Null when no document was sent: then give corrects. Never ask a person for it"),
-  corrects: z.string().min(1).max(200).nullable().optional().describe("Only without a document: the ID of the booked entry that a person at the firm says is in the wrong account, from month_entries. Otherwise null"),
+  corrects: z.string().min(1).max(200).nullable().optional().describe("Only without a document: the ID of the booked entry that a person at the firm asks you to move, from month_entries. Otherwise null"),
   entries: z
     .array(
       z.object({
@@ -76,7 +76,7 @@ const ProposeInput = MonthInput.extend({
 export const proposeEntriesTool: ToolDef<typeof ProposeInput> = {
   name: "propose_entries",
   description:
-    "Finish a document: give either its entries or one question, never both. You do the accounting. Any balanced entry is allowed: a purchase, a sale, a payment, a refund, a loan, payroll, an accrual, a correction of something booked wrongly, with as many debits and credits as it takes. Give every entry the document calls for in one call, because a document is finished once. To correct a booked entry, give the entry that moves the books from what they say to what they should say. Each one waits for the firm's reviewer, who sees your reason and working, so don't ask a person to confirm what the document, the books or the rules already show. When a person at the firm says a booked entry is in the wrong account and sent no document, give that entry's ID in corrects and one entry that moves the amount to the right account: same day, rule D3.16. Our code finds its document, tells the reviewer that no paper shows the change, and shows them what the person wrote. Give a question only when a fact is missing that a person must supply, or when nothing should be recorded, and then say why. It refuses only what can't be an entry: lines that don't balance, an account the client doesn't have, a day outside the month, a rule that doesn't exist, or a document already finished.",
+    "Finish a document: give either its entries or one question, never both. You do the accounting. Any balanced entry is allowed: a purchase, a sale, a payment, a refund, a loan, payroll, an accrual, a correction of something booked wrongly, with as many debits and credits as it takes. Give every entry the document calls for in one call, because a document is finished once. To correct a booked entry, give the entry that moves the books from what they say to what they should say. Each one waits for the firm's reviewer, who sees your reason and working, so don't ask a person to confirm what the document, the books or the rules already show. When a person at the firm asks you to move a booked cost to another cost account and sent no document, give that entry's ID in corrects and one entry that moves the amount: same day, rule D3.16. The first call files nothing: our code asks the person whether they want exactly that move. When their next message is yes, make the same call again, and it goes to the reviewer, who is told that no paper shows the change. Never use it for a move that you think of yourself. Give a question only when a fact is missing that a person must supply, or when nothing should be recorded, and then say why. It refuses only what can't be an entry: lines that don't balance, an account the client doesn't have, a day outside the month, a rule that doesn't exist, or a document already finished.",
   input: ProposeInput,
   readOnly: false,
   async run(ctx, args) {
@@ -99,12 +99,17 @@ export const proposeEntriesTool: ToolDef<typeof ProposeInput> = {
       // The person and their words come from the session and our own record of the chat, never from this tool's input.
       if (ctx.speaker?.kind !== "human" || ctx.viaApp) return notDrafted("only a person at the firm, in our own chat, can say that a booked entry is wrong.");
       const said: string[] = [];
-      for (const words of ctx.said?.() ?? []) {
+      for (const words of ctx.move?.said() ?? []) {
         const checked = await (ctx.clean ?? REFUSE_ALL)("typed", words);
         if (!checked.ok) return { text: checked.say, facts: [{ kind: "refused", say: checked.say }] };
         said.push(checked.text);
       }
-      r = await correctEntry(deps, ctx.caller, { ...on, corrects: args.corrects, entry: entries[0]!, reportedBy: ctx.speaker.userId, said });
+      const moved = await correctEntry(deps, ctx.caller, { ...on, corrects: args.corrects, entry: entries[0]!, reportedBy: ctx.speaker.userId, said, agreed: (key) => ctx.move?.agreed(key) ?? null });
+      if ("ask" in moved) {
+        if (!ctx.move!.ask(moved.ask.key, moved.ask.say)) return { text: "Not drafted: another move was already put to the person in this answer. They answer one at a time, so wait for that.", facts: [] };
+        return { text: `Nothing is drafted yet. Our code asks the person this, in these words: "${moved.ask.say}" If their next message is a plain yes, make this same call again with the same entry. If it is anything else, start from what they say then.`, facts: [{ kind: "question", say: moved.ask.say }] };
+      }
+      r = moved;
     }
     if (!r.ok) return notDrafted(r.say);
     const name = (account: string) => `${account} ${r.chart.find((a) => a.account === account)?.name ?? ""}`.trim();

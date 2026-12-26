@@ -27,6 +27,9 @@
 | 2026-12-25 | Intuit fills every practice company with the same sample books, so two of them look the same. The checks between two clients would have proved little. One small entry left in the second company tells them apart. | |
 | 2026-12-25 | $2.50 went on a second model that never saw the papers. The free rehearsal's stand-in doesn't read them, and the three paid examples were only checked for having an answer. One look at what they said would have stopped it. Before a paid run, read a real answer; don't only count them. | |
 | 2026-12-25 | All tests passed, and the first person to ask our chat on staging to move a booked entry got nothing, three times. The tests called the tool with a fingerprint in hand; a person never has one. Test with the words a person would write, not with the inputs the tool wants. | |
+| 2026-12-26 | Codex held the release. The fix that let a preparer move a booked entry by chat trusted the AI to say what the person had asked for. All our tests passed, because each one gave the AI an honest request. The rules now sit where an entry is saved, and the person says yes to the exact move. | |
+| 2026-12-26 | A lost answer to "register this address" made a second registration, and every message went out twice. We had written that down as acceptable, because the owner could see both. Codex calls it an automatic fail: it was a real side effect happening twice. | |
+| 2026-12-26 | With a second practice company, all 17 checks passed at Intuit on the first run. The bar was written before the run. | |
 
 ## Assumed by Claude
 

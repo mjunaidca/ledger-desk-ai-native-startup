@@ -116,8 +116,15 @@ export interface ToolContext {
    * to the client named; the door still acts as `caller`.
    */
   speaker?: Caller;
-  /** Step 45: what the speaker wrote last in this conversation, oldest first, from our own record of it. Absent where nobody chats. */
-  said?(): string[];
+  /** Step 45: moving a booked entry because the speaker asks for it, from our own record of this conversation. Absent where nobody chats. */
+  move?: {
+    /** What the speaker typed last, oldest first. Never a file's words, a voice note's or ours. */
+    said(): string[];
+    /** Puts one exact move to them. False when another one was already put to them in this same answer. */
+    ask(key: string, say: string): boolean;
+    /** Our question and their typed yes, when this message is that yes and to this very move. */
+    agreed(key: string): { asked: string; answer: string } | null;
+  };
   rulebookVersion: string;
   linkSecret: string;
   now(): Date;

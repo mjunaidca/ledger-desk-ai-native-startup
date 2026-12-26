@@ -17,6 +17,7 @@
 //   POST /api/v1/channels/confirm                         shows which number a code is for; with that number, links it to this person
 //   GET  /api/v1/channels                                 this person's own linked numbers (the end of each)
 //   POST /api/v1/channels/unlink                          removes one of this person's own numbers
+import type { Asked } from "../privacy/chat";
 import { NO_REAL_PAPERS, NOT_APPROVED } from "../auth/open-sign-up";
 import { approvalUrl } from "../approval/press-flow";
 import { billingPage, NOT_PAID } from "../billing/gate";
@@ -64,7 +65,7 @@ export interface ApiDeps {
   /** Links the phone or Telegram account that was sent this code to this person, who was shown its number (src/channels/links.ts). */
   confirmChannel(caller: Caller, channel: "whatsapp" | "telegram", code: string, number: string, touch: unknown): Promise<{ ok: true } | { ok: false; reason: string }>;
   /** The person's own conversation about one client's month (CloseWorker.askAsIn). */
-  chat(caller: Caller, desk: { clientId: string; month: string }, conversation: string, input: { text: string; requestId: string }): Promise<CloseReply>;
+  chat(caller: Caller, desk: { clientId: string; month: string }, conversation: string, input: Asked): Promise<CloseReply>;
   /** Step 26: bringing a client's month in as a package, and confirming it (src/import/touched.ts). Unset: no such route. */
   imports?: Pick<TouchedImports, "bringIn" | "show" | "confirm">;
   /** Step 32: takes one of the client's documents for the search (src/search/upload.ts). Unset: no such route. */
@@ -276,7 +277,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         const no = await allowed(caller, "month_status", clientId);
         if (no) return no;
         // The conversation is named after the session's firm and person and the client's month: nobody can reach another's by its ID.
-        return json(200, await deps.chat(caller, { clientId, month }, `chat:${caller.firmId}:${caller.userId}:${clientId}:${month}:${conversationId}`, { text, requestId }));
+        return json(200, await deps.chat(caller, { clientId, month }, `chat:${caller.firmId}:${caller.userId}:${clientId}:${month}:${conversationId}`, { text, requestId, typed: text }));
       }
 
       // A client's month.

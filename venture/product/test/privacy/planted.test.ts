@@ -77,6 +77,12 @@ describe("planted details never go on", () => {
     await checkedChat(testClean, async (_p: null, _d: null, _c, i) => (toAi.push(i.text), "ok"))(null, null, "c", { text: NOTE, requestId: "r" });
     expect(toAi).toHaveLength(1);
     none(toAi);
+    // Step 45: what is kept as the person's own typing is the checked words too, and only when it was marked as typed.
+    const got: Array<string | undefined> = [];
+    const keep = checkedChat(testClean, async (_p: null, _d: null, _c, i) => (got.push(i.typed), "ok"));
+    await keep(null, null, "c", { text: NOTE, requestId: "r", typed: NOTE });
+    await keep(null, null, "c", { text: NOTE, requestId: "r2" });
+    expect(got).toEqual([toAi[0], undefined]);
   });
   it("flow 3: a voice note's words", async () => {
     const r = await byPhone(testClean, { kind: "voice" });

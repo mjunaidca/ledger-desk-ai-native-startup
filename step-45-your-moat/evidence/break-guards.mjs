@@ -13,7 +13,7 @@ const ADAPTER = T("test/quickbooks/adapter.test.ts"), WALLS = T("test/cross-tena
 const HOOK = "src/platform/webhook.ts", CO = "src/month/coordinator.ts", COMPANY = "src/api/company.ts";
 const SIGN = T("test/cross-tenant/ready-to-sign.test.ts"), OWNER = T("test/api/company.test.ts");
 const KIT = "test/edge-cases/kit.ts", EDGE = T("test/edge-cases");
-const DOOR = "src/dsor/door.ts", FOR = T("test/quickbooks/approved-for.test.ts");
+const DOOR = "src/dsor/door.ts", CORR = "src/dsor/correction.ts", CHAT = "src/worker/close-worker.ts", FOR = T("test/quickbooks/approved-for.test.ts");
 const GUARDS = [
   ["an approved entry goes only to the books it was approved for", DOOR, "const port = deps.adapterFor(b, p.books);", "const port = deps.adapterFor(b, client.adapter);", T("test/dsor/approval-books.test.ts")],
   ["the month's worker can still draft on the stand-in books", "src/worker/dev-world.ts", "whichBooks: undefined, ", "", T("test/month/chat-expense.test.ts", "-t", "same message again")],
@@ -92,28 +92,47 @@ const GUARDS = [
   ["a paid run's cap holds inside a case", KIT, "if (spent + held + worst > capUsd) {", "if (spent > capUsd) {", EDGE],
   // A second reading, 25 December 2026: what the reviewer is shown, and what may ride in the batch.
   ["an entry asked again keeps its warning and its own decision", "src/month/work.ts", "const { ownDecision = false, notes = [], part } = p.forReviewer ?? {};", "const { ownDecision = false, notes = [], part } = {} as NonNullable<Proposal[\"forReviewer\"]>;", T("test/month/again-request.test.ts")],
-  ["an entry that names nobody never rides in the batch", "src/draft/propose.ts", "return Boolean(vendor?.trim()) && ", "void vendor; return ", T("test/propose-entries.test.ts")],
   ["only what is paid from a bank, a card or a supplier's account is plain", "src/draft/propose.ts", "const PAYS = /^(10\\d{3}|20000|21\\d{3})$/;", "const PAYS = /^[12]/;", T("test/propose-entries.test.ts")],
   ["the reviewer hears that nobody could look for the same cost", "src/draft/propose.ts", "...(e.vendor?.trim() ? [] :", "...(e ? [] :", T("test/propose-entries.test.ts")],
-  ["a figure the AI worked out is decided alone", "src/draft/propose.ts", "|| given.working !== null", "", T("test/propose-entries.test.ts")],
-  ["an open question is decided alone", "src/draft/propose.ts", "|| given.openQuestion !== null", "", T("test/propose-entries.test.ts")],
   ["the page shows every possible duplicate", "src/approval/describe.ts", "...(p.possibleDuplicates?.length ?", "...(false ?", T("test/approval/describe.test.ts")],
   ["the page shows a change of category", "src/approval/describe.ts", "...(p.categoryChange ?", "...(false ?", T("test/approval/describe.test.ts")],
-  ["the page shows the other entries of the document", "src/approval/describe.ts", "...others.map(", "...others.slice(0, 0).map(", T("test/approval/describe.test.ts")],
+  ["the page shows the other entries of the document", "src/approval/describe.ts", "    ...others.map(", "    ...others.slice(0, 0).map(", T("test/approval/describe.test.ts")],
   ["and only of that document", "src/approval/describe.ts", " && from(x) === from(p) && ", " && ", T("test/approval/describe.test.ts")],
-  ["a move by chat takes no more than was booked", "src/draft/correct.ts", "return size(back) <= size(got) && to.every", "return to.every", T("test/correct-entry.test.ts")],
-  ["a move by chat stays on the booked side", "src/draft/correct.ts", "n !== 0n && n > 0n === got > 0n", "n !== 0n", T("test/correct-entry.test.ts")],
-  ["a move by chat takes from one booked account only", "src/draft/correct.ts", "if (from.length !== 1 || !wrong ||", "if (!wrong ||", T("test/correct-entry.test.ts")],
-  ["a move by chat can't touch money, payables or holding accounts", "src/draft/correct.ts", "if (guarded) return no(", "if (false && guarded) return no(", T("test/correct-entry.test.ts")],
-  ["a move by chat has the booked entry's date", "src/draft/correct.ts", "if (e.date !== first.date) return", "if (false) return", T("test/correct-entry.test.ts")],
+  ["a move by chat takes no more than was booked", "src/dsor/correction.ts", "return size(back) <= size(got) && to.every", "return to.every", T("test/correct-entry.test.ts")],
+  ["a move by chat stays on the booked side", "src/dsor/correction.ts", "n !== 0n && n > 0n === got > 0n", "n !== 0n", T("test/correct-entry.test.ts")],
+  ["a move by chat takes from one booked account only", "src/dsor/correction.ts", "if (from.length !== 1 || !wrong ||", "if (!wrong ||", T("test/correct-entry.test.ts")],
+  ["a move by chat can't touch money, payables or holding accounts", "src/dsor/correction.ts", "if (guarded) return `", "if (false && guarded) return `", T("test/correct-entry.test.ts")],
+  ["a move by chat has the booked entry's date", "src/dsor/correction.ts", "if (entry.date !== booked[0]!.date) return", "if (false) return", T("test/correct-entry.test.ts")],
   ["a move by chat needs a person's own words", "src/draft/correct.ts", "if (!r.said.length) return", "if (false) return", T("test/correct-entry.test.ts")],
-  ["one booked entry has one correction at a time", "src/draft/correct.ts", "`corrects:${month}:${entryId}`", "`corrects:${month}:${entryId}:${Math.random()}`", T("test/correct-entry.test.ts")],
+  ["one booked entry has one correction at a time", "src/dsor/correction.ts", "`corrects:${month}:${entryId}`", "`corrects:${month}:${entryId}:${Math.random()}`", T("test/correct-entry.test.ts")],
   ["a move by chat is never in the batch", "src/draft/correct.ts", "forReviewer: { ownDecision: true, notes }", "forReviewer: { ownDecision: false, notes }", T("test/correct-entry.test.ts")],
   ["the reviewer is told there is no document", "src/draft/correct.ts", "\"No document: nobody has sent", "\"A person said so: nobody has sent", T("test/correct-entry.test.ts")],
   ["an AI app can't correct a booked entry", "src/tools/accounting.ts", "if (ctx.speaker?.kind !== \"human\" || ctx.viaApp) return", "if (ctx.speaker?.kind !== \"human\") return", T("test/correct-entry.test.ts")],
   ["only a person can say that an entry is wrong", "src/tools/accounting.ts", "if (ctx.speaker?.kind !== \"human\" || ctx.viaApp) return", "if (!ctx.speaker || ctx.viaApp) return", T("test/correct-entry.test.ts")],
   ["the person's words are cleaned before the reviewer reads them", "src/tools/accounting.ts", "said.push(checked.text);", "said.push(words);", T("test/correct-entry.test.ts")],
   ["the chat tells the AI its client and month", "src/worker/close-worker.ts", "render: () => aboutDesk(this.setting<MonthKey>(\"desk\"))", "render: () => undefined", T("test/correct-entry.test.ts")],
+  // Codex, 26 December 2026.
+  ["nothing the chat's AI drafts rides in the batch", "src/draft/propose.ts", "forReviewer: { ownDecision: true, notes:", "forReviewer: { ownDecision: false, notes:", T("test/propose-entries.test.ts")],
+  ["the person is asked about the exact move first", "src/draft/correct.ts", "if (!agreed) return { ok: false, ask: { key, say } };", "", T("test/correct-entry.test.ts")],
+  ["a yes is to one move, not to another", CHAT, "put?.yes && put.key === key &&", "put?.yes &&", T("test/correct-entry.test.ts")],
+  ["only a plain yes is a yes", CHAT, "isYes(input.typed)) kv.put", "/yes/i.test(input.typed)) kv.put", T("test/correct-entry.test.ts")],
+  ["only the very next message can be the yes", CHAT, "    else kv.delete(\"move\");\n  }\n  private", "  }\n  private", T("test/correct-entry.test.ts")],
+  ["a yes the person did not type is none", CHAT, "input.typed !== undefined && isYes(input.typed)", "isYes(input.typed ?? input.text)", T("test/correct-entry.test.ts")],
+  ["an old request arriving again is not new", CHAT, "if (this.setting(`job:${input.requestId}`) || said.some((s) => s.requestId === input.requestId)) return;", "", T("test/correct-entry.test.ts")],
+  ["a phone's file or voice note is not the person's typing", "src/channels/handle.ts", "...(doc ? {} : { typed: words.text })", "typed: words.text", T("test/channels/channels.test.ts")],
+  ["the client's own cash account is protected", CORR, "...client.mappingCheckAccounts,", "", T("test/correct-entry.test.ts")],
+  ["only costs move without a document", CORR, "!COST.test(l.account) || ", "", T("test/correct-entry.test.ts")],
+  ["the door checks a correction itself", DOOR, "if (entry.corrects !== undefined || entry.subject?.startsWith(\"corrects:\")) {", "if (false) {", T("test/correct-entry.test.ts")],
+  ["the door wants the person and the reviewer's own decision", DOOR, "if (req.reportedBy === undefined || !req.forReviewer?.ownDecision) throw", "if (false) throw", T("test/correct-entry.test.ts")],
+  ["the same correction is not drafted by two ways", DOOR, "if (twice) throw new Refusal(", "if (false && twice) throw new Refusal(", T("test/correct-entry.test.ts")],
+  ["the same correction is not posted twice", DOOR, "if (couldRepeat(p.entry) && repeats(", "if (false && repeats(", T("test/correct-entry.test.ts")],
+  ["a correction of an entry that changed is not posted", DOOR, "const moved = p.entry.corrects === undefined ? null :", "const moved = true ? null :", T("test/correct-entry.test.ts")],
+  ["a correction that fell away does not stop the month", "src/month/work.ts", "if (!r.ok && (r.code === \"IDEMPOTENCY_CONFLICT\" ||", "if (false && !r.ok && (r.code === \"IDEMPOTENCY_CONFLICT\" ||", T("test/month/duplicates.test.ts")],
+  ["the page says that part of a document is missing", "src/approval/describe.ts", "...(missing > 0 ?", "...(false ?", T("test/approval/describe.test.ts")],
+  ["one address and event is one subscription, on the page", "src/api/company.ts", "if (same) return", "if (false && same) return", T("test/api/company.test.ts")],
+  ["one address and event is one subscription, at the same moment", "src/month/coordinator.ts", "addressOf(h) === addressOf(hook))) return false;", "false)) return false;", SIGN],
+  ["a missing amount is not zero", QB, "centsThere(l.Amount === undefined || l.Amount === null ? undefined : String(l.Amount), \"a line of its journal entry\")", "cents(String(l.Amount ?? \"\"))", ADAPTER],
+  ["an unknown side is not a debit", QB, "if (side !== \"Debit\" && side !== \"Credit\") throw", "if (false) throw", ADAPTER],
 ];
 const only = process.argv.slice(2).join(" ");
 const queue = GUARDS.filter(([what]) => what.includes(only)).map((g, i) => [i, g]);

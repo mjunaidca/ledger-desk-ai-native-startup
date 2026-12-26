@@ -1,10 +1,10 @@
 // Step 45, 25 December 2026: does a real AI file the move of a BOOKED entry that a preparer asks for in the chat? On
 // STAGING, in a made-up firm. Three tries that day proposed nothing (step-45-your-moat/evidence/move-by-chat/README.md).
 // It runs the second sample's month up to the signature and stops there: a signed month takes no entry. Then the preparer
-// writes the message, and the reviewer reads the approval page and approves with a virtual passkey touch.
+// writes the message, says yes to the exact move our code asks about, and the reviewer reads the approval page and approves with a virtual passkey touch.
 //   LD_FIRM="Made-up Move Firm" node scripts/staging-test-firm.mjs
 //   LD_FIRM="Made-up Move Firm" node scripts/staging-move-by-chat.mjs [YYYY-MM]
-// The month and two chat messages call the model, inside the firm's own budget. It never signs. Run it once: a second
+// The month and three chat messages call the model, inside the firm's own budget. It never signs. Run it once: a second
 // run on the same firm finds the entry already corrected.
 import { randomUUID } from "node:crypto";
 import { ending } from "./ending.mjs";
@@ -90,8 +90,9 @@ try {
   const before = posted(b);
   check("the 87.50 is booked and the month waits for its signature", before > 0, `${before} posted`);
 
+  const conversationId = `mv-${randomUUID()}`;
   const say = async (text) => {
-    const body = { conversationId: `mv-${randomUUID()}`, requestId: `mv-${randomUUID()}`, clientId: CLIENT, month: MONTH, text };
+    const body = { conversationId, requestId: `mv-${randomUUID()}`, clientId: CLIENT, month: MONTH, text };
     const r = await preparer.api("/api/v1/chat", { method: "POST", body: JSON.stringify(body) });
     const answer = String(json(r).answer ?? r.body);
     log(`asked: ${text}`);
@@ -106,7 +107,9 @@ try {
   check("office supplies: nothing is proposed", !/prop_/.test(none) && (await month()).waitingFor === "signature");
 
   // 2. The same move, to an account it has.
-  const moved = await say(MOVE);
+  const asked = await say(MOVE);
+  check("job materials: our code asks about the exact move and nothing is proposed yet", /Answer yes/.test(asked) && asked.includes("87.50") && asked.includes("51100") && !/prop_/.test(asked) && (await month()).waitingFor === "signature");
+  const moved = await say("yes");
   check("job materials: the answer says that it is proposed and that a person must approve", /propos/i.test(moved) && /review|approv/i.test(moved));
   check("nothing is booked before the reviewer's yes", posted(await month()) === before);
 

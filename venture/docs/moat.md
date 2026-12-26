@@ -32,7 +32,7 @@
 | --- | --- |
 | A record of who approved and signed what, that nobody can edit | Built and tested. No firm has said it would pay for it |
 | Rules a qualified accountant has approved, by version | Built. A firm may trust its own accountant's rules more |
-| One tool over QuickBooks, a spreadsheet and our own ledger | The spreadsheet and our ledger work. QuickBooks is tested against our own fake, and passed 13 of the 17 shared checks in Intuit's sandbox; the other 4 need a second company there. It is switched off |
+| One tool over QuickBooks, a spreadsheet and our own ledger | The spreadsheet and our ledger work. QuickBooks is tested against our own fake, and passed all 17 shared checks in Intuit's sandbox (the last 4 on 26 December 2026, before one later check was added). It is switched off |
 | A person to blame when a number is wrong | Our terms decide this, and a lawyer has not read them |
 
 This has partly happened: Intuit's tool has been inside Claude since 8 December 2026 ([PMF verdict](pmf-verdict.md), section 5).

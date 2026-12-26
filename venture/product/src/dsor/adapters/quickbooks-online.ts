@@ -161,8 +161,10 @@ export function quickbooksOnlineAdapter(d: QuickbooksDeps): LedgerPort {
     return {
       entryId: e.Id, idempotencyKey: key, clientId: books.clientId, month: e.TxnDate.slice(0, 7), date: e.TxnDate,
       lines: (e.Line ?? []).filter((l) => l.DetailType === "JournalEntryLineDetail").map((l) => {
-        const amount = cents(String(l.Amount ?? ""));
-        return { account: numbered(c, l.JournalEntryLineDetail?.AccountRef?.value).AcctNum, amount: fromCents(l.JournalEntryLineDetail?.PostingType === "Credit" ? -amount : amount) };
+        const amount = centsThere(l.Amount === undefined || l.Amount === null ? undefined : String(l.Amount), "a line of its journal entry");
+        const side = l.JournalEntryLineDetail?.PostingType;
+        if (side !== "Debit" && side !== "Credit") throw bad("a line of its journal entry is neither a debit nor a credit");
+        return { account: numbered(c, l.JournalEntryLineDetail?.AccountRef?.value).AcctNum, amount: fromCents(side === "Credit" ? -amount : amount) };
       }),
       ...(reverses ? { reverses } : {}),
     };
