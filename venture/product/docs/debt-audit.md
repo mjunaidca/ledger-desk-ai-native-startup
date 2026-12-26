@@ -72,7 +72,7 @@ Written by Claude on 20 December 2026 (18:30 UTC), read-only, on commit `cd79884
 
 ### A10. `AGENTS.md` drifts from itself and from the code
 - **Where:** `venture/product/AGENTS.md` lines 16 and 74 (two `## Never` sections), lines 28 and 84, line 95.
-- **Evidence:** the two Never lists say different things (one says "through the door", the other "through `LedgerPort`"; only the second forbids posting into a month that is not open). Lines 28 and 84 still name "one known exception until step 18". Line 95 still says `src/` holds step 16's code. The header says version 3 of 12 December is "not confirmed by me yet".
+- **Evidence:** the two Never lists say different things (one says "through the door", the other "through `LedgerPort`"; only the second forbids posting into a month that is not open). Lines 28 and 84 still name "one known exception until step 18". Line 95 still says `src/` holds step 16's code. The header said version 3 of 12 December is "not confirmed by me yet" (confirmed on 26 December 2026).
 - **At 10×:** every new session reads both lists and follows whichever it meets first. A rule that lives in only one copy is easy to lose when someone tidies the file.
 
 ### A11. A command that does not exist

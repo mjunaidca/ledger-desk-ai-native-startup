@@ -1,6 +1,6 @@
 # Ledger Desk: architecture (version 3)
 
-*Version 3, drafted by Claude on 12 December 2026 from my sketch below, for the product chosen at the Idea gate and the slice chosen on 12 December 2026 (`venture/docs/decision-log.md`). The sketch lines were agreed with me one at a time; everything under the sketch is Claude's draft and is not confirmed by me yet. Sources: the step 17 README, the "What you will build" sections of steps 18 to 24, `docs/universal-ai-application.md`, the expert's Rulebook v1 in `venture/ksor/`, the step 16 code and two experiments in `step-17-architecture-scope-and-claude-md/evidence/`. Version 2 (10 December 2026, one shop as the customer) is kept in that folder's `drafts-v2/`; version 1 in `drafts-v1/`.*
+*Version 3, drafted by Claude on 12 December 2026 from my sketch below, for the product chosen at the Idea gate and the slice chosen on 12 December 2026 (`venture/docs/decision-log.md`). The sketch lines were agreed with me one at a time; everything under the sketch was drafted by Claude and confirmed by me on 26 December 2026. Sources: the step 17 README, the "What you will build" sections of steps 18 to 24, `docs/universal-ai-application.md`, the expert's Rulebook v1 in `venture/ksor/`, the step 16 code and two experiments in `step-17-architecture-scope-and-claude-md/evidence/`. Version 2 (10 December 2026, one shop as the customer) is kept in that folder's `drafts-v2/`; version 1 in `drafts-v1/`.*
 
 ## My sketch (worked out together from 12 December 2026, one line at a time; each line says whose it is)
 

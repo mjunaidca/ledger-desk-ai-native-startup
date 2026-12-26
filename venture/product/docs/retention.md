@@ -1,6 +1,6 @@
 # How long each kind of data is kept
 
-Step 33, 23 December 2026. Written by Claude from the code; built, tested and on staging since 23 December 2026, **not on production**. The limits marked "Claude's draft" were confirmed by the founder on 23 December 2026. What happens when a firm leaves is in `deletion.md`.
+Step 33, 23 December 2026. Written by Claude from the code; built, tested, and on staging and production since 23 December 2026. The limits marked "Claude's draft" were confirmed by the founder on 23 December 2026. What happens when a firm leaves is in `deletion.md`.
 
 ## Deleted by age, every day at 03:00 UTC
 
