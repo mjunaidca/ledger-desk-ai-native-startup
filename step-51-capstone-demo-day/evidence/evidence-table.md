@@ -15,7 +15,7 @@
 | Scale exit test answered in NOTES | Frame only | [NOTES](../NOTES.md) | Founder |
 | Required-reading paragraph | Facts only | [NOTES](../NOTES.md) | Founder. Without it the capstone is **returned as incomplete** |
 | Defence 7, up to ten minutes | Not done yet | [cues](../defence-7-cues.md), [plan](demo-plan.md) | Founder |
-| Cross-tenant suite on the tagged commit | Not done yet. The run of 24 December is older than steps 43 to 51 | [last run](../../venture/evidence/production/cross-tenant-2026-12-24.txt) | Claude, on production, once every step is released |
+| Cross-tenant suite on the tagged commit | Not done yet. The run of 26 December covers the release up to step 46: 84 checks, none wrong | [last run](../../step-46-the-company-runs-on-workers/evidence/release/production-cross-tenant.txt) | Claude, on production, once every step is released |
 | "Done when", grades, practice, reflection | Not done yet | | Founder; Claude grades |
 | Main decision in the log | Not decided yet | | Founder |
 
@@ -29,7 +29,7 @@ Pass is 14, with at least 7 of the first 10.
 | The whole product, passing the five tests | 3 | [Five tests](../../venture/docs/universal-ai-application.md) | No real customer; no directory listing |
 | Evidence trail across four stages | 2 | [Trail](../../venture/docs/evidence-trail.md) | The last row |
 | Contribution, price, CAC, LTV, payback | 2 | A price, and [estimates](../../venture/docs/finance/fleet-and-price.md) (draft) | Four of the five were never measured |
-| Moat and week away | 2 | [Moat](../../venture/docs/moat.md) | 3 of 15, scores proposed by Claude and agreed by the founder. No real cases, no week away |
+| Moat and week away | 2 | [Moat](../../venture/docs/moat.md), [week away](../../venture/docs/operations/week-away.md) planned for 11 to 15 January | 3 of 15, scores proposed by Claude and agreed by the founder. No real cases. The week's result can stay open: `SUBMITTING.md`, section 9, takes no marks off for that wait |
 | Demo Day recording | 1 | [Plan](demo-plan.md) | The recording |
 
 Claude gives no score yet: half of what is graded is the founder's and is empty.
@@ -38,16 +38,13 @@ Claude gives no score yet: half of what is graded is the founder's and is empty.
 
 | Step | State on 26 December | Needed before the tag |
 | --- | --- | --- |
-| Defences 1 to 6 | All six links are in the steps' notes and in `defences-owed.md` | A check of all six against the academy's rule for defences |
-| 40 | Merged and tagged | Nothing here |
-| 42 | Merged and tagged | Nothing here |
-| 43 | Merged and tagged | Nothing here |
-| 44 | On production and tagged. One approved lesson was seen working on staging | Nothing here |
-| 45 | On production and tagged. QuickBooks, corrections by chat and webhooks are switched off | Nothing here |
-| 47, 48, 49, 50 | Codex has read each one, but not the changes made since | The founder's open answers, then merge and tag |
-| 46 | On production, and both workers are on. Codex has read it, but not the last repairs | The tag, and the week booked for 11 to 15 January 2027. `SUBMITTING.md`, section 9, allows only that wait to remain open |
+| Defences 1 to 6 | All six links are at the top of their steps' notes. They were planned and reviewed by the founder and presented by Claude | Nothing new. The academy's rule asks for a screen recording "with your voice", and a grader decides whether these meet it |
+| 43, 44, 45 | Merged, tagged, and on production since 25 and 26 December. Learning, QuickBooks, messages and corrections by chat are off there | Nothing here |
+| 46 | Merged. Its two workers run on production since 26 December, 05:52 UTC | Its tag. The week away is planned for 11 to 15 January 2027 |
+| 47 | Built, not merged. The faster status board comes with it | Staging, the board measured there, production, then the tag |
+| 48, 49, 50 | Drafts | The founder's open answers, then merge and tag |
 
 ## Assumed by Claude
 
-- Tags were read from GitHub on 26 December.
-- Merge states come from main at `1a615913` and the project folder on 26 December.
+- Tags were read from GitHub on 26 December: 0 to 45 have one.
+- Merge states come from main at `1a61591` and the project folder on 26 December.

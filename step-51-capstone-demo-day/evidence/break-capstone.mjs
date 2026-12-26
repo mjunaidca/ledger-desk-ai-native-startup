@@ -6,7 +6,7 @@ import { breakChecks } from "../../step-50-the-company-story/evidence/break-chec
 
 const check = "step-51-capstone-demo-day/evidence/check-capstone.mjs", docs = "venture/docs";
 const gate = `${docs}/scale-gate.md`, trail = `${docs}/evidence-trail.md`, tests = `${docs}/universal-ai-application.md`;
-const isolation = "venture/evidence/production/cross-tenant-2026-12-24.txt", demo = "step-51-capstone-demo-day/evidence/demo-plan.md";
+const isolation = "step-46-the-company-runs-on-workers/evidence/release/production-cross-tenant.txt", demo = "step-51-capstone-demo-day/evidence/demo-plan.md";
 breakChecks(check, [
   ["the $37 price becomes $370", gate, "$37 above", "$370 above", 'says "'],
   ["a figure changes in the source only", `${docs}/finance/fleet-and-price.md`, "| $2,219.88 | 103 |", "| $2,219.88 | 104 |", 'says "104"'],
@@ -15,6 +15,8 @@ breakChecks(check, [
   ["the page says some checks went wrong", tests, "84 checks were made and 0 went wrong", "84 checks were made and 3 went wrong", 'says "'],
   ["somebody replied after all", `${docs}/funnel.md`, "| Replied | 0 | 0% | 0 |", "| Replied | 0 | 0% | 1 |", 'says "'],
   ["a rehearsal found 2 of 3", "venture/evidence/pilots/week-01.md", /(\| Rehearsal firm 1, the founder as reviewer[^|]*\|[^|]*\| )3 of 3/, "| Rehearsal firm 1, the founder as reviewer | x | 2 of 3", '2 of 3"'],
+  ["the adapter passed fewer checks at Intuit", "step-45-your-moat/evidence/sandbox/README.md", "all 17 shared checks.**", "all 16 shared checks.**", 'says "all 17"'],
+  ["the check took longer than the talks say", gate, "10 to 20 minutes", "10 to 40 minutes", 'says "40"'],
   ["the demo names another firm", demo, "Made-up Test Firm 29", "Made-up Test Firm 30", "firm 30"],
   ["the demo's client is not the one that ran", demo, /^\| Client \| `\w+`/m, "| Client | `nobody`", 'says "nobody"'],
   ["a new figure with no source", gate, "**Ledger Desk has 0 customers", "It saves 40% of a reviewer's time. **Ledger Desk has 0 customers", '"40%" has no source'],

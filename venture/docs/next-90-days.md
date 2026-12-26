@@ -1,8 +1,8 @@
 # The next ninety days
 
-*Step 51, 24 December 2026. **The three things are the founder's to choose, and are empty.** Claude has listed only what is already promised and what is open.*
+*Step 51, 24 December 2026, brought up to date on 26 December. **The three things are the founder's to choose, and are empty.** Claude has listed only what is already promised and what is open.*
 
-Ninety days from 24 December 2026 end on 24 March 2027.
+Ninety days from 26 December 2026 end on 26 March 2027.
 
 ## My three things
 
@@ -16,9 +16,10 @@ Ninety days from 24 December 2026 end on 24 March 2027.
 
 | Date | What | Source |
 | --- | --- | --- |
-| 25 December | Defence 4; first scheduled weekly brief | [step 27](../../step-27-the-pmf-verdict/NOTES.md), [weekly brief](operations/spec-weekly-brief.md) |
 | 27 December | Look again at the speed of the slow screens. The fix is due before a firm with more than eight clients starts, not on this day | [decision log](decision-log.md), 24 December; [plan](../../step-51-capstone-demo-day/status-board-speed-plan.md) |
-| 31 December | The five talks about proving balances end; none were held | [test log](../evidence/tie-out-test-log.md) |
+| 28 December | Production's first weekly brief is due | [deploy page](../product/docs/deploy.md) |
+| 31 December | The test about proving balances ends. Its log has no rows | [test log](../evidence/tie-out-test-log.md) |
+| 11 to 15 January | The week away. Its log is due by 18 January | [week away](operations/week-away.md) |
 | 30 January | Back to Launch if no real firm has started a month | [launch gate](launch-gate.md) |
 | 31 January | The PMF targets end. 0 signed months sends the company back to step 26 or 15 | [PMF verdict](pmf-verdict.md) |
 
@@ -27,13 +28,13 @@ Ninety days from 24 December 2026 end on 24 March 2027.
 In no order. Claude recommends none before the founder picks.
 
 - **Selling:** ask firms for a first month; submit the directory listing; phone ten firms
-- **Proof:** collect 20 real hard cases with the accountant; time one reviewer's month
-- **Running without me:** the week away, with two internal workers on (step 46); a second person with access
-- **Product:** the slow status board, on staging; a page to connect QuickBooks; a lesson used in a real firm's month (step 44)
+- **Proof:** collect 20 real hard cases with the accountant; time one reviewer's month; ask firms what waiting for the client costs them, which three of three named as the slow part ([synthesis](../evidence/interviews/synthesis-2.md))
+- **Running without me:** the week away; answer one case myself; a second person with access
+- **Product:** the slow status board, on staging; a page to connect QuickBooks
 - **Protection:** a lawyer reads the terms; an outsider tests the security
 
 **One test for each pick:** would it still matter if no firm says yes by 30 January?
 
 ## Assumed by Claude
 
-- The ninety days start on the day this page was drafted. Move them if Demo Day is later.
+- The ninety days start on 26 December. Move them if Demo Day is later.

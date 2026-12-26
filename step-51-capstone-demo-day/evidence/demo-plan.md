@@ -1,6 +1,6 @@
 # Demo Day: a plan for ten minutes
 
-*Step 51, 24 December 2026. Drafted by Claude. It says what to show and in which order. The words are the founder's.*
+*Step 51, 24 December 2026, brought up to date on 26 December. Drafted by Claude. It says what to show and in which order. The words are the founder's.*
 
 **Only made-up firms are shown.** There is no customer who could give permission. Say so in the first minute.
 
@@ -44,4 +44,5 @@
 ## Assumed by Claude
 
 - Staging is the place to show, because a rehearsal there touches nobody. The founder may prefer production's made-up client; then every line in the table changes together.
+- The screens look different since 26 December's design release on staging. Practise once on the new ones.
 - The made-up firm and its reviewer's passkey are still on staging. Claude did not open staging to check.

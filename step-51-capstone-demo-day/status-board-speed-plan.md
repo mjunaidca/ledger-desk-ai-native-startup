@@ -4,6 +4,8 @@
 
 **Added on 25 December 2026:** change A below is built, and not yet released. On a local database it takes three clients from 156 transactions to 108. Staging has not been measured with it.
 
+**Added on 26 December 2026:** with the new design and change A on staging, three clients took 5.4 to 5.8 seconds, so the target is not met ([runs](../step-47-enterprise-ready/evidence/status-board-staging.md)). A second fix is built and comes with step 47's release. Its author expects 1.5 to 2 seconds. That is an estimate, not a measurement.
+
 ## The problem
 
 The status board shows how every client's month stands. On staging it took about 1.7 seconds for 2 clients in one firm and **6.1 seconds for 3 clients** in another ([measured 24 December](../step-38-generative-ui/evidence/staging-dashboard.txt)). For 20 clients it would be about 28 seconds, [worked out in step 38](../step-38-generative-ui/NOTES.md) and never measured. It must be fixed before a firm with more than eight clients starts.

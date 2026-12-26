@@ -15,7 +15,7 @@ const pages = [
 const gate = `${docs}/scale-gate.md`, trail = `${docs}/evidence-trail.md`, traction = `${docs}/traction.md`, tests = `${docs}/universal-ai-application.md`;
 const questions = `${docs}/three-questions.md`, ninety = `${docs}/next-90-days.md`, notes = `${step}/NOTES.md`, plan = `${step}/status-board-speed-plan.md`, demo = `${step}/evidence/demo-plan.md`;
 const funnel = `${docs}/funnel.md`, fleet = `${docs}/finance/fleet-and-price.md`, pricing = `${docs}/pricing.md`, costs = `${docs}/unit-economics.md`, launch = `${docs}/launch-gate.md`;
-const pilots = "venture/evidence/pilots/week-01.md", isolation = "venture/evidence/production/cross-tenant-2026-12-24.txt";
+const pilots = "venture/evidence/pilots/week-01.md", isolation = "step-46-the-company-runs-on-workers/evidence/release/production-cross-tenant.txt";
 const rehearsal = "step-29-the-worker-platform/evidence/staging/month-2026-12-21.txt", counted = `${step}/evidence/status-board/result.txt`;
 
 const sent = /^\| Reached with a first message \| (\d+) \| \| (\d+) \|\n(?:\|[^\n]*\n)?\| Replied \| (\d+) \| \S+ \| (\d+) \|/;
@@ -29,7 +29,8 @@ const claims = {
     { says: /\*\*(\d+ of \d+) real hard cases\*\* are in it/, from: `${docs}/moat.md`, has: /Real cases from a working accountant: (\d+ of \d+)\./ },
     { says: /On (\d+) new ones, after it was given freer tools, it got (\d+) right and plain Claude (\d+)/, from: `${docs}/moat.md`, has: /On (\d+) new cases by an AI expert our worker got (\d+) right with our rules and \d+ without them, and plain Claude got (\d+)/ },
     { says: /our worker did worse than plain Claude: (\d+) right of (\d+), against (\d+)/, from: "step-45-your-moat/evidence/hard-cases/README.md", has: /^\*\*Our worker loses to plain Claude: (\d+) right of (\d+), against (\d+)\.\*\*/ },
-    { says: /passed all (\d+) shared checks in Intuit's practice companies, on (one) run/, from: "step-45-your-moat/evidence/sandbox/README.md", has: /\*\*Pass on its (one) run: all (\d+) shared checks\.\*\*/, read: ([n, count]) => [count, n] },
+    { says: /the adapter passed (all \d+) shared checks/, from: "step-45-your-moat/evidence/sandbox/README.md", has: /\*\*Pass on its one run: (all \d+) shared checks\.\*\*/ },
+    { says: /the check took (\d+) to (\d+) minutes/, from: "venture/evidence/interviews/synthesis-2.md", has: /Where the time to check was given, it was (\d+) to (\d+) minutes/ },
     { says: /^\| Price \| (\$\d+) a signed client month up to (\d+) transactions, (\$\d+) above/, from: pricing, has: /^\| Price \| \*\*(\$\d+)\.00\*\* for each signed client month of up to (\d+) bank and card transactions, \*\*(\$\d+)\.00\*\* above/ },
     { says: /and (\$[\d.]+) for each transaction above (\d+)\. Nobody/, from: pricing, has: /^\| Above (\d+) \| \*\*(\$[\d.]+)\*\*/, read: swap },
     { says: /The estimate is (\$[\d.]+) left of (\$\d+) \((\d+) transactions\)/, from: fleet, has: /^\| Small, (\d+) transactions \| (\$\d+)\.00 \| \S+ \| \S+ \| (\$[\d.]+) \|/, read: ([size, price, left]) => [left, price, size] },
@@ -43,6 +44,7 @@ const claims = {
     { says: /It takes (half) the files to be small \(\$25\) and half bigger \(\$37\)/, from: fleet, has: /if (half) are small and half are bigger/ },
     { says: /made-up jobs: (\d+) of the (\d+) decided that week/, from: "venture/evidence/step-25/weekly-report-dev-2026-12-19-2.txt", has: /^Model calls made: 59[\s\S]*?^Accepted without correction: (\d+) of (\d+) / },
     { says: /"(going back if nothing works till 30th Jan)" \(the founder's words, 24 December; "works" means (one real firm starts a month)/, from: launch, has: /"(going back if nothing works till 30th Jan)" [\s\S]*?What counts as "works": (one real firm starts a month)/ },
+    { says: /became a case after about (\d+) minutes/, from: "step-46-the-company-runs-on-workers/evidence/production/README.md", has: /About (\d+) minutes after it was sent/ },
     { says: /^\| \[Launch\]\(launch-gate\.md\), (\d+) December \| (Go on to Scale, with growth not met) \|/, from: launch, has: /^\*\*(Go on to Scale, with growth not met)\.\*\*[\s\S]*?options worded by Claude, (\d+) December/, read: swap },
   ],
   [trail]: [
@@ -56,11 +58,13 @@ const claims = {
   ],
   [traction]: [
     { says: /^\| Firms written to \| (\d+): (\d+) owners and (\d+) practices, (\d+) replies/, from: funnel, has: sent, read: total },
-    { says: /^\| Talks held \| (\d), all with people the founder knows/, from: "venture/evidence/interviews/synthesis-1.md", has: /^## Who the (five) are/, read: () => ["5"] },
+    { says: /^\| Talks held \| 10\. The first (\d) were all with people the founder knows/, from: "venture/evidence/interviews/synthesis-1.md", has: /^## Who the (five) are/, read: () => ["5"] },
+    { says: /Of the 5 written up on \d+ December, (\d) were with accounting firms and (\d) with/, from: "venture/evidence/interviews/synthesis-2.md", has: /^### Accounting firms \((\d)\)[\s\S]*?^### A company's own finance \((\d)\)/ },
     { says: /^\| Provider bills, 1 to (23) December \| (\$[\d.]+) \|/, from: costs, has: /really billed, 1 to (\d+) December 2026[\s\S]*?^\| Anthropic \| (\S+) \|[^\n]*\n\| Cloudflare \| (\S+) \|/, read: ([day, ai, cloud]) => [day, (Number(ai) + Number(cloud)).toFixed(2)] },
   ],
   [questions]: [
     { says: /(\d+) firms written to, (\d+) trades owners and (\d+) accounting practices, with different messages\. (\d+) replies/, from: funnel, has: sent, read: total },
+    { says: /passed (all \d+) shared checks/, from: "step-45-your-moat/evidence/sandbox/README.md", has: /\*\*Pass on its one run: (all \d+) shared checks\.\*\*/ },
     { says: /\[checks (twelve) balances\]/, from: `${docs}/scope.md`, has: /\*\*Proves (twelve) balances/ },
   ],
   [tests]: [
@@ -90,8 +94,8 @@ const elsewhere = [
 ];
 // Phrases a person has read whose numbers are dates, step numbers, counts of parts, or the founder's own.
 const known = {
-  [gate]: ["**Ledger Desk has 0 customers and has earned $0.**", "0 of 20 real hard cases, 0 integrations used", "3 of 15 on the five moats", "at 08:00 in Pakistan", "are booked for 11 to", "**0 customers use any of them.**", "4.5 out of 10 for the step and 8.5 out of 20 for the capstone"],
-  [traction]: ["accounting firms | **0** |", "trades owners | **0** (no longer", "started a month | **0** |", "letters of intent | **0** |", "| Revenue | **$0** |", "without its founder | **0**;", "five days are booked for 11 to", "| Prototype sessions | 5 |", '"Signed pilots: 0"'],
+  [gate]: ["**Ledger Desk has 0 customers and has earned $0.**", "0 of 20 real hard cases, 0 integrations used", "3 of 15 on the five moats", "is planned for 11 to", "**0 customers use any of them.**", "4.5 out of 10 for the step and 8.5 out of 20 for the capstone"],
+  [traction]: ["accounting firms | **0** |", "trades owners | **0** (no longer", "started a month | **0** |", "letters of intent | **0** |", "| Revenue | **$0** |", "without its founder | **0**;", "five days are planned for 11 to", "([synthesis 1", "[synthesis 2", "Of the 5 written up on", "8 of the 10 count toward", "| Prototype sessions | 5 |", '"Signed pilots: 0"'],
 };
 
 const problems = [];

@@ -11,7 +11,7 @@ Hours:
 
 ## What was done
 
-*Written by Claude, 24 December 2026, and brought up to date on 25 December.*
+*Written by Claude, 24 December 2026, and brought up to date on 26 December.*
 
 Claude gathered the evidence from steps 9 to 50 and drafted the pages below. **The product itself was not changed, nothing was released, sent or recorded, and no money was spent.** The founder has not read them yet.
 
@@ -23,7 +23,7 @@ Claude gathered the evidence from steps 9 to 50 and drafted the pages below. **T
 - For Demo Day: [plan](evidence/demo-plan.md), [ten hard questions](evidence/hard-questions.md), [Defence 7 cues](defence-7-cues.md)
 - [After your first pick](evidence/after-your-first-pick.md): don't open it before deciding
 
-**What was checked:** local links, 47 claims against the files they come from, and a scan for private details ([check](evidence/check-capstone.mjs), [result](evidence/check-result.txt)). It compares figures and a few key words, and can't tell whether a sentence is fair. The pages were broken on purpose in 15 ways and the check noticed each ([record](evidence/guards-broken.txt)). One test script of the product changed after Codex's review: the production isolation suite no longer counts a server error as an answer.
+**What was checked:** local links, 51 claims against the files they come from, and a scan for private details ([check](evidence/check-capstone.mjs), [result](evidence/check-result.txt)). It compares figures and a few key words, and can't tell whether a sentence is fair. The pages were broken on purpose in 17 ways and the check noticed each ([record](evidence/guards-broken.txt)). One test script of the product changed after Codex's review: the production isolation suite no longer counts a server error as an answer.
 
 ## Main decision
 
@@ -74,11 +74,11 @@ Claude has given no grade: half of what is graded is mine and is empty. **Codex 
 
 | # | What it found | What was done |
 | --- | --- | --- |
-| 1 | The isolation evidence was told too strongly, and one check in the production suite could count a server error as an answer | **Wording and suite fixed.** The run itself stands: every one of those calls answered 200. **Still to do:** run it on the final build. The run of 24 December says nothing about steps 43 to 51 |
+| 1 | The isolation evidence was told too strongly, and one check in the production suite could count a server error as an answer | **Wording and suite fixed.** The run itself stands: every one of those calls answered 200. It was run again on 26 December on the release up to step 46: 84 checks, none wrong. **Still to do:** run it on the final build |
 | 2 | The checker passed wrong claims | **Fixed.** Each claim is compared with the file linked beside it, a missing file is a problem, the isolation run's lines are counted against its summary, and `--filled` looks at all my empty lines |
 | 3 | Test 1 rested on pictures and tool choice | **Wording fixed,** now "shown in part". **Still to do:** record one made-up month from start to signature in Claude, and one in ChatGPT |
 | 4 | The demo could stop in the middle | **Fixed in the plan:** a signing step, and one firm, client and place. The month to show is chosen the day before |
-| 5 | Two dates went past their source | **Fixed.** My words of 23 December are quoted, with where they come from. On 27 December I look at the speed again; the fix is due before a firm with more than eight clients starts |
+| 5 | Two dates went past their source | **Fixed.** My words of 23 December are quoted, with where they come from. On 27 December I look at the speed again; the fix is built and waits for step 47's release. It is due before a firm with more than eight clients starts |
 | 6 | "132 firms" mixed two groups | **Fixed:** 117 trades owners and 15 accounting practices |
 | 7 | The gate left out the extra price and the mix of files | **Fixed** |
 | 8 | The speed test would accept a failed board | **Fixed,** and run again on the joined code: the same counts. Asked for a client that isn't theirs, it now fails |
@@ -87,7 +87,7 @@ Claude has given no grade: half of what is graded is mine and is empty. **Codex 
 
 ## Tenant isolation
 
-Not done yet on this step's commit. The last run on production was on 24 December, before steps 43 to 51 ([run](../venture/evidence/production/cross-tenant-2026-12-24.txt)). The demo will show made-up firms only.
+Not done yet on this step's commit. The last run on production was on 26 December, on the release up to step 46: 84 checks, none wrong ([run](../step-46-the-company-runs-on-workers/evidence/release/production-cross-tenant.txt)). The demo will show made-up firms only.
 
 ## Practice questions
 

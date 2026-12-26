@@ -6,7 +6,7 @@
 
 | Part | What the evidence shows today | In one line |
 | --- | --- | --- |
-| 1. The company runs without its founder | **Not shown** | No week away has been held yet, and nobody but the founder can approve |
+| 1. The company runs without its founder | **Not shown** | Two of our own jobs run on workers on production since 26 December. The week away is planned for 11 to 15 January, and nobody but the founder can approve |
 | 2. The moat holds | **Not shown** | 0 of 20 real hard cases, 0 integrations used by a customer, 3 of 15 on the five moats, scores that Claude proposed and the founder agreed to. The founder chose on 25 December to build the hard cases first. On cases written by an AI our worker did worse than plain Claude, as the table below shows |
 | 3. It earns more than it costs, and keeps improving | **Not met** | Nobody has paid, so there is no contribution, cost per customer, lifetime value or payback |
 
@@ -19,9 +19,10 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 | For | Against |
 | --- | --- |
 | Cadence, spec template and bug triage are written ([cadence](operations/cadence.md), [triage](operations/bug-triage.md)) | Used for hours, not weeks. No real report has met the triage ([launch gate](launch-gate.md)) |
-| A weekly brief is built and on staging since 24 December ([release](../../step-42-the-founder-operating-system/evidence/staging/release.txt)) | Its first scheduled run was due on 25 December at 08:00 in Pakistan, and no file here records it. Production doesn't send it |
+| A weekly brief is built and on staging since 24 December ([release](../../step-42-the-founder-operating-system/evidence/staging/release.txt)) | It has sent itself once, about made-up firms, and Telegram accepted it. Nobody recorded reading it ([record](../../step-42-the-founder-operating-system/evidence/staging/first-scheduled-run.txt)). Production's first is due on 28 December ([deploy page](../product/docs/deploy.md)) |
 | Two weeks of the founder's work are sorted into what only they can do and what a worker could ([audit](operations/founder-audit.md)) | Rebuilt from records, not a log kept at the time |
-| Two workers for our own company are built, for support messages and for late months. A five-day simulation lost no message ([log](../../step-46-the-company-runs-on-workers/evidence/five-day-simulation.md)) | **Both are on in production since 26 December, with made-up messages only** ([record](../../step-46-the-company-runs-on-workers/evidence/production/README.md)). Claude, not the founder, closed the first case there. The five days away are booked for 11 to 15 January 2027 and have not happened ([week away](operations/week-away.md)). The second person is an AI, which can remind and pause but not approve, by the founder's choice |
+| Two workers for our own company, for support messages and for late months, are **on in production since 26 December** ([release](../../step-46-the-company-runs-on-workers/evidence/release/README.md)). A made-up serious message became a case after about 28 minutes, and a made-up small one was filed ([record](../../step-46-the-company-runs-on-workers/evidence/production/README.md)) | Tried with made-up messages only. Claude sent them and closed the case at the founder's keyboard, so the founder has not yet answered one there. Telegram accepted the alert; its arrival on the phone was not seen |
+| A five-day simulation lost no message ([log](../../step-46-the-company-runs-on-workers/evidence/five-day-simulation.md)) | **The real week has not happened.** It is planned for 11 to 15 January 2027 ([week away](operations/week-away.md)). The second person is an AI, which can remind and pause but not approve, so its own page says the week can't show that the company ran without the founder |
 | | Every release and every severe fault still needs the founder. No second person has access ([incident drill](../product/docs/incident-drill.md)) |
 
 ## 2. The moat holds
@@ -30,7 +31,7 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 | --- | --- |
 | 143 rule documents, approved by a qualified accountant on the founder's report ([index](../ksor/knowledge/index.md)) | A stranger can't check that approval |
 | A runner for the hard cases is built and tested ([moat](moat.md)) | **0 of 20 real hard cases** are in it, so "better than a plain assistant" is not shown. Cases from an AI playing the expert are counted apart. On those our worker did worse than plain Claude: 5 right of 26, against 20 ([what happened](../../step-45-your-moat/evidence/hard-cases/README.md)). On 30 new ones, after it was given freer tools, it got 29 right and plain Claude 30, and the cases were too easy to tell them apart ([result](../../step-45-your-moat/evidence/three-way-test/README.md)) |
-| A public API, two signed messages and a QuickBooks adapter exist ([integration audit](integration-audit.md)) | **0 customers use any of them.** The adapter passed all 17 shared checks in Intuit's practice companies, on one run, before one later change to it ([all runs](../../step-45-your-moat/evidence/sandbox/README.md)). It is switched off, with no page to connect it |
+| A public API, two signed messages and a QuickBooks adapter exist ([integration audit](integration-audit.md)). In Intuit's practice companies the adapter passed all 17 shared checks, on one run ([all runs](../../step-45-your-moat/evidence/sandbox/README.md)) | **0 customers use any of them.** One check was added to the adapter after that run. The adapter and the messages are switched off, and there is no page to connect QuickBooks |
 | Sign-up, billing and records are ours, not an AI app's ([growth and platform risk](growth-and-platform-risk.md)) | Intuit's own tool has been inside Claude since 8 December ([PMF verdict](pmf-verdict.md), section 5) |
 | | The five moats' scores and the answer to the rival were proposed by Claude and agreed by the founder. Nobody has challenged them independently |
 
@@ -45,13 +46,13 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 | AI cost of one month | $0.033 to $0.046, measured in rehearsals on small made-up books | [unit economics](unit-economics.md) |
 | Files needed to break even, on estimates, quotes and assumptions | 7 for the bills apart from the founder's $220 Claude plan, after a first firm starts; 17 with that plan, 33 with the expert paid too, 103 with the founder paid as well. It takes half the files to be small ($25) and half bigger ($37), and no firm has told us its mix | [fleet and price](finance/fleet-and-price.md) (draft) |
 | Autonomy rate (work accepted without correction) | **No real rate, so no trend.** One reading on made-up jobs: 8 of the 10 decided that week | [report](../evidence/step-25/weekly-report-dev-2026-12-19-2.txt) |
-| Cost per job over time | **No trend.** Learning (step 43) and safe releases of what is learned (step 44) are built. One approved lesson came back as the right suggestion on staging, with made-up books. No real job has used one | [step 44's notes](../../step-44-releases-and-typed-tools/NOTES.md) |
+| Cost per job over time | **No trend.** Learning (step 43) and safe releases of what is learned (step 44) are built. On staging, one lesson the founder approved came back as the right suggestion, on made-up books. No firm on production learns, and no real job has used a lesson | [step 44's notes](../../step-44-releases-and-typed-tools/NOTES.md) |
 
 ## How far the gates have come
 
 | Gate | Decision | What was missing then | Has it arrived? |
 | --- | --- | --- | --- |
-| [Idea](idea-gate.md), 11 December | Pivot to accounting firms | A firm that says the work is slow and painful | No. The [test log](../evidence/tie-out-test-log.md) has no rows |
+| [Idea](idea-gate.md), 11 December | Pivot to accounting firms | A firm that says the work is slow and painful | **Not for checking.** Three more accounting firms were heard by 26 December. In all three the slow part was waiting for the client, and where a time was given the check took 10 to 20 minutes ([synthesis](../evidence/interviews/synthesis-2.md)). The planned [test log](../evidence/tie-out-test-log.md) has no rows |
 | [MVP](pmf-verdict.md), 20 December | Adjust and run more cycles | One real firm | No |
 | [Launch](launch-gate.md), 24 December | Go on to Scale, with growth not met | A channel, a customer, a person's drill | No |
 
@@ -88,4 +89,5 @@ Codex reviewed this page and the rest of the step on 24 December 2026, before th
 ## Assumed by Claude
 
 - "Not shown" means nobody has tested it. "Not met" means the numbers it needs don't exist.
-- The step 45 and 49 figures may change when the founder approves those steps.
+- The step 49 figures may change when that step is approved.
+- "By 26 December" is the day the talks were written up. The day of each talk isn't recorded.

@@ -1,6 +1,6 @@
 # Traction
 
-*Step 51, 24 December 2026. Gathered by Claude. Zero is written as zero.*
+*Step 51, 24 December 2026, brought up to date on 26 December. Gathered by Claude. Zero is written as zero.*
 
 | Measure | Today | Evidence |
 | --- | --- | --- |
@@ -11,14 +11,14 @@
 | Revenue | **$0** | [unit economics](unit-economics.md) |
 | Measured contribution per client month | **None** | [unit economics](unit-economics.md) |
 | Autonomy rate on real work | **None** | [PMF verdict](pmf-verdict.md), section 4 |
-| Days the company ran without its founder | **0**; five days are booked for 11 to 15 January 2027 | [week away](operations/week-away.md) |
+| Days the company ran without its founder | **0**; five days are planned for 11 to 15 January 2027 | [week away](operations/week-away.md) |
 
 ## What did happen
 
 | Activity | Count | Evidence |
 | --- | --- | --- |
 | Firms written to | 132: 117 owners and 15 practices, 0 replies | [funnel](funnel.md) |
-| Talks held | 5, all with people the founder knows | [synthesis](../evidence/interviews/synthesis-1.md) |
+| Talks held | 10. The first 5 were all with people the founder knows ([synthesis 1](../evidence/interviews/synthesis-1.md)). Of the 5 written up on 26 December, 3 were with accounting firms and 2 with a company's own accountant. 8 of the 10 count toward step 12's ten | [synthesis 2](../evidence/interviews/synthesis-2.md) |
 | Prototype sessions | 5 | [sessions](../evidence/prototype-sessions.md) |
 | Provider bills, 1 to 23 December | $18.87 | [unit economics](unit-economics.md) |
 
@@ -26,4 +26,5 @@
 
 ## Assumed by Claude
 
+- How the founder knows the last five people isn't recorded.
 - "Signed pilots: 0" rests on the verdict of 20 December and on no later file saying otherwise.

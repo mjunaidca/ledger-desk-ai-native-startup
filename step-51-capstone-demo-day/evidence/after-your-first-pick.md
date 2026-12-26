@@ -8,7 +8,7 @@
 
 1. **There is no company to run yet.** Without a customer, five quiet days would show that nothing happened, not that the work went on.
 2. **Every important path ends with one person.** Releases, severe faults, sales, the accountant's questions and the passkeys all need the founder. The [incident drill](../../venture/product/docs/incident-drill.md) had an AI as the helper, and nobody else has access.
-3. **The operating rules are hours old.** The brief has arrived on its own schedule once, about made-up firms, and the two weeks of work behind the audit were rebuilt from records.
+3. **The operating rules are days old.** The brief has arrived on its own schedule once, about made-up firms, and the two weeks of work behind the audit were rebuilt from records.
 4. **The accountant is a second single point.** One person approves the rules and there is nobody to stand in.
 5. **The way back is close.** By 30 January one real firm must have started a month. Calling the company ready before then would contradict the founder's own line.
 
