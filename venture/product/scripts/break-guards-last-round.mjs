@@ -8,6 +8,7 @@ import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const ONE = "test/month/one-look.test.ts", LOOK = "test/native/last-look.node.ts", UP = "test/document-upload.test.ts";
+const PAGES = "test/month/one-look-pages.test.ts", SET = "test/document-set.test.ts"; // After Codex's third reading, points 2 and 5.
 const TOOLS = "src/tools/index.ts", UPLOAD = "src/search/upload.ts";
 /** name, the test that must fail, the edits, its file */
 const BREAKS = [
@@ -20,6 +21,25 @@ const BREAKS = [
   ["upload: it counts from its ID", /it counts from when its ID was asked for/, [[UPLOAD, "new Date(asked).toISOString()", "deps.now().toISOString()"]], UP],
   ["upload: unfinished old work counts as oldest", /begun before the release and is queued/, [[UPLOAD, "asked === undefined ? BEFORE_ALL :", "asked === undefined ? deps.now().toISOString() :"]], UP],
   ["upload: who gets an ID", /gives an uploadId to the people/, [["src/api/v1.ts", 'if (route === "upload_id") return json(200, { uploadId: newUploadId(new Date()) });', ""]], UP],
+  ["third: the API asks the role with the client", /API: a reviewer's session/, [["src/api/v1.ts", 'if (!may(member.roles, action)) return refuse(403, "Your role cannot do this.");', ""]], PAGES],
+  ["third: a stopped month's reason", /API: the list of stopped months/, [["src/api/v1.ts", 'await mine("answer_question")', "await deps.myClients(caller.firmId, caller.userId)"]], PAGES],
+  ["third: the approval link's page", /PAGE LINK/, [["src/approval/page.ts", "notForThem(caller, c.clientId, act,", 'notForThem(caller, c.clientId, "get_job_status",']], PAGES],
+  ["third: the page that carries a month on", /PAGE RESUME/, [["src/approval/page.ts", 'clientId, "resume_month", "Only', 'clientId, "get_job_status", "Only']], PAGES],
+  ["third: a paper on the page", /PAGE DOCUMENT/, [["src/approval/page.ts", "return may(member.roles, action) ? null : refuse(403, theirRole);", "return null;"]], PAGES],
+  ["third: a brought-in month", /IMPORT/, [["src/import/touched.ts", "const me = await d.store.memberFor(caller.firmId, caller.userId, clientId);", 'const me = (await d.store.memberFor(caller.firmId, caller.userId, clientId)) && { kind: "human", roles: ["reviewer"] as const };']], PAGES],
+  ["third: a list of clients", /LIST/, [["src/auth/clients-where.ts", 'return mine.filter((_, i) => looks[i]?.kind === "human" && may(looks[i].roles, action));', "return mine;"]], PAGES],
+  ["third: a question about the books", /TOOL BOOKS/, [[TOOLS, "(await ctx.store.memberFor(person.firmId, person.userId, args.clientId))?.roles", "(await ctx.store.member(person.firmId, person.userId))?.roles"]], PAGES],
+  ["third: totals only", /TOOL MONTH/, [[TOOLS, "return !member || totalsOnly(member.roles);", "return member ? totalsOnly(member.roles) : false;"]], PAGES],
+  ["third: the month's own role", /TOOL MONTH/, [[TOOLS, "(await ctx.store.memberFor(who.firmId, who.userId, args.clientId))?.roles ?? []", "(await ctx.store.member(who.firmId, who.userId))?.roles ?? []"]], PAGES],
+  ["third: an answer that moves a line", /TOOL ANSWER/, [[TOOLS, "const member = await ctx.store.memberFor(who.firmId, who.userId, args.clientId);", "const member = await ctx.store.member(who.firmId, who.userId);"]], PAGES],
+  ["third: the connector, how a month stands", /CONNECTOR JOB/, [["src/mcp/server.ts", "may((await c.store.memberFor(c.person.firmId, c.person.userId, clientId))?.roles, action)", "Boolean(await c.store.memberFor(c.person.firmId, c.person.userId, clientId))"]], PAGES],
+  ["third: the connector, starting a month", /CONNECTOR START/, [["src/mcp/server.ts", "may((await c.store.memberFor(c.person.firmId, c.person.userId, clientId))?.roles, action)", "Boolean(await c.store.memberFor(c.person.firmId, c.person.userId, clientId))"]], PAGES],
+  ["third: the connector's events", /CONNECTOR EVENTS/, [["src/mcp/server.ts", "theirs.filter((t) => mayHear(name, now.get(t.clientId)!))", "theirs"]], PAGES],
+  ["third: the dashboard's clients", /DASHBOARD/, [["src/tools/dashboard.ts", '(await clientsWhere(store, person, "show_dashboard"))', "[...(await store.clientsOf(person.firmId, person.userId))]"]], PAGES],
+  ["third: a set with one missing", /PART/, [["src/dsor/door.ts", "if (missing > 0) throw", "if (false as boolean) throw"]], SET],
+  ["third: one that ran out counts as missing", /GONE/, [["src/dsor/parts.ts", '["INVALIDATED", "EXPIRED", "CANCELLED"]', '["CANCELLED"]']], SET],
+  ["third: another document's entry doesn't count", /PART/, [["src/dsor/parts.ts", "documentOf(x) === document && ", ""]], SET],
+  ["third: the reason in words", /SAID/, [["src/month/work.ts", 'link.proposalId && r.code === "POLICY_DENIED" ? "part_missing" : r.code', "r.code"]], SET],
 ];
 
 function run(dir, file) {
@@ -49,7 +69,8 @@ async function one([name, expected, edits, file]) {
     // Only the test written for the guard counts (Codex, round 1): another one failing proves nothing about it.
     return { name, noticed: name === "(nothing broken)" ? code === 0 : failed.some((f) => expected.test(f)) && /Tests\s+\d+ failed/.test(out), why: failed.join(" | ") || out.slice(-400) };
 }
-const waiting = [["(nothing broken)", /./, [], ONE], ["(nothing broken)", /./, [], LOOK], ["(nothing broken)", /./, [], UP], ...BREAKS.filter((b) => b[0].includes(process.argv[2] ?? ""))];
+const chosen = BREAKS.filter((b) => b[0].includes(process.argv[2] ?? ""));
+const waiting = [...[...new Set(chosen.map((b) => b[3]))].map((file) => ["(nothing broken)", /./, [], file]), ...chosen];
 const results = [];
 await Promise.all(Array.from({ length: 3 }, async () => { for (let b; (b = waiting.shift()); ) results.push(await one(b)); }));
 for (const r of results) console.log(`${r.noticed ? "ok    " : "MISSED"} ${r.name}: ${r.name === "(nothing broken)" && r.noticed ? "all tests pass" : r.why}`);
