@@ -87,6 +87,7 @@ export function Home() {
         {me && may(me.roles, "write_skill") ? <Button variant="outline" asChild><a href={`/skills?firm=${encodeURIComponent(me.firmId)}`}>Your firm's rules for AI apps</a></Button> : null}
         {me && may(me.roles, "review_lessons") ? <Button variant="outline" asChild><a href={`/lessons?firm=${encodeURIComponent(me.firmId)}`}>What the worker learned</a></Button> : null}
         {me && may(me.roles, "manage_billing") ? <Button variant="outline" asChild><a href={`/billing?firm=${encodeURIComponent(me.firmId)}`}>Your price and bills</a></Button> : null}
+        <OperationsLink />
         <Button variant="outline" asChild><a href="/passkey">Your passkeys (needed to approve or sign)</a></Button>
         <Button variant="outline" asChild><a href="/link">Link WhatsApp or Telegram</a></Button>
         <DisconnectApps />
@@ -163,3 +164,16 @@ function Invite() {
     </form>
   );
 }
+
+/**
+ * The link to our own workers' page (step 46), for a person who may open it and nobody else. Who may is the server's
+ * to say: it answers that page's read only for a person of our own firm, and "No such route" to everyone else.
+ */
+function OperationsLink() {
+  const [mine, setMine] = useState(false);
+  useEffect(() => void api("/api/v1/operations").then((r) => setMine(r.ok), () => undefined), []);
+  return mine ? <Button variant="outline" asChild><a href="/operations">Our workers' cases</a></Button> : null;
+}
+
+// Assumed by Claude:
+// - Asking the operations read once, when the settings open, is cheap enough: every firm but ours gets "No such route" before any database read.

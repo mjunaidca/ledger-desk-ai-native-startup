@@ -19,7 +19,7 @@ const check = (name, ok) => { if (!ok) failed++; console.log(`${ok ? "PASS" : "F
 
 // Playwright's own Chromium, or the installed Chrome with a fresh, empty profile where that is missing (the Mac).
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
-async function open({ role, clients, clientsStatus = 200, stopped = [], stoppedStatus = 200 }) {
+async function open({ role, clients, clientsStatus = 200, stopped = [], stoppedStatus = 200, at = "/", ours = false }) {
   const context = await browser.newContext({ viewport: { width: 1000, height: 800 } });
   const page = await context.newPage();
   const posts = [];
@@ -35,12 +35,14 @@ async function open({ role, clients, clientsStatus = 200, stopped = [], stoppedS
     if (path === "/api/v1/stopped") return json(100, stoppedStatus, stoppedStatus === 200 ? { months: stopped } : { error: "Made-up refusal." });
     if (path.endsWith("/approval-links")) return json(100, 200, { waiting: false });
     if (path.startsWith("/api/v1/months/")) return json(100, 404, { error: "This month has not started." });
+    // Step 46's page of our own workers: the server answers only for a person of our own firm, and "No such route" to everyone else.
+    if (path === "/api/v1/operations" && ours) return json(100, 200, { cases: [], filed: [], faults: [] });
     if (path.startsWith("/api/")) return json(0, 404, { error: "No such route." });
     const file = join(dist, path);
     const use = extname(path) && existsSync(file) ? file : join(dist, "index.html");
     await route.fulfill({ status: 200, contentType: types[extname(use)] ?? "application/octet-stream", body: readFileSync(use) });
   });
-  await page.goto("http://ledger.test/");
+  await page.goto(`http://ledger.test${at}`);
   return { page, posts, context };
 }
 const sees = (page, text, timeout) => page.getByText(text, { exact: true }).first().waitFor({ timeout }).then(() => true, () => false);
@@ -69,6 +71,18 @@ try {
   const x = await open({ role: "reviewer", clients: [], clientsStatus: 403 });
   check("a refusal is shown under the heading", (await sees(x.page, "Made-up refusal.", 12000)) && (await sees(x.page, "Your clients", 500)));
   await x.context.close();
+
+  // 26 December 2026: the settings link to our own workers' page, only for a person the server lets open it.
+  const link = (p) => p.getByRole("link", { name: "Our workers' cases" });
+  const mine = await open({ role: "owner", clients: [], at: "/?view=settings", ours: true });
+  await mine.page.getByRole("link", { name: /Your passkeys/ }).waitFor({ timeout: 8000 });
+  check("settings: a person who may open our own workers' page gets a link to it", await link(mine.page).waitFor({ timeout: 3000 }).then(() => true, () => false) && (await link(mine.page).getAttribute("href")) === "/operations");
+  await mine.context.close();
+  const other = await open({ role: "owner", clients: [], at: "/?view=settings" });
+  await other.page.getByRole("link", { name: /Your passkeys/ }).waitFor({ timeout: 8000 });
+  await wait(1500);
+  check("settings: anyone else, an owner of another firm too, gets no such link", (await link(other.page).count()) === 0);
+  await other.context.close();
 
   // Step 29: a month that stopped is told on the home page, above everything else about the firm's work.
   const months = [{ clientId: "madeup-hvac-1", month: "2026-11", state: "stopped", since: "2026-12-20T22:00:00.000Z", reason: "No allowed model could do the work." }, { clientId: "madeup-hvac-2", month: "2026-11", state: "outcome_unknown", since: "2026-12-20T22:00:00.000Z" }];
