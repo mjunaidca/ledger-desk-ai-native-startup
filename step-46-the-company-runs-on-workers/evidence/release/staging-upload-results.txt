@@ -1,0 +1,116 @@
+
+ ⛅️ wrangler 4.171.1 (update available 4.177.0)
+───────────────────────────────────────────────
+Describing latest instance:
+Workflow Name:         document-ingest-staging
+Instance Id:           doc-190a374f1f4f34f345288f3592aec4f021e541ce2d72f759ed209dbc6b3f3058-5d676e19d36fc7c0
+Version Id:            773ba8c8-6a88-4b1a-a82c-2a422d16131c
+Status:                ✅ Completed
+Trigger:               🔗 Binding
+Queued:                12/26/2026, 9:58:55 AM
+Success:               ✅ Yes
+Start:                 12/26/2026, 9:58:55 AM
+End:                   12/26/2026, 9:59:16 AM
+Duration:              20 seconds
+Last Successful Step:  make-searchable-1
+Steps:
+
+  Name:      make-searchable-1
+  Type:      🎯 Step
+  Start:     12/26/2026, 9:58:55 AM
+  End:       12/26/2026, 9:59:16 AM
+  Duration:  20 seconds
+  Success:   ✅ Yes
+  Output:    "{\"documentId\":\"d3a9e12b-49fa-4fe4-9aec-81506d7ba3a1\",\"version\":1,\"added\":false}"
+┌────────────────────────┬────────────────────────┬────────────┬────────────┐
+│ Start                  │ End                    │ Duration   │ State      │
+├────────────────────────┼────────────────────────┼────────────┼────────────┤
+│ 12/26/2026, 9:58:55 AM │ 12/26/2026, 9:59:16 AM │ 20 seconds │ ✅ Success │
+└────────────────────────┴────────────────────────┴────────────┴────────────┘
+
+ ⛅️ wrangler 4.171.1 (update available 4.177.0)
+───────────────────────────────────────────────
+Describing latest instance:
+Workflow Name:         document-ingest-staging
+Instance Id:           doc-4ea2a4750cb1c4e8dafbc6183ce990651339d11f983aca9c78944178c74bc761-ceb7fb39eb5f0efa
+Version Id:            773ba8c8-6a88-4b1a-a82c-2a422d16131c
+Status:                ✅ Completed
+Trigger:               🔗 Binding
+Queued:                12/26/2026, 9:59:04 AM
+Success:               ✅ Yes
+Start:                 12/26/2026, 9:59:04 AM
+End:                   12/26/2026, 9:59:30 AM
+Duration:              27 seconds
+Last Successful Step:  make-searchable-1
+Steps:
+
+  Name:      make-searchable-1
+  Type:      🎯 Step
+  Start:     12/26/2026, 9:59:04 AM
+  End:       12/26/2026, 9:59:30 AM
+  Duration:  26 seconds
+  Success:   ✅ Yes
+  Output:    "{\"documentId\":\"67a7e6ff-d388-43ec-8b95-8b4598f05e74\",\"version\":1,\"added\":false}"
+┌────────────────────────┬────────────────────────┬────────────┬────────────┐
+│ Start                  │ End                    │ Duration   │ State      │
+├────────────────────────┼────────────────────────┼────────────┼────────────┤
+│ 12/26/2026, 9:59:04 AM │ 12/26/2026, 9:59:30 AM │ 26 seconds │ ✅ Success │
+└────────────────────────┴────────────────────────┴────────────┴────────────┘
+
+ ⛅️ wrangler 4.171.1 (update available 4.177.0)
+───────────────────────────────────────────────
+Describing latest instance:
+Workflow Name:         document-ingest-staging
+Instance Id:           doc-a66de25f6b0d24275acbad991225f1a4d57b3e69d9c7146ab619c5213bba3d85-616472ad84e06482
+Version Id:            773ba8c8-6a88-4b1a-a82c-2a422d16131c
+Status:                ✅ Completed
+Trigger:               🔗 Binding
+Queued:                12/26/2026, 9:59:17 AM
+Success:               ✅ Yes
+Start:                 12/26/2026, 9:59:17 AM
+End:                   12/26/2026, 9:59:35 AM
+Duration:              18 seconds
+Last Successful Step:  make-searchable-1
+Steps:
+
+  Name:      make-searchable-1
+  Type:      🎯 Step
+  Start:     12/26/2026, 9:59:17 AM
+  End:       12/26/2026, 9:59:35 AM
+  Duration:  18 seconds
+  Success:   ✅ Yes
+  Output:    "{\"documentId\":\"8e714f9b-5e9f-46b4-930e-a44865f86ce4\",\"version\":1,\"added\":false}"
+┌────────────────────────┬────────────────────────┬────────────┬────────────┐
+│ Start                  │ End                    │ Duration   │ State      │
+├────────────────────────┼────────────────────────┼────────────┼────────────┤
+│ 12/26/2026, 9:59:17 AM │ 12/26/2026, 9:59:35 AM │ 18 seconds │ ✅ Success │
+└────────────────────────┴────────────────────────┴────────────┴────────────┘
+
+ ⛅️ wrangler 4.171.1 (update available 4.177.0)
+───────────────────────────────────────────────
+Describing latest instance:
+Workflow Name:         document-ingest-staging
+Instance Id:           doc-d7d17c17ecdf70a12481f0c8d18583fef4e9c11bb8c4692ba0d7451ea449cdcc-0a43d8b76d261134
+Version Id:            773ba8c8-6a88-4b1a-a82c-2a422d16131c
+Status:                ✅ Completed
+Trigger:               🔗 Binding
+Queued:                12/26/2026, 9:58:52 AM
+Success:               ✅ Yes
+Start:                 12/26/2026, 9:58:54 AM
+End:                   12/26/2026, 9:59:10 AM
+Duration:              16 seconds
+Last Successful Step:  make-searchable-1
+Steps:
+
+  Name:      make-searchable-1
+  Type:      🎯 Step
+  Start:     12/26/2026, 9:58:54 AM
+  End:       12/26/2026, 9:59:10 AM
+  Duration:  16 seconds
+  Success:   ✅ Yes
+  Output:    "{\"documentId\":\"55954ab2-9ea8-458b-ac8b-812e7c0f2794\",\"version\":1,\"added\":false}"
+┌────────────────────────┬────────────────────────┬────────────┬────────────┐
+│ Start                  │ End                    │ Duration   │ State      │
+├────────────────────────┼────────────────────────┼────────────┼────────────┤
+│ 12/26/2026, 9:58:54 AM │ 12/26/2026, 9:59:10 AM │ 16 seconds │ ✅ Success │
+└────────────────────────┴────────────────────────┴────────────┴────────────┘

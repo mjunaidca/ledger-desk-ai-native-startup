@@ -166,7 +166,7 @@ Codex then read the fixes and said **hold**, with eight smaller points. Two of t
 - **The page can show the words of a lesson that failed a check**, if the version before wrote that check, because it kept a count and no list.
 - **A check that finds something in about 160 lessons of one client can't be saved**, so an older pass still counts. This one was tried on a throwaway database.
 
-**The rule:** no real firm's learning numbers are set on production until the database part that fixes these three is in. It is written as a separate change for the release right after this step.
+**The rule:** no real firm's learning numbers are set on production until the database part that fixes these three is in. It is written as a separate change for the release right after this step. *(Added by Claude, 26 December 2026: that part is on production since 26 December 2026, 05:20 UTC, [record](../step-46-the-company-runs-on-workers/evidence/release/README.md). No firm has been given learning numbers.)*
 
 ### My own try-out on staging
 

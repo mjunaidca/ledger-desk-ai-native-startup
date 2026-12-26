@@ -1,0 +1,44 @@
+Production branch <production branch>, database ledger_desk, as ledger_desk_owner (PostgreSQL 17.12)
+- our own ledger: already there
+- the door's records: already there
+- the worker's questions: already there
+- the case file: already there
+- sign-in's tables (Better Auth): already there
+- the walls between sign-in and the records: already there
+- the AI apps' sign-in tables (Better Auth): already there
+- the wall around the AI apps' sign-in tables: already there
+- WhatsApp and Telegram links: already there
+- the sample client button (step 22): already there
+- the sample client button, for the signed-in person only (step 24): already there
+- removing a linked number (step 24): already there
+- who sent a document (step 24): already there
+- the second sample client, with work in its month (step 24): already there
+- sign-in tries and confirmed reviewers (step 24): already there
+- the wall around those two: already there
+- roles as a list (step 24): already there
+- usage rows and the weekly report (step 25): already there
+- students' and friends' firms, nudges, who started a month and when an entry was proposed (step 25): already there
+- rehearsal firms (step 26): already there
+- the feedback intake (step 26): already there
+- bringing a client's month in (step 26): already there
+- who made each model call, and why it was handed over (step 29): already there
+- company keys for the public API (step 29): already there
+- each client's own connections (step 30): already there
+- deleting a firm that leaves (step 30): already there
+- marking an announcement as sent, mended (25 December 2026): already there
+- search by meaning (step 32): already there
+- the activity log, the access list and the clean-up (step 33): already there
+- who ran the contribution statement (step 36): already there
+- billing (step 37): already there
+- the firm's skills and who may connect (step 39): already there
+- the founder's weekly brief (step 42): already there
+- the worker that learns (step 43): already there
+- names a bank cuts short, in lessons (step 43): already there
+- a lesson returns after three newer months (step 43, rules version 2): already there
+- releases of lessons and the learning budget (step 44): already there
+- why the privacy filter stopped a lesson (step 44): already there
+- what the second review of the releases found (step 44): already there
+- what the third review of the releases found (step 44): added
+- one company, one firm (step 45): added
+- login ledger_worker: already there; password not changed
+- login ledger_auth_login: already there; password not changed

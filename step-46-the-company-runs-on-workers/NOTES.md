@@ -64,7 +64,7 @@ Done when: Both workers run a 5 days simulations
 | A paused worker would still have asked the model | The pause is checked first, and again right before the model |
 | The record said that the AI let a worker go on, though a person's answer did | It names the person |
 
-**The second look, 26 December 2026: 5 of 10.** Every finding was real again. The repairs are in the code and not released.
+**The second look, 26 December 2026: 5 of 10.** Every finding was real again. The repairs are on production since 26 December 2026, 05:20 UTC ([record](evidence/release/README.md)). Our own workers are switched off there: no firm is named as ours.
 
 | Finding | Now |
 | --- | --- |
@@ -102,7 +102,7 @@ Done when: Both workers run a 5 days simulations
 | Other calls to AI models | $0.00 | None was made: the tests and the simulation use recorded answers ([test runs](evidence/test-runs.md)) |
 | **Recorded in all** | **$0.0179** | The sum of the rows above |
 | Building with Claude, and Codex's review | Not recorded | Done inside my subscriptions |
-| Hosting, database and GitHub | Not recorded | Not split by step. Nothing of this step is released |
+| Hosting, database and GitHub | Not recorded | Not split by step. On production since 26 December 2026, with our own workers switched off |
 
 ## Waiting on time
 
