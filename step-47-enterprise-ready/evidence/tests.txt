@@ -36,7 +36,7 @@ After Codex's third reading, the same day, on the repaired version:
 12 new or changed tests failed before the repairs (7 for the firm's sign-in, 5 for the board). After them:
 product's own tests, 3,313 run: all passed. Database tests, 1,281 run: 1,280 passed, 1 skipped. Typecheck: clean. Architecture check: passed.
 Connector eval and release gate tests, which cost nothing: 28 of 28 passed.
-The guards broken again, and the new ones: guards-broken.txt, last part. Two were missed at first; the code was right both times, and two tests were made stricter. The sign-in's 47 tests passed again after that; the rest was not run again. This version has not been on staging yet.
+The guards broken again, and the new ones: guards-broken.txt, last part. Two were missed at first; the code was right both times, and two tests were made stricter. The sign-in's 47 tests passed again after that; the rest was not run again. This version is on staging since about 10:10 UTC on 26 December (667f0eaf); its looks there are recorded afterwards.
 
 Not run: a real identity provider, the paid model tests.
 

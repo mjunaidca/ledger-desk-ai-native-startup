@@ -29,7 +29,7 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | Mock procurement call | [Five questions](../venture/docs/enterprise/mock-procurement-call.md). **The buyer was made up and played by Claude.** Two answers would stop a deal: who pays for a wrong entry, and how fast we tell a firm about a leak |
 | Second review (Codex) | Three readings, 5/10 each, the last on 26 December. Each time Claude fixed what was found afterwards; the last fixes haven't been read. See below |
 | Security review of the sign-in code (a separate Claude, not Codex) | Done, on the version before the fixes: not safe to release. See below |
-| On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). That is the version **before** the fixes that followed Codex's third reading; the repaired one is not on staging yet |
+| On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). That is the version **before** the fixes that followed Codex's third reading; the repaired one (`667f0eaf`, stamp `e2b036c3`) is there since about 10:10 UTC, and what was looked at on it is written down afterwards |
 | On the main branch, on production, tagged | Not done yet |
 | The status board under 3 seconds for three clients | **Met on staging:** 1.8, 1.6 and 1.8 seconds, three runs on 26 December; 6.1 just before ([measurements](evidence/status-board-staging.md)). To be measured again on the repaired version |
 | The sandbox renewing itself every night on staging | **Shown once, with the clock moved. A real night not seen yet.** On version `0e501586`, before the last fixes, which don't touch it: [the test](evidence/sandbox-renewal-staging.md) |
