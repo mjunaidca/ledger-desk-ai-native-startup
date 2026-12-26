@@ -95,6 +95,8 @@ The step says to build the adapter against the vendor's sandbox. There was no In
 
 ## Not done yet
 
+*On 26 December 2026 I confirmed this step's drafts and agreed to keep corrections by chat and webhooks off, on one card. The card also said that no accountant has checked the eleven rules that let a paper lower a protected account.*
+
 | What | What it waits for |
 | --- | --- |
 | 20 real cases, and our worker compared with a plain model on them | Working accountants. The comparison is done on the 56 AI-written cases only |

@@ -39,7 +39,23 @@ One mistake: the unchanged status page was deployed again without a yes, by a sc
 ## What this does not show
 
 - Nobody approved a lesson, started a trial or ran the learning on production. That was done on staging only.
-- No firm has learning numbers there, so no firm learns. None is set for a real firm until the change after this step is in (`NOTES.md`, "The rule").
+- No firm has learning numbers there, so no firm learns. None is set for a real firm until the change after this step is in (`NOTES.md`, "The rule was"). It is in since 26 December, below.
+
+## The repairs, 26 December 2026
+
+Written by Claude from the outputs of the release up to step 46, which holds this step's repairs.
+
+| What | Result |
+| --- | --- |
+| Commit and stamp | `e6e1fa42` on main, `43ce95f0169b08a97282e29f2092101e` at [/build.txt](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt), which Claude opened at 05:25 UTC |
+| Database, about 05:05 UTC | "what the third review of the releases found (step 44): added". The backup before it was proven by restoring it: 109 of 109 tables |
+| Code | Deployed 05:19 to 05:20 UTC, version `def18ec2-428a-42fa-b50e-284081103e58` |
+| One firm against another | 84 of 84 held |
+| Log of the first two minutes | 309 events, no error |
+| Privacy page | Says that learning is "off until we switch it on for your firm, and until then it collects nothing for it" |
+| Way back | Version `926c4317-5bc1-49e3-a15a-1f1b0402d2d5`, not tried on the new database parts |
+
+Nobody approved a lesson, made a release of lessons or ran the learning there. Learning is off.
 
 ## Assumed by Claude
 

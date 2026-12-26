@@ -909,7 +909,7 @@ Assumed by Claude: the "Before" column is the state at `d645ba7`.
 
 ## Step 44: Releases and Typed Tools (24 December 2026)
 
-Claude's view, from this step's files, last changed on 25 December 2026. Not closed yet.
+Claude's view, from this step's files, last changed on 26 December 2026.
 
 | | Before | After |
 | --- | --- | --- |
@@ -920,7 +920,7 @@ Claude's view, from this step's files, last changed on 25 December 2026. Not clo
 | Who does the counting | Only the AI | Plain code can too. It is built and switched off, by the founder's choice |
 | What our tests were like | Suppliers with invented names, which one word can name, and a filter that knows only planted details | Ordinary names too, and a filter that errs as the real one does, after staging showed what the tests had hidden |
 
-**Not changed yet:** the counting tool is not in use, no real firm has a learning budget set, no real client has a month to learn from or has seen a suggestion. The code is on production since 25 December 2026, and nothing learns there yet. On staging the founder approved one made-up lesson with their own passkey and saw it come back.
+**Not changed yet:** the counting tool is not in use, no real firm has a learning budget set, no real client has a month to learn from or has seen a suggestion. The code is on production since 25 December 2026, with the repairs after Codex's last reviews since 26 December. Learning is off there. On staging the founder approved one made-up lesson with their own passkey and saw it come back.
 
 **In one line (Claude):** the worker can now be wrong in a small place first, and most of what would prove it helps is not measured yet.
 
@@ -930,7 +930,7 @@ Assumed by Claude: the "Before" column is the state at `e19e6c1`, step 43's last
 
 ## Step 45: Your Moat (24 to 26 December 2026)
 
-Claude's view, from this step's files and messages; not confirmed by me yet. Released on 26 December 2026, with QuickBooks, webhooks and corrections by chat switched off.
+Claude's view, from this step's files and messages; confirmed by me on 26 December 2026. Released on 26 December 2026, with QuickBooks, webhooks and corrections by chat switched off.
 
 | | Before | After |
 | --- | --- | --- |
