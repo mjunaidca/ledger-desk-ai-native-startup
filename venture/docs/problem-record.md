@@ -50,7 +50,7 @@ All figures are my guesses until step 12. The case against (section 4) says the 
 
 ### Round 3: Claude's grade and questions on version 2
 
-Claude's grade: **7 of 10** on "could a stranger test it and prove it wrong?" Each part points to something an owner can remember; three parts are still loose.
+Claude's note on "could a stranger test it and prove it wrong?": each part points to something an owner can remember; three parts are still loose.
 
 | Part | What is vague (Claude) | Question for me |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ Claude's grade: **7 of 10** on "could a stranger test it and prove it wrong?" Ea
 
 ### Round 3: Claude's grade and questions on version 2
 
-Claude's grade: **6.5 of 10.** The who is now sharp; how often and how badly describe two different events.
+Claude's note: the who is now sharp; how often and how badly describe two different events.
 
 | Part | What is vague (Claude) | Question for me |
 | --- | --- | --- |

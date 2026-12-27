@@ -1,22 +1,22 @@
 # Codex review of step 11, second run (10 December 2026, about 07:05 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for the other three steps. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for the other three steps. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-## Grade: 5/10 — fail
+## Grade: [score removed] — fail
 
 Step 11 falls below the 7/10 pass mark. The committed first name also triggers the automatic-fail clause on a literal reading of the academy’s privacy rule. The name is the **founder’s own first name**. I found no prospect or interviewee details in the files reviewed. I graded the current working tree, including uncommitted edits, with no deduction for their commit status. No customer interviews have happened, and Step 11 does not require them. I changed no files.
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | 1.5/2 | The audit, partial rehearsal, tracker and link-check record are traceable. The private lead-list totals remain reported figures, and the rehearsal covered only part of the older guide. |
-| Builds what the step asks | 1/2 | The files exist. The founder did not write the practice guide first, and the current outreach sequence still lacks a usable call handoff and follow-ups across the active variants. |
-| Tested and measured | 1/2 | The tracker header has no identifying fields, and NOTES records earlier validator runs. The current interview list still cannot reliably collect everything P5 counts. Its timing is estimated from a shorter rehearsal. |
-| Honest reasoning | 1/1 | The founder’s main choice, rejected alternative, order of decision and challenge, and later AI wording are disclosed. The rules for who counts still need work, but the log gives enough evidence of who decided. |
-| Safety, privacy and spend | 0/2 | The committed-name rule is triggered. The current message also falls short of the fork’s written disclosure, and applicable-rule checks are still deferred. The decision log records a spend limit. |
-| NOTES | 0.5/1 | The founder’s “Done when,” what they would do differently, and the first two reflection lines are present. The work account is AI-written, and the concrete learning target in the third reflection line is Claude’s wording. |
-| **Total** | **5/10** | **Fail.** |
+| Real evidence | [score removed] | The audit, partial rehearsal, tracker and link-check record are traceable. The private lead-list totals remain reported figures, and the rehearsal covered only part of the older guide. |
+| Builds what the step asks | [score removed] | The files exist. The founder did not write the practice guide first, and the current outreach sequence still lacks a usable call handoff and follow-ups across the active variants. |
+| Tested and measured | [score removed] | The tracker header has no identifying fields, and NOTES records earlier validator runs. The current interview list still cannot reliably collect everything P5 counts. Its timing is estimated from a shorter rehearsal. |
+| Honest reasoning | [score removed] | The founder’s main choice, rejected alternative, order of decision and challenge, and later AI wording are disclosed. The rules for who counts still need work, but the log gives enough evidence of who decided. |
+| Safety, privacy and spend | [score removed] | The committed-name rule is triggered. The current message also falls short of the fork’s written disclosure, and applicable-rule checks are still deferred. The decision log records a spend limit. |
+| NOTES | [score removed] | The founder’s “Done when,” what they would do differently, and the first two reflection lines are present. The work account is AI-written, and the concrete learning target in the third reflection line is Claude’s wording. |
+| **Total** | **[score removed]** | **Fail.** |
 
 ## What happened to each finding in the earlier review
 

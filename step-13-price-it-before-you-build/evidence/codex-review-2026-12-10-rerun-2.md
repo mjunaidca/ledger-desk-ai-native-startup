@@ -1,22 +1,22 @@
 # Codex review of step 13, third run (10 December 2026, finished at 07:32 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-## Grade: 7/10. Passes the rubric. Step 13 is still incomplete.
+## Grade: [score removed]. Passes the rubric. Step 13 is still incomplete.
 
 Step 13 requires “at least five interviews in (you may start this step while waiting for the rest).” It also requires a price “from what interviewees spend today, with interview IDs.” No customer interviews have happened. Starting with zero missed the prerequisite, and the $149, $249 and $25 prices remain guesses. Public asking prices and job budgets do not satisfy the interview requirement. [Step README, prerequisite](step-13-price-it-before-you-build/README.md:61) · [Price checklist](step-13-price-it-before-you-build/README.md:232)
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | 1/2 | Step 6 token measurements and traceable public figures earn credit. Actual buyer spending and interview IDs are absent. Several original listings cannot be recovered from the cited links. |
-| Builds what the step asks | 1.5/2 | The cost model, contribution calculations and sensitivity tables are present. The interview-based price and learner-written spec are missing. |
-| Tested and measured | 1.5/2 | All 112 tests pass, including negative contribution below cost. The new tests improve arithmetic coverage. Most operating inputs, including review, support and volume, remain guesses. |
-| Honest reasoning | 0.5/1 | The founder’s initial price, rejected options, AI challenge and final choice are recorded. The price rationale still assumes comparable reliability, and the notes overstate what the $6 job post establishes. The cost scenarios leave material delivery assumptions undecided. |
-| Safety, privacy and spend | 2/2 | The reviewed model and report run locally without paid calls or customer actions. I found no secrets, personal details or customer records in the reviewed Step 13 material. |
-| NOTES | 0.5/1 | The founder’s opening and closing reflection are present. Claude wrote the main account of the work and the approved retrospective. |
-| **Total** | **7/10** | **Numerical pass under section 9. Interview-based submission remains incomplete.** |
+| Real evidence | [score removed] | Step 6 token measurements and traceable public figures earn credit. Actual buyer spending and interview IDs are absent. Several original listings cannot be recovered from the cited links. |
+| Builds what the step asks | [score removed] | The cost model, contribution calculations and sensitivity tables are present. The interview-based price and learner-written spec are missing. |
+| Tested and measured | [score removed] | All 112 tests pass, including negative contribution below cost. The new tests improve arithmetic coverage. Most operating inputs, including review, support and volume, remain guesses. |
+| Honest reasoning | [score removed] | The founder’s initial price, rejected options, AI challenge and final choice are recorded. The price rationale still assumes comparable reliability, and the notes overstate what the $6 job post establishes. The cost scenarios leave material delivery assumptions undecided. |
+| Safety, privacy and spend | [score removed] | The reviewed model and report run locally without paid calls or customer actions. I found no secrets, personal details or customer records in the reviewed Step 13 material. |
+| NOTES | [score removed] | The founder’s opening and closing reflection are present. Claude wrote the main account of the work and the approved retrospective. |
+| **Total** | **[score removed]** | **Numerical pass under section 9. Interview-based submission remains incomplete.** |
 
 I graded the working tree, including uncommitted changes, without deducting for them. The local `step-13-done` tag exists. Upstream sync and remote push are unverified, and the latest edits are outside the existing committed snapshot. I edited no files. [Rubric](SUBMITTING.md:119)
 

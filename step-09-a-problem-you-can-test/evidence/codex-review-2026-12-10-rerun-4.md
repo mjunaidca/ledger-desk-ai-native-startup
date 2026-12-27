@@ -1,10 +1,10 @@
 # Codex review of step 9, sixth run (10 December 2026, about 07:05 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for the other three steps. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for the other three steps. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-**6/10 — Step 9 does not pass.** The pass mark is 7. The main deduction is for test design. The current rules can produce a pass when too few usable answers exist, and the current interview script omits a question needed to apply one of its own rules. I graded the working tree, including uncommitted and untracked work. There is no deduction for commit or tag status, or for the absence of customer interviews. No files were edited.
+**[score removed] — Step 9 does not pass.** The pass mark is 7. The main deduction is for test design. The current rules can produce a pass when too few usable answers exist, and the current interview script omits a question needed to apply one of its own rules. I graded the working tree, including uncommitted and untracked work. There is no deduction for commit or tag status, or for the absence of customer interviews. No files were edited.
 
 I use **Problem**, **Guide**, **Log**, **Notes**, **Journey**, and **Research** for the files linked below. Line numbers refer to the current working tree. [Problem](venture/docs/problem.md) · [Guide](venture/docs/discovery/interview-guide.md) · [Log](venture/docs/decision-log.md) · [Notes](step-09-a-problem-you-can-test/NOTES.md) · [Journey](venture/docs/founder-journey.md) · [Research](venture/evidence/research/step-09-problem-desk-research-2026-12-10.md)
 
@@ -37,13 +37,13 @@ Three earlier proxy limits also remain. **O2** can pass with no avoidable loss, 
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | **1.5/2** | The borrowing calculation can be reproduced from the stated inputs and is labelled an illustration. The original research behind two revisions is untraceable. Later desk research is disclosed as unchecked and unadopted. Customer validation belongs to Step 12. |
-| Builds what the step asks | **1.5/2** | The statements, versions, selected risks, questions, stopping actions and case against exist. The required first draft was one sentence per buyer, and the draft tests leave parts of the claims without usable scoring rules. |
-| Tested and measured | **0/2** | The cases below defeat the scoring rules using answers the guide can actually produce. The full current script has never been rehearsed, by its own account at Guide 301 and 417. |
-| Honest reasoning | **0.5/1** | The founder’s initial choice and the AI’s role are traceable. Some verdicts still outrun their evidence, especially the new P4 inference. The case against identifies the central owner objection, but its proposed O2 test cannot settle it. |
-| Safety, privacy and spend | **2/2** | No secrets, identifying customer details or customer data surfaced in the reviewed material. Step 9 has no product side effect or spending action to demonstrate. |
-| NOTES | **0.5/1** | Done when, grades, practice score, what the founder would do differently and the three reflection lines are present. The required account of the work and choices is partly AI-written, including the section expressly labelled “facts listed by Claude.” |
-| **Total** | **6/10** | **Fail.** |
+| Real evidence | **[score removed]** | The borrowing calculation can be reproduced from the stated inputs and is labelled an illustration. The original research behind two revisions is untraceable. Later desk research is disclosed as unchecked and unadopted. Customer validation belongs to Step 12. |
+| Builds what the step asks | **[score removed]** | The statements, versions, selected risks, questions, stopping actions and case against exist. The required first draft was one sentence per buyer, and the draft tests leave parts of the claims without usable scoring rules. |
+| Tested and measured | **[score removed]** | The cases below defeat the scoring rules using answers the guide can actually produce. The full current script has never been rehearsed, by its own account at Guide 301 and 417. |
+| Honest reasoning | **[score removed]** | The founder’s initial choice and the AI’s role are traceable. Some verdicts still outrun their evidence, especially the new P4 inference. The case against identifies the central owner objection, but its proposed O2 test cannot settle it. |
+| Safety, privacy and spend | **[score removed]** | No secrets, identifying customer details or customer data surfaced in the reviewed material. Step 9 has no product side effect or spending action to demonstrate. |
+| NOTES | **[score removed]** | Done when, grades, practice score, what the founder would do differently and the three reflection lines are present. The required account of the work and choices is partly AI-written, including the section expressly labelled “facts listed by Claude.” |
+| **Total** | **[score removed]** | **Fail.** |
 
 The rubric says “A failed test outweighs everything else in this row.” I applied that to the present test specification. The score can improve before any interviews. [SUBMITTING, section 9](SUBMITTING.md:119)
 

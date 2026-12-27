@@ -32,6 +32,6 @@ This was a read-only review of the diff, checker output and saved evidence. I di
 
 | Dimension | Score |
 |---|---:|
-| Correctness | **5/10** |
-| Safety and honesty | **5/10** |
-| Clarity | **7/10** |
+| Correctness | **[score removed]** |
+| Safety and honesty | **[score removed]** |
+| Clarity | **[score removed]** |

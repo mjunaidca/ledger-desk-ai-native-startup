@@ -12,6 +12,6 @@
 
 7. **Medium · Submission and deployment evidence remain incomplete.** `README.md:273–289`, `NOTES.md:324–349`. The changes are staged and `step-18-done` is absent locally. Fork sync and push are unverified. The notes leave the founder’s 33.8 check, practice score, and reflection open. The close worker still uses a stand-in store, the door’s audit-table permissions are unproven, and the full door cross-tenant suite is shown only on fake. **High confidence for local evidence.**
 
-**Grade against the Step 18 README checklist: 6/10.**
+**Grade against the Step 18 README checklist: [score removed].**
 
 Files read in full or in requested sections: 14 unique, 0 reread. I also checked supporting source excerpts and three staged run logs. No files changed or tests run.

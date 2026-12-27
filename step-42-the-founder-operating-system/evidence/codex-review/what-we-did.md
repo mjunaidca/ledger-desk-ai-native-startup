@@ -32,9 +32,9 @@ Its report is [round-2.md](round-2.md). It read the audit, the gate, the rebuilt
 | 7 | The audit called a count of decisions proof of a bottleneck | Fixed: it is now Claude's reading, for the founder to check |
 | 8 | The notes said "I plan", and still listed the sprint length as open | Fixed. The January date is the founder's own |
 
-## Round 3, the same day: six findings, graded 4.5 of 10
+## Round 3, the same day: six findings
 
-Its report is [round-3.md](round-3.md). It read the connected brief, the gate with its decision, and graded the step before the release and the founder's closing lines.
+Its report is [round-3.md](round-3.md). It read the connected brief, the gate with its decision, before the release and the founder's closing lines.
 
 | # | Finding | What we did |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Its report is [round-3.md](round-3.md). It read the connected brief, the gate wi
 
 It also said that "nothing works" by 30 January has no measure. The founder has since chosen one: one real firm starts a month.
 
-## Round 4, 25 December: the final grade, 6.5 of 10
+## Round 4, 25 December
 
 Its report is [round-4.md](round-4.md). It confirms that the double message is fixed. It read the step after the first scheduled run.
 

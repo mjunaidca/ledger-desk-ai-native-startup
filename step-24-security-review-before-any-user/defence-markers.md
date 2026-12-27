@@ -21,7 +21,7 @@ Before recording: open every file in the "Show" column in tabs, in order, and ru
 | --- | --- | --- | --- |
 | 0:00–1:30 | **The evidence for and against**, and where it lives | `venture/docs/idea-gate.md`, the discovery tracker, the interview notes | Gates: 1 not passed, 2 partly, 3 not passed (0 signals against 2), 4 not passed (step 15 NOTES, "The gate") |
 | 1:30–2:30 | **My decision.** What did I decide, and what exactly is the new hypothesis? | `idea-gate.md`, `vertical-decision.md` | Pivot to a tie-out layer on a client's books, sold to accounting firms, piggyback first through MCP apps |
-| 2:30–4:00 | **The strongest argument against it, and my answer.** | Step 15 NOTES, "Second AI review" | Claude recommended a service first; Codex said the evidence supports testing the firm pivot, not building it yet (5 of 10) |
+| 2:30–4:00 | **The strongest argument against it, and my answer.** | Step 15 NOTES, "Second AI review" | Claude recommended a service first; Codex said the evidence supports testing the firm pivot, not building it yet |
 | 4:00–5:00 | **One thing I changed** because of the evidence or the argument | `venture/evidence/tie-out-test-log.md`, the reversal tests | Reversal tests A and B: 5 talks with accountants or firms by 31 December 2026, a month of client books by 31 January 2027 |
 
 Where the reversal tests stand today is worth one sentence: check `tie-out-test-log.md` the morning I record.

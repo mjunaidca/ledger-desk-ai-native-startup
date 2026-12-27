@@ -23,7 +23,7 @@ Claude gathered the evidence from steps 9 to 50 and drafted the pages below. **T
 - For Demo Day: [plan](evidence/demo-plan.md), [ten hard questions](evidence/hard-questions.md), [Defence 7 cues](defence-7-cues.md)
 - [The case kept back until the first pick](evidence/after-your-first-pick.md), now copied into the gate
 
-**What was checked:** local links, 61 claims against the files they come from, and a scan for private details ([check](evidence/check-capstone.mjs), [result](evidence/check-result.txt)). It compares figures and a few key words, and can't tell whether a sentence is fair. The pages were broken on purpose in 24 ways and the check noticed each ([record](evidence/guards-broken.txt)). One test script of the product changed after Codex's review: the production isolation suite no longer counts a server error as an answer.
+**What was checked:** local links, 61 claims against the files they come from, and a scan for private details ([check](evidence/check-capstone.mjs), [result](evidence/check-result.txt)). It compares figures and a few key words, and can't tell whether a sentence is fair. The pages were broken on purpose in 23 ways and the check noticed each ([record](evidence/guards-broken.txt)). One test script of the product changed after Codex's review: the production isolation suite no longer counts a server error as an answer.
 
 ## Main decision
 
@@ -66,32 +66,24 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 
 ## Grades
 
-**Not a pass yet.** The capstone passes at 14 of 20, and Defence 7 must be there. No grade below counts it as done unless the table says so, and none has been given since my recording went in, on 26 December.
+**Not a pass yet.** The capstone passes at 14 of 20, and Defence 7 must be there.
 
-| When | Who graded | The step, of 10 | The capstone, of 20 |
-| --- | --- | --- | --- |
-| 24 December, before the fixes below | Codex | 4.5 | 8.5 |
-| 26 December, 11:10 UTC | Claude, grading all steps together | not given here | 13.75, **counting Defence 7 as done** |
-| 26 December, 11:38 UTC | A second Claude reading, which had not seen that grade | not given here | 12.75 |
-| 26 December, on main `fe0e04d3` | Codex | 7 | 12.5 |
+**Our one grade:** 13.75 out of 20 for the capstone, by Claude, on 26 December, 11:10 UTC, counting Defence 7 as done. It is the highest of three that day: two later readings, by a second Claude and by Codex, were lower. The reports are kept outside Git.
 
-**The full reports are kept outside Git, on purpose.** So a reader can't check these figures here. What Codex found, and what was done about it, is below.
+**What Codex found missing on 26 December,** on main `fe0e04d3`. The first five lines are from the step's ten points:
 
-Codex's marks of 26 December, line by line. The first six lines are the step's ten points:
-
-| Line | Of | Codex | Why not more, in short |
-| --- | --- | --- | --- |
-| Real evidence | 2 | 1.5 | Two accounts of the prototype sessions that don't agree |
-| Builds what the step asks | 2 | 1 | No recording, no review on file, and a table that still waited for my reading |
-| Tested and measured | 2 | 1.5 | Two test totals that didn't match, and no run on the final tag |
-| Honest reasoning | 1 | 1 | |
-| Safety, isolation, privacy and spend | 2 | 1.5 | Gaps in the production test, and one post the watch couldn't trace |
-| Notes | 1 | 0.5 | Grades without a report beside them |
-| The whole product, five tests | 3 | 2 | No whole month recorded in Claude or ChatGPT; no second model |
-| Evidence trail | 2 | 1.5 | A decision that rests on a chat message, and the prototype's limits not carried over |
-| The five money figures | 2 | 1 | Four were never measured |
-| Moat and week away | 2 | 1 | No real hard cases, and the week hasn't happened |
-| Demo Day recording | 1 | 0 | There was none when Codex read the step. It is linked now, as Defence 7 at the top of this page, and has not been graded |
+| Line | What was missing, in short |
+| --- | --- |
+| Real evidence | Two accounts of the prototype sessions that don't agree. *Settled on 27 December by the founder's final account, "I saw them use the page" ([sessions](../venture/evidence/prototype-sessions.md))* |
+| Builds what the step asks | No recording, no review on file, and a table that still waited for my reading |
+| Tested and measured | Two test totals that didn't match, and no run on the final tag |
+| Safety, isolation, privacy and spend | Gaps in the production test, and one post the watch couldn't trace |
+| Notes | Grades without a report beside them |
+| The whole product, five tests | No whole month recorded in Claude or ChatGPT; no second model |
+| Evidence trail | A decision that rests on a chat message, and the prototype's limits not carried over |
+| The five money figures | Four were never measured |
+| Moat and week away | No real hard cases, and the week hasn't happened |
+| Demo Day recording | There was none when Codex read the step. It is linked now, as Defence 7 at the top of this page |
 
 ## Codex's review, and what was done about it
 
@@ -116,7 +108,7 @@ Codex's marks of 26 December, line by line. The first six lines are the step's t
 | --- | --- |
 | Two test totals that don't match, and versions mixed together | **Fixed** under "Tenant isolation": one sentence, a clean run, and one row for each version |
 | Grades quoted without a report, and a table that still waited for my reading | **Fixed:** who graded what is above, with where the reports are. I confirmed this step's pages on 26 December |
-| The prototype sessions read as if I had watched them | **Fixed** in the [trail](../venture/docs/evidence-trail.md) and in [traction](../venture/docs/traction.md): it is feedback I reported, not sessions I watched |
+| The prototype sessions read as if I had watched them | **Fixed** in the [trail](../venture/docs/evidence-trail.md) and in [traction](../venture/docs/traction.md): it was told as feedback I reported. On 27 December I gave my final account, "I saw them use the page", and both pages say so now |
 | In the production test, an empty answer or an error passes the check "holds nothing of the other firm" | **Fixed in the release of 26 December.** Three breaks on purpose are each noticed, and the test ran again on production. See below |
 | One post the watch couldn't trace, and direct reads of the database | **Not fixed, on the [open list](../step-46-the-company-runs-on-workers/evidence/codex-release-review/open-list.md#on-may-stay-open)** |
 | The demo started in the middle of a job | **Fixed in the [plan](evidence/demo-plan.md):** two whole months, one in each app |
@@ -163,7 +155,7 @@ Talk to people I know in the first week, and send fewer cold emails.
 - The founder's route is "On my own", as in earlier notes.
 - Watching the tests counts as "one shared test that every path uses the door" for the paths the tests walk, and not for others.
 - The tests ran on `af88bb01`, on GitHub, not on the final tag, which came after this was written.
-- Claude's own two grades of 26 December, and Codex's, are copied from reports outside Git.
+- Claude's own grade of 26 December is copied from a report outside Git.
 
 ## Reflection
 

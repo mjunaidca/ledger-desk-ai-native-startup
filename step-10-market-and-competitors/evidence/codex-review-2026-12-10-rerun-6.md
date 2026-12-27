@@ -1,16 +1,16 @@
 # Codex review of step 10, seventh run (10 December 2026, finished at 09:51 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-# Step 10 grade — 6.75/10, fail
+# Step 10 grade — [score removed], fail
 
 The pass mark is **7/10**. The latest edits fix several specific source and attribution errors. The source test still fails, the founder has yet to check the sources claim by claim, and the current plan uses two business choices the founder delegated and has yet to review. I graded the working tree, including uncommitted edits, with no deduction for their status. I edited no files. Step 10 does not require customer interviews.
 
 ## 1. Findings from the latest review
 
-File names and line numbers below refer to the current working tree. The comparison starts from the [6.75/10 review in rerun-5](step-10-market-and-competitors/evidence/codex-review-2026-12-10-rerun-5.md).
+File names and line numbers below refer to the current working tree. The comparison starts from the [[score removed] review in rerun-5](step-10-market-and-competitors/evidence/codex-review-2026-12-10-rerun-5.md).
 
 | # | Finding | Status today |
 |---|---|---|
@@ -66,17 +66,17 @@ The other carried-forward checks remain **fixed** for the market’s reach wordi
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | **1.50/2** | The source trail supports establishment counts, seller offers and individual complaints. It gives weaker support for buyer eligibility, current spending and several rival claims. |
-| Builds what the step asks | **1.75/2** | All six sections and a sized expansion path are present. Rival charging and platform coverage are incomplete, and the current founder verdict is missing. |
-| Tested and measured | **0/2** | The source target fails. Section 9 says, “A failed test outweighs everything else in this row.” |
-| Honest reasoning | **0.75/1** | The founder chose a rival first and heard the countercase. The records disclose the AI’s later choices. The current price basis and expansion order still lack the founder’s judgment. |
-| Safety, privacy and spend | **2/2** | I found no violation in the Step 10 material reviewed. This is desk research, and the review complaints are recorded without reviewer names. |
-| NOTES | **0.75/1** | The opening, early judgment, what the founder would change, and reflections supply personal material. The account of the work and choices remains substantially AI-written. |
-| **Total** | **6.75/10** | **Fail.** |
+| Real evidence | **[score removed]** | The source trail supports establishment counts, seller offers and individual complaints. It gives weaker support for buyer eligibility, current spending and several rival claims. |
+| Builds what the step asks | **[score removed]** | All six sections and a sized expansion path are present. Rival charging and platform coverage are incomplete, and the current founder verdict is missing. |
+| Tested and measured | **[score removed]** | The source target fails. Section 9 says, “A failed test outweighs everything else in this row.” |
+| Honest reasoning | **[score removed]** | The founder chose a rival first and heard the countercase. The records disclose the AI’s later choices. The current price basis and expansion order still lack the founder’s judgment. |
+| Safety, privacy and spend | **[score removed]** | I found no violation in the Step 10 material reviewed. This is desk research, and the review complaints are recorded without reviewer names. |
+| NOTES | **[score removed]** | The opening, early judgment, what the founder would change, and reflections supply personal material. The account of the work and choices remains substantially AI-written. |
+| **Total** | **[score removed]** | **Fail.** |
 
 [Submission rubric](SUBMITTING.md:119)
 
-1. **“Every number and every claim about a competitor has a link that opens and says what the file says” — Not met.** The active ServiceTitan connector-origin comparison has no retained source, several live competitor statements exceed the recorded support, and some repeated historical price or service claims have dead or redirected links. The founder’s personal check is separately required and remains open. **This failed target determines the 0/2.** `market.md:37–38,88,107,122`, `README.md:14,120,262`.
+1. **“Every number and every claim about a competitor has a link that opens and says what the file says” — Not met.** The active ServiceTitan connector-origin comparison has no retained source, several live competitor statements exceed the recorded support, and some repeated historical price or service claims have dead or redirected links. The founder’s personal check is separately required and remains open. **This failed target determines the [score removed].** `market.md:37–38,88,107,122`, `README.md:14,120,262`.
 2. **“The market size states every assumption” — Met only in part.** The latest text states the base fees, five files, overlap, site-to-account assumption and common 1% take-up. It still applies figures for 5–19 staff and mixed trades to a 5–20-staff HVAC buyer, without explicitly accounting for that upper-bound mismatch in the eligibility discussion. The practice price is a proposed fee, and eligibility filters and current buyer spending remain unsupported. `market.md:11,149–183,280–291`, `README.md:40,121`.
 3. **“The road to scale shows each calculation, labels the multiple as an assumption, and checks the customers it needs against your SAM” — Met.** The 2.6× multiple is labelled, the arithmetic reconciles, and both plans are compared with the site-based SAM. This earns no offset against the failed source target. `market.md:226–269,289–293`, `README.md:122`.
 
@@ -132,6 +132,6 @@ The academy says “Every claim it brings back needs a link you open yourself”
 2. **Make and write the current scale judgment.** **Founder decision and own words, then file edits.** Choose the price basis and whether to rely on electrical and practices, hear the opposing case, and give a current verdict tied to the scenario’s real limits. Clarify “10k” if it stays in the verdict. The existing conditional arithmetic needs no new web source.
 3. **Complete the personal NOTES account.** **Founder’s own words and a file edit.** Record what the founder personally did, which decisions they made, and what they would do differently. Keep the three reflections at the end. This needs no web research.
 
-**Further AI edits can still raise the score.** The remaining claim, source and rival-coverage defects affect the evidence and build rows. AI edits alone leave the testing row at **0/2**, and the founder’s check, current decision and personal account still depend on the founder.
+**Further AI edits can still raise the score.** The remaining claim, source and rival-coverage defects affect the evidence and build rows. AI edits alone leave the testing row at **[score removed]**, and the founder’s check, current decision and personal account still depend on the founder.
 
 Files read: 10 unique, 10 referenced from memory.

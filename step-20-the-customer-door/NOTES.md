@@ -183,7 +183,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Independent review and Gilsdorf round (14 December 2026, 15:55 UTC)
 
-A second, separate AI reviewer (a fresh Claude agent; the Codex CLI is not signed in where Claude works) read the code, NOTES and evidence after the live test. **8 of 10, no automatic fail**: evidence 2, builds 1.5 (Mac run not yet done), tested 1.5, honest 1, safety 1.5, own words 0.5. The first review (stage 8l) was 7 of 10.
+A second, separate AI reviewer (a fresh Claude agent; the Codex CLI is not signed in where Claude works) read the code, NOTES and evidence after the live test. **No automatic fail.** The run on my Mac was not yet done then.
 
 | Finding | Done |
 | --- | --- |

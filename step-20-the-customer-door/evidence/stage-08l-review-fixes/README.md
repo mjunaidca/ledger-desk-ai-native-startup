@@ -1,6 +1,6 @@
 # Stage 8l: fixes from the independent review (14 December 2026)
 
-An independent review, run as a fresh Claude agent at about 11:00 UTC, scored step 20 at **7 out of 10**: a pass, with no automatic fail. It was not Codex, because Codex is not installed in the cloud shell and Claude Code is not signed in there. Its findings and what was done about each:
+An independent review, run as a fresh Claude agent at about 11:00 UTC, read step 20 and found no automatic fail. It was not Codex, because Codex is not installed in the cloud shell and Claude Code is not signed in there. Its findings and what was done about each:
 
 | # | Finding | Fix | Test that fails when the fix is broken |
 |---|---|---|---|

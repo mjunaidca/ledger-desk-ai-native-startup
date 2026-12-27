@@ -1,22 +1,22 @@
 # Codex review of step 10, eighth run (10 December 2026, finished at 10:11 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-## Step 10 grade — 6.75/10, fail
+## Step 10 grade — [score removed], fail
 
 The pass mark is **7/10**. I graded the working tree, including uncommitted changes, and made no edits. The latest changes fix several specific source claims, but the source test still fails. The founder’s personal source check, current scale verdict and account of the work are still incomplete. Step 10 does not require customer interviews.
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | 1.50/2 | The records support establishment counts, some seller offers and individual complaints. They still leave gaps in rival charging, buyer eligibility and current spending. |
-| Builds what the step asks | 1.75/2 | All six sections and a sized expansion path are present. Rival charging is incomplete, and the current scale verdict is AI wording. |
-| Tested and measured | 0/2 | The first testing target fails. Section 9 says, “A failed test outweighs everything else in this row.” |
-| Honest reasoning | 0.75/1 | The original rival choice was founder-first. The AI’s later planning price and expansion order are disclosed, but the founder has neither chosen nor accepted them. The price and order are business choices under “Who decides.” |
-| Safety, privacy and spend | 2/2 | I found no violation in the Step 10 material reviewed. Public complaints are recorded without reviewer names. |
-| NOTES | 0.75/1 | The founder supplied the opening, initial scale thinking, a short account of one deviation, what they would do differently and closing reflections. The main account of the work and later choices is AI-written. |
-| **Total** | **6.75/10** | **Fail** |
+| Real evidence | [score removed] | The records support establishment counts, some seller offers and individual complaints. They still leave gaps in rival charging, buyer eligibility and current spending. |
+| Builds what the step asks | [score removed] | All six sections and a sized expansion path are present. Rival charging is incomplete, and the current scale verdict is AI wording. |
+| Tested and measured | [score removed] | The first testing target fails. Section 9 says, “A failed test outweighs everything else in this row.” |
+| Honest reasoning | [score removed] | The original rival choice was founder-first. The AI’s later planning price and expansion order are disclosed, but the founder has neither chosen nor accepted them. The price and order are business choices under “Who decides.” |
+| Safety, privacy and spend | [score removed] | I found no violation in the Step 10 material reviewed. Public complaints are recorded without reviewer names. |
+| NOTES | [score removed] | The founder supplied the opening, initial scale thinking, a short account of one deviation, what they would do differently and closing reflections. The main account of the work and later choices is AI-written. |
+| **Total** | **[score removed]** | **Fail** |
 
 [Submission rubric](SUBMITTING.md:119) · [Who decides](AGENTS.md:67)
 
@@ -24,7 +24,7 @@ The pass mark is **7/10**. I graded the working tree, including uncommitted chan
 
 | Exact target | Judgment |
 |---|---|
-| “Every number and every claim about a competitor has a link that opens and says what the file says” | **Not met.** The new connector links fix the specific ServiceTitan origin claim. Elsewhere, the “larger HVAC firms” characterization has no support in those links, some older QuickBooks Live and Housecall Pro claims still rely on dead pages or stored material, and the Steph’s Books summary heading still misclassifies the figure. The founder’s personal check is a separate unmet checklist requirement. **This failed target determines the 0/2.** [README](step-10-market-and-competitors/README.md:118) · [Market summary](venture/docs/market.md:20) · [Rival and platform claims](venture/docs/market.md:87) |
+| “Every number and every claim about a competitor has a link that opens and says what the file says” | **Not met.** The new connector links fix the specific ServiceTitan origin claim. Elsewhere, the “larger HVAC firms” characterization has no support in those links, some older QuickBooks Live and Housecall Pro claims still rely on dead pages or stored material, and the Steph’s Books summary heading still misclassifies the figure. The founder’s personal check is a separate unmet checklist requirement. **This failed target determines the [score removed].** [README](step-10-market-and-competitors/README.md:118) · [Market summary](venture/docs/market.md:20) · [Rival and platform claims](venture/docs/market.md:87) |
 | “The market size states every assumption” | **Met.** The file now states the specific 5–19 versus 5–20 mismatch, the mixed trade category, sites versus accounts, the practice filters, the uptake and timing assumptions, the overlap assumption and the base-fee scope. B3 is a proxy and B4 is a guess. That weakens the evidence supporting the assumptions under README line 40. [Eligibility](venture/docs/market.md:181) · [Path assumptions](venture/docs/market.md:291) |
 | “The road to scale shows each calculation, labels the multiple as an assumption, and checks the customers it needs against your SAM” | **Met.** The 2.6× assumption, revenue calculations, rounded customer counts and comparisons against the site-based SAM are present. Neither met target offsets the failed source target under this rubric. [Road to scale](venture/docs/market.md:226) |
 

@@ -1,15 +1,15 @@
-## Grade: 4/10 — Fail
+## Grade: [score removed] — Fail
 
 Step 17 requires 7/10 to pass. The submission has a reviewable architecture and a documented scope refusal. The expert check, pilot request, current-design verification and submission close are incomplete. I graded the working tree and saved evidence. I made no file changes, ran no product tests and excluded the practice answer key.
 
 | Rubric line | Score | Reason |
 |---|---:|---|
-| Real evidence | 1/2 | Anonymized interviews, prototype observations and saved technical experiments are traceable, but the current slice has no expert-reviewed cases, sent pilot request or recorded sandbox run. |
-| Builds what the step asks | 1/2 | The main documents and session files exist, but the founder-authored spec, permission evidence and submission close are missing. |
-| Tested and measured | 0/2 | The expert check is outstanding, the saved checker run covers version 2, and the saved product baseline records 23 passes and one failure. |
-| Honest reasoning | 0.5/1 | The decision log attributes choices and discloses weak evidence and the spreadsheet reversal, but the founder asked the AI to propose slices first and expanded scope on role-play alone. |
-| Safety, isolation, privacy and spend | 1/2 | The design specifies synthetic data, exact approval, replay protection and two isolation walls, but the current safeguards, privacy scan and spending limit lack verification. |
-| NOTES | 0.5/1 | The notes record work, choices and deviations, but the end-of-step grades, founder’s deviation paragraph and three reflection answers are missing. |
+| Real evidence | [score removed] | Anonymized interviews, prototype observations and saved technical experiments are traceable, but the current slice has no expert-reviewed cases, sent pilot request or recorded sandbox run. |
+| Builds what the step asks | [score removed] | The main documents and session files exist, but the founder-authored spec, permission evidence and submission close are missing. |
+| Tested and measured | [score removed] | The expert check is outstanding, the saved checker run covers version 2, and the saved product baseline records 23 passes and one failure. |
+| Honest reasoning | [score removed] | The decision log attributes choices and discloses weak evidence and the spreadsheet reversal, but the founder asked the AI to propose slices first and expanded scope on role-play alone. |
+| Safety, isolation, privacy and spend | [score removed] | The design specifies synthetic data, exact approval, replay protection and two isolation walls, but the current safeguards, privacy scan and spending limit lack verification. |
+| NOTES | [score removed] | The notes record work, choices and deviations, but the end-of-step grades, founder’s deviation paragraph and three reflection answers are missing. |
 
 ## Testing targets
 

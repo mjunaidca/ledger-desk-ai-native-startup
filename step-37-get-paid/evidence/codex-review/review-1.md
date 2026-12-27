@@ -1,6 +1,6 @@
 ## Step 37 review
 
-**2.5/10. Fails section 9.** The billing API can save chargeable terms the owner never agreed to. Section 9 treats a payment side effect without the required approval as an automatic fail. [SUBMITTING.md](SUBMITTING.md:121)
+**[score removed]. Fails section 9.** The billing API can save chargeable terms the owner never agreed to. Section 9 treats a payment side effect without the required approval as an automatic fail. [SUBMITTING.md](SUBMITTING.md:121)
 
 ### Findings, most severe first
 
@@ -30,10 +30,10 @@ Files read: 32 unique in the requested review set, plus supporting route, diff a
 
 | Criterion | Points | Evidence still missing |
 |---|---:|---|
-| Real evidence | 0.5/2 | Traceable Stripe sandbox run from sign-up through payment and credit |
-| Builds what the step asks | 1/2 | Sandbox prices and end-to-end billing evidence, plus working recovery and credit handling |
-| Tested and measured | 0.5/2 | Current passing results, entry-point coverage and measured pricing floor |
-| Honest reasoning | 0.5/1 | Founder’s own rationale for the final choice and how they weighed the evidence against it |
-| Safety, isolation, privacy and spend | 0/2 | Approval bound to the actual offer, atomic free-start admission and verified recovery |
-| `NOTES.md` | 0/1 | Done when, grades with evidence, practice record and reflection |
-| **Total** | **2.5/10** | **Automatic fail for the approval defect.** |
+| Real evidence | [score removed] | Traceable Stripe sandbox run from sign-up through payment and credit |
+| Builds what the step asks | [score removed] | Sandbox prices and end-to-end billing evidence, plus working recovery and credit handling |
+| Tested and measured | [score removed] | Current passing results, entry-point coverage and measured pricing floor |
+| Honest reasoning | [score removed] | Founder’s own rationale for the final choice and how they weighed the evidence against it |
+| Safety, isolation, privacy and spend | [score removed] | Approval bound to the actual offer, atomic free-start admission and verified recovery |
+| `NOTES.md` | [score removed] | Done when, grades with evidence, practice record and reflection |
+| **Total** | **[score removed]** | **Automatic fail for the approval defect.** |

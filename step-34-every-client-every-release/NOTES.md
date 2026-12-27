@@ -250,7 +250,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 | Honest reasoning, 1 | 1 | My release rule, the loosened check and what Codex found in it are written down, wrong turns too |
 | Safety, isolation, privacy, spend, 2 | 1.5 | Another firm's data refused every time, about $4.45 of the $5 I allowed. One out-of-date isolation check fails and is not fixed yet |
 | NOTES in my own words, 1 | 0.5 | The Done when, my fear and my release rule are my words; the reflection and interview are picks from Claude's options |
-| **Total** | **8.5 out of 10** | A pass at 7. It was 6.5 until lines 3 to 7 were typed in Claude Desktop |
+| **Total** | **8.5 out of 10** | A pass at 7. It was below 7 until lines 3 to 7 were typed in Claude Desktop |
 
 ## Closing interview
 

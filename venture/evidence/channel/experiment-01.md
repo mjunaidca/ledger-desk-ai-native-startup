@@ -12,7 +12,7 @@ At least 3 of 50 firms will send a counted answer: a reply that answers a questi
 
 ## What was done
 
-Emails went from the founder's own Gmail on 7 and 8 December 2026, each batch approved by them first ([step 12 notes](../../../step-12-talk-to-real-people/NOTES.md)).
+Emails went from the founder's own Gmail on 7 and 8 December 2026, approved by them, with one exception: the second email to H-033, after the first one bounced, was Claude's own step and nobody asked them. The one contact form of those days (H-026) also went out before they had approved that firm with its final text ([step 12 notes](../../../step-12-talk-to-real-people/NOTES.md#sends-and-the-academys-rule-worked-out-together-from-the-decision-log-11-december-2026)).
 
 | Emailed | Not delivered | Reached | By trade (reached) |
 | --- | --- | --- | --- |
@@ -33,5 +33,6 @@ Source: [the test's rules and results](../../toolkit/outreach-pipeline/experimen
 
 ## Assumed by Claude
 
+- (27 December 2026) H-026 and H-033 belong to message A: the tracker marks both `guide`. This page said until then that every batch was approved first.
 - "Its 0" covers every firm emailed since 7 December.
 - Firms answer independently of each other. The bound depends on that.

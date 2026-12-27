@@ -1,6 +1,6 @@
 # What we did with the first Codex review (24 December 2026)
 
-The review itself: [`round-1.md`](round-1.md). Codex read the code and ran no tests. It gave 4 out of 10 as the step stood, with the live test, the reflections and the expert's approval still open.
+The review itself: [`round-1.md`](round-1.md). Codex read the code and ran no tests. The live test, the reflections and the expert's approval were still open.
 
 | # | Finding | What we did |
 | --- | --- | --- |

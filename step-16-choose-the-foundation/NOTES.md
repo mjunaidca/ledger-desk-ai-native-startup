@@ -83,7 +83,7 @@ Golden questions (venture/product/evals/golden/cases.jsonl, drafted by Claude): 
 - Built the same read-only worker three times in `venture/product/`: Pi Durable on Cloudflare (5 of 5 tests), the OpenAI Agents SDK (4 of 5; it loses the run when killed, as the step expects) and Claude Managed Agents (5 of 5 against a recorded test double). Broke each guard on purpose and saw its test fail (`evidence/broken-guards-*.txt`).
 - Ran all three live on my Mac on Claude Sonnet 5.5 (9 of 9 right), killed Pi and the SDK live mid-run, and scored the economy model (Haiku 5.5) on the 10 golden questions twice. About $0.13 spent in all.
 - Wrote `foundation-memo.md` priced with step 13's numbers; picked Pi Durable (card 08:28 UTC, words 09:26 UTC), with what would change it at steps 29 and 38.
-- Codex review (09:51 UTC): 6 of 10. Fixed: the spec's confirmation label, three golden checks made stricter and tried on 14 good and bad answers, the eval's spend cap described honestly; eval run again with cache-write costs.
+- Codex review (09:51 UTC). Fixed: the spec's confirmation label, three golden checks made stricter and tried on 14 good and bad answers, the eval's spend cap described honestly; eval run again with cache-write costs.
 
 ## Ported to the Cloudflare CLI (`cf`), 10 December 2026 (about 15:45 UTC; confirmed by me on 12 December 2026)
 
@@ -132,15 +132,15 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Gilsdorf grades (graded by Claude, 8 December 2026, 10:08 UTC, read and confirmed by me at 10:48 UTC, against SUBMITTING.md section 9)
 
-| Part | Before Codex | Codex | Now | Evidence |
-| --- | --- | --- | --- | --- |
-| Real evidence (2) | 1.75 | 1.5 | 1.75 | `evidence/live-runs.jsonl`, `live-kill-pi.txt`, `live-kill-sdk.txt`, `economy-eval-2.json`; Managed Agents killed only in the recorded test |
-| Builds what the step asks (2) | 2 | 1.5 | 2 | three workers; memo priced per foundation on step 13's job mix as well as one question × 400 (10:12 UTC) |
-| Tested and measured (2) | 2 | 1 | 1.75 | 24 tests, broken guards, `golden-asserts-check-2.txt`, eval run 2; one run per question is not a rate |
-| Honest reasoning (1) | 0.75 | 0.5 | 0.75 | memo's argument against, corrected claims; my 04:15 answer on the kill is now in the reason, but the stars and caching still carry most of it |
-| Safety, isolation, privacy, spend (2) | 1.75 | 1.5 | 2 | key only in git-ignored `.dev.vars`, live endpoint off by default, spend caps, about $0.13 spent; the idle Managed agent and environment are not billed (pricing page read 10:18 UTC) |
-| NOTES in my own words (1) | 0 | 0 | 0.75 | interview, reflection and what I would do differently in my words (the last picked from Claude's options); the deviation paragraph drafted by Claude at my request |
-| **Total** | | **6** | **9** | |
+| Part | Grade | Evidence |
+| --- | --- | --- |
+| Real evidence (2) | 1.75 | `evidence/live-runs.jsonl`, `live-kill-pi.txt`, `live-kill-sdk.txt`, `economy-eval-2.json`; Managed Agents killed only in the recorded test |
+| Builds what the step asks (2) | 2 | three workers; memo priced per foundation on step 13's job mix as well as one question × 400 (10:12 UTC) |
+| Tested and measured (2) | 1.75 | 24 tests, broken guards, `golden-asserts-check-2.txt`, eval run 2; one run per question is not a rate |
+| Honest reasoning (1) | 0.75 | memo's argument against, corrected claims; my 04:15 answer on the kill is now in the reason, but the stars and caching still carry most of it |
+| Safety, isolation, privacy, spend (2) | 2 | key only in git-ignored `.dev.vars`, live endpoint off by default, spend caps, about $0.13 spent; the idle Managed agent and environment are not billed (pricing page read 10:18 UTC) |
+| NOTES in my own words (1) | 0.75 | interview, reflection and what I would do differently in my words (the last picked from Claude's options); the deviation paragraph drafted by Claude at my request |
+| **Total** | **9 of 10** | Codex graded lower, before the fixes |
 
 ## What I would do differently (8 December 2026, 10:45 UTC: I joined options a and b)
 

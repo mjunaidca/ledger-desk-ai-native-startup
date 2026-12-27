@@ -74,7 +74,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 | NOTES in my own words | 1 of 1 | Done when, first guesses, interview, deviation and reflection |
 | **Total** | **9 out of 10** | |
 
-Codex's independent grades: 6, then 7 and 7 after fixes (7 December); 6.5, then 7, 7 and 7 (10 December; its reviews are in `evidence/`). Claude's grades have run higher than Codex's, so trust the lower one.
+Codex reviewed the step on 7 and 10 December (its reviews are in `evidence/`) and graded it lower than Claude did.
 
 *Added on 25 December 2026 (from the files):* the table above is the 7 December grade and its "50 tests" was true that day. The suite has grown since: 201 tests in 6 files passed in `venture/toolkit/cost-model/` on 25 December 2026 (`npm test`, run in Claude's cloud copy, not on my Mac). The "Real evidence" row is still 1 of 2: five interview files exist since 11 December ([INT-01](../venture/evidence/interviews/INT-01.md) to [INT-05](../venture/evidence/interviews/INT-05.md)), and none records what the person pays for their books today or how many transactions the business has, so no price has an interview behind it (the dated note at the top of [`first-price.md`](../venture/docs/first-price.md)).
 

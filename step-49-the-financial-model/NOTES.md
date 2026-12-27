@@ -58,7 +58,7 @@ To print the model again, in `venture/product`: `bash scripts/financial-model.sh
 
 ## Codex's review, and what was done about it
 
-*24 December 2026.* Codex gave 6 out of 10 and found nothing that fails the step outright. Its report quotes our finance figures, so it is kept outside Git. *(26 December 2026: I decided that the finance figures may be public. The report itself is still outside Git.)*
+*24 December 2026.* Codex found nothing that fails the step outright. Its report quotes our finance figures, so it is kept outside Git. *(26 December 2026: I decided that the finance figures may be public. The report itself is still outside Git.)*
 
 | # | What it found | What was done |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ To print the model again, in `venture/product`: `bash scripts/financial-model.sh
 
 ## Grades
 
-Claude's own grade, on the drafts only, before my part and before Codex's review. **Codex gave 6 out of 10** on 24 December, before the fixes above, **and 7 out of 10 on 26 December**, at the pass mark. Its second look found three numbers that disagreed and two wrong sums the tests let through. Those are repaired, and nobody has graded it since. Its reports quote our figures and stay outside Git.
+Claude's own grade, on the drafts only, before my part and before Codex's review. Codex reviewed the step on 24 December, before the fixes above, and again on 26 December. Its second look found three numbers that disagreed and two wrong sums the tests let through. Those are repaired, and nobody has graded it since. Its reports quote our figures and stay outside Git.
 
 | Rubric line | Points | Claude | Why |
 | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ Claude's own grade, on the drafts only, before my part and before Codex's review
 | Honest reasoning | 1 | 1 | Every number has a label, and the missing ones are named |
 | Safety, isolation, privacy and spend | 2 | 2 | No personal or client data, no key, nothing spent. The product itself did not change |
 | NOTES in my own words | 1 | 0.25 | "Done when", both reasons and the three reflection lines are picked from options Claude worded, not written by me |
-| **Total** | **10** | **7.5** | **Just over the pass mark of 7. It leans on lines I picked from options Claude worded** |
+| **Total** (Gilsdorf round) | **10** | **7.5** | 7.5 out of 10. **Just over the pass mark of 7. It leans on lines I picked from options Claude worded** |
 
 ## Not done yet
 

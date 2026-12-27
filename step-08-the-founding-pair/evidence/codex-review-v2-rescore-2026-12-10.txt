@@ -1,17 +1,17 @@
 Independent review: codex-cli 0.175.0, codex exec --sandbox read-only, run started 2026-12-10T08:51:58Z, saved 2026-12-10T08:58:50Z. Final verdict only (score line to end); full log kept outside Git. Local paths shortened to ~.
 
-## Step 8 v2 — 6.75/10
+## Step 8 v2 — [score removed]
 
 **Below the 7/10 pass mark.** I graded the current working tree and accepted the founder’s report of the expert’s approval. The decision log, KSoR About page and sampled rules identify that source honestly. Both read-only checks passed across all 143 documents, with 1,545 source lines accounted for. I used the saved build and gate results, which show 143 admissions and 10 passing checks, and did not rerun the build or gate. [Decision log](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/docs/decision-log.md:179) · [Build and gate evidence](~/Documents/code/mjunaidca/learn-ai-native-startup/step-08-the-founding-pair/evidence/rulebook-v1-build-and-gate-2026-12-10.txt)
 
 | Rubric | Score | Basis |
 |---|---:|---|
-| Real evidence | 2/2 | Expert rulebook, matching hash and traceable build output |
-| Builds what the step asks | 0.75/2 | Ownership and KSoR delivered. Twenty approved rules with worked examples and the current expert’s signed contract are pending |
-| Tested and measured | 1.5/2 | Admission, role rejection and coverage evidenced. Section identity has a validation gap |
-| Honest reasoning | 1/1 | Founder decisions and alternatives are recorded. The v2 notes disclose the historical signature and open work |
-| Safety, isolation, privacy and spend | 1/2 | Draft and role controls are evidenced. Admission still trusts the claimed actor |
-| NOTES in own words | 0.5/1 | Founder’s completion criteria and baseline reflection are present. Claude wrote the v2 account and the founder’s v2 reflection is pending |
+| Real evidence | [score removed] | Expert rulebook, matching hash and traceable build output |
+| Builds what the step asks | [score removed] | Ownership and KSoR delivered. Twenty approved rules with worked examples and the current expert’s signed contract are pending |
+| Tested and measured | [score removed] | Admission, role rejection and coverage evidenced. Section identity has a validation gap |
+| Honest reasoning | [score removed] | Founder decisions and alternatives are recorded. The v2 notes disclose the historical signature and open work |
+| Safety, isolation, privacy and spend | [score removed] | Draft and role controls are evidenced. Admission still trusts the claimed actor |
+| NOTES in own words | [score removed] | Founder’s completion criteria and baseline reflection are present. Claude wrote the v2 account and the founder’s v2 reflection is pending |
 
 **Automatic-fail risks.** None established in the reviewed material. The admission gap could let unapproved text reach a worker and enable a later action without required approval. The reviewed evidence shows no such action. [Rubric](~/Documents/code/mjunaidca/learn-ai-native-startup/SUBMITTING.md:132)
 

@@ -4,7 +4,7 @@ Run with `codex exec -s read-only` (codex-cli 0.174.0) from the repo root, on th
 
 ---
 
-**Independent grade: 6.5/10 — below the 7/10 pass mark.** The submission documents genuine sharpening of two hypotheses, but several tests cannot justify their stated conclusions. The latest revisions are also uncommitted.
+**Independent grade: [score removed] — below the 7/10 pass mark.** The submission documents genuine sharpening of two hypotheses, but several tests cannot justify their stated conclusions. The latest revisions are also uncommitted.
 
 I assessed the current working files, not the earlier grades. Step 9 asks for **testable hypotheses**, so missing customer interviews is not itself a failure. No files were changed.
 
@@ -19,13 +19,13 @@ The rubric is at [SUBMITTING.md:119](SUBMITTING.md:119).
 
 | Criterion | Score | Evidence and reason |
 |---|---:|---|
-| Real evidence | **1.5/2** | Problem:65 supplies a traceable rate and reproducible calculation; however, the research said to explain substantive revisions is unidentified at Problem:45 and 91. Labelled customer guesses are appropriate at this stage. |
-| Builds what the step asks | **1.5/2** | Versions, assumptions and counterargument are present at Problem:31–208; the response to the counterargument names no concrete changed outcome, and the current submission is not fully committed. |
-| Tested and measured | **0/2** | Problem:115 leaves “late” undefined; Problem:183–188 contains tests that miss parts of the hypothesis or draw invalid conclusions. The rubric says a failed test outweighs everything else in this row. |
-| Honest reasoning | **0.5/1** | Log:202–205 honestly distinguishes founder choices from accepted AI suggestions, but the practice-risk selection and several kill rules do not follow from their evidence. |
-| Safety, isolation, privacy and spend | **2/2** | Problem:5 explicitly disclaims customer evidence; the reviewed step artifacts contain no apparent secrets, customer records or identifying interview details. This is a document step with no runtime or spending test. |
-| NOTES.md | **1/1** | Notes:3, 21, 38, 54, 58 and 84 contain the required completion statement, work record, rounds, deviation, lesson and reflection. Authorship is disclosed, although some reasoning is thin. |
-| **Total** | **6.5/10** | **Does not pass yet.** |
+| Real evidence | **[score removed]** | Problem:65 supplies a traceable rate and reproducible calculation; however, the research said to explain substantive revisions is unidentified at Problem:45 and 91. Labelled customer guesses are appropriate at this stage. |
+| Builds what the step asks | **[score removed]** | Versions, assumptions and counterargument are present at Problem:31–208; the response to the counterargument names no concrete changed outcome, and the current submission is not fully committed. |
+| Tested and measured | **[score removed]** | Problem:115 leaves “late” undefined; Problem:183–188 contains tests that miss parts of the hypothesis or draw invalid conclusions. The rubric says a failed test outweighs everything else in this row. |
+| Honest reasoning | **[score removed]** | Log:202–205 honestly distinguishes founder choices from accepted AI suggestions, but the practice-risk selection and several kill rules do not follow from their evidence. |
+| Safety, isolation, privacy and spend | **[score removed]** | Problem:5 explicitly disclaims customer evidence; the reviewed step artifacts contain no apparent secrets, customer records or identifying interview details. This is a document step with no runtime or spending test. |
+| NOTES.md | **[score removed]** | Notes:3, 21, 38, 54, 58 and 84 contain the required completion statement, work record, rounds, deviation, lesson and reflection. Authorship is disclosed, although some reasoning is thin. |
+| **Total** | **[score removed]** | **Does not pass yet.** |
 
 Safety credit is limited to the reviewed material, not a repository-wide secret or Git-history audit.
 

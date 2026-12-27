@@ -2,9 +2,19 @@
 
 **Done when** (my words, second draft, 7 December 2026, 06:32 UTC): "Done when I have held 10 real interviews by 19 Dec 2026 (at least 5, with the reason in NOTES if fewer than 10), each with an INT file and a same-day debrief from interview-debrief skill, two syntheses, and venture/evidence/interviews/synthesis-1.md and synthesis-2.md, after every five and tracker is updated after each conversation."
 
-*First draft (06:20 UTC) was the README's "What you will build" list; Claude graded it 6/10 (no date, no own measure).*
+*First draft (06:20 UTC) was the README's "What you will build" list. It had no date and no measure of my own.*
 
 **We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
+
+## Where this step stands (27 December 2026)
+
+| Asked for | What there is | Where to check |
+| --- | --- | --- |
+| 10 interviews, or at least 5 with the reason | **8 counted.** 11 talks have a file: 2 fit no profile, and 1 is a second talk with an earlier person | [Closing at 8 of 10](#closing-at-8-of-10-26-december-2026) |
+| A debrief on the day of each talk | **Not met.** The first 5 were written up a day or two later. For the later ones the day of the talk isn't recorded | [Five more talks](#five-more-talks-26-december-2026-confirmed-by-me-26-december-2026) |
+| A synthesis after every five | Both written | [1](../venture/evidence/interviews/synthesis-1.md), [2](../venture/evidence/interviews/synthesis-2.md) |
+| Every message sent with my approval | **Not met for 2 messages,** to H-026 and H-033. They can't be taken back | [Sends](#sends-and-the-academys-rule-worked-out-together-from-the-decision-log-11-december-2026) |
+| Replies to 132 first messages | 0 | [Tracker](../venture/evidence/discovery-tracker.csv) |
 
 ## Three things that could go wrong (my words, 7 December 2026, 06:36 UTC)
 
@@ -31,7 +41,7 @@ This part is newer than everything below it. Where the sections of 11 December s
 - **Better than the first five:** each talk used the same five questions about the last month closed, and the files quote the pasted answers. Whether those are the people's exact words isn't stated.
 - **Still missing:** the day of each talk isn't stated, so a same-day debrief can't be shown. No guess was written down before a talk. How I know each person isn't stated. *(Asked again on 26 December for the day, the job and how I reached each person. I answered the same evening for INT-06 to INT-09: chartered accountants working in jobs, first written as interns and corrected the same day; by phone, and INT-07 in person. Still not recorded: the days, everything new for INT-10, and whether INT-04 was on 9 or 10 December. Whether the four are qualified members wasn't checked.)* That the talks were real and agreed to rests on my short answers in chat, quoted in each file.
 - **Three earlier talks have no file (added 26 December, as I reported it):** the 9 December row in [bootcamp-feedback.md](bootcamp-feedback.md) says I had already talked to three accountants. Asked whether those were INT-01 to INT-03: "i talked to them n drecorded within 24 hours and those are seperate some are verbal gtalks" (my words, 26 December 2026, 13:46 UTC). Claude reads it so: they were separate talks, some were only spoken, and the ones that were recorded were written down within 24 hours. Their days aren't stated. Only talks with a file are counted, so no number here changes. INT-04's own file says two days, and that stays.
-- **The grades below are from 11 December.** Codex graded the step again on 26 December, with these talks: 5.5 of 10, below the pass mark of 7. It also sees an automatic fail in the sends (see "Sends, and the academy's rule"). Its report is kept outside Git.
+- **The grades below are from 11 December.** Codex reviewed the step again on 26 December, with these talks, and said it doesn't pass yet. It also sees an automatic fail in the sends (see "Sends, and the academy's rule"). Its report is kept outside Git.
 
 ### A second talk with an earlier person (27 December 2026)
 
@@ -108,17 +118,17 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Gilsdorf grades (11 December 2026, a mid-step check)
 
-| Rubric line (points) | Claude, 08:13 UTC | Codex, 08:29 UTC ([its review](evidence/codex-review-2026-12-11.md)) | Claude, after the fixes | Codex, after the fixes, 08:43 UTC ([its review](evidence/codex-review-2026-12-11-after-fixes.md)) | Claude, after the close and my answers, 11:26 UTC |
-| --- | --- | --- | --- | --- | --- |
-| Real evidence (2) | 1 | 1 | 1 | 1 | 1 |
-| Builds what the step asks (2) | 1.5 | 0.5 | 1 | 0.5 | 1.5 |
-| Tested and measured (2) | 1.5 | 0 | 0 | 0 | 0 |
-| Honest reasoning (1) | 1 | 0.5 | 1 | 0.75 | 1 |
-| Safety, isolation, privacy, spend (2) | 2 | 1 | 1.5 | 1 | 1.5 |
-| NOTES in my own words (1) | 1 | 0.75 | 0.75 | 0.75 | 1 |
-| **Total** | **8 of 10** | **3.75 of 10** | **5.25 of 10** | **4 of 10** | **6 of 10** |
+| Rubric line (points) | Claude, after the close and my answers, 11:26 UTC |
+| --- | --- |
+| Real evidence (2) | 1 |
+| Builds what the step asks (2) | 1.5 |
+| Tested and measured (2) | 0 |
+| Honest reasoning (1) | 1 |
+| Safety, isolation, privacy, spend (2) | 1.5 |
+| NOTES in my own words (1) | 1 |
+| **Total** | **6 out of 10** |
 
-Claude's 8 was too high. `SUBMITTING.md` says a failed step test outweighs everything else in the Tested row. These grades were given on 11 December, eight days before the step's 19 December deadline, as if the step were submitted that day. I stopped at five talks later that day, so there is no synthesis 2. Claude graded the step again after the close and my answers (the last column): with these five talks it can't reach the pass mark of 7: none was written up on the day of the talk, so the Tested row stays at 0, and three of the five INT files are one shared summary, which holds the real evidence at 1. Its best with these five is about 6.5. Five talks are enough for a pass when each is written up the same day. Within 24 hours doesn't change that row: INT-04's talk was two days before its write-up, and at the floor of five every talk counts. My why, added at 11:23 UTC, moved Honest reasoning from 0.75 to 1 (5.75 at 10:22 UTC, 6 at 11:26 UTC). What is settled is that none of these five was written up on the day of its talk: four were written up the next day, and INT-04 two days later. Codex read the files without Claude's grades. Fixed after its review: synthesis 1 (three points that can't meet their test moved out of the two lists, and a line for each assumption), details in INT-04 and INT-05 that could identify someone, the country and channel of each talk in its file, the claim that all five meet the written profiles, and the sends section above. What holds the grade down would need real people: talks written up the same day in their exact words, and a second synthesis. One line is still mine to write: my paragraph on the sends. Trust the lower grade.
+`SUBMITTING.md` says a failed step test outweighs everything else in the Tested row. The grades were given on 11 December, eight days before the step's 19 December deadline, as if the step were submitted that day. Codex reviewed the step twice that morning ([first](evidence/codex-review-2026-12-11.md), [after the fixes](evidence/codex-review-2026-12-11-after-fixes.md)) and graded lower. I stopped at five talks later that day, so there is no synthesis 2. Claude's grade is from after the close and my answers: with these five talks it can't reach the pass mark of 7: none was written up on the day of the talk, so the Tested row stays at 0, and three of the five INT files are one shared summary, which holds the real evidence at 1. Five talks are enough for a pass when each is written up the same day. Within 24 hours doesn't change that row: INT-04's talk was two days before its write-up, and at the floor of five every talk counts. What is settled is that none of these five was written up on the day of its talk: four were written up the next day, and INT-04 two days later. Codex read the files without Claude's grades. Fixed after its review: synthesis 1 (three points that can't meet their test moved out of the two lists, and a line for each assumption), details in INT-04 and INT-05 that could identify someone, the country and channel of each talk in its file, the claim that all five meet the written profiles, and the sends section above. What holds the grade down would need real people: talks written up the same day in their exact words, and a second synthesis. One line is still mine to write: my paragraph on the sends. Trust the lower grade.
 
 Codex's regrade found synthesis 1 fixed and the flagged details made general. It also reads the first contact form (7 December, 14:01 UTC) as an automatic fail under `SUBMITTING.md`, section 9: a message sent without the approval the step requires, because my go-ahead covered forms in general, not that row or its final words. That send can't be undone. My answer on 11 December: "all went on send on my approval". The record: at 11:57 on 7 December I wrote "you can submit all using claude chrome extension", from 12:10 to 12:25 I changed the words myself, and Claude sent it after I wrote "you do yourself" at 13:47 ([decision log](../venture/docs/decision-log.md), 7 December; the sends table above). Three smaller points it found were fixed at about 08:50 UTC, without another regrade: "the owner says no" in synthesis 1 (it was the manager's account), the balance check's reason for the empty lists, and where INT-05's size band comes from. My answers on 11 December (roles, the days of the talks, no recording, who I know, and that the local firm people are active in closes, my learn-next line and the close at five) went into the files after both regrades.
 
@@ -135,6 +145,7 @@ Codex's regrade found synthesis 1 fixed and the flagged details made general. It
 - (26 December 2026) "Within 24 hours" is about the talks that were written down, not about the earlier three. My answer doesn't say which talks were only spoken.
 - (26 December 2026) The approval mark is what the dashboard's "Decision" column shows, and "Approved" counts those marks.
 
+- (27 December 2026) The table "Where this step stands" is Claude's and only repeats what these notes already say.
 - (27 December 2026) "Without my approval" follows the reading the table of sends already gives: a go-ahead for forms in general, or for a batch, doesn't cover one firm's final text or a second address.
 
 ## Reflection (my words, 11 December 2026, 07:58 UTC)

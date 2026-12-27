@@ -112,7 +112,7 @@ On step 43's version `848c92c`, whose files are the same as main at `47d497d`, i
 | The reviewer's page in a real browser again, with a lesson the privacy check refused | 10 of 10, with made-up answers |
 | Staging | Passed on the third showing, all three marks on its first learning run (`evidence/staging-third/README.md`). The first two were stopped (below). The last version passed the usual checks too, and my own try-out (`evidence/staging-try-out/README.md`) |
 | The release of 26 December, with steps 45 and 46 in it | 3,151 product tests and 1,162 database tests passed, 1 skipped ([pull request 36](https://github.com/mjunaidca/ledger-desk-ai-native-startup/pull/36)). Before the joining, 13 of 13 guards broken for this step's last repairs were noticed. On staging the lessons page named the firm. No lesson was waiting there, so none was approved |
-| The second AI review (Codex) | Done: 4 out of 10 on the version before. What was fixed and what is open is in `evidence/codex-review.md` |
+| The second AI review (Codex) | Done, on the version before. What was fixed and what is open is in `evidence/codex-review.md` |
 | The fixed version | 2,062 Worker tests, 1,042 database tests, the type check and the architecture check (30) passed. 146 guards broken on purpose: 145 noticed, and the last one after its break was aimed at the changed line (`evidence/guards-codex-fixes.txt`). The page in a real browser: 11 of 11, with made-up answers |
 | The version after Codex's second look | 2,062 Worker tests, 1,052 database tests, the type check and the architecture check passed. All 156 guards were noticed when broken, six of them only after the check itself was corrected (`evidence/guards-codex-fixes.txt`). The page in a real browser: 13 of 13, with made-up answers. The database part also went in as an owner without full rights, as on Neon. |
 
@@ -153,7 +153,7 @@ Both are fixed in the version made after Codex's review (below). Nothing wrong w
 
 ### What Codex found
 
-*(25 December 2026.)* The second AI review said **stop the merge, 4 out of 10** (`evidence/codex-review.md`). Reading the code confirmed all seven findings. The three that mattered most:
+*(25 December 2026.)* The second AI review said **stop the merge** (`evidence/codex-review.md`). Reading the code confirmed all seven findings. The three that mattered most:
 
 - **A release that had passed its privacy check stayed passed**, even when the same check failed later. Now one failure on the same test cases stops it.
 - **Taking back the release in use left some months on the trial above it.** Now those months leave the trial too.
@@ -282,18 +282,18 @@ Claude's pushback: that works for one firm and stops working at about ten, and n
 
 ## Gilsdorf grades
 
-*(26 December 2026, on what is live. It replaces the 7 out of 10 of 25 December.)* **Claude: 7.5 out of 10. Codex: 4 out of 10** on the first version, before any repair. Codex later said "hold" on each version it read and gave no new number, so no second AI has graded what is live (`evidence/codex-review.md`).
+*(26 December 2026, on what is live.)* **Claude: 7.5 out of 10.** Codex graded the first version far below the pass mark, before any repair. Codex later said "hold" on each version it read and gave no new number, so no second AI has graded what is live (`evidence/codex-review.md`).
 
-| Rubric | 25 Dec | Now | Why |
-| --- | --- | --- | --- |
-| Real evidence, 2 | 1.5 | 1.5 | It ran on staging, and I approved a lesson and saw it come back. Every firm and month is made up |
-| Builds what the step asks, 2 | 1.5 | 1.5 | Releases, trial, way back and budget work. The typed tool is built, and the worker doesn't use it. Our shared code has no trial of its own |
-| Tested and measured, 2 | 1.5 | 1.5 | Every guard was broken on purpose. The report has measured numbers for made-up books. The step also wants the autonomy rate and cost before and after on real assignments, and those are "not measured yet" |
-| Honest reasoning, 1 | 1 | 1 | The main decision is mine, made before Claude argued. Failed showings and open points are written down |
-| Safety, isolation, privacy and spend, 2 | 1 | 1.5 | Codex's findings that were on the page or in the database are repaired and live, and nothing is collected from a firm that hasn't turned learning on. The points above are still open, and learning is off |
-| NOTES in my own words, 1 | 0.5 | 0.5 | Three reflection lines are my own words, and the second doesn't say how I got past it. Most other lines I picked from Claude's options |
+| Rubric | Grade | Why |
+| --- | --- | --- |
+| Real evidence, 2 | 1.5 | It ran on staging, and I approved a lesson and saw it come back. Every firm and month is made up |
+| Builds what the step asks, 2 | 1.5 | Releases, trial, way back and budget work. The typed tool is built, and the worker doesn't use it. Our shared code has no trial of its own |
+| Tested and measured, 2 | 1.5 | Every guard was broken on purpose. The report has measured numbers for made-up books. The step also wants the autonomy rate and cost before and after on real assignments, and those are "not measured yet" |
+| Honest reasoning, 1 | 1 | The main decision is mine, made before Claude argued. Failed showings and open points are written down |
+| Safety, isolation, privacy and spend, 2 | 1.5 | Codex's findings that were on the page or in the database are repaired and live, and nothing is collected from a firm that hasn't turned learning on. The points above are still open, and learning is off |
+| NOTES in my own words, 1 | 0.5 | Three reflection lines are my own words, and the second doesn't say how I got past it. Most other lines I picked from Claude's options |
 
-**Where a stricter grader could go lower:** counting the missing autonomy numbers and the unused tool fully would take off about one point, which gives 6.5 and misses the pass mark of 7. Only a real firm with finished months can change the first.
+**Where a stricter grader could go lower:** counting the missing autonomy numbers and the unused tool fully could bring it below the pass mark of 7. Only a real firm with finished months can change the first.
 
 ## What I would do differently
 

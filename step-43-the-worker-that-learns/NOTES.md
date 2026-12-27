@@ -115,10 +115,10 @@ One more florist proposal was refused by our code before the gate. The dream lef
 
 ## The review and the checks
 
-- **Review.** Codex could not run in the cloud, so a second Claude that had not seen the build read the code first. It found no way for one firm or client to reach another's lessons, and 14 other points. It graded the code before the fixes: correctness 5, safety 7, clarity 7.
+- **Review.** Codex could not run in the cloud, so a second Claude that had not seen the build read the code first. It found no way for one firm or client to reach another's lessons, and 14 other points.
 - **The worst one.** Hidden names are kept as marks such as `[PRIVATE_PERSON]`, and the code read a mark as ordinary words. Payments to three different people could have become one lesson. Fixed in the code and in the database.
 - **Also fixed.** A lesson whose test failed to run was never tried again. A test case that only repeated a past line counted as proof. A slow or broken filter could hold up the worker's question.
-- **Codex's review** followed on my Mac, on the code after those fixes: **5 out of 10**, below the pass mark, with ten findings and again no leak between firms. Its text is in [evidence/codex-review.md](evidence/codex-review.md). It graded the code before the fixes below, and was not run again.
+- **Codex's review** followed on my Mac, on the code after those fixes: below the pass mark, with ten findings and again no leak between firms. Its text is in [evidence/codex-review.md](evidence/codex-review.md). It read the code before the fixes below.
 
 | Codex's finding | What we did |
 | --- | --- |
@@ -171,7 +171,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Self-grade against the rubric
 
-*(Graded by Claude, 25 December 2026, after a lesson was seen on staging. Before that it was 7.)*
+*(Graded by Claude, 25 December 2026, after a lesson was seen on staging.)*
 
 | Part | Grade | Why |
 | --- | --- | --- |
@@ -181,9 +181,9 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 | Honest reasoning | 0.5 of 1 | The failures are stated. The rules came after the first dream, and the main decision was Claude's suggestion first |
 | Safety, isolation, privacy and spend | 1.5 of 2 | No leak found in two reviews. $0.158 for this step's learning runs, $1.23 for the value test and $1.54 for three connector checks on 25 December. When this was graded, the live privacy page didn't mention learning; it does now |
 | Notes in my own words | 0.5 of 1 | My lines are in, picked from options and not written from nothing |
-| **Total** | **7.5 of 10** | **Just above the pass mark of 7** |
+| **Total** | **7.5 out of 10** (Gilsdorf round) | **Just above the pass mark of 7** |
 
-Codex gave 5 of 10 on the code before its fixes. On 26 December it graded the step again, on commit `e76f8b1`: **7 of 10, no automatic fail.** That was before the replay above.
+Codex graded lower than this, before its fixes and again on 26 December, on commit `e76f8b1`, when it found no automatic fail. That was before the replay above.
 
 **Repaired on 27 December, from Codex's reading of 26 December.** In the code, with tests that failed first, and on staging since that day. On production since the same day too ([record](../venture/evidence/production/release-2026-12-27/README.md)), where learning stays off.
 

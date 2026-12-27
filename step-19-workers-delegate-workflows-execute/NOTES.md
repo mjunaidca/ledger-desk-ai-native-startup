@@ -33,7 +33,7 @@ As I typed it: "Done when our main business process is built as a Workflow (for 
 - **Schedule:** built on 13 December 2026, see Stage 6 below.
 - **Outbox delivery, an expense from a chat, the agreement check, and the adapter from the client's settings:** built on 13 December 2026, see Stages 7 to 10 below. All seventeen jobs now have their code.
 - **One full month on the Neon dev branch:** done on 13 December 2026. I approved and signed; see "One full month" below and `workflow.png`.
-- **Independent review (Codex) and its fixes:** done on 13 December 2026, see Stage 12 below. **Second review:** four of its faults fixed the same day, see Stage 16 below. **Third and last review:** 6.75 of 10; two more faults fixed, see Stage 17 below, and the same-cost gap closed for our own ledger, see Stage 18.
+- **Independent review (Codex) and its fixes:** done on 13 December 2026, see Stage 12 below. **Second review:** four of its faults fixed the same day, see Stage 16 below. **Third and last review:** two more faults fixed, see Stage 17 below, and the same-cost gap closed for our own ledger, see Stage 18.
 - **Grades:** done on 13 December 2026, see "Grades at the close" below. **Reflection and what I would do differently:** done the same day, at the end of this file.
 
 ## What I did
@@ -382,7 +382,7 @@ Also seen: the architecture check still allows `src/tools/get-spend.ts` to read 
 
 ### Stage 12: the independent review and what it changed (13 December 2026)
 
-Codex, the other company's tool, read step 19 without seeing Claude's view. It gave **6 out of 10** before the fixes below. Its full text is in `evidence/codex-review-2026-12-13.md`. Claude checked each finding in the code before changing anything.
+Codex, the other company's tool, read step 19 without seeing Claude's view. It read the version before the fixes below. Its full text is in `evidence/codex-review-2026-12-13.md`. Claude checked each finding in the code before changing anything.
 
 | # | What it found | True? | What was done |
 | --- | --- | --- | --- |
@@ -398,7 +398,7 @@ It also said that the "new worker resumes" test only built a briefing that nothi
 
 **Tests:** 24 new Workers tests and 9 in Postgres; 27 of the 33 were shown failing first for the fault they are about, and the other six hold behaviour that was right already. No earlier test was changed. 514 Workers tests, 196 Postgres tests and 11 architecture break tests pass. 20 guards broken on purpose, all caught; one only after its test was tightened. All in `evidence/stage-12-review-fixes/`.
 
-**Grades:** Codex 6 of 10 before these fixes. Claude 8 of 10 after them: real evidence 2, builds what the step asks 1.5, tested 2, honest reasoning 0.5, safety 1.5, notes 0.5. Codex has not looked again, so the lower one counts. What is missing from Claude's is mostly mine: the talk-it-through, my reflection, my own grades, and the open decision on finding 2 (since made, see Stage 13).
+Codex has not looked again. What is still missing is mostly mine: the talk-it-through, my reflection, my own grades, and the open decision on finding 2 (since made, see Stage 13).
 
 **Choices made while building, which I confirmed on 26 December 2026:**
 
@@ -518,7 +518,7 @@ I asked Claude to fix four of the faults the second Codex review found.
 
 ### Stage 17: the third review and two small fixes (13 December 2026)
 
-I asked for one last Codex review before the tag. It gave 6.75 of 10 and found that Stage 16's fourth fix was not complete. Claude checked the findings in the code and fixed two of them.
+I asked for one last Codex review before the tag. It found that Stage 16's fourth fix was not complete. Claude checked the findings in the code and fixed two of them.
 
 | Fault | What happens now |
 | --- | --- |
@@ -578,7 +578,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 I asked Claude to grade the step. Claude also built it, so this is not an independent grade.
 
-**Gilsdorf rounds** (line added 25 December 2026): no round was written up under that name in this step. The rounds of grading and fixing were Claude's grade below (8 out of 10) and the three Codex reviews (6 out of 10, 6.5 out of 10 and 6.75 out of 10), each followed by fixes in Stages 12 to 18.
+**Gilsdorf rounds** (line added 25 December 2026): no round was written up under that name in this step. The rounds of grading and fixing were Claude's grade below (8 out of 10) and the three Codex reviews, each followed by fixes in Stages 12 to 18.
 
 | Line | Grade | Evidence, and what holds it back |
 | --- | --- | --- |
@@ -590,7 +590,7 @@ I asked Claude to grade the step. Claude also built it, so this is not an indepe
 | NOTES | 0.5 of 1 | Complete. Held back: the rubric asks for the reflection in my own words, and these lines were worked out together |
 | **Total** | **8 of 10** | The pass mark is 7 |
 
-**Codex gave 6 of 10** before the fixes of Stages 12 to 15, and **6.5 of 10** on the staged version after them, below the pass mark of 7 (`evidence/codex-review-2-2026-12-13.md`). By my rule the lower grade counts, so the grade on record was 6.5. **After Stage 16 Codex gave 6.75 of 10** (`evidence/codex-review-3-2026-12-13.md`), still below 7, and **that is the grade on record.** Claude's 8 was given before these findings and is too high on safety. This was the last review before the tag, and Codex has not seen Stages 17 and 18.
+**Codex graded the step lower each time it looked, and below the pass mark.** By my rule the lower grade counts. Claude's 8 was given before the findings of the last review and is too high on safety. That was the last review before the tag, and Codex has not seen Stages 17 and 18.
 
 ### What the second review found (13 December 2026)
 

@@ -1,10 +1,10 @@
 # Codex review of step 9, seventh run (10 December 2026, finished at 07:27 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for steps 10 and 11 or 9. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for steps 10 and 11 or 9. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-**Step 9 scores 6/10 and fails. The pass mark is 7.** The latest edits improve the interview guide and make several scoring gaps explicit. The worked cases still leave results that two graders could score differently. I graded the working tree, including uncommitted and untracked changes, with no deduction for their status. Step 9 does not require customer interviews, and their absence cost no points. I edited no files.
+**Step 9 scores [score removed] and fails. The pass mark is 7.** The latest edits improve the interview guide and make several scoring gaps explicit. The worked cases still leave results that two graders could score differently. I graded the working tree, including uncommitted and untracked changes, with no deduction for their status. Step 9 does not require customer interviews, and their absence cost no points. I edited no files.
 
 ## 1. What changed since the prior review
 
@@ -47,13 +47,13 @@ The first table covers every finding in the prior review’s disposition table. 
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | **1.5/2** | The borrowing illustration is reproducible from stated inputs. The original research behind two revisions is untraceable, and the later desk research is labelled unchecked and unadopted. |
-| Builds what the step asks | **1.5/2** | The versions, risks, questions, stopping actions and case against are present. The first draft missed the prescribed four-sentence form, and parts of the final claims still lack usable measurement rules. |
-| Tested and measured | **0/2** | Worked examples document failures but leave them in force. The current script has never been rehearsed end to end. The rubric says “A failed test outweighs everything else in this row.” |
-| Honest reasoning | **0.5/1** | The log records rejected options and distinguishes founder choices from AI suggestions. P1 still calls the statement “false for this group” on a small continuation test, and P4’s table still claims more than the answers establish. |
-| Safety, privacy and spend | **2/2** | The reviewed Step 9 material exposed no secrets, identifying customer details or customer data. There is no product side effect or spend to demonstrate here. |
-| NOTES | **0.5/1** | The founder’s Done when, reflection and what they would do differently are present. The required account of what they did and the choices they made is partly AI-written. |
-| **Total** | **6/10** | **Fail.** |
+| Real evidence | **[score removed]** | The borrowing illustration is reproducible from stated inputs. The original research behind two revisions is untraceable, and the later desk research is labelled unchecked and unadopted. |
+| Builds what the step asks | **[score removed]** | The versions, risks, questions, stopping actions and case against are present. The first draft missed the prescribed four-sentence form, and parts of the final claims still lack usable measurement rules. |
+| Tested and measured | **[score removed]** | Worked examples document failures but leave them in force. The current script has never been rehearsed end to end. The rubric says “A failed test outweighs everything else in this row.” |
+| Honest reasoning | **[score removed]** | The log records rejected options and distinguishes founder choices from AI suggestions. P1 still calls the statement “false for this group” on a small continuation test, and P4’s table still claims more than the answers establish. |
+| Safety, privacy and spend | **[score removed]** | The reviewed Step 9 material exposed no secrets, identifying customer details or customer data. There is no product side effect or spend to demonstrate here. |
+| NOTES | **[score removed]** | The founder’s Done when, reflection and what they would do differently are present. The required account of what they did and the choices they made is partly AI-written. |
+| **Total** | **[score removed]** | **Fail.** |
 
 [Rubric 119–132] · [Step README 97–100] · [Guide 299–301] · [Notes 21–27]
 

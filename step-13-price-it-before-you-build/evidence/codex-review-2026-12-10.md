@@ -1,22 +1,22 @@
 # Codex review of step 13 (10 December 2026)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-**6.5/10 — fails the 7/10 pass mark.** The arithmetic works. The submission still lacks the buyer evidence the step requires, leaves customer-caused costs outside the model, and has incomplete founder-written reasoning.
+**[score removed] — fails the 7/10 pass mark.** The arithmetic works. The submission still lacks the buyer evidence the step requires, leaves customer-caused costs outside the model, and has incomplete founder-written reasoning.
 
 I ran the working-tree model: **50 tests passed**, TypeScript checking passed, and the report ran. No files were edited. `decision-log.md` and `founder-journey.md` have uncommitted changes; **no deduction** for that. The local `step-13-done` tag exists; I did not verify remote push or upstream sync.
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | 1/2 | Traceable token measurements and public figures; no interviews establishing buyers’ actual spending. |
-| Builds what the step asks | 1/2 | Model, tests and price document exist. Interview-based pricing, complete current-plan sensitivity and founder-authored specification are missing. |
-| Tested and measured | 1.5/2 | Tests pass and arithmetic matches. Important costs remain unmeasured or omitted; some tests establish less than their descriptions suggest. |
-| Honest reasoning | 0.5/1 | Guesses are disclosed, but several decision reasons are blank and some conclusions overstate the evidence. |
-| Safety, privacy and spend | 2/2 | This is a local calculation with no paid calls or customer-facing actions. No secrets or customer personal data found in the reviewed material. |
-| NOTES | 0.5/1 | Founder reflection exists. What would be done differently is not supplied in the founder’s words; some completion statements are inaccurate. |
-| **Total** | **6.5/10** | **Fail** |
+| Real evidence | [score removed] | Traceable token measurements and public figures; no interviews establishing buyers’ actual spending. |
+| Builds what the step asks | [score removed] | Model, tests and price document exist. Interview-based pricing, complete current-plan sensitivity and founder-authored specification are missing. |
+| Tested and measured | [score removed] | Tests pass and arithmetic matches. Important costs remain unmeasured or omitted; some tests establish less than their descriptions suggest. |
+| Honest reasoning | [score removed] | Guesses are disclosed, but several decision reasons are blank and some conclusions overstate the evidence. |
+| Safety, privacy and spend | [score removed] | This is a local calculation with no paid calls or customer-facing actions. No secrets or customer personal data found in the reviewed material. |
+| NOTES | [score removed] | Founder reflection exists. What would be done differently is not supplied in the founder’s words; some completion statements are inaccurate. |
+| **Total** | **[score removed]** | **Fail** |
 
 **Arithmetic check**
 

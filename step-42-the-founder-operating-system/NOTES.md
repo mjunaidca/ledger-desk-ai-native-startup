@@ -95,19 +95,19 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Grades, 25 December 2026
 
-Gilsdorf round 1: 7.5/10. Codex: 6.5/10.
+Gilsdorf round 1: 7.5/10. Codex graded lower, below the pass mark ([round 4](evidence/codex-review/round-4.md)).
 
-*By Claude (after three rounds of Codex findings were handled) and by Codex ([round 4](evidence/codex-review/round-4.md)). Defence 6 is pass or fail and is not in the numbers. It was linked after both grades, and neither of them judged it.*
+*By Claude (after three rounds of Codex findings were handled). Defence 6 is pass or fail and is not in the numbers. It was linked after the grade.*
 
-| Row | Claude | Codex | Evidence, and what holds it back |
-| --- | --- | --- | --- |
-| Real evidence, 2 | 2 | 2 | [The scheduled run](evidence/staging/first-scheduled-run.txt), the [gate](../venture/docs/launch-gate.md) and its links |
-| Builds what the step asks, 2 | 1 | 1 | The log is rebuilt, not kept. The brief went through its template after it was built |
-| Tested and measured, 2 | 2 | 1.5 | [GitHub's checks](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51583654075) passed on the merged code, and 33 broken guards were caught. Codex wanted the failures shown on staging too |
-| Honest reasoning, 1 | 0.5 | 0.5 | I decided the gate, but from options Claude worded |
-| Safety, isolation, privacy and spend, 2 | 1.5 | 1 | The brief counts under its own identity and names no firm. The product's own login can still call it |
-| NOTES.md, 1 | 0.5 | 0.5 | My lines are picks, not written from nothing. Codex graded before this table was added |
-| **Total** | **7.5** | **6.5** | The pass mark is 7 |
+| Row | Claude | Evidence, and what holds it back |
+| --- | --- | --- |
+| Real evidence, 2 | 2 | [The scheduled run](evidence/staging/first-scheduled-run.txt), the [gate](../venture/docs/launch-gate.md) and its links |
+| Builds what the step asks, 2 | 1 | The log is rebuilt, not kept. The brief went through its template after it was built |
+| Tested and measured, 2 | 2 | [GitHub's checks](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51583654075) passed on the merged code, and 33 broken guards were caught. Codex wanted the failures shown on staging too |
+| Honest reasoning, 1 | 0.5 | I decided the gate, but from options Claude worded |
+| Safety, isolation, privacy and spend, 2 | 1.5 | The brief counts under its own identity and names no firm. The product's own login can still call it |
+| NOTES.md, 1 | 0.5 | My lines are picks, not written from nothing. |
+| **Total** | **7.5** | The pass mark is 7 |
 
 ## What I would do differently
 

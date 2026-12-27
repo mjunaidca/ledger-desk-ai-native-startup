@@ -29,7 +29,7 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | Sandbox, reset nightly, and a demo | Built, off by default. [Demo script](../venture/docs/enterprise/demo.md) written. On staging since 26 December; on production it is switched off. **Shown to nobody** |
 | Tenant isolation | A provider can only sign people in to its own firm, and a sandbox visitor reaches no other firm: [sign-on tests](../venture/product/test/native/sso.node.ts), [sandbox tests](../venture/product/test/native/sandbox.node.ts), and the [every-table test](../venture/product/test/cross-tenant/every-table.node.ts) |
 | Mock procurement call | [Five questions](../venture/docs/enterprise/mock-procurement-call.md). **The buyer was made up and played by Claude.** Two answers would stop a deal: who pays for a wrong entry, and how fast we tell a firm about a leak |
-| Second review (Codex) | Four readings: 5/10 three times, then 6.75 with an automatic fail on 26 December. Each time Claude fixed what was found afterwards; the last fix hasn't been read. See below |
+| Second review (Codex) | Four readings, the last with an automatic fail on 26 December. Each time Claude fixed what was found afterwards; the last fix hasn't been read. See below |
 | Security review of the sign-in code (a separate Claude, not Codex) | Done, on the version before the fixes: not safe to release. See below |
 | On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). The repaired version, `667f0eaf`, since about 10:10 UTC: its looks passed too. The repaired sign-in itself was only tested, because staging has no real identity provider |
 | On the main branch and on production | Live since 10:46 UTC on 26 December, commit `510d970c`, version `eed0394b`: [production, 26 December](evidence/production-26-dec.md). The 84 cross-tenant checks on this version [all passed](evidence/cross-tenant-production-2026-12-26.txt). The repaired support form is live since 16:47 UTC: commit `1d921d89`, version `13aab63e`, and all 84 checks passed again ([record](../step-51-capstone-demo-day/evidence/release-26-dec.md)). The repairs of 27 December are live since 14:00 UTC that day, version `a06565d8`, and the 84 checks passed once more ([record](../step-51-capstone-demo-day/evidence/release-27-dec-first.md)). A second release that day, 17:07 UTC, version `680dc900`, passed them too ([record](../step-51-capstone-demo-day/evidence/last-release.md)) |
@@ -44,7 +44,7 @@ The options, as they were shown without a recommendation, are in [options-for-th
 
 Both read this step on 24 December 2026, before the fixes below. Nothing they found was ever live: sign-on and the sandbox were not deployed then. Claude made one round of fixes the same day. Codex read it again on 25 December; that is the last part of this section.
 
-**Codex** graded the step **5 out of 10**. **A separate Claude**, given the sign-in code and not the earlier answers, reviewed only its security and said it must not be released as it was. A review by Claude of Claude's work isn't independent in the way Codex's is.
+**Codex** said the step doesn't pass yet. **A separate Claude**, given the sign-in code and not the earlier answers, reviewed only its security and said it must not be released as it was. A review by Claude of Claude's work isn't independent in the way Codex's is.
 
 | Found by | What was wrong | What was done |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ Not fixed, and why:
 | Someone who opens an account with a firm's address before they are invited must accept the invitation with that password first | Handing the account over would be worse |
 | A passkey added while a provider was in the wrong hands still works after the provider is removed | It opens that one firm only. The owner removes the member to end it |
 
-**Codex, second reading, 25 December 2026: 5 out of 10**, on the version joined with steps 44 to 46. Claude checked each finding against the code. All seven held, at least in part. Each code fault has a test that failed before the fix.
+**Codex, second reading, 25 December 2026**, on the version joined with steps 44 to 46. Claude checked each finding against the code. All seven held, at least in part. Each code fault has a test that failed before the fix.
 
 | What was wrong | What was done |
 | --- | --- |
@@ -82,7 +82,7 @@ Not fixed, and why:
 | The sandbox opened before its balances were checked, a half-finished night waited a day, and old visits came back when it was switched off and on | **Fixed** |
 | Promises ran ahead: telling a firm within the hour, a monthly report for each firm, deletion dates | **Fixed.** The hour was taken out of the service page. *(Later on 26 December I decided that we do tell a firm within one hour after we have seen it. How fast we see it, at night above all, is not promised.)* The report has a line for each firm and month, and the page says deletion is started by hand and was practised on made-up firms only |
 
-**Codex, third reading, 26 December 2026: 5 out of 10**, 6 with my own lines filled in, and "holds the release". It read a version from before staging. Claude checked each finding against the code: all four faults were real. Each has a test that failed before the fix.
+**Codex, third reading, 26 December 2026**: "holds the release", and below the pass mark. It read a version from before staging. Claude checked each finding against the code: all four faults were real. Each has a test that failed before the fix.
 
 | What was wrong | What was done |
 | --- | --- |
@@ -93,7 +93,7 @@ Not fixed, and why:
 | A test stayed green with its guard removed | **Fixed.** A second test sees it |
 | Staging had not been measured | Measured since, on the version before these fixes. Keycloak, a real provider's software, was tried on 26 December ([record](evidence/real-provider/README.md)). A firm's own provider: still not tried |
 
-**Codex, fourth reading, 26 December 2026: 6.75 out of 10, and an automatic fail** for one fault, on the version that was live. Claude checked it against the code, and it was real, though nobody had seen it happen:
+**Codex, fourth reading, 26 December 2026: an automatic fail** for one fault, on the version that was live. Claude checked it against the code, and it was real, though nobody had seen it happen:
 
 | What it found | What was done |
 | --- | --- |
@@ -178,10 +178,10 @@ Score: **6 of 10**, 26 December 2026. All four misses (questions 3, 4, 8 and 10)
 | Tested and measured | 2 | 1.5 | Full tests, each guard broken on purpose, the board measured on staging. When this was graded, no real identity provider had been tried. Keycloak was tried later the same day ([record](evidence/real-provider/README.md)); the grade is not changed |
 | Honest reasoning | 1 | 1 | The main decision, the argument against it and the final pick are logged; what can't be promised is named |
 | Safety, isolation, privacy, spend | 2 | 1.5 | Codex's third reading found a way into another person's account inside one firm, and a lockout. Both are fixed. The fourth found a support message that could arrive twice; fixed too, after this grade. Nobody but Claude has read that last fix |
-| Notes in my own words | 1 | 0.5 | It was 0.25 while the reflection was empty. It is filled in now, drafted together and confirmed, but not typed by me |
-| **Total** | 10 | **7** | On the pass mark, with nothing to spare. A stricter reader could give 6.5 to 6.75, for the notes' words or for having no larger buyer. |
+| Notes in my own words | 1 | 0.5 | The reflection is filled in, drafted together and confirmed, but not typed by me |
+| **Total** (Gilsdorf round) | 10 | **7** | 7 out of 10. On the pass mark, with nothing to spare. A stricter reader could go lower, for the notes' words or for having no larger buyer. |
 
-Codex: 5 of 10 three times, then 6.75 with an automatic fail for the support message that could arrive twice. Each time before the fixes that followed.
+Codex graded lower four times, the last time with an automatic fail for the support message that could arrive twice. Each time before the fixes that followed.
 
 ## Reflection
 

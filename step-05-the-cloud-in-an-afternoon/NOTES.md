@@ -89,7 +89,7 @@ Cloudflare made `cf` 1.0 its recommended CLI on 8 December 2026, and the academy
 Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
 
 ## Gilsdorf grades
-Claude's review and a second, independent review are in `review.md` (both 7.0/10 before my own parts).
+Claude's review and a second, independent review are in `review.md`.
 
 My grades:
 - Correctness 8/10: 8 of 8 tests pass and the owner tests failed without FORCE (`evidence/wall-tests-mac.md`); the worker-role tests were never seen failing and nothing tests writes (Known gaps).

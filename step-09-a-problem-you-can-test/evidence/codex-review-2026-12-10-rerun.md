@@ -1,10 +1,10 @@
 # Codex review of step 9, third run (10 December 2026, after the same day's fixes)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened to paths inside the repo. The earlier run the same day is `codex-review-2026-12-10.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened to paths inside the repo. The earlier run the same day is `codex-review-2026-12-10.md`.
 
 ---
 
-**6.5/10 — does not pass.** The changes improve the submission, but the current tests still cannot establish the full hypotheses. No files were edited. I graded the working tree, including uncommitted changes.
+**[score removed] — does not pass.** The changes improve the submission, but the current tests still cannot establish the full hypotheses. No files were edited. I graded the working tree, including uncommitted changes.
 
 The earlier review contains more than six individual criticisms. I use the six repair groups listed in [NOTES.md:90](step-09-a-problem-you-can-test/NOTES.md:90), while checking the fuller review’s remaining objections.
 
@@ -25,13 +25,13 @@ The governing rubric is [SUBMITTING.md:119](SUBMITTING.md:119).
 
 | Part | Score | Reason |
 |---|---:|---|
-| Real evidence | **1.5/2** | There is a traceable calculation and a retained research document with sources and limitations. There is no customer evidence, and the research behind the original December 5 revisions remains unidentified. The new research is explicitly unchecked and not adopted. |
-| Builds what the step asks | **1.5/2** | Statements, substantive versions, selected assumptions, tests and counterargument are present. However, the response to the counterargument remains unresolved, and the current amendments do not meet the committed/tagged submission checklist. [NOTES.md:101](step-09-a-problem-you-can-test/NOTES.md:101) explicitly says the tag still points to December 5. |
-| Tested and measured | **0/2** | Important tests still miss parts of their hypotheses, and the interview guide does not reliably collect everything needed to score them. The rubric explicitly says a failed test outweighs everything else in this row. |
-| Honest reasoning | **0.5/1** | Attribution and uncertainty are generally clear. Replacing P3 and admitting the unanswered objection are improvements. Several conclusions still do not follow, and several founder reasons merely describe the task rather than justify the decision. |
-| Safety, privacy and spend | **2/2** | No apparent secrets, private identifying details or customer records in the reviewed material. This document-only step introduces no runtime side effects or spending. This is not a repository-wide or Git-history audit. |
-| NOTES | **1/1** | Done-when statement, work record, rounds, deviations, practice score and founder reflections are present. Some entries need updating, but the required content exists. |
-| **Total** | **6.5/10** | **Fail: below 7.** |
+| Real evidence | **[score removed]** | There is a traceable calculation and a retained research document with sources and limitations. There is no customer evidence, and the research behind the original December 5 revisions remains unidentified. The new research is explicitly unchecked and not adopted. |
+| Builds what the step asks | **[score removed]** | Statements, substantive versions, selected assumptions, tests and counterargument are present. However, the response to the counterargument remains unresolved, and the current amendments do not meet the committed/tagged submission checklist. [NOTES.md:101](step-09-a-problem-you-can-test/NOTES.md:101) explicitly says the tag still points to December 5. |
+| Tested and measured | **[score removed]** | Important tests still miss parts of their hypotheses, and the interview guide does not reliably collect everything needed to score them. The rubric explicitly says a failed test outweighs everything else in this row. |
+| Honest reasoning | **[score removed]** | Attribution and uncertainty are generally clear. Replacing P3 and admitting the unanswered objection are improvements. Several conclusions still do not follow, and several founder reasons merely describe the task rather than justify the decision. |
+| Safety, privacy and spend | **[score removed]** | No apparent secrets, private identifying details or customer records in the reviewed material. This document-only step introduces no runtime side effects or spending. This is not a repository-wide or Git-history audit. |
+| NOTES | **[score removed]** | Done-when statement, work record, rounds, deviations, practice score and founder reflections are present. Some entries need updating, but the required content exists. |
+| **Total** | **[score removed]** | **Fail: below 7.** |
 
 **What having no interviews costs:** Step 9 asks for hypotheses to test in step 12, so zero interviews is **not an automatic failure or a separate interview penalty**. It means none of the customer prevalence, losses, fees or buying assumptions earns validation credit. The testing zero is for defective test design, not for failing to conduct interviews early. The evidence deduction reflects incomplete traceability and support; interviews are not the only way to improve that row at this stage.
 

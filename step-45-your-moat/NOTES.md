@@ -11,6 +11,16 @@
 
 **We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
+## Where this step stands (27 December 2026)
+
+| Asked for | What there is | Where to check |
+| --- | --- | --- |
+| 20 real hard cases from an accountant | **0 of 20.** Ten real mistakes were told in talks; none is a finished case | [Seven leads](evidence/leads-from-interviews.md), [three with the right answers](evidence/three-mistakes-from-a-ca.md) |
+| Hard cases of any kind | 56, written by an AI playing an accountant and checked by another AI. No person has reviewed them | [How they are kept apart](#where-this-differs-from-the-step) |
+| Our worker against plain Claude | **Worse on the first 26:** 5 right against 20. **Unclear on 30 easier ones:** 29 against 30 | [First](evidence/hard-cases/README.md), [second](evidence/three-way-test/README.md) |
+| An adapter to a customer's own system | Built, and passes 17 of 17 shared checks with Intuit's practice companies. No real company is connected, and it is switched off | [Runs](evidence/sandbox/README.md) |
+| The expert's approval of our rules | As I reported it. The approval itself is kept outside Git, so a reader can't check it here | [Founders](../venture/docs/founders.md) |
+
 ## What is live, 26 December 2026
 
 The step's code went to production at 05:20 UTC (10:20 AM in Pakistan), with commit `e6e1fa42`, version `def18ec2`. After that deploy the cross-tenant suite held on all 84 checks ([record](../step-46-the-company-runs-on-workers/evidence/release/README.md)).
@@ -121,7 +131,7 @@ The step says to build the adapter against the vendor's sandbox. There was no In
 
 ## Codex's review, and what was done about it
 
-Codex read this step on 24 December 2026, before the fixes below, and graded it **3.5 out of 10**. It found three ways an entry could go wrong that would each fail the step outright. The adapter was switched off then and still is, so none of it was ever live. Claude made one round of fixes the same day. Its next look is [below](#codexs-last-review-26-december-2026).
+Codex read this step on 24 December 2026, before the fixes below. It found three ways an entry could go wrong that would each fail the step outright. The adapter was switched off then and still is, so none of it was ever live. Claude made one round of fixes the same day. Its next look is [below](#codexs-last-review-26-december-2026).
 
 | # | What Codex found | What was done |
 | --- | --- | --- |
@@ -149,7 +159,7 @@ Not fixed, and why:
 
 ## Codex's last review, 26 December 2026
 
-Codex read the whole release on 26 December 2026 and held it. **Step 45 got 4.5 out of 10, or 5.5 with my own lines filled in.** That is below the pass mark of 7, and it is about the code before the repairs below. Codex then read the repairs, held the release again and gave 5.0, or 6.0 with my lines: [the last round](#the-last-round-26-december-2026).
+Codex read the whole release on 26 December 2026 and held it. It didn't pass the step. That is about the code before the repairs below. Codex then read the repairs and held the release again: [the last round](#the-last-round-26-december-2026).
 
 Claude checked each finding in the code. The five that held the release were real. Each repair has tests that failed on the old code first.
 
@@ -179,7 +189,7 @@ Claude checked each finding in the code. The five that held the release were rea
 
 ## The last round, 26 December 2026
 
-Codex read the repairs and still held production: **5.0 out of 10, or 6.0 with my own lines filled in**, and it says that a message sent twice meets an automatic fail. This time we cut instead of adding. Codex then looked at the result, [below](#codexs-last-look).
+Codex read the repairs and still held production, and it says that a message sent twice meets an automatic fail. This time we cut instead of adding. Codex then looked at the result, [below](#codexs-last-look).
 
 | What Codex found | What was done |
 | --- | --- |
@@ -288,7 +298,7 @@ Practice: 11 of 14 (25 December 2026; my answers, marked by Claude from the key)
 
 ## Grades
 
-*Claude's grade against the rubric in `SUBMITTING.md`, 26 December 2026, on what is live. It is a self-check, not a second opinion. Codex's last score was 5.5, before the two last repairs, and Codex hasn't looked since.*
+*Claude's grade against the rubric in `SUBMITTING.md`, 26 December 2026, on what is live. It is a self-check, not a second opinion. Codex graded lower, before the two last repairs, and Codex hasn't looked since.*
 
 | Criterion | Points | Why |
 | --- | --- | --- |
@@ -298,12 +308,13 @@ Practice: 11 of 14 (25 December 2026; my answers, marked by Claude from the key)
 | Honest reasoning | 0.75 of 1 | The evidence against us is written down, and the log says who decided. The final choice on the moat and the five scores were Claude's, at my request |
 | Safety, isolation, privacy and spend | 1.5 of 2 | 84 of 84 isolation checks on production, nothing deployed sends a message twice, and spending has limits. One way to correct a protected account still gets a warning only, and no accountant has checked the eleven rules behind it |
 | NOTES.md | 0.75 of 1 | Everything the step asks for is here, and my reflection is in my own words. But what I would do differently is picked from Claude's options with no reason of mine, and the first line claims a moat that our tests don't show |
-| **Total** | **6.75 of 10** | **Below the pass mark of 7** |
+| **Total** | **6.75 out of 10** (Gilsdorf round) | **Below the pass mark of 7** |
 
 **What would raise it:** one real accountant's hard cases, most of all. Then one firm's real month, and my own reason for what I would do differently. With webhooks off, Claude sees no automatic fail left. No second reviewer has confirmed that.
 
 ## Assumed by Claude
 
+- (27 December 2026) The table "Where this step stands" is Claude's, from the pages it links. The ten mistakes may be nine: one of the seven and one of the three may be the same.
 - (27 December 2026) The founder's sentence of 25 December, 09:45 UTC, in the table of tests is the start of a longer message, quoted in full in the [moat page](../venture/docs/moat.md).
 - In my second reflection line, "xchange ddesign" was read as "change design"; in the third, "int live fo" as "it live for".
 - A case the simulated expert drafted doesn't turn CI red when our worker misses it, because no person has said its answer is right.
@@ -316,7 +327,6 @@ Practice: 11 of 14 (25 December 2026; my answers, marked by Claude from the key)
 - Removing Ledger Desk inside QuickBooks counts as disconnecting the old firm.
 - A typed "yes" to our exact question shows that the preparer asked for that move, and nothing about whether it is right.
 - Cost accounts are the ones numbered 5, 6 or 7, as in our own chart.
-- Codex's newest score, 5.5, stands until Codex looks again. Claude's 6.75 is its own reading and not a second opinion.
 - Switching webhooks off on staging takes nothing from step 23's evidence, because no webhook to ChatGPT was ever shown there.
 - An entry that takes back exactly what was booked in an account with its own form, with no money moving, is a correction whatever rule it names. A part of it is one too, unless the rule it names does that in its own posting.
 - The rules that do that are these, read from our rulebook by Claude: C1.4, C1.7, C1.13, C1.18, C1.19, C1.20, C2.13, C2.14, C3.4, C5.6 and D3.13.

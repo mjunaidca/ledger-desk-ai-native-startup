@@ -1,10 +1,10 @@
 # Codex review of step 9, fifth run (10 December 2026, after the floors were reset)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-**6.5/10 — does not pass.** The pass mark is 7. Several earlier defects are fixed, but the current scoring rules still allow contradictory decisions and passes that do not establish the statements.
+**[score removed] — does not pass.** The pass mark is 7. Several earlier defects are fixed, but the current scoring rules still allow contradictory decisions and passes that do not establish the statements.
 
 I graded the working tree, including uncommitted changes. No files were edited. **No deduction for missing interviews, uncommitted edits or the old tag.** Step 9 requires a testable hypothesis, not completed customer validation.
 
@@ -36,13 +36,13 @@ The rubric is [SUBMITTING.md:119](SUBMITTING.md:119).
 
 | Part | Score | Reason |
 |---|---:|---|
-| Real evidence | **1.5/2** | Hypotheses are labelled, and the borrowing illustration is reproducible from its stated assumptions. The research supposedly responsible for the original revisions remains untraceable. No interview penalty. |
-| Builds what the step asks | **1.5/2** | Statements, substantive versions, selected risks and counterargument exist. The required test-and-kill specification remains internally inconsistent. |
-| Tested and measured | **0/2** | Concrete counterexamples defeat the current scoring and decision rules. This is a test-design failure, not a deduction for unmeasured customer hypotheses. |
-| Honest reasoning | **0.5/1** | Attribution is substantially candid, but one active threshold is explicitly unchosen, important reasons are absent, and some conclusions exceed their tests. |
-| Safety, privacy and spend | **2/2** | No apparent secrets or identifying customer records in the reviewed material; no runtime or spending action in this step. This is not a repository-wide audit. |
-| NOTES | **1/1** | Required work record, practice score, deviations and reflection exist. The missed December 8 commitment is explicitly acknowledged and rescheduled. |
-| **Total** | **6.5/10** | **Fail.** |
+| Real evidence | **[score removed]** | Hypotheses are labelled, and the borrowing illustration is reproducible from its stated assumptions. The research supposedly responsible for the original revisions remains untraceable. No interview penalty. |
+| Builds what the step asks | **[score removed]** | Statements, substantive versions, selected risks and counterargument exist. The required test-and-kill specification remains internally inconsistent. |
+| Tested and measured | **[score removed]** | Concrete counterexamples defeat the current scoring and decision rules. This is a test-design failure, not a deduction for unmeasured customer hypotheses. |
+| Honest reasoning | **[score removed]** | Attribution is substantially candid, but one active threshold is explicitly unchosen, important reasons are absent, and some conclusions exceed their tests. |
+| Safety, privacy and spend | **[score removed]** | No apparent secrets or identifying customer records in the reviewed material; no runtime or spending action in this step. This is not a repository-wide audit. |
+| NOTES | **[score removed]** | Required work record, practice score, deviations and reflection exist. The missed December 8 commitment is explicitly acknowledged and rescheduled. |
+| **Total** | **[score removed]** | **Fail.** |
 
 The earlier reviews sometimes deducted for commit status or treated an unresolved business objection as something that must already be solved. I am not using either reason here. “I don’t know yet” is an acceptable discovery-stage answer when the uncertainty and next test are explicit.
 

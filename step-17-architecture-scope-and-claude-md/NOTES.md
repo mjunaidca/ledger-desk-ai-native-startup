@@ -29,7 +29,7 @@ How we work on it (my words, 12 December 2026): "For each section you share fact
 | 4. Scope (`venture/docs/scope.md`) | Rewritten on 12 December 2026. The evidence rule was accepted, then replaced the same day by "a real engagement needs it"; financial statements refused under both and logged; spreadsheets added as read and prove only |
 | 5. Spec (`venture/product/spec.md`) and its failure cases, checked by the expert | Worked out together on 12 December 2026 and confirmed by me as ours ("it's made by us"); thirteen failure cases. `expert-check-failure-cases.md` has the cases and seven questions; not sent yet |
 | 6. Sessions and data permission (`venture/docs/data-permission.md`) | Done on 12 December 2026: the request rewritten for a firm, ready to send (retention while a customer, my choice); a session entry added to `venture/product/docs/sessions/log.md`. Wording confirmed by me, 26 December 2026 |
-| 7. Scope defence, Codex review, grades, close | Scope defence held on 12 December 2026 (three challenges, see below); practice questions 10 of 11. Codex graded it 4 of 10 before the fixes; Claude 8 of 10 after them and the version 3 guard tests (below). Deviation paragraphs added on 12 December 2026 at 06:28 UTC, written by Claude at my request (see "Deviations from the README") |
+| 7. Scope defence, Codex review, grades, close | Scope defence held on 12 December 2026 (three challenges, see below); practice questions 10 of 11. Codex reviewed it before the fixes; Claude's grades came after them and the version 3 guard tests (below). Deviation paragraphs added on 12 December 2026 at 06:28 UTC, written by Claude at my request (see "Deviations from the README") |
 
 **What exists from before the pivot** (Claude's drafts of 8 to 10 December 2026, written for the README's placeholder slice, a month of books kept and closed for one shop; never confirmed by me): the architecture, spec (19 failure cases), scope, data permission, the boundary check (`npm run check:architecture`, 9 break-on-purpose tests), `research-and-unknowns.md`, `expert-check-failure-cases.md` (never sent) and the experiments in `evidence/` (tenant guards 8 of 8 held; core guards 11 of 11 held). Version 1 is in `evidence/drafts-v1/`. Each draft is kept until its stage is redone, then replaced; the experiments stay as evidence.
 
@@ -189,7 +189,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Independent review and grades (12 December 2026)
 
-**Codex, read-only, graded the step 4 of 10** (pass mark 7). Its full report is in `evidence/codex-review-2026-12-12.md`. Claude then made one round of fixes and did not ask for a regrade (my time-box rule).
+**Codex reviewed the step, read-only, and said it doesn't pass yet.** Its full report is in `evidence/codex-review-2026-12-12.md`. Claude then made one round of fixes and did not ask for a regrade (my time-box rule).
 
 **Fixed after the review:**
 - The spreadsheet change now appears in every description of the slice (architecture, spec, `AGENTS.md`).
@@ -202,12 +202,12 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 **Not fixable by Claude, still open:** the five failure cases that need the expert; a spec in my own hand; a sent permission request; tests against QuickBooks itself and on Neon, which belong to step 18; the commit and tag. (The deviation paragraphs were added later the same day, written by Claude at my request.)
 
-**Claude's grades (Gilsdorf round, SUBMITTING section 9), 8 of 10** (8/10) (one round only, by my time-box rule). **Codex graded the step again on 26 December 2026: 7 of 10, no automatic fail.** Its report is kept outside Git. It found old lines in the permission page and in the product's own documents; the permission page is repaired, and the fixes to the product's documents wait in a change of their own:
+**Claude's grades (Gilsdorf round, SUBMITTING section 9), 8 of 10** (8/10) (one round only, by my time-box rule). **Codex reviewed the step again on 26 December 2026 and found no automatic fail; it graded lower than Claude.** Its report is kept outside Git. It found old lines in the permission page and in the product's own documents; the permission page is repaired, and the fixes to the product's documents wait in a change of their own:
 
 | Line | Score | Why |
 | --- | --- | --- |
 | Real evidence | 1 of 2 | Real runs a grader can trace: the 10 and 12 December experiments, and Intuit's documentation read for five of the door's operations. The half that is missing needs real people: nothing from a firm supports this slice, and the spreadsheet change rests on a role-play |
-| Builds what the step asks | 2 of 2 | The rubric checks the README's "What you will build" list and its submission checklist. Every file on both is there. The spec has thirteen failure cases before any product code, its rules taken from the rulebook my expert wrote and approved (step 8), and approval by exception taken from my prototype sessions (S-02, S-03). The permission item asks for each pilot customer's permission, or the request sent if one is pending: there is no pilot customer yet, so there is none to show, and the file lists the data and holds the request ready. Claude first scored this 1, for "not in my own hand" and then for the request not being sent; I challenged both on 12 December 2026 and Claude withdrew them, because neither list asks for the first and the second depends on a pilot customer I do not have. A stricter reading exists: Codex marked the permission item partly met |
+| Builds what the step asks | 2 of 2 | The rubric checks the README's "What you will build" list and its submission checklist. Every file on both is there. The spec has thirteen failure cases before any product code, its rules taken from the rulebook my expert wrote and approved (step 8), and approval by exception taken from my prototype sessions (S-02, S-03). The permission item asks for each pilot customer's permission, or the request sent if one is pending: there is no pilot customer yet, so there is none to show, and the file lists the data and holds the request ready. Claude first marked this down, for "not in my own hand" and then for the request not being sent; I challenged both on 12 December 2026 and Claude withdrew them, because neither list asks for the first and the second depends on a pilot customer I do not have. A stricter reading exists: Codex marked the permission item partly met |
 | Tested | 1 of 2 | One testing target is met (a feature refused and logged). The other is met in part: eight of the thirteen cases rest on rules the expert approved or on rails outside accounting, which is the number the README asks for; the expert has not checked the cases as a set, and five rest on unanswered questions |
 | Honest | 1 of 1 | Each departure, each weak piece of evidence and who decided each choice is written down |
 | Safety | 2 of 2 | The version 3 rails were tested on 12 December 2026 in plain Postgres on made-up data: both walls, an approval bound to the exact entry, one post per entry, the reviewer who prepared nothing, labels and spreadsheet books never posted to. 20 of 20 held; 7 guards broken on purpose, each leaked (`evidence/v3-guards-*`). Scan: 0 found. No spending. Not on Neon and not against QuickBooks yet |
@@ -238,7 +238,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 - 25 December 2026: that a line is "not done yet" when Claude finds no file showing it done; I was not asked whether I have since confirmed the drafts, sent the expert's sheet or sent a permission request.
 - 25 December 2026: that step 18's and step 30's notes describe what the code does today; Claude read the notes and the adapter folder and ran no test.
-- (26 December 2026) The two corrected rows and Codex's second grade were written in by Claude, from steps 30 and 45 and Codex's report.
+- (26 December 2026) The two corrected rows and Codex's second review were written in by Claude, from steps 30 and 45 and Codex's report.
 - (27 December 2026) That the authority section belongs in the spec now, though steps 18 to 29 built the doors first. It describes what was built and is not a plan made before the build.
 
 ## What I would do differently (my words, 12 December 2026)

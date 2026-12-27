@@ -63,7 +63,7 @@ Missed: 1, 3 and 10, all Domain 4 (4.14 Production Readiness and Release Gates).
 
 ## Second review (Codex)
 
-Codex reviewed the step headless and read-only on 21 December 2026 (`codex-review-2026-12-21-run2.md`): **6.5/10**. Its four code findings (A3 log text, A8 reading before refusing, A6 lock changed together with its file, A2 reworded request) were checked against the lines it cited, all held, and all four are fixed with a test that failed first (rows "again, after Codex review" above). Its other two findings were open work at the time (no GitHub run yet; empty NOTES sections), now done or waiting on my words.
+Codex reviewed the step headless and read-only on 21 December 2026 (`codex-review-2026-12-21-run2.md`) and graded it lower than Claude, just below the pass mark. Its four code findings (A3 log text, A8 reading before refusing, A6 lock changed together with its file, A2 reworded request) were checked against the lines it cited, all held, and all four are fixed with a test that failed first (rows "again, after Codex review" above). Its other two findings were open work at the time (no GitHub run yet; empty NOTES sections), now done or waiting on my words.
 
 ## What this step cost
 
@@ -91,7 +91,7 @@ One round, 21 December 2026, against the rubric, after the Codex fixes:
 | Safety, isolation, privacy, spend (2) | 2 | Cross-tenant suite in CI; logs no longer carry error text; history scanned before going public; spend $0.45, logged |
 | NOTES in my own words (1) | 0.5 | Done when is mine; interview, "differently" and reflection were picked from Claude's options, not written in my words |
 
-Total: **9 of 10** (9.5 if the reflection lines were in my own words).
+Total: **9 of 10**.
 
 ## Close interview (my picks)
 

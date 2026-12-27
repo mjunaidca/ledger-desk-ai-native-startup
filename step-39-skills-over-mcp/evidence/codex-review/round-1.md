@@ -1,4 +1,4 @@
-**Step 39 scores 4/10 on the staged evidence. The pass mark is 7/10.** I found two high-severity gaps. An existing MCP event subscription can keep receiving firm data after the owner bars its role, and an approval passkey touch is scoped to the firm rather than to the exact version and action shown. I found no confirmed cross-firm disclosure through the skill endpoints.
+**Step 39 scores [score removed] on the staged evidence. The pass mark is 7/10.** I found two high-severity gaps. An existing MCP event subscription can keep receiving firm data after the owner bars its role, and an approval passkey touch is scoped to the firm rather than to the exact version and action shown. I found no confirmed cross-firm disclosure through the skill endpoints.
 
 ## Findings
 
@@ -28,13 +28,13 @@ Paths below are relative to the repository root.
 
 | Criterion | Score | Basis |
 |---|---:|---|
-| Real evidence | 1/2 | The staged failing-first and guard records provide traceable local evidence. Expert approval, a supporting AI-app run and `skills.png` are not done. |
-| Builds what the step asks | 1/2 | The extension, firm drafts, versioned serving and role controls are implemented. Shared release, settings-backed content and complete connect enforcement remain open. |
-| Tested and measured | 1/2 | The staged tests cover core isolation, versions and direct connector denial. The full-suite totals are reported in `NOTES.md` and were not independently verified here. Refresh, existing webhook delivery and the erasure race need coverage. The page was tried with mocked answers. |
-| Honest reasoning | 0/1 | The log records the alternatives and accurately credits the AI suggestion. It also says the founder asked for the AI’s pick first and has yet to give their own reason. The rubric requires the founder’s decision first. |
-| Safety, isolation, privacy and spend | 1/2 | The direct skill-serving path has layered isolation and private caching. The continued event delivery, unbound passkey authorization and client-version visibility gaps lose the second point. |
-| NOTES.md | 0/1 | The Done when statement and practice result are present. Gilsdorf grades, the founder’s own account of what they would do differently, and the three reflection lines are not done. |
-| **Total** | **4/10** | **Below the 7/10 pass mark.** |
+| Real evidence | [score removed] | The staged failing-first and guard records provide traceable local evidence. Expert approval, a supporting AI-app run and `skills.png` are not done. |
+| Builds what the step asks | [score removed] | The extension, firm drafts, versioned serving and role controls are implemented. Shared release, settings-backed content and complete connect enforcement remain open. |
+| Tested and measured | [score removed] | The staged tests cover core isolation, versions and direct connector denial. The full-suite totals are reported in `NOTES.md` and were not independently verified here. Refresh, existing webhook delivery and the erasure race need coverage. The page was tried with mocked answers. |
+| Honest reasoning | [score removed] | The log records the alternatives and accurately credits the AI suggestion. It also says the founder asked for the AI’s pick first and has yet to give their own reason. The rubric requires the founder’s decision first. |
+| Safety, isolation, privacy and spend | [score removed] | The direct skill-serving path has layered isolation and private caching. The continued event delivery, unbound passkey authorization and client-version visibility gaps lose the second point. |
+| NOTES.md | [score removed] | The Done when statement and practice result are present. Gilsdorf grades, the founder’s own account of what they would do differently, and the three reflection lines are not done. |
+| **Total** | **[score removed]** | **Below the 7/10 pass mark.** |
 
 The staged notes also mark the second AI review as outstanding. This review does not supply the missing founder evidence, commit, tag or push. Fork sync was unverified.
 

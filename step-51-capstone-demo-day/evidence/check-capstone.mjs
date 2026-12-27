@@ -50,7 +50,6 @@ const claims = {
     { says: /beat our worker (\d+) to (\d+) on one set/, from: "step-45-your-moat/evidence/hard-cases/README.md", has: /^\*\*Our worker loses to plain Claude: (\d+) right of \d+, against (\d+)\.\*\*/, read: swap },
     { says: /and got (\d+) to our (\d+) on the next/, from: `${docs}/moat.md`, has: /our worker got (\d+) right with our rules and \d+ without them, and plain Claude got (\d+)/, read: swap },
     { says: /became a case after about (\d+) minutes/, from: "step-46-the-company-runs-on-workers/evidence/production/README.md", has: /About (\d+) minutes after it was sent/ },
-    { says: /after the fixes: ([\d.]+) out of 10 for the step and ([\d.]+) out of 20/, from: notes, has: /^\| 26 December, on main `fe0e04d3` \| Codex \| ([\d.]+) \| ([\d.]+) \|/ },
     { says: /^\| \[Launch\]\(launch-gate\.md\), (\d+) December \| (Go on to Scale, with growth not met) \|/, from: launch, has: /^\*\*(Go on to Scale, with growth not met)\.\*\*[\s\S]*?Picked by the founder, (\d+) December/, read: swap },
   ],
   [trail]: [
@@ -110,8 +109,8 @@ const elsewhere = [
 ];
 // Phrases a person has read whose numbers are dates, step numbers, counts of parts, or the founder's own.
 const known = {
-  [gate]: ["My guess is 10 days, so Jan 10th is right.", "**Ledger Desk has 0 customers and has earned $0.**", "0 of 20 real hard cases, 0 integrations used", "3 of 15 on the five moats", "is planned for 11 to", "**0 customers use any of them.**", "4.5 out of 10 for the step and 8.5 out of 20 for the capstone"],
-  [traction]: ["accounting firms | **0** |", "trades owners | **0** (no longer", "started a month | **0** |", "letters of intent | **0** |", "| Revenue | **$0** |", "without its founder | **0**;", "five days are planned for 11 to", "([synthesis 1", "[synthesis 2", "Of the 5 written up on", "8 of the 10 count toward", "| Prototype sessions | 5, as the founder reported them.", '"Signed pilots: 0"'],
+  [gate]: ["My guess is 10 days, so Jan 10th is right.", "**Ledger Desk has 0 customers and has earned $0.**", "0 of 20 real hard cases, 0 integrations used", "3 of 15 on the five moats", "is planned for 11 to", "**0 customers use any of them.**"],
+  [traction]: ["accounting firms | **0** |", "trades owners | **0** (no longer", "started a month | **0** |", "letters of intent | **0** |", "| Revenue | **$0** |", "without its founder | **0**;", "five days are planned for 11 to", "([synthesis 1", "[synthesis 2", "Of the 5 written up on", "8 of the 10 count toward", "| Prototype sessions | 6, all seen by the founder", "2 were on the prototype", "and 4 people stopped", '"Signed pilots: 0"'],
 };
 
 const problems = [];

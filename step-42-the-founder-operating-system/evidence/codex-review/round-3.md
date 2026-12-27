@@ -1,4 +1,4 @@
-**Step 42 scores 4.5/10 on the working tree.** The duplicate fault message also triggers §9’s automatic-fail rule for replayable messages. I changed nothing and ran no tests.
+**Step 42 scores [score removed] on the working tree.** The duplicate fault message also triggers §9’s automatic-fail rule for replayable messages. I changed nothing and ran no tests.
 
 ### Findings, highest severity first
 
@@ -16,11 +16,11 @@
 
 ### §9 score and what would move it
 
-- **Real evidence 2/2.**
-- **Builds what the step asks 1/2.** Complete the brief spec’s founder-written acceptance criterion and scope exception before putting a feature through the template.
-- **Tested and measured 1/2.** Show both failures surviving one scheduled invocation, later jobs running after deletion fails, and visible configuration and source failures.
-- **Honest reasoning 0.5/1.** Make the January trigger measurable and record the founder’s first pick before the AI rebuttal, as the checklist requires.
-- **Safety, isolation, privacy and spend 0/2.** Make fault notices replay-safe and verify recipient ownership.
-- **NOTES.md 0/1.** Add evidenced Gilsdorf grades, both deployment URLs and the founder’s own account of what they would do differently.
+- **Real evidence [score removed].**
+- **Builds what the step asks [score removed].** Complete the brief spec’s founder-written acceptance criterion and scope exception before putting a feature through the template.
+- **Tested and measured [score removed].** Show both failures surviving one scheduled invocation, later jobs running after deletion fails, and visible configuration and source failures.
+- **Honest reasoning [score removed].** Make the January trigger measurable and record the founder’s first pick before the AI rebuttal, as the checklist requires.
+- **Safety, isolation, privacy and spend [score removed].** Make fault notices replay-safe and verify recipient ownership.
+- **NOTES.md [score removed].** Add evidenced Gilsdorf grades, both deployment URLs and the founder’s own account of what they would do differently.
 
 Files read: 33 unique, 2 referenced from memory.

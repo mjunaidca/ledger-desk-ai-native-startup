@@ -1,22 +1,22 @@
 # Codex review of step 10 (10 December 2026)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-**6/10 — fail. Pass mark: 7.**
+**[score removed] — fail. Pass mark: 7.**
 
 I graded the working tree, including uncommitted changes. Those changes incur no deduction. No files were edited. No deduction is for missing customer interviews: this step requires desk research.
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | 1.5/2 | Traceable public research exists, but several claims exceed their sources or retain information the link check rejected. |
-| Builds what the step asks | 1/2 | All six sections exist. Competitor coverage, platform research and the expansion path remain incomplete. |
-| Tested and measured | 0/2 | The “every claim has a working, supporting source” test fails. The rubric explicitly says a failed test outweighs other work in this category. |
-| Honest reasoning | 0.5/1 | Assumptions and AI authorship are disclosed, but the conclusions about market capacity, profitability and buyer behaviour exceed the evidence. |
-| Safety, privacy and spend | 2/2 | No violation found in the reviewed material. This step has no deployed system requiring isolation or replay tests. |
-| NOTES | 1/1 | Founder-authored choices, a deviations paragraph, reflection and “what I would do differently” are present, alongside labelled AI summaries. |
-| **Total** | **6/10** | **Fail** |
+| Real evidence | [score removed] | Traceable public research exists, but several claims exceed their sources or retain information the link check rejected. |
+| Builds what the step asks | [score removed] | All six sections exist. Competitor coverage, platform research and the expansion path remain incomplete. |
+| Tested and measured | [score removed] | The “every claim has a working, supporting source” test fails. The rubric explicitly says a failed test outweighs other work in this category. |
+| Honest reasoning | [score removed] | Assumptions and AI authorship are disclosed, but the conclusions about market capacity, profitability and buyer behaviour exceed the evidence. |
+| Safety, privacy and spend | [score removed] | No violation found in the reviewed material. This step has no deployed system requiring isolation or replay tests. |
+| NOTES | [score removed] | Founder-authored choices, a deviations paragraph, reflection and “what I would do differently” are present, alongside labelled AI summaries. |
+| **Total** | **[score removed]** | **Fail** |
 
 The main arithmetic checks out: the Census additions, market multiplications, valuation calculations and rounded-up customer requirements. The problems are chiefly unsupported inputs, inconsistent verification labels and conclusions that the calculations do not establish.
 

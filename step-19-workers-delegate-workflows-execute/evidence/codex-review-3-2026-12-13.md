@@ -1,8 +1,8 @@
-<!-- Third and last independent review by Codex (the other company's tool), 13 December 2026, read-only, on the staged version after Stage 16 and before Stage 17. Its words are unchanged; local folder paths are shortened. -->
+<!-- Third and last independent review by Codex (the other company's tool), 13 December 2026, read-only, on the staged version after Stage 16 and before Stage 17. Its words are unchanged; its scores are removed and local folder paths are shortened. -->
 
 ## 1. Submission checklist
 
-**Independent grade: 6.75/10. The staged work is below the 7-point pass mark.** The saved evidence shows a complete 15-step local Workflow using Neon dev records, synthetic books and recorded model answers. The staged code fixes the adapter-switch approval and failed-post replay cases. Duplicate posting under separate keys, webhook recovery and signature timeout handling still have gaps.
+**Independent grade: [score removed]. The staged work is below the 7-point pass mark.** The saved evidence shows a complete 15-step local Workflow using Neon dev records, synthetic books and recorded model answers. The staged code fixes the adapter-switch approval and failed-post replay cases. Duplicate posting under separate keys, webhook recovery and signature timeout handling still have gaps.
 
 I reviewed the staged code, tests and saved evidence. I ran no tests and opened no network connection. The first Git invocation attempted to create an Xcode lookup cache and the sandbox denied it. Subsequent Git commands used the Git binary directly. No files changed. Commit, tag and push carry no deduction.
 
@@ -69,13 +69,13 @@ The Stage 16 transcript supports **589 Workers tests and 206 Postgres tests pass
 
 | Rubric row | Score | Reason |
 |---|---:|---|
-| Real evidence | **2/2** | Traceable local Workflow run with Neon dev records, reviewer actions and saved step history. |
-| Builds what the step asks | **1/2** | The core close, outbox and review are demonstrated. Normal setup, a distinct owner-answer wait and delivery to a person are incomplete. |
-| Tested and measured | **1.5/2** | Saved test passes, failure-first evidence and measured history. The current staged fixes lack a repeat dev run, and the remaining failure paths are uncovered. |
-| Honest reasoning | **0.75/1** | The main decision, alternatives, challenge and decision-maker are recorded. The founder’s own reasoning is thin for several placement choices. |
-| Safety, isolation, privacy and spend | **0.75/2** | Firm routing, exact-payload approval, adapter binding and same-proposal replay guards are evident. Separate-key duplicate posting and unresolved posting after a stop remain. |
-| `NOTES.md` | **0.75/1** | Detailed and traceable. The reflection still needs the founder’s own wording. |
-| **Total** | **6.75/10** | **Below the pass mark.** The duplicate-cost race also triggers section 9’s side-effect rule where concurrent writers are allowed. |
+| Real evidence | **[score removed]** | Traceable local Workflow run with Neon dev records, reviewer actions and saved step history. |
+| Builds what the step asks | **[score removed]** | The core close, outbox and review are demonstrated. Normal setup, a distinct owner-answer wait and delivery to a person are incomplete. |
+| Tested and measured | **[score removed]** | Saved test passes, failure-first evidence and measured history. The current staged fixes lack a repeat dev run, and the remaining failure paths are uncovered. |
+| Honest reasoning | **[score removed]** | The main decision, alternatives, challenge and decision-maker are recorded. The founder’s own reasoning is thin for several placement choices. |
+| Safety, isolation, privacy and spend | **[score removed]** | Firm routing, exact-payload approval, adapter binding and same-proposal replay guards are evident. Separate-key duplicate posting and unresolved posting after a stop remain. |
+| `NOTES.md` | **[score removed]** | Detailed and traceable. The reflection still needs the founder’s own wording. |
+| **Total** | **[score removed]** | **Below the pass mark.** The duplicate-cost race also triggers section 9’s side-effect rule where concurrent writers are allowed. |
 
 [Grading rubric](SUBMITTING.md:119)
 

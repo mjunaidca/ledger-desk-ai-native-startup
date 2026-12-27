@@ -68,7 +68,7 @@ ksor build: 145 document(s), 143 admitted to a machine surface at 2026-12-10T06:
 
    Approval gate test: 9 passed, 0 failed. With --break: check 3 fails (8 passed, 1 failed).
 
-7. After the Codex review of version 2 (6.5/10, step-08-the-founding-pair/evidence/codex-review-v2-2026-12-10.txt):
+7. After the Codex review of version 2 ([score removed], step-08-the-founding-pair/evidence/codex-review-v2-2026-12-10.txt):
    Claude added an exact-match check and an approval-gate check 9, and ran everything again on my record
    on my Mac (not a copy; Node 24.18, ksor 0.0.61, python3), 10 December 2026, 08:44 to 08:48 UTC.
    Each block starts with the date -u time it was run. The scripts are in venture/ksor/system/tests/.
@@ -186,7 +186,7 @@ ksor build: 145 document(s), 143 admitted to a machine surface at 2026-12-10T06:
    10 passed, 0 failed
    exit 0
 
-8. After the Codex re-score of version 2 (6.75/10, evidence/codex-review-v2-rescore-2026-12-10.txt), whose
+8. After the Codex re-score of version 2 ([score removed], evidence/codex-review-v2-rescore-2026-12-10.txt), whose
    new finding was that rulebook-match.py trusted each document's own "line N" pointer. From about 09:00 UTC
    Claude changed the matcher to derive each document's section from the rulebook itself, using the
    splitter's own functions (venture/docs/rulebook/split_to_ksor.py, moved into functions so the matcher can

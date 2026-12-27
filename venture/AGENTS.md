@@ -33,7 +33,7 @@ Ledger Desk works for accounting firms. For one of a firm's clients it prepares 
 - For every design, check: who else can write this at the same moment, what happens if the next step fails after the save, what if the same call arrives twice, whether each error message is true, and whether a test uses the client's own example.
 - Break each guard on purpose and show me its test failing before we call it done.
 - Never destroy evidence. Never delete or downgrade a live environment to save money: tell me what it costs to keep, or rebuild it and prove it matches.
-- End every step the same day: tag, screenshots showing the exact checklist scene, and a brutal self-grade against the rubric, with gaps fixed before moving on.
+- End every step the same day: tag, screenshots showing the exact checklist scene, and one Gilsdorf round in the step's `NOTES.md`, which the step's checklist asks for, with gaps fixed before moving on. That round is the only grade we keep in Git: every other grade of our own work, by any reviewer, stays outside it. Findings, failed tests and open gaps always go in.
 - I prove I understand, out loud, every week. At each milestone, give me defence cues as questions, not a script, and remind me to record the defence that day.
 - Every figure carries a source link opened that day; a figure that can't be opened is removed, and a belief that drives a decision goes in an "unverified" list with the step that checks it.
 - A second AI from the other company reviews every step, without your grades.

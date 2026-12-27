@@ -32,7 +32,7 @@ Pass is 14, with at least 7 of the first 10.
 | Moat and week away | 2 | [Moat](../../venture/docs/moat.md), [week away](../../venture/docs/operations/week-away.md) planned for 11 to 15 January | 3 of 15, scores proposed by Claude and agreed by the founder. No real cases. The week's result can stay open: `SUBMITTING.md`, section 9, takes no marks off for that wait |
 | Demo Day recording | 1 | [Defence 7](https://youtu.be/wX-77Mczcm8) | A grade given with the recording in |
 
-**Scores so far, all of 26 December:** Codex 12.5 of 20; a second Claude reading 12.75; Claude 13.75, counting Defence 7 as done. All are under 14, and none has been given since the recording went in ([who graded what](../NOTES.md#grades)).
+**Not a pass by the last grading of 26 December** ([grade record](../NOTES.md#grades)).
 
 ## Earlier steps this one stands on
 

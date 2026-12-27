@@ -1,10 +1,10 @@
 # Codex review of step 11, third run (10 December 2026, finished at 07:26 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for steps 10 and 11 or 9. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for steps 10 and 11 or 9. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-## Grade: 5.5/10 — fail
+## Grade: [score removed] — fail
 
 Step 11 falls below the **7/10** pass mark. There is also a separate automatic fail under the literal academy privacy rule. The committed Step 12 message used by this plan contains the founder’s own first name. I found no identifying details about a prospect or interviewee in the material reviewed.
 
@@ -12,12 +12,12 @@ I graded the 10 December working tree, including uncommitted edits, with no dedu
 
 | Rubric part | Score | Basis |
 |---|---:|---|
-| Real evidence | 1.5/2 | The audit, source-check record and partial role-play are traceable. The role-play covered two questions on an older guide. Private lead screening is reported in the files and I could verify only the anonymized tracker. |
-| Builds what the step asks | 1/2 | The required artifacts exist. The founder wrote six owner questions first. Claude wrote the practice guide first. The current outreach still lacks a complete reply-to-call path and usable follow-ups for all active variants. |
-| Tested and measured | 1.5/2 | I reran the read-only tracker checks. All 33 tests passed and the tracker validated. The current guide still has unresolved scoring inputs, and its 12- and 14-to-15-minute estimates come from a shorter rehearsal. |
-| Honest reasoning | 1/1 | The founder’s main decision and the later challenge are recorded. The log distinguishes typed choices, card selections, and reasons Claude drafted later. The link-check scope needs a correction, but the account of who did the reading is candid. |
-| Safety, privacy and spend | 0/2 | The committed first name triggers the rule. The live written disclosure also falls short of the fork’s procedure, and applicable-rule checks are incomplete. The spend limit is recorded. |
-| NOTES | 0.5/1 | The founder’s opening commitment, what they would do differently, and most of the reflection are present in their words. Claude wrote the consolidated work account and the concrete learning target in the final reflection line. |
+| Real evidence | [score removed] | The audit, source-check record and partial role-play are traceable. The role-play covered two questions on an older guide. Private lead screening is reported in the files and I could verify only the anonymized tracker. |
+| Builds what the step asks | [score removed] | The required artifacts exist. The founder wrote six owner questions first. Claude wrote the practice guide first. The current outreach still lacks a complete reply-to-call path and usable follow-ups for all active variants. |
+| Tested and measured | [score removed] | I reran the read-only tracker checks. All 33 tests passed and the tracker validated. The current guide still has unresolved scoring inputs, and its 12- and 14-to-15-minute estimates come from a shorter rehearsal. |
+| Honest reasoning | [score removed] | The founder’s main decision and the later challenge are recorded. The log distinguishes typed choices, card selections, and reasons Claude drafted later. The link-check scope needs a correction, but the account of who did the reading is candid. |
+| Safety, privacy and spend | [score removed] | The committed first name triggers the rule. The live written disclosure also falls short of the fork’s procedure, and applicable-rule checks are incomplete. The spend limit is recorded. |
+| NOTES | [score removed] | The founder’s opening commitment, what they would do differently, and most of the reflection are present in their words. Claude wrote the consolidated work account and the concrete learning target in the final reflection line. |
 
 ## Findings from the earlier review
 

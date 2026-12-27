@@ -1,10 +1,10 @@
 # Codex review of step 10, sixth run (10 December 2026, finished at 09:32 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-# Step 10 — 6.75/10, fail
+# Step 10 — [score removed], fail
 
 The pass mark is **7/10**. The source test still fails. The founder has not personally opened and checked the sources claim by claim, and several live claims still go beyond the evidence recorded for them. I graded the working tree, including uncommitted edits, with no deduction for their status. I edited no files. No customer interviews have happened, and Step 10 does not require them.
 
@@ -57,17 +57,17 @@ The other carried-forward checks are **fixed** for reach wording in the market f
 
 | Rubric part | Score | Basis |
 |---|---:|---|
-| Real evidence | **1.50/2** | Traceable establishment counts, public offers and individual complaints. Eligibility, obtainable share and practice filters remain assumptions. Several rival claims still exceed their evidence. |
-| Builds what the step asks | **1.75/2** | All six sections and the expansion arithmetic are present. Rival charging and marketplace coverage are incomplete, the current verdict is AI-written, and the source-check submission item is open. |
-| Tested and measured | **0/2** | The first testing target fails. The rubric says, “A failed test outweighs everything else in this row.” |
-| Honest reasoning | **0.75/1** | The original rival choice was founder-first and challenged. The log now candidly records Claude’s unaccepted price and expansion choices. Those substantive choices still lack founder judgment. |
-| Safety, privacy and spend | **2/2** | I found no violation in the Step 10 material reviewed. The removed address is recorded without reproducing the personal detail. |
-| NOTES | **0.75/1** | The founder supplied the opening, initial scale judgment, some of the account, and reflection material. The main account of the work and changes is AI-written, and the current founder account remains open. |
-| **Total** | **6.75/10** | **Fail.** |
+| Real evidence | **[score removed]** | Traceable establishment counts, public offers and individual complaints. Eligibility, obtainable share and practice filters remain assumptions. Several rival claims still exceed their evidence. |
+| Builds what the step asks | **[score removed]** | All six sections and the expansion arithmetic are present. Rival charging and marketplace coverage are incomplete, the current verdict is AI-written, and the source-check submission item is open. |
+| Tested and measured | **[score removed]** | The first testing target fails. The rubric says, “A failed test outweighs everything else in this row.” |
+| Honest reasoning | **[score removed]** | The original rival choice was founder-first and challenged. The log now candidly records Claude’s unaccepted price and expansion choices. Those substantive choices still lack founder judgment. |
+| Safety, privacy and spend | **[score removed]** | I found no violation in the Step 10 material reviewed. The removed address is recorded without reproducing the personal detail. |
+| NOTES | **[score removed]** | The founder supplied the opening, initial scale judgment, some of the account, and reflection material. The main account of the work and changes is AI-written, and the current founder account remains open. |
+| **Total** | **[score removed]** | **Fail.** |
 
 The three testing targets, in order, are at `README.md:120–122`.
 
-1. **“Every number and every claim about a competitor has a link that opens and says what the file says” — Not met.** The active Steph’s Books summary and QuickBooks agent language still overstate what the linked pages establish. Some older price claims remain in the file with unavailable sources or explicitly unverified details. Separately, `README.md:14,262` requires the founder’s own check, which is missing. **This failed target determines the 0/2.**
+1. **“Every number and every claim about a competitor has a link that opens and says what the file says” — Not met.** The active Steph’s Books summary and QuickBooks agent language still overstate what the linked pages establish. Some older price claims remain in the file with unavailable sources or explicitly unverified details. Separately, `README.md:14,262` requires the founder’s own check, which is missing. **This failed target determines the [score removed].**
 2. **“The market size states every assumption” — Met only in part.** The principal buyer counts, prices, filters, shares and overlap conditions are now visible. The path still counts one billable owner account per Census site and five base-price billable files per practice. The base-fee scope relative to Step 13’s 400-transaction limit and overages should be explicit where the model is used. The README’s build specification also requires assumptions to be sourced and challenged. Labelling B4 a guess satisfies disclosure but does not supply a source. `market.md:163–183,281–291`; `README.md:40`; `first-price.md:13–14,55`.
 3. **“The road to scale shows each calculation, labels the multiple as an assumption, and checks the customers it needs against your SAM” — Met.** The 2.6× multiple is labelled, revenue and customer requirements reconcile, and the site-based SAM comparisons are shown. This target earns no offset against the first failure. `market.md:226–269`.
 
@@ -126,6 +126,6 @@ The records are **largely candid, with gaps in per-link attribution**.
 2. **Make and write the current scale judgment.** **Needs the founder’s decision and own words, plus file edits.** Have the founder decide the price basis and whether to rely on electrical and practices, hear the case against that choice, define “10k” and its deadline, and state a verdict that fits the evidence. Retaining the current conditional figures needs no new source. Making stronger claims about eligible buyers or adoption would.
 3. **Complete the founder’s NOTES account.** **Needs the founder’s own words and a file edit.** Add a short account of what they personally did, which choices they made, and what they would do differently. Keep the three closing reflections at the end. This requires no further browsing.
 
-**AI editing can still raise the score.** It can correct claim scope and attribution using sources already recorded, and tighter evidence and more complete rival coverage can earn credit in the evidence or build rows. Those edits alone leave **Tested and measured at 0/2**. Full credit still depends on the founder’s source check, current judgment and own account. A pass is possible before interviews.
+**AI editing can still raise the score.** It can correct claim scope and attribution using sources already recorded, and tighter evidence and more complete rival coverage can earn credit in the evidence or build rows. Those edits alone leave **Tested and measured at [score removed]**. Full credit still depends on the founder’s source check, current judgment and own account. A pass is possible before interviews.
 
 Files read: 11 unique, 10 referenced from memory.

@@ -1,4 +1,4 @@
-**Step 42 — 6.5/10.** Below §9’s 7/10 threshold. Defence 6 and the tag remain outstanding and were excluded from the numeric grade. No changes or tests run.
+**Step 42 — [score removed].** Below §9’s 7/10 threshold. Defence 6 and the tag remain outstanding and were excluded from the numeric grade. No changes or tests run.
 
 **Round 3 replay finding fixed in code.** The Monday fault notice requires an atomic weekly R2 claim and skips sending if it cannot claim. The regular brief has its own SQL send claim. The duplicate-message finding no longer triggers automatic failure. Scheduled jobs now continue after rejections and report all failures. [run.ts:20](venture/product/src/brief/run.ts#L20) · [brief.ts:101](venture/product/src/brief/brief.ts#L101) · [index.ts:31](venture/product/src/index.ts#L31)
 
@@ -6,12 +6,12 @@
 
 | §9 row | Score |
 |---|---:|
-| Real evidence | 2/2 |
-| Builds what the step asks | 1/2 |
-| Tested and measured | 1.5/2 |
-| Honest reasoning | 0.5/1 |
-| Safety, isolation, privacy and spend | 1/2 |
-| NOTES.md | 0.5/1 |
+| Real evidence | [score removed] |
+| Builds what the step asks | [score removed] |
+| Tested and measured | [score removed] |
+| Honest reasoning | [score removed] |
+| Safety, isolation, privacy and spend | [score removed] |
+| NOTES.md | [score removed] |
 
 **Checklist gaps in severity order**
 

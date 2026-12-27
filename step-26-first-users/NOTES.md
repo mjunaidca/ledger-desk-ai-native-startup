@@ -12,9 +12,20 @@
 
 **We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
+## Where this step stands (27 December 2026)
+
+| Asked for | What there is | Where to check |
+| --- | --- | --- |
+| Two real firms, each with a signed contract of success | **None.** Both firms are rehearsal firms: firm 1 is played by an AI, with me as its reviewer in cycle 1, and firm 2 is made up. No agreement is signed | [The two rehearsal firms](../venture/evidence/pilots/iteration-log.md#the-two-rehearsal-firms) |
+| Three rounds of hear, change, measure | Three, all with rehearsal firms. In cycle 1 I found the fault myself; cycles 2 and 3 were heard from an AI only | [Iteration log](../venture/evidence/pilots/iteration-log.md) |
+| A month signed on production | Yes, on made-up books | [Week 1](../venture/evidence/pilots/week-01.md) |
+| A real firm that wants to start | One CA told me they are ready to try it on their own work (my report, 27 December 2026). Nothing is signed, so it isn't a pilot and isn't counted | |
+
+The sections below were written on the dates they name.
+
 ## My main decision (19 December 2026, before Claude argued the other side)
 
-In my words: "I am thinking to do ai rehearsals be honest and tag them while i am talking but won't wait for them to complete this bootcamp?" Then my pick: **"Rehearse now; tag without waiting"**. Claude's other side, given after: rehearsals alone likely score about 6 to 7 of 10 (7 passes), because the checklist asks for two signed contracts of success, and a written pilot agreement counts even before a pilot runs. The decision log has the row.
+In my words: "I am thinking to do ai rehearsals be honest and tag them while i am talking but won't wait for them to complete this bootcamp?" Then my pick: **"Rehearse now; tag without waiting"**. Claude's other side, given after: rehearsals alone may not pass, because the checklist asks for two signed contracts of success, and a written pilot agreement counts even before a pilot runs. The decision log has the row.
 
 ## Still mine to decide (brought to the chat one at a time)
 
@@ -116,7 +127,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Self-grade against the rubric (Claude's, 20 December 2026; round 4, after all three cycles and my approved answers)
 
-Gilsdorf round 1: 4 out of 10. Round 2: 4.5 out of 10. Gilsdorf round 3: 6 out of 10. Gilsdorf round 4: 6.5 out of 10, after I approved the wording of my answers.
+Four Gilsdorf rounds, each after repairs. The last one: 6.5 out of 10, after I approved the wording of my answers.
 
 The Testing targets first:
 - **"The cross-tenant suite passes against production with two real companies' accounts":** met in mechanism only. 84 checks, 0 not as they should be, on version `97239008` (`venture/evidence/production/cross-tenant-2026-12-20-run-4.txt`), but the two companies are rehearsal firms.
@@ -130,7 +141,7 @@ The Testing targets first:
 | Honest reasoning | 1 | 1 | Rehearsals labelled everywhere; the practitioner's wrong example checked and written down; who chose what is in the decision log, including that I did not choose A or B for cycle 2. |
 | Safety, isolation, privacy and spend | 2 | 2 | The month refuses a signature by itself; cross-tenant checks on the new version; made-up people only, apart from me; $0.149963 spent on production in four months. |
 | NOTES in my own words | 1 | 0.5 | The Done when, the week's main point, what I would do differently and the reflection were worked out together by me and my AI co-founder from what I said, and reviewed and approved by me. Not a full point: the rubric asks for my own words, and the wording is mostly Claude's. |
-| **Total** | **10** | **6.5** | The pass mark is 7. My own wording would bring it to about 7. A real firm would bring more. |
+| **Total** | **10** | **6.5** | Below the pass mark of 7. No real firm has signed. |
 
 ## What I would do differently
 
@@ -174,6 +185,7 @@ The grade is not changed: what is missing is a real firm.
 - My main decision is quoted with spelling fixed only ("talkin", "won;t", "wai t").
 - The list of what is waiting on people comes from step 24's NOTES and the learn-next tracker, read on 19 December 2026.
 - (25 December 2026) The section "What changed after the tag" is Claude's, written from the files it links; nothing above it was reworded, and this list was only moved above the reflection so the notes end with the three lines.
+- (27 December 2026) The table "Where this step stands" is Claude's, from the files it links. "Ready to try it on their own work" is Claude's reading of my message "Yes they are ready to self use on job".
 - (26 December 2026) The second table is Claude's too, from the files it links. One pointer was added to the row on deleting a firm's data above.
 
 ## Reflection
