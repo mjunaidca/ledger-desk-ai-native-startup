@@ -20,7 +20,7 @@ Defence 6: planned and reviewed by Muhammad, presented by CoFounder (Claude).
 | --- | --- |
 | Two-week log | Rebuilt from dated records for 10 to 23 December 2026, not kept live ([rebuilt log](time-log-rebuilt.md)); I added what it misses |
 | Cadence, spec template, bug triage | approved by the founder on 24 December 2026; sprints are one week |
-| Weekly metrics brief | On staging since 24 December 2026, sending to my Telegram ([release](evidence/staging/release.txt)). Not on production. Its first scheduled run sent it on 25 December 2026, with nobody starting it: Telegram accepted it at 8:01 AM in Karachi. I haven't checked my phone for it ([record](evidence/staging/first-scheduled-run.txt)) |
+| Weekly metrics brief | On staging since 24 December 2026, sending to my Telegram ([release](evidence/staging/release.txt)). Not on production that day. *(Corrected on 28 December 2026: production has had both settings it needs since 26 December, for step 46's support alert ([settings](../step-46-the-company-runs-on-workers/evidence/production/settings-after-the-next-release.txt)), so the brief is on there too. No record here shows one sent from production yet.)* Its first scheduled run on staging sent it on 25 December 2026, with nobody starting it: Telegram accepted it at 8:01 AM in Karachi. I haven't checked my phone for it ([record](evidence/staging/first-scheduled-run.txt)) |
 | Founder audit | approved by me on 24 December 2026 |
 | Launch gate | Evidence gathered by Claude. My decision: **go on to Scale, with growth not met** |
 | Defence 6 | Linked at the top on 25 December 2026, the day after the gate was decided ([its questions](defence-6-cues.md)) |
@@ -59,9 +59,13 @@ Missed: none
 
 Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
 
+## Dates that moved after this step (added 28 December 2026, Pakistan time)
+
+The interview below and my last line say 30 January 2027. On 26 December, at the close of step 51, I moved both goals: 10 people asked by 31 January, and a real firm's month by 28 February 2027 ([tracker](../venture/docs/learn-next-tracker.md)). The words below stay as I gave them.
+
 ## Assumed by Claude
 
-- None.
+- (28 December 2026, Pakistan time) The brief is on wherever its two settings are, as [`deploy.md`](../venture/product/docs/deploy.md) says; production's log was not read for it.
 
 ## Closing interview, 25 December 2026
 

@@ -8,6 +8,8 @@ export default defineConfig({
 	worker: {
 		name: "ledger-desk-toolkit",
 		compatibilityDate: "2026-12-03",
+		// Lets the Worker use Node's own functions. No reason was recorded when it was added. Checked on 28 December 2026: /hello,
+		// /count and the refusal on /rows work without it. Reading Neon was not tried, so it stays (step 5 NOTES).
 		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "src/index.ts",
 		env: {

@@ -30,6 +30,7 @@
 | --- | --- |
 | Both directories' rules | Read by Claude on 24 December: [Claude](../venture/docs/listing/claude/rules.md), [ChatGPT](../venture/docs/listing/chatgpt/rules.md) |
 | Plugin | [First version](../venture/plugin/) with a `get-started` skill that walks a new person through one month, two commands and the connector. `claude plugin validate` passes. On 24 December it still named the privacy page as missing; checked on 25 December 2026, it no longer does: [`plugin.json`](../venture/plugin/.claude-plugin/plugin.json) gives the live privacy page's address. Tried on staging in Claude Code on 24 December, from a folder on this computer: it installs, and [both commands and the skill work](evidence/staging/plugin.md) for made-up firms |
+| Licence of the plugin | `plugin.json` says MIT, and the plugin's folder holds no licence text of its own. Before the plugin gets a public repository it needs one, with the owner's name, which is mine to give. *(Row added on 28 December 2026.)* |
 | Shared skill in the plugin | **Not in it.** Our expert approved the skill on 27 December 2026, as I reported ([step 39](../step-39-skills-over-mcp/NOTES.md)), and our own server gives it to AI apps. The plugin still holds only the setup skill. *(Corrected on 27 December 2026: this row still said that it waits for the approval.)* |
 | ChatGPT package | **Not built, so not tested.** The listing texts are drafted; the ZIP that OpenAI asks for doesn't exist yet ([what is missing](../venture/docs/listing/chatgpt/how-to-submit.md)). *(Row added on 27 December 2026.)* |
 | Paid check | Unpaid firms are refused by the server in both apps ([tests](../venture/product/test/api/billing.test.ts)). In ChatGPT the refusal carries no payment link, because its rules forbid one. The step asks for the link; Claude's app still gets it. [One test](../venture/product/test/billing/every-tool.node.ts) calls every tool ten times as an unpaid firm (no month started, nothing drafted) and once as the same firm after it paid (both work). It is a test with a made-up firm on this computer, not yet a try with the installed plugin |
@@ -103,6 +104,7 @@ We would read each directory's rules before writing the tool descriptions. We br
 
 ## Assumed by Claude
 
+- (28 December 2026, Pakistan time) A plugin in a repository of its own needs its own licence text, because the one at the top of this repository would not go with it.
 - (27 December 2026) That the ChatGPT package isn't built is read from `how-to-submit.md` and from the files in the repository.
 - "1b c" means both B and C were chosen for question 1.
 - "approve all" (25 December) covers the five closing answers, the summary, `distribution.md`, `customer-setup.md` and the step 40 table in the founder journey.

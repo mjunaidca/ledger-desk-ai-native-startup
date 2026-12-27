@@ -1,0 +1,17 @@
+The toolkit without nodejs_compat
+Run by Claude on a cloud machine, 27 December 2026, about 23:06 UTC (28 December, Pakistan time). Node 24. Nothing deployed.
+A copy of venture/toolkit/cloud-afternoon after "npm ci", with the line compatibilityFlags removed from cloudflare.config.ts.
+
+npx cf build
+  Build complete (the same with the line and without it)
+
+npx cf dev, then four requests, without the line:
+  /hello          Hello from the Ledger Desk toolkit                          200
+  /count/shop-a   {"company":"shop-a","count":1}                              200
+  /count/shop-a   {"company":"shop-a","count":2}                              200
+  /rows           {"error":"no company set: send x-test-company"}             400
+
+Not tried: /rows with a company. It needs the step's database, deleted on 3 December 2026.
+
+Assumed by Claude
+- None

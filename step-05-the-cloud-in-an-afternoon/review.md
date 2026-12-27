@@ -15,6 +15,8 @@ Drafted by Claude. Two reviews of the same files on 3 December 2026: Claude's ow
 
 ## What was still open, for Muhammad
 
+*Added 28 December 2026, Pakistan time: this list is from 3 December, before the step closed. The grades, "What I would do differently", the deviations and the reflection are all in [NOTES.md](NOTES.md) now.*
+
 - Reflection, three lines in his words, with a number and a date (own words).
 - Gilsdorf grades with evidence.
 - "What I would do differently" that doesn't contradict NOTES (it says "start by setting up spending limits", but the alert was set first; the real lesson is proving it before the deploy): part of own words.
@@ -24,3 +26,7 @@ Not reachable without a rebuild: the worker-role fail-first (DB deleted).
 
 ## Can't be trusted unless fixed
 - Nothing found that fails the step automatically: no secret, no customer data, no cross-tenant path, no double side effect.
+
+## Assumed by Claude
+
+- (28 December 2026, Pakistan time) The note above only says that the parts are in NOTES.md; the review was not done again.

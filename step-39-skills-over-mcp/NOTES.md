@@ -18,9 +18,9 @@ Skipped: I asked Claude for its picks and reasons first, so I made no guess of m
 | --- | --- |
 | A client's rules reach staff who don't work on that client | Partly: an error could tell a reviewer that another client's draft exists. The words themselves did not reach anyone. Fixed |
 | An old rule is still used after it changes | Close: an old page could say "approved" for rules already taken back, though no AI app got them. Fixed. A copy an AI app has already loaded can't be taken back |
-| The AI ignores the guide, and nobody notices | Not tried yet with the guide, because the guide isn't approved. For a firm's own rules, two ways of using AI apps ignored them in silence: see [AI apps tried](#ai-apps-tried) |
+| The AI ignores the guide, and nobody notices | It happened. Tried on 27 December, once the guide was approved: 2 of 5 questions failed, both on rules the guide calls a "must" ([below](#the-month-close-guide-in-an-ai-app-27-december-2026)). For a firm's own rules, two ways of using AI apps ignored them in silence: see [AI apps tried](#ai-apps-tried) |
 
-## Where it stands (24 December 2026)
+## Where it stands (table begun on 24 December 2026, last changed on 28 December)
 
 The step is built, tested and on staging since 24 December 2026 (version `d4bc9139`), not on production that day. *(Added 26 December 2026: it is on production since 25 December 2026 at the latest, version `a7ba3d74`, [deploy](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt).)* The paid tool-choice recording was not needed, because no tool's words changed. The shared guide was served to nobody until 27 December 2026; [below](#ai-apps-tried) says where it stands.
 

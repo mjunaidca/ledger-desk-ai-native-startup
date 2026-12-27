@@ -76,6 +76,10 @@ Cloudflare made `cf` 1.0 its recommended CLI on 8 December 2026, and the academy
 - **Nothing broke that worked before.** The 2 Worker tests pass. `test/wall.test.ts` can't run, because `.dev.vars` and the Neon database were deleted at cleanup; it failed the same way before the port. The wall tests' proof is still the final run in `evidence/final-test-run.txt`.
 - **Not done:** no real deploy, because the toolkit Worker was deleted at cleanup. Nothing at Cloudflare or Neon changed.
 
+### The `nodejs_compat` setting had no reason written down (found 28 December 2026, Pakistan time)
+
+`cloudflare.config.ts` switches on `nodejs_compat`, which lets a Worker use Node's own functions. It came over with the port, and no file said why it is there. Claude built the toolkit without it and ran it on a cloud machine: the build passed, and `/hello`, the counter and the refusal without a company answered as they should ([output](evidence/nodejs-compat-check-2026-12-28.txt)). The route that reads Neon couldn't be tried, because the step's database is deleted. So those parts don't need the setting, and for the Neon route it isn't known. It stays as it was deployed, with this reason beside it in the file.
+
 ## What this step cost
 
 *(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
@@ -100,7 +104,7 @@ My grades:
 Before writing the wall tests, I would decide which role owns each table. Postgres skips row-level security for the table's owner unless FORCE is on, and I found that out mid-step, which is why the worker tests could never fail first. From now on, every table that holds a company's data gets row-level security, enabled and forced, and the app logs in as a role that doesn't own the table.
 
 <!-- Rewritten by Claude at my request on 2026-12-04, from my words: "I will decide which Postgres features to use when designing the next thing. And will always use RLS". -->
- And will always us RLS
+ And will always use RLS
 
 ## Practice questions (answered 4 Dec 2026, after the tag)
 
@@ -113,6 +117,7 @@ Missed: none
 
 ## Assumed by Claude
 
+- (28 December 2026, Pakistan time) A build and three local answers are enough to say that those parts work without `nodejs_compat`; nothing was deployed for it.
 - The status paragraph was moved below "Done when" unchanged, and the `Practice: 10 of 10` line repeats the score already written under it. Both are layout only.
 - Step 30's suite is read from its code and its evidence files as they are on 25 December 2026; Claude did not run it for this note.
 - Breaking the policy's firm check is taken as the same kind of proof gap 1 asked for (a wall test that fails when the wall is gone), though the tracker's wording was "row-level security disabled on one table".

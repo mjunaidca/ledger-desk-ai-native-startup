@@ -169,6 +169,19 @@ Six problems showed up only live (the stand-in tests had passed):
 
 Still open (leftovers): the cash voice note credits accounts payable (20000), the code's default, not cash; `/link` says "Choose a firm first" until the home page picks the firm; the bot shows `**` marks; the worker reads captions and voice words, not what is inside an image or PDF. Tests after the fixes: 798 Workers and 284 database tests pass in the cloud copy.
 
+## What became of the leftovers (added 28 December 2026, Pakistan time, read from the code)
+
+| Left open on 14 December | Now |
+| --- | --- |
+| The home screen says "finished" without the open balance | Done: it says "signed with N open items" (my decision of 18 December) |
+| Markdown stars in messages on the phone | Done in step 21: a reply is turned into plain words first (`src/channels/reply.ts`) |
+| `/link` says "Choose a firm first" | Done: with one firm the page picks it. With several it asks the person to choose on the first page |
+| Cash voice note credited to accounts payable (20000) | Partly: an entry may now be paid from petty cash, a bank account or a card. The voice note of 14 December was not sent again |
+| Signing takes about 25 seconds | The repair named then is built: one door command signs all the balances together (`src/dsor/door.ts`). The signing press wasn't timed alone again |
+| Next month lists last month's open items | Not built, as far as Claude found. Only an amount left in a holding account from an earlier month is named when signing |
+
+**WhatsApp, said plainly.** The step's README also describes an opt-in, message templates and Meta's business verification. What is built: the signature check, the one-time code, the link to one member, photos, documents, voice notes and duplicates. All of it was tested with a stand-in for Meta. What is not done: Meta's business verification, a live number and approved templates. No template is needed today, because we only answer a message just received, which is inside WhatsApp's 24 hours. Writing the one-time code on our page, signed in, is the only consent we keep. The live messages in this step went through Telegram, on staging. On production both channels are shut for customers.
+
 ## What this step cost
 
 *(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
@@ -204,6 +217,7 @@ Tests after the fixes: 799 Workers and 284 database tests in the cloud copy.
 
 ## Assumed by Claude
 
+- (28 December 2026, Pakistan time) "Now" is read from the code on the main branch; no month was run and no message was sent for it. That linking a number counts as consent is Claude's reading, not a lawyer's.
 - The stage 8b to 8k sections are drafted from the evidence folders and this thread; the time of the third live month is from my screenshots (sent 10:30 UTC).
 - Decision rows from 04:34 to 09:27 UTC are placed from my messages in the thread; their full rows were added to the decision log at 10:58 UTC.
 

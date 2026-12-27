@@ -16,7 +16,7 @@
 
 The options, as they were shown without a recommendation, are in [options-for-the-founder.md](../venture/docs/enterprise/options-for-the-founder.md).
 
-## Where it stands (24 December 2026)
+## Where it stands (table begun on 24 December 2026, last changed on 28 December)
 
 | The step asks | Now |
 | --- | --- |
@@ -29,7 +29,7 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | Sandbox, reset nightly, and a demo | Built, off by default. [Demo script](../venture/docs/enterprise/demo.md) written. On staging since 26 December; on production it is switched off. **Shown to nobody** |
 | Tenant isolation | A provider can only sign people in to its own firm, and a sandbox visitor reaches no other firm: [sign-on tests](../venture/product/test/native/sso.node.ts), [sandbox tests](../venture/product/test/native/sandbox.node.ts), and the [every-table test](../venture/product/test/cross-tenant/every-table.node.ts) |
 | Mock procurement call | [Five questions](../venture/docs/enterprise/mock-procurement-call.md). **The buyer was made up and played by Claude.** Two answers would stop a deal: who pays for a wrong entry, and how fast we tell a firm about a leak |
-| Second review (Codex) | Four readings, the last with an automatic fail on 26 December. Each time Claude fixed what was found afterwards; the last fix hasn't been read. See below |
+| Second review (Codex) | Four readings, the last with an automatic fail on 26 December. Each time Claude fixed what was found afterwards. Codex also looked at the first version of the fourth repair and found one more hole; the repair of that hole hasn't been read. See below |
 | Security review of the sign-in code (a separate Claude, not Codex) | Done, on the version before the fixes: not safe to release. See below |
 | On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). The repaired version, `667f0eaf`, since about 10:10 UTC: its looks passed too. The repaired sign-in itself was only tested, because staging has no real identity provider |
 | On the main branch and on production | Live since 10:46 UTC on 26 December, commit `510d970c`, version `eed0394b`: [production, 26 December](evidence/production-26-dec.md). The 84 cross-tenant checks on this version [all passed](evidence/cross-tenant-production-2026-12-26.txt). The repaired support form is live since 16:47 UTC: commit `1d921d89`, version `13aab63e`, and all 84 checks passed again ([record](../step-51-capstone-demo-day/evidence/release-26-dec.md)). The repairs of 27 December are live since 14:00 UTC that day, version `a06565d8`, and the 84 checks passed once more ([record](../step-51-capstone-demo-day/evidence/release-27-dec-first.md)). A second release that day, 17:07 UTC, version `680dc900`, passed them too ([record](../step-51-capstone-demo-day/evidence/last-release.md)) |
@@ -160,7 +160,7 @@ The order: the design release first, then this step on staging, then production 
 | --- | --- | --- |
 | Calls to AI models by the product | $0.00 | None was made: every test uses recorded answers ([tests](evidence/tests.txt)) |
 | Hosting and database | No cost of its own recorded | It runs on staging, inside the plans already paid for; the tests ran on a throwaway local database |
-| Building with Claude, and Codex's three readings | Not recorded | Done inside my subscriptions |
+| Building with Claude, and Codex's four readings | Not recorded | Done inside my subscriptions |
 | Later, if used: a firm's identity provider | Not known | A free plan is to be tried on staging |
 
 ## Practice
@@ -192,6 +192,7 @@ Codex graded lower four times, the last time with an automatic fail for the supp
 
 ## Assumed by Claude
 
+- (28 December 2026, Pakistan time) The heading's date, the count of Codex's readings and what was left unread were corrected to match the reviews described further down.
 - The three accounts, their sizes and what is "must" or "nice" for each.
 - Being signed in to an account is enough to show that it is yours.
 - 100 visitors a day and 10 a day from one address are Claude's numbers.

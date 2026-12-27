@@ -17,3 +17,9 @@ Kept on purpose (not toolkit resources):
 
 - The Cloudflare $5 budget alert and the Neon org `ledger-desk-academy`: they guard and hold later steps' work.
 - The code in `venture/toolkit/cloud-afternoon/`: it is the graded work; with the resources gone it can be rebuilt with `npm run setup-db` and `npx wrangler deploy`.
+
+*Added 28 December 2026, Pakistan time: the commands above are the ones used on 3 December. Since the port of 10 December the toolkit's settings are in `cloudflare.config.ts` and its command line is `cf`, so a rebuild today is `npm run setup-db` and then `npx cf deploy`. The Worker is still gone: its address answered 404 on 28 December.*
+
+## Assumed by Claude
+
+- `npx cf deploy` was not run for this note; the product's own Worker was put online with it in step 16.
