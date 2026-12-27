@@ -142,6 +142,8 @@ Gilsdorf rounds (Claude's, 19 December 2026): 9 out of 10 in round 1, then 10 ou
 
 **Round 2 (Claude's, 19 December 2026, after my two items):** Builds what the step asks 2 (I read the survey and OK'd it; my "what I would do differently" line is in). NOTES in my own words 1 (that line is mine). **Total 10.** Still open, and not a checklist item: a chat turn has not run live on staging (in the learn-next tracker).
 
+**Whole months, 27 December 2026:** five made-up months from the papers to ready for signature, with the answers and the pass mark fixed before the run: `evidence/whole-months/README.md`. Claude wrote the cases; no expert has checked them. One paid run ($0.5049): 4 of 5 months right, 56 of 58 checks, and **not a pass** by that mark. Month 5 missed: a month can be signed while a question about a paper has no answer, a fault in the product for the next release. Month 2 counted as right, but the worker asked a question it didn't need to.
+
 ## Assumed by Claude
 
 - The helper agent's report and the files it changed were read by Claude, and the whole suite was run again by Claude, before this log was written.
