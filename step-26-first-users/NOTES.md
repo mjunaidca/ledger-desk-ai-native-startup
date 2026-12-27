@@ -20,6 +20,7 @@
 | Three rounds of hear, change, measure | Three, all with rehearsal firms. In cycle 1 I found the fault myself; cycles 2 and 3 were heard from an AI only | [Iteration log](../venture/evidence/pilots/iteration-log.md) |
 | A month signed on production | Yes, on made-up books | [Week 1](../venture/evidence/pilots/week-01.md) |
 | A real firm that wants to start | One CA told me they are ready to try it on their own work (my report, 27 December 2026). Nothing is signed, so it isn't a pilot and isn't counted | |
+| Someone outside trying the product | On my report, a CA tried the made-up month on production on 28 December 2026, in my Claude account and with Claude's help. Claude wrote the review. The first answer about agreeing with it was "I can't independently agree"; the CA then judged it in five answers of their own: accepted three points, held two entries and added two points. They wouldn't use it for a client yet: "I won't sign what I can't see". Nothing was signed. Not a pilot, and not counted in the rows above | [Try-out 1](../venture/evidence/pilots/try-out-1.md) |
 
 The sections below were written on the dates they name.
 
@@ -186,6 +187,7 @@ The grade is not changed: what is missing is a real firm.
 - The list of what is waiting on people comes from step 24's NOTES and the learn-next tracker, read on 19 December 2026.
 - (25 December 2026) The section "What changed after the tag" is Claude's, written from the files it links; nothing above it was reworded, and this list was only moved above the reflection so the notes end with the three lines.
 - (27 December 2026) The table "Where this step stands" is Claude's, from the files it links. "Ready to try it on their own work" is Claude's reading of my message "Yes they are ready to self use on job".
+- (28 December 2026, Pakistan time) The row on the try-out is Claude's, from the notes and answers I passed on. Claude also wrote up the notes and the first answers; the last five are the CA's.
 - (26 December 2026) The second table is Claude's too, from the files it links. One pointer was added to the row on deleting a firm's data above.
 
 ## Reflection
