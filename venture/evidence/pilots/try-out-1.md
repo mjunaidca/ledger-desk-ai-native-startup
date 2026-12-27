@@ -7,7 +7,7 @@ On the founder's report, a CA tried Ledger Desk on production on 28 December 202
 | | What the notes and answers say |
 | --- | --- |
 | Client | Ledger Desk's second made-up sample client, November 2026 |
-| Set-up (account, firm, passkey, connector) | The notes say the founder did it |
+| Set-up (account, firm, passkey, connector) | Not settled. The founder reports that the CA did most of it. The notes, written by Claude, list all four as done by the founder |
 | What Claude did, with approvals | Added the sample client, started the month, recorded the answer about the 87.50, and wrote the review, the proposed entries and the draft words for the signing page |
 | What a person chose | 62100 Vehicle fuel for the 87.50, after Claude recommended it. Ledger Desk then drafted the entry |
 | Times | Start page 1:39 AM, month started 1:47, ready to sign 1:48, review drafted 1:50 |
