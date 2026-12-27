@@ -33,6 +33,15 @@ This part is newer than everything below it. Where the sections of 11 December s
 - **Three earlier talks have no file (added 26 December, as I reported it):** the 9 December row in [bootcamp-feedback.md](bootcamp-feedback.md) says I had already talked to three accountants. Asked whether those were INT-01 to INT-03: "i talked to them n drecorded within 24 hours and those are seperate some are verbal gtalks" (my words, 26 December 2026, 13:46 UTC). Claude reads it so: they were separate talks, some were only spoken, and the ones that were recorded were written down within 24 hours. Their days aren't stated. Only talks with a file are counted, so no number here changes. INT-04's own file says two days, and that stays.
 - **The grades below are from 11 December.** Codex graded the step again on 26 December, with these talks: 5.5 of 10, below the pass mark of 7. It also sees an automatic fail in the sends (see "Sends, and the academy's rule"). Its report is kept outside Git.
 
+### A second talk with an earlier person (27 December 2026)
+
+[INT-11](../venture/evidence/interviews/INT-11.md) is a second talk with a CA I had already interviewed. **It adds no person, so the step stays at 8 of 10.** Which earlier file is theirs isn't recorded.
+
+- **Against a tool for monthly closes:** this practice doesn't really close its local clients every month. It files their sales tax returns, and matching the purchase invoices takes 2 days.
+- **The same as in synthesis 2:** in the last close, for another firm's contractor, the slowest part was waiting about a week for answers.
+- **They already use ChatGPT and Claude,** and read the result before it goes out.
+- **Better than the earlier talks:** the answers were written up the day they reached the chat, and the yes to notes is recorded in the person's words. The day of the talk itself isn't stated.
+
 ### Closing at 8 of 10 (26 December 2026)
 
 I asked on 26 December to close this step now. It closes with **8 interviews of the 10** the step asks for. Five is the floor for a pass, with the reason written here.
@@ -119,6 +128,7 @@ Codex's regrade found synthesis 1 fixed and the flagged details made general. It
 
 ## Assumed by Claude (25 and 26 December 2026)
 
+- (27 December 2026) A second talk with the same person doesn't count toward the ten.
 - The second set of five talks belongs to this step, although it came after the deadline of 19 December.
 - In the Reflection below, the two bold labels ("What I learned" and "What was hard and how I got past it") were placed by Claude in front of my own lines, so the three reflection lines can be found. Which line goes under which label is Claude's reading; the words after each label are mine and unchanged.
 - "Practice: 7 of 10" is the same score that this section recorded as "Score: 7 of 10".

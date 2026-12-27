@@ -4,6 +4,8 @@
 
 **56 hard cases written by an AI playing a CA, checked by a separate AI, and run against plain Claude. Real cases from a working accountant: 0 of 20.**
 
+*Added 27 December 2026:* a CA told us [three real mistakes with the right answers](../../step-45-your-moat/evidence/three-mistakes-from-a-ca.md). None is in the test suite yet, so the count and the scores below stay.
+
 ## The five-moat scorecard
 
 0 is none, 3 is strong with evidence.
