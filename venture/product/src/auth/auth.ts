@@ -56,6 +56,8 @@ export interface AuthOptions {
   database: Parameters<typeof betterAuth>[0]["database"];
   /** Signs sessions. A Worker secret, never in a file. */
   secret: string;
+  /** The one before it, only while it is being changed: it still opens what was sealed with it (src/auth/seal-provider.ts). */
+  secretBefore?: string;
   /** Where the product is served, such as https://ledger-desk-dev.example.workers.dev. The passkey's site comes from it. */
   baseURL: string;
   /** Sends an invitation. The product logs the link to the inviter until email is set up; tests collect it. */
@@ -147,7 +149,7 @@ export function createAuth(o: AuthOptions) {
       passkey({ rpName: "Ledger Desk" }),
       signInLimit(),
       // Step 47: a firm's own identity provider, for that firm's people only. The passkey guard below asks for the touch.
-      ...firmSignOn(o.baseURL),
+      ...firmSignOn(o.baseURL, o.secret, o.secretBefore),
       // Step 47: the sandbox firm's door, shut unless its nightly reset made one (src/sandbox/).
       sandboxVisits(),
       // Step 24 (F-17, F-23): no open sign-up, and the owner confirms each reviewer before they decide anything.

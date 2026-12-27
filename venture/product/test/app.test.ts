@@ -125,6 +125,17 @@ describe("the wired app answers without reaching a database where it should", ()
     const res = await app.handle(get("/channels/telegram", { method: "POST", body: "{}", headers: { "x-telegram-bot-api-secret-token": "wrong" } }));
     expect(res?.status).toBe(401);
   });
+  it("step 45: QuickBooks' three addresses are there only with every setting, and Intuit's return without a session goes to our own page", async () => {
+    const on = { QUICKBOOKS: "on", QUICKBOOKS_ENVIRONMENT: "sandbox", QUICKBOOKS_CLIENT_ID: "made-up-app", QUICKBOOKS_CLIENT_SECRET: "made-up-app-word", CONNECTIONS_KEY: btoa("k".repeat(32)) };
+    const ask = async (over: object, path: string) => appFromEnv(full({ ...over }), ctx)!.handle(get(path));
+    for (const over of [{}, { ...on, QUICKBOOKS: "off" }, { ...on, QUICKBOOKS_ENVIRONMENT: undefined }, { ...on, QUICKBOOKS_ENVIRONMENT: "production" }, { ...on, CONNECTIONS_KEY: undefined }]) {
+      expect(await ask(over, "/connect/quickbooks/back?state=x&code=y&realmId=1")).toBeNull();
+      for (const path of ["/api/v1/quickbooks", "/api/v1/unsettled"]) expect((await ask(over, path))?.status, path).toBe(404);
+    }
+    const back = (await ask(on, "/connect/quickbooks/back?state=x&code=y&realmId=1"))!;
+    expect([back.status, back.headers.get("location")]).toEqual([303, "/connect/quickbooks?said=signed_out"]);
+    for (const path of ["/api/v1/quickbooks", "/api/v1/unsettled"]) expect((await ask(on, path))?.status, path).toBe(401);
+  });
   it("a channel that is off is not there at all, even with its secret", async () => {
     const app = appFromEnv(full({ TELEGRAM_BOT_TOKEN: undefined }), ctx)!;
     const res = await app.handle(get("/channels/telegram", { method: "POST", body: "{}", headers: { "x-telegram-bot-api-secret-token": "test-only-telegram-secret" } }));

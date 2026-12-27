@@ -19,13 +19,36 @@ export function billingOn(env: Pick<Env, "BILLING">): boolean {
   throw new Error('BILLING must be "on" or "off".');
 }
 
+/** A key that worked is trusted this long. One that was refused is asked about every time, so a key put right works at once. */
+const KEY_TRUSTED_MS = 10 * 60_000;
+let trusted: { key: string; until: number } | null = null;
+/** For tests: what this copy of the Worker remembers about the key. */
+export const forgetKeys = () => void (trusted = null);
+
+/** A wrong key makes no bill, however well-formed it is, so the months it let start would be worked for nothing. Stripe being down is not a no: those months are billed later. */
+async function keyCanBill(key: string): Promise<boolean> {
+  if (trusted?.key === key && Date.now() < trusted.until) return true;
+  let said: "yes" | "no" | "unknown";
+  try {
+    said = await stripeIn(key).keyWorks();
+  } catch {
+    // Not a test key (stripe.ts): refused before any call.
+    said = "no";
+  }
+  if (said === "yes") trusted = { key, until: Date.now() + KEY_TRUSTED_MS };
+  if (said === "no") console.error(JSON.stringify({ event: "stripe_key_refused" }));
+  if (said === "unknown") console.warn(JSON.stringify({ event: "stripe_key_not_checked" }));
+  return said !== "no";
+}
+
 export async function mayBill(env: Pick<Env, "BILLING" | "STRIPE_SECRET_KEY">, sql: RecordsConnection | undefined, key: MonthKey, why: "start" | "ask" | "draft" = "start"): Promise<BillingAnswer> {
   if (!billingOn(env)) return { ok: true };
   // On without the key no bill is ever made, so no month starts for nothing.
   if (!env.STRIPE_SECRET_KEY) throw new Error("BILLING is on without STRIPE_SECRET_KEY, so no month can be billed.");
   // On, but with nowhere to look: no month starts unchecked.
   if (!sql) throw new Error("BILLING is on without RECORDS_DB, so the paid check cannot be made.");
-  return billingGate({ on: true, store: billingStore(sql), now: () => new Date() }, key, why);
+  const stripeKey = env.STRIPE_SECRET_KEY;
+  return billingGate({ on: true, store: billingStore(sql), now: () => new Date() }, key, why, () => keyCanBill(stripeKey));
 }
 
 const stripeIn = (key: string) => stripeOver({ key, fetch: (input, init) => fetch(input, init) });
@@ -66,4 +89,6 @@ export async function receiveStripe(request: Request, env: BillingEnv): Promise<
     await sql.close();
   }
 }
-// Assumed by Claude: None.
+// Assumed by Claude:
+// - While Stripe can't be reached, months start: they are billed at the next daily run that reaches it.
+// - Ten minutes is how long a key taken back at Stripe can still let a month start.

@@ -13,7 +13,9 @@ import { learningModel, OverLearningBudget } from "../../src/learning/model";
 import { lessonsFor } from "../../src/learning/in-worker";
 import { checkRelease, lessonsForJob, lessonStates, measure, releaseNow, settleCanary, settleTonight, sharedManifest, tryRelease } from "../../src/learning/releases";
 import { firmReleases, lessonLines } from "../../src/learning/page";
+import { readToday } from "../../src/learning/read-today";
 import { suggesterOver } from "../../src/learning/suggest";
+import { proposeProcedures } from "../../src/learning/procedures";
 import { learnThisWeek, waitingForGate } from "../../src/learning/week";
 import { cleaner } from "../../src/privacy/clean";
 import { PLANTED_DETAILS } from "../../src/privacy/planted";
@@ -451,11 +453,13 @@ describe("the way back", () => {
     const no = await releaseToAll(w, f.id);
     await expect(w.sql.tx(f.id, (q) => q("SELECT release_rollback_founder($1)", [no]))).rejects.toThrow(/permission denied/);
     await expect(w.sql.tx(f.id, (q) => q("SELECT release_back('x', $1, 'asked')", [no]))).rejects.toThrow(/permission denied/);
-    const owner = String((await w.q("SELECT current_user AS u"))[0]!.u);
-    const run = (...a: string[]) => promisify(execFile)("zsh", [new URL("../../scripts/release.sh", import.meta.url).pathname, ...a], { env: { ...process.env, OWNER_URL: w.d.connectionStringFor(owner) } }).then((r) => r.stdout, (e: { stdout: string }) => e.stdout);
+    const run = (...a: string[]) => promisify(execFile)("zsh", [new URL("../../scripts/release.sh", import.meta.url).pathname, ...a], { env: { ...process.env, OWNER_URL: w.d.ownerUrl() } }).then((r) => r.stdout, (e: { stdout: string }) => e.stdout);
     expect(await run("numbers", f.id, "10", "5", "0", "20", "20", "2.50", "3")).toContain("Set for");
     expect(await w.q("SELECT canary_percent, month_budget_micros::text AS m FROM learning_settings WHERE firm_id = $1", [f.id])).toEqual([{ canary_percent: 10, m: "2500000" }]);
     expect(await run("numbers", f.id, "10", "5")).toContain("Say what to do");
+    expect(await run("off", f.id)).toContain(": off. Nothing new is collected");
+    expect(await run("status", f.id)).toContain("Learning is off.");
+    expect(await run("on", f.id)).toContain(": on.");
     expect(await run("status", f.id)).toContain(`release ${no} in use`);
     expect(await run("rollback", f.id, String(no))).toContain("rolled back. In use now: no release");
     expect(await run("rollback", f.id, String(no))).toContain("already. In use now: no release");
@@ -627,7 +631,7 @@ describe("what the reviewer's page shows", () => {
     const name = cleaner(async (text) => [...(await import("../privacy/kit")).standInSpans(text), ...(text.includes("that name tolvane") ? [{ label: "private_person" as const, start: text.indexOf("tolvane"), end: text.indexOf("tolvane") + 7 }] : [])]);
     const { candidates } = await runDream({ sql: w.sql, ask: async () => ({ model: "p", text: '{"lessons":[{"match":["tolvane"],"account":"52000"}]}', costMicros: 0n }) }, f.one, { dreamId: "d", now: new Date() });
     await runGate({ sql: w.sql, clean: name, judge: async () => { throw new Error("not asked"); } }, f.one, candidates[0]!, "week-1");
-    const [l] = await lessonLines(w.sql, f.one);
+    const [l] = await lessonLines(w.sql, f.one, readToday(testClean));
     expect(l).toMatchObject({ state: "rejected", lesson: null, gate: { hidden: ["name: private_person"] } });
     expect(JSON.stringify(l)).not.toContain("tolvane");
   });
@@ -635,10 +639,10 @@ describe("what the reviewer's page shows", () => {
     const f = await newFirm(w);
     await past(w, f.one);
     const { candidates } = await runDream({ sql: w.sql, ask: async () => ({ model: "p", text: '{"lessons":[{"match":["tolvane"],"account":"52000"}]}', costMicros: 0n }) }, f.one, { dreamId: "d", now: new Date() });
-    expect((await lessonLines(w.sql, f.one))[0]).toMatchObject({ state: "proposed", lesson: null });
+    expect((await lessonLines(w.sql, f.one, readToday(testClean)))[0]).toMatchObject({ state: "proposed", lesson: null });
     // The code checks said no, so the filter was never asked.
     await w.q("INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, set_version, cases, targets, targets_right, fixed, broken, proposer_model, result) VALUES ($1, 'client-1', $2::uuid, 1, 1, 1, 0, 0, '{}', 'p', 'rejected')", [f.id, candidates[0]]);
-    expect((await lessonLines(w.sql, f.one))[0]).toMatchObject({ state: "rejected", lesson: null });
+    expect((await lessonLines(w.sql, f.one, readToday(testClean)))[0]).toMatchObject({ state: "rejected", lesson: null });
   });
   it("a later check that finds something in one lesson takes its words off the page for good, and no other's", async () => {
     const f = await newFirm(w);
@@ -646,17 +650,17 @@ describe("what the reviewer's page shows", () => {
     await learn(w, f.one, "tolvane");
     await learn(w, f.one, "quillmere");
     const no = await releaseToAll(w, f.id);
-    expect((await lessonLines(w.sql, f.one)).every((l) => l.lesson)).toBe(true);
+    expect((await lessonLines(w.sql, f.one, readToday(testClean))).every((l) => l.lesson)).toBe(true);
     // It failed for another reason first: what is found after that must still be kept.
     await checkRelease({ sql: w.sql, clean: cleaner(async () => []) }, f.id, no);
     const name = cleaner(async (text) => [...(await import("../privacy/kit")).standInSpans(text), ...(text.includes("that name tolvane") ? [{ label: "private_person" as const, start: text.indexOf("tolvane"), end: text.indexOf("tolvane") + 7 }] : [])]);
     await settleTonight({ sql: w.sql, clean: name }, f.id);
-    const all = await lessonLines(w.sql, f.one);
+    const all = await lessonLines(w.sql, f.one, readToday(testClean));
     expect(all.map((l) => l.lesson && /quillmere/.test(l.lesson))).toEqual([true, null]);
     expect(all[1]!.gate!.hidden).toEqual(["name: private_person"]);
     expect(JSON.stringify(all[1])).not.toContain("tolvane");
     await checkRelease({ sql: w.sql, clean: testClean }, f.id, no);
-    expect((await lessonLines(w.sql, f.one))[1]!.lesson).toBeNull();
+    expect((await lessonLines(w.sql, f.one, readToday(testClean)))[1]!.lesson).toBeNull();
   });
   it("a check that found something and doesn't say in which lesson takes the words of every lesson in that release off the page", async () => {
     const f = await newFirm(w);
@@ -665,27 +669,27 @@ describe("what the reviewer's page shows", () => {
     const no = await releaseToAll(w, f.id);
     // As the version before wrote it: a count, and no list.
     await w.q("INSERT INTO release_checks (firm_id, client_id, release_no, planted, hidden, lessons, unclean, hidden_why, set_version, cases, wrong, unproven, passed) VALUES ($1, 'client-1', $2, 6, 6, 1, 1, '{name: private_person}', 1, 99, 0, 0, false)", [f.id, no]);
-    const [l] = await lessonLines(w.sql, f.one);
+    const [l] = await lessonLines(w.sql, f.one, readToday(testClean));
     // The judge's reason can repeat the word that was found, so it goes with the lesson.
     expect(l).toMatchObject({ lesson: null, gate: { hidden: ["name: private_person"], judgeWhy: null } });
     // A lesson that was not in that release keeps its words.
     await learn(w, f.one, "quillmere");
-    expect((await lessonLines(w.sql, f.one)).map((x) => x.lesson === null)).toEqual([false, true]);
+    expect((await lessonLines(w.sql, f.one, readToday(testClean))).map((x) => x.lesson === null)).toEqual([false, true]);
     // Tried again later, and refused by the filter: its first pass doesn't keep the words there.
     const k = (await lessonStates(w.sql, f.one)).find((x) => !x.releases.length);
     await w.q("INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, set_version, cases, targets, targets_right, fixed, broken, proposer_model, result, hidden_why, try) VALUES ($1, 'client-1', $2::uuid, 1, 1, 1, 0, 0, '{}', 'p', 'rejected', '{name: private_person}', 2)", [f.id, k!.candidateId]);
-    expect((await lessonLines(w.sql, f.one)).map((x) => x.lesson === null)).toEqual([true, true]);
+    expect((await lessonLines(w.sql, f.one, readToday(testClean))).map((x) => x.lesson === null)).toEqual([true, true]);
   });
   it("a client's lessons with their months and test, the firm's releases, and nothing of another client or firm", async () => {
     const { f, no } = await trial({ corrected: true });
-    const [l, ...more] = await lessonLines(w.sql, f.one);
+    const [l, ...more] = await lessonLines(w.sql, f.one, readToday(testClean));
     expect(more).toEqual([]);
     expect(l).toMatchObject({ state: "canary", releases: [no], months: ["2026-06", "2026-07", "2026-08"], gate: { result: "passed", cases: 3, targets: 1, targetsRight: 1, broken: 0, judgeWhy: "One supplier.", hidden: [] } });
     expect(l!.lesson).toMatch(/tolvane/);
-    expect(await lessonLines(w.sql, f.two)).toEqual([]);
+    expect(await lessonLines(w.sql, f.two, readToday(testClean))).toEqual([]);
     expect(await firmReleases(w.sql, f.id)).toMatchObject({ active: 0, canary: no, canTry: true, compared: { canary: { jobs: 3, corrected: 3 }, current: { jobs: 3, corrected: 0 } }, all: [{ no, tried: true, rolledBack: false }] });
     const other = await newFirm(w);
-    expect(await firmReleases(w.sql, other.id)).toEqual({ active: 0, canary: null, trial: null, compared: null, all: [], canTry: false, needs: null });
+    expect(await firmReleases(w.sql, other.id)).toEqual({ active: 0, canary: null, trial: null, compared: null, all: [], off: false, canTry: false, needs: null });
   });
 });
 
@@ -1028,6 +1032,7 @@ describe("a weekly run that is going on while its firm leaves", () => {
       },
       waiting: (clientId) => waitingForGate({ sql: w.sql }, { firmId, clientId }),
       gate: (clientId, id) => runGate({ sql: w.sql, clean: testClean, judge: async () => (asked.push(`judge ${firmId} ${clientId}`), { model: "j", text: '{"ok":true,"why":"One."}', costMicros: 0n }) }, { firmId, clientId }, id, "week-1"),
+      procedures: (clientId) => proposeProcedures({ sql: w.sql }, { firmId, clientId }),
       failed: (what) => { asked.push(`${what} of ${firmId} failed`); },
     }, ["client-1", "client-2"]);
     await run(f.id, () => leave(f.id));

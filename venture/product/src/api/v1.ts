@@ -21,7 +21,7 @@
 import type { Asked } from "../privacy/chat";
 import { NO_REAL_PAPERS, NOT_APPROVED } from "../auth/open-sign-up";
 import { approvalUrl } from "../approval/press-flow";
-import { billingPage, NOT_PAID } from "../billing/gate";
+import { billingPage, CANNOT_BILL, NOT_PAID } from "../billing/gate";
 import type { TouchOptions } from "../channels/link-touch";
 import { clientsWhere } from "../auth/clients-where";
 import { type Action, may } from "../auth/roles";
@@ -312,6 +312,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         if (!r.started && r.reason === "source_not_confirmed") return refuse(409, "The month did not start: its package is not yet confirmed by the client's reviewer. Nothing was started.");
         // Step 37: 402, with where the owner pays.
         if (!r.started && (r.reason === "unpaid" || r.reason === "needs_plan")) return refuse(402, `The month did not start. ${NOT_PAID[r.reason]} The page: ${billingPage(deps.origin, caller.firmId)}`);
+        if (!r.started && r.reason === "cannot_bill") return refuse(503, `The month did not start. ${CANNOT_BILL}`);
         return r.started ? json(202, r) : refuse(r.reason === "not_allowed" ? 403 : 409, `The month did not start: ${r.reason}.`);
       }
       // route === "links"

@@ -35,6 +35,7 @@
 | 2026-12-26 | We left webhooks on for staging, because only made-up firms are there. Codex still saw the automatic fail: the rubric grades what the product does where it runs, and staging is what the grader opens. | |
 | 2026-12-26 | Two database tests were written down as "fail on this computer" in two rounds. The cause was one folder the test user couldn't write to. Find the cause of a red test the first time. | |
 | 2026-12-26 | The one staging run of the correction proved nothing: our script stopped answering questions too early, and then went on after its own check had failed. It cost three times the plan. | |
+| 2026-12-27 | While building the page for an entry we lost sight of in QuickBooks, we found that a month which had ended for that reason could not be carried on by anyone, in any books. An old test's last line had said so as a leftover. It is repaired. | |
 
 ## Assumed by Claude
 

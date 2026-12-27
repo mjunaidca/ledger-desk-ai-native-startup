@@ -40,7 +40,7 @@ const priceKey = (part: "month" | "extra", each: string) => `ledger-desk-${part}
 
 export function stripeOver(d: { key: string; fetch: typeof fetch }) {
   if (!/^(sk|rk)_test_/.test(d.key)) throw new Error("Billing runs in Stripe's test mode only: this is not a test key.");
-  const call = async (method: "GET" | "POST", path: string, params: Record<string, string>, idempotencyKey?: string): Promise<unknown> => {
+  const call = async (method: "GET" | "POST", path: string, params: Record<string, string>, idempotencyKey?: string, waitMs = 20_000): Promise<unknown> => {
     const q = new URLSearchParams(params).toString();
     const res = await d.fetch(`${API}${path}${method === "GET" && q ? `?${q}` : ""}`, {
       method,
@@ -49,7 +49,7 @@ export function stripeOver(d: { key: string; fetch: typeof fetch }) {
         ...(method === "POST" ? { "content-type": "application/x-www-form-urlencoded", "idempotency-key": idempotencyKey! } : {}),
       },
       ...(method === "POST" ? { body: q } : {}),
-      signal: AbortSignal.timeout(20_000),
+      signal: AbortSignal.timeout(waitMs),
     });
     if (!res.ok) throw new StripeRefused(res.status);
     return res.json();
@@ -68,6 +68,15 @@ export function stripeOver(d: { key: string; fetch: typeof fetch }) {
   const make = async (path: string, params: Record<string, string>, key: string) => Thing.parse(await call("POST", path, params, key)).id;
 
   return {
+    /** Whether Stripe takes this key, asked by reading one bill. "unknown": Stripe didn't say, which is not a no. A read can't show that a restricted key may also write. */
+    keyWorks: async (): Promise<"yes" | "no" | "unknown"> => {
+      try {
+        await call("GET", "/v1/invoices", { limit: "1" }, undefined, 5_000);
+        return "yes";
+      } catch (e) {
+        return e instanceof StripeRefused && (e.status === 401 || e.status === 403) ? "no" : "unknown";
+      }
+    },
     findCustomer: (firm: string, email: string) => find("/v1/customers", { email }, "firm", firm),
     makeCustomer: (firm: string, email: string) => make("/v1/customers", { email, "metadata[firm]": firm }, `customer-${firm}`),
     /** A price at Stripe is one product and one amount, the same for every firm. Its lookup key is ours, so it is found again. */

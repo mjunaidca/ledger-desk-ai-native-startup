@@ -1,0 +1,17 @@
+ × test/learning/gate-races.node.ts > two checks of one lesson at the same moment > a judge's no is kept when another check's yes is saved first, and the lesson can't be approved
+ × test/learning/gate-races.node.ts > two checks of one lesson at the same moment > a no saved first stands: a yes that comes after it changes nothing, and says no
+ ✓ test/learning/gate-races.node.ts > two checks of one lesson at the same moment > what the privacy filter found is kept when another check of the same pass saves first, and the page shows nothing of the lesson
+ × test/learning/gate-races.node.ts > two checks of one lesson at the same moment > what the privacy filter found is kept beside a judge's no that was saved first
+ ✓ test/learning/gate-races.node.ts > two checks of one lesson at the same moment > two that both say yes leave one report
+ × test/learning/gate-races.node.ts > two checks of one lesson at the same moment > the database numbers the tries itself: the Worker before this repair loses no answer either, and none follows a no but a finding
+ × test/learning/gate-races.node.ts > two approvals of one lesson at the same moment > the embeddings model is asked once, and both people get the same lesson
+ × test/learning/gate-races.node.ts > two approvals of one lesson at the same moment > the second is told the truth when the first takes too long, and pays nothing
+ × test/learning/gate-races.node.ts > two approvals of one lesson at the same moment > an attempt that failed gives its turn back at once, and one that was cut off gives it back after two minutes
+ × test/learning/gate-races.node.ts > two approvals of one lesson at the same moment > an opposite answer that arrives after the first look stops the approval before anything is paid
+ × test/learning/gate-races.node.ts > two approvals of one lesson at the same moment > a lesson another person kept after the first look is given back, and nothing is paid again
+ × test/learning/gate-races.node.ts > a test case that is an old line with another number > another number is no proof on its own: Tolvane Fuel stop 9921
+ × test/learning/gate-races.node.ts > a test case that is an old line with another number > a reference with letters in it is no proof on its own: TOLVANE FUEL stop #INV-2207B
+ × test/learning/gate-races.node.ts > a test case that is an old line with another number > no number at all is no proof on its own: Tolvane Fuel stop
+ ✓ test/learning/gate-races.node.ts > a test case that is an old line with another number > one that differs in a word is new
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  12 failed | 3 passed (15)

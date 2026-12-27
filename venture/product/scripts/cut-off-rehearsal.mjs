@@ -28,7 +28,8 @@ const spent = async (p) => Number(json(await p.api("/api/v1/spending")).spentUsd
 /** Presses the one button of an approval or signing page and returns what the page then says. */
 async function press(p, page) {
   await p.page.goto(page);
-  await p.page.locator("#go").waitFor({ timeout: 20000 });
+  // Since the design of 26 December 2026 the page hides its button once the item is decided, so being there is enough.
+  await p.page.locator("#go").waitFor({ state: "attached", timeout: 20000 });
   await wait(4000);
   await writeOutcomes(p.page);
   if (!(await p.page.locator("#go").isDisabled())) { await p.page.locator("#go").click(); await wait(8000); }

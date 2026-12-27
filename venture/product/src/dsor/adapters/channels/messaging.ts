@@ -5,6 +5,8 @@
 // Tokens go only in a header (WhatsApp) or in Telegram's own URL path, and never into an error message.
 // Platform facts read on 14 December 2026 are listed at the top of test/channels/adapters.test.ts.
 
+import { NotSent, surelyRefused } from "../../../channels/not-sent";
+
 export const MEDIA_LIMIT = 20 * 1024 * 1024;
 type Fetch = typeof fetch;
 type Media = { bytes: Uint8Array; mimeType: string };
@@ -56,7 +58,7 @@ async function sha256hex(bytes: Uint8Array): Promise<string> {
   return [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 /** An error that names the platform and status only. */
-const failed = (what: string, status: number, detail = "") => new Error(`${what} failed with status ${status}${detail ? `: ${detail.slice(0, 200)}` : ""}.`);
+const failed = (what: string, status: number, detail = "") => new (surelyRefused(status) ? NotSent : Error)(`${what} failed with status ${status}${detail ? `: ${detail.slice(0, 200)}` : ""}.`);
 
 export function whatsappSend(c: WhatsAppConfig) {
   return async (to: string, text: string): Promise<void> => {
@@ -130,14 +132,6 @@ export function telegramMedia(c: TelegramConfig) {
     if (!res.ok) throw failed("Telegram file download", res.status);
     // Telegram may not keep a file's type; the handler uses the type the message gave.
     return { bytes: await readCapped(res), mimeType: "" };
-  };
-}
-
-/** Keeps a file under its key once. The key holds the file's fingerprint, so a second put would be the same file. */
-export function r2Keep(bucket: Pick<R2Bucket, "head" | "put">) {
-  return async (key: string, bytes: Uint8Array, mimeType: string): Promise<void> => {
-    if (await bucket.head(key)) return;
-    await bucket.put(key, bytes, { httpMetadata: { contentType: mimeType } });
   };
 }
 

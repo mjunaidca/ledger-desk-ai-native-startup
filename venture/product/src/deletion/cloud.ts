@@ -21,6 +21,8 @@ export interface CloudStores {
   workflow?: { get(id: string): Promise<{ status(): Promise<{ status: string }>; terminate(): Promise<void> }> };
   coordinator(firmId: string): { conversations(firmId: string): Promise<string[]>; dropConversation(firmId: string, name: string): Promise<void>; forget(firmId: string): Promise<{ left: number }> };
   conversation(name: string): { forget(firmId: string): Promise<{ left: number }> };
+  /** The files sent in one conversation: deletes those nothing else needs (src/deletion/conversation-files.ts). */
+  filesOf(firmId: string, conversation: string): Promise<{ sent: number; kept: number }>;
 }
 
 const RUNNING = new Set(["queued", "running", "paused", "waiting", "waitingForPause"]);
@@ -42,13 +44,16 @@ export async function clearCloud(steps: CloudSteps, stores: CloudStores): Promis
   for (const run of await steps.waiting()) {
     const did: string[] = [];
     try {
-      // One conversation, deleted on its own: its object, then its line in the firm's list. Nothing else.
+      // One conversation, deleted on its own: the files only it needs, its object, then its line in the firm's list. Nothing else.
       if (run.stage === "conversation") {
         const name = run.conversation ?? "";
         if (!conversationOfFirm(name, run.firmId)) {
           await steps.done(run.runId, "cloud", "could_not", 0, 0, "the conversation's name is not this firm's");
           continue;
         }
+        // First, while the conversation can still be deleted again: a failure here is caught below and tried on the next run.
+        const files = await stores.filesOf(run.firmId, name);
+        await steps.done(run.runId, "cloud:conversation-files", "deleted", files.sent, files.kept, files.kept > 0 ? "what is left is needed: a record of the firm names it, or somebody else sent it too" : null);
         const left = (await stores.conversation(name).forget(run.firmId)).left;
         if (left > 0) { await steps.done(run.runId, `cloud:conversation:failed-${Date.now()}`, "could_not", 1, left, "the conversation's storage is not empty"); continue; }
         await stores.coordinator(run.firmId).dropConversation(run.firmId, name);

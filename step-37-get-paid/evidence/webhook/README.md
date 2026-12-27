@@ -46,14 +46,14 @@ cut -d= -f1 venture/product/.staging-secrets.env
 
 Both names must be in the list.
 
-**4. Switch billing on for staging only.** This is a change to staging, so Claude makes it only with your yes. In `venture/product/cloudflare.config.ts` the line `BILLING: bindings.text("off")` becomes `"on"` for staging and stays `"off"` for production. Then Claude runs the dry run, you read it, and Claude deploys:
+**4. Switch billing on for staging only.** This is a change to staging, so Claude makes it only with your yes. *(Changed 27 December 2026: the file is not edited any more. The word in front switches billing on for that one deploy, and a production deploy refuses it.)* Claude runs the dry run, you read it, and Claude deploys:
 
 ```
-npx cf deploy --mode staging --dry-run
+LD_STAGING_ON="billing" npx cf deploy --mode staging --dry-run
 ```
 
 ```
-npx cf deploy --mode staging --secrets-file .staging-secrets.env
+LD_STAGING_ON="billing" npx cf deploy --mode staging --secrets-file .staging-secrets.env
 ```
 
 (Both from `venture/product`.) With billing on, staging's made-up firms meet the paid check when they start a month. The first signed month is free, and a firm is stopped only 15 days after an unpaid bill's due date.

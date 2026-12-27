@@ -201,7 +201,7 @@ Every command, in this order (DSoR specification, section 21): identity; firm fr
 
 | Adapter | What it is | Slice or later |
 | --- | --- | --- |
-| `quickbooks-online` | A client's QuickBooks company through our own developer app, signed in per client; Intuit's sandbox first | Written in step 45 (24 December 2026) and tested against our own fake. **In Intuit's sandbox all 17 shared checks passed (the last 4 on 26 December 2026, before one later check was added). It is switched off** until four settings and a connect page exist. Until then a client on QuickBooks comes in through Intuit's own connector in Claude or an export file, read by `spreadsheet-export`, and the reviewer confirms the source |
+| `quickbooks-online` | A client's QuickBooks company through our own developer app, signed in per client; Intuit's sandbox first | Written in step 45 (24 December 2026) and tested against our own fake. **In Intuit's sandbox all 17 shared checks passed (the last 4 on 26 December 2026, before one later check was added). It is switched off** in production. Since 27 December 2026 staging can switch it on for one deploy, with a page where the owner connects one of Intuit's practice companies ([deploy.md](deploy.md)). Until then a client on QuickBooks comes in through Intuit's own connector in Claude or an export file, read by `spreadsheet-export`, and the reviewer confirms the source |
 | `fake` | In memory, for tests; can fail after the side effect on purpose | Slice |
 | `spreadsheet-export` | Reads an export of a client's spreadsheet books. Read and prove only: `post` is refused, and the approved entries are returned as a file for the firm to enter. Added on 12 December 2026 as a deliberate exception to my evidence rule (`decision-log.md`); it replaces the tests-only CSV loader, and tests load the made-up client through it | Slice |
 | `native-postgres` | Our own ledger in Postgres (Neon in production), for a client with no books system. Back in the slice by my step 18 Done when (12 December 2026). For these clients we hold the master copy of the books | Slice |
@@ -374,11 +374,28 @@ Row-level security can't guard books that are not in our database. These do:
 
 ### Never twice
 
-The entry's key becomes Intuit's `requestid` and the entry's number. If no answer comes, the outcome is unknown. Nothing is sent again; after three minutes a person or the schedule looks the entry up by its number, and checks the whole key in its note. If it is there as approved, it is recorded as posted. **If it isn't found, it stays unknown**, because someone may have renumbered it. A reviewer then looks in QuickBooks and says which entry it is, or that it isn't there (`settleByHand` in the door). The AI can't settle it.
+The entry's key becomes Intuit's `requestid` and the entry's number. If no answer comes, the outcome is unknown. Nothing is sent again; after three minutes a person or the schedule looks the entry up by its number, and checks the whole key in its note. If it is there as approved, it is recorded as posted. **If it isn't found, it stays unknown**, because someone may have renumbered it. A reviewer then looks in QuickBooks and says which entry it is, or that it isn't there (`settleByHand` in the door), on the page `/unsettled` with their passkey. The AI can't settle it. A month that ended because of it is then carried on by a reviewer; it reads the books again first and never sends that entry again.
 
 The company is part of the approval. Which QuickBooks company answered is kept with the draft and with the record made before sending, and every call checks it. If the owner connects another company in between, nothing is read from it or sent to it for that entry, and the entry must be proposed again. An unknown outcome waits for the first company to be connected again.
 
 The approval, its end date and the reviewer's standing are checked twice: before the books are read, and again after the last read, right before the entry is sent.
+
+### How a client is connected (27 December 2026)
+
+The firm's owner opens `/connect/quickbooks`, signs in at Intuit and comes back to `/connect/quickbooks/back`. **Coming back connects nothing.** The company Intuit names is kept sealed, on hold for ten minutes. The owner sees its name, and says yes with a passkey for that client and that sign-in.
+
+| What could go wrong | What happens |
+| --- | --- |
+| Someone who isn't the owner opens it | Refused. An admin too: this hands us the client's whole books |
+| The return arrives twice, also at the same moment | It counts once. The second is told so, and Intuit is asked once |
+| The return is for another firm or person, was changed, or is older than ten minutes | Refused before anything is asked of Intuit |
+| The owner says no at Intuit, or the code has run out | The page says which. Nothing is kept |
+| The database fails half-way through the yes | Everything is as it was before, and the same yes works again |
+| Another firm has the company | Refused, without naming that firm |
+| Entries are approved and not posted, or lost from sight | Disconnecting, or connecting another company, stops and says how many. A second press goes on |
+| Another company replaces the first | The page names both. Our access to the old one is ended at Intuit, or the page says that Intuit didn't confirm it |
+
+Only a client whose own settings say `quickbooks-online` can be connected, so no page moves a client between two sets of books.
 
 ### What it can't do
 
@@ -395,8 +412,8 @@ It also needs numbered accounts, one currency, and a vendor that already exists 
 
 | Left | Who |
 | --- | --- |
-| The page where an owner connects a company. The sign-in functions exist; the page doesn't | Claude, after the app exists |
-| The page where a reviewer says what became of an entry that can't be found. The door's part exists and is tested; the page doesn't | Claude, with the page above |
+| Both pages tried on staging with Intuit's practice companies. Built and tested on 27 December 2026 against our own fake only | The founder, with Claude |
+| The open list in step 45's notes, "Before QuickBooks is switched on" | Claude |
 | The 17 shared checks at Intuit once more, with the adapter's newest version. They passed on 26 December 2026, before one later check was added. By hand: `QUICKBOOKS_SANDBOX_STEP=setup` once, then `QUICKBOOKS_SANDBOX_STEP=whole npx vitest run --config vitest.sandbox.config.ts` | Claude, with the founder |
 | Intuit's app assessment, which production keys need | The founder. Ask Intuit by 5 January 2027 whether a founder in this country may apply; if yes, start by 30 January 2027 |
 
@@ -424,7 +441,7 @@ My requirement (9 December 2026, `NOTES.md`): the product must grow towards a fu
 | Setting | In the slice | Later |
 | --- | --- | --- |
 | Rule set | Rulebook v1 (a US contractor on QuickBooks) | Other approved rule sets, each written and approved by a qualified person first |
-| Ledger adapter | `native-postgres` or `spreadsheet-export` | `quickbooks-online` (step 45: all 17 shared checks passed in the sandbox, off); others on evidence |
+| Ledger adapter | `native-postgres` or `spreadsheet-export` | `quickbooks-online` (step 45: all 17 shared checks passed in the sandbox; off in production); others on evidence |
 | Currency | `USD` | A client's home currency; foreign-currency lines need an approved rule first |
 | Rulebook version | The admitted build | Pinned per client, so a new version is adopted on purpose |
 | The firm's limit for exceptions | One figure per firm | Per client |

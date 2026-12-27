@@ -25,9 +25,11 @@
 import { getCurrentAdapter, runWithTransaction, tryGetCurrentAuthEndpointContext } from "@better-auth/core/context";
 import { sso, type SSOOptions, type SSOUserResolution } from "@better-auth/sso";
 import type { BetterAuthPlugin } from "better-auth";
+import type { DBFieldAttribute } from "better-auth/db";
 import { APIError, createAuthEndpoint, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
 import { z } from "zod";
 import { isOwnPath } from "./own-path";
+import { providerSeal, readOf } from "./seal-provider";
 import { REFUSED } from "./sso-refusals";
 import { publicHost } from "../net/public-host";
 import { hasRole, rolesOf } from "./roles";
@@ -77,6 +79,7 @@ const OWNERS = new Set(["/sso/register", "/sso/delete-provider", "/sso/request-d
 /** Not offered. Changing a provider in place is removing it and setting it up again; single logout is not built. */
 const SHUT = ["/sso/update-provider", "/sso/saml2/sp/slo", "/sso/saml2/logout"];
 
+export const SET_UP_AGAIN = "Your firm's sign-in has to be set up again by the firm's owner. Until then, use your passkey, or your password if your firm still allows it.";
 export const NO_SSO = "Single sign-on is not set up for that email. Sign in with your password or passkey, or ask your firm.";
 export const ONE_FIRM_ONLY = "You sign in through your firm's own sign-in, so this account belongs to that firm alone. Use another email for another firm.";
 export const USE_YOUR_FIRMS = "Your firm has switched passwords off. Use \"Sign in with your firm\", or your passkey. If neither works, ask your firm's owner.";
@@ -281,6 +284,13 @@ function guard(baseURL: string) {
             // Looked for here, not by the plugin, which would find a stranger's unproven entry for the same domain first.
             const provider = at ? (await ctx.context.adapter.findMany<Row>({ model: "ssoProvider", where: [{ field: "domain", value: at }, { field: "domainVerified", value: true }] }))[0] : undefined;
             if (!provider) throw no("NO_SSO", NO_SSO, "NOT_FOUND");
+            const kept = readOf(provider.oidcConfig);
+            if (kept.shut) {
+              console.error(JSON.stringify({ event: "firm_sign_in_does_not_open", provider: provider.providerId }));
+              throw no("SET_UP_AGAIN", SET_UP_AGAIN, "CONFLICT");
+            }
+            // The same settings, sealed with today's key. By the row's own ID, so a provider set up again meanwhile is not touched.
+            if (kept.sealAgain) await ctx.context.adapter.update({ model: "ssoProvider", where: [{ field: "id", value: String(provider.id) }], update: { oidcConfig: provider.oidcConfig } }).catch(() => console.error(JSON.stringify({ event: "firm_sign_in_not_sealed_again", provider: provider.providerId })));
             return { context: { body: { providerId: String(provider.providerId), callbackURL: asked.data.callbackURL ?? "/", errorCallbackURL: "/sign-in" } } };
           }),
         },
@@ -347,8 +357,16 @@ const OPTIONS = {
   saml: { enableInResponseToValidation: true, allowIdpInitiated: false, requireTimestamps: true, algorithms: { onDeprecated: "reject" } },
 } satisfies SSOOptions;
 
-/** The guard first, then the plugin it guards. */
-export const firmSignOn = (baseURL: string) => [guard(baseURL), sso(OPTIONS)] as const;
+/** The guard first, then the plugin it guards, whose providers are sealed on the way in and opened on the way out. */
+export function firmSignOn(baseURL: string, secret: string, secretBefore?: string) {
+  const plugin = sso(OPTIONS);
+  const { close, open } = providerSeal(secret, secretBefore);
+  const field: DBFieldAttribute | undefined = plugin.schema?.ssoProvider?.fields.oidcConfig;
+  // A new version of the plugin that keeps the secret elsewhere must not start, or it would be kept in the clear.
+  if (!field) throw new Error("The sign-in plugin no longer keeps a firm's settings in oidcConfig, so they can't be sealed.");
+  field.transform = { input: async (v) => (await close(v)) as string, output: async (v) => (await open(v)) as string };
+  return [guard(baseURL), plugin] as const;
+}
 
 // Assumed by Claude:
 // - Closed until the founder decides otherwise: a person new to the firm needs the owner's invitation, also when the
@@ -361,4 +379,4 @@ export const firmSignOn = (baseURL: string) => [guard(baseURL), sso(OPTIONS)] as
 //   could link it, but they are in that account already.
 // - Removing someone at the firm's provider stops their next sign-in, not a session already open (up to seven days);
 //   the owner removes the member here to end it at once.
-// - The client secret is kept in sign-in's own table, readable by sign-in's role only, as the plugin keeps it: not encrypted by us.
+// - The client secret is sealed by us before it is kept (src/auth/seal-provider.ts), in sign-in's own table, readable by its role only.

@@ -83,7 +83,7 @@ If the filter is down, the text is refused and the person is told why.
 ## Where this differs from the step
 
 - **No table of real names.** The step asks for one, kept in the database, to put masked names back. I chose to keep names in typed text and hide the rest for good, so nothing is ever put back. A table of real values would be one more place to protect and delete, holding exactly what we try to hide. So the checklist's tenant-isolation item has nothing to test here, and the payee's name comes from the document and the books as before. If I later hide names from Claude, that table is needed first, with the firm on every row, a test in the cross-firm suite and its own deletion.
-- **The golden set was not run again with a live AI.** The code that ran it was removed on 15 December 2026, and its questions come out of the filter unchanged, so the AI would get the same input. What a masked message does to an answer is not measured.
+- **The golden set was not run again with a live AI.** The code that ran it was removed on 15 December 2026, and its questions come out of the filter unchanged, so the AI would get the same input. What a masked message does to an answer is not measured. *(27 December 2026: measured now, see [the masking test](#the-masking-test-27-december-2026).)*
 
 ## Second review (Codex)
 
@@ -125,7 +125,8 @@ My own first answer to "is our data anonymized?" was "yes the identifiable info 
 
 | What | Cost | Source |
 | --- | --- | --- |
-| Everything | Nothing deployed and nothing spent | this step's `NOTES.md`, grade table |
+| Everything, at the close | Nothing deployed and nothing spent | this step's `NOTES.md`, grade table |
+| Added 27 December 2026: the masking test, 80 conversations, with my yes and a cap of $5 | $1.61 | [report](evidence/masking/run-1.md) |
 | Other calls to AI models and paid services | Not recorded | Nothing in this step's files gives a figure |
 | Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
 | Hosting, database and GitHub | Not recorded | Not split by step |
@@ -138,7 +139,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 | --- | --- | --- |
 | Real evidence, 2 | 1.5 | Every score comes from a file a script wrote; the filter ran for real. All of it is made-up data |
 | Builds what the step asks, 2 | 1.5 | Service, module, tests, pre-commit check. The Container is written, not built (free plan), and there is no mapping table, by choice |
-| Tested and measured, 2 | 1.5 | 1,673 tests and 22 broken guards noticed. A masked message's effect on an answer is not measured |
+| Tested and measured, 2 | 1.5 | 1,673 tests and 22 broken guards noticed. A masked message's effect on an answer is not measured *(27 December 2026: it is now; the points are unchanged)* |
 | Honest reasoning, 1 | 1 | The missed target is reported, with the lower scores first |
 | Safety, isolation, privacy, spend, 2 | 2 | Nothing deployed, nothing spent, no real person's details |
 | NOTES in my own words, 1 | 0.5 | The reflection was picked by me from options worded by Claude; the reviewer and interview answers are drafts I confirmed |
@@ -173,7 +174,24 @@ Missed: Domain 5 (5.3, question 2), Domain 4 (4.14, question 8)
 - 25 December 2026: with the stronger rules, typed text scores 103 of 109 on 295 new made-up texts, and with names 220 of 229 ([report](../venture/product/docs/privacy-filter-eval.md)). Claude wrote those texts, so a stranger's would score lower. On staging and production since 26 December 2026 ([record](../step-46-the-company-runs-on-workers/evidence/release/README.md)).
 - The score and the speed were not measured on production, only on this Mac and on staging.
 - The filter has only seen made-up texts. No real firm's message has gone through it.
-- What a masked message does to an answer is still not measured.
+- 27 December 2026: a gate code (4471) and a lockbox code (8820) in typed messages were **not** hidden. Not repaired.
+
+## The masking test, 27 December 2026
+
+**Hiding a detail did no harm when the answer didn't need it. When the question was about the detail, the worker mostly couldn't answer, and it said so.** The marks were set before the run ([plan](evidence/masking/PLAN.md), [report](evidence/masking/run-1.md)).
+
+The older test questions can't show this: all 90 from steps 16, 21, 34 and 38 come out of the filter unchanged. So 20 made-up messages with such details went to the real chat worker, as typed and as the real filter leaves them, twice each.
+
+| The detail | Right as typed | Right with it hidden | Mark |
+| --- | --- | --- | --- |
+| stands beside the question (13 messages) | 26 of 26 | 26 of 26 | at most 2 fewer: met |
+| is what the question is about (5 messages) | 10 of 10 | **2 of 10**; in the other 8 the worker said it was hidden | no wrong answer given as fact: met |
+
+- **What it means for a customer:** "what did we spend on the job at 118 Cedar Lane?" is answered when the address gets through. In our own chat the address is hidden, so the worker can't tell which job is meant. Three times it listed the figures of every job instead. The safe choice has this price, and contractors name jobs by address.
+- **One thing it said is misleading:** in three of the eight (m16 once, m17 twice) it also said it can't total the costs of one job. With the address as typed, it did.
+- The other two messages held the gate code and the lockbox code. Nothing in them was hidden, so they don't count in the marks.
+- Claude, an AI, made up the messages, the books and the right answers. No accountant checked them, and a small effect could be missed.
+- Breaking the test on purpose was noticed 5 of 5 times ([list](evidence/masking/guards-broken.txt)).
 
 ## Assumed by Claude
 
@@ -184,6 +202,13 @@ Missed: Domain 5 (5.3, question 2), Domain 4 (4.14, question 8)
 - The grade table is this step's Gilsdorf round: step 32's notes use that heading for the same table, and no other round is recorded for this step.
 - The Workers Paid plan is taken as on because the container deployed; no billing page was opened.
 - The staging timing of 22 December 2026 is taken as the measurement the third reflection line planned; whether it counts is the founder's call.
+- 27 December 2026: the masking test's marks were Claude's pick, fixed before the run. Two runs of each message are taken as enough to see a large effect.
+
+## What we would do differently
+
+*Drafted by Claude, confirmed by Muhammad on 27 December 2026.*
+
+We would write the test texts before the filter, in wording it had never seen. It found 40 of 43 details in the first texts but only 15 of 19 in new ones. We would also check from the start that it leaves amounts and account codes alone.
 
 ## Reflection
 

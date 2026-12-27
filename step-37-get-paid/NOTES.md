@@ -133,8 +133,13 @@ From files already in the repository. The lines above are as they were on 23 Dec
 ## Added on 26 December 2026
 
 - **Every way in is now tested with an unpaid firm.** Step 40 added the tests, and they were run again today: 43 of 43 billing tests pass on commit `e76f8b1` ([output](evidence/billing-tests-2026-12-26.txt)). One test calls every tool an AI app has, ten rounds, for a firm that hasn't paid: no month starts and nothing is drafted. Another reads the code and fails when a month could start anywhere but in the one place that holds the paid check. The website, the API, the AI apps, the chat and the schedule all go through that place.
-- **Still open: a wrong but well-formed Stripe key lets months start.** No bill can be made until the key is right; the daily run fails and says so in the log, and the months are billed afterwards. It can't happen today, because billing is off on staging and on production. The repair changes the product, so it waits for the next normal release, before billing is switched on.
+- **Open on 26 December, repaired on 27 December (below): a wrong but well-formed Stripe key lets months start.** No bill can be made until the key is right; the daily run fails and says so in the log, and the months are billed afterwards. It can't happen today, because billing is off on staging and on production. The repair changes the product, so it waits for the next normal release, before billing is switched on.
 - The grade above is not changed.
+
+## Added on 27 December 2026
+
+- **Repaired: a wrong Stripe key starts no month.** With billing on, the paid check now asks Stripe whether the key works before a month starts. A yes counts for ten minutes. If Stripe refuses the key, no month starts, and the message says that the fault is ours, not the firm's. If Stripe can't be reached, the month does start, because that is not a wrong key; it is billed at the next daily run that reaches Stripe. A key that was taken back can still let months start for up to those ten minutes. It is in the code and its tests, not on staging or production yet; billing is off on both. Each new guard was broken on purpose, and the test written for it noticed ([output](../step-47-enterprise-ready/evidence/guards-27-dec.txt)).
+- **Repaired: the test of the dispute script now also runs against a Postgres that is already running.** It used to work only when the tests started their own.
 
 ## Assumed by Claude
 

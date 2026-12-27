@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, type ReactNode, useEffect, useState } from "react";
 import { CompanyApi } from "@/components/company-api";
 import { Controls } from "@/components/controls";
 import { Daily } from "@/components/home/daily";
@@ -89,6 +89,8 @@ export function Home() {
         {me && may(me.roles, "review_lessons") ? <Button variant="outline" asChild><a href={`/lessons?firm=${encodeURIComponent(me.firmId)}`}>What the worker learned</a></Button> : null}
         {me && may(me.roles, "manage_billing") ? <Button variant="outline" asChild><a href={`/billing?firm=${encodeURIComponent(me.firmId)}`}>Your price and bills</a></Button> : null}
         {me && hasRole(me.roles, "owner") ? <Button variant="outline" asChild><a href="/firm-sign-in">Your firm's own sign-in</a></Button> : null}
+        {me && may(me.roles, "connect_books") ? <LinkIfThere read="/api/v1/quickbooks" href="/connect/quickbooks">Your clients' QuickBooks</LinkIfThere> : null}
+        {me && may(me.roles, "settle_by_hand") ? <LinkIfThere read="/api/v1/unsettled" href="/unsettled">Entries we could not find in QuickBooks</LinkIfThere> : null}
         <OperationsLink />
         <Button variant="outline" asChild><a href="/passkey">Your passkeys (needed to approve or sign)</a></Button>
         <Button variant="outline" asChild><a href="/link">Link WhatsApp or Telegram</a></Button>
@@ -171,10 +173,13 @@ function Invite() {
  * The link to our own workers' page (step 46), for a person who may open it and nobody else. Who may is the server's
  * to say: it answers that page's read only for a person of our own firm, and "No such route" to everyone else.
  */
-function OperationsLink() {
+const OperationsLink = () => <LinkIfThere read="/api/v1/operations" href="/operations">Our workers' cases</LinkIfThere>;
+
+/** A link to a page that is not there for everyone, or not switched on everywhere (step 45's two). */
+function LinkIfThere({ read, href, children }: { read: string; href: string; children: ReactNode }) {
   const [mine, setMine] = useState(false);
-  useEffect(() => void api("/api/v1/operations").then((r) => setMine(r.ok), () => undefined), []);
-  return mine ? <Button variant="outline" asChild><a href="/operations">Our workers' cases</a></Button> : null;
+  useEffect(() => void api(read).then((r) => setMine(r.ok), () => undefined), [read]);
+  return mine ? <Button variant="outline" asChild><a href={href}>{children}</a></Button> : null;
 }
 
 // Assumed by Claude:

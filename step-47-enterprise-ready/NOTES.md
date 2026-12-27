@@ -65,7 +65,7 @@ Not fixed, and why:
 
 | What | Why it stays |
 | --- | --- |
-| Client secrets and tokens are not encrypted by us | It needs a key and a way to change it. To be done before a firm asks for it in a contract |
+| Client secrets and tokens are not encrypted by us | It needs a key and a way to change it. To be done before a firm asks for it in a contract. **27 December 2026: a firm's client secret is sealed now** (below) |
 | A domain is proved once, and not checked again | A firm that loses its domain is rare. To be done before the tenth firm |
 | Someone who opens an account with a firm's address before they are invited must accept the invitation with that password first | Handing the account over would be worse |
 | A passkey added while a provider was in the wrong hands still works after the provider is removed | It opens that one firm only. The owner removes the member to end it |
@@ -105,7 +105,7 @@ Left open from the third and fourth readings, and why:
 
 | What | Why it stays |
 | --- | --- |
-| **In the customer chat channels (Telegram and WhatsApp), one message can get two different answers from us.** When we send an answer and don't hear whether it arrived, we send a second text. Codex would call that an automatic fail if the channels were on | The channels are off on production: `/channels/*` answers 404 there. **The repair is a condition before a channel is switched on.** The work behind a message is done once, and a person approves every entry |
+| **In the customer chat channels (Telegram and WhatsApp), one message can get two different answers from us.** When we send an answer and don't hear whether it arrived, we send a second text. Codex would call that an automatic fail if the channels were on | The channels are off on production: `/channels/*` answers 404 there. **The repair is a condition before a channel is switched on. Repaired on 27 December 2026** (below). The work behind a message is done once, and a person approves every entry |
 | If a connection drops while the board reads a client, that client is read again, and a lesson may be looked up twice | It costs a fraction of a cent and changes nothing |
 | A sandbox visitor's look still adds to the count of tool uses | It is our own meter, with no words of theirs. The sandbox is off on production |
 | A sandbox check that takes longer than ten minutes could overlap with the next | Not seen: in our tests a check takes seconds. The repair is a database change; to be done before the sandbox is switched on in production |
@@ -114,7 +114,14 @@ Left open from the third and fourth readings, and why:
 | If the old holder of an address only ever used a password here, the new holder can't get an account at that address without writing to us | Nobody gets in who shouldn't; it costs one message |
 | An amount left in a holding account from an earlier month is held back from signing, but isn't counted as an open question on the board | Found by Claude on the way, not by Codex. It was so before this step |
 | From the fourth reading: a claim on a sandbox check that has run out, and how long old sandboxes stay | With the overlap named above, before the sandbox is switched on in production |
-| From the fourth reading: a way back after a firm's own provider was broken into, and that provider's secret kept unencrypted in the database | Before the first firm uses its own sign-in |
+| From the fourth reading: a way back after a firm's own provider was broken into, and that provider's secret kept unencrypted in the database | Before the first firm uses its own sign-in. **The secret: done on 27 December 2026** (below). The way back is still open |
+
+**Repaired on 27 December 2026** *(in the code and its tests; not on staging or production yet)*:
+
+- **A firm's client secret is sealed** before it is written to our database, with a key only the product has. The seal covers the provider's addresses too: someone who changes a row can't have the secret sent to an address of their own. A secret from before is sealed at that firm's next sign-in, and our key can be changed without the firms doing anything ([how](../venture/product/docs/deploy.md#changing-sign-ins-secret-27-december-2026)).
+- **One message in WhatsApp or Telegram gets one answer.** We send a second text only when the platform itself said that it refused the first. If we don't know, we send nothing more. The limit: a person may then get no answer and has to write again. Both channels stay off on production.
+
+Each new guard was broken on purpose, and the test written for it noticed ([output](evidence/guards-27-dec.txt)).
 
 ## Deviations
 
@@ -132,7 +139,7 @@ Sandbox visitors can look and ask, not prepare a month. That keeps strangers fro
 - Passwords work beside it until the owner switches them off. That works for people who have come in through the firm, not for owners or anyone who hasn't yet, and it ends no open session.
 - Someone with an account here signs in to it once more the first time they use their firm's sign-in, and again after a change of provider.
 - Someone switched off at the provider can't sign in that way again, but an open session lasts up to seven days. The owner removes them to end it at once.
-- The provider's client secret sits in our database without encryption of our own.
+- The provider's client secret is sealed in our database from the release after 27 December 2026; before that release it is there in the clear. No firm uses its own sign-in yet.
 - SAML signatures and the domain check were tested in Node against Postgres, not on Cloudflare. That holds for the trial with Keycloak too.
 
 ## The release

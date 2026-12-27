@@ -30,7 +30,8 @@ export interface LessonsApiDeps {
   stepUp: Pick<StepUp, "begin" | "finish">;
   /** Sign-in's own note of what the person of this session asked for. Its ID is their yes, once. */
   signOff(headers: Headers, o: { firmId: string; act: Act; credential?: string }): Promise<string>;
-  lessons(books: BooksRef): Promise<LessonLine[]>;
+  /** `until`: when to stop waiting for the privacy filter, for all the clients together. */
+  lessons(books: BooksRef, until: number): Promise<LessonLine[]>;
   releases(firmId: string): Promise<FirmReleases>;
   approve(books: BooksRef, o: { candidateId: string; yes: string }): Promise<unknown>;
   revoke(books: BooksRef, o: { memoryId: string; yes: string }): Promise<string>;
@@ -52,6 +53,8 @@ const json = (status: number, body: unknown) => Response.json(body, { status, he
 const refuse = (status: number, error: string) => json(status, { error });
 const HERE = "/api/v1/lessons";
 const POSTS = ["touch", "approve", "revoke", "case", "release", "try", "promote", "back", "critical"] as const;
+/** How long the page waits for the privacy filter to read its lessons again. */
+const PAGE_WAIT_MS = 20_000;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const ACCOUNT = /^[A-Za-z0-9][A-Za-z0-9 .-]{0,39}$/;
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -62,8 +65,10 @@ const SAYS: Record<string, string> = {
   LESSON_NOT_PASSED: "This lesson has not passed its test. Nothing was approved.",
   LESSON_UNCLEAN: "Our privacy check now finds something in this lesson that it would hide. Nothing was approved.",
   LESSON_NOT_CHECKED: "We could not check this lesson for personal details just now. Nothing was approved. Try again later.",
+  LESSON_BEING_APPROVED: "Another yes to this lesson was given a moment ago and is not finished. Reload the page, and if the lesson is still waiting, try again in two minutes.",
   LESSON_REVOKED: "This lesson was taken back, so it can't be approved again.",
   LESSON_EVIDENCE: "A reviewer's newer answer shows the opposite. Nothing was approved.",
+  LESSON_OFF: "Learning is switched off for your firm, so nothing new can be approved or put in a release. Nothing was changed.",
   LESSON_STALE: "The test cases or the lessons in use changed while you approved. Nothing was approved. Try again.",
   CASE_ACCOUNT: "This client's finished months never used that account, so check the number. No test case was added.",
   CASE_CONFLICT: "Another test case says something else about the same line. No test case was added.",
@@ -75,7 +80,7 @@ const SAYS: Record<string, string> = {
   RELEASE_BUSY: "Another release is being tried. Promote it or take it back first.",
   RELEASE_CHANGED: "The release in use changed since you opened this page. Reload it and look again. Nothing was changed.",
   RELEASE_IN_USE: "This release is in use already.",
-  RELEASE_NO_SETTINGS: "Ledger Desk has not set your firm's share of jobs and stop rules yet, so no release can be tried.",
+  RELEASE_NO_SETTINGS: "Ledger Desk has not set your firm's share of jobs and stop rules, or has switched its learning off, so no release can be tried.",
   RELEASE_ROLLED_BACK: "This release, or a lesson in it, was taken back before. It can't be tried again.",
   RELEASE_NOT_CHECKED: "We could not check this release for personal details just now. Nothing was changed. Try again later.",
   RELEASE_NOT_CLEAN: "This release has not passed its check on today's test cases. It is checked again every night. Nothing was changed.",
@@ -83,8 +88,9 @@ const SAYS: Record<string, string> = {
 };
 
 /** `trial`: the one that was going on just before the promotion was asked for. The one reason that holds, from the same measures the page shows. The database refused release `asked` already; this only says why. */
-export function whyNotProven(r: Pick<FirmReleases, "canary" | "trial" | "compared" | "needs">, asked: number, worse: boolean, trial: number | null): string {
+export function whyNotProven(r: Pick<FirmReleases, "canary" | "trial" | "compared" | "needs" | "off">, asked: number, worse: boolean, trial: number | null): string {
   const end = "Nothing was changed.";
+  if (r.off) return `Learning is switched off for your firm, so no release can be given to every month. ${end}`;
   // Someone took it back or began another trial between the refusal and this reading, so these are not its numbers.
   if (r.canary !== asked) return `Release ${asked} is not the one being tried any more. Load the page again. ${end}`;
   // The same release, taken back and tried again since the press began: its new trial's numbers are not the refused one's either.
@@ -116,7 +122,8 @@ export function lessonsApi(d: LessonsApiDeps): { handle(request: Request): Promi
 
       if (!act) {
         const clients = [];
-        for (const clientId of mine) clients.push({ clientId, lessons: await d.lessons({ firmId, clientId }) });
+        const until = Date.now() + PAGE_WAIT_MS;
+        for (const clientId of mine) clients.push({ clientId, lessons: await d.lessons({ firmId, clientId }, until) });
         return json(200, { firmId, clients, releases: await d.releases(firmId) });
       }
 

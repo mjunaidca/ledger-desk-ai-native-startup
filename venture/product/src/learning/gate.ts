@@ -9,7 +9,7 @@ import { type Lesson, standing, suggest } from "./memory";
 import { hiddenIn } from "./read-back";
 import { type Answer, type Ask, jsonIn, matches, wordsOf } from "./words";
 
-/** `seen`: word for word a line the dream could read. It can still show a break, but it proves nothing by being right. */
+/** `seen`: a line the dream could read, whatever its numbers. It can still show a break, but it proves nothing by being right. */
 export interface Case { id: string; about: string; words: string; expected: string | null; seen?: boolean }
 export interface Tried { cases: number; targets: number; targetsRight: number; /** Targets that were not right before, are right now, and that the dream could not have read. */ fixed: number; broken: string[]; rows: Array<{ id: string; before: string | null; after: string | null; expected: string | null }> }
 
@@ -45,7 +45,34 @@ export interface GateDeps { sql: Pick<RecordsConnection, "learning">; clean: Cle
 export interface GateReport extends Omit<Tried, "rows"> { result: "passed" | "rejected"; setVersion: number; judgeModel: string | null; why: string | null; /** Where the privacy filter would hide something in the lesson, and what kind. Any is a no. */ hidden: string[] }
 
 type Row = Record<string, unknown>;
+type Query = (text: string, params?: unknown[]) => Promise<Row[]>;
 const report = (r: Row): GateReport => ({ result: r.result as GateReport["result"], cases: Number(r.cases), targets: Number(r.targets), targetsRight: Number(r.targets_right), fixed: Number(r.fixed), broken: r.broken as string[], setVersion: Number(r.set_version), judgeModel: r.judge_model as string | null, why: r.judge_why as string | null, hidden: r.hidden_why as string[] });
+
+/** A line's words without its references, such as 2207, stop#22 or INV-2207B: the same supplier's next line differs in those, and that alone makes it no new case. */
+const sameLine = (words: string) => wordsOf(words.replace(/[A-Za-z0-9#/._-]*\d[A-Za-z0-9#/._-]*/g, " ")).join(" ");
+
+/** One candidate, tried. The Workflow's gate and the Promptfoo one (evals/gate/) both decide with this. No `judged`: the code checks failed, so nobody was asked. */
+export interface Outcome { tried: Tried; hidden: string[]; judged?: Answer; said?: ReturnType<typeof verdict>; result: "passed" | "rejected" }
+export async function tryCandidate(
+  deps: { clean: Clean; /** Asked only about a candidate that passed the code checks and the privacy filter. */ judge(): Promise<{ judged: Answer; said: ReturnType<typeof verdict> }> },
+  o: { candidate: Lesson; baseline: readonly Lesson[]; cases: readonly Case[]; /** The lines the dream could read. */ read: readonly string[] },
+): Promise<Outcome> {
+  // A person wrote the cases, so they pass the privacy step here, as a line does before it gets a suggestion.
+  const dreamt = new Set(o.read.map(sameLine));
+  const cases: Case[] = [];
+  for (const x of o.cases) {
+    const cleaned = await deps.clean("names_too", x.words);
+    if (!cleaned.ok) throw new Error(cleaned.say);
+    cases.push({ ...x, words: cleaned.text, seen: dreamt.has(sameLine(cleaned.text)) });
+  }
+  const tried = tryLesson(o.baseline, o.candidate, cases);
+  // The release check reads the lesson the same way. Asked here first, so no judge is paid and no reviewer is asked about a lesson
+  // that can't be released, and one such lesson doesn't hold up the firm's others.
+  const hidden = codePasses(tried) ? await hiddenIn(deps.clean, o.candidate.lesson) : [];
+  if (!codePasses(tried) || hidden.length) return { tried, hidden, result: "rejected" };
+  const { judged, said } = await deps.judge();
+  return { tried, hidden, judged, said, result: said.ok ? "passed" : "rejected" };
+}
 
 /** The judge's words are a model's own, so they pass the privacy step before they are kept. When it can't check them, they are not kept. */
 async function whyKept(clean: Clean, why: string): Promise<string> {
@@ -84,60 +111,59 @@ export async function runGate(deps: GateDeps, books: BooksRef, candidateId: stri
   const { last, c, cases, read, lines, baseline } = seen;
   const author = String(c.proposer_model);
   const candidate: Lesson = { memoryId: "candidate", version: 0, lesson: String(c.lesson), matchWords: c.match_words as string[], account: String(c.to_account), months: [] };
-  // A person wrote the cases, so they pass the privacy step here, as a line does before it gets a suggestion.
-  const same = (words: string) => wordsOf(words).join(" ");
-  const dreamt = new Set(read.map((x) => same(String(x.words))));
-  const tries: Case[] = [];
-  for (const x of cases) {
-    const cleaned = await deps.clean("names_too", String(x.words));
-    if (!cleaned.ok) throw new Error(cleaned.say);
-    tries.push({ id: String(x.case_id), about: String(x.about), words: cleaned.text, expected: x.expected_account as string | null, seen: dreamt.has(same(cleaned.text)) });
-  }
-  const tried = tryLesson(baseline, candidate, tries);
-  // The release check reads the lesson the same way. Asked here first, so no judge is paid and no reviewer is asked about a lesson
-  // that can't be released, and one such lesson doesn't hold up the firm's others.
-  const hidden = codePasses(tried) ? await hiddenIn(deps.clean, candidate.lesson) : [];
-  const mayPass = codePasses(tried) && hidden.length === 0;
-
-  let judged: Answer | undefined;
-  let said: ReturnType<typeof verdict> | undefined;
-  if (mayPass && last) {
-    judged = { model: String(last.judge_model), text: "", costMicros: 0n };
-    said = { ok: last.judge_ok === true, why: String(last.judge_why ?? "") };
-  } else if (mayPass) {
-    judged = await askOnce(deps.sql, "lesson_gate", books, `judge:${candidateId}:${attempt}`, () => deps.judge(judgeAsks(candidate.lesson, candidate.matchWords, candidate.account, lines.map((l) => String(l.words)))));
-    if (judged.model === author) throw new Error("A lesson can't be judged by its own author, so no report was written.");
-    said = verdict(judged.text);
-    said = { ok: said.ok, why: await whyKept(deps.clean, said.why) };
-  }
-  const result = said?.ok ? "passed" : "rejected";
+  const { tried, hidden, judged, said, result } = await tryCandidate({
+    clean: deps.clean,
+    judge: async () => {
+      if (last) return { judged: { model: String(last.judge_model), text: "", costMicros: 0n }, said: { ok: last.judge_ok === true, why: String(last.judge_why ?? "") } };
+      const answer = await askOnce(deps.sql, "lesson_gate", books, `judge:${candidateId}:${attempt}`, () => deps.judge(judgeAsks(candidate.lesson, candidate.matchWords, candidate.account, lines.map((l) => String(l.words)))));
+      if (answer.model === author) throw new Error("A lesson can't be judged by its own author, so no report was written.");
+      const v = verdict(answer.text);
+      return { judged: answer, said: { ok: v.ok, why: await whyKept(deps.clean, v.why) } };
+    },
+  }, { candidate, baseline, cases: cases.map((x) => ({ id: String(x.case_id), about: String(x.about), words: String(x.words), expected: x.expected_account as string | null })), read: read.map((x) => String(x.words)) });
   return deps.sql.learning.tx<GateReport>("lesson_gate", books, async (q) => {
-    await q(
-      `INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, try, set_version, baseline, cases, targets, targets_right, fixed, broken, proposer_model, judge_model, judge_ok, judge_why, cost_micros, result, hidden_why)
-       VALUES ($1, $2, $3::uuid, $4, $5, $6::text[], $7, $8, $9, $10, $11::text[], $12, $13, $14, $15, $16, $17, $18::text[]) ON CONFLICT DO NOTHING`,
-      [books.firmId, books.clientId, candidateId, Number(last?.try ?? 0) + 1, Number(cases[0]?.set_version ?? 0), baseline.map((l) => `${l.memoryId}:${l.version}`), tried.cases, tried.targets, tried.targetsRight, tried.fixed, tried.broken, author, judged?.model ?? null, said?.ok ?? null, said?.why ?? null, String(judged?.costMicros ?? 0n), result, hidden],
-    );
-    return report((await q("SELECT * FROM lesson_gate_reports WHERE candidate_id = $1::uuid ORDER BY try DESC LIMIT 1", [candidateId]))[0]!);
+    const now = await newestInTurn(q, books, candidateId);
+    if (now && Number(now.try) !== Number(last?.try ?? 0)) {
+      // Another check of this lesson saved while this one was at work. A no stands, whoever wrote it: ours is added to a yes, and a
+      // yes of ours is not added to anything. Only what the privacy filter found is added to another's no.
+      const adds = now.result === "passed" ? result === "rejected" : hidden.length > 0 && !(now.hidden_why as string[]).length;
+      if (!adds) return report(now);
+    }
+    // The database gives the try its number (gate-fixes.sql).
+    return report((await q(
+      `INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, set_version, baseline, cases, targets, targets_right, fixed, broken, proposer_model, judge_model, judge_ok, judge_why, cost_micros, result, hidden_why)
+       VALUES ($1, $2, $3::uuid, $4, $5::text[], $6, $7, $8, $9, $10::text[], $11, $12, $13, $14, $15, $16, $17::text[]) RETURNING *`,
+      [books.firmId, books.clientId, candidateId, Number(cases[0]?.set_version ?? 0), baseline.map((l) => `${l.memoryId}:${l.version}`), tried.cases, tried.targets, tried.targetsRight, tried.fixed, tried.broken, author, judged?.model ?? null, said?.ok ?? null, said?.why ?? null, String(judged?.costMicros ?? 0n), result, hidden],
+    ))[0]!);
   });
 }
 
+/** Waits for this client's turn, the same one an approval takes, and then reads the newest report. Until this transaction ends nobody else adds one. */
+async function newestInTurn(q: Query, books: BooksRef, candidateId: string): Promise<Row | undefined> {
+  await q("SELECT pg_advisory_xact_lock(hashtextextended('lessons:' || $1 || ':' || $2, 43))", [books.firmId, books.clientId]);
+  return (await q("SELECT * FROM lesson_gate_reports WHERE candidate_id = $1::uuid ORDER BY try DESC LIMIT 1", [candidateId]))[0];
+}
+
 /**
- * Today's filter found something in a lesson whose pass still holds: the finding is kept as a new try, a no, beside the
- * numbers of that pass. From then on the page shows neither the lesson nor the judge's words about it.
+ * Today's filter found something in a lesson whose pass still held when it was read: the finding is kept as a new try, a no, beside
+ * the numbers of the newest one, also when another check saved in between. From then on the page shows neither the lesson nor the judge's words about it.
  */
 const keepUnclean = (sql: GateDeps["sql"], books: BooksRef, candidateId: string, hidden: readonly string[]): Promise<void> =>
   sql.learning.tx("lesson_gate", books, async (q) => {
+    const now = (await newestInTurn(q, books, candidateId))!;
+    if (now.result === "rejected" && (now.hidden_why as string[]).length) return;
     await q(
-      `INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, try, set_version, baseline, cases, targets, targets_right, fixed, broken, proposer_model, result, hidden_why)
-       SELECT r.firm_id, r.client_id, r.candidate_id, r.try + 1, r.set_version, r.baseline, r.cases, r.targets, r.targets_right, r.fixed, r.broken, r.proposer_model, 'rejected', $2::text[]
-       FROM (SELECT * FROM lesson_gate_reports WHERE candidate_id = $1::uuid ORDER BY try DESC LIMIT 1) r WHERE r.result = 'passed' ON CONFLICT DO NOTHING`,
-      [candidateId, hidden],
+      `INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, set_version, baseline, cases, targets, targets_right, fixed, broken, proposer_model, result, hidden_why)
+       SELECT r.firm_id, r.client_id, r.candidate_id, r.set_version, r.baseline, r.cases, r.targets, r.targets_right, r.fixed, r.broken, r.proposer_model, 'rejected', $2::text[]
+       FROM lesson_gate_reports r WHERE r.candidate_id = $1::uuid AND r.try = $3`,
+      [candidateId, hidden, now.try],
     );
   });
 
 // Assumed by Claude:
 // - A client with no held-out cases gets no lessons: with nothing to try it on, a candidate is rejected.
-// - A held-out case that is word for word a past line is no proof on its own: at least one target must be new, and wrong or empty before the lesson.
-// - New means not the same words in the same order. A line that differs only in its number is new, because that is how a supplier's next real line differs.
+// - A held-out case that is a past line, whatever its numbers, is no proof on its own: at least one target must be new, and wrong or empty before the lesson.
+// - New means not the same words in the same order, with everything that holds a digit left out. A month's name is a word, so a line that differs only in "Dec" is still new.
+// - A yes and a no of the same moment is a no, whichever was saved first. A lesson approved before the no was saved stays approved; a release reads it through the filter again.
 // - A case the privacy step can't check stops the gate: no report, no pass, and the lesson waits for next week. The rules' file says such a case counts as failed; either way the lesson does not pass.
 // - Set version 0 in a report means the client had no held-out cases.

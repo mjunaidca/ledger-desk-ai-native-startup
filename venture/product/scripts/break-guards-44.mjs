@@ -99,7 +99,7 @@ const BREAKS = [
   ["a new test case waits its turn", /waits for a new test case/i, [[F, "CREATE TRIGGER release_turn_first BEFORE INSERT ON lesson_cases FOR EACH ROW EXECUTE FUNCTION release_turn_first();\n", ""]]],
   ["nobody guesses which release was wrong", /nobody guesses/i, [["src/learning/release-fixes-2.sql", "cancelled OR (has <> no AND has <> 0)", "false"]]],
   ["the same report twice is one", /also where the month went on/i, [["src/learning/release-fixes-2.sql", "  IF NOT first AND EXISTS (", "  IF false AND EXISTS ("]]],
-  ["a lesson's words wait for the privacy check", /wait for the privacy check/i, [["src/learning/page.ts", "r.shown === true && ", ""]]],
+  ["a lesson's words wait for the privacy check", /wait for the privacy check/i, [["src/learning/page.ts", "r.shown !== true || ", ""]]],
   ["a later check's finding takes the words away", /takes its words off the page/i, [["src/learning/page.ts", "m.memory_id = ANY (c.unclean_lessons)", "false"]]],
   ["a finding is kept beside another failure", /takes its words off the page/i, [[F, "cases, passed, unclean_lessons);", "cases, passed);"], ["src/learning/release-fixes-2.sql", "cases, passed, unclean_print);", "cases, passed);"]]],
   ["a list of any length fits", /a thousand lessons/i, [["src/learning/release-fixes-2.sql", "cases, passed, unclean_print);", "cases, passed, unclean_lessons);"]]],
@@ -177,8 +177,8 @@ const BREAKS = [
   ["name: three words at most", /5: three words at most/, [[W, "const NAME_MOST = 3;", "const NAME_MOST = 9;"]], NAME],
   ["hidden: our own account code is no detail", /1: staging's own lesson/, [[B, '(where === "account" && CHART_CODE.test(before) && after === "[ACCOUNT_NUMBER]")', "false"]], BACK],
   ["hidden: only the mark for an account number is ours", /3b: on our own code/, [[B, ' && after === "[ACCOUNT_NUMBER]"', ""]], BACK],
-  ["hidden: the page doesn't pass the words on", /doesn't say in which lesson/i, [["src/learning/page.ts", " && !(r.hidden_why as string[]).length;", ";"]]],
-  ["hidden: the judge's reason goes with the lesson", /doesn't say in which lesson/i, [["src/learning/page.ts", "judgeWhy: shown ? (r.judge_why as string | null) : null", "judgeWhy: r.judge_why as string | null"]]],
+  ["hidden: the page doesn't pass the words on", /doesn't say in which lesson/i, [["src/learning/page.ts", " || (r.hidden_why as string[]).length) continue;", ") continue;"]]],
+  ["hidden: the judge's reason goes with the lesson", /doesn't say in which lesson/i, [["src/learning/page.ts", "judgeWhy: shown ? now.why : null", "judgeWhy: r.judge_why as string | null"]]],
   ["approve: a lesson is tried and read again", /the test before the yes finds a name/, [["src/learning/approve.ts", "if (c.tested && !c.known) await readAgain(deps, books, o.candidateId);", ""]], L],
   ["approve: today's filter reads it again", /today's filter finds a name/, [["src/learning/approve.ts", "if (hidden.length) throw", "if (false as boolean) throw"], ["src/learning/gate.ts", "if (!hidden.length) return had;", "return had;"]], L],
   // Codex's final look, 26 December 2026. In brackets: the number of its finding on the follow-ups.
@@ -187,7 +187,7 @@ const BREAKS = [
   ["approve: the finding is kept as a no (1)", /finds a name once and then goes down/, [["src/learning/gate.ts", "await keepUnclean(deps.sql, books, candidateId, hidden);", ""]], L],
   ["approve: the finding is kept before the filter is asked again (1)", /finds a name once and then goes down/, [["src/learning/gate.ts", "await keepUnclean(deps.sql, books, candidateId, hidden);", "await keepUnclean(deps.sql, books, candidateId, await hiddenIn(deps.clean, String(was!.lesson)));"]], L],
   ["learning off: nothing of a month is read or kept (2)", /not even read/, [["src/learning/experience.ts", 'if (!(await learningOn(deps.sql, books.firmId))) return "off";', ""]], L],
-  ["learning off: another firm's numbers don't count (2)", /not even read/, [["src/learning/budget.ts", "SELECT EXISTS (SELECT 1 FROM learning_settings WHERE firm_id = $1) AS yes", "SELECT $1::text IS NOT NULL AS yes"]], L],
+  ["learning off: another firm's numbers don't count (2)", /not even read/, [["src/learning/budget.ts", "SELECT EXISTS (SELECT 1 FROM learning_settings WHERE firm_id = $1) AND NOT learning_off() AS yes", "SELECT $1::text IS NOT NULL AS yes"]], L],
   ["learning off: the night leaves the firm alone (2)", /left alone the whole night/, [["src/learning/nightly.ts", "if (!(await d.isOn(firmId))) continue;", ""]], "test/learning/wiring.node.ts"],
   ["why: a second trial of the same release (6)", /second trial of the same release that began meanwhile/, [[A, "if (r.trial !== trial) return", "if (false as boolean) return"]], API],
   ["why: a second trial has another number (6)", /second trial of the same release has another number/, [["src/learning/page.ts", "SELECT max(e.n) AS n", "SELECT max(e.release_no) AS n"]]],
@@ -201,7 +201,7 @@ const BREAKS = [
   ["hidden: a mark over more than one part", /4: a mark that begins/, [[B, "if (!ours || !read) return", "if (!read) return []; if (!ours) return"]], BACK],
   ["hidden: a sentence that isn't ours", /6: a sentence that isn't ours/, [[B, "if (!ours || !read) return", "if (!ours) return []; if (!read) return"]], BACK],
   ["hidden: the filter is down", /8: with the filter down/, [[B, "if (!c.ok) throw new Error(c.say);", "if (!c.ok) return [];"]], BACK],
-  ["hidden: refused before the judge", /refused before a judge is paid/, [["src/learning/gate.ts", "codePasses(tried) && hidden.length === 0", "codePasses(tried)"]], L],
+  ["hidden: refused before the judge", /refused before a judge is paid/, [["src/learning/gate.ts", "!codePasses(tried) || hidden.length)", "!codePasses(tried))"]], L],
   ["hidden: the gate keeps where", /refused before a judge is paid/, [["src/learning/gate.ts", "0n), result, hidden]", "0n), result, []]"]], L],
   ["hidden: no word is kept", /takes no word as a reason/, [[Y, "CHECK (hidden_why <@ %L::text[])", "CHECK (true OR hidden_why <@ %L::text[])"]], L],
   ["hidden: no pass beside a reason", /takes no word as a reason/, [[Y, "cardinality(hidden_why) = 0 OR %s", "true OR %s"]], L],
@@ -214,6 +214,10 @@ const BREAKS = [
   ["why: its own review minutes", /minutes not known here/, [[A, "if (a.withMinutes < r.needs) return", "if (false as boolean) return"]], API],
   ["why: the others' review minutes", /minutes not known there/, [[A, "if (b.withMinutes < r.needs) return", "if (false as boolean) return"]], API],
   ["count: not in use before the yes", /only when the list of tools/, [["src/learning/dream.ts", "TYPED_TOOLS.some((t) => t.name === countFilings.name)", "true"]], "test/learning/count-tool.node.ts"],
+  ["count: only the exact word puts it in use", /only the exact word on/, [["src/learning/tools-in-use.ts", 'env.COUNT_FILINGS === "on"', "env.COUNT_FILINGS"]], "test/learning/tools-in-use.node.ts"],
+  ["count: a release names it", /a release says so when the tool is in use/, [["src/learning/releases.ts", "typedTools: tools.map", "typedTools: TYPED_TOOLS.map"]], "test/learning/tools-in-use.node.ts"],
+  ["count: production never carries webhooks", /never in production/, [["cloudflare.config.ts", 'WEBHOOKS: onFor("webhooks")', 'WEBHOOKS: bindings.text(production ? "on" : "off")']], "test/learning/tools-in-use.node.ts"],
+  ["count: shown on staging only", /never in production/, [["cloudflare.config.ts", 'if (shown.length && mode !== "staging") throw', 'if (false as boolean) throw']], "test/learning/tools-in-use.node.ts"],
   // A second reading, 25 December 2026: the page went on showing a lesson that today's filter had refused.
 ];
 

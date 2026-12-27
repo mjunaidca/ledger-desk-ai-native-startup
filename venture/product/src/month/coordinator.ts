@@ -498,11 +498,11 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       return this.withCaseFile(async (c): Promise<ResumeAnswer> => {
         const matter = await c.matter(key);
         if (!matter) return { ok: false, reason: "no_month" };
-        // "outcome_unknown" waits for its post to be settled first; this button does not carry it on (yet).
-        if (matter.state !== "stopped") return { ok: false, reason: "not_stopped" };
+        // Step 45: "outcome_unknown" too. The month reads the books again first, and never sends an entry whose outcome nobody knows.
+        if (matter.state !== "stopped" && matter.state !== "outcome_unknown") return { ok: false, reason: "not_stopped" };
         const records = await c.records(key.firmId, matter.id);
         // One press per stop: the number of stops so far is in the key, so a later stop can be carried on again.
-        const stops = records.filter((r) => r.body.action === "stopped").length;
+        const stops = records.filter((r) => r.body.action === "stopped" || r.body.action === "outcome_unknown").length;
         const pressKey = `resumed:${stops}`;
         const instance = await this.env.MONTHLY_CLOSE?.get(workflowIdFor(key)).catch(() => undefined);
         if (!instance) return { ok: false, reason: "not_restarted" };

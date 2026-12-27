@@ -3,6 +3,8 @@
 > Drafted by Claude on 24 December 2026. I read it and send it myself, with the text of the skill; Claude contacts nobody.
 >
 > 25 December 2026, Claude: the table now quotes the rulebook, names the exact text by its fingerprint, and adds rows 10 and 11. **Not sent and not approved.** `venture/skills/shared.json` still says `"approved": null`, so no firm is served this skill.
+>
+> **27 December 2026: approved as it is, on the founder's report.** Asked whether the expert read this page themselves, the founder answered "Yes, today". The approval is for version 1, the exact text named below; its fingerprint was worked out again that day and is the same. **The typed words that "How to answer" asks for are not on file,** so a reader can't check the approval here. The product doesn't serve the skill yet: `venture/skills/shared.json` still says `"approved": null`, because filling it in changes the product, and that waits for the next release.
 
 ## What this is
 

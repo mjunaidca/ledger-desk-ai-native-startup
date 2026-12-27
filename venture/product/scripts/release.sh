@@ -2,6 +2,8 @@
 # Step 44: a firm's releases of lessons, as the database's owner:
 #   zsh scripts/release.sh status <firm ID>                what is in use, what is being tried and how they compare
 #   zsh scripts/release.sh rollback <firm ID> <release>    leaves that release for the one before it. One command, no redeploy
+#   zsh scripts/release.sh off <firm ID>                   switches the firm's learning off: nothing new is collected, suggested or paid for
+#   zsh scripts/release.sh on <firm ID>                    switches it on again, also for the months that ended meanwhile
 #   zsh scripts/release.sh numbers <firm ID> <canary share in percent> <fewest jobs on each side> <points more corrected allowed>
 #       <percent longer review allowed> <percent higher cost allowed> <learning budget a month in USD> <dreams in a row with nothing passing>
 #   zsh scripts/release.sh --clipboard <any of the above>  reads the owner's connection string from the clipboard, then empties it

@@ -1,5 +1,6 @@
 #!/bin/zsh
-# Deletes one conversation of a firm (its chat, tool calls and drafts not sent), on the Neon branch you name, from
+# Deletes one conversation of a firm (its chat, tool calls, drafts not sent, and the files it sent that nothing in the
+# books needs; those can't be brought back, see docs/deletion.md), on the Neon branch you name, from
 # the owner's connection string in your clipboard. The Worker deletes the conversation at its next scheduled run;
 # run this again after it to see the run finished.
 #   zsh scripts/delete-conversation.sh --firm <firm ID> --branch <Neon branch ID> --conversation "chat:<firm>:<person>:<client>:<month>:<id>"

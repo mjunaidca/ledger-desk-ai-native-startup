@@ -35,8 +35,10 @@ describe("sending webhooks", () => {
 
 describe("the settings a deploy carries", () => {
   // Turning one on is a decision with its own sign-off, listed in docs/deploy.md. This test is changed with that sign-off, never before.
-  it("webhooks are off everywhere we deploy, staging too, and moving a booked entry by chat is off everywhere", () => {
-    expect(config).toContain('WEBHOOKS: bindings.text("off"),');
+  // Webhooks changed on 27 December 2026, with the founder's yes to line 3 there: staging may show them for one deploy, by name.
+  // test/learning/tools-in-use.node.ts runs the deploy file and shows that production always carries off.
+  it("webhooks are on only where a staging deploy names them, and moving a booked entry by chat is off everywhere", () => {
+    expect(config.match(/\bWEBHOOKS: .*/g)).toEqual(['WEBHOOKS: onFor("webhooks"),']);
     expect(config).toContain('CHAT_CORRECTION: bindings.text("off"),');
   });
 });

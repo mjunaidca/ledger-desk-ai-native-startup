@@ -1,0 +1,34 @@
+2026-12-27T06:13:10.605Z staging https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Poll Firm", client mock_sample_2, month 2026-11
+2026-12-27T06:13:14.864Z events/list for the reviewer: [["close.ready_to_approve",["poll"]],["close.waiting_for_you",["poll"]]]
+2026-12-27T06:13:15.284Z first poll, no cursor: 'from now'
+  asked: events/poll {"name":"close.ready_to_approve","arguments":{"clientId":"mock_sample_2"}}
+  answer: 200 {"events":[],"cursor":"s.I862... (85 characters, sealed)","truncated":false,"hasMore":false,"nextPollMs":60000}
+2026-12-27T06:13:15.729Z poll with that cursor, before the month starts
+  asked: events/poll {"name":"close.ready_to_approve","arguments":{"clientId":"mock_sample_2"},"cursor":"s.I862... (85 characters, sealed)"}
+  answer: 200 {"events":[],"cursor":"s.gtaR... (85 characters, sealed)","truncated":false,"hasMore":false,"nextPollMs":60000}
+2026-12-27T06:13:15.729Z PASS before the month waits, the poll brings nothing
+2026-12-27T06:13:16.154Z the preparer asks for the reviewer's event
+  asked: events/poll {"name":"close.ready_to_approve","arguments":{"clientId":"mock_sample_2"},"cursor":"s.I862... (85 characters, sealed)"}
+  answer: 200 {"code":-32003,"message":"Your role does not hear this event."}
+2026-12-27T06:13:16.154Z PASS a preparer cannot hear the reviewer's event (Your role does not hear this event.)
+2026-12-27T06:13:16.483Z the reviewer sends a changed cursor
+  asked: events/poll {"name":"close.ready_to_approve","arguments":{"clientId":"mock_sample_2"},"cursor":"s.I862... (85 characters, sealed)"}
+  answer: 200 {"code":-32602,"message":"This cursor is not one Ledger Desk gave."}
+2026-12-27T06:13:16.484Z PASS a changed cursor is refused (This cursor is not one Ledger Desk gave.)
+2026-12-27T06:13:17.812Z PASS the preparer starts the month (202)
+2026-12-27T06:13:18.209Z month: started / waiting for nothing
+2026-12-27T06:13:43.422Z month: waiting_signature / waiting for signature
+2026-12-27T06:14:21.265Z answered line:L4: taken
+2026-12-27T06:14:29.799Z month: waiting_approval / waiting for approval
+2026-12-27T06:14:29.799Z PASS the month waits for a reviewer's approval (waiting_approval / waiting for approval)
+2026-12-27T06:14:30.306Z poll with the same cursor as before, now the month waits
+  asked: events/poll {"name":"close.ready_to_approve","arguments":{"clientId":"mock_sample_2"},"cursor":"s.I862... (85 characters, sealed)"}
+  answer: 200 {"events":[{"eventId":"close-iPoFh1LCErNhmQaZDWgKc1wpswrmV7ey-mock_sample_2-2026-11-32-2","name":"close.ready_to_approve","timestamp":"2026-12-27T06:13:39.009Z","data":{"taskId":"close-iPoFh1LCErNhmQaZDWgKc1wpswrmV7ey-mock_sample_2-2026-11-32","clientId":"mock_sample_2","month":"2026-11","state":"waiting_signature","summary":"A month's workpapers wait for the reviewer's signature on Ledger Desk's page."}},{"eventId":"close-iPoFh1LCErNhmQaZDWgKc1wpswrmV7ey-mock_sample_2-2026-11-32-3","name":"close.ready_to_approve","timestamp":"2026-12-27T06:14:22.223Z","data":{"taskId":"close-iPoFh1LCErNhmQaZDWgKc1wpswrmV7ey-mock_sample_2-2026-11-32","clientId":"mock_sample_2","month":"2026-11","state":"waiting_approval","summary":"A month's entries wait for the reviewer's approval on Ledger Desk's page."}}],"cursor":"s.6OFe... (165 characters, sealed)","truncated":false,"hasMore":false,"nextPollMs":60000}
+2026-12-27T06:14:30.306Z PASS the poll now brings the month that waits (2 event(s))
+2026-12-27T06:14:30.307Z PASS each event holds only IDs, the state and one sentence
+2026-12-27T06:14:30.804Z one more poll, with the returned cursor
+  asked: events/poll {"name":"close.ready_to_approve","arguments":{"clientId":"mock_sample_2"},"cursor":"s.6OFe... (165 characters, sealed)"}
+  answer: 200 {"events":[],"cursor":"s.ojk-... (165 characters, sealed)","truncated":false,"hasMore":false,"nextPollMs":60000}
+2026-12-27T06:14:30.805Z PASS the same event does not come twice
+2026-12-27T06:14:31.143Z this firm's model calls cost $0.033266 in all, by its own count. The month is left waiting: nobody approved or signed.
+2026-12-27T06:14:31.760Z ALL CHECKS PASS

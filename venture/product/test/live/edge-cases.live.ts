@@ -10,6 +10,7 @@
 // LEDGER_LIVE_MODEL=@cf/zai-org/glm-5.3 asks our worker on a model that isn't Claude (test/edge-cases/other-model.ts), paid by the
 // Cloudflare account this computer is signed in to. No Anthropic key is used: LEDGER_LIVE_KEY=none will do.
 // LEDGER_LIVE_ONLY=unseen runs the new cases for the three-way test (docs/edge-cases.md), kept in a third file. Then: node scripts/record-edge-cases.mjs <the run's output>
+import { evidenceKey } from "../../src/platform/evidence-key";
 import { env, runInDurableObject } from "cloudflare:test";
 import { afterAll, describe, expect, it } from "vitest";
 import { clientDocumentVia } from "../../src/channels/client-document";
@@ -220,7 +221,7 @@ async function ours(c: EdgeCase): Promise<Got> {
     mayBring: async () => true,
     clientOf: async () => CLIENT_1,
     fetchMedia: async () => ({ bytes: pdfOf(c.document), mimeType: "application/pdf" }),
-    keep: (key, bytes) => worker.keepFile(key, bytes),
+    keep: (f, bytes) => worker.keepFile(evidenceKey(f.firmId, f.clientId, f.sha256), bytes),
     transcribe: async () => "",
     chat: (caller, _desk, _conversation, input) => worker.askAs(caller, input),
     receive: (caller, clientId, doc) => worker.receiveDocument(caller, clientId, doc),

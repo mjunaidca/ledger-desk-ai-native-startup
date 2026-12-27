@@ -6,40 +6,48 @@ import type { MonthKey } from "../month/contract";
 import { createOnce } from "../month/start";
 import { embeddingsThroughGateway } from "../platform/gateway";
 import { MODEL_REGISTRY } from "../platform/models";
-import { cleaner } from "../privacy/clean";
+import { cleaner, REFUSE_ALL } from "../privacy/clean";
 import { filterFrom, hasFilter } from "../privacy/filter";
 import type { SpendDesk } from "../search/check-model";
 import { countedEmbedder } from "../search/embed-spend";
 import { postgresCaseFile } from "../ssor/postgres-case-file";
+import { toolsIn } from "./tools-in-use";
 import { approveLesson, revokeLesson } from "./approve";
 import { learningOn } from "./budget";
 import { mayDream } from "./model";
 import { dreamIdFor, learnTonight } from "./nightly";
 import { firmReleases, lessonLines } from "./page";
+import { type Kept, readToday as todayOver } from "./read-today";
 import { checkRelease, makeRelease, promote, readToday, reportCritical, rollBack, settleTonight, startCanary } from "./releases";
 import { addCase } from "./signoff";
 import { type Suggester, suggesterOver } from "./suggest";
 
+/** What today's filter said about a lesson a short while ago, for as long as this Worker lives. */
+const kept: Kept = new Map();
+
 /** Undefined where there is no database, model or privacy filter: then a line is asked about without a suggestion. */
-export function suggesterIn(env: Pick<Env, "AI" | "AI_GATEWAY" | "PRIVACY_FILTER" | "PRIVACY_FILTER_CONTAINER" | "PRIVACY_FILTER_URL">, records: Pick<RecordsConnection, "ledger"> | undefined, spend: (firmId: string) => SpendDesk): Suggester | undefined {
+export function suggesterIn(env: Pick<Env, "AI" | "AI_GATEWAY" | "PRIVACY_FILTER" | "PRIVACY_FILTER_CONTAINER" | "PRIVACY_FILTER_URL" | "COUNT_FILINGS">, records: Pick<RecordsConnection, "ledger"> | undefined, spend: (firmId: string) => SpendDesk): Suggester | undefined {
   const job = `lessons-${crypto.randomUUID()}`;
   const model = embeddingsThroughGateway(env, job);
   if (!records || !model || !hasFilter(env)) return undefined;
   return suggesterOver({
     sql: records.ledger,
     clean: cleaner(filterFrom(env)),
+    today: todayOver(cleaner(filterFrom(env)), kept),
+    tools: toolsIn(env),
     embedder: ({ firmId, clientId }) => countedEmbedder(model, { spend: spend(firmId), firmId, job: { correlationId: job, jobKind: "dream", clientId }, now: () => new Date() }),
   });
 }
 
 /** What the reviewer's page does (src/api/lessons.ts). Approving needs the embeddings model and the filter, and a test case or a release's check needs the filter; without them each is refused, and taking back still works. */
-export function lessonsFor(env: Pick<Env, "AI" | "AI_GATEWAY" | "PRIVACY_FILTER" | "PRIVACY_FILTER_CONTAINER" | "PRIVACY_FILTER_URL">, sql: RecordsConnection, spend: (firmId: string) => SpendDesk): Pick<LessonsApiDeps, "lessons" | "releases" | "mask" | "approve" | "revoke" | "addCase" | "release" | "start" | "promote" | "back" | "critical"> {
+export function lessonsFor(env: Pick<Env, "AI" | "AI_GATEWAY" | "PRIVACY_FILTER" | "PRIVACY_FILTER_CONTAINER" | "PRIVACY_FILTER_URL" | "COUNT_FILINGS">, sql: RecordsConnection, spend: (firmId: string) => SpendDesk): Pick<LessonsApiDeps, "lessons" | "releases" | "mask" | "approve" | "revoke" | "addCase" | "release" | "start" | "promote" | "back" | "critical"> {
   const today = (firmId: string, no: number) => {
     if (!hasFilter(env)) throw new Error("RELEASE_NOT_CHECKED: there is no privacy filter here");
     return readToday({ sql, clean: cleaner(filterFrom(env)) }, firmId, no);
   };
   return {
-    lessons: (books) => lessonLines(sql, books),
+    // With no filter nothing can be read, so no lesson's words are shown.
+    lessons: (books, until) => lessonLines(sql, books, todayOver(hasFilter(env) ? cleaner(filterFrom(env)) : REFUSE_ALL, kept), until),
     releases: (firmId) => firmReleases(sql, firmId),
     approve: async (books, o) => {
       const job = `lessons-${crypto.randomUUID()}`;
@@ -57,7 +65,7 @@ export function lessonsFor(env: Pick<Env, "AI" | "AI_GATEWAY" | "PRIVACY_FILTER"
     addCase: (books, o) => addCase(sql.ledger, books, o),
     release: async (firmId, yes) => {
       if (!hasFilter(env)) throw new Error("There is no privacy filter here, so no release can be checked.");
-      const no = await makeRelease(sql, firmId, yes);
+      const no = await makeRelease(sql, firmId, yes, toolsIn(env));
       const { passed, hidden } = await checkRelease({ sql, clean: cleaner(filterFrom(env)) }, firmId, no);
       return { no, passed, hidden };
     },

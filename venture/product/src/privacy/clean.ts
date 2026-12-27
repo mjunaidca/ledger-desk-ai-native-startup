@@ -91,7 +91,7 @@ export async function maskDocument(clean: Clean, text: string): Promise<string> 
 /** The kinds of error we know, by the names and codes that JavaScript, Cloudflare, Neon, PostgreSQL and our own code give them. */
 const NAMES = new Set(["Error", "TypeError", "RangeError", "SyntaxError", "ReferenceError", "AggregateError", "AbortError", "TimeoutError", "NetworkError", "DataCloneError",
   "error", "DatabaseError", "NeonDbError", "ZodError", "APIError", "WorkflowTimeoutError", "InferenceUpstreamError",
-  "AdapterError", "StoreUnavailable", "StripeRefused", "NotDelivered", "NotMarkedSent"]);
+  "AdapterError", "StoreUnavailable", "StripeRefused", "NotSent", "NotDelivered", "NotMarkedSent"]);
 const CODES = new Set(["ECONNREFUSED", "ECONNRESET", "ENOTFOUND", "EAI_AGAIN", "ETIMEDOUT", "EPIPE",
   "08000", "08003", "08006", "22001", "22003", "22007", "22008", "22023", "22P02", "23502", "23503", "23505", "23514", "23P01", "25006", "25P02", "25P03", "28000", "28P01",
   "40001", "40P01", "42501", "42601", "42703", "42804", "42883", "42P01", "42P10", "53100", "53200", "53300", "53400", "54000", "55000", "55P03", "57014", "57P01", "57P02", "57P03", "57P05",

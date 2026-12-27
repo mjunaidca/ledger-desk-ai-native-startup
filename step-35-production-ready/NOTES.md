@@ -63,7 +63,7 @@ From this step's files and runs, 23 December 2026. On staging since 23 December 
 
 ## Where this differs from the step
 
-**The incident drill.** The step asks for a partner or a friend. I chose an AI as the helper so that the step could close the same day, and every record says so. It showed where the runbook was unclear, but not whether a tired person would find the page or trust it. The drill with a person comes before the first real firm.
+**The incident drill.** The step asks for a partner or a friend. I chose an AI as the helper so that the step could close the same day, and every record says so. It showed where the runbook was unclear, but not whether a tired person would find the page or trust it. The drill with a person comes before the first real firm. *(27 December 2026: I confirmed the choice for this step, "We can use simulation for drill". It stays a simulation: no person has run it.)*
 
 **Traces.** The step asks for OpenTelemetry traces across every part. Cloudflare can make them by itself, and we left that off: its traces keep each request's full address, and ours can hold an approval link's token and the messaging bot's token. AI Gateway's own trace export stays off too, because it sends the whole question and answer. Instead our code writes its own lines, which can hold only a fixed list of short values, and turns them into an OpenTelemetry file. The cost: we see only the parts we marked, not every database call.
 
@@ -148,6 +148,12 @@ My answers:
 
 The service levels, load report, runbook and drill record were drafted by Claude and confirmed by me ("Yes all confirmed").
 
+## What we would do differently
+
+*Drafted by Claude, confirmed by Muhammad on 27 December 2026.*
+
+We would book a real person for the incident drill before starting the step. An AI helper showed that the steps work, but not that a stranger can follow them.
+
 ## Reflection
 
 *(23 December 2026. Picked by me.)*
@@ -161,4 +167,5 @@ The service levels, load report, runbook and drill record were drafted by Claude
 - The founder answered the practice questions without looking at the key.
 - The pilot is one client and one month, so ten times it is ten client months at the same moment.
 - Alerts by GitHub's mail are enough while there is no real customer.
+- 27 December 2026: "drill" means this step's incident drill, and the words don't cancel the drill with a person before the first real firm.
 - 25 December 2026: the 8.5 on the Gilsdorf line is the total of the grade table already here, not a new grade.

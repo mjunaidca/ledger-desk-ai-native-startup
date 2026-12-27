@@ -9,7 +9,7 @@ import { answerWithPasskey } from "@/lib/touch";
 type State = "proposed" | "rejected" | "gated" | "approved" | "canary" | "released" | "retired";
 type Lesson = { candidateId: string; memoryId: string | null; state: State; lesson: string | null; months: string[]; releases: number[]; gate: { result: "passed" | "rejected"; cases: number; targets: number; targetsRight: number; broken: number; judgeWhy: string | null; hidden: string[] } | null };
 type Side = { jobs: number; corrected: number; critical: number; withMinutes: number; minutes: number | null; cost: number | null };
-type Got = { firmId: string; clients: Array<{ clientId: string; lessons: Lesson[] }>; releases: { active: number; canary: number | null; compared: { canary: Side; current: Side } | null; canTry: boolean; all: Array<{ no: number; at: string; tried: boolean; rolledBack: boolean }> } };
+type Got = { firmId: string; clients: Array<{ clientId: string; lessons: Lesson[] }>; releases: { active: number; canary: number | null; compared: { canary: Side; current: Side } | null; canTry: boolean; off: boolean; all: Array<{ no: number; at: string; tried: boolean; rolledBack: boolean }> } };
 const TITLE = "What the worker learned";
 const STATES: Record<State, string> = {
   proposed: "Not tested yet", rejected: "Failed its test", gated: "Passed its test. Waiting for you", approved: "Approved, not used yet",
@@ -75,16 +75,17 @@ export function LessonsPage() {
   return (
     <Shell title={TITLE} description={`Firm: ${firms.data?.find((f) => f.id === got.firmId)?.name ?? got.firmId}. The worker proposes a lesson when you filed the same kind of line the same way in at least three months. A lesson only adds a suggestion to a question. It never files anything.`}>
       <Note text={note?.text ?? null} tone={note?.tone} />
+      {got.releases.off ? <p className="rounded-md border p-3 text-sm">Learning is switched off for your firm. The worker collects nothing new for lessons and suggests nothing from them. You can still take a lesson or a release back.</p> : null}
       {got.clients.map((c) => (
         <div key={c.clientId} className="space-y-2 rounded-md border p-3 text-sm">
           <p className="font-medium">{c.clientId}</p>
           {c.lessons.length === 0 ? <p className="text-muted-foreground">No lessons yet.</p> : null}
           {c.lessons.map((l) => (
             <div key={l.candidateId} className="space-y-1 border-t pt-2">
-              <p>{l.lesson ?? `A lesson from ${l.months.join(", ")}. Its words are not shown${l.gate?.hidden.length ? "" : ", because our privacy check has not cleared them"}.`}</p>
+              <p>{l.lesson ?? `A lesson from ${l.months.join(", ")}. Its words are not shown${l.gate?.hidden.length ? "" : ", because our privacy check has not cleared them. Load this page again in a minute"}.`}</p>
               <p className="text-muted-foreground">{STATES[l.state]}{l.releases.length ? `. In release ${l.releases.join(", ")}` : ""}.</p>
               {l.gate ? <p className="text-muted-foreground">Tried on {l.gate.cases} test cases: {l.gate.targetsRight} of {l.gate.targets} about this supplier right, {l.gate.broken} made worse.{l.gate.hidden.length ? ` ${HIDES(l.gate.hidden)}` : ""}{l.gate.judgeWhy ? ` The second model said: "${l.gate.judgeWhy}"` : ""}</p> : null}
-              {l.state === "gated" ? <Button className="w-full" disabled={busy} onClick={() => void send("approve", { clientId: c.clientId, candidateId: l.candidateId }, "Approved. It is used once it is in a release.", true)}>Approve this lesson (touch your passkey)</Button> : null}
+              {l.state === "gated" && l.lesson && !got.releases.off ? <Button className="w-full" disabled={busy} onClick={() => void send("approve", { clientId: c.clientId, candidateId: l.candidateId }, "Approved. It is used once it is in a release.", true)}>Approve this lesson (touch your passkey)</Button> : null}
               {l.memoryId && l.state !== "retired" ? <Button className="w-full" variant="outline" disabled={busy} onClick={() => void send("revoke", { clientId: c.clientId, memoryId: l.memoryId }, "Taken back. No month gets it from now on.")}>Take this lesson back</Button> : null}
             </div>
           ))}
@@ -130,12 +131,12 @@ export function LessonsPage() {
             </tbody>
           </table>
         ) : null}
-        {canary === null && (waiting || (newest && newest.no !== active && !newest.rolledBack)) ? <Button className="w-full" variant="outline" disabled={busy} onClick={() => void send<{ no: number; passed: boolean; hidden: string[] }>("release", {}, (r) => (r.passed ? `Release ${r.no} passed its check and can be tried.` : `Release ${r.no} failed its check, so it can't be tried.${r.hidden.length ? ` ${HIDES(r.hidden)}` : ""}`))}>Put the approved lessons in a release and check it</Button> : null}
-        {newest && canary === null && newest.no !== active && !newest.rolledBack ? (
+        {!got.releases.off && canary === null && (waiting || (newest && newest.no !== active && !newest.rolledBack)) ? <Button className="w-full" variant="outline" disabled={busy} onClick={() => void send<{ no: number; passed: boolean; hidden: string[] }>("release", {}, (r) => (r.passed ? `Release ${r.no} passed its check and can be tried.` : `Release ${r.no} failed its check, so it can't be tried.${r.hidden.length ? ` ${HIDES(r.hidden)}` : ""}`))}>Put the approved lessons in a release and check it</Button> : null}
+        {!got.releases.off && newest && canary === null && newest.no !== active && !newest.rolledBack ? (
           canTry ? <Button className="w-full" disabled={busy} onClick={() => void send("try", { no: newest.no, over: active }, `Release ${newest.no} is being tried on some of the firm's months.`, true)}>Try release {newest.no} on some months (touch your passkey)</Button>
             : <p className="text-muted-foreground">Ledger Desk has not set your firm's share of months yet, so release {newest.no} can't be tried.</p>
         ) : null}
-        {canary ? <Button className="w-full" disabled={busy} onClick={() => void send("promote", { no: canary }, `Release ${canary} is in use for every month.`, true)}>Use release {canary} for every month (touch your passkey)</Button> : null}
+        {canary && !got.releases.off ? <Button className="w-full" disabled={busy} onClick={() => void send("promote", { no: canary }, `Release ${canary} is in use for every month.`, true)}>Use release {canary} for every month (touch your passkey)</Button> : null}
         {canary ?? active ? <Button className="w-full" variant="outline" disabled={busy} onClick={() => void send("back", { no: canary ?? active }, `Release ${canary ?? active} was taken back.`)}>Take release {canary ?? active} back</Button> : null}
       </div>
       {home}

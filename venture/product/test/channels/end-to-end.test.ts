@@ -3,6 +3,7 @@
 // note's text saved beside it". These tests run the real chat worker (a Durable Object) behind the
 // channel handler; only the model's answers are recorded, and the platform and file store are stand-ins.
 // Written before the client-document code. Everything is made up.
+import { evidenceKey } from "../../src/platform/evidence-key";
 import { testClean } from "../privacy/kit";
 import { proposeArgs, type Reading } from "../draft-kit";
 import { env } from "cloudflare:test";
@@ -52,7 +53,11 @@ async function setUp(script: CloseScript) {
     members: w.store,
     clientOf: async (firmId, userId) => (firmId === FIRM_A && [CLIENT_OWNER.userId, PREPARER.userId].includes(userId) ? CLIENT_1 : null),
     fetchMedia: async (_c, ref) => (ref === "photo" ? { bytes: PHOTO, mimeType: "image/jpeg" } : { bytes: VOICE, mimeType: "audio/ogg" }),
-    keep: async (key, bytes) => void kept.set(key, bytes),
+    keep: async (f, bytes, _type, words) => {
+      const key = evidenceKey(f.firmId, f.clientId, f.sha256);
+      kept.set(key, bytes);
+      if (words !== undefined) kept.set(`${key}.txt`, new TextEncoder().encode(words));
+    },
     transcribe: async () => SAID,
     chat: (caller, _desk, _conversation, input) => worker.askAs(caller, input),
     receive: (caller, clientId, doc) => worker.receiveDocument(caller, clientId, doc),

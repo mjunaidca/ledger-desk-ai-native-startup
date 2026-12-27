@@ -95,10 +95,21 @@ A rollback changes the code only. Database parts stay, which is why every part o
 | Name | What it is | How it gets there |
 | --- | --- | --- |
 | `BETTER_AUTH_SECRET`, `LINK_SECRET` | Random; sign sessions and approval links | `zsh scripts/prod-secrets.sh` writes them to the git-ignored `.prod-secrets.env` without showing them; the first deploy uploads them |
+| `BETTER_AUTH_SECRET_BEFORE` | Only while `BETTER_AUTH_SECRET` is being changed: the old value | See "Changing sign-in's secret" below |
 | `ANTHROPIC_API_KEY` | Claude, for months and chats | The founder, in their own terminal, after the first deploy: `npx cf workers secrets update ANTHROPIC_API_KEY --worker ledger-desk-prod`, pasting at its prompt |
 | `FIRM_OWNERS` | The emails that may open a firm (personal details) | The same way: `npx cf workers secrets update FIRM_OWNERS --worker ledger-desk-prod` |
 
 Production has no Telegram or WhatsApp for customers yet: without `TELEGRAM_SECRET` and WhatsApp's secrets those doors stay shut. It has the bot's token since 26 December 2026, only to write to the founder.
+
+### Changing sign-in's secret (27 December 2026)
+
+A firm's own sign-in (step 47) has a client secret, and we seal it with a key made from `BETTER_AUTH_SECRET`. If that secret is changed without the old one beside it, no sealed one opens, and each such firm has to enter its client secret again.
+
+1. Set `BETTER_AUTH_SECRET_BEFORE` to the value in use now, then `BETTER_AUTH_SECRET` to the new one. The founder types both in their own terminal, with `npx cf workers secrets update <NAME> --worker <worker>`. Everyone has to sign in again.
+2. The next sign-in at a firm seals its secret with the new key.
+3. Take `BETTER_AUTH_SECRET_BEFORE` away when every firm's row names the new key. Before that, a firm nobody has signed in to would lose its sign-in.
+
+A secret kept in the clear from before this release is sealed at that firm's next sign-in. **After a rollback** to a version from before it, a sealed secret can't be used, so that firm's own sign-in fails until we go forward again. No firm uses its own sign-in yet.
 
 ### The support page's messages (step 40)
 
@@ -134,7 +145,7 @@ Two settings in `cloudflare.config.ts`. For both, only the exact word `on` turns
 | Setting | Staging | Production | What it turns on |
 | --- | --- | --- | --- |
 | `CHAT_CORRECTION` | off | off | Moving a booked cost to another account on a preparer's typed yes, with no document |
-| `WEBHOOKS` | off | off | Every webhook we send: to an AI app (step 23), to a firm's own software (`close.ready`, step 29) and to one client's accountant (`month.ready_to_sign`, step 45). While off, adding an address is refused in words. It was on for staging until the release that carries this line |
+| `WEBHOOKS` | off, but for a showing named in the deploy (`LD_STAGING_ON`, "Billing's settings" below) | off | Every webhook we send: to an AI app (step 23), to a firm's own software (`close.ready`, step 29) and to one client's accountant (`month.ready_to_sign`, step 45). While off, adding an address is refused in words. It was on for staging until the release that carries this line |
 
 **Before `CHAT_CORRECTION` goes on.** The founder signs each line, with a date:
 
@@ -147,15 +158,25 @@ Two settings in `cloudflare.config.ts`. For both, only the exact word `on` turns
 **Before `WEBHOOKS` goes on, on staging or production.** Lines 1 and 4 are for production only. The founder signs each line, with a date:
 
 1. A named firm or app wants to use one.
-2. Its receiver has been seen to drop a repeat: the same message sent twice to it acts once.
-3. The founder has accepted in writing that a lost answer means the same notice is sent again with the same ID, and that one can still leave in the moment after its address is removed.
-4. Addresses kept from before are listed and wanted. There is no way to list them for all firms today: they sit in each firm's own storage, so that way is made first. **When it goes on, a firm's own kept address gets every notice it missed while it was off.** Remove an old one first if that isn't wanted.
+2. Its receiver has been seen to drop a repeat: the same message sent twice to it acts once. *For staging's own test receiver this is what the live run shows (`scripts/staging-webhook.mjs`); not done yet.*
+3. The founder has accepted in writing that a lost answer means the same notice is sent again with the same ID, and that one can still leave in the moment after its address is removed. **Accepted by Muhammad in the project chat on 27 December 2026:** the same notice may come again with the same ID, and one may still leave just after its address is removed.
+4. Addresses kept from before are listed and wanted. There is no way to list them for all firms today: they sit in each firm's own storage, so that way is made first. **When it goes on, a firm's own kept address gets every notice it missed while it was off.** Remove an old one first if that isn't wanted. Webhooks were on for staging before 26 December 2026, so an old address of a made-up firm there can get notices it missed.
 
 **To stop either:** set it to `off` and deploy. Nothing that was kept is lost, and an address can still be removed.
 
 ### Billing's settings (step 37)
 
+**Showing a part on staging (27 December 2026).** `LD_STAGING_ON="billing,count_filings,quickbooks,webhooks" npx cf deploy --mode staging` switches billing, the learning's counting tool, QuickBooks and webhooks on for that one deploy; name only the ones you want. The next deploy without the word switches them off. A production deploy that carries the word stops, and so does any other name. The build stamp stays the same, because the code does.
+
 `BILLING` is `on` or `off`; nothing set means off, and any other word is an error. `on` also needs two secrets, `STRIPE_SECRET_KEY` (a **test** key; a live one is refused) and `STRIPE_WEBHOOK_SECRET`. Without the key no new month starts. Billing is not switched on anywhere yet. The steps for getting Stripe's own test message to staging, not run yet, are in [`step-37-get-paid/evidence/webhook/README.md`](../../../step-37-get-paid/evidence/webhook/README.md) (pointer added 25 December 2026).
+
+### QuickBooks' settings (step 45, 27 December 2026)
+
+Off everywhere. It opens only when all of these are there: `QUICKBOOKS` is exactly `on` (the word `quickbooks` in `LD_STAGING_ON`), `QUICKBOOKS_ENVIRONMENT` is `sandbox` (in `cloudflare.config.ts`, for staging only), and three secrets: `QUICKBOOKS_CLIENT_ID`, `QUICKBOOKS_CLIENT_SECRET` (Intuit's **development** keys) and `CONNECTIONS_KEY` (32 random bytes in base64; it seals the sign-ins, so changing it means connecting every client again). The return address, given to Intuit once, is the site's own address followed by `/connect/quickbooks/back`.
+
+Production has no `QUICKBOOKS_ENVIRONMENT`, and a production deploy that carries the word stops. A client on QuickBooks is made for a try-out with `scripts/dev-add-client.sh ... --quickbooks`.
+
+**To stop it:** deploy staging without the word. Both pages and the return address are gone, and nothing is read from or sent to QuickBooks. The sealed sign-ins stay until the owner disconnects, so disconnect first if they should go.
 
 ## Why Wrangler is still installed (written by Claude, 25 December 2026)
 
@@ -168,3 +189,4 @@ The academy's rule is that a Worker is set up in `cloudflare.config.ts` and depl
 - `npx cf workers secrets update` asks for the value at a prompt when `--text` is not given; checked when the founder first runs it.
 - Production's two queues, its Workflow and its evidence bucket are made by the first deploy, or by one `cf` command each before it, as staging's were; the first production dry run shows which.
 - 25 December 2026: "Delegating to Wrangler" was read from one dry run in a cloud copy; nothing was deployed. Moving the product to the Vite plugin, which would let Wrangler go, was not tried.
+- (27 December 2026) `BETTER_AUTH_SECRET` has not been changed on staging or production with this; changing it is tested in `test/native/sso.node.ts` only.

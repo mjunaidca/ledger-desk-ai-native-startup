@@ -1,4 +1,4 @@
-// Step 43: one firm's dream for one week, as a Workflow. For each client: a dream, then the gate for each waiting candidate. A step
+// Step 43: one firm's dream for one week, as a Workflow. For each client: a dream, then the gate for each waiting candidate, then the ways of working its case files hold. A step
 // keeps only IDs and counts, because Cloudflare keeps what a step returns. It ends with candidates and reports; what enters
 // memory is a reviewer's decision, made elsewhere.
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
@@ -8,11 +8,13 @@ import { recordsOver } from "../db/records-connection";
 import { MODEL_REGISTRY } from "../platform/models";
 import { cleaner } from "../privacy/clean";
 import { filterFrom, hasFilter } from "../privacy/filter";
+import { countsFilings, toolsIn } from "./tools-in-use";
 import { learningBudget, mayDreamNow, somethingNew } from "./budget";
 import { runDream } from "./dream";
 import { runGate } from "./gate";
 import { learningModel, OverLearningBudget } from "./model";
 import { dreamIdFor, type DreamWeek } from "./nightly";
+import { proposeProcedures } from "./procedures";
 import { learnThisWeek, waitingForGate } from "./week";
 
 const TRIES = { retries: { limit: 2, delay: "1 minute", backoff: "exponential" }, timeout: "10 minutes" } as const;
@@ -44,7 +46,7 @@ export class Dream extends WorkflowEntrypoint<Env, DreamWeek> {
       dream: async (clientId) => {
         const books = { firmId, clientId };
         if (may !== "yes" || !(await step.do(`anything new ${clientId}`, TRIES, () => withRecords((sql) => somethingNew(sql, books))))) return undefined;
-        return step.do(`dream ${clientId}`, TRIES, () => withRecords((sql) => runDream({ sql, ask: (p) => ask("dream", { ...books, correlationId }, p) }, books, { dreamId: `week-${week}`, now: new Date() })));
+        return step.do(`dream ${clientId}`, TRIES, () => withRecords((sql) => runDream({ sql, countTool: countsFilings(toolsIn(this.env)), ask: (p) => ask("dream", { ...books, correlationId }, p) }, books, { dreamId: `week-${week}`, now: new Date() })));
       },
       waiting: (clientId) => step.do(`waiting ${clientId}`, TRIES, () => withRecords((sql) => waitingForGate({ sql }, { firmId, clientId }))),
       gate: (clientId, id) => {
@@ -55,6 +57,7 @@ export class Dream extends WorkflowEntrypoint<Env, DreamWeek> {
           return { result: r.result, targets: r.targets, broken: r.broken.length };
         }));
       },
+      procedures: (clientId) => step.do(`procedures ${clientId}`, TRIES, () => withRecords((sql) => proposeProcedures({ sql }, { firmId, clientId }))),
       failed: (what, error) => console.warn(JSON.stringify({ event: `${what}_failed`, firm: firmId, week, error })),
     }, clients);
   }

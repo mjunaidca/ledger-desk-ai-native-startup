@@ -36,7 +36,8 @@ const tool = async (mcp, name, args) => (await mcp("tools/call", { name, argumen
 /** Presses the page's one button and returns what the page then says. */
 async function press(p, page) {
   await p.page.goto(page);
-  await p.page.locator("#go").waitFor({ timeout: 20000 });
+  // Since the design of 26 December 2026 the page hides its button once the item is decided, so being there is enough.
+  await p.page.locator("#go").waitFor({ state: "attached", timeout: 20000 });
   await p.page.waitForTimeout(4000);
   const before = (await p.page.locator("body").innerText()).replace(/\s+/g, " ");
   await writeOutcomes(p.page);

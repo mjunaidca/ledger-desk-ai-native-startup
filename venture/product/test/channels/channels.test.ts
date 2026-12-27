@@ -1,6 +1,7 @@
 // Step 20, stage 7: WhatsApp and Telegram. Written before the code. Everything here is made up: the
 // numbers, the people, the firms, the receipts. The platforms, the media download, the file store (R2)
 // and the speech-to-text model are stand-ins that record what they were asked; no network, no key.
+import { evidenceKey } from "../../src/platform/evidence-key";
 import { testClean } from "../privacy/kit";
 import { describe, expect, it, vi } from "vitest";
 import { NO_REAL_PAPERS } from "../../src/auth/open-sign-up";
@@ -8,6 +9,7 @@ import { type ChannelDeps, handleInbound } from "../../src/channels/handle";
 import { type Inbound, parseTelegram, parseWhatsApp, verifyTelegram, verifyWhatsApp } from "../../src/channels/inbound";
 import { confirmLink as confirmNumber, linkAndTell, memoryChannelStore, previewLink } from "../../src/channels/links";
 import { confirmLink } from "./link-kit";
+import { NotSent } from "../../src/channels/not-sent";
 import { channelRoutes, withoutToken } from "../../src/channels/routes";
 import type { Caller } from "../../src/dsor/types";
 import { CLIENT_1, FIRM_A, FIRM_B, firmSeed, PREPARER, REVIEWER, REVIEWER_B, world } from "../kit";
@@ -37,6 +39,7 @@ async function setUp() {
   let now = NOW;
   const sent: Array<{ channel: string; to: string; text: string }> = [];
   const kept = new Map<string, { bytes: Uint8Array; mimeType: string }>();
+  const keptIn: string[] = [];
   const chats: Array<{ caller: Caller; desk: { clientId: string; month: string }; conversation: string; text: string; requestId: string; typed?: string }> = [];
   const documents: Array<{ caller: Caller; clientId: string; doc: Record<string, unknown> }> = [];
   const received: Array<{ caller: Caller; clientId: string; sha256: string }> = [];
@@ -55,7 +58,12 @@ async function setUp() {
       if (!m) throw new Error("no such media");
       return m;
     },
-    keep: async (key, bytes, mimeType) => void kept.set(key, { bytes, mimeType }),
+    keep: async (f, bytes, mimeType, words) => {
+      const key = evidenceKey(f.firmId, f.clientId, f.sha256);
+      kept.set(key, { bytes, mimeType });
+      keptIn.push(f.conversation);
+      if (words !== undefined) kept.set(`${key}.txt`, { bytes: new TextEncoder().encode(words), mimeType: "text/plain; charset=utf-8" });
+    },
     transcribe: async () => "Fuel for the van, forty dollars, Sample Fuel Stop, December twelfth.",
     chat: async (caller, desk, conversation, input) => {
       chats.push({ caller, desk, conversation, ...input });
@@ -85,7 +93,7 @@ async function setUp() {
     sent.length = 0;
     return r;
   };
-  return { w, firm, deps, store, sent, kept, chats, documents, received, inbound, linkAs, later: (ms: number) => void (now += ms) };
+  return { w, firm, deps, store, sent, kept, keptIn, chats, documents, received, inbound, linkAs, later: (ms: number) => void (now += ms) };
 }
 
 describe("signatures: a call the platform did not sign is refused", () => {
@@ -383,7 +391,7 @@ describe("photos, PDFs and voice notes", () => {
     await s.linkAs(PREPARER);
     const send = s.deps.send;
     let broken = true;
-    s.deps.send = async (...a) => { if (broken) { broken = false; throw new Error("the platform said no"); } return send(...a); };
+    s.deps.send = async (...a) => { if (broken) { broken = false; throw new NotSent("the platform said no"); } return send(...a); };
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     expect(await handleInbound(s.deps, s.inbound({ text: "fuel", media: { kind: "photo", ref: "media-photo", mimeType: "image/jpeg" } }))).toBe("failed");
     const logged = warn.mock.calls.flat().join(" ");
@@ -394,6 +402,49 @@ describe("photos, PDFs and voice notes", () => {
     expect(s.sent).toHaveLength(1);
     expect(s.sent[0]!.text).toMatch(/was handled/);
     expect(s.sent[0]!.text).not.toMatch(/send it again|not recorded/i);
+  });
+
+  describe("a send whose outcome nobody knows is never followed by a second text", () => {
+    /** The platform delivers the text, and its answer never reaches us. */
+    async function lost(member: Caller | null) {
+      const s = await setUp();
+      if (member) await s.linkAs(member);
+      const send = s.deps.send;
+      s.deps.send = async (...a) => { await send(...a); throw new TypeError("network connection lost"); };
+      return s;
+    }
+    const quietly = async (run: () => Promise<unknown>) => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+      try { return { said: await run(), logged: warn.mock.calls.flat().join(" ") }; } finally { warn.mockRestore(); }
+    };
+    it("the answer itself", async () => {
+      const s = await lost(PREPARER);
+      const { said, logged } = await quietly(() => handleInbound(s.deps, s.inbound()));
+      expect(said).toBe("failed");
+      expect(s.sent.map((m) => m.text)).toEqual(["Proposed as prop_1, in the batch."]);
+      expect(logged).toContain('"event":"channel_answer_lost"');
+      expect(logged).toContain('"sent":"unknown"');
+    });
+    it("an invitation, and a refusal", async () => {
+      const invited = await lost(null);
+      await quietly(() => handleInbound(invited.deps, invited.inbound()));
+      expect(invited.sent).toHaveLength(1);
+      expect(invited.sent[0]!.text).toMatch(/sign in at/);
+      const refused = await lost(PREPARER);
+      await quietly(() => handleInbound(refused.deps, refused.inbound({ text: "approve" })));
+      expect(refused.sent).toHaveLength(1);
+      expect(refused.sent[0]!.text).toMatch(/approval page/);
+    });
+    it("a send the platform refused may be followed by one that says so", async () => {
+      const s = await setUp();
+      await s.linkAs(PREPARER);
+      const tried: string[] = [];
+      s.deps.send = async (_c, _to, text) => { tried.push(text); throw new NotSent("status 400"); };
+      const { logged } = await quietly(() => handleInbound(s.deps, s.inbound()));
+      expect(tried).toHaveLength(2);
+      expect(tried[1]).toMatch(/was handled/);
+      expect(logged).toContain('"sent":"no"');
+    });
   });
 
   it("a file the door will not add to the month is not handed to the worker", async () => {

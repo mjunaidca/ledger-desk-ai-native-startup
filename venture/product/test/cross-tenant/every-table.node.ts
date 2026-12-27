@@ -144,6 +144,7 @@ const APP_NEVER_READS: Record<string, string> = {
   lesson_asks: "step 43: that a model was asked; written and read only by the dream's and the gate's roles, never by the app",
   lesson_signoffs: "step 44: a person's yes; written by sign-in's role and read only by the functions that use it",
   lesson_signoff_uses: "step 44: that a yes was used; written and read only by the function that uses it",
+  learning_switch: "step 44: when a firm's learning was switched off or on; the app asks learning_off() and never reads it",
   access_reviews: "step 33: read only through a function that checks the firm's owner",
   access_review_confirmations: "step 33: read only through a function that checks the firm's owner",
 };

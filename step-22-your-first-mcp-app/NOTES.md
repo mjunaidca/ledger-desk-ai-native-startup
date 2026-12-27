@@ -35,6 +35,8 @@ Missed: Q4 and Q6, both Domain 4, Building Universal AI Applications (4.9 MCP Ap
 | Open tasks, review, monthly progress | Done: one month screen that opens on my next decision (my pick B), with a strip that counts every open item |
 | The same page on our own site for approvals, because passkeys cannot work inside the screen | Done: the approval page is now drawn with the chat screen's own entry card (`web/screens/shared/EntryCard.tsx`), and live it refuses a made-up link in words. A real link with entries has not been opened live: none was open |
 
+*Added 27 December 2026:* a real approval link with an entry on it has now been opened and used live, on staging on 26 December, once for the ChatGPT month and once for the Claude month. Muhammad approved the entry, it was posted, and the workpapers were signed ([the record](../step-23-long-work-in-the-chat/evidence/live-2026-12-27/README.md)). The record shows that the link was used, not what the page looked like.
+
 ## What was done
 
 - A live spike first, then a clickable prototype of the whole journey, before any real screen (my risks 1 and 3).

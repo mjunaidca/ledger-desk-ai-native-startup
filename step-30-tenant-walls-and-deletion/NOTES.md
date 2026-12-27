@@ -46,7 +46,7 @@ Codex read the step without Claude's grades on 22 December 2026 and found 14 thi
 | H2 | A Workflow whose state could not be read was counted as stopped; files were cleared before Workflows stopped | Fixed: an unread state counts as unsure and the store is not recorded as done; Workflows first, then files, conversations, coordinator |
 | H3 | The eraser role could change rows with no open run, and sign-in rows of any firm | Fixed: the eraser reaches only the firm it is erasing while its run is open; sign-in is deleted only through one function with a fixed list of statements |
 | H4 | A stored Workflow ID was not checked against its firm before being stopped | Fixed: only the firm's own Workflow IDs are stopped |
-| H5 | Deleting one conversation left its attachments; chats from before this step were missed | Partly. Documented, not built: a conversation's files stay as the client's evidence until the firm leaves, and chats from before step 30 are listed (`deletion.md`). Before step 30 every firm was made up |
+| H5 | Deleting one conversation left its attachments; chats from before this step were missed | Partly. Documented, not built: a conversation's files stay as the client's evidence until the firm leaves, and chats from before step 30 are listed (`deletion.md`). Before step 30 every firm was made up. **Built on 27 December 2026**, see the end of this page |
 | M1 | A Cloudflare failure could still read as done; retries could stall behind failing runs | Fixed: each failure is its own line, and the runs with fewest failures are tried first |
 | M2 | The 30 days to the proof stage counted from the ask, not from the content stage's finish | Fixed in the database |
 | M3 | The run record keeps the conversation's name and free-text notes | Left and documented: the name holds only IDs |
@@ -54,7 +54,7 @@ Codex read the step without Claude's grades on 22 December 2026 and found 14 thi
 | M5 | Deletion was skipped if the scheduled job failed | Fixed: deletion runs after the scheduled job whatever happens |
 | M6 | The proof check and the report might not see the record on Neon | The report now reads as the eraser and ran on staging and production. The proof stage has not run live (it waits 30 days) |
 | M7 | The suite's exemptions were too wide; one guard break did not break the real rule | Narrowed to one table the app never reads; the break now changes the real rule. The fixture's missing foreign keys were not changed |
-| M8 | Unused link codes, Mac backups and test branches were not in the privacy notice | Listed in `deletion.md` and the notice; the purge of link codes is not built; backups wait for my choice |
+| M8 | Unused link codes, Mac backups and test branches were not in the privacy notice | Listed in `deletion.md` and the notice; the purge of link codes is built since step 33 and on production since 23 December 2026; backups wait for my choice |
 | L1 | No NOTES, no customer request procedure | This file; "How a firm asks" added to `deletion.md` |
 
 ## On staging, 22 December 2026
@@ -102,6 +102,18 @@ Missed, all Domain 4 (4.7 Multi-Tenant Data on Neon and Better Auth):
 
 Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
 
+## Built on 27 December 2026: a conversation's files
+
+*(In the code and its tests; not on staging or production yet.)*
+
+- Deleting one conversation now deletes the files it sent, unless something needs them: an entry, a question, a workpaper or the case file names the file, or somebody else sent it too. So the evidence for the books stays, and a photo that backs nothing goes. The rule is in [`deletion.md`](../venture/product/docs/deletion.md#one-conversation).
+- Nothing new can lean on a file that went, also when both happen at the same moment.
+- It covers WhatsApp and Telegram, which are both off on production. A file from before this release stays until the firm leaves, because nothing says which conversation sent it.
+- Eight tests on a real Postgres: `venture/product/test/native/conversation-files.node.ts`. Each new guard was broken on purpose, and the test written for it noticed ([output](../step-47-enterprise-ready/evidence/guards-27-dec.txt)).
+- The notes were also wrong about unused link codes: they have been deleted every night since step 33's part went to production on 23 December 2026.
+
+The grade below was not changed.
+
 ## Gilsdorf grades (graded by Claude)
 
 One round, 22 December 2026, against the rubric, after the Codex fixes, fix A and pick 1a. Provisional: three lines move when the items in brackets are done.
@@ -142,15 +154,19 @@ After the tag (22 December 2026): production's Cloudflare part is done and shown
 
 The first run on pull request 7 failed in one test from step 24 (`test/long-work/start-confirm.test.ts`), not in step 30's code. The test checks that the reply holds no 8-character go-ahead code. The random fence around returned text came out as `returned-01421538`, all digits by chance, and the check matched the fence itself. All digits happens in about 2 runs in 100 ((10/16)^8). The test now takes the fence out before checking. A real code in the reply is still caught (checked by hand on 22 December 2026). [Failed run](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51018089799/job/157510864263?pr=7).
 
-## What I would do differently
+## What we would do differently
 
-*Not written yet.*
+*Drafted by Claude, confirmed by Muhammad on 27 December 2026.*
+
+We would list every place that holds a firm's data before building the delete. We would also test early with a person who belongs to two firms, because that case showed a false message as well.
 
 ## Assumed by Claude
 
 - The Codex finding counts and what each fix did are summarized from the review file and the code; the fix descriptions are Claude's.
 - "Tests" figures are from runs on 22 December 2026 on the founder's Mac, before any commit; CI will run them again on the pull request.
 - 25 December 2026: CI did run them, green, on pull request 7 (link under the grades). The database test count is written as 693 in "What we did" and 694 in the grades table. Claude ran the database tests on the commit of `step-30-done` (`e984a15`) on 25 December 2026, on PostgreSQL 17: 41 files, 694 tests, all passed (679 in the first run, and 15 in two files run again after the web packages were installed). So 694 is the count at the tag. The 693 is what the Mac run of 22 December recorded and is left as written; that run's commit is not recorded. The practice and total lines were reworded ("Score" to "Practice", "8 of 10" to "8/10") so the academy's checker finds them; the numbers are unchanged.
+
+- (27 December 2026) "On production since 23 December" for the link codes is read from step 33's release record; production's database was not looked at again.
 
 ## Reflection
 

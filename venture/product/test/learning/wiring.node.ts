@@ -143,8 +143,9 @@ it("the question about a line carries the suggestion for this client only, and n
   expect([...new Set(asked)].sort()).toEqual(["month", "read"]);
 
   embedded = 0;
-  expect((await ask(B.firmId)).questions.join()).not.toContain("Suggestion");
-  expect(embedded).toBe(0); // A client with no lessons costs nothing.
+  let read = 0;
+  expect((await ask(B.firmId, suggester(async (u, t) => { read += 1; return testClean(u, t); }))).questions.join()).not.toContain("Suggestion");
+  expect([embedded, read]).toEqual([0, 0]); // A client with no lessons costs nothing: no search, and the filter isn't woken.
   // The filter stopped, or the database gone: the question is asked as before.
   expect((await ask("learn-a", suggester(stoppedClean))).questions).toHaveLength(2);
   const broken = suggesterOver({ sql: { tx: async () => { throw new Error("down"); } } as never, clean: testClean, embedder: () => testEmbedder() });

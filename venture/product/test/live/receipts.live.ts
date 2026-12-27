@@ -3,6 +3,7 @@
 // to the real close worker on a live model. This file measures and fails nothing: each case prints one
 // LIVERECEIPT line and the last prints the score. It spends money, so `npm test` never runs it.
 //   LEDGER_LIVE_KEY=... LEDGER_LIVE_MAX_USD=1 npx vitest run --config vitest.live.config.ts test/live/receipts.live.ts
+import { evidenceKey } from "../../src/platform/evidence-key";
 import { testClean } from "../privacy/kit";
 import { env, runInDurableObject } from "cloudflare:test";
 import { afterAll, describe, expect, it } from "vitest";
@@ -77,7 +78,7 @@ describe(`ten made-up receipts on a real model (${E.LIVE_MODEL})`, () => {
         members: w.store,
         clientOf: async () => CLIENT_1,
         fetchMedia: async (_c, ref) => ({ bytes: Uint8Array.from(atob(FILES[ref] as string), (x) => x.charCodeAt(0)), mimeType: ref.endsWith(".pdf") ? "application/pdf" : "image/png" }),
-        keep: (key, bytes) => worker.keepFile(key, bytes),
+        keep: (f, bytes) => worker.keepFile(evidenceKey(f.firmId, f.clientId, f.sha256), bytes),
         transcribe: async () => "",
         chat: (caller, _desk, _conversation, input) => worker.askAs(caller, input),
         receive: (caller, clientId, doc) => worker.receiveDocument(caller, clientId, doc),

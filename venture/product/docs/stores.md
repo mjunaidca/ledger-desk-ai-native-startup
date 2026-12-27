@@ -31,6 +31,11 @@ Every table here carries `firm_id` with forced row-level security. The Worker's 
 
 **Also added after step 44 (`src/learning/release-fixes-2.sql`), on staging and production since 26 December 2026:** one column on `release_checks`, `unclean_print`, a short print of the list of lesson IDs, so that a list of any length is kept. A critical error in a month whose trial was cancelled takes no release back by itself. **No real firm's learning numbers are set on production before this part is in.**
 
+**Added on 27 December 2026, not on staging or production yet:**
+
+- `conversation_files` (`src/deletion/conversation-files.sql`): which WhatsApp or Telegram conversation sent which file of a client, by fingerprint, and whether the file stayed or went when the conversation was deleted. Key: firm and client. The conversation's name holds the person's ID. Rows are only added; all go with the firm.
+- `learning_switch` (`src/learning/off-switch.sql`): when a firm's learning was switched off or on again, and by which command. Key: firm. The product may only read it; the founder's command on the Mac writes it. All goes with the firm.
+
 ### Open risk: the Worker's own database login can fake a way back
 
 *(Found by Codex on 25 December 2026. Not fixed.)* The Worker's login for the firm's records (`ledger_worker`) may take on the gate's role (`lesson_gate`), and the app's role writes the `experience` rows that the automatic way back reads. The database also takes the firm and the client from what that login tells it.
@@ -40,8 +45,9 @@ Every table here carries `firm_id` with forced row-level security. The Worker's 
 - **The same person could read every firm's records with that login anyway.** So this adds a way to disturb learning, not a new way in.
 - **Why it is open:** the fix is too big for this release. A separate login for the weekly learning run is only the first part. The release page checks a release with the same gate role, so that check must move too, and the results of a month that the way back reads are written by the app itself.
 - **It must be closed before** the first real firm's lesson goes into a trial, or at once if there is any sign that the login leaked.
+- **Looked at again on 27 December 2026, still open.** A separate login would not close it: the way back reads the months' results, and the app itself has to write those. What would close it is another rule, and that is the founder's choice: the automatic way back only pauses a trial until a reviewer decides, or a reviewer's touch can undo it. Until then the limit on the damage is the new off switch: `zsh scripts/release.sh off <firm ID>` stops a firm's learning at once.
 
-**Added in step 43 (`src/learning/schema.sql`; `cut-names.sql` and `newer-months.sql`, which add no table and only change how lines and months are counted, came with step 44), on production since 25 December 2026:** `experience` (one row for each ended month of a firm whose learning is switched on: IDs, counts and cost), `experience_items` (what a reviewer answered or refused about a line, masked), `dreams`, `lesson_candidates` (what a dream proposed), `lesson_cases` (a client's own test cases), `lesson_gate_reports` (each try of a lesson, with the judge's words masked), `lesson_asks` (that a model was asked, so it is not paid twice) and `memory` (approved lessons with their embedding, one row per version). Key: firm and client, both walls. Rows are only ever added; all go with the firm. A finished `dream` Workflow keeps candidate IDs and counts at Cloudflare for its usual days, never a line's words.
+**Added in step 43 (`src/learning/schema.sql`; `cut-names.sql` and `newer-months.sql`, which add no table and only change how lines and months are counted, came with step 44), on production since 25 December 2026:** `experience` (one row for each ended month of a firm whose learning is switched on: IDs, counts and cost), `experience_items` (what a reviewer answered or refused about a line, masked), `dreams`, `lesson_candidates` (what a dream proposed), `lesson_cases` (a client's own test cases), `lesson_gate_reports` (each try of a lesson, with the judge's words masked), `lesson_asks` (that a model was asked, so it is not paid twice) and `memory` (approved lessons with their embedding, one row per version). Since 27 December 2026, in the code and not yet on staging or production (`src/learning/gate-fixes.sql`): `procedure_drafts` (a way of working seen in three finished months: our own step names, rule numbers and the case files' IDs, no words of anyone's; the app's own role may add one, and the database checks the months itself). Key: firm and client, both walls. Rows are only ever added; all go with the firm. A finished `dream` Workflow keeps candidate IDs and counts at Cloudflare for its usual days, never a line's words.
 
 **Added in step 39 (`src/skills/schema.sql`), on staging since 24 December 2026 and on production since 25 December 2026 at the latest:** `firm_skills` (each version of a firm's own written method, which may hold the firm's words about one client), `firm_skill_approvals`, `firm_skill_withdrawals` and `firm_connect_rules` (which roles may connect an AI app). Keyed by firm, with the same forced wall; the app's own role reads them and writes only through functions that check the person. All are deleted with the firm, and the owner's activity log keeps who approved what. A skill an AI app has loaded is a copy we can't delete.
 
@@ -71,7 +77,7 @@ The records login has no right to read these tables. There is no row-level rule 
 | --- | --- | --- | --- |
 | `organization`, `member`, `invitation` | The firm's name, who belongs to it, invited email addresses | firm | Better Auth's own calls or an owner-role script |
 | `ssoTie` (step 47) | That a person came in through a firm's own sign-in: their user ID and that firm. It keeps them out of any other firm, also after the link or the provider is gone. Written only by the database | firm | Goes with the person's account, in the deletion run's sign-in part |
-| `ssoProvider` (step 47) | A firm's own identity provider: its addresses, email domain, client ID and **client secret, not encrypted by us** | firm | The deletion run's sign-in part (`auth:ssoProvider`), or the owner removes it |
+| `ssoProvider` (step 47) | A firm's own identity provider: its addresses, email domain, client ID and client secret. The secret is sealed with a key made from `BETTER_AUTH_SECRET` since the release that follows 27 December 2026 (`src/auth/seal-provider.ts`); **before that release it is kept in the clear** | firm | The deletion run's sign-in part (`auth:ssoProvider`), or the owner removes it |
 | `ssoOnly` (step 47) | That a firm's owner switched passwords off for the people who come in through the firm: one row with the provider's ID, which is made from the firm's | firm | Goes with the provider, or the owner switches passwords on again |
 | `user`, `account`, `passkey`, `session`, `reviewerCheck` | Names, emails, passkeys, open sessions | **Person, not firm:** one person can belong to two firms | Only when the person has no other firm |
 | `oauthClient`, `oauthConsent`, `oauthAccessToken`, `oauthRefreshToken` and the other AI-app tables | An AI app's sign-in for a person | **Person;** the firm is in `referenceId` where it is set | End the firm's tokens and consents |
@@ -81,7 +87,7 @@ The records login has no right to read these tables. There is no row-level rule 
 
 | Store | What it holds | Key | How it could be deleted |
 | --- | --- | --- | --- |
-| R2 bucket `ledger-desk-<place>-evidence` | Documents, receipts, voice notes and their words, import files | Path `evidence/<firm>/<client>/<sha256>` (imports, and step 32's documents for the search as they were sent, unmasked, one folder deeper). Step 46 adds two of our own that hold nothing of a customer: `operations/our-firm`, the ID of the firm our workers started in, and `operations/off-<day>` | List and delete everything under `evidence/<firm>/` |
+| R2 bucket `ledger-desk-<place>-evidence` | Documents, receipts, voice notes and their words, import files | Path `evidence/<firm>/<client>/<sha256>` (imports, and step 32's documents for the search as they were sent, unmasked, one folder deeper). Step 46 adds two of our own that hold nothing of a customer: `operations/our-firm`, the ID of the firm our workers started in, and `operations/off-<day>` | List and delete everything under `evidence/<firm>/`. A file that came in through WhatsApp or Telegram goes with its conversation when nothing in the books needs it (`deletion.md`, not released yet) |
 | Durable Object `CloseWorker`, one per conversation | The chat itself with the AI, tool calls, drafts not sent yet | Its name; a month's is `month:<Workflow ID>` | Clear the object's storage. Cloudflare can restore an object to [any point in the past 30 days](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) |
 | Durable Object `FirmCoordinator`, one per firm | Locks, the stop switch, spending, approval links, usage waiting to be sent, webhook addresses with their signing secrets, the worker's assignments, pauses and refusals (step 29). In our own firm's object only: our own workers' items, actions and cases, with who answered (step 46) | Its name, `firm:<firm>` | As above |
 | Workflow `monthly-close` | The running month: its key and short answers from each step | ID `close-<firm>-<client>-<month>-<length>` | Stop it and remove it; a finished one is kept [7 days on the Workers Paid plan unless we set another time, 30 days at most](https://developers.cloudflare.com/workflows/reference/limits/); it was 3 days on the Free plan |
@@ -117,19 +123,19 @@ The records login has no right to read these tables. There is no row-level rule 
 
 ## 7. A client's own connections
 
-- **The books:** a client is read through the adapter its own settings name: our own ledger, or a spreadsheet export. Since step 45 the QuickBooks adapter can hold a client's sign-in, sealed as below. It is switched off, and no real company is connected.
+- **The books:** a client is read through the adapter its own settings name: our own ledger, or a spreadsheet export. Since step 45 the QuickBooks adapter can hold a client's sign-in, sealed as below. It is off in production, and no real company is connected. On staging it can be switched on for Intuit's practice companies (27 December 2026).
 - **Sign-ins to outside systems (step 30, ready before they are needed):** the table `door_client_connections`, one row per firm, client and system, under the firm's wall. The secret is sealed with the Worker's key `CONNECTIONS_KEY`, and the seal names the firm, client and system, so a sealed secret copied into another row does not open (`src/dsor/connections.ts`). A worker finds it only from its assignment. No row exists yet.
-- **Who holds an outside company (step 45, `src/dsor/one-firm.sql`, on staging and production since 26 December 2026; empty, because the QuickBooks adapter is off):** the table `door_company_claims`, one row per connected company: a fingerprint of the company, the firm, the client, who connected it and when. Behind the firm's wall. Its key has no firm in it, so a second firm is refused without seeing the first. Freed when the firm disconnects, and in the deletion plan.
+- **Who holds an outside company (step 45, `src/dsor/one-firm.sql`, on staging and production since 26 December 2026; empty when it was released, because the QuickBooks adapter was off):** the table `door_company_claims`, one row per connected company: a fingerprint of the company, the firm, the client, who connected it and when. Behind the firm's wall. Its key has no firm in it, so a second firm is refused without seeing the first. Freed when the firm disconnects, and in the deletion plan.
 - **Messaging:** one Telegram bot for everyone; the linked number says which firm. This is ours, not a client's connection.
 - **Webhooks:** each firm has its own address and signing secret, in its own coordinator.
 
 ## 8. Flagged: no firm key, or no way to delete by firm
 
-1. `channel_codes` and `channel_messages`: no firm. Cleared by age since step 33 (`retention.md`); built, not live yet.
+1. `channel_codes` and `channel_messages`: no firm. Cleared by age since step 33 (`retention.md`), on production since 23 December 2026.
 2. Sign-in's person tables: keyed by person, so a leaving firm must not delete a person who also works for another firm.
 3. Worker logs and the AI Gateway log: no deletion by firm.
 4. Backup files: every firm in one file, with no end date.
-5. A client's own sign-in to an outside system: none exists yet. Step 45's cross-tenant tests use made-up companies in our own fake of QuickBooks. The runs in Intuit's sandbox use one company, so they don't test one client against another.
+5. A client's own sign-in to an outside system: none of a real client exists. A sign-in that its owner has not confirmed yet is a row of its own in `door_client_connections` (`quickbooks-online-on-hold`), sealed the same way and in the deletion plan with the rest; it is removed when it is confirmed, cancelled, or found older than ten minutes. Step 45's cross-tenant tests use made-up companies in our own fake of QuickBooks. The runs in Intuit's sandbox use one company, so they don't test one client against another.
 
 ## 9. Which test covers each store (step 30)
 
@@ -137,7 +143,7 @@ The records login has no right to read these tables. There is no row-level rule 
 | --- | --- | --- |
 | Every firm table in Postgres (sections 1 and 2) | `test/cross-tenant/every-table.node.ts`: every table filled for two firms, then read and written by every role with the other firm set, and with none | `test/native/deletion.node.ts` |
 | Sign-in tables (section 3) | `every-table.node.ts`: the app's role can't read them; the eraser reaches only the leaving firm's rows | `deletion.node.ts`: a person who also works for another firm keeps their sign-in |
-| R2 files | `test/cross-tenant/files-and-logs.test.ts`: every key is made by one helper, `firm-a` never reaches `firm-ab` | `test/deletion/cloud.test.ts` |
+| R2 files | `test/cross-tenant/files-and-logs.test.ts`: every key is made by one helper, `firm-a` never reaches `firm-ab` | `test/deletion/cloud.test.ts`; one conversation's files in `test/native/conversation-files.node.ts` |
 | `CloseWorker` conversations | `test/deletion/cloud.test.ts`: another firm's name refuses | `test/deletion/cloud.test.ts` |
 | `FirmCoordinator` (webhooks, assignments, usage, links) | `test/cross-tenant/coordinator.test.ts`: every public method, called in another firm's name, refuses | `test/deletion/cloud.test.ts` |
 | Worker logs | `files-and-logs.test.ts`: a client's figures never reach a log line | They run out (section 4) |
@@ -158,3 +164,4 @@ The records login has no right to read these tables. There is no row-level rule 
 - The list comes from reading the code, the SQL files and the settings. It was not compared with the live databases yet.
 - "By design no question, answer or document" in the logs is what the log lines in the code say; a test of it belongs to this step.
 - (26 December 2026) "On production since 25 December at the latest" for steps 37 and 39 follows from the releases that carried them. Claude did not read production's database for it.
+- (27 December 2026) A login that is taken over could still read a firm's sealed client secret only together with the Worker's own secret; the two are kept in different places.

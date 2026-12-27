@@ -88,6 +88,12 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 **The three biggest unknowns:** whether strangers find us, whether they finish the made-up month, and whether an owner will pay.
 
+## What we would do differently
+
+*Drafted by Claude, confirmed by Muhammad on 27 December 2026.*
+
+We would read each directory's rules before writing the tool descriptions. We broke one, and that held back the form.
+
 ## Reflection
 
 - What I learned: Packaging was the easy part. Letting strangers in safely was the work.

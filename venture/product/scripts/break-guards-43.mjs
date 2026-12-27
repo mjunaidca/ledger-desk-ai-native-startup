@@ -12,6 +12,7 @@ const Q = L + "schema.sql";
 // Rules version 2 and the cut-names fix replaced some of schema.sql's functions, so those guards are broken where they live now.
 const NEWER = "src/learning/newer-months.sql";
 const CUT = "src/learning/cut-names.sql";
+const FIX = "src/learning/gate-fixes.sql";
 const BREAKS = [
   ["the firm and client wall", /never reaches company B/i, [[Q, "USING (firm_id = current_setting('app.firm_id', true) AND client_id = current_setting('app.client_id', true))\n", "USING (true)\n"], [L + "memory.ts", "WHERE m.firm_id = $1 AND m.client_id = $2`;", "WHERE $1::text IS NOT NULL AND $2::text IS NOT NULL`;"]]],
   ["the dream can't write memory", /its database role can't write/i, [[Q, "GRANT SELECT ON experience, experience_items, memory, lesson_cases TO lesson_dreamer;", "GRANT SELECT ON experience, experience_items, memory, lesson_cases TO lesson_dreamer; GRANT INSERT, UPDATE, DELETE ON memory TO lesson_dreamer;"]]],
@@ -22,7 +23,7 @@ const BREAKS = [
   ["a hidden name is no word, in the database", /three hidden names/i, [[CUT, "regexp_replace(p_words, '\\[(ACCOUNT_NUMBER|PRIVATE_ADDRESS|PRIVATE_DATE|PRIVATE_EMAIL|PRIVATE_PERSON|PRIVATE_PHONE|PRIVATE_URL|SECRET)\\]', ' ', 'g')", "p_words"]]],
   ["code and database read words alike", /read a line's words alike/i, [[L + "words.ts", 'replace(/[A-Z]/g, (c) => c.toLowerCase())', "toLowerCase()"]]],
   ["one bad proposal is refused alone", /refused alone/i, [[L + "dream.ts", " || !ACCOUNT.test(p.account)", ""]]],
-  ["a case is tried with names hidden", /tries a case as a live line/i, [[L + "gate.ts", 'await deps.clean("names_too", String(x.words))', "{ ok: true as boolean, text: String(x.words), say: \"\" }"]]],
+  ["a case is tried with names hidden", /tries a case as a live line/i, [[L + "gate.ts", 'await deps.clean("names_too", x.words)', "{ ok: true as boolean, text: x.words, say: \"\" }"]]],
   ["a past line is no proof", /no proof on its own/i, [[L + "gate.ts", " && !cases[i]!.seen && ", " && "]]],
   ["a gate that failed runs again", /tried again the next week/i, [[L + "week.ts", "ids = await d.waiting(clientId);", "ids = (await d.dream(clientId) as { candidates: string[] }).candidates;"]]],
   ["one gate's failure leaves the others", /tried again the next week/i, [[L + "week.ts", 'try { await d.gate(clientId, id); } catch (e) { d.failed("gate", errorKind(e)); }', "await d.gate(clientId, id);"]]],
@@ -47,7 +48,7 @@ const BREAKS = [
   ["every target must be fixed", /leaves a target case unfixed/i, [[L + "gate.ts", "t.targetsRight === t.targets", "t.targetsRight > 0"]]],
   ["no case, no pass", /no held-out case to try/i, [[L + "gate.ts", "t.fixed > 0 && ", ""]]],
   ["only a clear yes is a yes", /says nothing clear/i, [[L + "gate.ts", "return { ok: false, why: \"The judge's", "return { ok: true, why: \"The judge's"]]],
-  ["the author never judges, in code", /proposer never judges/i, [[L + "gate.ts", "if (judged.model === author)", "if (false as boolean)"]]],
+  ["the author never judges, in code", /proposer never judges/i, [[L + "gate.ts", "if (answer.model === author)", "if (false as boolean)"]]],
   ["the author never judges, in the database", /proposer never judges/i, [[Q, "CHECK (judge_model IS DISTINCT FROM proposer_model)", "CHECK (true)"]]],
   ["the pass bar, in the database", /holds the pass bar/i, [[Q, "AND cardinality(broken) = 0 ", ""]]],
   ["only this client's reviewer approves", /only a reviewer who works on this client/i, [[Q, "AND m.user_id = p_who AND m.kind = 'human' AND 'reviewer' = ANY (m.roles)", "AND m.user_id = p_who"]]],
@@ -73,12 +74,37 @@ const BREAKS = [
   ["a pass is tried again before the approval", /5: a pass/i, [[L + "approve.ts", "if (c.tested && !c.known) await readAgain(deps, books, o.candidateId);", ""]]],
   ["a grown set of cases counts as changed", /same set/i, [[Q, "     AND r.cases = (SELECT count(*) FROM lesson_cases c WHERE c.split = 'held_out' AND c.set_version = r.set_version)\n", ""]]],
   ["another lesson approved since counts as changed", /beside a lesson approved since/i, [[Q, "     AND r.baseline = (SELECT coalesce(array_agg(s.memory_id || ':' || s.version ORDER BY s.memory_id), '{}') FROM lesson_standing() s)\n", ""]]],
-  ["a no is final", /5: a pass no longer holds/i, [[Q, "AND r.candidate_id = NEW.candidate_id AND r.result = 'rejected')", "AND false)"]]],
+  ["a no is final", /5: a pass no longer holds/i, [[FIX, "  IF no AND (", "  IF false AND ("]]],
   ["a model is paid once", /6: a model is paid once/i, [[L + "ask-once.ts", "if (!first.length) throw", "if (false as boolean) throw"]]],
-  ["the judge's words are masked", /7: the judge's own words/i, [[L + "gate.ts", "why: await whyKept(deps.clean, said.why)", "why: said.why.slice(0, 500)"]]],
+  ["the judge's words are masked", /7: the judge's own words/i, [[L + "gate.ts", "why: await whyKept(deps.clean, v.why)", "why: v.why.slice(0, 500)"]]],
   ["the judge's words are dropped when unchecked", /7: the judge's own words/i, [[L + "gate.ts", "return c.ok ? c.text.slice(0, 500) : \"The", "return c.ok ? c.text.slice(0, 500) : why || \"The"]]],
   ["a client with no lessons costs nothing", /for this client only/i, [[L + "suggest.ts", "if (!all.length) return;", ""]]],
   ["a failure never stops the question", /for this client only/i, [[L + "suggest.ts", "    } catch (e) {\n", "    } catch (e) {\n      throw e;\n"]]],
+  // From Codex's reading of the finished step, 26 December 2026.
+  ["the gate reads again what was saved meanwhile", /a judge's no is kept when another check's yes|two that both say yes/i, [[L + "gate.ts", "if (now && Number(now.try) !== Number(last?.try ?? 0)) {", "if (now && result === \"passed\" && false as boolean) {"]]],
+  ["a yes that comes after a no says no", /a no saved first stands/i, [[L + "gate.ts", "      if (!adds) return report(now);\n", ""]]],
+  ["a finding is added to another's no", /beside a judge's no that was saved first/i, [[L + "gate.ts", " : hidden.length > 0 && !(now.hidden_why as string[]).length;", " : false;"]]],
+  ["today's finding goes beside the newest report", /another check of the same pass saves first/i, [[L + "gate.ts", "const now = (await newestInTurn(q, books, candidateId))!;\n", "const now = (await newestInTurn(q, books, candidateId))!;\n    if (Number(now.try) > 1) return;\n"]]],
+  ["the database numbers the tries", /numbers the tries itself/i, [[FIX, "  NEW.try := coalesce(last, 0) + 1;\n", ""]]],
+  ["the database takes a finding after a no", /numbers the tries itself|beside a judge's no/i, [[FIX, "(NEW.result <> 'rejected' OR cardinality(NEW.hidden_why) = 0 OR found_before)", "true"]]],
+  ["two approvals pay once", /asked once, and both people/i, [[L + "ask-once.ts", "if (last && last.free !== true) return null;", ""], [L + "ask-once.ts", "if (!(await claim(turn)).length) return null;", "await claim(turn);"]]],
+  ["the evidence is looked at again before it is paid for", /after the first look/i, [[L + "approve.ts", "const now = await known();", "const now = null;"]]],
+  ["an attempt that failed gives its turn back", /gives its turn back at once/i, [[L + "approve.ts", "await turn.over().catch(() => undefined);", ""]]],
+  ["a turn that was cut off ends by itself", /gives its turn back at once/i, [[L + "ask-once.ts", "a.at < clock_timestamp() - interval '2 minutes' OR ", ""]]],
+  ["the second approval stops waiting", /told the truth when the first takes too long/i, [[L + "approve.ts", "if (waited >= forMs) throw", "if (waited >= 100 * forMs + 60_000) throw"]]],
+  ["another number is no new case", /another number is no proof/i, [[L + "gate.ts", 'words.replace(/[A-Za-z0-9#/._-]*\\d[A-Za-z0-9#/._-]*/g, " ")', "words"]]],
+  // The draft procedures.
+  ["three finished months, in code", /two months|kept once with its months/i, [[L + "procedures.ts", "export const MATTERS_NEEDED = 3;", "export const MATTERS_NEEDED = 2;"]]],
+  ["three finished months, in the database", /asks for the evidence itself/i, [[FIX, "  IF proven < 3 OR proven <> cardinality(NEW.evidence_matters) THEN", "  IF false THEN"]]],
+  ["only our own step names", /asks for the evidence itself/i, [[FIX, "BETWEEN 3 AND 12 AND steps <@ ARRAY[", "BETWEEN 3 AND 12 OR steps <@ ARRAY["]]],
+  ["the ordinary road is no finding", /ordinary/i, [[L + "procedures.ts", "if (!apart(from) || apart(from - 1)) continue;", ""]]],
+  ["a proposal's client wall", /neither the other client nor another firm reads one/i, [[FIX, "  USING (firm_id = current_setting('app.firm_id', true) AND client_id = current_setting('app.client_id', true))\n", "  USING (true)\n"]]],
+  ["a proposal is never approved by us", /draft/i, [[L + "procedures.ts", "\nstatus: draft\n", "\nstatus: stable\n"]]],
+  ["nothing is proposed while learning is off", /learning is switched off/i, [[L + "procedures.ts", "if ((await q(\"SELECT learning_off() AS off\"))[0]!.off === true) return 0;", ""]]],
+  ["a failed proposal leaves the other clients", /tried again the next week/i, [[L + "week.ts", 'try { await d.procedures(clientId); } catch (e) { d.failed("procedures", errorKind(e)); }', "await d.procedures(clientId);"]]],
+  // The Promptfoo gate.
+  ["both gates decide alike", /both gates say the same/i, [["evals/gate/candidates.ts", "baseline: [], cases: c.client.heldOut, read: lines.map((l) => l.words)", "baseline: [], cases: c.client.heldOut, read: []"]]],
+  ["the paid gate run can finish under its cap", /a full run fits/i, [["evals/gate/run.sh", "DREAM_MAX_USD:-0.15", "DREAM_MAX_USD:-0.10"]]],
 ];
 
 function run(dir, file) {
@@ -109,8 +135,11 @@ async function one([name, expected, edits, file]) {
 }
 const waiting = [["(nothing broken)", /./, []], ...BREAKS.filter((b) => b[0].includes(process.argv[2] ?? ""))];
 const results = [];
-await Promise.all(Array.from({ length: 3 }, async () => { for (let b; (b = waiting.shift()); ) results.push(await one(b)); }));
-for (const r of results) console.log(`${r.noticed ? "ok    " : "MISSED"} ${r.name}: ${r.name === "(nothing broken)" && r.noticed ? "all tests pass" : r.why}`);
+await Promise.all(Array.from({ length: 3 }, async () => { for (let b; (b = waiting.shift()); ) {
+  const r = await one(b);
+  results.push(r);
+  console.log(`${r.noticed ? "ok    " : "MISSED"} ${r.name}: ${r.name === "(nothing broken)" && r.noticed ? "all tests pass" : r.why}`);
+} }));
 const missed = results.filter((r) => !r.noticed).length;
 console.log(`\n${results.length - 1 - missed} of ${results.length - 1} breaks noticed by a test.`);
 process.exit(missed ? 1 : 0);

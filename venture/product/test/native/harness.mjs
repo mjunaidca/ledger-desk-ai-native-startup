@@ -126,9 +126,12 @@ export async function freshLedger(seeds = []) {
     sql,
     /** How to reach this database as the given login role: what the Worker's own connection is given. */
     connectionStringFor: (user) => {
-      if (base.url) { const u = new URL(at(database).connectionString); u.username = user; u.password = ""; return u.toString(); }
+      // On a running Postgres a login needs its password: the one every test gives the logins it makes.
+      if (base.url) { const u = new URL(at(database).connectionString); if (user === decodeURIComponent(u.username)) return u.toString(); u.username = user; u.password = "test-only-not-a-real-password"; return u.toString(); }
       return `postgresql://${user}@localhost:${base.port}/${database}?host=${encodeURIComponent(base.host)}`;
     },
+    /** How the owner's own scripts reach this database: on a running Postgres, with the owner's name and password it was given. */
+    ownerUrl: () => (base.url ? at(database).connectionString : `postgresql://${base.user}@localhost:${base.port}/${database}?host=${encodeURIComponent(base.host)}`),
     local: !base.url,
     /** The owner's own pool (a superuser locally), for set-up a test does as the owner, such as sign-in's tables. */
     ownerPool: pool,
