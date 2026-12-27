@@ -62,9 +62,17 @@ Ledger Desk keeps the books for heating and air contractors with 5 to 20 staff, 
 - **My call for the owner side: park.** "Thinking to park and decide in step 15 unless required here" (my words, 11 December 2026). The owner side is neither built further nor dropped; the Idea gate decides with whatever owner evidence comes in by then.
 - **Everything in "What the prop leaves out on purpose"** still holds for both props: made-up data only, no sign-in, no database, nothing sent.
 
+### Added after a watched session (27 December 2026)
+
+Measure 4 above counts an approved message as behaviour. In [S-06](../evidence/prototype-sessions.md#s-06-the-monday-cash-note-a-ca-playing-the-owner-27-december-2026) a person approved two reminders without knowing whether the invoices were late. **So a press on approve can't be read as agreement** unless the page shows what the decision needs and we ask what the person checked. The concept is not changed; the fixes are listed there as open work, for me to decide.
+
 ### Unverified, added in version 2
 
 | Belief | Checked in |
 | --- | --- |
 | Accountants would spend time comparing an AI's month with their own, where they would not answer ten items one by one | The next accountant sessions (after the Idea gate, if the accountant side goes on) |
 | Seeing differences side by side builds the trust ("reliability") accountants say they need | The same sessions |
+
+## Assumed by Claude (27 December 2026, for the part added that day)
+
+- One person who approved while unsure is enough to stop reading an approval as agreement, and not enough to say how often it happens.

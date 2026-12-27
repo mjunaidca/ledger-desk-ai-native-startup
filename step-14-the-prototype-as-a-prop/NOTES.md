@@ -105,6 +105,17 @@ I asked on 26 December to close this step now. Claude offered one other way, two
 - **What did not happen:** the two watched sessions that would raise the grade. The last grade stands at Claude's 6.5 of 10, below the pass mark of 7. Nothing in this section raises it.
 - **No session was made up or role-played to fill the gap.** The rehearsal of 7 December stays marked as practice.
 
+## One watched session, after the close (27 December 2026)
+
+A CA I had interviewed before used the Monday cash note, playing the owner of a heating company. My notes follow it step by step, so it is counted as watched live. It is [S-06](../venture/evidence/prototype-sessions.md#s-06-the-monday-cash-note-a-ca-playing-the-owner-27-december-2026).
+
+- **What went against us:** they weren't sure the invoices were late, because the page shows no due date, and they pressed approve anyway. "I just pressed approve."
+- **What they did without help:** understood the warning, looked for who owes money, and opened "How did you get these numbers?"
+- **What it doesn't change:** I decided on at least 2 watched sessions, and this is 1. No HVAC owner or office manager has used the note. How I watched, in the same room or on a shared screen, isn't recorded.
+- **What follows:** five fixes are [listed as open work](../venture/evidence/prototype-sessions.md#open-work-from-s-06-nothing-changed-yet). The page itself is unchanged.
+
+The section above describes the close on 26 December and stays as written.
+
 ## My predictions against what happened (worked out together, 11 December 2026)
 
 | Before the sessions | What happened (`prototype-sessions.md`) |
@@ -216,6 +227,7 @@ Codex graded the step **5 of 10, a fail**: Real evidence 1, Builds 1, Tested 0, 
 
 ## Assumed by Claude (25 December 2026)
 
+- (27 December 2026) The sixth session was seen live, as [its record](../venture/evidence/prototype-sessions.md#assumed-by-claude) says.
 - Nothing is assumed about how the five sessions were held. The lines added today say only what `prototype-sessions.md` says, and it doesn't say, for any session, whether it was in person, on a call or watched live. Claude did not ask me.
 - (Later on 25 December 2026) I was asked and answered "I sent the link and they told me afterwards". Neither that nor my words of 11 December is taken as the true account; counting no session as watched is the cautious reading. The new grades are Claude's and were not checked by Codex.
 - That the Gilsdorf total was 7 when Codex ran and became 9 afterwards, as the table's total row says. Claude didn't see the earlier table.
