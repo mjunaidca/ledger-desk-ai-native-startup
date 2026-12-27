@@ -14,6 +14,8 @@ import type { Answer, Ask } from "./words";
 const MOST_OUT = 8000;
 /** The most one question to a tool can add to the next turn: the model's own turn, and a short answer. */
 const EACH_QUESTION = MOST_OUT + 2000;
+/** Whose cost a learning call is, as every worker names its own. Raise the version when what is sent changes. */
+export const LEARNING = { worker: "learning", workerVersion: 1 } as const;
 type LearningActivity = Extract<Activity, "dream" | "judge_lesson">;
 
 /** The model for one of the two jobs, or nothing. `not`: a judge is never the lesson's author. */
@@ -47,7 +49,7 @@ export function learningModel(o: { ai: AiBinding; gateway: string; key: string; 
       const callId = `learn-${crypto.randomUUID()}`;
       const most = costMicros(model, { input: sizeOf(request), output: MOST_OUT, cacheRead: 0, cacheWrite: 0 });
       if (!(await o.budget.reserve(job.firmId, callId, most))) throw new OverLearningBudget();
-      const res = await gatewayFetch(o.ai, () => ({ job: job.correlationId, worker: "learning" }))(`${GATEWAY_ROOT}${o.gateway}/anthropic/v1/messages`, {
+      const res = await gatewayFetch(o.ai, () => ({ job: job.correlationId, worker: LEARNING.worker }))(`${GATEWAY_ROOT}${o.gateway}/anthropic/v1/messages`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-api-key": o.key, "anthropic-version": "2023-06-01", "cf-aig-authorization": `Bearer ${CLOUDFLARE_GATEWAY_BINDING_AUTH_SENTINEL}` },
         body: JSON.stringify({ model, max_tokens: MOST_OUT, ...request }),
@@ -63,7 +65,7 @@ export function learningModel(o: { ai: AiBinding; gateway: string; key: string; 
       try {
         await o.spend.recordUsage(job.firmId, {
           jobs: [], entries: [],
-          calls: [{ callId: `learn:${out.id}`, correlationId: job.correlationId, jobKind: "dream", clientId: job.clientId, model, provider: "anthropic", tokensIn: t.input, tokensOut: t.output, cacheRead: t.cacheRead, cacheWrite: t.cacheWrite, costMicros: micros.toString(), currency: "USD", calledAt: o.now().toISOString(), activity, dataClass: "personal" }],
+          calls: [{ callId: `learn:${out.id}`, correlationId: job.correlationId, jobKind: "dream", clientId: job.clientId, ...LEARNING, model, provider: "anthropic", tokensIn: t.input, tokensOut: t.output, cacheRead: t.cacheRead, cacheWrite: t.cacheWrite, costMicros: micros.toString(), currency: "USD", calledAt: o.now().toISOString(), activity, dataClass: "personal" }],
         });
       } catch {
         logJob(job.correlationId, { event: "usage_not_counted", firm: job.firmId, calls: 1, say: "The firm's coordinator did not take the learning model's cost." }, "warn");

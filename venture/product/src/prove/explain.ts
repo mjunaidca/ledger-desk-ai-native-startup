@@ -23,7 +23,7 @@ export interface Explained {
   findings: Finding[];
   say: string;
 }
-export type ExplainResult = { ok: true; balances: Explained[]; say: string } | { ok: false; say: string };
+export type ExplainResult = { ok: true; balances: Explained[]; say: string; /** One of them is a tax account. */ tax?: true } | { ok: false; say: string };
 
 const show = (l: LedgerLine) => `${l.date} ${l.amount} "${l.memo}"${l.vendor ? `, ${l.vendor}` : ""} (line ${l.id})`;
 
@@ -97,7 +97,7 @@ export async function explainBalance(deps: { door: Door; store: DoorStore }, cal
   // Said once, after the balances: a tax account's balance is not the tax owed.
   const names = chart.value.data as AccountBalance[];
   const tax = taxLine(balances.map((b) => names.find((a) => a.account === b.account) ?? b));
-  return { ok: true, balances, say: [...balances.map((b) => b.say), ...(tax ? [tax] : [])].join("\n\n") };
+  return { ok: true, balances, say: [...balances.map((b) => b.say), ...(tax ? [tax] : [])].join("\n\n"), ...(tax ? { tax: true as const } : {}) };
 }
 
 // Assumed by Claude:

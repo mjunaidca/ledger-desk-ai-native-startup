@@ -72,8 +72,10 @@ export default defineConfig(({ mode }) => {
     worker: {
       name: WORKER,
       compatibilityDate: "2026-12-01",
+      // nodejs_compat is on by itself from the date 2026-08-04, so it isn't named here (taken out on 27 December 2026; Cloudflare's own
+      // tools drop it for such a date). We need it: Better Auth keeps each request's own database pool with node:async_hooks.
       // Step 24 (F-12): a fetch to a name in our own zone goes through Cloudflare's front door, never straight to an origin.
-      compatibilityFlags: ["nodejs_compat", "global_fetch_strictly_public"],
+      compatibilityFlags: ["global_fetch_strictly_public"],
       entrypoint: "src/index.ts",
       observability: { enabled: true },
       // Staging serves the sign-in screens (web/dist, built by wrangler.config.ts). Since 27 December 2026 the Worker is asked first

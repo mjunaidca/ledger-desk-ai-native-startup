@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
       name: p.worker,
       compatibilityDate: "2026-12-01",
       // Without this flag a Worker may not fetch another Worker of the same account by its public address.
-      compatibilityFlags: ["nodejs_compat", "global_fetch_strictly_public"],
+      compatibilityFlags: ["global_fetch_strictly_public"],
       entrypoint: "src/index.ts",
       observability: { enabled: true },
       env: {

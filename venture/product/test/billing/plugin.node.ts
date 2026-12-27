@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
+import { fingerprintOf, sharedSkills } from "../../scripts/sync-skills.mjs";
 
 const ROOT = join(import.meta.dirname, "../../../plugin");
 const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [relative(ROOT, join(dir, f))]));
@@ -11,7 +12,7 @@ const SERVER = readFileSync(join(import.meta.dirname, "../../src/mcp/server.ts")
 
 describe("the plugin", () => {
   it("holds only its manifest, its connector, its commands and its papers", () => {
-    const extra = files(ROOT).filter((f) => !/^(\.claude-plugin\/(plugin\.json|icon\.png)|\.mcp\.json|README\.md|CHANGELOG\.md|LICENSE|commands\/[a-z-]+\.md|skills\/get-started\/SKILL\.md)$/.test(f));
+    const extra = files(ROOT).filter((f) => !/^(\.claude-plugin\/(plugin\.json|icon\.png)|\.mcp\.json|README\.md|CHANGELOG\.md|LICENSE|commands\/[a-z-]+\.md|skills\/(get-started|ledger-desk-month-close)\/SKILL\.md)$/.test(f));
     expect(extra).toEqual([]);
   });
   it("has one server, our production connector, and no header or key", () => {
@@ -36,6 +37,14 @@ describe("the plugin", () => {
     expect(skill).toMatch(/^---\nname: get-started\ndescription: .{40,1024}\n---\n/);
     for (const t of ["try_sample_client", "start_month"]) expect(skill).toContain(`Wait for their yes, then call \`${t}\``);
     expect(skill).toContain("You can't approve or sign");
+  });
+  it("the month-close guide in it is the exact text the expert approved, and names only real tools", () => {
+    const guide = sharedSkills().find((s) => s.name === "ledger-desk-month-close");
+    // An approval taken back takes the guide out of the plugin too.
+    expect(guide?.approved, "The approval was taken back: take the guide out of venture/plugin and give the plugin a new version.").toBeTruthy();
+    const words = read("skills/ledger-desk-month-close/SKILL.md");
+    expect(fingerprintOf({ "SKILL.md": words })).toBe(guide!.approved!.fingerprint);
+    for (const [, tool] of words.matchAll(/`([a-z]+_[a-z_]+)`/g)) expect(SERVER, tool).toContain(`name: "${tool}"`);
   });
   it("its version is in the changelog", () => {
     expect(read("CHANGELOG.md")).toContain(`## ${(JSON.parse(read(".claude-plugin/plugin.json")) as { version: string }).version}`);

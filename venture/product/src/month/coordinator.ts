@@ -575,6 +575,9 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
         return sql.exec<Row>("SELECT 1 AS x FROM usage_calls WHERE call_id = ?", c.callId).toArray().length === 0;
       });
       for (const c of fresh) if (!/^\d{1,18}$/.test(c.costMicros)) throw new Error("A model call's cost must be a whole number of millionths, never below zero.");
+      // Kept and charged all the same: the money was spent. The log says whose cost can't be told, so it is found that day.
+      const unnamed = fresh.filter((c) => !c.worker);
+      if (unnamed.length) logJob(unnamed[0]!.correlationId, { event: "usage_without_worker", firm: firmId, calls: unnamed.length, say: "A model call was kept without its worker's name." }, "warn");
       const counted = this.count(fresh.reduce((sum, c) => sum + BigInt(c.costMicros), 0n));
       for (const { costMicros, ...c } of fresh) {
         const row: CallRow = { ...c, cost: microsToDecimal(BigInt(costMicros)), budgetMonth: counted.month, counted: counted.allowed };

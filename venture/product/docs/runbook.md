@@ -45,7 +45,7 @@ Then close the address as in incident 5, write down the time, and keep calling. 
 | | Staging (made-up firms, drills) | Production |
 | --- | --- | --- |
 | Ledger Desk | `https://ledger-desk-staging.mr-junaid-ca.workers.dev` | `https://ledger-desk-prod.mr-junaid-ca.workers.dev` |
-| Status page | `https://ledger-desk-staging-status.mr-junaid-ca.workers.dev` | `https://ledger-desk-status.mr-junaid-ca.workers.dev` (not deployed yet) |
+| Status page | `https://ledger-desk-staging-status.mr-junaid-ca.workers.dev` | `https://ledger-desk-status.mr-junaid-ca.workers.dev` |
 | Worker name in commands | `ledger-desk-staging` | `ledger-desk-prod` |
 
 Commands run in the folder `venture/product`. Ask Claude Code to run them: it shows each one, and the founder says yes to anything that changes production.

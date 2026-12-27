@@ -22,7 +22,7 @@ import { draftEntry } from "../draft/entry";
 import { openDocument } from "../draft/open";
 import { type Action, aRoleWords, hasRole, may, whoMay } from "../auth/roles";
 import { askBooks, type BooksFigure, QUESTIONS } from "../books/ask";
-import { taxLine } from "../books/tax-account";
+import { TAX_IS_NOT_OURS, taxLine } from "../books/tax-account";
 import { totalsOnly, withoutPay } from "../books/pay";
 import { readMonth } from "../needs/month-read";
 import { whatNeedsMe } from "../needs/needs";
@@ -211,6 +211,9 @@ const breakNotes = (workpapers: Workpaper[]): Fact[] => {
 };
 
 const has = (proposals: Proposal[], ...states: string[]) => proposals.some((p) => states.includes(p.state));
+
+/** For another company's AI app, about a month nobody has started. */
+const ASK_BEFORE_START = "This month has not started. Don't call start_month in this turn: ask the person in the chat whether to start it, naming the client and the month, and wait for their answer. Call start_month only after they say yes to that.";
 
 /** Step 24: who acts next and when, from the month's own state. Null where nothing new can be said truly. */
 async function nextFor(ctx: ToolContext, args: { clientId: string; month: string }, proposals: Proposal[]) {
@@ -438,7 +441,10 @@ export const whatNeedsMeTool = define({
     if (!r.ok) return refused(r);
     const month: MonthView = capLists({ view: "month", clientId: args.clientId, month: args.month, stage: stage(proposals, workpapers, Boolean(brief), next, ended), ...(next ? { next: next.say } : {}), land: landOn(roles, r.view.counts), roles: [...roles], totalsOnly: counts, asOf: ctx.now().toISOString(), links: 0, ...r.view });
     // Our own chat has no screen. In another company's AI app the month may also show as a screen, which already says all of it.
-    const onScreen = ctx.viaApp ? { next: "If the person can see Ledger Desk's month screen for this month, it already shows all of this: say only where the month stands, in one line. If not, give them the list." } : {};
+    // A month nobody has started: the guide our expert approved says to ask first, and an app went on to start_month by itself
+    // (staging, 27 December 2026). Our server asks again before anything starts, whatever the app does.
+    const mayStart = state === "not_started" && may(roles, "start_month");
+    const onScreen = ctx.viaApp ? { next: `If the person can see Ledger Desk's month screen for this month, it already shows all of this: say only where the month stands, in one line. If not, give them the list.${mayStart ? ` ${ASK_BEFORE_START}` : ""}` } : {};
     if (counts) return { text: `${stands}\n${r.say}`, facts: [{ kind: "note", say: `${stands}\n${r.say}`, lookedUp: "how_it_stood" }], month, ...onScreen };
     const links = may(roles, "approval_links") ? await openLinks(ctx, args, proposals) : [];
     const sign = may(roles, "sign") ? await ctx.signLink?.(args.clientId, args.month) : null;
@@ -545,7 +551,9 @@ export const explainBalanceTool = define({
   readOnly: true,
   async run(ctx, args) {
     const r = await explainBalance({ door: ctx.door, store: ctx.store }, ctx.caller, args, await seesTotalsOnly(ctx, args.clientId));
-    return { text: r.say, facts: [{ kind: r.ok ? "note" : "refused", say: r.say }] };
+    // Seen on staging, 27 December 2026: asked how much sales tax is owed, an AI app gave this balance beside "we can't tell".
+    // So the answer says what to do with it. Our own next step, kept apart from words that may be a stranger's.
+    return { text: r.say, facts: [{ kind: r.ok ? "note" : "refused", say: r.say }], ...(r.ok && r.tax ? { next: TAX_IS_NOT_OURS } : {}) };
   },
 });
 

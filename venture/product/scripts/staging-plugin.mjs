@@ -1,5 +1,5 @@
 // Step 40: the plugin itself, in Claude Code, against STAGING, with made-up firms. Two parts:
-// 1. install: a real install and an update from 0.1.0 to 0.1.1, from a throwaway marketplace, in a throwaway Claude
+// 1. install: a real install and an update to a next version, from a throwaway marketplace, in a throwaway Claude
 //    settings folder, so the founder's own Claude is not touched.
 // 2. use: a copy of the plugin whose one address is swapped for a small stand-in on this computer. The stand-in adds the
 //    sign-in, passes everything on unchanged and writes down each tool called. Both commands run for a firm whose month
@@ -34,9 +34,10 @@ const version = () => /ledger-desk@ledger-desk-try[\s\S]*?Version: (\S+)/.exec(c
 cc("marketplace", "add", market);
 cc("install", "ledger-desk@ledger-desk-try");
 note(`Installed: version ${version()}`);
+const NEXT = "99.0.0";
 const manifest = join(market, "ledger-desk/.claude-plugin/plugin.json");
-writeFileSync(manifest, readFileSync(manifest, "utf8").replace('"0.1.0"', '"0.1.1"'));
-note(`After 0.1.1 is put in the marketplace folder, before the person updates: version ${version()}`);
+writeFileSync(manifest, readFileSync(manifest, "utf8").replace(/"version": "[^"]+"/, `"version": "${NEXT}"`));
+note(`After ${NEXT} is put in the marketplace folder, before the person updates: version ${version()}`);
 cc("marketplace", "update", "ledger-desk-try");
 cc("update", "ledger-desk@ledger-desk-try");
 note(`After the person updates: version ${version()}`);

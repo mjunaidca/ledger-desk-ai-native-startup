@@ -91,6 +91,13 @@ const LIST = [
   ["tax: an explained balance says it is not the tax owed", "explain_balance on the sales tax account says what the figure is, to the AI and as a line for the person", "test/tax-balance.test.ts", "src/prove/explain.ts", "...(tax ? [tax] : [])", ""],
   ["tax: the list of accounts says it too", "every tool whose answer holds that balance carries the line too", "test/tax-balance.test.ts", "src/tools/index.ts", "${a.currency}`), ...taxLines(rows)]", "${a.currency}`)]"],
   ["tax: known by name where the numbers are the client's own", "by the chart's number, or by name where the client has numbers of its own; a tax that is a cost is not one", "test/tax-balance.test.ts", "src/books/tax-account.ts", '/\\btax(es)?\\b/i.test(a.name ?? "")', "false"],
+  ["names: the weekly learning's calls", "the weekly learning: dream", "test/usage/every-call-named.test.ts", "src/learning/model.ts", "...LEARNING, model,", "model,"],
+  ["names: the search's calls", "the search: its embeddings and its second check", "test/usage/every-call-named.test.ts", "src/search/embed-spend.ts", "...o.job, ...SEARCH,", "...o.job,"],
+  ["names: a call without one is seen", "a call that still comes without a name is kept and charged, and the log says so the same day", "test/usage/every-call-named.test.ts", "src/month/coordinator.ts", "if (unnamed.length) logJob", "if (false) logJob"],
+  ["ask first: a tax question gets no amount", "beside a tax account's balance, the next step is to give no amount and name the client's accountant", "test/say-first.test.ts", "src/tools/index.ts", "...(r.ok && r.tax ? { next: TAX_IS_NOT_OURS } : {})", ""],
+  ["ask first: only beside a tax account", "beside any other balance it says nothing", "test/say-first.test.ts", "src/tools/index.ts", "r.ok && r.tax ?", "r.ok ?"],
+  ["ask first: a month nobody started", "a month nobody started: a reviewer's app is told to ask first", "test/say-first.test.ts", "src/tools/index.ts", "const mayStart = state", "const mayStart = false && state"],
+  ["ask first: not for a running month", "a running month is never called not started", "test/say-first.test.ts", "src/tools/index.ts", 'const mayStart = state === "not_started" && ', "const mayStart = "],
 ];
 const BREAKS = LIST.map(([name, , ...rest]) => [name, ...rest]);
 const EXPECTED = Object.fromEntries(LIST.map(([name, test]) => [name, test]));
