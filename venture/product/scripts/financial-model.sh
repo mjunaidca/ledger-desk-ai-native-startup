@@ -5,5 +5,5 @@
 # Assumed by Claude: None.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-npx esbuild scripts/financial-model-run.ts --bundle --platform=node --format=esm --packages=external --outfile=.wrangler/tmp/financial-model-run.mjs --log-level=warning
-node .wrangler/tmp/financial-model-run.mjs
+# The built code goes straight to Node and is never a file, so two runs at once can't read each other's half-written one.
+npx esbuild scripts/financial-model-run.ts --bundle --platform=node --format=esm --packages=external --log-level=warning | node --input-type=module -

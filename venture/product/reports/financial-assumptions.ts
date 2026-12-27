@@ -89,6 +89,8 @@ const once = (name: string) => {
   const c = ONE_OFF.find((o) => o.name === name) ?? missing(name);
   return `${dollars(c.amount)} once, ${c.when === "start" ? "in month 1" : "when the first firm starts"}`;
 };
+/** "$250,000", or "$4 million" from a million up. */
+const round = (v: string) => (Number(v) >= 1_000_000 ? `$${Number(v) / 1_000_000} million` : `$${Number(v).toLocaleString("en-US")}`);
 export const ASSUMPTIONS: Assumption[] = [
   { what: "Customers today", value: "0", label: "measured", from: "venture/docs/funnel.md" },
   { what: "Price, up to 200 transactions", value: `$${FILES.small.price}`, label: "founder", from: "venture/docs/pricing.md; nobody has paid it" },
@@ -124,9 +126,9 @@ export const ASSUMPTIONS: Assumption[] = [
   { what: "When income counts as recurring", value: `from a firm's ${RECURRING_FROM_MONTH}th month`, label: "assumed", from: "after the first three-month check in venture/docs/renewal.md" },
   { what: "A training session", value: `$${TRAINING.price}, costing $${TRAINING.cost} of our time (3 hours at $${UNIT.supportHourly}) and $${TRAINING.fee} in fees, kept back when the firm pays`, label: "assumed", from: "no price is set and nobody has asked for one" },
   { what: "The founder's time selling", value: "$0", label: "assumed", from: "inside the founder's pay; no money for advertising or travel is counted" },
-  { what: "The three rounds", value: "$250,000 at $1 million, $1 million at $4 million, $3 million at $12 million, each before the money", label: "assumed", from: "round numbers to show the sums, not offers or market rates" },
-  { what: "Option pool", value: "10 percent after each round", label: "assumed", from: "a round number to show the sums" },
-  { what: "A company's value", value: "2.6 times a year's revenue", label: "founder", from: "venture/docs/market.md, section 6" },
+  { what: "The three rounds", value: `${ROUNDS.map((r) => `${round(r.raised)} at ${round(r.preMoney)}`).join(", ")}, each before the money`, label: "assumed", from: "round numbers to show the sums, not offers or market rates" },
+  { what: "Option pool", value: `${[...new Set(ROUNDS.map((r) => r.poolPercent))].join(" and ")} percent after each round`, label: "assumed", from: "a round number to show the sums" },
+  { what: "A company's value", value: `${REVENUE_MULTIPLE} times a year's revenue`, label: "founder", from: "venture/docs/market.md, section 6" },
 ];
 
 /** Build or rent: what the rented harness could save or cost for one file a month, at most (venture/docs/foundation-memo.md). */

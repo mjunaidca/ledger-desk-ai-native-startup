@@ -33,6 +33,15 @@
 | The pilot's deletion, consent and support access are ready | Deletion is built (step 30). No request is sent and no reply exists |
 | Final scan, spend limit, independent practice attempt | The scan result is in the session log (12 December). The other two were not rechecked |
 
+## Two of these closed on 27 December 2026
+
+*Added by Claude. The rows above and below are kept as they stood on 25 December.*
+
+- **Where authority comes from for a signed link and a scheduled run:** now a section of `venture/product/spec.md`, for all seven doors, with the tests that show each. This also closes the open half of fix 2.
+- **Main descriptions that said QuickBooks only:** `venture/product/AGENTS.md`, "The slice", now says our own ledger, an export, or the QuickBooks adapter, which is switched off.
+
+Still open: a spec worked out with the expert, evidence from firms for the spreadsheet decision, client consent, and support access.
+
 ## Codex's five fixes
 
 1. Spec rewritten with the expert: not done yet.
