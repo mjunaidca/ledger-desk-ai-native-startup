@@ -18,7 +18,7 @@
 | Cloudflare | $5.00 (entered by hand) | $5.00 | None |
 | Neon | $0.00 (entered by hand) | $0.00 | None |
 
-**What it also showed:** 46 of the 54 calls have no worker recorded, because the worker's name is only kept since step 29. So the split by worker can't be trusted for December.
+**What it also showed:** 46 of the 54 calls have no worker recorded, because the worker's name is only kept since step 29. So the split by worker can't be trusted for December. *(27 December 2026: that reason holds for 14 of the 46. The other 32 are search calls that are still saved without a name: [December by worker](december-by-worker.md).)*
 
 **Before it ran:** production was backed up and the backup restored and compared (75 of 75 tables), the new table was tried and rolled back, then added.
 

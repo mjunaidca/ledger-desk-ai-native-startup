@@ -127,9 +127,11 @@ One Gilsdorf round by Claude: **8 out of 10**. One review by Codex, which gives 
 
 **Why December can't be split by worker, and from when a month can.** 46 of December's 54 calls carry no worker's name, because the name was not kept before step 29. Step 29's code has been on production since 22 December, with [step 30's release](../step-30-tenant-walls-and-deletion/NOTES.md). The rows before that can't be repaired: guessing a name afterwards would make evidence up. **January 2027 is the first whole month that can be split.** The report protects itself: it puts calls without a name on their own line and counts them, so a gap in a later month would show. No total changes, and neither does the grade.
 
+**Corrected on 27 December 2026, by Claude, from production's own rows** ([December by worker](evidence/december-by-worker.md)). The paragraph above is wrong in two places. Only 14 of the 46 calls are older than the name. The other 32 are the search's calls of 23 December, and our code still saves those without a name. So January 2027 will not split fully either, until that is repaired; what is missing would be small, a little over 1 percent of December's cost. By name, `close` cost $0.111315 of $0.265009. $0.153406 has no name and is given to no worker. All of it is our own use, on made-up clients.
+
 ## Assumed by Claude
 
-- January 2027 has not run yet. That each call will carry a name rests on the code and its tests, not on production's rows, which Claude did not read today.
+- January 2027 has not run yet. That each call will carry a name rests on the code and its tests, not on production's rows, which Claude did not read today. *(27 December 2026: the rows were read, and this was wrong for search.)*
 - "Accepting your recs" was read as a yes to option b and to the separate working copy, the two things Claude had just recommended.
 - "Now you run these" was read as a yes to both commands, the production table and the report.
 - I answered the practice questions without looking at the key.
