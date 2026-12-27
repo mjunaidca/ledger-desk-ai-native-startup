@@ -1,0 +1,13 @@
+The masking test, broken on purpose. 27 December 2026, 06:17 to 06:21 UTC. Dry runs on copies outside the repo; no AI model asked, no money.
+
+Unbroken: 21 of 21 tests pass as typed, 21 of 21 hidden. judge.mjs: 14 of 14. score-tests.mjs: 4 of 4.
+
+NOTICED  the hidden arm sends the words as typed: 18 tests failed, "the model was sent the words this arm says"
+NOTICED  a message was never put through the filter: 1 test failed, the message was not handled
+NOTICED  a right answer that the books don't give: 1 test failed in each arm
+NOTICED  a right entry that doesn't balance: 1 test failed in each arm, the product refused to draft it
+NOTICED  a cap too small for one request ($0.01): 0 requests sent, all 20 messages stopped in each arm
+
+5 of 5 noticed.
+
+Assumed by Claude: None

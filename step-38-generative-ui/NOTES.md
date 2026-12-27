@@ -26,6 +26,7 @@ On staging since 24 December; production did not have it then. *(Added 26 Decemb
 | Full tests, 24 December 2026, on the final code, joined with steps 36 and 37 and step 35's fix | All 1,917 Workers tests and all 842 database tests pass; the typecheck and the architecture check pass |
 | Second AI review | Codex found nine faults on 24 December: eight fixed, one explained on the screen ([review and fixes](evidence/codex-review.md)) |
 | Twenty test questions | Drafted by Claude in `evals/intents.jsonl`, approved by me on 24 December. They run on their own (`CONNECTOR_SET=intents`), so the release rule I set in step 34, 38 of 40, does not change. **First run, 24 December: 14 of 20, below the bar of 17** ($0.30, [report](evidence/intents-run-1.md)). In three (d08, d16, d17) the AI asked a plain tool once for each client instead of showing one screen. In three (d10, d13, d15) "mock samples" could mean both `mock_sample` and `mock_sample_2`, and it showed both. I kept the questions as they were, and only the tool's description was changed. **Second run: 17 of 20, exactly at the bar** ($0.28, [report](evidence/intents-run-2.md)). The three plain-tool misses are fixed. d13 and d15 still show both sample clients, and d04 is a new miss: it showed two rankings where a comparison was expected. One run each, so a third could land on either side of 17 |
+| **Questions nothing was tuned on, 27 December 2026** | **19 of 20 right; 17 were needed** ($0.71, [plan](evidence/unseen/PLAN.md), [report](evidence/unseen/run-1.md)). Each was asked three times on staging, and 57 of 60 answers were right. The one miss, u09, missed all three times: for "show me mock sample 2 spending, november against october" the AI gave the comparison in words and opened no screen. Nothing was changed because of it. An AI (Claude) wrote the questions and the right answers, after reading the twenty above. They are not an expert's or a customer's. They stay in the evidence folder, beside step 34's set and not yet inside `evals/` |
 | Which tool the AI picks | 18 of 20 right on the final wording ($0.40), and 19 of 20 before the wording changed ($0.40). Misses: `t15`, told the answer to an open question, the AI looked at the month first instead of saving the answer; `t07`, for one client's fuel in one month it opened a dashboard figure instead of the plain answer |
 | Staging | Deployed on 24 December with my yes ([record](evidence/staging-release.txt)). Every part answers for two made-up firms, and another firm's client refuses the whole screen ([result](evidence/staging-dashboard.txt)). The older tools still match the oracle ([result](evidence/staging-oracle.txt)) |
 | **Slow with many clients** | Three clients took about 6 seconds. Twenty would take about 28, worked out and not measured. Most of it is reading one client's month, which already took 3 to 4 seconds in `what_needs_me`. **My decision:** fix it before a firm with more than eight clients starts, and look at it again at step 51 (27 December) |
@@ -49,7 +50,8 @@ The step asks for no production release of its own. This one also carries step 3
 | What | Cost | Source |
 | --- | --- | --- |
 | Two runs of the twenty questions and two tool-choice recordings | about $1.37 | this step's `NOTES.md`: "about $1.37 in all" |
-| **Recorded in all** | **about $1.37** | The row above |
+| Added 27 December 2026: the 20 unseen questions, three times each | $0.71 | [report](evidence/unseen/run-1.md) |
+| **Recorded in all** | **about $2.08** | The rows above |
 | Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
 | Hosting, database and GitHub | Not recorded | Not split by step |
 
@@ -127,4 +129,5 @@ We would time the board as soon as it first worked, and fix the speed before add
 - "Do all" covers drafting, building and free tests, not a deploy or a paid run.
 - The self-grade table is this step's one Gilsdorf round; its heading was renamed on 25 December 2026 to say so, with the points unchanged.
 - 27 December 2026: "under 3" in my last line is read as seconds on staging, for the board of three clients, which is what step 47 measured.
+- 27 December 2026: the unseen questions' pass mark, 17 of 20 with two of three answers right, was Claude's pick before the run. Putting the questions into `evals/` is left until after the release, because a change there starts a paid check.
 - 25 December 2026: [`guesses-to-test.md`](guesses-to-test.md) is Claude's draft. The number of conversations and the rule for dropping a part are left open in it.

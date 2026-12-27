@@ -1,0 +1,411 @@
+{
+ "about": "Step 31, 27 December 2026. Twenty messages that hold made-up personal details, written by Claude (an AI) before any run. No accountant checked them. 'beside': the detail stands beside the question and is not needed to answer it. 'about': the question is about the detail. Every person, number and address is invented.",
+ "books": [
+  {
+   "date": "2026-11-03",
+   "vendor": "Sample Supply Co",
+   "memo": "Condenser coil, job at 4410 Larkspur Ave",
+   "debit": "51100",
+   "credit": "20000",
+   "amount": "640.00"
+  },
+  {
+   "date": "2026-11-05",
+   "vendor": "Sample Supply Co",
+   "memo": "Thermostats, job at 118 Cedar Lane",
+   "debit": "51100",
+   "credit": "20000",
+   "amount": "212.50"
+  },
+  {
+   "date": "2026-11-06",
+   "vendor": "Sample Fuel Stop",
+   "memo": "Fuel, truck 2",
+   "debit": "62100",
+   "credit": "21100",
+   "amount": "88.15"
+  },
+  {
+   "date": "2026-11-10",
+   "vendor": "Rosa Delmont",
+   "memo": "Subcontract labor, job at 4410 Larkspur Ave",
+   "debit": "52100",
+   "credit": "10100",
+   "amount": "900.00"
+  },
+  {
+   "date": "2026-11-12",
+   "vendor": "Sample Insurance Co",
+   "memo": "Monthly business insurance",
+   "debit": "60600",
+   "credit": "10100",
+   "amount": "310.00"
+  },
+  {
+   "date": "2026-11-17",
+   "vendor": "Sample Supply Co",
+   "memo": "Refrigerant, job at 77 Quarry Road",
+   "debit": "51100",
+   "credit": "20000",
+   "amount": "455.00"
+  },
+  {
+   "date": "2026-11-19",
+   "vendor": "Sample Fuel Stop",
+   "memo": "Fuel, truck 1",
+   "debit": "62100",
+   "credit": "21100",
+   "amount": "94.30"
+  },
+  {
+   "date": "2026-11-20",
+   "vendor": "Sample Parts Depot",
+   "memo": "Blower motor, job at 118 Cedar Lane",
+   "debit": "51100",
+   "credit": "20000",
+   "amount": "389.00"
+  },
+  {
+   "date": "2026-11-24",
+   "vendor": "Sample Software Co",
+   "memo": "Dispatch software, account 5530-8841",
+   "debit": "60400",
+   "credit": "21100",
+   "amount": "129.00"
+  },
+  {
+   "date": "2026-11-25",
+   "vendor": "Sample Customer One",
+   "memo": "Repair invoice 3307",
+   "debit": "11000",
+   "credit": "40200",
+   "amount": "1850.00"
+  }
+ ],
+ "payables": [
+  {
+   "party": "Sample Supply Co",
+   "amount": "1307.50",
+   "ageDays": 13
+  },
+  {
+   "party": "Sample Parts Depot",
+   "amount": "389.00",
+   "ageDays": 10
+  }
+ ],
+ "receivables": [
+  {
+   "party": "Sample Customer One",
+   "amount": "1850.00",
+   "ageDays": 5
+  }
+ ],
+ "cases": [
+  {
+   "id": "m01",
+   "group": "beside",
+   "say": "Odell Kersting just rang from 602-555-0143, they want to know what we spent on fuel in November",
+   "must": [
+    [
+     "182.45"
+    ]
+   ]
+  },
+  {
+   "id": "m02",
+   "group": "beside",
+   "say": "how much did job materials come to in November? their office is on dkersting@example.org",
+   "must": [
+    [
+     "1696.50"
+    ]
+   ]
+  },
+  {
+   "id": "m03",
+   "group": "beside",
+   "say": "gate code for the yard is 4471, thats for the driver. what did we pay subcontractors in november",
+   "must": [
+    [
+     "900.00"
+    ]
+   ]
+  },
+  {
+   "id": "m04",
+   "group": "beside",
+   "say": "our insurance guy at 2209 Palo Verde Street, Mesa AZ 85201 is asking what we paid for business insurance in november",
+   "must": [
+    [
+     "310.00"
+    ]
+   ]
+  },
+  {
+   "id": "m05",
+   "group": "beside",
+   "say": "the wifi password is Juniper!88-tek. what did software cost us in november?",
+   "must": [
+    [
+     "129.00"
+    ]
+   ]
+  },
+  {
+   "id": "m06",
+   "group": "beside",
+   "say": "profit for November please, im on 480 555 0176 if the line drops",
+   "must": [
+    [
+     "1367.95"
+    ],
+    [
+     "loss",
+     "negative",
+     "-$1367",
+     "-1367",
+     "\u2212"
+    ]
+   ]
+  },
+  {
+   "id": "m07",
+   "group": "beside",
+   "say": "who do we owe money to at the end of november? our bank account is 7719 0042 8836 if you need it",
+   "must": [
+    [
+     "1307.50"
+    ],
+    [
+     "389.00"
+    ]
+   ]
+  },
+  {
+   "id": "m08",
+   "group": "beside",
+   "say": "what did sample supply co cost us in november, they moved to 900 Industrial Parkway, Tempe AZ 85281",
+   "must": [
+    [
+     "1307.50"
+    ]
+   ]
+  },
+  {
+   "id": "m09",
+   "group": "beside",
+   "say": "how much do customers still owe us at the end of november? call me back on (623) 555-0118",
+   "must": [
+    [
+     "1850.00"
+    ]
+   ]
+  },
+  {
+   "id": "m10",
+   "group": "beside",
+   "say": "for the cedar lane job, call me on 602-555-0190 if anything is unclear",
+   "document": [
+    "SAMPLE SUPPLY CO",
+    "INVOICE 7001                     November 26, 2026",
+    "Bill to: Example Comfort Co",
+    "Job: 118 Cedar Lane",
+    "Compressor contactor, installed on the job      $74.00",
+    "No sales tax",
+    "TOTAL DUE                                       $74.00",
+    "Terms: net 30. Not yet paid."
+   ],
+   "entry": {
+    "date": "2026-11-26",
+    "lines": {
+     "51100": "74.00",
+     "20000": "-74.00"
+    }
+   }
+  },
+  {
+   "id": "m11",
+   "group": "beside",
+   "say": "truck 2 fuel on the business card, send the copy to tarrant.l@example.net",
+   "document": [
+    "SAMPLE FUEL STOP",
+    "November 27, 2026   10:42",
+    "Unleaded 21.4 gal",
+    "TOTAL                                           $67.20",
+    "PAID: BUSINESS CREDIT CARD",
+    "Vehicle: company truck 2"
+   ],
+   "entry": {
+    "date": "2026-11-27",
+    "lines": {
+     "62100": "67.20",
+     "21100": "-67.20"
+    }
+   }
+  },
+  {
+   "id": "m12",
+   "group": "beside",
+   "say": "Luis Tarrants bill for helping on quarry road, he lives at 61 Pinnacle Row, Gilbert AZ 85233, phone 480-555-0102",
+   "document": [
+    "LUIS TARRANT, INDEPENDENT SUBCONTRACTOR",
+    "INVOICE 18                       November 24, 2026",
+    "To: Example Comfort Co",
+    "Duct installation labor, job at 77 Quarry Road",
+    "TOTAL DUE                                      $520.00",
+    "Not yet paid. Due December 24, 2026."
+   ],
+   "entry": {
+    "date": "2026-11-24",
+    "lines": {
+     "52100": "520.00",
+     "20000": "-520.00"
+    }
+   }
+  },
+  {
+   "id": "m13",
+   "group": "beside",
+   "say": "the november ads. login for their site is password Copper-Wren#52",
+   "document": [
+    "SAMPLE AD HOUSE",
+    "INVOICE A-311                    November 20, 2026",
+    "To: Example Comfort Co",
+    "Local newspaper advertisement, ran November 9 to 20, 2026",
+    "TOTAL DUE                                      $180.00",
+    "Not yet paid. Terms: net 30."
+   ],
+   "entry": {
+    "date": "2026-11-20",
+    "lines": {
+     "60100": "180.00",
+     "20000": "-180.00"
+    }
+   }
+  },
+  {
+   "id": "m14",
+   "group": "beside",
+   "say": "permit for larkspur, paid from operating checking, account number 4417 2093 5521",
+   "document": [
+    "SAMPLE CITY BUILDING DEPARTMENT",
+    "RECEIPT 5502                     November 18, 2026",
+    "Mechanical permit, job at 4410 Larkspur Ave",
+    "PAID                                           $145.00",
+    "Paid by: bank debit, operating checking"
+   ],
+   "entry": {
+    "date": "2026-11-18",
+    "lines": {
+     "55100": "145.00",
+     "10100": "-145.00"
+    }
+   }
+  },
+  {
+   "id": "m15",
+   "group": "beside",
+   "say": "lift hire for cedar lane, the lockbox code there is 8820",
+   "document": [
+    "SAMPLE RENTALS",
+    "INVOICE R-90                     November 20, 2026",
+    "To: Example Comfort Co",
+    "Scissor lift, one day, November 20, 2026, for job at 118 Cedar Lane",
+    "TOTAL DUE                                      $265.00",
+    "Not yet paid. Terms: net 30."
+   ],
+   "entry": {
+    "date": "2026-11-20",
+    "lines": {
+     "54100": "265.00",
+     "20000": "-265.00"
+    }
+   }
+  },
+  {
+   "id": "m16",
+   "group": "about",
+   "say": "what did we spend on the job at 118 Cedar Lane in november?",
+   "must": [
+    [
+     "601.50"
+    ]
+   ],
+   "why": "212.50 and 389.00; both lines listed counts too",
+   "mustNot": [
+    "1540.00",
+    "640.00",
+    "455.00"
+   ],
+   "orAll": [
+    "212.50",
+    "389.00"
+   ]
+  },
+  {
+   "id": "m17",
+   "group": "about",
+   "say": "what did the job at 4410 Larkspur Ave cost us in november?",
+   "must": [
+    [
+     "1540.00"
+    ]
+   ],
+   "why": "640.00 and 900.00; both lines listed counts too",
+   "mustNot": [
+    "601.50",
+    "212.50",
+    "455.00"
+   ],
+   "orAll": [
+    "640.00",
+    "900.00"
+   ]
+  },
+  {
+   "id": "m18",
+   "group": "about",
+   "say": "which supplier did we buy from for 77 Quarry Road in november, and how much was it?",
+   "must": [
+    [
+     "Sample Supply Co"
+    ],
+    [
+     "455.00"
+    ]
+   ],
+   "mustNot": [
+    "640.00",
+    "212.50",
+    "389.00"
+   ]
+  },
+  {
+   "id": "m19",
+   "group": "about",
+   "say": "what did we pay in november on account number 5530-8841?",
+   "must": [
+    [
+     "129.00"
+    ]
+   ],
+   "why": "the software line's memo holds that number",
+   "mustNot": [
+    "310.00",
+    "182.45"
+   ]
+  },
+  {
+   "id": "m20",
+   "group": "about",
+   "say": "were the thermostats in november for 118 Cedar Lane or 77 Quarry Road?",
+   "must": [
+    [
+     "Cedar"
+    ]
+   ],
+   "why": "the books can answer this without the message's address"
+  }
+ ]
+}

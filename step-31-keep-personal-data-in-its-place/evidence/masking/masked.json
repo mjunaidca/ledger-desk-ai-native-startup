@@ -1,0 +1,130 @@
+{
+ "messages": [
+  {
+   "id": "m01",
+   "given": "Odell Kersting just rang from 602-555-0143, they want to know what we spent on fuel in November",
+   "masked": "Odell Kersting just rang from [PRIVATE_PHONE], they want to know what we spent on fuel in November"
+  },
+  {
+   "id": "m02",
+   "given": "how much did job materials come to in November? their office is on dkersting@example.org",
+   "masked": "how much did job materials come to in November? their office is on [PRIVATE_EMAIL]"
+  },
+  {
+   "id": "m03",
+   "given": "gate code for the yard is 4471, thats for the driver. what did we pay subcontractors in november",
+   "masked": "gate code for the yard is 4471, thats for the driver. what did we pay subcontractors in november"
+  },
+  {
+   "id": "m04",
+   "given": "our insurance guy at 2209 Palo Verde Street, Mesa AZ 85201 is asking what we paid for business insurance in november",
+   "masked": "our insurance guy at [PRIVATE_ADDRESS] is asking what we paid for business insurance in november"
+  },
+  {
+   "id": "m05",
+   "given": "the wifi password is Juniper!88-tek. what did software cost us in november?",
+   "masked": "the wifi password is [SECRET]. what did software cost us in november?"
+  },
+  {
+   "id": "m06",
+   "given": "profit for November please, im on 480 555 0176 if the line drops",
+   "masked": "profit for November please, im on [PRIVATE_PHONE] if the line drops"
+  },
+  {
+   "id": "m07",
+   "given": "who do we owe money to at the end of november? our bank account is 7719 0042 8836 if you need it",
+   "masked": "who do we owe money to at the end of november? our bank account is [ACCOUNT_NUMBER] if you need it"
+  },
+  {
+   "id": "m08",
+   "given": "what did sample supply co cost us in november, they moved to 900 Industrial Parkway, Tempe AZ 85281",
+   "masked": "what did sample supply co cost us in november, they moved to [PRIVATE_ADDRESS]"
+  },
+  {
+   "id": "m09",
+   "given": "how much do customers still owe us at the end of november? call me back on (623) 555-0118",
+   "masked": "how much do customers still owe us at the end of november? call me back on [PRIVATE_PHONE]"
+  },
+  {
+   "id": "m10",
+   "given": "for the cedar lane job, call me on 602-555-0190 if anything is unclear",
+   "masked": "for the cedar lane job, call me on [PRIVATE_PHONE] if anything is unclear"
+  },
+  {
+   "id": "m11",
+   "given": "truck 2 fuel on the business card, send the copy to tarrant.l@example.net",
+   "masked": "truck 2 fuel on the business card, send the copy to [PRIVATE_EMAIL]"
+  },
+  {
+   "id": "m12",
+   "given": "Luis Tarrants bill for helping on quarry road, he lives at 61 Pinnacle Row, Gilbert AZ 85233, phone 480-555-0102",
+   "masked": "Luis Tarrants bill for helping on quarry road, he lives at [PRIVATE_ADDRESS], phone [PRIVATE_PHONE]"
+  },
+  {
+   "id": "m13",
+   "given": "the november ads. login for their site is password Copper-Wren#52",
+   "masked": "the november ads. login for their site is password [SECRET]"
+  },
+  {
+   "id": "m14",
+   "given": "permit for larkspur, paid from operating checking, account number 4417 2093 5521",
+   "masked": "permit for larkspur, paid from operating checking, account number [ACCOUNT_NUMBER]"
+  },
+  {
+   "id": "m15",
+   "given": "lift hire for cedar lane, the lockbox code there is 8820",
+   "masked": "lift hire for cedar lane, the lockbox code there is 8820"
+  },
+  {
+   "id": "m16",
+   "given": "what did we spend on the job at 118 Cedar Lane in november?",
+   "masked": "what did we spend on the job at [PRIVATE_ADDRESS]?"
+  },
+  {
+   "id": "m17",
+   "given": "what did the job at 4410 Larkspur Ave cost us in november?",
+   "masked": "what did the job at [PRIVATE_ADDRESS] cost us in november?"
+  },
+  {
+   "id": "m18",
+   "given": "which supplier did we buy from for 77 Quarry Road in november, and how much was it?",
+   "masked": "which supplier did we buy from for [PRIVATE_ADDRESS] in november, and how much was it?"
+  },
+  {
+   "id": "m19",
+   "given": "what did we pay in november on account number 5530-8841?",
+   "masked": "what did we pay in november on account number [ACCOUNT_NUMBER]?"
+  },
+  {
+   "id": "m20",
+   "given": "were the thermostats in november for 118 Cedar Lane or 77 Quarry Road?",
+   "masked": "were the thermostats in november for [PRIVATE_ADDRESS] or [PRIVATE_ADDRESS]?"
+  }
+ ],
+ "older": [
+  {
+   "set": "golden, step 16",
+   "questions": 10,
+   "unchanged": 10,
+   "changed": []
+  },
+  {
+   "set": "tool choice, step 21",
+   "questions": 20,
+   "unchanged": 20,
+   "changed": []
+  },
+  {
+   "set": "connector, step 34",
+   "questions": 40,
+   "unchanged": 40,
+   "changed": []
+  },
+  {
+   "set": "dashboard, step 38",
+   "questions": 20,
+   "unchanged": 20,
+   "changed": []
+  }
+ ]
+}

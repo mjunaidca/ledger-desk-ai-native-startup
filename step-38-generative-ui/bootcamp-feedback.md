@@ -14,6 +14,7 @@
 | 2026-12-24 | Rewording one tool description took the score from 14 to 17 without touching the questions. 17 is exactly the bar, and one question that had passed now failed. | |
 | 2026-12-24 | The first look in a real app found what no test had: "fuel" gives no figure for a client whose chart has no account 62100. The tests all used a chart that has it. | |
 | 2026-12-24 | Claude Desktop gave the right words and no screen, twice. The older month screen opened. After Claude asked for a full restart, the dashboard opened too. | |
+| 2026-12-27 | Twenty new questions that nothing was tuned on: 19 of 20 right. The one miss was the same all three times, so asking again would not have hidden it. | |
 
 ## Assumed by Claude
 

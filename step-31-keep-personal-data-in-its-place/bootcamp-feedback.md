@@ -12,6 +12,7 @@
 | 2026-12-22 | On 30 new texts the score fell to 15 of 19, and the new texts found two faults: an account code and an amount were hidden. Testing only on the first texts would have hidden both. | |
 | 2026-12-22 | Breaking each guard on purpose: 15 of 16 noticed at first. One test passed with its guard removed, so it was made stricter; then 16 of 16. | |
 | 2026-12-22 | Codex's review found 13 things. The worst: a phone number read from a photo could be kept in a question. My own first example, "call her on 555 0142", was also not hidden until then. | |
+| 2026-12-27 | The older test questions could not measure what hiding does, because they hold nothing to hide. On 20 new messages hiding cost nothing when the detail wasn't needed, and 8 of 10 answers when the question was about it. | |
 
 ## Assumed by Claude
 
