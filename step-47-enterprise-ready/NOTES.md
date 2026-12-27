@@ -181,6 +181,7 @@ Codex: 5 of 10 three times, then 6.75 with an automatic fail for the support mes
 - What I learned: A customer's own sign-in closes one door and opens another, so we must prove whose account it is.
 - What was hard, and how I got past it: Codex found real faults three times after we thought we were done; each now has a test that failed first.
 - What I will learn next on my own: By 31 January 2027 I will ask 3 practices which 1 of our gaps would stop them.
+- On the main decision: "If we don't speed up those screens and all, then how can it work at all?" *(Typed by Muhammad on 25 December 2026, placed here by Claude on 27 December, spelling fixed. It was the objection to leaving the speed for later, and the small speed fix was moved forward because of it.)*
 
 ## Assumed by Claude
 
@@ -190,3 +191,4 @@ Codex: 5 of 10 three times, then 6.75 with an automatic fail for the support mes
 - "The board" in "Done when" is the status board in the AI apps, all clients, measured on staging for a person with three clients.
 - The founder's answer "2a 3a 4a + b 5 looks ok" is recorded as picks; nothing was added to the one risk.
 - Keycloak, run by us with made-up firms, counts as a real provider's software and not as a firm's provider.
+- (27 December 2026) The line on the main decision is a question typed on the day of the decision, not an answer to a reflection question.
