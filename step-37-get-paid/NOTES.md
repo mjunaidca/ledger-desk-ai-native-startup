@@ -105,7 +105,7 @@ Claude's five questions. The answers are my picks.
 4. *What don't you know yet?* "Whether any firm will pay $25 or $37."
 5. *What scares you?* "A wrong bill loses a firm's trust."
 
-**What we agree on** *(summary by Claude)*
+**What we agree on**
 
 1. A firm pays for a signed client month, never for a person or a rejected month.
 2. A signed month can still be wrong, so the dispute and the credit are part of the price.

@@ -4,6 +4,8 @@
 
 **Defence 4:** https://youtu.be/tImO8WUiw6s
 
+Defence 4: planned and reviewed by Muhammad, presented by Claude.
+
 **We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 
 > **Interim verdict.** No real firm has used Ledger Desk. The three step 26 cycles are rehearsals with AI-played firms and are not counted anywhere in the verdict.

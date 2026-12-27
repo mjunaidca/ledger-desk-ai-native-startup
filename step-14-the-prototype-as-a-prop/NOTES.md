@@ -67,7 +67,7 @@ Score: 10 of 10. None marked as a guess. No misses.
 
 ## Codex review (second AI review, I ran it in the Codex app, 7 December 2026)
 
-Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. What it found and what we did (Claude's summary of its review):
+Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. What it found and what we did:
 
 | Codex finding | What we did |
 | --- | --- |
@@ -112,7 +112,7 @@ I asked on 26 December to close this step now. Claude offered one other way, two
 | Prediction 1: "Initially they will feel excited… Do they get stuck, or discover and use it end to end?" | No excitement in my notes. Nobody used a prop end to end that my notes show: S-01 moved around the cash note easily; S-04 and S-05 stopped at the approve page's first screen. |
 | Prediction 2: if most owners tap "I'll handle it myself", the owner is "already in the mode to solve it themselves" | Not tested: no owner tapped anything and no HVAC owner took part. S-01's "wouldn't pay" and S-03's own account of how he checks AI don't measure this prediction. |
 | Risk 1: "No people to show it to" | Happened for owners: none of the five is an HVAC owner or office manager. |
-| Risk 2: "All leads are on email only" | Happened: 132 emails, 0 replies, so every session came from people I know. |
+| Risk 2: "All leads are on email only" | Happened: 132 firms written to (131 by email, one by a contact form), 0 replies, so every session came from people I know. |
 | Risk 3: generic feedback ("it was good, it worked") | Partly: "helpful" (S-01) is generic; "it sounded like a quiz" (S-02) and S-03's way of checking AI are specific. |
 
 ## Co-founder interview at close (11 December 2026; questions by Claude, answers in my words)

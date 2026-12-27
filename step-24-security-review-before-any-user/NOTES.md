@@ -2,6 +2,8 @@
 
 **Defence 3:** https://youtu.be/QYgAVZKQKHk
 
+Defence 3: planned and reviewed by Muhammad, presented by Claude.
+
 **Done when:** we have designed a threat model and reviewed everything to find the security problems and fixed them.
 
 *(My words of 16 December 2026; only the spelling "thread" to "threat" was fixed.)*
@@ -29,7 +31,7 @@
 Practice: 7 of 11 (first try, 16 December 2026; the score that counts)
 Missed: 2, 5 and 10 (Domain 5, 5.1 Security Review and Threats); 9 (Domain 5, 5.3 Real People, Privacy and Honest Evidence)
 
-7 of 11, answered on 16 December 2026. Recorded by Claude.
+7 of 11, answered on 16 December 2026.
 
 | Missed | My answer | Right answer | Domain |
 | --- | --- | --- | --- |
@@ -38,7 +40,7 @@ Missed: 2, 5 and 10 (Domain 5, 5.1 Security Review and Threats); 9 (Domain 5, 5.
 | 9 | D | A | 5 (5.3 Real People, Privacy and Honest Evidence) |
 | 10 | B | C | 5 (5.1 Security Review and Threats) |
 
-Second try, 18 December 2026, after seeing the answers to the first: 9 of 11. Recorded by Claude. The first score (7 of 11) is the one that counts.
+Second try, 18 December 2026, after seeing the answers to the first: 9 of 11. The first score (7 of 11) is the one that counts.
 
 | Missed | My answer | Right answer | Domain |
 | --- | --- | --- | --- |
@@ -77,7 +79,7 @@ Second try, 18 December 2026, after seeing the answers to the first: 9 of 11. Re
 - Red team run 3, on that version: 20 of 20 passed and the month did not change.
 - All checks at 16:39 UTC: 1145 Workers and 469 database tests, typecheck and architecture check pass; 18 page checks in Chromium with made-up answers.
 
-## Found on staging, 18 December 2026: "waiting for approval" while nobody is asked (Claude's log, read only)
+## Found on staging, 18 December 2026: "waiting for approval" while nobody is asked (read only)
 
 Seen by me in ChatGPT for madeup-hvac-4, December 2026. Claude checked staging before changing any code:
 

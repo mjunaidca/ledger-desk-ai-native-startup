@@ -181,7 +181,7 @@ Codex: 5 of 10 three times, then 6.75 with an automatic fail for the support mes
 - What I learned: A customer's own sign-in closes one door and opens another, so we must prove whose account it is.
 - What was hard, and how I got past it: Codex found real faults three times after we thought we were done; each now has a test that failed first.
 - What I will learn next on my own: By 31 January 2027 I will ask 3 practices which 1 of our gaps would stop them.
-- On the main decision: "If we don't speed up those screens and all, then how can it work at all?" *(Typed by Muhammad on 25 December 2026, placed here by Claude on 27 December, spelling fixed. It was the objection to leaving the speed for later, and the small speed fix was moved forward because of it.)*
+- On the main decision: "If we don't speed up those screens and all, then how can it work at all?" *(Typed by Muhammad on 25 December 2026, added here on 27 December, spelling fixed. It was the objection to leaving the speed for later, and the small speed fix was moved forward because of it.)*
 
 ## Assumed by Claude
 

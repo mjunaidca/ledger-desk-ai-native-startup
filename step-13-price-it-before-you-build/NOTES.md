@@ -36,7 +36,7 @@ Practice: 9 of 10. None marked as a guess.
 
 Missed: question 3, Domain 7 (7.1 Pricing per Result and Getting Paid); re-read [Key concepts](README.md#key-concepts).
 
-## What we did (Claude's summary, 11 December 2026)
+## What we did (11 December 2026)
 
 I made the decisions; Claude researched, built and checked as my developer, and Claude's picks are marked. The details are in `venture/docs/decision-log.md`, `venture/toolkit/cost-model/SPEC.md` and `venture/toolkit/accountant-check/README.md`.
 

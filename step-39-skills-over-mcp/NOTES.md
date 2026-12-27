@@ -84,7 +84,7 @@ Claude's five questions. The answers are my picks. No firm has used Ledger Desk,
 5. *What scares you?* "An AI follows a wrong rule that the owner approved without reading it."
    Claude's pushback: the passkey proves who approved, not that they read it.
 
-**What we agree on** *(summary by Claude)*
+**What we agree on**
 
 1. The problem is repeating a client's rules to an AI, and forgetting one.
 2. It should hurt most where several people share a client.

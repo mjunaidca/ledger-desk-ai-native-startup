@@ -55,7 +55,7 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 
 **My paragraph:** I sell one client's month, prepared so that a reviewer can check and sign it, to accounting firms, at $25 for each month they sign, or $37 above 200 transactions and $0.25 more for each one above 400. In step 7 I planned to sell finished books and a weekly cash note to US contractors, for a monthly fee. That changed because 132 firms were written to and none replied, and the people I could really talk to were mostly accountants. Nobody has paid yet.
 
-**Facts to check it against** *(gathered by Claude)*
+**Facts to check it against**
 
 | | Step 7 | Now |
 | --- | --- | --- |
