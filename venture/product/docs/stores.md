@@ -2,7 +2,7 @@
 
 Step 30, first draft, 21 December 2026, written by Claude from the code and the providers' pages. It lists facts. It chooses no retention period and builds nothing: those wait for my answers.
 
-**The company, in this product, is the accounting firm.** Each firm's clients are walled inside it by a second key. "Wall" says what stops a read across firms today. "Tested today" is about crossing firms, not about deletion. No store has a tested deletion yet.
+**The company, in this product, is the accounting firm.** Each firm's clients are walled inside it by a second key. "Wall" says what stops a read across firms today. "Tested today" is about crossing firms; which test covers a store's deletion is in section 9. *(Corrected on 27 December 2026: this line still said that no store had a tested deletion, which stopped being true during step 30.)*
 
 ## 1. Neon Postgres: the firm's records (login `ledger_worker`)
 
@@ -55,7 +55,7 @@ Every table here carries `firm_id` with forced row-level security. The Worker's 
 
 **Added in step 33 (`src/controls/schema.sql`):** `activity_log` (who did what: IDs, fingerprints and role names, never a name or a question), `access_reviews` (each month's list of who can reach what) and `access_review_confirmations` (the owner's yes). Keyed by firm; the app's own role can't read them. They go at the proof stage, with the approvals. `retention_runs` holds only counts of what each clean-up deleted, and names no firm.
 
-**Added in step 42 (`src/brief/schema.sql`), on no real database yet:** `weekly_briefs` (one row for each week: counts and dollars across firms) and `weekly_brief_sends` (when each was sent). No firm and no content, so a firm that leaves has nothing in them to delete.
+**Added in step 42 (`src/brief/schema.sql`), on staging since 24 December 2026; when it reached production is not checked here:** `weekly_briefs` (one row for each week: counts and dollars across firms) and `weekly_brief_sends` (when each was sent). No firm and no content, so a firm that leaves has nothing in them to delete.
 
 **Added in step 47 (`src/sandbox/schema.sql`):** `sandbox_switch` (one row: is the sandbox on, which made-up firm is checked and open, and when a check began). No customer's firm and no content. A sandbox firm's own rows are in the tables above like any firm's, all made up.
 
@@ -87,7 +87,7 @@ The records login has no right to read these tables. There is no row-level rule 
 
 | Store | What it holds | Key | How it could be deleted |
 | --- | --- | --- | --- |
-| R2 bucket `ledger-desk-<place>-evidence` | Documents, receipts, voice notes and their words, import files | Path `evidence/<firm>/<client>/<sha256>` (imports, and step 32's documents for the search as they were sent, unmasked, one folder deeper). Step 46 adds two of our own that hold nothing of a customer: `operations/our-firm`, the ID of the firm our workers started in, and `operations/off-<day>` | List and delete everything under `evidence/<firm>/`. A file that came in through WhatsApp or Telegram goes with its conversation when nothing in the books needs it (`deletion.md`, not released yet) |
+| R2 bucket `ledger-desk-<place>-evidence` | Documents, receipts, voice notes and their words, import files | Path `evidence/<firm>/<client>/<sha256>` (imports, and step 32's documents for the search as they were sent, unmasked, one folder deeper). Step 46 adds two of our own that hold nothing of a customer: `operations/our-firm`, the ID of the firm our workers started in, and `operations/off-<day>` | List and delete everything under `evidence/<firm>/`. A file that came in through WhatsApp or Telegram goes with its conversation when nothing in the books needs it (`deletion.md`, on production since 27 December 2026) |
 | Durable Object `CloseWorker`, one per conversation | The chat itself with the AI, tool calls, drafts not sent yet | Its name; a month's is `month:<Workflow ID>` | Clear the object's storage. Cloudflare can restore an object to [any point in the past 30 days](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) |
 | Durable Object `FirmCoordinator`, one per firm | Locks, the stop switch, spending, approval links, usage waiting to be sent, webhook addresses with their signing secrets, the worker's assignments, pauses and refusals (step 29). In our own firm's object only: our own workers' items, actions and cases, with who answered (step 46) | Its name, `firm:<firm>` | As above |
 | Workflow `monthly-close` | The running month: its key and short answers from each step | ID `close-<firm>-<client>-<month>-<length>` | Stop it and remove it; a finished one is kept [7 days on the Workers Paid plan unless we set another time, 30 days at most](https://developers.cloudflare.com/workflows/reference/limits/); it was 3 days on the Free plan |
@@ -124,7 +124,7 @@ The records login has no right to read these tables. There is no row-level rule 
 ## 7. A client's own connections
 
 - **The books:** a client is read through the adapter its own settings name: our own ledger, or a spreadsheet export. Since step 45 the QuickBooks adapter can hold a client's sign-in, sealed as below. It is off in production, and no real company is connected. On staging it can be switched on for Intuit's practice companies (27 December 2026).
-- **Sign-ins to outside systems (step 30, ready before they are needed):** the table `door_client_connections`, one row per firm, client and system, under the firm's wall. The secret is sealed with the Worker's key `CONNECTIONS_KEY`, and the seal names the firm, client and system, so a sealed secret copied into another row does not open (`src/dsor/connections.ts`). A worker finds it only from its assignment. No row exists yet.
+- **Sign-ins to outside systems (step 30, ready before they are needed):** the table `door_client_connections`, one row per firm, client and system, under the firm's wall. The secret is sealed with the Worker's key `CONNECTIONS_KEY`, and the seal names the firm, client and system, so a sealed secret copied into another row does not open (`src/dsor/connections.ts`). A worker finds it only from its assignment. No real company has a row. On staging, one made-up client was connected to Intuit's practice companies on 27 December 2026 and disconnected the same day.
 - **Who holds an outside company (step 45, `src/dsor/one-firm.sql`, on staging and production since 26 December 2026; empty when it was released, because the QuickBooks adapter was off):** the table `door_company_claims`, one row per connected company: a fingerprint of the company, the firm, the client, who connected it and when. Behind the firm's wall. Its key has no firm in it, so a second firm is refused without seeing the first. Freed when the firm disconnects, and in the deletion plan.
 - **Messaging:** one Telegram bot for everyone; the linked number says which firm. This is ours, not a client's connection.
 - **Webhooks:** each firm has its own address and signing secret, in its own coordinator.
@@ -164,4 +164,5 @@ The records login has no right to read these tables. There is no row-level rule 
 - The list comes from reading the code, the SQL files and the settings. It was not compared with the live databases yet.
 - "By design no question, answer or document" in the logs is what the log lines in the code say; a test of it belongs to this step.
 - (26 December 2026) "On production since 25 December at the latest" for steps 37 and 39 follows from the releases that carried them. Claude did not read production's database for it.
+- (27 December 2026) That the files of a deleted conversation are on production follows from the release that carried them; Claude did not read production's database for it.
 - (27 December 2026) A login that is taken over could still read a firm's sealed client secret only together with the Worker's own secret; the two are kept in different places.
