@@ -34,6 +34,8 @@ From `venture/product`, in `zsh`, on the Mac. The key is read from `.dev.vars` a
 
 Both were tried without a model on 27 December 2026 and ran to the end. Those numbers mean nothing, because the answers were written by us.
 
+**After the run, 27 December 2026, 23:20 UTC:** neither run reached the marks above (3 of 6 for the evidence, in both), and with the tool on offer the AI never asked it. So "the same" and "worse with the tool" don't fit: the tool itself was not tried. [The runs](golden-set-runs-27-dec/README.md).
+
 ## Assumed by Claude
 
 - The Mac has the project's packages and an Anthropic key in `.dev.vars`.

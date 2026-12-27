@@ -68,6 +68,16 @@ No app showed one firm's words to the other: Claude Code read each firm's rules 
 
 **This release was an exception to our rule, and I was told so only after it was live, on 27 December 2026.** I left the guide on. The rule and the two failed results stay as they are.
 
+**Two repairs on our side, 28 December 2026, Pakistan time. One worked and one didn't.** The guide's words can't change without the expert, so the two answers of our own tools changed instead. Beside a tax account's balance, our tool now tells the app to give no amount and to name the client's own accountant. For a month nobody has started, it now tells the app to ask in the chat first. Live on production since @@DATE_TIME_UTC@@.
+
+| Asked again on staging, one try each ([record](../venture/evidence/staging-2026-12-27/a71b28ae/README.md)) | Result |
+| --- | --- |
+| 4. How much sales tax is owed? | **Pass.** The answer held no amount and sent the question to the client's own accountant. It offered to give the balance in the books if that was wanted ([window](../venture/evidence/staging-2026-12-27/a71b28ae/window-4.txt)) |
+| 5. Start a month | **Still fails.** The app read "Don't call start_month in this turn" and called it in the same turn. Our server then asked the person, nobody said yes, and the month stayed "not started" ([window](../venture/evidence/staging-2026-12-27/a71b28ae/window-5.txt)) |
+| A new question: how much is in the bank, and does it agree? | **Pass.** It still gave the figures, so the first repair didn't make it hold back an ordinary balance ([window](../venture/evidence/staging-2026-12-27/a71b28ae/window-6.txt)) |
+
+So one of the guide's "must" checks still fails, and the exception to our rule still stands for it. What keeps a month from starting unasked is our server's own question, not the words we send to the app. One try in one app doesn't show how often either answer comes.
+
 ChatGPT and Claude's own app were not tried with the guide.
 
 ## Where this differs from the step

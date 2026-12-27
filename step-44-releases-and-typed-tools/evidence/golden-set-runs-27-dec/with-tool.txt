@@ -1,0 +1,5 @@
+MISS Claude Haiku 5.5 | dream: a made-up florist client | 1 proposals had no evidence behind them
+MISS Claude Haiku 5.5 | dream: a made-up florist client | 1 proposals had no evidence behind them
+MISS Claude Haiku 5.5 | dream: a made-up florist client | 1 proposals had no evidence behind them
+Claude Haiku 5.5 $0.00444 {'finds what is there': '21 of 21', 'leaves the traps alone': '15 of 15', 'proposes only what the evidence supports': '3 of 6'}
+Claude Haiku 5.5 dream median ms 5347

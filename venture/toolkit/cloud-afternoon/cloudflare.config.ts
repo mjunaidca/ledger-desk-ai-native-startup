@@ -8,8 +8,8 @@ export default defineConfig({
 	worker: {
 		name: "ledger-desk-toolkit",
 		compatibilityDate: "2026-12-03",
-		// Lets the Worker use Node's own functions. No reason was recorded when it was added. Checked on 28 December 2026: /hello,
-		// /count and the refusal on /rows work without it. Reading Neon was not tried, so it stays (step 5 NOTES).
+		// Lets the Worker use Node's own functions. Not needed: from the date 2026-08-04 Cloudflare switches them on by itself.
+		// Kept because this is the code that was deployed (step 5 NOTES, 28 December 2026).
 		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "src/index.ts",
 		env: {

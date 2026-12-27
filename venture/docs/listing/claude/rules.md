@@ -30,7 +30,7 @@ A connector and a plugin are two separate submissions. A connector is scanned au
 | --- | --- | --- |
 | The plugin's GitHub repository is public before it goes live | Ledger Desk's code and evidence are in one repository. A small repository with only the plugin would keep them apart | To decide |
 | Passes `claude plugin validate` and the portal's checks, with a README and a licence | Validation passes. The portal's checks have not run | Part done |
-| The shared skill | Our expert approved it on 27 December 2026, as the founder reported (step 39). It is not in the plugin yet: the plugin holds the setup skill only | To add |
+| The shared skill | Our expert approved it on 27 December 2026, as the founder reported (step 39). It is in the plugin since version 0.2.0, 28 December 2026, as an exact copy | Done |
 
 ## Assumed by Claude
 

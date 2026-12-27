@@ -78,7 +78,9 @@ Cloudflare made `cf` 1.0 its recommended CLI on 8 December 2026, and the academy
 
 ### The `nodejs_compat` setting had no reason written down (found 28 December 2026, Pakistan time)
 
-`cloudflare.config.ts` switches on `nodejs_compat`, which lets a Worker use Node's own functions. It came over with the port, and no file said why it is there. Claude built the toolkit without it and ran it on a cloud machine: the build passed, and `/hello`, the counter and the refusal without a company answered as they should ([output](evidence/nodejs-compat-check-2026-12-28.txt)). The route that reads Neon couldn't be tried, because the step's database is deleted. So those parts don't need the setting, and for the Neon route it isn't known. It stays as it was deployed, with this reason beside it in the file.
+`cloudflare.config.ts` switches on `nodejs_compat`, which lets a Worker use Node's own functions. It came over with the port, and no file said why it is there. The line changes nothing here: [Cloudflare's page](https://developers.cloudflare.com/workers/configuration/compatibility-flags/) says those functions are on by themselves for a date of 4 August 2026 or later, and the toolkit's date is 3 December 2026.
+
+Claude then ran the toolkit on a cloud machine with those functions switched off by name. `/hello`, the counter and the refusal without a company still answered as they should ([output](evidence/nodejs-compat-check-2026-12-28.txt)). Reading Neon couldn't be tried, because the step's database is deleted. The line stays, because this is the code that was deployed and graded, and the file now says that it is not needed.
 
 ## What this step cost
 
@@ -117,7 +119,7 @@ Missed: none
 
 ## Assumed by Claude
 
-- (28 December 2026, Pakistan time) A build and three local answers are enough to say that those parts work without `nodejs_compat`; nothing was deployed for it.
+- (28 December 2026, Pakistan time) That the line changes nothing rests on Cloudflare's page, read that day. Nothing was deployed for it.
 - The status paragraph was moved below "Done when" unchanged, and the `Practice: 10 of 10` line repeats the score already written under it. Both are layout only.
 - Step 30's suite is read from its code and its evidence files as they are on 25 December 2026; Claude did not run it for this note.
 - Breaking the policy's firm check is taken as the same kind of proof gap 1 asked for (a wall test that fails when the wall is gone), though the tracker's wording was "row-level security disabled on one table".

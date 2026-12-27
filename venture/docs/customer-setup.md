@@ -29,7 +29,7 @@ Our own steps for a pilot firm (contract, permission, first month) are in [onboa
 
 To leave, press the disconnect button on Ledger Desk's home page.
 
-## 4. The plugin (optional: a setup guide and two ready-made commands)
+## 4. The plugin (optional: a setup guide, a month-close guide and two ready-made commands)
 
 In Claude Code: `/plugin install ledger-desk --marketplace <owner>/<repository>`. The public repository doesn't exist yet, so this can't be done today.
 
@@ -40,7 +40,7 @@ Then say "help me set up Ledger Desk". The `get-started` skill takes the person 
 | What changed | What the firm does |
 | --- | --- |
 | Our server: tools, screens, rules | Nothing. The next question uses it. A new tool may ask for permission again |
-| The plugin's commands | Claude Code updates it by itself only if auto-update is on for that marketplace. For other people's marketplaces it is off by default: open `/plugin`, choose **Installed**, then update |
+| The plugin's commands and guides | Claude Code updates it by itself only if auto-update is on for that marketplace. For other people's marketplaces it is off by default: open `/plugin`, choose **Installed**, then update |
 | The ChatGPT listing | We send a new version for review first |
 
 Each plugin version is in its [changelog](../plugin/CHANGELOG.md).

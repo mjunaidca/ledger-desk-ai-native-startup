@@ -1,17 +1,20 @@
-The toolkit without nodejs_compat
-Run by Claude on a cloud machine, 27 December 2026, about 23:06 UTC (28 December, Pakistan time). Node 24. Nothing deployed.
-A copy of venture/toolkit/cloud-afternoon after "npm ci", with the line compatibilityFlags removed from cloudflare.config.ts.
+The toolkit with Node's own functions switched off
+Run by Claude on a cloud machine, 27 December 2026, about 23:10 UTC (28 December, Pakistan time). Node 24. Nothing deployed.
+A copy of venture/toolkit/cloud-afternoon after "npm ci". In cloudflare.config.ts the line became
+  compatibilityFlags: ["no_nodejs_compat", "no_nodejs_compat_v2"]
+Only taking the line out would show nothing: from the date 2026-08-04 Cloudflare switches these functions on by itself.
 
 npx cf build
-  Build complete (the same with the line and without it)
+  Build complete
 
-npx cf dev, then four requests, without the line:
-  /hello          Hello from the Ledger Desk toolkit                          200
-  /count/shop-a   {"company":"shop-a","count":1}                              200
-  /count/shop-a   {"company":"shop-a","count":2}                              200
-  /rows           {"error":"no company set: send x-test-company"}             400
+npx cf dev, then four requests:
+  /hello                      Hello from the Ledger Desk toolkit                 200
+  /count/shop-y               {"company":"shop-y","count":1}                     200
+  /rows                       {"error":"no company set: send x-test-company"}    400
+  /rows with a company        "No database host or connection string was set"   500
+The last one is as expected: the step's database was deleted on 3 December 2026, so reading Neon was not tried.
 
-Not tried: /rows with a company. It needs the step's database, deleted on 3 December 2026.
+Is it really off? With one line added that uses node:crypto, the build warned that the Worker needs nodejs_compat, and it did not start.
 
 Assumed by Claude
 - None
