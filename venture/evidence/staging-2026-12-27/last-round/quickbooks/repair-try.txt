@@ -1,0 +1,28 @@
+== quickbooks-online-before
+
+ RUN  v4.1.12 <scratch>/learn27/venture/product
+
+LOOK refused: QuickBooks' answer cannot be used: it names an account that is not in the chart of accounts. Nothing was taken from it.
+LOOK accounts 90 without a number Repair & Maintenance (deleted)
+LOOK sent POST sign-in | GET companyinfo/<hidden> | GET query | GET companyinfo/<hidden> | GET query | GET reports/GeneralLedger
+ ✓ test/quickbooks/look-repair.ts > looks 7821ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:44:04
+   Duration  7.99s (transform 195ms, setup 0ms, import 70ms, tests 7.82s, environment 0ms)
+
+== quickbooks-online
+
+ RUN  v4.1.12 <scratch>/learn27/venture/product
+
+LOOK lines 249 sum of all (cents) 0 profit (cents) 141682
+LOOK accounts 90 without a number Repair & Maintenance (deleted)
+LOOK sent POST sign-in | GET companyinfo/<hidden> | GET query | GET companyinfo/<hidden> | GET query | GET reports/GeneralLedger
+ ✓ test/quickbooks/look-repair.ts > looks 7237ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:44:13
+   Duration  7.43s (transform 99ms, setup 0ms, import 83ms, tests 7.24s, environment 0ms)
+

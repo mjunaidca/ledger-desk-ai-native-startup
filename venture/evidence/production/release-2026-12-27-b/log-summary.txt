@@ -1,0 +1,12 @@
+events read: 396 from 2026-12-27T17:07:35.152Z to 2026-12-27T17:10:12.847Z
+{
+  info: 347,
+  'http 200': 247,
+  'http 404': 9,
+  'http 403': 44,
+  'http 308': 4,
+  'mcp-client': 21,
+  span: 14,
+  mcp_call: 14
+}
+warnings, errors, 5xx, or runs that did not end ok: 0

@@ -1,0 +1,35 @@
+# What Claude Code asked staging for, 2026-12-27T16:35Z. Made-up firm.
+16:36:18 server/discover 
+16:36:18 server/discover 
+16:36:18 server/discover 
+16:36:20 prompts/list 
+16:36:20 skills/list 
+16:36:20 resources/list 
+16:36:20 tools/list 
+16:36:20 prompts/list 
+16:36:20 skills/list 
+16:36:20 resources/list 
+16:36:20 tools/list 
+16:36:21 prompts/list 
+16:36:21 skills/list 
+16:36:21 resources/list 
+16:36:21 tools/list 
+16:36:21 subscriptions/listen 
+16:36:21 subscriptions/listen 
+16:36:22 subscriptions/listen 
+16:36:30 resources/read skill://ledger-desk-month-close/SKILL.md
+16:36:32 resources/read skill://ledger-desk-month-close/SKILL.md
+16:36:32 tools/call what_needs_me
+16:36:34 tools/call what_needs_me
+16:36:34 tools/call explain_balance
+16:36:35 tools/call what_needs_me
+16:36:36 tools/call start_month
+16:36:38 tools/call explain_balance
+16:36:51 notifications/cancelled 
+16:36:51 notifications/cancelled 
+16:36:52 notifications/cancelled 
+16:36:53 subscriptions/listen 
+16:36:54 subscriptions/listen 
+16:36:56 tools/list 
+16:36:56 tools/call what_needs_me
+16:36:58 tools/call what_needs_me

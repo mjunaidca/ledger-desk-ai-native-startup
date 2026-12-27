@@ -1,0 +1,12 @@
+-- SELECT client_id, provider, octet_length(sealed::text) AS sealed_length, sealed::text ILIKE '%access_token%' O
+┌─────────┬──────────────────┬─────────────────────┬───────────────┬──────────┬──────────────────────────┐
+│ (index) │ client_id        │ provider            │ sealed_length │ readable │ made_at                  │
+├─────────┼──────────────────┼─────────────────────┼───────────────┼──────────┼──────────────────────────┤
+│ 0       │ 'madeup-hvac-45' │ 'quickbooks-online' │ 1712          │ false    │ 2026-12-27T14:29:41.208Z │
+└─────────┴──────────────────┴─────────────────────┴───────────────┴──────────┴──────────────────────────┘
+-- SELECT client_id, settings - 'quickbooks' AS other_settings, jsonb_typeof(settings->'quickbooks') AS qb FROM d
+┌─────────┬──────────────────┬────────────────┬──────┐
+│ (index) │ client_id        │ other_settings │ qb   │
+├─────────┼──────────────────┼────────────────┼──────┤
+│ 0       │ 'madeup-hvac-45' │ [Object]       │ null │
+└─────────┴──────────────────┴────────────────┴──────┘

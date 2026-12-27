@@ -41,7 +41,7 @@
 | 4b | A log of what people do | must | must | nice | **Part.** Built for the firm's people. Our own founder's access is **not** logged, and failed sign-ins aren't | [Questionnaire, 4 and 6](../security/questionnaire.md) |
 | 5 | Leavers lose access by themselves | – | must | nice | **Gap.** A leaver can't sign in again through the provider, but an open session lasts up to seven days and a password they have here still works unless the owner switched passwords off and they had come in through the firm, until the owner removes them | [Roles](../product/roles-and-permissions.md) |
 | 6 | A contract a lawyer has read: liability, confidentiality, data protection | must | must | must | **Gap.** Pilot terms and a privacy notice are drafts; no lawyer has read them | [Pilot terms](../pilot-terms.md) |
-| 7 | A SOC 2 report | nice | must | nice | **Gap.** Mapped by ourselves: 0 of 35 fully met, 8 gaps | [Framework review](../security/framework-review.md) |
+| 7 | A SOC 2 report | nice | must | nice | **Gap.** Mapped by ourselves: 0 of 35 fully met, 7 gaps | [Framework review](../security/framework-review.md) |
 | 7a | An outside security test | nice | must | nice | **Gap.** Our own review and a second AI's only | [Questionnaire, 17](../security/questionnaire.md) |
 | 8 | Incident plan and how fast we tell them | must | must | must | **Part.** A runbook and one drill played by an AI. Our own rule is to tell a firm within one hour after we have seen a breach. How fast we see it is not promised, and no hours are agreed in a contract | [Support playbook](support-playbook.md) |
 | 9 | Service levels with a remedy | nice | must | nice | **Part.** What the measurements allow, which is little | [Service levels](service-levels.md) |

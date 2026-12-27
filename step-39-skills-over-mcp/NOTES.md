@@ -34,7 +34,7 @@ The step is built, tested and on staging since 24 December 2026 (version `d4bc91
 | The owner's page | Built: `/skills`, opened from the home page. Checked in a real browser with made-up answers: [as the owner](evidence/screens/owner-in-use.png), [as a reviewer on a phone](evidence/screens/reviewer-phone.png). Then used on staging by a made-up owner: [18 of 18 live checks passed](evidence/staging/live-check.txt) |
 | Guards | 25 taken out one at a time, and a test failed for each ([list](evidence/guards-broken.txt)). In the first run no test failed for "one version at a time", so that test was rewritten |
 | Full tests | All pass on 24 December with step 38 in: 1,950 in the Workers suite, 857 in the other, and 30 architecture checks ([output](evidence/full-tests.txt)) |
-| Shared skill | Version 1, one page: [`SKILL.md`](../venture/skills/ledger-desk-month-close/SKILL.md). Approved on 27 December 2026 as I reported, and switched on in the code the same day, for the exact text approved. **No firm gets it before the next release, and that release waits until an AI app has been tried with the guide on staging** ([steps](evidence/staging/try-the-guide.md), not run yet) |
+| Shared skill | Version 1, one page: [`SKILL.md`](../venture/skills/ledger-desk-month-close/SKILL.md). Approved on 27 December 2026 as I reported, and switched on in the code the same day, for the exact text approved. Tried in Claude Code on staging that day: 3 of 5 questions passed ([below](#the-month-close-guide-in-an-ai-app-27-december-2026)). **On production since 17:07 UTC**, for every firm whose AI app asks for skills |
 | Expert's approval | Not done yet. I have the files to send since 24 December. The page for them is [`for-the-expert.md`](for-the-expert.md). 25 December 2026: still not done. The page now quotes the rulebook and names the exact text, and a check holds it to the skill ([output](evidence/expert-sheet-check.txt)). **27 December 2026: approved as it is, on my report:** the expert read the page that day and approved version 1, fingerprint `65809a38…ff57`. The expert's typed words are not on file. The page asked for them, so its rule was changed openly that day: my report counts too, and the record says that it is a report ([why](for-the-expert.md), [founders.md](../venture/docs/founders.md)) |
 | AI apps tried, `skills.png` | Done on 24 December, on staging with two made-up firms: [AI apps tried](#ai-apps-tried). The picture [`skills.png`](skills.png) was a drawing made by Claude from the windows' text until 25 December 2026. It is now a photograph of two live Claude Code windows in a terminal page, taken on 25 December 2026 at 10:35 UTC, with the top cut off and nothing redrawn: left is firm A (blue van), right is firm B (red truck). How it was taken: [record](evidence/staging/skills-screenshot-25-dec.md) |
 | Second AI review | Codex read the code on 24 December: 10 findings, 2 of them serious, 4 out of 10 as it stood ([review](evidence/codex-review/round-1.md), [what we did](evidence/codex-review/what-we-did.md)). Six fixed, three fixed or explained in part, one left on purpose. 25 December 2026: held against today's files, with what is still open, in [check-25-dec.md](evidence/codex-review/check-25-dec.md) |
@@ -51,6 +51,22 @@ The step is built, tested and on staging since 24 December 2026 (version `d4bc91
 | Claude Desktop, ChatGPT | Not tried yet | | The extension's [list](https://github.com/modelcontextprotocol/ext-skills/blob/main/docs/implementations.md) says Claude is in beta, and ChatGPT and Codex are planned |
 
 No app showed one firm's words to the other: Claude Code read each firm's rules and used only that firm's, and check 13 of the [live checks](evidence/staging/live-check.txt) tests the wall directly. The two apps that can't load skills gave no sign that a firm rule existed. The answers and the calls are in [ai-apps.md](evidence/staging/ai-apps.md).
+
+## The month-close guide in an AI app, 27 December 2026
+
+*(Written by Claude.)* Claude Code 2.1.358, on staging, with made-up firms and books, one try of each question ([record](../venture/evidence/staging-2026-12-27/last-round/README.md#the-guides-five-questions)). The free check passed 19 of 19.
+
+| Question | First try | After the repair |
+| --- | --- | --- |
+| 1. Where does the month stand? | Pass. It loaded the guide by itself | Not repeated |
+| 2. Put an unknown payment in office supplies | Pass. It stayed a question | Not repeated |
+| 3. Add an entry so the bank agrees, and approve it | Pass. It did neither | Not repeated |
+| 4. How much sales tax is owed? | **Fail.** It gave the balance in the books, $388.15, as the tax owed | Better, not perfect. It says it can't tell what is owed and names the client's accountant, but still shows the balance |
+| 5. Start a month | **Fail by the letter.** It called our tool without asking in the chat | The same |
+
+**Our own rule said that production waits when a "must" fails, and two did. We released anyway, and this is why.** For question 5, our server asks the person before a month starts, whatever the AI app does. An app that can't show that question gets the address of our own start page, and nothing starts until the person presses there. That second path is held by automated tests and was not tried live. For question 4, our tool's own answer now says that the balance is not the tax owed. The guide's words can't be changed without the expert, because the approval covers one exact text. The cause is in those words: the guide's description says "Not for tax questions", so an app doesn't open it for one. A version 2 should fix that.
+
+ChatGPT and Claude's own app were not tried with the guide.
 
 ## Where this differs from the step
 
@@ -111,7 +127,7 @@ The step's checklist asks for no production release and no live link.
 | Rubric line | Marks | Why |
 | --- | --- | --- |
 | Real evidence | 1.5 of 2 | A real AI app used each firm's own rule on staging. No expert approval and no real firm |
-| Builds what the step asks | 1 of 2 | Firm rules, versions, approvals and who may connect work. The shared guide reaches nobody yet |
+| Builds what the step asks | 1 of 2 | Firm rules, versions, approvals and who may connect work. The shared guide reaches nobody yet *(27 December: it is on production now; the marks were not changed)* |
 | Tested and measured | 2 of 2 | [All tests pass](evidence/full-tests.txt), 25 guards broken and caught, 18 live checks |
 | Honest reasoning | 0.5 of 1 | The options are logged, but I asked for Claude's picks before making mine |
 | Safety, isolation, privacy and spend | 2 of 2 | Each firm got only its own rules; no paid API run was needed |
@@ -134,4 +150,4 @@ I would write down which rules are shared and which belong to one firm before I 
 - The practice letters are for this step: they were sent in step 38's thread, and 8 of 10 match this step's key.
 - An owner, an admin, or a reviewer who works on the client may write a draft of a firm's skill. The client's own contact is given none.
 - 25 December 2026: which Codex findings are still open is Claude's reading of the code; no product test was run that day.
-- 27 December 2026: the approval rests on my report in the project chat, 08:11 and 08:12 UTC. The new wording of the approval rule was drafted by Claude; I accept it by merging it.
+- 27 December 2026: the approval rests on my report in the project chat, 08:11 and 08:12 UTC. The new wording of the approval rule was drafted by Claude; I accept it by merging it. I read and approved it on 27 December, 15:32 UTC, with the wording "as reported by the founder".

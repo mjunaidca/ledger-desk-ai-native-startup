@@ -202,11 +202,11 @@ Codex then read the release two more times and said hold each time. It hasn't re
 
 Each new guard was broken on purpose, and the test written for it noticed ([output](../step-47-enterprise-ready/evidence/guards-27-dec.txt)).
 
-A second round the same day, in the code and its tests, not on staging or production yet ([each new guard broken on purpose](../step-47-enterprise-ready/evidence/guards-27-dec-b.txt)):
+A second round the same day, in the code and its tests, and on production since 17:07 UTC that day ([record](../venture/evidence/production/release-2026-12-27-b/README.md); [each new guard broken on purpose](../step-47-enterprise-ready/evidence/guards-27-dec-b.txt)):
 
 - **A spent limit on our own account at the model's maker is said as it is,** with the day it ends when the maker names one. Before, the chat said "try again in a few minutes", which wasn't true.
-- **An account can be named by its code and its name.** "13100 Prepaid insurance" was refused as not on the client's chart, though it was. The entry still holds only the code.
-- **A suggestion that could not be looked up in time says so** ([step 43](../step-43-the-worker-that-learns/NOTES.md)).
+- **An account can be named by its code and its name.** "13100 Prepaid insurance" was refused as not on the client's chart, though it was. The entry still holds only the code. Shown on staging with "62100 Vehicle fuel"; "62100 Vehicle repairs" was refused, because the chart has another name for that code ([output](../venture/evidence/staging-2026-12-27/last-round/account-by-name.txt)).
+- **A suggestion that could not be looked up in time says so** ([step 43](../step-43-the-worker-that-learns/NOTES.md)). Shown on staging on 27 December, and a minute later the suggestion itself ([record](../venture/evidence/staging-2026-12-27/last-round/README.md)).
 
 ### My own try-out on staging
 

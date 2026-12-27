@@ -1,5 +1,7 @@
 # Staging, 27 December 2026: what was run and what it showed
 
+**A last round the same day has its own page:** [the last round](last-round/README.md). It shows connecting QuickBooks from start to end, a suggestion in an open month, and the month-close guide in an AI app.
+
 Written by Claude from the files beside it. Times are UTC. Everything here is made up: firms, people, books and the sign-in. The QuickBooks checks used Intuit's practice companies.
 
 ## Versions on staging
@@ -30,7 +32,7 @@ The stamp of `e0f1ccbd` read `44e004d2e7eb21f4ab6215030b04c1e5` both times. A fi
 
 ## Not shown
 
-- Connecting a practice company through the new page. Muhammad's login can't open a second firm ("One person opens one firm"), so the new made-up firm the instructions ask for could not be made that way. That rule was left in place. It will be shown in their own made-up staging firm, MJS, with one new made-up client.
+- Connecting a practice company through the new page. Muhammad's login can't open a second firm ("One person opens one firm"), so the new made-up firm the instructions ask for could not be made that way. That rule was left in place. It was shown later that day in their own made-up staging firm, MJS, with one new made-up client ([the last round](last-round/README.md)).
 - The Approve button hiding while learning is off: this firm's lesson was approved earlier. The "Use release 1" button did hide.
 - A Stripe key that worked and is then taken back. The wrong key was another key, tried about two minutes after the last start instead of ten.
 
