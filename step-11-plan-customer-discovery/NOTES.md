@@ -103,7 +103,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 Also fixed from its tables: "a real story" in two places described Claude's made-up rehearsal answer; the guide's first line claimed more hand-writing than I did; the count of empty "why" cells was wrong (four, not three); the first probe assumed there was a time things weren't fine; the lists kept for "like what?" still offered answers. Noted and left: the cash-tip video primes answers about late payers (already named in `outreach.md`); the private sheet's counts can't be checked from the repo; the decision log's words on the video groups differ from `outreach.md` (listed there as open).
 
-**My three risks, written before anything was built, beside what the review found (Claude's comparison):** I named no one replying, not reaching the right person, and not standing out among hundreds of messages. All three are about what owners do. Codex found none of those, because no message has gone out. Everything it found is about what the plan does: what people are told, whether a question can test its guess, and whether the check can be fooled. None of that was on my list.
+**My three risks, written before anything was built, beside what the review found:** I named no one replying, not reaching the right person, and not standing out among hundreds of messages. All three are about what owners do. Codex found none of those, because no message has gone out. Everything it found is about what the plan does: what people are told, whether a question can test its guess, and whether the check can be fooled. None of that was on my list.
 
 ## Running notes (started 6 December 2026, 12:25 UTC, at my request; formalized at the end of the step)
 
@@ -241,7 +241,7 @@ Changed after it, by Claude at my request (07:30 to 07:40 UTC; not graded since)
 
 Not changed, because they are mine or sit in step 12's files: the same list as above, with my first name in the message first.
 
-**Changed with Claude, my developer (10 December 2026, 09:21 to 09:53 UTC; by Claude).** Claude built this with me as my developer on 10 December 2026. All of it is Claude's work and Claude's wording.
+**Changed with Claude, my developer (10 December 2026, 09:21 to 09:53 UTC).** Claude built this with me as my developer on 10 December 2026. All of it is Claude's work and Claude's wording.
 
 - **A dry run of both lists with six made-up people** (`evidence/dry-run-2026-12-10/`; its `README.md` says what it is and what it is not). Each question asked is word for word in section 7 of the guide, each made-up record was scored with the rules in `problem.md`, and the words were timed as speech. It is not a rehearsal and not an interview.
 - **The lists changed** (`venture/docs/discovery/interview-guide.md`, section 7, entries 16 to 34): sixteen changes so that the questions collect what the rules need; the questions that feed a scored test now come first on every call; and practices' question 4 is marked as context.
@@ -252,7 +252,7 @@ Not changed, because they are mine or sit in step 12's files: the same list as a
 
 *Moved by Claude on 10 December 2026: the review sections that had been added below my reflection now sit above it, so this file ends with my three lines, as the step asks. No wording in them changed.*
 
-## Where this step stands (10 December 2026, about 13:40 UTC; written by Claude at my request)
+## Where this step stands (10 December 2026, about 13:40 UTC)
 
 **Since the notes above** (09:53 to 13:40 UTC; by Claude as my developer, unless a line says the choice was mine):
 

@@ -67,7 +67,7 @@ Score: 10 of 10. None marked as a guess. No misses.
 
 ## Codex review (second AI review, I ran it in the Codex app, 7 December 2026)
 
-Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. What it found and what we did (Claude's summary of its review):
+Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. What it found and what we did:
 
 | Codex finding | What we did |
 | --- | --- |

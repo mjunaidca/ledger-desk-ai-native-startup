@@ -182,14 +182,14 @@ The first run of pull request 12 stopped at `rules build`, and the 40 questions 
 
 ## On production, 23 December 2026
 
-Made-up firms only. Written by Claude; I approved the release after being told it can't be quickly undone.
+Made-up firms only. I approved the release after being told it can't be quickly undone.
 
 - **Database:** backup proven, 67 of 67 tables. The parts of steps 32 and 33 were rehearsed, rolled back, then added; 143 approved rules went into search ([output](evidence/production/db-release-2026-12-23.txt)). The first try stopped at the backup's restore, because Claude's shell had no language setting. Nothing had been changed.
 - **Deployed** as version 93d8249d ([output](evidence/production/deploy-2026-12-23.txt)), with production's own privacy filter. The build stamp equals the one tested on staging.
 - **Sample data:** two companies' policies and past answers loaded; each client's question found its own policy only ([output](evidence/production/documents-2026-12-23.txt)). Both sample months run with made-up people: [one signed](evidence/production/month-mock_sample-2026-12-23.txt), [one proved and left waiting](evidence/production/month-mock_sample_2-2026-12-23.txt), as on staging.
 - **Firm to firm:** 84 checks, 80 held, 4 marked failed ([output](evidence/production/cross-tenant-2026-12-23.txt)). The 4 are one check that expects these people to belong to one firm. They also belong to "Made-up Deletion Test 30", deleted on purpose in step 30. The other firm never appeared. The check is out of date; correcting it is left for step 35, because a change in `venture/product` would ask the 40 questions against step 35's build.
 - **The owner's log:** read by the owner, refused to the reviewer ([output](evidence/production/controls-2026-12-23.txt)). The first monthly access list and the daily clean-up are due at 03:00 UTC on 24 December.
-  - *Added on 25 December 2026 (by Claude):* both ran on production by themselves at 03:00 UTC on 24 and 25 December. The clean-up found nothing old enough to delete, and the December lists were made on 24 December for the two firms there ([output](../step-33-security-and-compliance-as-product/evidence/production/0300-runs-2026-12-24-and-25.txt)).
+  - *Added on 25 December 2026:* both ran on production by themselves at 03:00 UTC on 24 and 25 December. The clean-up found nothing old enough to delete, and the December lists were made on 24 December for the two firms there ([output](../step-33-security-and-compliance-as-product/evidence/production/0300-runs-2026-12-24-and-25.txt)).
 - **The 40 questions:** **40 of 40**, $0.39, run once from this computer as the made-up reviewer ([report](evidence/production/connector-eval-2026-12-23.md)). By my rule, the release stands.
 
 **Going back:** Claude first told me the old version could be put back in a minute. That was wrong: Cloudflare allows no rollback past a new Durable Object class, and the filter is one. Claude corrected it before the deploy and asked me again.

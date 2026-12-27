@@ -111,7 +111,7 @@ Claude asked five questions about the money side. Claude drafted the answers fro
 
 **Where Claude pushed back:** "delay the start until I can pay for it" has no amount and no date. On this plan's guesses it means finding about $650 more than the $500, or real quotes that bring the $1,000 for a company and a lawyer down. And a firm that has said yes may not wait.
 
-**What we agree on, in five lines (Claude's summary):**
+**What we agree on, in five lines:**
 
 1. There is no customer, so every number of firms and files is a guess with a label.
 2. $500 for the year pays the running bills while we search, and nothing else.

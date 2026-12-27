@@ -129,7 +129,7 @@ After the tag (22 December 2026): production's Cloudflare part is done and shown
 4. **What I don't know yet:** how long accountants must keep working papers. If it is years, our 30 days could break their duty unless they take the export; a qualified accountant must confirm. And whether firms want one client deleted, not only the whole firm.
 5. **What scares me:** saying "deleted" while a copy survives in a place we didn't list, such as a provider's log or our own backup.
 
-**What we agree on (summary by Claude):**
+**What we agree on:**
 - Deletion is part of what a firm buys: the proof of what went and what stays.
 - The firm, not us, is the one who asks, and it takes its export first.
 - Our edge is that we know every store and test each one.

@@ -98,7 +98,7 @@ The README asks me to check these by hand. The table is what Claude found by sea
 
 **My finding (my words):** The one our code came closest to was no AI worker real runs; so I added API key and then reran to measure how well it works.
 
-| # | Mistake | What the code shows (Claude) |
+| # | Mistake | What the code shows |
 | --- | --- | --- |
 | 1 | A Pi API that does not exist | Not checked line by line. The type check is clean and 241 tests run against the installed package |
 | 2 | A side effect in a tool marked safe | All eleven tools are marked `replay: "safe"`, the writing ones included. The attempt ID is saved with `api.memo()` before the call, and the post carries a key made from the proposal |

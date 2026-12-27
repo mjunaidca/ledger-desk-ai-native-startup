@@ -18,6 +18,8 @@ None. Defence 7 was linked on 26 December 2026.
 | Defence 6 | [42](step-42-the-founder-operating-system/NOTES.md) | https://youtu.be/wzH0tuuKaE4 |
 | Defence 7, linked on 26 December 2026 | [51](step-51-capstone-demo-day/NOTES.md) | https://youtu.be/wX-77Mczcm8 |
 
+Defences 1 to 6 were planned and reviewed by Muhammad and presented by Claude. Each step's notes say so at the top.
+
 Deviation: the academy asks for each defence on the day its step closes. I chose on 19 December 2026 to record Defences 1 to 3 later, together. Defences 1 to 5 were linked on 25 December 2026, after their steps had closed. Defence 6 was linked the same day, one day after its gate was decided.
 
 ## Assumed by Claude

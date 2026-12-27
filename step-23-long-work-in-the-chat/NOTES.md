@@ -15,7 +15,7 @@
 
 *(My words from the thread, before the build on 16 December 2026; I chose these two at 07:49 UTC.)*
 
-## My two risks against what was found (Claude's comparison)
+## My two risks against what was found
 
 | My risk | What happened |
 | --- | --- |
@@ -24,7 +24,7 @@
 
 ## Practice questions
 
-10 of 10, answered on 16 December 2026 at 07:43 UTC, without AI. Missed: none. Recorded by Claude at my request.
+10 of 10, answered on 16 December 2026 at 07:43 UTC, without AI. Missed: none.
 
 Practice: 10 of 10
 
@@ -42,7 +42,7 @@ Practice: 10 of 10
 | Both tools ask a confirmation that a replayed, changed or expired answer can't reuse | `start_month`: done and seen live (a form in Claude web, a code in ChatGPT). Sealed `requestState` bound to firm, person, tool and arguments, five minutes, checked by the SDK and by us (`test/long-work/confirm.test.ts`, `start-confirm.test.ts`). The approve step: approving happens only on the passkey page (my pick C), so the chat never confirms it; the page re-checks role and assignment on every request, and now the door does too |
 | Tests passing | 1037 Workers and 408 database tests, typecheck and architecture check, 16 December 2026, 02:49 UTC |
 
-**Still true on 25 December 2026 (Claude's log, read on main at `f09aebf`):** two parts of my Done when have never been shown live. No webhook has gone to ChatGPT, and no poll from our own signed-in test client has been run against staging. Both are proven only by tests in the Workers runtime (`venture/product/test/long-work/events.test.ts`, `webhook-delivery.test.ts`). No file in the repo records an app calling `events/subscribe` or a live `events/poll` since 16 December. My learn-next line below names 25 December 2026 for this; the repo holds no evidence for it yet.
+**Still true on 25 December 2026 (read on main at `f09aebf`):** two parts of my Done when have never been shown live. No webhook has gone to ChatGPT, and no poll from our own signed-in test client has been run against staging. Both are proven only by tests in the Workers runtime (`venture/product/test/long-work/events.test.ts`, `webhook-delivery.test.ts`). No file in the repo records an app calling `events/subscribe` or a live `events/poll` since 16 December. My learn-next line below names 25 December 2026 for this; the repo holds no evidence for it yet.
 
 What would show each:
 

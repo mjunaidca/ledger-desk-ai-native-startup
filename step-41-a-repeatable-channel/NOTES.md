@@ -76,7 +76,7 @@ I stopped the step here on 24 December 2026. **Its three-experiment test has not
 
 ## Added on 26 December 2026
 
-**Five more talks, and none came from this channel.** Three were with people at accounting firms and two with companies' own accountants ([synthesis 2](../venture/evidence/interviews/synthesis-2.md)). That makes 10 talks in all, against 0 replies from 132 firms. The first five came from people I know. Where the new five came from is not recorded in this step's files. They are not an experiment: nobody wrote a prediction or a pass mark first, so they don't count toward the three, and the grade is not changed.
+**Five more talks, and none came from this channel.** Three were with people at accounting firms and two with companies' own accountants ([synthesis 2](../venture/evidence/interviews/synthesis-2.md)). That makes 10 talks in all, against 0 replies from 132 firms. The first five came from people I know. How the founder first met the new five is not recorded ([step 12](../step-12-talk-to-real-people/NOTES.md) has what is). They are not an experiment: nobody wrote a prediction or a pass mark first, so they don't count toward the three, and the grade is not changed.
 
 **What they mean for the next emails, if there are any.** The December messages asked owners about late payment. In all three firms the slow part was waiting for the client's papers, so that is what a next message to a firm could ask about. It is a lead from three talks, not a finding.
 

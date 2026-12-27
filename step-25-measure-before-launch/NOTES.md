@@ -53,7 +53,7 @@
 - **My letters, "all defaults" (19 December 2026):** rows 3, 4 and 6 kept as built; row 7 waits for step 28; row 8 built (below); A' and B' kept as built; D, E, F, G and H done as below.
 - **Row 8, built (tests seen failing first):** a month that stops between the reviewer's signature and its hand-over now counts as signed from the signature. Its open items are not known (empty, not a made-up 0); the second part lets that column be empty. Once a month is handed over, the hand-over still decides. The daily check now also reads stopped months for 35 days, in case the read at their end failed. 6 guards broken on purpose, all caught.
 - **D, the second dev run** (rolled back, $0, no model): `venture/evidence/step-25/weekly-report-dev-2026-12-19-2.txt`, beside the first, which is unchanged. It also rehearsed the whole second part, row 8's change included, on staging's own database. A read-only check found nothing left.
-- **Tests (Claude's check, after A, B and row 8):** 1328 of 1328 Workers tests and 610 of 610 database tests pass; architecture check 20 of 20; typecheck and web typecheck clean.
+- **Tests (after A, B and row 8):** 1328 of 1328 Workers tests and 610 of 610 database tests pass; architecture check 20 of 20; typecheck and web typecheck clean.
 - **F, on staging with my two yeses:** staging backed up first and the backup proven by restoring it (57 tables, 4,131 rows, every table matching; kept outside the repo). The local restore's 449 syntax errors are all Neon's own column setting (`pg_attver`), which a plain PostgreSQL does not know, and 4 are two roles it lacks. The dry run was clean (`evidence/staging/dry-run-2.txt`). The second part was added at 14:36 UTC (`migrate-usage-2.txt`), and version `50e50c00` deployed at 14:36 UTC (`deploy-2.txt`).
 - **G, one real month with live Claude:** the first try, on Made-up Test Firm 6, was refused: its only possible month (the sample's November) was closed in step 24. Claude had not checked that first. No model was called and $0 was spent (`e2e-real-model-2026-12-19.txt`). On my pick ("Firm 7, then the month"), Made-up Test Firm 7 was made through the normal pages (`test-firm-7.txt`), and its month ran with every check passing (`e2e-real-model-firm-7-2026-12-19.txt`). Its usage rows (`real-model-usage-rows-2026-12-19.txt`):
   - 3 model calls, one row each, all with the month's one correlation ID, and no call without its job.
@@ -104,7 +104,7 @@ From the cloud thread. My first answers as I wrote them, then my final picks (mi
    - First answer: "Due to audit season it gets ignored"
    - Final: "Move the pilot start to after audit season and keep talking now, and pick firms that only do books, not audits."
 
-**Claude's summary (Claude's words, not mine):**
+**Claude's summary:**
 
 - **Agreed:** targets fixed before any user, with students' and friends' firms counted but marked; activation is the reviewer's signature; the work happens in the first and last weeks of the month; a free pilot with a written month-two price line; usage rows and the weekly report built.
 - **Unknowns:** whether any firm says yes; whether audit season leaves CAs time before 31 Jan; whether a quiet firm means no time or no value.

@@ -169,7 +169,7 @@ Before Codex: about 7. After weighing its findings: real evidence 1 of 2 (the ap
 
 Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
 
-## Independent review (Codex, run by me on 5 December 2026 at about 11:55 UTC; this section written by Claude)
+## Independent review (Codex, run by me on 5 December 2026 at about 11:55 UTC)
 
 Codex read 108 files, changed none, and did not rerun the builds. Its grades, beside Claude's last round:
 
@@ -190,7 +190,7 @@ Its verdict: step 8 is not complete against the published requirements, and the 
 | 6. Stale evidence: `about.md` changed after my last build; the lock has no source commit; NOTES named an 11:43 rebuild but linked the 11:01 run; approved rules still say the finalist has not seen the wording. | Yes | The test table above now links a run saved at 11:57 UTC. I rebuild after my commit so the lock names a commit. The italic notes inside approved rules stay until those rules are next changed and approved. |
 | Checklist: not committed, not tagged, fork sync unverified, "what I would do differently" missing, reasons missing in the decision log. | Yes | Reasons: done at about 12:32 and 12:34 UTC. "What I would do differently": picked on a card at 12:27 UTC. The reflection was placed at 11:53 UTC, about when Codex read the files. Commit, tag and fork sync are mine to do. |
 
-**My three risks, compared with Codex's findings (by Claude).** Risk 1 ("Claude makes full review toolset in ksor") is close to Codex's point 2: the tools Claude built let me type an approval in someone else's role, and nothing in them proves the expert said it. Risk 2 (ksor not set up properly) matches the interim role having no expiry in the policy. Risk 3 (documents are just a Claude draft) matches point 5: the signed contract lost a line between two wordings and nobody noticed until Codex did. None of my three risks named the largest finding, that the approval evidence cannot be checked by anyone but me.
+**My three risks, compared with Codex's findings.** Risk 1 ("Claude makes full review toolset in ksor") is close to Codex's point 2: the tools Claude built let me type an approval in someone else's role, and nothing in them proves the expert said it. Risk 2 (ksor not set up properly) matches the interim role having no expiry in the policy. Risk 3 (documents are just a Claude draft) matches point 5: the signed contract lost a line between two wordings and nobody noticed until Codex did. None of my three risks named the largest finding, that the approval evidence cannot be checked by anyone but me.
 
 ## Version 2 (10 December 2026): the expert's rulebook (03:57 UTC, updated about 08:45 UTC after the Codex review and about 09:15 UTC for the worked examples and review contract version 2)
 

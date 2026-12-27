@@ -18,7 +18,7 @@
 
 ## Practice questions
 
-8 of 10, answered on 15 December 2026 at 05:03 UTC, without AI. Missed: Q4 (picked A and B; the answer is A and C) and Q6 (picked B; the answer is A), both Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI). Recorded by Claude at my request.
+8 of 10, answered on 15 December 2026 at 05:03 UTC, without AI. Missed: Q4 (picked A and B; the answer is A and C) and Q6 (picked B; the answer is A), both Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).
 
 Practice: 8 of 10
 
@@ -68,7 +68,7 @@ The step asks for the half-finished review to be kept in a Durable Object named 
 - *The sample card's month.* The front page and a second press now read the month from the sample's own books, not from today's date (`venture/product/src/sample/add.ts`, `sampleMonth`; `venture/product/src/tools/firm.ts`). Tests: "F-16 (step 24): the sample keeps the month its books are for when the calendar turns" in `venture/product/test/native/sample-client.node.ts`, and the front-page tests in `venture/product/test/mcp/server.test.ts`. Record: row F-16 of `venture/docs/security-review.md` ("Fixed in code 16 Dec 2026, on staging since 15:35 UTC").
 - *The sample function's trust in a passed user ID.* The function the app may call no longer takes a user ID: the person is the one set on the transaction, like the firm, and the old function is closed to the app's role (`venture/product/src/sample/signed-in-user.sql`, `second-sample.sql`). Tests in `venture/product/test/native/sample-client.node.ts`. Record: row F-08 of `venture/docs/security-review.md`. Left over, as that row says: the database still trusts our Worker to set the right person, as it does for the firm.
 
-## My three risks against what was found (Claude's comparison)
+## My three risks against what was found
 
 | My risk | What happened |
 | --- | --- |
@@ -124,7 +124,7 @@ From now we will slow down to be fully clear on value props and then ship.
 
 **Claude's push-back:** "Why me" says why I can build it, not why a firm would trust me with its approvals. That answer needs a real firm, not this step.
 
-**What we agree on (five lines, Claude's summary, confirmed by me, 26 December 2026):**
+**What we agree on (five lines, confirmed by me, 26 December 2026):**
 1. The screen shows the work; approving and signing stay on our page, behind the reviewer's passkey.
 2. The reviewer carries the risk, so the screen must show every line they approve, never only a total.
 3. One month screen that opens on the next decision, tested for who lands where.

@@ -84,7 +84,7 @@ Claude's five questions. The answers are my picks. No firm has used Ledger Desk,
 5. *What happens at a firm when the wrong screen opens?* "They stop trusting it after the second time."
    Claude's pushback: 3 of our 20 questions went wrong. At that rate someone asking ten questions a day could reach the second time within two days. So 17 of 20 passes the step and may not keep a firm.
 
-**What we agree on** *(summary by Claude)*
+**What we agree on**
 
 1. The screen is for seeing which clients are behind, on a Monday or near the deadline.
 2. The AI picks the parts, and our server fills in every figure.

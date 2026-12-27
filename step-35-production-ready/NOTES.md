@@ -4,6 +4,8 @@
 
 **Defence 5:** https://youtu.be/RxIFfHe88qI
 
+Defence 5: planned and reviewed by Muhammad, presented by Claude.
+
 **Done when:** Step 35 is done when I hear about a stuck month before the firm does, and someone else can fix it from my runbook. And when ten months started together all reach a reviewer, and my restored backup matches. Along with when I can show what broke at ten times the load, what I fixed, and that no data was lost.
 
 **We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**

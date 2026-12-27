@@ -2,6 +2,8 @@
 
 **Defence 2:** https://youtu.be/6yUb7ibKL7o
 
+Defence 2: planned and reviewed by Muhammad, presented by Claude.
+
 **Done when** (my words, first draft, 7 December 2026, 18:21 UTC): "Done when 9000 owners reached and 20 signals counted by 19 Dec 2026, and I have chosen one exit in idea-gate.md with what would reverse it."
 
 *Graded 4/10 by Claude: the last part (one exit chosen, with what would reverse it) is checkable and right. "9000 owners" is almost three times all the heating, air and plumbing firms in Florida and Arizona together (3,278, `venture/docs/market.md`, section 3), and "20 signals" makes being done depend on the idea succeeding: the gate passes at 2 signals, and a "not passed" gate is still a finished step. Second draft asked for.*
