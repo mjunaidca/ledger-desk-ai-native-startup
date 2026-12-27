@@ -110,7 +110,7 @@ These are habits, not tasks, so most can only be checked in a later step. Status
 | 35 | "I will read 5 traces myself and explain each one out loud by 5 January 2027." (picked by me from Claude's options) | Not done yet |
 | 36 | "By 15 January 2027, I will ask 3 firms how many minutes they spend checking one client's month." (picked by me from Claude's options) | Not done yet |
 | 37 | "By 15 January 2027, I will show the price to 3 firms and ask each to work out its own bill." (picked by me from Claude's options) | Not done yet |
-| 38 | "On 27 December I will learn why the board takes 6 seconds for 3 clients, and bring it under 3." (picked by me from Claude's options) | Not done yet |
+| 38 | "On 27 December I will learn why the board takes 6 seconds for 3 clients, and bring it under 3." (picked by me from Claude's options) | The speed part is met on staging (checked 27 December 2026): 1.6 to 1.8 seconds for three clients, in [step 47's measurements](../../step-47-enterprise-ready/evidence/status-board-staging.md). The cause Claude found is in [the plan](../../step-51-capstone-demo-day/status-board-speed-plan.md). Whether I have learned why is mine to say |
 | 39 | "By 31 December I will try the guide in 2 AI apps and write down what each one did." (confirmed by me) | Not done yet |
 | 40 | "By 10 January 2027 I will watch 3 people try the setup skill and note where each one stops." (picked by me from Claude's options) | Not done yet |
 | 41 | "By 10 January 2027 I will phone 10 firms from my list and write down what each one says." | Not done yet. Outreach is paused; a plan with my parts left empty is in [`next-experiment-plan.md`](../../step-41-a-repeatable-channel/next-experiment-plan.md) (row added 25 December 2026) |

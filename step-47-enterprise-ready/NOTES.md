@@ -1,6 +1,6 @@
 **Done when:** no firm's sign-on lets anyone into another firm, the sandbox renews itself every night on staging, every service promise links to a measurement, and the status board opens in under 3 seconds for three clients. *(Picked by me on 26 December 2026, a and b together.)*
 
-*(Beside the words "every night", by Claude: no real night has been seen yet. On 26 December I decided to close the step with the time adjusted, so on staging the sandbox was given yesterday's date, and a run by Cloudflare's own scheduler, at an extra time added that day, renewed it at 09:51 UTC. What that shows and what it doesn't: [the test](evidence/sandbox-renewal-staging.md).)*
+*(Beside the words "every night", by Claude: one real night has been seen, on 27 December: the new sandbox was there at 03:01 UTC, with nothing moved. Before that, on 26 December I decided to close the step with the time adjusted, so on staging the sandbox was given yesterday's date, and a run by Cloudflare's own scheduler, at an extra time added that day, renewed it at 09:51 UTC. What that shows and what it doesn't: [the test](evidence/sandbox-renewal-staging.md).)*
 
 # Step 47 notes
 
@@ -34,7 +34,7 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). The repaired version, `667f0eaf`, since about 10:10 UTC: its looks passed too. The repaired sign-in itself was only tested, because staging has no real identity provider |
 | On the main branch and on production | Live since 10:46 UTC on 26 December, commit `510d970c`, version `eed0394b`: [production, 26 December](evidence/production-26-dec.md). The 84 cross-tenant checks on this version [all passed](evidence/cross-tenant-production-2026-12-26.txt). The repaired support form is live since 16:47 UTC: commit `1d921d89`, version `13aab63e`, and all 84 checks passed again ([record](../step-51-capstone-demo-day/evidence/last-release.md)) |
 | The status board under 3 seconds for three clients | **Met on staging:** 1.8, 1.6 and 1.8 seconds, three runs on 26 December; 6.1 just before ([measurements](evidence/status-board-staging.md)). The repaired version: 2.0, 1.4 and 1.3. A screen with four parts at once took 3.0 to 3.6 |
-| The sandbox renewing itself every night on staging | **Shown once, with the clock moved. A real night not seen yet.** On version `0e501586`, before the last fixes, which don't touch it: [the test](evidence/sandbox-renewal-staging.md) |
+| The sandbox renewing itself every night on staging | **Shown once with the clock moved, on 26 December, and seen after one real night, on 27 December.** The first was on version `0e501586`, before the last fixes, which don't touch it: [the test](evidence/sandbox-renewal-staging.md) |
 
 **Tests, on Claude's cloud machine with a local database only:** [results](evidence/tests.txt). **Guards broken on purpose:** [the last full run](evidence/guards-full-run.txt), [the earlier ones](evidence/guards-broken.txt).
 
@@ -141,7 +141,7 @@ The order: the design release first, then this step on staging, then production 
 
 1. Run the new database parts before the new code, in this order: `src/auth/sso-schema.generated.sql`, `src/auth/sso.sql`, `src/sandbox/schema.sql`.
 2. Deploy to staging: done on 26 December with the version before Codex's third reading. The repaired version went on after it the same day, with no new database part. Keycloak was tried on 26 December on Claude's cloud machine ([record](evidence/real-provider/README.md)). Still open: try sign-on on staging with a hosted provider's free plan.
-3. The sandbox renewed by a scheduled run on staging: done on 26 December, with yesterday's date set by hand ([the record](evidence/sandbox-renewal-staging.md)). Look again after a real night. On production it stays off until I say yes.
+3. The sandbox renewed by a scheduled run on staging: done on 26 December, with yesterday's date set by hand ([the record](evidence/sandbox-renewal-staging.md)). One real night was seen on 27 December. On production it stays off until I say yes.
 4. Measure the status board for three clients on staging: done on 26 December, **1.6 to 1.8 seconds** ([the measurements](evidence/status-board-staging.md)). The repaired version: 1.3 to 2.0 seconds. Still to measure: a board with a month that waits for a person.
 5. Production: done on 26 December ([the record](evidence/production-26-dec.md)), with the sandbox off. The 84 cross-tenant checks passed on it, over an older kind of connection than usual, because the Mac's network reset the usual one.
 
@@ -181,6 +181,7 @@ Codex: 5 of 10 three times, then 6.75 with an automatic fail for the support mes
 - What I learned: A customer's own sign-in closes one door and opens another, so we must prove whose account it is.
 - What was hard, and how I got past it: Codex found real faults three times after we thought we were done; each now has a test that failed first.
 - What I will learn next on my own: By 31 January 2027 I will ask 3 practices which 1 of our gaps would stop them.
+- On the main decision: "If we don't speed up those screens and all, then how can it work at all?" *(Typed by Muhammad on 25 December 2026, placed here by Claude on 27 December, spelling fixed. It was the objection to leaving the speed for later, and the small speed fix was moved forward because of it.)*
 
 ## Assumed by Claude
 
@@ -190,3 +191,4 @@ Codex: 5 of 10 three times, then 6.75 with an automatic fail for the support mes
 - "The board" in "Done when" is the status board in the AI apps, all clients, measured on staging for a person with three clients.
 - The founder's answer "2a 3a 4a + b 5 looks ok" is recorded as picks; nothing was added to the one risk.
 - Keycloak, run by us with made-up firms, counts as a real provider's software and not as a firm's provider.
+- (27 December 2026) The line on the main decision is a question typed on the day of the decision, not an answer to a reflection question.

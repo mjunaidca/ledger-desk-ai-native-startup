@@ -109,6 +109,8 @@ Missed: question 10, Domain 4 (4.9 MCP Apps and Generative UI). I put the list o
 - What was hard, and how I got past it: It was hard to decide whether to rebuild the slow screen now or later. We decided to build them later at 51 as now we already have the core functionalities live.
 - What I will learn next (a number and a date): On 27 December I will learn why the board takes 6 seconds for 3 clients, and bring it under 3.
 
+*(Note by Claude, 27 December 2026; the lines above are unchanged. The speed part is met on staging: the board for three clients took 1.8, 1.6 and 1.8 seconds on 26 December, against 6.1 just before ([measurements](../step-47-enterprise-ready/evidence/status-board-staging.md)). The cause Claude found is that the board read the database separately for each client, 131 times for three clients ([the count and the plan](../step-51-capstone-demo-day/status-board-speed-plan.md)). Production's time was not measured.)*
+
 ## Assumed by Claude
 
 - My last line is one of three Claude offered after my own first version, and I took it word for word.
@@ -118,4 +120,5 @@ Missed: question 10, Domain 4 (4.9 MCP Apps and Generative UI). I put the list o
 - "All accepted" means choice C and all three "Done when" lines.
 - "Do all" covers drafting, building and free tests, not a deploy or a paid run.
 - The self-grade table is this step's one Gilsdorf round; its heading was renamed on 25 December 2026 to say so, with the points unchanged.
+- 27 December 2026: "under 3" in my last line is read as seconds on staging, for the board of three clients, which is what step 47 measured.
 - 25 December 2026: [`guesses-to-test.md`](guesses-to-test.md) is Claude's draft. The number of conversations and the rule for dropping a part are left open in it.
