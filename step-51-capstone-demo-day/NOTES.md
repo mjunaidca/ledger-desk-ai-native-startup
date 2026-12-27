@@ -91,7 +91,7 @@ Codex's marks of 26 December, line by line. The first six lines are the step's t
 | Evidence trail | 2 | 1.5 | A decision that rests on a chat message, and the prototype's limits not carried over |
 | The five money figures | 2 | 1 | Four were never measured |
 | Moat and week away | 2 | 1 | No real hard cases, and the week hasn't happened |
-| Demo Day recording | 1 | 0 | Not done yet |
+| Demo Day recording | 1 | 0 | There was none when Codex read the step. It is linked now, as Defence 7 at the top of this page, and has not been graded |
 
 ## Codex's review, and what was done about it
 
@@ -132,7 +132,7 @@ Codex's marks of 26 December, line by line. The first six lines are the step's t
 | Production | `13aab63e` | `1d921d89`, build `e23dd574` | One firm against another, 84 checks ([record](evidence/last-release.md)) |
 | Staging, until 16:18 UTC on 26 December | `667f0eaf` | `15bae52d`, build `e2b036c3` | Looks at the pages, and the status board's time ([record](../step-47-enterprise-ready/evidence/staging-26-dec.md)) |
 | Production, before | `eed0394b` | `510d970c`, build `e2b036c3` | The first run of the 84 checks ([release](../step-47-enterprise-ready/evidence/production-26-dec.md)) |
-| The final tag | **not made yet** | the last merge, documents only | The product's files must be the same as on `1d921d89` |
+| The final tag | the commit this page is read at | the last merge, documents only | The product's files must be the same as on `1d921d89` |
 
 The last release changed one file of the running product, the support form. The product's [verification page](../venture/product/docs/VERIFICATION.md) was released with it. It says what had to be checked; the results are here.
 
@@ -158,7 +158,7 @@ Talk to people I know in the first week, and send fewer cold emails.
 - The step's file names follow its README.
 - The founder's route is "On my own", as in earlier notes.
 - Watching the tests counts as "one shared test that every path uses the door" for the paths the tests walk, and not for others.
-- The tests ran on `1d921d89`, on GitHub, not on the final tag, which isn't made yet.
+- The tests ran on `1d921d89`, on GitHub, not on the final tag, which came after this was written.
 - Claude's own two grades of 26 December, and Codex's, are copied from reports outside Git.
 
 ## Reflection
