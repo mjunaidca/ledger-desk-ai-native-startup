@@ -1,6 +1,7 @@
 // Step 43: what one firm's week does for each of its clients, apart from Cloudflare's Workflow so it can be tested: a dream, then
-// the gate for every candidate that has no report yet. That includes one from an earlier week whose gate could not run: a later
-// dream never proposes the same lesson on the same evidence again, so a candidate left behind here would be lost.
+// the gate for every candidate that has no report yet, then the ways of working its case files hold. The gate's part includes a
+// candidate from an earlier week whose gate could not run: a later dream never proposes the same lesson on the same evidence
+// again, so one left behind here would be lost.
 import type { RecordsConnection } from "../db/records-connection";
 import type { BooksRef } from "../dsor/types";
 import { errorKind } from "../privacy/clean";
@@ -10,7 +11,9 @@ export interface WeekDeps {
   waiting(clientId: string): Promise<string[]>;
   gate(clientId: string, candidateId: string): Promise<unknown>;
   /** `error` is the error's name and code, never its message. */
-  failed(what: "dream" | "gate", error: string): void;
+  failed(what: "dream" | "gate" | "procedures", error: string): void;
+  /** Ways of working that came back in the case files, proposed for the expert. No model is asked. */
+  procedures(clientId: string): Promise<unknown>;
 }
 
 /** The candidates of one client that the gate has not answered, the oldest first. */
@@ -28,6 +31,7 @@ export async function learnThisWeek(d: WeekDeps, clientIds: readonly string[]): 
     for (const id of ids) {
       try { await d.gate(clientId, id); } catch (e) { d.failed("gate", errorKind(e)); }
     }
+    try { await d.procedures(clientId); } catch (e) { d.failed("procedures", errorKind(e)); }
   }
 }
 

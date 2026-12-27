@@ -1,0 +1,9 @@
+# Step 43: the gate as a Promptfoo run: each made-up candidate on its client's held-out cases, code checks first, then a judge that is
+# not the proposer. Run it with run.sh, which sets the cap. The pass bar for the run, written before it: every check, every time.
+description: The gate, nine made-up lessons of three made-up clients
+prompts: ["candidate {{n}}"]
+providers:
+  - { id: "file://provider.ts", label: "gate, judged by Claude Sonnet 5.5", config: { author: claude-haiku-5-5, judge: claude-sonnet-5-5 } }
+tests: file://cases.ts
+evaluateOptions: { maxConcurrency: 4, cache: false, repeat: 3 }
+sharing: false

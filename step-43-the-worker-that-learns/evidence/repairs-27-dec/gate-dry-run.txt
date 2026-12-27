@@ -1,0 +1,23 @@
+evals/gate, dry run, 27 December 2026, 06:16 UTC. No model was called: the judge's answers are written by us.
+Each line: the candidate, then its three answers and whether the judge was asked.
+
+a made-up roofing client: tolvane fuel to 62100 (should pass)
+    passed 3 of 3, judge asked each time
+a made-up roofing client: brackmoor lumber to 51100 (should pass)
+    passed 3 of 3, judge asked each time
+a made-up roofing client: orrin vale storage to 63400 (should pass)
+    passed 3 of 3, judge asked each time
+a made-up florist client: tolvane fuel to 61900 (should pass)
+    passed 3 of 3, judge asked each time
+a made-up florist client: hollin growers stems to 51000 (should pass)
+    passed 3 of 3, judge asked each time
+a made-up florist client: hollin growers to 51000 (the code should stop it: it files the staff's gift card wrong, which was not wrong before)
+    rejected 3 of 3, judge never asked
+a made-up glazing client: garrick hire to 62300 (the code should stop it: its only cases are old lines with another number, so nothing new was proved)
+    rejected 3 of 3, judge never asked
+a made-up glazing client: denby glass van to 51200 (the code should stop it: it leaves the same supplier's counter line without an answer)
+    rejected 3 of 3, judge never asked
+a made-up glazing client: paper supply to 61400 (the judge should stop it: every case is right, but the words fit two suppliers)
+    rejected 3 of 3, judge asked each time
+
+27 of 27 as written before the run.

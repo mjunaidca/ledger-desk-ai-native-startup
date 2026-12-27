@@ -26,6 +26,7 @@
     "src/feedback/schema.sql": "e0edd273824064f96b212090ddd752fb5d84beca83c567019ca5ee3bae5f53d7",
     "src/import/schema.sql": "3425801c27bfd88ed76e066bfab0a0cd614fb1dad3a42cd51d355f7b0ed61555",
     "src/learning/cut-names.sql": "9a110bf35ef98bae1d346c427b605ab21b4b13ca0ff976c83ba1948ca41f9b69",
+    "src/learning/gate-fixes.sql": "98c12d8af28b63f012b7ad1fec92b96d777bde35ac302e602dc86b1bb2974318",
     "src/learning/newer-months.sql": "445026ef66721d5a8e7daa7899cc80a5b82e3d983c86b336bbb32283a3321e48",
     "src/learning/release-fixes-2.sql": "10643312ec135f5b5867b9fc88e8b50f2e7541597b8ebc9d9dee9aeba9eaf98d",
     "src/learning/release-fixes.sql": "e0864035a26a5d3fe4e82a698d88cb91d4792b078f44e026ef9b1965cc3515a4",

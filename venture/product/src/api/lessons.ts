@@ -62,6 +62,7 @@ const SAYS: Record<string, string> = {
   LESSON_NOT_PASSED: "This lesson has not passed its test. Nothing was approved.",
   LESSON_UNCLEAN: "Our privacy check now finds something in this lesson that it would hide. Nothing was approved.",
   LESSON_NOT_CHECKED: "We could not check this lesson for personal details just now. Nothing was approved. Try again later.",
+  LESSON_BEING_APPROVED: "Another yes to this lesson was given a moment ago and is not finished. Reload the page, and if the lesson is still waiting, try again in two minutes.",
   LESSON_REVOKED: "This lesson was taken back, so it can't be approved again.",
   LESSON_EVIDENCE: "A reviewer's newer answer shows the opposite. Nothing was approved.",
   LESSON_STALE: "The test cases or the lessons in use changed while you approved. Nothing was approved. Try again.",

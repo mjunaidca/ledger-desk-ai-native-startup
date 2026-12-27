@@ -94,6 +94,7 @@ export const CONTENT_STAGE: Record<string, Action> = {
   lesson_gate_reports: "delete",
   lesson_asks: "delete",
   memory: "delete",
+  procedure_drafts: "delete",
   // Step 44: which lessons the firm's jobs got, how its releases went, and what its learning cost.
   learning_settings: "delete",
   releases: "delete",

@@ -270,7 +270,7 @@ describe("the gate: held-out cases, code first, then a judge that is not the aut
     await runGate({ sql: w.sql, clean: async (use, t) => { seen.push(use); return testClean(use, t); }, judge: yes }, A, candidates[0]!, "week-1");
     expect(seen).toEqual(Array(6).fill("names_too")); // four cases, the lesson, and the judge's own words
   });
-  it("a held-out case that is word for word a past line is no proof on its own", async () => {
+  it("a held-out case that is a past line, whatever its numbers, is no proof on its own", async () => {
     await fuelMonths();
     await addCase(w, A, "h1", "held_out", "tolvane", "TOLVANE fuel, stop 100", "52000");
     const { candidates } = await dream();
@@ -307,13 +307,15 @@ describe("the gate: held-out cases, code first, then a judge that is not the aut
     await fuelMonths();
     for (const m of MONTHS.slice(0, 3)) await keep(w, A2, facts(A2, m, [said("Brindle Tools", "53000")]));
     await heldOut();
-    await addCase(w, A2, "h1", "held_out", "brindle", "Brindle Tools 9", "53000");
+    await addCase(w, A2, "h1", "held_out", "brindle", "Brindle Tools saw 9", "53000");
     const failed: string[] = [];
+    const ways: string[] = [];
     const week = (id: string, judge: GateDeps["judge"]) => learnThisWeek({
       dream: (c) => dream({ firmId: "learn-a", clientId: c }, c === "client-1" ? undefined : proposes({ match: ["brindle"], account: "53000" }), id),
       waiting: (c) => waitingForGate({ sql: w.sql }, { firmId: "learn-a", clientId: c }),
       gate: (c, x) => gate(x, judge, { firmId: "learn-a", clientId: c }),
-      failed: (what, error) => void failed.push(`${what} ${error}`),
+      procedures: async (c) => { ways.push(c); throw new Error("The case file is down."); },
+      failed: (what, error) => void (what === "procedures" || failed.push(`${what} ${error}`)),
     }, ["client-1", "client-2"]);
     await week("week-1", async (p) => { if (p.user.includes("tolvane")) throw new Error("The judge is down."); return yes(p); });
     expect(failed).toEqual(["gate Error"]);
@@ -322,6 +324,8 @@ describe("the gate: held-out cases, code first, then a judge that is not the aut
     expect(failed).toEqual(["gate Error"]);
     expect((await w.q("SELECT client_id, result FROM lesson_gate_reports ORDER BY client_id"))).toEqual([{ client_id: "client-1", result: "passed" }, { client_id: "client-2", result: "passed" }]);
     expect(await count("lesson_candidates")).toBe(2);
+    // A gate or a case file that is down leaves the next client its ways of working too.
+    expect(ways).toEqual(["client-1", "client-2", "client-1", "client-2"]);
   });
   it("one report for a candidate: a second run gives the first back", async () => {
     await fuelMonths();
@@ -636,7 +640,7 @@ describe("what Codex's review found", () => {
   it("5: a pass is tried again beside a lesson approved since, with the judge's earlier yes, and then both stand", async () => {
     for (const [i, m] of MONTHS.slice(0, 3).entries()) await keep(w, A, facts(A, m, [said(`Tolvane Fuel ${i}`, "52000"), said(`Brindle Tools ${i}`, "53000")]));
     await heldOut();
-    await addCase(w, A, "h4", "held_out", "brindle", "Brindle Tools 77", "53000");
+    await addCase(w, A, "h4", "held_out", "brindle", "Brindle Tools saw 77", "53000");
     const { candidates } = await dream(A, proposes({ match: ["tolvane"], account: "52000" }, { match: ["brindle"], account: "53000" }));
     for (const id of candidates) expect((await gate(id)).result).toBe("passed");
     const first = await approve(candidates[0]!);
