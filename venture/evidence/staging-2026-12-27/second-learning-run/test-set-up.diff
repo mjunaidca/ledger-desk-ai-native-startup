@@ -1,0 +1,54 @@
+diff --git a/venture/product/scripts/staging-lesson-show.mjs b/venture/product/scripts/staging-lesson-show.mjs
+index b159a49..6e698f3 100644
+--- a/venture/product/scripts/staging-lesson-show.mjs
++++ b/venture/product/scripts/staging-lesson-show.mjs
+@@ -28,14 +28,14 @@ try {
+     let said = "";
+     for (let i = 1; i <= 3 && !said.includes("Suggestion from past months"); i += 1) { said = await call("what_needs_me", { clientId: CLIENT, month }); console.log(`asked ${i} time(s)`); }
+     writeFileSync(`${out}/what-needs-me.json`, said.replace(/link=[A-Za-z0-9._%-]+/g, "link=<hidden>").replace(/[A-Za-z0-9._%+-]+@example\.test/g, "<made-up address>"));
+-    check(/Suggestion from past months: the reviewer filed lines like this to 62100/.test(said), `${month}: the fuel line is asked about with the suggestion of 62100`);
++    check(/Suggestion from past months: the reviewer filed lines like this to 51100/.test(said), `${month}: the supply line is asked about with the suggestion of 51100`);
+   } else {
+     await p.page.goto(`${BASE}/lessons?firm=${encodeURIComponent(firm)}`);
+     const box = p.page.locator("div.rounded-md.border", { has: p.page.getByText(CLIENT, { exact: true }) });
+     await box.waitFor({ timeout: 30000 });
+     if (part === "case") {
+       // One for each supplier a lesson is expected on: without its own case a lesson is refused, however right it is.
+-      for (const [n, [about, line, account, kept]] of [["sample fuel stop", "SAMPLE FUEL STOP 0412 van", "62100", /Added, kept as: .*FUEL STOP|already/i], ["sample supply co", "SAMPLE SUPPLY CO 2291 bench", "51100", /Added, kept as: .*SUPPLY CO|already/i]].entries()) {
++      for (const [n, [about, line, account, kept]] of [["bluefinch fuel stop", "BLUEFINCH FUEL STOP 0412 van", "62100", /Added, kept as: .*BLUEFINCH FUEL STOP|already/i], ["rivetline supply co", "RIVETLINE SUPPLY CO 2291 bench", "51100", /Added, kept as: .*RIVETLINE SUPPLY CO|already/i]].entries()) {
+         if (!(await box.getByLabel("The bank line").isVisible())) await box.getByText("Add a test case").click();
+         await box.getByLabel("Which supplier it is about").fill(about);
+         await box.getByLabel("The bank line").fill(line);
+@@ -45,9 +45,9 @@ try {
+         await shot(`1-test-case-${n + 1}`);
+       }
+     } else {
+-      const lesson = box.locator("div.border-t", { hasText: /fuel.*62100/ }).filter({ has: p.page.getByRole("button", { name: /Approve this lesson/ }) });
++      const lesson = box.locator("div.border-t", { hasText: /rivetline supply.*51100/ }).filter({ has: p.page.getByRole("button", { name: /Approve this lesson/ }) });
+       await shot("2-waiting");
+-      if (check(await lesson.first().waitFor({ timeout: 30000 }).then(() => true, () => false), "a fuel lesson passed its test and waits for the reviewer")) {
++      if (check(await lesson.first().waitFor({ timeout: 30000 }).then(() => true, () => false), "the supply lesson passed its test and waits for the reviewer")) {
+         await lesson.first().getByRole("button", { name: /Approve this lesson/ }).click();
+         check(await p.sees(/Approved\. It is used once it is in a release/, 60000), "the reviewer approved it with a passkey");
+         await p.page.getByRole("button", { name: /Put the approved lessons in a release/ }).click();
+diff --git a/venture/product/src/db/dev-lesson.ts b/venture/product/src/db/dev-lesson.ts
+index 79235a6..ead913d 100644
+--- a/venture/product/src/db/dev-lesson.ts
++++ b/venture/product/src/db/dev-lesson.ts
+@@ -9,14 +9,14 @@ import { SAMPLE_WORK_CLIENT_ID } from "../sample/template";
+ import type { Q } from "./dev-client";
+ 
+ /** Two made-up suppliers whose lines share general words, so only a supplier's own words can tell them apart. */
+-const LINES = [["Sample Fuel Stop Card charge pump", "62100"], ["Sample Supply Co Card charge parts", "51100"]] as const;
++const LINES = [["Bluefinch Fuel Stop Card charge pump", "62100"], ["Rivetline Supply Co Card charge parts", "51100"]] as const;
+ const MONTHS_BEFORE = 3;
+ /**
+  * The open month's line the suggestion is shown on. The sample's own line (L4) can't show one: our ledger keeps a supplier's
+  * name on the entry, and the whole made-up month is one entry with none, so L4 names nobody. This one is its own entry, as a
+  * real one is. Like L4 it is held against equity, so the bank and the card stay as they were.
+  */
+-export const SHOWN = { ref: "L6", vendor: "Sample Fuel Stop", memo: "Card charge, not sorted yet", amount: "41.30", holding: "14900", against: "33000" } as const;
++export const SHOWN = { ref: "L6", vendor: "Bluefinch Fuel Stop", memo: "Card charge, not sorted yet", amount: "41.30", holding: "14900", against: "33000" } as const;
+ 
+ const earlier = (month: string, by: number): string => {
+   const [y, m] = month.split("-").map(Number) as [number, number];
