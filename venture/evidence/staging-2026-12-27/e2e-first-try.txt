@@ -1,0 +1,27 @@
++   0s Ledger Desk staging, https://ledger-desk-staging.mr-junaid-ca.workers.dev, client mock_sample_2, month 2026-11
++  12s firm: Made-up Release Firm 27
++  13s spent before the run: $0.00 of a $1.00 budget
++  13s PASS the owner cannot start a month (403 Your role cannot do this.)
++  14s PASS the preparer starts the month (202 {"started":true,"workflowId":"close-fAIjZyOIGNOxNdou3FGuhdurmwnHmSeg-mock_sample_2-2026-11-32"})
++  17s month: started / waiting for nothing
++  38s month: waiting_signature / waiting for signature
++  77s answered line:L4: "The line of 2026-11-03 for 87.50 sits in holding account 14900. Which account do" -> Proposed as prop_15620, waiting for the reviewer's own approval. Nothing is posted until then.
++  87s month: waiting_approval / waiting for approval
++  94s PASS the preparer cannot approve with the reviewer's link (LEDGER DESK Nothing to decide on this page This link was made for another reviewer. Go to the home page Approve with your passkey)
++ 107s PASS the reviewer approves with a passkey touch, and the case file says so (1 items, by the reviewer)
++ 128s STOPPED before the end, so nothing is passed, in 128 s
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('#go') to be visible
+    45 × locator resolved to hidden <button id="go" disabled type="button" class="inline-flex min-h-11 items-center justify-center rounded-lg px-5 text-sm font-semibold disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 !hidden">Approve with your passkey</button>
+
+    at press (venture/product/scripts/staging-e2e.mjs:28:31)
+    at async file://venture/product/scripts/staging-e2e.mjs:105:25 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

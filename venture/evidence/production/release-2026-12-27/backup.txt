@@ -1,0 +1,6 @@
+Branch: br-wandering-bar-awncvvrr, production.
+On the branch: 114 tables, 5460 rows (PostgreSQL 17.12 (48557119)).
+Backup: ~/ledger-desk-backups/production-br-wandering-bar-awncvvrr-2026-12-27T13-58-19-094Z.dump (outside the repo, readable by you only).
+Older than 30 days, deleted: none.
+Restored locally: 114 tables, 5460 rows; 864 lines of Neon's own column setting left out; 256 other statements refused, such as: role "…" does not exist.
+Every table matches (114 of 114). The backup is proven.

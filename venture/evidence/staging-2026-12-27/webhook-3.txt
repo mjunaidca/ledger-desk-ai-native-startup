@@ -1,0 +1,20 @@
+2026-12-27T10:48:04.904Z receiver: refused a post with no good signature: 401
+2026-12-27T10:48:05.047Z the receiver stands at a temporary public address (*.trycloudflare.com)
+2026-12-27T10:49:23.895Z staging https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Webhook Firm", client mock_sample_2, month 2026-11
+2026-12-27T10:49:27.473Z receiver: the first check came, signed; its challenge was echoed: 200
+2026-12-27T10:49:27.730Z PASS the reviewer's app is subscribed, after our check was echoed (sub_768066bb7e6cdec5e05ea9b4)
+2026-12-27T10:49:28.755Z PASS the preparer starts the month (202)
+2026-12-27T10:49:29.129Z month: started / waiting for nothing
+2026-12-27T10:49:45.880Z month: waiting_signature / waiting for signature
+2026-12-27T10:49:49.391Z receiver: ACTED close-sX5jhzwvzBsZJQblBgWABOZ8fTzhAQuT-mock_sample_2-2026-11-32-2: 500 (the answer is lost on purpose)
+  {"eventId":"close-sX5jhzwvzBsZJQblBgWABOZ8fTzhAQuT-mock_sample_2-2026-11-32-2","name":"close.ready_to_approve","timestamp":"2026-12-27T10:49:43.164Z","data":{"taskId":"close-sX5jhzwvzBsZJQblBgWABOZ8fTzhAQuT-mock_sample_2-2026-11-32","clientId":"mock_sample_2","month":"2026-11","state":"waiting_signature","summary":"A month's workpapers wait for the reviewer's signature on Ledger Desk's page."},"cursor":"(left out)"}
+2026-12-27T10:50:16.224Z answered line:L4: taken
+2026-12-27T10:50:19.208Z receiver: REPEAT close-sX5jhzwvzBsZJQblBgWABOZ8fTzhAQuT-mock_sample_2-2026-11-32-2: already acted on, dropped: 200
+2026-12-27T10:50:19.949Z receiver: ACTED close-sX5jhzwvzBsZJQblBgWABOZ8fTzhAQuT-mock_sample_2-2026-11-32-3: 200
+  {"eventId":"close-sX5jhzwvzBsZJQblBgWABOZ8fTzhAQuT-mock_sample_2-2026-11-32-3","name":"close.ready_to_approve","timestamp":"2026-12-27T10:50:16.874Z","data":{"taskId":"close-sX5jhzwvzBsZJQblBgWABOZ8fTzhAQuT-mock_sample_2-2026-11-32","clientId":"mock_sample_2","month":"2026-11","state":"waiting_approval","summary":"A month's entries wait for the reviewer's approval on Ledger Desk's page."},"cursor":"(left out)"}
+2026-12-27T10:50:24.628Z month: waiting_approval / waiting for approval
+2026-12-27T10:50:32.653Z PASS the waiting month was posted to the receiver, signed (2 notice(s))
+2026-12-27T10:50:32.663Z PASS each notice holds only IDs, the state and one sentence
+2026-12-27T10:50:32.677Z PASS the lost answer brought the same notice again, with the same ID, and it acted once
+2026-12-27T10:50:33.124Z PASS the address is removed
+2026-12-27T10:50:33.463Z ALL CHECKS PASS

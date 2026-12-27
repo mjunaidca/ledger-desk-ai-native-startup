@@ -2,7 +2,7 @@
 
 *Written by Claude from the report of the thread that works on the Mac.*
 
-**A later release the same day, 16:47 UTC, repaired the support form.** Production now runs version `13aab63e`, and this version is its way back: [record](../../step-51-capstone-demo-day/evidence/last-release.md). What follows is about the morning's release.
+**A later release the same day, 16:47 UTC, repaired the support form.** It was version `13aab63e`, with this one as its way back: [record](../../step-51-capstone-demo-day/evidence/release-26-dec.md). Production has run a newer one since 27 December: [record](../../step-51-capstone-demo-day/evidence/last-release.md). What follows is about the morning's release.
 
 **Address:** https://ledger-desk-prod.mr-junaid-ca.workers.dev
 

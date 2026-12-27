@@ -1,0 +1,9 @@
+Branch br-wandering-bar-awncvvrr (production): confirmed.
+the files sent in a conversation (step 30): ran inside the transaction; its marker says there
+learning's off switch (step 44): ran inside the transaction; its marker says there
+two checks at the same moment, and draft procedures (step 43): ran inside the transaction; its marker says there
+Rolled back.
+the files sent in a conversation (step 30): after the rollback, not there, as before
+learning's off switch (step 44): after the rollback, not there, as before
+two checks at the same moment, and draft procedures (step 43): after the rollback, not there, as before
+No role was left behind.

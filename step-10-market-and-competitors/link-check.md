@@ -133,7 +133,24 @@ Claude asked for each link in `venture/docs/market.md` and in this file once, by
 
 No other row returned "page not found".
 
+## Read again on 27 December 2026 (by Claude, from a cloud shell)
+
+Not in my Chrome. Each of the 54 links in `venture/docs/market.md` was asked for once, by program, at about 14:00 UTC. This time the main figures and quotes were compared, not only whether the page loads.
+
+| Result | Rows |
+| --- | --- |
+| **Says what `market.md` says** (28 pages) | 1, 2, 3 (now also: out of beta since 18 December), 9, 11, 16, 17, 18, 19, 22, 23, 26, 27, 28, 29, 31, 32, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, N5 |
+| **The same, with one more fact each** (3 pages) | R2: still no price. R3: still "from $300", and 299 is nowhere in its text. N11 (Composio): now names an "Official ServiceTitan MCP Server" |
+| **Loads now, and didn't on 5 and 10 December** | 30: the address leads to NerdWallet's list, which gives QuickBooks Live as "Starting at $300/month" plus a cleanup fee, last updated 2 July 2026 |
+| **Page not found, as before** | 10 |
+| **The program was refused or got an empty page, so nothing is known from this reading** (21 pages) | Census (5 to 8, N1, N8), G2 (24, 25), QuickBooks' own pages (12, 13, 14, 15, N6), Intuit's developer pages (34, N3, N4, N13), ServiceTitan's developer page (N2), GitHub (N7, N12), BizBuySell (20). The 10 December column stands |
+
+Pages new in `market.md` on this day, read the same way: Double's Autoclose and pricing pages, and Basis's front page. Section 8 there says what they show.
+
+**What this check can't show:** a program compares words it was told to look for. It would miss a page that keeps the figure and changes its meaning.
+
 ## Assumed by Claude
 
 - That a refusal to a program says nothing about whether the page still exists.
 - That a page that loads still says what it said on 10 December; only loading was checked on 25 December, not the wording.
+- 27 December 2026: that a page refused to a program is still as it was on 10 December.

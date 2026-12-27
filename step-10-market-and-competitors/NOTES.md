@@ -178,6 +178,12 @@ Two blanks in the draft were left empty: the date for the 10k target, so that se
 
 *Moved by Claude on 10 December 2026: the review sections that had been added below my reflection now sit above it, so this file ends with my three lines, as the step asks. No wording in them changed.*
 
+## Sources read again, and two rivals added (27 December 2026)
+
+Written by Claude. All 54 links in `venture/docs/market.md` were asked for again and their main figures and quotes compared with the page: 32 still say it or say more, 1 is gone as before, and 21 refuse a program, so the reading of 10 December stands for those ([row by row](link-check.md#read-again-on-27-december-2026-by-claude-from-a-cloud-shell)). QuickBooks Live's $300 a month has a source again.
+
+The page had no rival for what we built after the pivot. [Section 8](../venture/docs/market.md#8-read-again-on-27-december-2026) adds two, Double's Autoclose and Basis. Both already sell "AI prepares the close, a person signs it off". Still open: nobody at a firm has been asked about either.
+
 ## Reflection (my words, 5 December 2026, sent 22:37 to 22:39 UTC; b's ending picked by me on a card at 22:39 UTC; c joins my two lines as Claude read them)
 
 - **What I learned:** I have learned how a startup is valued, what TAM, SAM and SOM are, and at the end, research for our competitors and what they are doing, divided into 4 categories. Understanding how a company is valued and why firms and software are different. Now I can easily calculate valuation.

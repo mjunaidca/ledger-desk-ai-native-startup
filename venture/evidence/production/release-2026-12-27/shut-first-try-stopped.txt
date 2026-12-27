@@ -1,0 +1,11 @@
+file://venture/product/scripts/staging-people.mjs:147
+  if (me.made && why) throw new Error(`${p.email}: sign-in refused. The page says: ${why}`);
+                            ^
+
+Error: ld-rehearsal-firm1-owner@example.test: sign-in refused. The page says: Invalid email or password
+    at signInOrUp (file://venture/product/scripts/staging-people.mjs:147:29)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9)
+    at async file://step-46-the-company-runs-on-workers/evidence/production-shut.mjs:9:3
+
+Node.js v24.24.0

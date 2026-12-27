@@ -4,7 +4,7 @@ Done when: Step 42 is done when I can ignore the company from Friday to Monday a
 
 **Defence 6:** https://youtu.be/wzH0tuuKaE4
 
-Defence 6: planned and reviewed by Muhammad, presented by Claude.
+Defence 6: planned and reviewed by Muhammad, presented by CoFounder (Claude).
 
 # Step 42 notes: The Founder Operating System
 

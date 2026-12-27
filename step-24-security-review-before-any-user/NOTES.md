@@ -2,7 +2,7 @@
 
 **Defence 3:** https://youtu.be/QYgAVZKQKHk
 
-Defence 3: planned and reviewed by Muhammad, presented by Claude.
+Defence 3: planned and reviewed by Muhammad, presented by CoFounder (Claude).
 
 **Done when:** we have designed a threat model and reviewed everything to find the security problems and fixed them.
 

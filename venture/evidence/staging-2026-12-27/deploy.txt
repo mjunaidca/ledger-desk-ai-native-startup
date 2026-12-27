@@ -1,0 +1,5 @@
+│  Current Version ID: 35a592ca-bb67-4986-8790-5e469f0b5cae
+│  env.BILLING ("on")                                                                  Environment Variable      
+│  env.CHAT_CORRECTION ("off")                                                         Environment Variable      
+│  env.COUNT_FILINGS ("on")                                                            Environment Variable      
+│  env.WEBHOOKS ("on")                                                                 Environment Variable      

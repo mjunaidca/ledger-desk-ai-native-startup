@@ -1,0 +1,52 @@
+11:08:18 done: the firm "Made-up Billing Firm 1" on https://ledger-desk-staging.mr-junaid-ca.workers.dev
+- client madeup-hvac-1: added, on our own ledger, with 12 made-up statements
+- AI preparer ai-madeup-hvac-1: added
+- assigned: the AI preparer, the reviewer, the preparer
+- books for 2026-11: 14 accounts, 2026-10 closed, 2026-11 open with 3 made-up lines
+11:09:33 done: the firm "Made-up Billing Firm 2" on https://ledger-desk-staging.mr-junaid-ca.workers.dev
+- client madeup-hvac-1: added, on our own ledger, with 12 made-up statements
+- AI preparer ai-madeup-hvac-1: added
+- assigned: the AI preparer, the reviewer, the preparer
+- books for 2026-11: 14 accounts, 2026-10 closed, 2026-11 open with 3 made-up lines
+2026-12-27T11:09:54.326Z Made-up Billing Firm 1 madeup-hvac-1 2026-11 202 {"started":true,"workflowId":"close-oe27yz7PZOu4bWwg9mafKmhAENUdtMvf-madeup-hvac-1-2026-11-32"}
+
+
+-- SELECT o.name, b.* FROM billing_free_start b JOIN organization o ON o.id=b.firm_id WHERE o.name LIKE 'Made-up 
+┌─────────┬──────────────────────────┬────────────────────────────────────┬─────────────────┬───────────┬──────────────────────────┐
+│ (index) │ name                     │ firm_id                            │ client_id       │ month     │ taken_at                 │
+├─────────┼──────────────────────────┼────────────────────────────────────┼─────────────────┼───────────┼──────────────────────────┤
+│ 0       │ 'Made-up Billing Firm 1' │ 'oe27yz7PZOu4bWwg9mafKmhAENUdtMvf' │ 'madeup-hvac-1' │ '2026-11' │ 2026-12-27T11:09:53.364Z │
+└─────────┴──────────────────────────┴────────────────────────────────────┴─────────────────┴───────────┴──────────────────────────┘
+Sun Dec 27 11:09:56 UTC 2026
+Sun Dec 27 11:11:38 UTC 2026
+TOO EARLY
+## wrong key
+✨ Success! Uploaded secret STRIPE_SECRET_KEY
+Sun Dec 27 11:11:42 UTC 2026
+2026-12-27T11:12:08.394Z Made-up Billing Firm 2 madeup-hvac-1 2026-11 503 {"error":"The month did not start. Ledger Desk can't make bills right now, so no new month starts. This is a fault on our side, not a bill of yours, and we have to put it right. Everything can still be read, and months already started can be finished and signed."}
+-- SELECT o.name, b.client_id, b.month, b.taken_at FROM billing_free_start b JOIN organization o ON o.id=b.firm_i
+┌─────────┬──────────────────────────┬─────────────────┬───────────┬──────────────────────────┐
+│ (index) │ name                     │ client_id       │ month     │ taken_at                 │
+├─────────┼──────────────────────────┼─────────────────┼───────────┼──────────────────────────┤
+│ 0       │ 'Made-up Billing Firm 1' │ 'madeup-hvac-1' │ '2026-11' │ 2026-12-27T11:09:53.364Z │
+└─────────┴──────────────────────────┴─────────────────┴───────────┴──────────────────────────┘
+## right key back
+✨ Success! Uploaded secret STRIPE_SECRET_KEY
+Sun Dec 27 11:12:13 UTC 2026
+2026-12-27T11:12:40.160Z Made-up Billing Firm 2 madeup-hvac-1 2026-11 202 {"started":true,"workflowId":"close-1MnemyE9gWpp4gKZ0hoi0sfmeH8uWcAJ-madeup-hvac-1-2026-11-32"}
+-- SELECT o.name, b.client_id, b.month, b.taken_at FROM billing_free_start b JOIN organization o ON o.id=b.firm_i
+┌─────────┬──────────────────────────┬─────────────────┬───────────┬──────────────────────────┐
+│ (index) │ name                     │ client_id       │ month     │ taken_at                 │
+├─────────┼──────────────────────────┼─────────────────┼───────────┼──────────────────────────┤
+│ 0       │ 'Made-up Billing Firm 1' │ 'madeup-hvac-1' │ '2026-11' │ 2026-12-27T11:09:53.364Z │
+│ 1       │ 'Made-up Billing Firm 2' │ 'madeup-hvac-1' │ '2026-11' │ 2026-12-27T11:12:39.164Z │
+└─────────┴──────────────────────────┴─────────────────┴───────────┴──────────────────────────┘
+Created:     2026-12-27T11:11:42.433Z
+Version(s):  (100%) 969cc671-30d2-416f-ab69-37e95c566897
+                 Created:  2026-12-27T11:11:42.433Z
+Created:     2026-12-27T11:12:12.820Z
+Version(s):  (100%) f724466d-d34f-434c-aadd-4849ba30dce9
+                 Created:  2026-12-27T11:12:12.820Z
+44e004d2e7eb21f4ab6215030b04c1e5
+
+Sun Dec 27 11:12:46 UTC 2026

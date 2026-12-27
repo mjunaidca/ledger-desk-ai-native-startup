@@ -1,0 +1,7 @@
+│  Current Version ID: 9b1a4ca6-c8f8-4d33-8ed9-4097f8eb2da2
+│  env.BILLING ("off")                                                                 Environment Variable      
+│  env.CHAT_CORRECTION ("off")                                                         Environment Variable      
+│  env.COUNT_FILINGS ("off")                                                           Environment Variable      
+│  env.QUICKBOOKS ("off")                                                              Environment Variable      
+│  env.QUICKBOOKS_ENVIRONMENT ("sandbox")                                              Environment Variable      
+│  env.WEBHOOKS ("off")                                                                Environment Variable      

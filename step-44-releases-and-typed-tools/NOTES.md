@@ -194,10 +194,10 @@ Codex then read the release two more times and said hold each time. It hasn't re
 
 ### Repaired on 27 December 2026
 
-*(In the code and its tests; not on staging or production yet.)*
+*(In the code and its tests, and on staging since 27 December 2026. On production since the same day too ([record](../venture/evidence/production/release-2026-12-27/README.md)), where learning stays off.)*
 
-- **A firm's learning can be switched off, and on again.** `zsh scripts/release.sh off <firm ID>`. While it is off, nothing new is collected, proposed, approved, tried, suggested or paid for, and jobs go on without lessons. What was learned stays kept. The lessons page says that it is off.
-- **Today's privacy filter reads a lesson before it is shown or used.** If it finds a name, or can't be reached, the lesson is not shown and not suggested. An answer is used again for ten minutes, because the filter takes about two seconds a text.
+- **A firm's learning can be switched off, and on again.** `zsh scripts/release.sh off <firm ID>`. While it is off, nothing new is collected, proposed, approved, tried, suggested or paid for, and jobs go on without lessons. What was learned stays kept. The lessons page says that it is off. **Shown on staging on 27 December 2026**, off and on again: [on](../venture/evidence/staging-2026-12-27/lessons-1-on.png), [off](../venture/evidence/staging-2026-12-27/lessons-2-off.png), [output](../venture/evidence/staging-2026-12-27/off-and-sealed.txt). The button that promotes the release was gone while it was off. Nobody saw the Approve button hide, because that lesson was approved before.
+- **Today's privacy filter reads a lesson before it is shown or used.** If it finds a name, or can't be reached, the lesson is not shown and not suggested. An answer is used again for ten minutes, because the filter takes about two seconds a text. The same pictures show a lesson's words after the filter had read them.
 - **The faked way back stays open, for a reason.** A separate login was the plan, and it would not close it: the months' results that the way back reads are written by the app itself. What would close it is another rule: the automatic way back only pauses a trial, or a reviewer's touch can undo it. That is a product decision, for before a first real firm learns. Until then the off switch stops any damage at once.
 
 Each new guard was broken on purpose, and the test written for it noticed ([output](../step-47-enterprise-ready/evidence/guards-27-dec.txt)).

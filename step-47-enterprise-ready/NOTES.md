@@ -32,7 +32,7 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | Second review (Codex) | Four readings: 5/10 three times, then 6.75 with an automatic fail on 26 December. Each time Claude fixed what was found afterwards; the last fix hasn't been read. See below |
 | Security review of the sign-in code (a separate Claude, not Codex) | Done, on the version before the fixes: not safe to release. See below |
 | On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). The repaired version, `667f0eaf`, since about 10:10 UTC: its looks passed too. The repaired sign-in itself was only tested, because staging has no real identity provider |
-| On the main branch and on production | Live since 10:46 UTC on 26 December, commit `510d970c`, version `eed0394b`: [production, 26 December](evidence/production-26-dec.md). The 84 cross-tenant checks on this version [all passed](evidence/cross-tenant-production-2026-12-26.txt). The repaired support form is live since 16:47 UTC: commit `1d921d89`, version `13aab63e`, and all 84 checks passed again ([record](../step-51-capstone-demo-day/evidence/last-release.md)) |
+| On the main branch and on production | Live since 10:46 UTC on 26 December, commit `510d970c`, version `eed0394b`: [production, 26 December](evidence/production-26-dec.md). The 84 cross-tenant checks on this version [all passed](evidence/cross-tenant-production-2026-12-26.txt). The repaired support form is live since 16:47 UTC: commit `1d921d89`, version `13aab63e`, and all 84 checks passed again ([record](../step-51-capstone-demo-day/evidence/release-26-dec.md)). The repairs of 27 December are live since 14:00 UTC that day, version `a06565d8`, and the 84 checks passed once more ([record](../step-51-capstone-demo-day/evidence/last-release.md)) |
 | The status board under 3 seconds for three clients | **Met on staging:** 1.8, 1.6 and 1.8 seconds, three runs on 26 December; 6.1 just before ([measurements](evidence/status-board-staging.md)). The repaired version: 2.0, 1.4 and 1.3. A screen with four parts at once took 3.0 to 3.6 |
 | The sandbox renewing itself every night on staging | **Shown once with the clock moved, on 26 December, and seen after one real night, on 27 December.** The first was on version `0e501586`, before the last fixes, which don't touch it: [the test](evidence/sandbox-renewal-staging.md) |
 
@@ -116,10 +116,10 @@ Left open from the third and fourth readings, and why:
 | From the fourth reading: a claim on a sandbox check that has run out, and how long old sandboxes stay | With the overlap named above, before the sandbox is switched on in production |
 | From the fourth reading: a way back after a firm's own provider was broken into, and that provider's secret kept unencrypted in the database | Before the first firm uses its own sign-in. **The secret: done on 27 December 2026** (below). The way back is still open |
 
-**Repaired on 27 December 2026** *(in the code and its tests; not on staging or production yet)*:
+**Repaired on 27 December 2026** *(in the code and its tests, and on staging since that day. On production since the same day too ([record](../venture/evidence/production/release-2026-12-27/README.md)))*:
 
-- **A firm's client secret is sealed** before it is written to our database, with a key only the product has. The seal covers the provider's addresses too: someone who changes a row can't have the secret sent to an address of their own. A secret from before is sealed at that firm's next sign-in, and our key can be changed without the firms doing anything ([how](../venture/product/docs/deploy.md#changing-sign-ins-secret-27-december-2026)).
-- **One message in WhatsApp or Telegram gets one answer.** We send a second text only when the platform itself said that it refused the first. If we don't know, we send nothing more. The limit: a person may then get no answer and has to write again. Both channels stay off on production.
+- **A firm's client secret is sealed** before it is written to our database, with a key only the product has. The seal covers the provider's addresses too: someone who changes a row can't have the secret sent to an address of their own. A secret from before is sealed at that firm's next sign-in, and our key can be changed without the firms doing anything. **Shown on staging on 27 December 2026** with a made-up sign-in: the database row held the sealed form only, and the server never sent the secret back ([output](../venture/evidence/staging-2026-12-27/off-and-sealed.txt)) ([how](../venture/product/docs/deploy.md#changing-sign-ins-secret-27-december-2026)).
+- **One message in WhatsApp or Telegram gets one answer.** We send a second text only when the platform itself said that it refused the first. If we don't know, we send nothing more. The limit: a person may then get no answer and has to write again. Both channels stay off on production. This was not tried live.
 
 Each new guard was broken on purpose, and the test written for it noticed ([output](evidence/guards-27-dec.txt)).
 
@@ -139,7 +139,7 @@ Sandbox visitors can look and ask, not prepare a month. That keeps strangers fro
 - Passwords work beside it until the owner switches them off. That works for people who have come in through the firm, not for owners or anyone who hasn't yet, and it ends no open session.
 - Someone with an account here signs in to it once more the first time they use their firm's sign-in, and again after a change of provider.
 - Someone switched off at the provider can't sign in that way again, but an open session lasts up to seven days. The owner removes them to end it at once.
-- The provider's client secret is sealed in our database from the release after 27 December 2026; before that release it is there in the clear. No firm uses its own sign-in yet.
+- The provider's client secret is sealed in our database since the release of 27 December 2026; before that it was there in the clear. One kept from before is sealed at that firm's next sign-in. No firm uses its own sign-in yet.
 - SAML signatures and the domain check were tested in Node against Postgres, not on Cloudflare. That holds for the trial with Keycloak too.
 
 ## The release

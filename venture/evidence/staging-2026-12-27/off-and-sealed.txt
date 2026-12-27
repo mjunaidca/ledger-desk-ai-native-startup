@@ -1,0 +1,208 @@
+## before
+Branch: the dev branch (staging's database).
+CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi: release none in use, release 1 being tried. Learning is on.
+{
+  "canary": {
+    "cost": null,
+    "jobs": 0,
+    "minutes": null,
+    "critical": 0,
+    "corrected": 0,
+    "withMinutes": 0
+  },
+  "current": {
+    "cost": null,
+    "jobs": 0,
+    "minutes": null,
+    "critical": 0,
+    "corrected": 0,
+    "withMinutes": 0
+  }
+}
+1. canary of release 1 (asked, by A7pAujQ4alfP5XQPOBBOJ7wG75C0npPV); in use after it: 0
+firm CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi
+Skip to the page
+Ledger Desk
+What the worker learned
+Firm: Made-up Lesson Firm 11. The worker proposes a lesson when you filed the same kind of line the same way in at least three months. A lesson only adds a suggestion to a question. It never files anything.
+
+mock_sample
+
+No lessons yet.
+
+Add a test case
+Report a critical error in a month
+
+mock_sample_2
+
+Lines that name fuel sample stop were filed to account 62100 by the reviewer in 2026-08, 2026-09, 2026-10.
+
+Being tried on some months. In release 1.
+
+Tried on 2 test cases: 1 of 1 about this supplier right, 0 made worse. The second model said: "The words 'fuel sample stop' identify one supplier (Sample Fuel Stop), all three evidence lines name that same supplier, and the lesson is a descriptive filing pattern, not an instruction."
+
+Take this lesson back
+Add a test case
+Report a critical error in a month
+
+Releases
+
+Release 1 is being tried. Until it is promoted, only the months in its trial get suggestions.
+
+Months that ended	Release 1	The others
+Months	0	0
+Corrected by a reviewer	0	0
+Critical errors	0	0
+With known review minutes	0	0
+Average review minutes	Not known	Not known
+Average model cost, USD	Not known	Not known
+Use release 1 for every month (touch your passkey)Take release 1 back
+Home
+BUTTONS ["Take this lesson back","Use release 1 for every month (touch your passkey)","Take release 1 back"]
+## off
+Branch: the dev branch (staging's database).
+Learning for CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi: off. Nothing new is collected, proposed, tried, suggested or paid for. What was learned stays kept and unused.
+Branch: the dev branch (staging's database).
+CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi: release none in use, release 1 being tried. Learning is off.
+{
+  "canary": {
+    "cost": null,
+    "jobs": 0,
+    "minutes": null,
+    "critical": 0,
+    "corrected": 0,
+    "withMinutes": 0
+  },
+  "current": {
+    "cost": null,
+    "jobs": 0,
+    "minutes": null,
+    "critical": 0,
+    "corrected": 0,
+    "withMinutes": 0
+  }
+}
+1. canary of release 1 (asked, by A7pAujQ4alfP5XQPOBBOJ7wG75C0npPV); in use after it: 0
+firm CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi
+Skip to the page
+Ledger Desk
+What the worker learned
+Firm: Made-up Lesson Firm 11. The worker proposes a lesson when you filed the same kind of line the same way in at least three months. A lesson only adds a suggestion to a question. It never files anything.
+
+Learning is switched off for your firm. The worker collects nothing new for lessons and suggests nothing from them. You can still take a lesson or a release back.
+
+mock_sample
+
+No lessons yet.
+
+Add a test case
+Report a critical error in a month
+
+mock_sample_2
+
+Lines that name fuel sample stop were filed to account 62100 by the reviewer in 2026-08, 2026-09, 2026-10.
+
+Being tried on some months. In release 1.
+
+Tried on 2 test cases: 1 of 1 about this supplier right, 0 made worse. The second model said: "The words 'fuel sample stop' identify one supplier (Sample Fuel Stop), all three evidence lines name that same supplier, and the lesson is a descriptive filing pattern, not an instruction."
+
+Take this lesson back
+Add a test case
+Report a critical error in a month
+
+Releases
+
+Release 1 is being tried. Until it is promoted, only the months in its trial get suggestions.
+
+Months that ended	Release 1	The others
+Months	0	0
+Corrected by a reviewer	0	0
+Critical errors	0	0
+With known review minutes	0	0
+Average review minutes	Not known	Not known
+Average model cost, USD	Not known	Not known
+Take release 1 back
+Home
+BUTTONS ["Take this lesson back","Take release 1 back"]
+## on again
+Branch: the dev branch (staging's database).
+Learning for CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi: on.
+Branch: the dev branch (staging's database).
+CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi: release none in use, release 1 being tried. Learning is on.
+{
+  "canary": {
+    "cost": null,
+    "jobs": 0,
+    "minutes": null,
+    "critical": 0,
+    "corrected": 0,
+    "withMinutes": 0
+  },
+  "current": {
+    "cost": null,
+    "jobs": 0,
+    "minutes": null,
+    "critical": 0,
+    "corrected": 0,
+    "withMinutes": 0
+  }
+}
+1. canary of release 1 (asked, by A7pAujQ4alfP5XQPOBBOJ7wG75C0npPV); in use after it: 0
+firm CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi
+Skip to the page
+Ledger Desk
+What the worker learned
+Firm: Made-up Lesson Firm 11. The worker proposes a lesson when you filed the same kind of line the same way in at least three months. A lesson only adds a suggestion to a question. It never files anything.
+
+mock_sample
+
+No lessons yet.
+
+Add a test case
+Report a critical error in a month
+
+mock_sample_2
+
+Lines that name fuel sample stop were filed to account 62100 by the reviewer in 2026-08, 2026-09, 2026-10.
+
+Being tried on some months. In release 1.
+
+Tried on 2 test cases: 1 of 1 about this supplier right, 0 made worse. The second model said: "The words 'fuel sample stop' identify one supplier (Sample Fuel Stop), all three evidence lines name that same supplier, and the lesson is a descriptive filing pattern, not an instruction."
+
+Take this lesson back
+Add a test case
+Report a critical error in a month
+
+Releases
+
+Release 1 is being tried. Until it is promoted, only the months in its trial get suggestions.
+
+Months that ended	Release 1	The others
+Months	0	0
+Corrected by a reviewer	0	0
+Critical errors	0	0
+With known review minutes	0	0
+Average review minutes	Not known	Not known
+Average model cost, USD	Not known	Not known
+Use release 1 for every month (touch your passkey)Take release 1 back
+Home
+BUTTONS ["Take this lesson back","Use release 1 for every month (touch your passkey)","Take release 1 back"]
+## sealed secret
+firm FTh9S3MRcKiNbHcC4s3qTAkwII9I6AEa
+2026-12-27T10:52:59.842Z PASS the owner saved a made-up sign-in with a passkey
+-- SELECT "providerId" = 'sso-FTh9S3MRcKiNbHcC4s3qTAkwII9I6AEa' AS this_firm, "oidcConfig" LIKE '%"sealed":"v1.%'
+┌─────────┬───────────┬────────┬────────────┬─────────────┐
+│ (index) │ this_firm │ sealed │ clear_name │ clear_value │
+├─────────┼───────────┼────────┼────────────┼─────────────┤
+│ 0       │ true      │ true   │ false      │ false       │
+└─────────┴───────────┴────────┴────────────┴─────────────┘
+
+2026-12-27T10:53:02.590Z PASS the server never sends the secret back
+2026-12-27T10:53:03.433Z PASS the owner removed it again with a passkey
+-- SELECT count(*) AS left_over FROM "ssoProvider"
+┌─────────┬───────────┐
+│ (index) │ left_over │
+├─────────┼───────────┤
+│ 0       │ '0'       │
+└─────────┴───────────┘
+

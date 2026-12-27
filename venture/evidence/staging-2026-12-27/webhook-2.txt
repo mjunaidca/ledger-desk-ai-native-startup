@@ -1,0 +1,29 @@
+2026-12-27T08:12:22.437Z not reachable yet: 405
+2026-12-27T08:12:27.800Z not reachable yet: 405
+2026-12-27T08:12:33.146Z not reachable yet: 405
+2026-12-27T08:12:38.497Z not reachable yet: 405
+2026-12-27T08:12:43.844Z not reachable yet: 405
+2026-12-27T08:12:49.329Z not reachable yet: 405
+2026-12-27T08:12:55.184Z not reachable yet: 405
+2026-12-27T08:13:00.276Z not reachable yet: 405
+2026-12-27T08:20:19.463Z not reachable yet: ENOTFOUND
+2026-12-27T08:20:24.476Z not reachable yet: ENOTFOUND
+2026-12-27T08:21:04.127Z not reachable yet: 405
+2026-12-27T08:21:09.629Z not reachable yet: 405
+2026-12-27T08:21:16.484Z not reachable yet: 405
+2026-12-27T08:22:48.358Z not reachable yet: 405
+2026-12-27T08:22:53.715Z not reachable yet: 405
+2026-12-27T08:23:39.848Z not reachable yet: 405
+2026-12-27T08:24:28.622Z not reachable yet: UND_ERR_CONNECT_TIMEOUT
+2026-12-27T08:24:34.218Z not reachable yet: 405
+2026-12-27T08:24:39.811Z not reachable yet: 405
+2026-12-27T08:24:45.182Z not reachable yet: 405
+2026-12-27T08:24:50.189Z NOT ALL PASS: 0 failed, reached the end: false
+file://venture/product/scripts/staging-webhook.mjs:39
+  if (!up) throw new Error("The temporary address can't be reached, so nothing was asked of staging.");
+                 ^
+
+Error: The temporary address can't be reached, so nothing was asked of staging.
+    at file://venture/product/scripts/staging-webhook.mjs:39:18
+
+Node.js v24.24.0

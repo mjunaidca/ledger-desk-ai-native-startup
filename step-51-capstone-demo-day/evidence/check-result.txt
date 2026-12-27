@@ -1,5 +1,5 @@
 $ node step-51-capstone-demo-day/evidence/check-capstone.mjs
-Run on 26 December 2026, on the release `1d921d89` with the last pages of this step and Defence 7 linked.
+Run on 27 December 2026, on the release `398c0bc5` with the last pages of this step and Defence 7 linked.
 
 15 pages. 62 claims compared with the file each one comes from. 0 of the founder's lines, or things to finish, are open.
 No problems found.
