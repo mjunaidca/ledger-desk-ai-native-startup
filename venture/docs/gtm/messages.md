@@ -30,6 +30,12 @@ Every message uses only the first two groups. A claim in the third group stays o
 | X7 | It is ready for a client's real books | A lawyer has to read the privacy notice first |
 | X8 | It is always up, or a given share of months finishes on time | Our measurements can't back either (step 47) |
 
+**Three notes on the table (added by Claude, 27 December 2026).** The approved messages below are unchanged.
+
+- **C5 can be misread.** "A reviewer signed" sounds like a firm's reviewer. Whoever uses it says who signed in the same sentence: "signed by us, or by a person an AI played". One of the brand voice tests of 26 December showed the problem.
+- **C3 has a newer run:** 84 checks on production on 27 December 2026, on the version that is live, none wrong ([every check](../../../step-51-capstone-demo-day/evidence/production-cross-tenant-a06565d8.txt)). Some of the 84 are a firm's own normal requests, so say "checks", not "attempts".
+- **One more thing we can't say, X9: "AI prepares and a person signs, and nobody else does that."** Two companies sell close to it already ([market.md, section 8](../market.md#8-read-again-on-27-december-2026)).
+
 **About the quotes.** No interview has anyone's exact words. Lines marked "as reported" are the founder's report of what was said.
 
 ## 1. Accounting firms near the founder (Pakistan)
@@ -165,6 +171,7 @@ One message for all segments, because an investor buys the company, not a segmen
 
 ## Assumed by Claude
 
+- (27 December 2026) A note beside the claims is not a change to the approved wording, so it didn't need the founder's approval first.
 - The research email follows draft 5 of 8 December 2026, which the founder never answered yes or no to. The owner message follows the voice the founder asked for on 9 December ("a person asking for help"), in new words.
 - "Assalam-o-alaikum" suits someone the founder knows. Change it for anyone else.
 - `[link]` in the product version needs the open sign-up page on production. Whether it is live was not checked.

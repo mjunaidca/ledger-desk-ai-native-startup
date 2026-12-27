@@ -28,13 +28,14 @@
 | 20 | Are backups made and tested? | **Part.** The release steps ask for a backup and a proved restore first; last done on 23 December 2026. Not on a timer | [`deploy.md`](../../product/docs/deploy.md); [the last one](../../../step-34-every-client-every-release/evidence/production/db-release-2026-12-23.txt) |
 | 21 | Which country is our data in? | **Gap.** Not settled, so we promise nothing | [`subprocessors.md`](subprocessors.md) |
 | 22 | Can we get our data out? | **Gap.** No export button; it is done by hand on request. The copy we promise a leaving firm is its workpapers, case files and approved entries, and the books if we keep them. **It does not name what the worker learned** (step 43): whether it should is not decided | [`privacy-notice.md`](../privacy-notice.md) |
-| 23 | Is there a public status page? | **On staging only:** <https://ledger-desk-staging-status.mr-junaid-ca.workers.dev>. Production's own page comes with step 35's production release | Step 35 |
+| 23 | Is there a public status page? | **Yes:** <https://ledger-desk-status.mr-junaid-ca.workers.dev>, for the live service. It shares Cloudflare with the product, so a fault of all of Cloudflare would take both | Opened by Claude on 27 December 2026. Asked from outside about every 15 minutes: [`status-watch.yml`](../../../.github/workflows/status-watch.yml) |
 | 24 | Do you have insurance, and staff background checks? | **Gap.** Nothing recorded. One founder, no staff | Nothing yet |
 
-**Counted:** 24 questions, 10 of them gaps (3, 6, 10, 17, 18, 19, 21, 22, 23, 24).
+**Counted:** 24 questions, 7 of them gaps (6, 10, 17, 18, 21, 22, 24) and 7 answered in part (3, 8, 9, 14, 15, 19, 20). *(Counted again on 27 December 2026. The old count of 10 gaps had two "Part" rows in it, 3 and 19, and row 23 is closed now.)*
 
 ## Assumed by Claude
 
+- (27 December 2026) Only row 23 and the count were changed that day. The other rows were not read again.
 - "Runs on our test service" was checked on 23 December 2026: [the live check on staging](../../../step-33-security-and-compliance-as-product/evidence/staging/controls-live-2026-12-23.txt).
 - "In the live service" is read from the deploy records in `venture/evidence/production/`; rows 1, 4 and 20 were checked on the live service on 23 December 2026, after step 34's release.
 - Rows 4, 8, 12, 13, 15 and 22 were read again from step 43's code and tests on 24 December 2026. No answer changed its label, so the count is the same.

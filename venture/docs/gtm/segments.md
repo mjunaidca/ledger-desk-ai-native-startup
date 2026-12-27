@@ -18,6 +18,23 @@ Claude recommended this order on 24 December 2026 and the founder accepted it. O
 
 **Moved on 26 December 2026:** the day is now **28 February 2027**. The 10 people are asked by 31 January, so firms need time after it to try a month. Proposed by Claude, agreed by the founder ([decision log](../decision-log.md)).
 
+### What three newer talks say about segment 1 (added by Claude, 27 December 2026)
+
+The tables below are from 24 December and rest on the first five talks. Three more people at local accounting firms have been talked with since ([synthesis 2](../../evidence/interviews/synthesis-2.md)). They change what we know about the segment we open first:
+
+| What this page said on 24 December | What the three talks add |
+| --- | --- |
+| Not known whether firms nearby keep clients' books every month | All three described a client month that was prepared and checked. In one of them most of the other clients are "mostly year end", so few clients may be monthly ([INT-06](../../evidence/interviews/INT-06.md)) |
+| Problem we think they have: trusting AI work enough to sign | Heard in one firm: Claude put two transfers in income, and the person now looks only at the big amounts ([INT-08](../../evidence/interviews/INT-08.md)). In another, a policy bars AI on client data, so there is nothing to trust yet ([INT-07](../../evidence/interviews/INT-07.md)) |
+| Nothing about what is slow | **Waiting for the client was the slowest part in all three. Checking was the slowest in none.** Where a checking time was given, it was 10 to 20 minutes |
+| Nothing about what they pay for | ChatGPT at $20 a month on one shared login. A receipt app was dropped because clients uploaded nothing ([INT-08](../../evidence/interviews/INT-08.md)). Nobody named a purchase made for checking |
+
+**What it means for selling:** don't open with faster checking. The time is in preparing the month, 6 to 7 hours in one firm and about 20 in another, by their own estimate. The nearest thing to a reason to talk to us, in Claude's reading, is INT-08's: an AI that put transfers in income, and a check that now covers only the big amounts. Whether Ledger Desk catches more of those on real books is not known.
+
+**Two questions to ask before anything else in the next talk:** how many of your clients are done every month, and does a rule in your firm stop AI from touching client data? A "no" to the first or a "yes" to the second closes the firm for now, and costs a minute to find out.
+
+The order of the segments is the founder's, and nothing here changes it.
+
 ### What Claude argued on 25 December, and what stays open
 
 Claude's other plan: only firms reached by introduction that are known to keep clients' books every month, one aim (a real month signed by 30 January 2027), and no more cold email. The founder kept the order above. Two of Claude's points are facts, and they stay here as things to check:
@@ -87,6 +104,7 @@ By that rule, none has earned more money or time yet. "Open" above means only a 
 
 ## Assumed by Claude
 
+- (27 December 2026) A person who describes a client month that was prepared and checked works at a firm that does that work for at least one client. How many clients, two of the three didn't say.
 - The 31 January date matched the Idea gate's test B. That test keeps its date, and this one moved to 28 February on 26 December 2026.
 - A construction company's manager is grouped with the trades owners.
 - "Too few people for the month-end work" is step 9's hypothesis for US practices. No practice has said it.

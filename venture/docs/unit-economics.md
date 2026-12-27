@@ -27,6 +27,30 @@ $25 less $10.07 leaves $14.93, an estimated margin of 60 percent. Sources: [`fir
 
 **The firm's side.** Its accountant checks the month. At a guessed 30 minutes and $24.36 an hour, that is $12.18, on top of our $25. The wage is a US median for bookkeeping clerks, read on 7 December 2026 (S6 in `first-price.md`) and not opened again since. Nothing records minutes worked yet.
 
+### What three firms' people told us since (added by Claude, 27 December 2026)
+
+The 30 minutes above was a guess. [Three newer talks](../evidence/interviews/synthesis-2.md) with people at local accounting firms give the first reported times. They are the people's own estimates, nobody timed them, and three talks are few.
+
+| Talk | Preparing the month | Checking it | The month was spread over |
+| --- | --- | --- | --- |
+| [INT-06](../evidence/interviews/INT-06.md) | Hours not known | 15 to 20 minutes | "Three days maybe" |
+| [INT-07](../evidence/interviews/INT-07.md) | About 20 hours | Not split out: 2 to 3 hours on the whole month | Over a week, waiting for papers |
+| [INT-08](../evidence/interviews/INT-08.md) | 6 to 7 hours | 10 to 15 minutes | About ten days, waiting for answers |
+
+**What it does to our sums.** At the same $24.36 an hour, which is a US wage and not what these firms pay:
+
+| Checking takes | The firm's checking cost | With our $10.07 |
+| --- | --- | --- |
+| 10 minutes | $4.06 | $14.13 |
+| 20 minutes | $8.12 | $18.19 |
+| 30 minutes, our guess | $12.18 | $22.25 |
+
+1. **Even if we removed all of the checking, a firm like INT-06's or INT-08's would save at most $4.06 to $8.12 a month.** That is less than our $25, so faster checking alone can't pay for us.
+2. **The hours are in the preparing.** If $25 is worth paying, it is because of the 6 to 20 hours before the check. How many of them we would really take away, nobody has measured.
+3. **The days are lost in waiting for the client,** in all three firms. We don't shorten that today.
+
+**What this puts in question:** the choice below to work on checking time first. The founder accepted it on 23 December, when 30 minutes was all we had. It is not changed here. The question for the founder: is it still checking, or is it now the preparing hours that a firm would pay us for? A made-up month prepared by hand and by us, with both timed, would be the cheapest first answer.
+
 ## What we were really billed, 1 to 23 December 2026
 
 Read by Claude on the providers' own billing pages on 23 December 2026. The month is not over. The bills are not in the repo.
@@ -87,4 +111,5 @@ What was done to win customers, counted from [the tracker](../evidence/discovery
 
 - The step 13 estimate is still the best one for a real-sized month. It was made for an earlier version of the product.
 - The card fee is Stripe's 2.9 percent and $0.30, as in `first-price.md`. Step 37 sets the real one.
+- (27 December 2026) The reported times of INT-06 to INT-08 are used as the people gave them. INT-07's 2 to 3 hours is that person's whole time on the month, so no checking time is taken from it.
 - "Sent" in the tracker means a first message went out; it does not mean anyone read it.

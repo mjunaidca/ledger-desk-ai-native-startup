@@ -56,6 +56,8 @@ At 100 transactions: $113.59 and $177.64. At 800: $199.34 and $263.39 (calculate
 
 > **Changed on 23 December 2026 (step 36, my pick):** $25 a month for a client file with up to 200 transactions, and **$37** for a bigger one. Each transaction above 400 still adds $0.25, so 520 cost $67 (my pick the same day, in step 37). The reasons and the 70 percent floor are in [`unit-economics.md`](unit-economics.md). The $25 figures in the rest of this page, and the sums made from them in `market.md`, are step 13's and are left as they were.
 
+> **Two things learned since (added by Claude, 27 December 2026).** First, a closer price than any on this page: Double's Autoclose costs $500 a month for the whole firm on top of its plan for each client, so $35 to $75 a client for a firm with 20 and $20 to $60 for one with 50 ([the sum](market.md#8-read-again-on-27-december-2026)). Our $25 is below it for a small firm and may be above it for a big one. Second, a reason a firm might pay: two local firms put the preparing of a month at 6 to 7 hours and about 20 hours, and the checking at 10 to 20 minutes where it was given ([what that does to our sums](unit-economics.md#what-three-firms-people-told-us-since-added-by-claude-27-december-2026)). The price is still guessed: nobody at a firm has been asked about it.
+
 A practice pays **$25 a client file a month for up to 400 transactions, then $0.25 for each extra one** (my pick on a card, 10:21 UTC, 7 December 2026; **guessed** until practices are interviewed). The practice checks the work itself, so we spend no review time; we spend about 5 minutes a month on its questions (**guessed**).
 
 | Transactions in the file | Practice pays | Our cost | Contribution I per file |
@@ -169,4 +171,5 @@ Drafted by Claude from public sources on 7 December 2026. A US lawyer or CPA in 
 
 ## Assumed by Claude (25 December 2026)
 
+- (27 December 2026) Double's plan prices are those read on 10 December 2026; only the $500 was read again.
 - "None records what the person pays" comes from reading INT-01 to INT-05 and synthesis 1 as they are in the repo; the five people were not asked again.

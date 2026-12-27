@@ -39,6 +39,18 @@
 
 This has partly happened: Intuit's tool has been inside Claude since 8 December 2026 ([PMF verdict](pmf-verdict.md), section 5).
 
+**Nobody has to copy us first (added by Claude, 27 December 2026).** The question above asks about the AI companies. Two others already sell AI month-end work to accounting firms, by [their own pages](market.md#8-read-again-on-27-december-2026):
+
+| What we hoped would be ours | Double, with Autoclose | Basis |
+| --- | --- | --- |
+| The AI prepares, a person at the firm signs off | Yes | "Review-ready work" |
+| A record of what was done | Not read about | "Every action logged" |
+| Outside proof of security | Not read about | Names SOC 1 and SOC 2 Type II reports. We have neither |
+| Firms that already use it | "Thousands of bookkeepers and accountants" | Not read about |
+| Rules by a named expert, and each balance proved against an outside document | Neither page mentions it, which doesn't prove that they lack it | The same |
+
+So the last row is the only one where we might differ, and our own tests have not shown that it gives better work. **The niche score above, 1, holds at most.** The scores stay as agreed on 25 December; this table belongs in the next scoring, on 28 February 2027.
+
 ## If a well-funded rival copied the product today, would our users stay?
 
 **We have no users, so nobody would stay or leave.** The honest question today is whether a rival could reach the first firms before us. On our evidence, yes.
@@ -106,6 +118,7 @@ Staying the expert between a firm and the systems it already runs is a valid ans
 
 ## Assumed by Claude
 
+- (27 December 2026) The two rivals are described only from their own public pages. Claude used neither product.
 - The moats' names, the measures and the triggers follow the step's README and the Piggyback Protocol Pivot page.
 - 143 documents is the count our records gave on 10 December 2026; the rulebook's build also holds the 20 worked examples.
 - The meaning of the scores, every number in the last table, and the rule about lines 1 and 4 are Claude's proposals.

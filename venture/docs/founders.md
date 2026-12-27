@@ -44,7 +44,7 @@ Whether the qualified countersigner and the monthly reviewer are one person or t
 - **If the expert gives less or goes quiet:** after two weeks with no replies I ask the next person on my private list. Rules already approved stay approved.
 - **The qualified countersigner:** met by the committed expert for Rulebook v1 (10 December 2026).
 - **The monthly reviewer:** found before the first real client's month is closed. Until then the review contract is tried on made-up books only.
-- **Paying the expert:** the committed expert is unpaid. The monthly reviewer is paid by Ledger Desk; the amount is not decided.
+- **Paying the expert:** the committed expert is unpaid. The monthly reviewer is paid by Ledger Desk; the amount is not decided. For a pilot this no longer holds: the firm's own reviewer signs, and Ledger Desk doesn't pay that person (my decision, 26 December 2026; the expert has not agreed yet).
 - **Equity and any agreement** between us need a lawyer. Nothing here is a legal agreement, and no legal terms are drafted.
 
 Assumed by Claude (10 December 2026 update, and the about 08:45 UTC update after the Codex review of version 2, which marked four lines as how it was on 5 December):

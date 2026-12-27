@@ -62,6 +62,8 @@ Missed: 1 (I chose D; the key is B), 2 (A; D), 5 (D; C), 6 (C; B), 9 (C; D) and 
 
 **Not done yet:** a real firm's month, our support time, and the minutes a firm spends checking.
 
+*(27 December 2026, added by Claude.)* Two of the newer talks gave a checking time: 15 to 20 minutes and 10 to 15 minutes, by the people's own estimate, against the 30 we guessed. [What that does to the sums](../venture/docs/unit-economics.md#what-three-firms-people-told-us-since-added-by-claude-27-december-2026): checking alone can't be what a firm pays $25 for, and the choice of the first cost to work on is worth asking again. Still nobody has timed a check, so the line above stays open.
+
 ## Where this differs from the step
 
 - **Contribution II** takes off the monthly plans and learning, as this step's README says. The book's takes off learning only.

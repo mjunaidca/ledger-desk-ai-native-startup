@@ -540,3 +540,32 @@ After Codex's later reviews the same day, and after each made-up record was read
 45. The table "Which question feeds which test" gives O1 as fed by B, with question 3 opening it.
 46. Section 3 no longer says that the description of who I am is used everywhere: the message in use says "an independent founder" only. That message is step 12's file and is not changed here.
 47. "Time" was measured again (11:01 UTC) with eight made-up people and the call script as `consent.md` has it now, which asks nothing about recording while no call is recorded. It counts the script's own question, gives the short conversations apart, and no longer calls its figures a least time or a most. What the first version said is kept in a note under the tables. The heading above entry 32 now tells its three times apart (09:31, 09:40 and 09:46 UTC).
+
+## 8. The next talks with accounting firms: a test with a pass mark (proposed by Claude, 27 December 2026; not accepted yet)
+
+*[Synthesis 2](../../evidence/interviews/synthesis-2.md) says to write a pass mark before the next talk, because the last five had none. This is a proposal. It counts only if I accept or change it before the next talk is held; a mark set after hearing answers proves nothing. No talk is planned before the company starts again ([parked](../operations/parked.md)).*
+
+**The belief that carries everything now:** an accounting firm prepares enough client months, by hand, and is allowed to use AI on them. If any of the three is false, a better product doesn't help.
+
+| # | Ask (about the last month, never "would you") | Counts when |
+| --- | --- | --- |
+| 1 | "How many of your clients did you finish last month?" Then: "How many of the others are only done at year end?" | 5 or more were done last month |
+| 2 | "Think of the last one you finished. Who prepared it, and about how many hours did they put in?" Then: "And the check?" | 4 or more hours of preparing, by their own estimate |
+| 3 | "When did AI last touch a client's data at your firm?" If never: "What decided that?" | It has, or nothing they name forbids it |
+
+| Result after 10 firms | What it means |
+| --- | --- |
+| **Pass:** 5 or more firms count on all three | Ask those firms to run a made-up month |
+| **Between:** 3 or 4 | Ask 5 more, once. Then 7 of 15 passes and less fails |
+| **Fail:** 2 or fewer | The buyer or the product is wrong. Back to the choice of step 15 |
+
+**Then two questions with no mark,** because no answer to them would change the result above:
+
+- "When the client's papers came late, what did you do while you waited?" Waiting was the slowest part in all three firms, and nobody was asked what it cost.
+- "Have you looked at a tool for the month-end? Which, what did it cost, and are you still using it?" I don't name Double or Basis; if they do, I ask what they still checked by hand.
+
+**Write down at the start:** the date, the person's role, and how I know them. All three were missing or late in the last five files.
+
+**Where this can fool us:** firms that agree to talk are the ones with time. Hours are guesses unless a timesheet is opened. Five firms are few, so a pass is a reason to go on and not proof.
+
+Assumed by Claude: 5 clients, 4 hours and 5 of 10 firms are Claude's proposals and rest on no source. INT-07 and INT-08 would have met line 2, so that mark was not chosen blind; their firms don't count toward the 10. A firm counts once, whoever is talked with there.
