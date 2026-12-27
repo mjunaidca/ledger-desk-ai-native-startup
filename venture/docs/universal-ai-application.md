@@ -7,7 +7,7 @@
 | 1. It works where customers work | **Shown in part** | Its screens and answers work in Claude and ChatGPT. No file here shows a whole month through either; no directory lists it |
 | 2. It works on its own | **Shown on made-up books** | A month runs, waits for a person and reaches the signature |
 | 3. One core | **Shown** | One codebase and one set of tools behind every face |
-| 4. You own it | **Shown, with a gap** | Accounts, records and rules are ours; no second model can do the main work yet |
+| 4. You own it | **Shown, with a gap** | Accounts, records and rules are ours. The chat can run on another provider's model without touching the core, but none has passed the main work yet |
 | 5. Safe for every company, in every channel | **Shown in our tests** | No firm has reached another's data. The run on production covers the web pages and the connector, as last released on 27 December; the other channels are covered by [our own tests](../product/test/cross-tenant/). Later releases are not covered, and no outsider has tested it |
 
 ## 1. It works where customers work
@@ -30,7 +30,7 @@
 
 ## 4. You own it
 
-- **For:** the hosting, database and sign-in run in the founder's own accounts ([architecture](../product/docs/architecture.md)). The harness is open source ([foundation memo](foundation-memo.md)).
+- **For:** the hosting, database and sign-in run in the founder's own accounts ([architecture](../product/docs/architecture.md)). The harness is open source ([foundation memo](foundation-memo.md)). Letting the chat run on another provider's model changed two files of the worker and added one package. The door to the books, the rules, the approvals and the walls between firms stayed as they are ([what it touches](../../step-51-capstone-demo-day/evidence/other-model/README.md)). That code is on a test branch, not in the product.
 - **Against:** no other model is allowed the main work ([model trial](model-trial.md)). One was tried on it on 26 December, on a test branch and not in the live product: 23 of 30 right, 27 needed, on made-up cases, so not a stand-in today ([result](../../step-45-your-moat/evidence/second-model/second-try/README.md)). The adapter for QuickBooks would rest on Intuit's terms ([risk](growth-and-platform-risk.md)).
 - **To close the gap:** pass one second model on the main job, then switch to it once as a drill.
 
