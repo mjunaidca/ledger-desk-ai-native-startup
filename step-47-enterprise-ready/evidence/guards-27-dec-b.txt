@@ -1,0 +1,35 @@
+Each guard of the second round of 27 December 2026, taken out on purpose in a throwaway copy, and the test that noticed.
+scripts/break-guards-27-dec.mjs in venture/product, run at 15:05 to 15:09 UTC. 22 guards, 22 noticed. Build stamp of the code: dec25d03a44ba7dd1f5065f85125bbbe
+
+ok     (nothing broken) test/account-by-name.test.ts: all tests pass
+ok     (nothing broken) test/holding-check.test.ts: all tests pass
+ok     (nothing broken) test/learning/slow-filter.node.ts: all tests pass
+ok     (nothing broken) test/month/books-moved.test.ts: all tests pass
+ok     (nothing broken) test/platform/account-refused.test.ts: all tests pass
+ok     (nothing broken) test/quickbooks/adapter.test.ts: all tests pass
+ok     (nothing broken) test/search-embed-spend.test.ts: all tests pass
+ok     (nothing broken) test/search-tool.test.ts: all tests pass
+ok     account: a code with another name is not guessed at: reading an account > a code with another account's name is not guessed at, and the answer says what the chart holds (and 4 more)
+ok     account: a holding account stays refused, however written: every tool that takes an account > reclassify_line moves a line to the account named, and a holding account stays refused however it is written
+ok     account: a receipt told in a message holds the code: every tool that takes an account > record_expense too
+ok     account: a search of no account is not 'none matches': every tool that takes an account > month_entries finds an account by its code and name, and says when there is no such account
+ok     account: an entry holds the code, not the words: every tool that takes an account > propose_entries books the code, never the words, and the same document again is the same entry
+ok     account: one account on both sides, however written: every tool that takes an account > draft_entry too, on both sides
+ok     account: the chart's own writing comes first: reading an account > a chart that writes its accounts with a space keeps them as they are (and 5 more)
+ok     books: a changed system stops the month: a client's books system is changed in the middle of a month > prepare-entries stops the month, says why, and leaves the entry as it is (and 2 more)
+ok     fault: a call that doesn't fit is not our account: in the chat and the month > a refusal that is about the call, not our account, keeps the old words (and 5 more)
+ok     fault: a model that was only down may come back: in the chat and the month > when another model, asked before it, was only down, trying again may help, so the old words stay (and 1 more)
+ok     fault: a spent limit is ours: in the chat and the month > a spent limit is told as ours, with the day it ends, and nobody is sent to try again in a few minutes (and 3 more)
+ok     fault: one model's refusal is not the next one's: in the chat and the month > when another model, asked after it, was only down, trying again may help, so the old words stay
+ok     fault: the search tool says it: search_documents > when our own account at the model's maker is refused, says so and sends nobody to try again in a few minutes
+ok     fault: the search's check passes it on: in the search's second check > a spent limit travels to the search tool with its date; another failure stays an ordinary one
+ok     ledger: a link of 0.00 with no account is left out: a report that cannot be trusted is refused whole > QuickBooks' own link between a credit and a charge, with no account and 0.00, is left out, and the month is read (and 2 more)
+ok     ledger: a missing amount is not 0.00: a report that cannot be trusted is refused whole > a line with no account whose amount is missing or can't be read is refused, never taken for 0.00
+ok     ledger: an amount with no account is refused: a report that cannot be trusted is refused whole > a line with an amount and no account is refused, and says so (and 1 more)
+ok     screen: it is no suggestion to use: a line that a lesson names, whose look-up ran out of time (27 December 2026) > the month screen says so in the question, and offers no suggestion to use
+ok     search: its cost carries its name: asks whether the firm may spend, counts the cost, then calls
+ok     suggest: an uncleared line goes no further: a line the filter hasn't cleared goes no further: not when it is too slow, down, or hides what the lesson names (and 2 more)
+ok     suggest: only a line that a lesson names is sent: a line that no lesson names is sent nowhere, not even to the filter (and 2 more)
+ok     suggest: out of time is said: when the time is up, what is ready is shown, and the other line is said to be not looked up, never to have no suggestion (and 1 more)
+
+Assumed by Claude: None.

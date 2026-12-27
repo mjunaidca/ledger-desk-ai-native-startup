@@ -1,6 +1,7 @@
 // Step 32: search_documents, one tool for both faces. Written before src/tools/search.ts. The walls themselves are
 // tested against a real Postgres in test/search/search.node.ts; here, what the tool says and who may use it.
 import { describe, expect, it, vi } from "vitest";
+import { AccountRefused } from "../src/platform/refusal";
 import { MONTH_TOOLS, PERSON_TOOLS, runTool, type ToolContext } from "../src/tools/index";
 import type { Passage, SearchResult } from "../src/search/search";
 import { memoryStore } from "../src/dsor/store";
@@ -109,6 +110,15 @@ describe("search_documents", () => {
     expect(said).toMatch(/could not search/i);
     expect(said).not.toMatch(/don't answer|secret detail/);
   });
+  it("when our own account at the model's maker is refused, says so and sends nobody to try again in a few minutes", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { r, said } = await ask(new AccountRefused({ kind: "spent", until: "2027-01-01 at 00:00 UTC" }, "answered 400"));
+    expect(warn.mock.calls.flat().join(" ")).toContain('"error":"AccountRefused"');
+    warn.mockRestore();
+    expect(r.facts[0]!.kind).toBe("stopped");
+    expect(said).toMatch(/own account.*the documents were not searched.*or until 2027-01-01 at 00:00 UTC/);
+    expect(said).not.toMatch(/few minutes|don't answer this/);
+  });
   it("a viewer may use it for a client of theirs; the client's own contact may not", async () => {
     expect((await ask(found(mine), undefined, VIEWER)).r.facts[0]!.kind).toBe("note");
     const contact = await ask(found(mine), undefined, CONTACT);
@@ -116,3 +126,5 @@ describe("search_documents", () => {
     expect(contact.asked).toEqual([]);
   });
 });
+
+// Assumed by Claude: none in the change of 27 December 2026 (our own account refused).

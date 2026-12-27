@@ -1,4 +1,4 @@
-// Steps 30, 37, 44 and 47, the open product faults closed on 27 December 2026: breaks each new guard on purpose, one at a time,
+// Steps 30, 37, 44 and 47, the open product faults closed on 27 December 2026, and later that day an account given by name and a refused account of our own, https only, a slow privacy filter and a client whose books moved: breaks each new guard on purpose, one at a time,
 // and checks that the test named for it fails. Each break is made in a throwaway copy, never in this folder.
 // node scripts/break-guards-27-dec.mjs, or with a word to break only the guards named with it, or native or workers. It needs the local Postgres
 // programs the native tests use, and a user who may start Postgres for those and one who may read the certificates for the rest.
@@ -11,6 +11,8 @@ import { stamp } from "./build-stamp.mjs";
 const root = new URL("..", import.meta.url).pathname;
 const [BILL, CHAN, ADAPT, SSO, FILES, LEARN] = ["test/billing/paid-check.node.ts", "test/channels/channels.test.ts", "test/channels/adapters.test.ts", "test/native/sso.node.ts", "test/native/conversation-files.node.ts", "test/learning/off-and-today.node.ts"];
 const [IW, GATE, HANDLE, SEAL, SIGN, SQL, TS, OFF, PAGE, SAY, TODAY] = ["src/billing/in-worker.ts", "src/billing/gate.ts", "src/channels/handle.ts", "src/auth/seal-provider.ts", "src/auth/sso.ts", "src/deletion/conversation-files.sql", "src/deletion/conversation-files.ts", "src/learning/off-switch.sql", "src/learning/page.ts", "src/learning/suggest.ts", "src/learning/read-today.ts"];
+const [NAME, FAULT, CHART, REFUSAL, WORKER] = ["test/account-by-name.test.ts", "test/platform/account-refused.test.ts", "src/draft/chart.ts", "src/platform/refusal.ts", "src/worker/close-worker.ts"];
+const [HTTPS, SLOW, MOVED, HOLD, ONLY, WORK] = ["test/platform/https-only.test.ts", "test/learning/slow-filter.node.ts", "test/month/books-moved.test.ts", "test/holding-check.test.ts", "src/platform/https-only.ts", "src/month/work.ts"];
 /** Name, the test that must notice, its file, the file to break, the text and what it becomes. */
 const LIST = [
   ["billing: a refused key starts no month", "a well-formed key that Stripe refuses starts no month, and takes no free start", BILL, IW, 'return said !== "no";', "return true;"],
@@ -54,6 +56,35 @@ const LIST = [
   ["learning: the judge's words are read again too", "its words and the judge's are not on the page when today's filter finds something, is down, or is too slow", LEARN, PAGE, "await today.words(String(r.judge_why))", "String(r.judge_why)"],
   ["learning: a suggestion is read with today's filter", "no suggestion is made from it, nothing goes to the embeddings model, and the other lessons go on", LEARN, SAY, "!.lesson)).length) {", "!.lesson)).length > 99) {"],
   ["learning: an answer is not kept for longer", "an answer is used again for ten minutes, a filter that was down is asked again, and a finding is kept as one", LEARN, TODAY, "had && now() - had.at < KEEP_MS", "had"],
+  ["account: a code with another name is not guessed at", "a code with another account's name is not guessed at, and the answer says what the chart holds", NAME, CHART, "if (plain(name) === plain(row.name)) return", "if (row) return"],
+  ["account: the chart's own writing comes first", "a chart that writes its accounts with a space keeps them as they are", NAME, CHART, "if (exact) return { ok: true, account: exact.account };", ""],
+  ["account: an entry holds the code, not the words", "propose_entries books the code, never the words, and the same document again is the same entry", NAME, "src/draft/propose.ts", "const { lines } = named;", "const { lines } = e;"],
+  ["account: one account on both sides, however written", "draft_entry too, on both sides", NAME, "src/draft/entry.ts", "lines.slice(0, -1).some(", "r.costs.some("],
+  ["account: a receipt told in a message holds the code", "record_expense too", NAME, "src/expense/expense.ts", "const { account } = named;", "const account = r.account as string;"],
+  ["account: a holding account stays refused, however written", "reclassify_line moves a line to the account named, and a holding account stays refused however it is written", NAME, "src/prepare/reclassify.ts", "holdingAccounts.includes(toAccount)", "holdingAccounts.includes(req.toAccount)"],
+  ["account: a search of no account is not 'none matches'", "month_entries finds an account by its code and name, and says when there is no such account", NAME, "src/books/month-entries.ts", "  if (only && !only.ok) return { ok: false, say: only.say };\n", ""],
+  ["fault: a spent limit is ours", "a spent limit is told as ours, with the day it ends, and nobody is sent to try again in a few minutes", FAULT, REFUSAL, "OPENINGS.some((o) => r.message.startsWith(o))) {", "false) {"],
+  ["fault: a call that doesn't fit is not our account", "a refusal that is about the call, not our account, keeps the old words", FAULT, REFUSAL, '? { kind: "key" } : undefined;', '? { kind: "key" } : { kind: "key" };'],
+  ["fault: a model that was only down may come back", "when another model, asked before it, was only down, trying again may help, so the old words stay", FAULT, WORKER, "faults.every((f) => f) ? faults.at(-1) : undefined", "faults.find((f) => f)"],
+  ["fault: one model's refusal is not the next one's", "when another model, asked after it, was only down, trying again may help, so the old words stay", FAULT, WORKER, "      this.lastFault = undefined;\n", ""],
+  ["fault: the search's check passes it on", "a spent limit travels to the search tool with its date; another failure stays an ordinary one", FAULT, "src/search/check-model.ts", "throw fault ? new AccountRefused(fault, said) : new Error(said);", "throw new Error(said);"],
+  ["fault: the search tool says it", "when our own account at the model's maker is refused, says so and sends nobody to try again in a few minutes", "test/search-tool.test.ts", "src/tools/search.ts", "if (e instanceof AccountRefused) return", "if (false) return"],
+  ["ledger: a link of 0.00 with no account is left out", "QuickBooks' own link between a credit and a charge, with no account and 0.00, is left out, and the month is read", "test/quickbooks/adapter.test.ts", "src/dsor/adapters/quickbooks-online.ts", "      if (!heading) {", "      if (false) {"],
+  ["ledger: an amount with no account is refused", "a line with an amount and no account is refused, and says so", "test/quickbooks/adapter.test.ts", "src/dsor/adapters/quickbooks-online.ts", "if (centsThere(shown, \"a line of its ledger report\") !== 0n) throw bad(\"a line of its ledger report has an amount and no account\");", ""],
+  ["ledger: a missing amount is not 0.00", "a line with no account whose amount is missing or can't be read is refused, never taken for 0.00", "test/quickbooks/adapter.test.ts", "src/dsor/adapters/quickbooks-online.ts", "centsThere(shown, \"a line of its ledger report\")", "cents(shown)"],
+  ["search: its cost carries its name", "asks whether the firm may spend, counts the cost, then calls", "test/search-embed-spend.test.ts", "src/search/embed-spend.ts", "...SEARCH, ", ""],
+  ["https: plain http is sent on", "/sign-in is sent on to the same address with https, and nothing is served", HTTPS, "src/index.ts", "notOverHttp(request, env.APP_ORIGIN) ?? ", ""],
+  ["https: what is sent over http is refused", "something sent to /api/auth/sign-in/email is refused, never sent on, and the answer says what to do", HTTPS, ONLY, "if (request.method !== \"GET\" && request.method !== \"HEAD\") return", "if (false) return"],
+  ["https: answers say to stay on https", "the API says to stay on https, for this address only", HTTPS, ONLY, "out.headers.set(\"strict-transport-security\", REMEMBER);", ""],
+  ["https: only this address is bound", "a page says to stay on https, for this address only", HTTPS, ONLY, "\"max-age=15552000\"", "\"max-age=15552000; includeSubDomains; preload\""],
+  ["https: local development stays as it is", "local development stays on http, with no header", HTTPS, ONLY, " && !THIS_COMPUTER.has(url.hostname)", ""],
+  ["https: the Worker is asked first", "a deploy asks the Worker first for every path, files too, or none of this would run for them", HTTPS, "cloudflare.config.ts", "runWorkerFirst: true,", "runWorkerFirst: [\"/api/*\"],"],
+  ["https: the screens never answer for the Worker", "the screens never answer for a path that is the Worker's", HTTPS, "src/index.ts", "(approve|resume)(\\/|$)", "(approve)(\\/|$)"],
+  ["suggest: only a line that a lesson names is sent", "a line that no lesson names is sent nowhere, not even to the filter", SLOW, SAY, "lines.filter((l) => all.some((x) => matches(l.words, x.matchWords)))", "lines"],
+  ["suggest: out of time is said", "when the time is up, what is ready is shown, and the other line is said to be not looked up, never to have no suggestion", SLOW, SAY, "for (const l of named) notReady.add(l.lineId);", ""],
+  ["suggest: an uncleared line goes no further", "a line the filter hasn't cleared goes no further: not when it is too slow, down, or hides what the lesson names", SLOW, SAY, "await deps.clean(\"names_too\", l.words)", "{ ok: true, text: l.words }"],
+  ["screen: it is no suggestion to use", "the month screen says so in the question, and offers no suggestion to use", HOLD, "src/prepare/reclassify.ts", "{ notReady: NOT_READY_SAYS }", "{ suggestion: NOT_READY_SAYS }"],
+  ["books: a changed system stops the month", "prepare-entries stops the month, says why, and leaves the entry as it is", MOVED, WORK, "if (ON_THE_SAME_BOOKS.has(step) && (await this.booksMovedHouse()))", "if (false)"],
 ];
 const BREAKS = LIST.map(([name, , ...rest]) => [name, ...rest]);
 const EXPECTED = Object.fromEntries(LIST.map(([name, test]) => [name, test]));

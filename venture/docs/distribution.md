@@ -4,7 +4,7 @@
 
 | | Plugin | Claude connector listing | ChatGPT submission | Direct installation by web address |
 | --- | --- | --- | --- | --- |
-| What it ships | A setup skill, two commands and the connector's address, versioned. The shared skill joins once our expert approves it | Our server's address, with a listing page | A ZIP with the connector, listing details and eight test cases. OpenAI calls this a plugin too | Our server's address, and one page of instructions |
+| What it ships | A setup skill, two commands and the connector's address, versioned. The shared skill may join now: our expert approved it on 27 December 2026, as reported by me. Not added yet | Our server's address, with a listing page | A ZIP with the connector, listing details and eight test cases. OpenAI calls this a plugin too | Our server's address, and one page of instructions |
 | Who it reaches | Firms that use Claude, in chat, Cowork and Claude Code | Anyone browsing Claude's directory | Anyone browsing the directory shared by ChatGPT and Codex | Firms we already talk to, in either app |
 | Whose rules | Anthropic's plugin checks. Needs a public GitHub repository | Anthropic's connector rules. Approved automatically by default as "Community" | OpenAI's plugin rules, a verified publisher and a review | None, beyond what the firm's own administrator allows |
 | What it does not include | Prices, client data, keys, our rules or our worker's code | The commands and the skill | Any price, offer or link to a page where people pay | A listing, so nobody finds it by searching |

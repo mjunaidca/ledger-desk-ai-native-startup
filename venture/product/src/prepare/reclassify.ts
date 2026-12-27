@@ -5,11 +5,12 @@
 // The worker never picks the right account itself (A4.4.4), and this file holds no rule: which
 // accounts are holding accounts and which are corrected through a form are the firm's settings
 // for the client, and D3.16 must be in the admitted rulebook or the door refuses.
+import { accountOn } from "../draft/chart";
 import { LIVE } from "../dsor/duplicates";
 import { fromCents, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
 import type { AccountBalance, Caller, DocumentInput, Door, DoorErr, EntryInput, LedgerLine, Proposal } from "../dsor/types";
-import type { Suggester } from "../learning/suggest";
+import { NOT_READY_SAYS, type Suggester } from "../learning/suggest";
 import { type MonthRead, monthOnce } from "../needs/month-read";
 import { type OpenQuestion, openQuestionsOf } from "../month/end-state";
 
@@ -21,6 +22,8 @@ export interface MisfiledLine {
   memo: string;
   /** Step 43: where the reviewer put such lines in past months, when a lesson says so. Only ever a suggestion. */
   suggestion?: string;
+  /** Said instead when a lesson names the line and could not be looked up this time. It is no suggestion, so nobody can use it as one. */
+  notReady?: string;
 }
 
 export interface ReclassifyDeps {
@@ -97,10 +100,10 @@ export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store" |
   const all = read.value.data as LedgerLine[];
   const inHolding = all.filter((l) => holding.includes(l.account) && !movedIds.has(l.id) && !ownLine(l));
   const said = await deps.suggest?.({ firmId: caller.firmId, clientId: req.clientId }, req.month, inHolding.map((l) => ({ lineId: l.id, words: wordsOfLine(l) })));
-  const lines = inHolding.map((l) => ({ lineId: l.id, date: l.date, account: l.account, amount: l.amount, memo: l.memo, ...(said?.has(l.id) ? { suggestion: said.get(l.id)! } : {}) }));
+  const lines: MisfiledLine[] = inHolding.map((l) => ({ lineId: l.id, date: l.date, account: l.account, amount: l.amount, memo: l.memo, ...(said?.has(l.id) ? { suggestion: said.get(l.id)! } : said?.notReady?.has(l.id) ? { notReady: NOT_READY_SAYS } : {}) }));
   return {
     lines,
-    questions: lines.map((l, i) => `Line ${l.lineId} of ${l.date} for ${l.amount} ("${l.memo}") sits in holding account ${l.account}, which must be empty before the month can close. Which account does it belong to, and which document shows it?${alsoNamed(inHolding[i]!, all)}${l.suggestion ? ` ${l.suggestion}` : ""}`),
+    questions: lines.map((l, i) => `Line ${l.lineId} of ${l.date} for ${l.amount} ("${l.memo}") sits in holding account ${l.account}, which must be empty before the month can close. Which account does it belong to, and which document shows it?${alsoNamed(inHolding[i]!, all)}${l.suggestion || l.notReady ? ` ${l.suggestion ?? l.notReady}` : ""}`),
   };
 }
 
@@ -172,25 +175,29 @@ export async function proposeReclassification(
   if (!read.ok) return question(read.message);
   const line = (read.value.data as LedgerLine[]).find((l) => l.id === req.lineId);
   if (!line) return question(`There is no line ${req.lineId} in ${req.month} for this client. Which line do you mean?`);
-  if (line.account === req.toAccount) return question(`Line ${req.lineId} is already in account ${req.toAccount}.`);
-
-  const client = await deps.store.client(caller.firmId, req.clientId);
-  if (client?.holdingAccounts.includes(req.toAccount)) return question(`Account ${req.toAccount} is itself a holding account. Which account does line ${req.lineId} really belong to?`);
-  // Receivables and payables are the client's control accounts; the firm lists any others corrected through a form.
-  const formOnly = new Set([client?.mappingCheckAccounts[1], client?.mappingCheckAccounts[2], ...(client?.formOnlyAccounts ?? [])]);
-  const viaForm = [line.account, req.toAccount].find((a) => formOnly.has(a));
-  if (viaForm) return question(`Account ${viaForm} is corrected through its form, not by a journal entry (rulebook D3.16). Please correct the original transaction in the books.`);
-
   const chart = await deps.door.read(caller, { clientId: req.clientId, month: req.month, what: "trial_balance" });
   if (!chart.ok) return question(chart.message);
-  const currency = (chart.value.data as AccountBalance[]).find((a) => a.account === req.toAccount)?.currency;
-  if (!currency) return question(`Account ${req.toAccount} is not on this client's trial balance, so it cannot be confirmed as one of its accounts. Which account should line ${req.lineId} go to?`);
+  const rows = chart.value.data as AccountBalance[];
+  const named = accountOn(rows, req.toAccount);
+  if (!named.ok && named.known) return question(named.say);
+  const toAccount = named.ok ? named.account : req.toAccount;
+  if (line.account === toAccount) return question(`Line ${req.lineId} is already in account ${toAccount}.`);
+
+  const client = await deps.store.client(caller.firmId, req.clientId);
+  if (client?.holdingAccounts.includes(toAccount)) return question(`Account ${toAccount} is itself a holding account. Which account does line ${req.lineId} really belong to?`);
+  // Receivables and payables are the client's control accounts; the firm lists any others corrected through a form.
+  const formOnly = new Set([client?.mappingCheckAccounts[1], client?.mappingCheckAccounts[2], ...(client?.formOnlyAccounts ?? [])]);
+  const viaForm = [line.account, toAccount].find((a) => formOnly.has(a));
+  if (viaForm) return question(`Account ${viaForm} is corrected through its form, not by a journal entry (rulebook D3.16). Please correct the original transaction in the books.`);
+
+  const currency = rows.find((a) => a.account === toAccount)?.currency;
+  if (!currency) return question(`Account ${toAccount} is not on this client's trial balance, so it cannot be confirmed as one of its accounts. Which account should line ${req.lineId} go to?`);
 
   // One line is reclassified once. The same answer again gives back the entry already waiting.
   const month = await deps.door.month(caller, { clientId: req.clientId, month: req.month });
   if (!month.ok) return question(month.message);
   const cents = toCents(line.amount);
-  const lines = [{ account: line.account, amount: fromCents(-cents) }, { account: req.toAccount, amount: fromCents(cents) }];
+  const lines = [{ account: line.account, amount: fromCents(-cents) }, { account: toAccount, amount: fromCents(cents) }];
   const earlier = month.value.proposals.find((p) => p.entry.ruleId === RECLASSIFICATION_RULE && p.entry.memo.startsWith(memoStart(req.lineId)) && LIVE.has(p.state));
   if (earlier) {
     if (JSON.stringify(earlier.entry.lines) === JSON.stringify(lines)) return { status: "proposed", proposal: earlier, questions: [] };
@@ -225,3 +232,5 @@ export async function proposeReclassification(
   await deps.store.markDocumentUsed(caller.firmId, documentId, proposed.value.id);
   return { status: "proposed", proposal: proposed.value, questions: [], documentId };
 }
+
+// Assumed by Claude: none in the change of 27 December 2026 (an account given with its name).

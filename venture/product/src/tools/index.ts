@@ -682,8 +682,7 @@ export const draftEntryTool = define({
     const say = [
       r.already ? `This document was already drafted as ${p.id}; it was not drafted again.` : `Proposed as ${p.id}${p.lane === "exception" ? ", waiting for its own approval" : ", in the batch"}. Nothing is posted until the reviewer approves.`,
       `${e.vendor}, ${e.date}, ${e.total} ${e.currency}`,
-      ...e.costs.map((c) => `${c.amount} to ${name(c.account)}`),
-      `From ${name(e.paidFrom)}`,
+      ...p.entry.lines.map((l) => (l.amount.startsWith("-") ? `From ${name(l.account)}` : `${l.amount} to ${name(l.account)}`)),
       `Why: ${e.reason} (rule ${e.ruleId})`,
       ...(e.openQuestion ? [`Open question, not holding the entry: ${e.openQuestion}`] : []),
       ...(p.possibleDuplicates ? [describeDuplicates(p.possibleDuplicates)] : []),

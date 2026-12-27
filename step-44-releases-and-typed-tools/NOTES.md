@@ -202,6 +202,12 @@ Codex then read the release two more times and said hold each time. It hasn't re
 
 Each new guard was broken on purpose, and the test written for it noticed ([output](../step-47-enterprise-ready/evidence/guards-27-dec.txt)).
 
+A second round the same day, in the code and its tests, not on staging or production yet ([each new guard broken on purpose](../step-47-enterprise-ready/evidence/guards-27-dec-b.txt)):
+
+- **A spent limit on our own account at the model's maker is said as it is,** with the day it ends when the maker names one. Before, the chat said "try again in a few minutes", which wasn't true.
+- **An account can be named by its code and its name.** "13100 Prepaid insurance" was refused as not on the client's chart, though it was. The entry still holds only the code.
+- **A suggestion that could not be looked up in time says so** ([step 43](../step-43-the-worker-that-learns/NOTES.md)).
+
 ### My own try-out on staging
 
 *(From my screenshots and the run's records, 25 December 2026. The firm, its client and its months are made up. I pressed every button.)*

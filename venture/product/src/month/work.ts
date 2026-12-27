@@ -56,6 +56,11 @@ const NEW_WORK: ReadonlySet<WorkStep> = new Set(["read-books", "prove-balances",
  * hands: only a current reviewer's decision moves it, so whoever started it no longer matters.
  */
 const ON_THE_STARTERS_WORD: ReadonlySet<WorkStep> = new Set(["read-books", "prove-balances", "prepare-entries", "open-approval"]);
+/**
+ * The steps that draft from what was read, so the client's books must still be the ones it was read from. An entry already
+ * drafted has its own check: the door posts it nowhere else, and the reviewer is asked again for the new books.
+ */
+const ON_THE_SAME_BOOKS: ReadonlySet<WorkStep> = new Set(["prove-balances", "prepare-entries"]);
 /** The wait lasts a little longer than the links, so that when it ends the door agrees the deadline has passed. */
 const PAST_DEADLINE_MS = 60_000;
 
@@ -102,6 +107,9 @@ export class MonthDesk {
       if (!free.ok) return halt("stopped", free.reason === "stopped" ? "The firm's stop switch is on." : free.reason === "paused" ? "The worker's month work is paused. A reviewer can let it go on." : "The firm's budget for the month is used up.");
     }
     if (ON_THE_STARTERS_WORD.has(step) && !(await this.starterMayStill())) return halt("stopped", "The person who started this month can no longer do that in this firm. A reviewer can carry it on.");
+    if (ON_THE_SAME_BOOKS.has(step) && (await this.booksMovedHouse())) {
+      return halt("stopped", "This client's books are kept in another system now than when this month was read, so nothing is drafted from those figures. Once the client is set back to the system it was read from, a reviewer can carry the month on.");
+    }
     switch (step) {
       case "record-started": return this.recordStarted();
       case "read-books": return this.readBooks();
@@ -143,6 +151,11 @@ export class MonthDesk {
     if (typeof by !== "string") return true;
     const member = await this.d.store.memberFor(this.key.firmId, by, this.key.clientId);
     return !!member && may(member.roles, "workflow_start");
+  }
+  /** Whether the client's setting names another books system than the one this month was read from. Step 19's open point, closed on 27 December 2026. */
+  private async booksMovedHouse(): Promise<boolean> {
+    const read = (await this.records()).findLast((r) => r.body.step === "read-books")?.body.adapter;
+    return typeof read === "string" && (await this.d.store.client(this.key.firmId, this.key.clientId))?.adapter !== read;
   }
   private async noted(step: WorkStep) {
     return (await this.records()).some((r) => r.body.step === step);

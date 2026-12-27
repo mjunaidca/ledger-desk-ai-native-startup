@@ -7,7 +7,7 @@ import { whisperTranscribe } from "../dsor/adapters/channels/messaging";
 import type { Provider } from "@earendil-works/pi-ai/models";
 import { inSpan, newSpanId, traceIdOf } from "../trace/span";
 import { logJob } from "../usage/usage";
-import { whyRefused } from "./refusal";
+import { type AccountFault, accountFault, whyRefused } from "./refusal";
 import { BGE_THRESHOLD, bgeM3, type Embedder } from "../search/embed";
 
 /** What the gateway may keep beside a call. Never a firm's or a person's name, or anything they said. */
@@ -26,7 +26,8 @@ const traceFor = (about: AboutCall) => {
 };
 const headersFor = (about: AboutCall) => ({ ...NO_COPIES, "cf-aig-metadata": JSON.stringify(about) });
 
-export function gatewayFetch(ai: AiBinding, about: () => AboutCall): typeof fetch {
+/** `refused` hears of every refusal, with the fault when it is our own account's. */
+export function gatewayFetch(ai: AiBinding, about: () => AboutCall, refused?: (fault: AccountFault | undefined) => void): typeof fetch {
   const send = createAiBindingFetch(ai);
   return async (input, init) => {
     const url = input instanceof Request ? input.url : String(input);
@@ -40,16 +41,20 @@ export function gatewayFetch(ai: AiBinding, about: () => AboutCall): typeof fetc
       const r = await send(input, { ...init, headers });
       span.set({ status_code: r.status, gateway_log: r.headers.get("cf-aig-log-id") ?? undefined });
       // Every Claude call passes here, so a refusal is explained once for the chat, the month, the search and the lessons.
-      if (!r.ok) logJob(now.job ?? "", { event: "model_refused", worker: now.worker ?? "", ...whyRefused(r.status, await r.clone().text().catch(() => "")) }, "warn");
+      if (!r.ok) {
+        const why = whyRefused(r.status, await r.clone().text().catch(() => ""));
+        logJob(now.job ?? "", { event: "model_refused", worker: now.worker ?? "", ...why }, "warn");
+        refused?.(accountFault(why));
+      }
       return r;
     });
   };
 }
 
 /** Claude through the gateway. Our own key goes with the call, as before; the gateway stores none. */
-export function throughGateway(o: { ai: AiBinding; gateway: string; about: () => AboutCall }): Provider {
+export function throughGateway(o: { ai: AiBinding; gateway: string; about: () => AboutCall; refused?: (fault: AccountFault | undefined) => void }): Provider {
   const claude = anthropicProvider();
-  const fetch = gatewayFetch(o.ai, o.about);
+  const fetch = gatewayFetch(o.ai, o.about, o.refused);
   const baseUrl = `${GATEWAY_ROOT}${o.gateway}/anthropic`;
   const auth = { "cf-aig-authorization": `Bearer ${CLOUDFLARE_GATEWAY_BINDING_AUTH_SENTINEL}` };
   const there = <M extends { baseUrl: string }>(m: M): M => ({ ...m, baseUrl });

@@ -4,6 +4,7 @@
 // Defined once for both faces. The client is checked by runTool and the walls; the firm is never in the input.
 import { z } from "zod";
 import { REFUSE_ALL, errorKind } from "../privacy/clean";
+import { AccountRefused, sayAccountFault } from "../platform/refusal";
 import type { Passage } from "../search/search";
 import type { ToolDef, ToolResult } from "./index";
 
@@ -42,6 +43,8 @@ export const searchDocumentsTool: ToolDef<typeof Input> = {
       // Never "not covered": nothing was looked at.
       // Step 28's follow-up (25 December 2026): the kind of each error is kept, name and code only, never its message.
       console.warn(JSON.stringify({ event: "search_failed", firm: ctx.caller.firmId, error: errorKind(e) }));
+      // Our own account at its limit doesn't mend in a few minutes, so the person is not sent to try (27 December 2026).
+      if (e instanceof AccountRefused) return stopped(sayAccountFault(e.fault, "the documents were not searched and Ledger Desk can't say whether they answer this"));
       return stopped("Ledger Desk could not search the documents just now, so it can't say whether they answer this. Try again in a few minutes.");
     }
     if (r.outcome === "not_covered") {

@@ -35,6 +35,30 @@ function known(message: unknown): string {
   return `${opening}.${until ? ` You will regain access on ${until}.` : ""}`;
 }
 
+/**
+ * A refusal that is about our own account with the model's maker, not about this call: asking again in a few minutes
+ * can't help, and until 27 December 2026 people were told to do just that. Undefined for every other refusal.
+ */
+export type AccountFault = { kind: "spent"; until?: string } | { kind: "key" };
+export function accountFault(r: Refusal): AccountFault | undefined {
+  if (r.code === "enforced_spend_limit_reached" || r.type === "billing_error" || OPENINGS.some((o) => r.message.startsWith(o))) {
+    const until = AGAIN.exec(r.message)?.[1];
+    return { kind: "spent", ...(until && { until }) };
+  }
+  return r.type === "authentication_error" || r.type === "permission_error" ? { kind: "key" } : undefined;
+}
+/** What a person is told: whose fault it is, and when it can work again. `so` is what did not happen because of it. */
+export function sayAccountFault(f: AccountFault, so: string): string {
+  const what = f.kind === "spent" ? "Ledger Desk's own account with the company that runs its AI model has used up what it may spend" : "The company that runs Ledger Desk's AI model did not accept our key";
+  return `${what}, so ${so}. Trying again won't help until we put that right${f.kind === "spent" && f.until ? `, or until ${f.until}` : ""}. It is ours to fix, and has nothing to do with your firm's own budget.`;
+}
+/** Thrown where the refusal has to travel to the person's answer. */
+export class AccountRefused extends Error {
+  override name = "AccountRefused";
+  constructor(readonly fault: AccountFault, message: string) { super(message); }
+}
+
 // Assumed by Claude:
 // - The credit balance opening is from memory, not from the two pages. If its real words differ, only its length is logged.
 // - With the request's number, the full message can be asked of Anthropic, so an unknown one need not be logged.
+// - A prepaid balance that ran out is told as a spent limit: for the person who asked, the two are the same.

@@ -9,6 +9,7 @@ import { LIVE } from "../dsor/duplicates";
 import { fromCents, isDecimal, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
 import type { AccountBalance, Caller, Decimal, Door, EntryInput, LedgerLine, Proposal } from "../dsor/types";
+import { linesOn } from "./chart";
 import { DEFAULT_CONFIDENCE } from "./entry";
 
 export interface FreeEntry {
@@ -80,10 +81,11 @@ export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: Propo
     if (e.lines.length < 2 || e.lines.some((l) => !isDecimal(l.amount) || toCents(l.amount) <= 0n)) return no(`${which} needs two lines or more, each an exact amount of more than zero with its side. Nothing was drafted.`);
     const total = (side: "debit" | "credit") => e.lines.filter((l) => l.side === side).reduce((n, l) => n + toCents(l.amount), 0n);
     if (total("debit") !== total("credit")) return no(`${which} does not balance: debits ${fromCents(total("debit"))}, credits ${fromCents(total("credit"))}. Nothing was drafted. Work it out again from the document; if it still does not balance, ask.`);
-    const unknown = e.lines.find((l) => !chart.some((a) => a.account === l.account));
-    if (unknown) return no(`Account ${unknown.account} is not on this client's chart. Nothing was drafted. Use one that is, or ask.`);
+    const named = linesOn(chart, e.lines);
+    if (!named.ok) return no(`${named.say} Nothing was drafted.${named.known ? "" : " Use one that is, or ask."}`);
+    const { lines } = named;
     if (!deps.isAdmitted(e.ruleId)) return no(`There is no approved rule ${e.ruleId}. Nothing was drafted. Find the rule the entry follows, or ask.`);
-    const currencies = new Set(chart.filter((a) => e.lines.some((l) => l.account === a.account)).map((a) => a.currency));
+    const currencies = new Set(chart.filter((a) => lines.some((l) => l.account === a.account)).map((a) => a.currency));
     if (currencies.size !== 1) return no(`${which} mixes accounts in ${[...currencies].join(" and ")}. Nothing was drafted. Ask a person.`);
     wanted.push({
       subject: subjectOf(r.sha256, i + 1),
@@ -92,7 +94,7 @@ export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: Propo
       date: e.date,
       memo: `${e.vendor ? `${e.vendor}: ` : ""}${e.reason}${e.openQuestion ? ` Open question: ${e.openQuestion}` : ""}`,
       currency: [...currencies][0]!,
-      lines: e.lines.map((l) => ({ account: l.account, amount: l.side === "credit" ? `-${l.amount}` : l.amount })),
+      lines: lines.map((l) => ({ account: l.account, amount: l.side === "credit" ? `-${l.amount}` : l.amount })),
       ruleId: e.ruleId,
       rulebookVersion: deps.rulebookVersion,
       ...(e.vendor ? { vendor: e.vendor } : {}),

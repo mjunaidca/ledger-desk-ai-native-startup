@@ -29,6 +29,10 @@ import { runDeletions } from "./deletion/run";
 import { runCompanyCheck } from "./operations/in-worker";
 import { runLearning } from "./learning/in-worker";
 import { runSandbox } from "./sandbox/reset";
+import { notOverHttp, rememberHttps } from "./platform/https-only";
+
+/** The paths this Worker answers itself. Where it serves the screens, every other path is one of their files, or their index page. */
+const OURS = [/^\/(api|channels|events|live|\.well-known)\//, /^\/(approve|resume)(\/|$)/, /^\/(mcp|contact|connect\/quickbooks\/back)$/];
 
 /** Runs every job in turn, whatever the ones before it did, and then fails with every failure named (step 42). */
 async function everyJob(jobs: Array<() => Promise<unknown>>): Promise<void> {
@@ -42,6 +46,18 @@ async function everyJob(jobs: Array<() => Promise<unknown>>): Promise<void> {
   }
   if (failed.length === 1) throw failed[0];
   if (failed.length > 1) throw new AggregateError(failed, `${failed.length} scheduled jobs failed: ${failed.map((e) => (e instanceof Error ? e.message : "unknown")).join(" | ")}`);
+}
+
+async function answer(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
+  const { pathname } = new URL(request.url);
+  if (env.ASSETS && !OURS.some((p) => p.test(pathname))) return env.ASSETS.fetch(request);
+  if (pathname === EVENT_PATH) return receiveExportArrived(request, env);
+  if (pathname === STRIPE_PATH) return receiveStripe(request, env);
+  if (pathname === CONTACT_PATH) return receiveContact(request, env.EVIDENCE);
+  // Step 20: sign-in, the approval page, /api/v1 and the channels, only when their settings are all there.
+  const door = await appFromEnv(env, ctx ?? { waitUntil: (p) => void p })?.handle(request);
+  if (door) return door;
+  return new Response("not found", { status: 404 });
 }
 
 export default {
@@ -64,15 +80,10 @@ export default {
   },
 
   // The signed web event is open to anyone and believes only a firm's own signature. The customer door
-  // (src/app.ts) answers its own paths when it is set up. Nothing else is served: step 16's /live routes are gone.
+  // (src/app.ts) answers its own paths when it is set up. Nothing else is served but
+  // the screens: step 16's /live routes are gone. Plain http is answered before any of them (27 December 2026).
   async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
-    if (new URL(request.url).pathname === EVENT_PATH) return receiveExportArrived(request, env);
-    if (new URL(request.url).pathname === STRIPE_PATH) return receiveStripe(request, env);
-    if (new URL(request.url).pathname === CONTACT_PATH) return receiveContact(request, env.EVIDENCE);
-    // Step 20: sign-in, the approval page, /api/v1 and the channels, only when their settings are all there.
-    const door = await appFromEnv(env, ctx ?? { waitUntil: (p) => void p })?.handle(request);
-    if (door) return door;
-    return new Response("not found", { status: 404 });
+    return notOverHttp(request, env.APP_ORIGIN) ?? rememberHttps(request, await answer(request, env, ctx), env.APP_ORIGIN);
   },
 } satisfies ExportedHandler<Env>;
 
