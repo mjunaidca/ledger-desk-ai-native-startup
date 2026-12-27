@@ -32,7 +32,7 @@ The 50 test jobs were chosen by us, not by customers. They show what a job costs
 
 ## What already exists, whichever is picked
 
-`src/typed-tools/contract.ts` checks both ends of a tool and turns a crash or a wrong shape into "not answered". `TYPED_TOOLS` is an empty list, and each release's manifest names what is in it. `test/typed-tools/contract.test.ts` covers this.
+`src/typed-tools/contract.ts` checks both ends of a tool and turns a crash or a wrong shape into "not answered". `TYPED_TOOLS` is an empty list, and each release's manifest names what is in it. From 27 December 2026 the setting `COUNT_FILINGS` can add the counting tool to one staging deploy for a showing (`docs/deploy.md`); it is off everywhere else, and the founder's decision of 25 December stands. `test/typed-tools/contract.test.ts` covers this.
 
 ## Assumed by Claude
 

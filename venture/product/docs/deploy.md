@@ -166,6 +166,8 @@ Two settings in `cloudflare.config.ts`. For both, only the exact word `on` turns
 
 ### Billing's settings (step 37)
 
+**Showing a part on staging (27 December 2026).** `LD_STAGING_ON="billing,count_filings" npx cf deploy --mode staging` switches billing, the learning's counting tool, or both on for that one deploy. The next deploy without the word switches them off. A production deploy that carries the word stops, and so does any other name. The build stamp stays the same, because the code does.
+
 `BILLING` is `on` or `off`; nothing set means off, and any other word is an error. `on` also needs two secrets, `STRIPE_SECRET_KEY` (a **test** key; a live one is refused) and `STRIPE_WEBHOOK_SECRET`. Without the key no new month starts. Billing is not switched on anywhere yet. The steps for getting Stripe's own test message to staging, not run yet, are in [`step-37-get-paid/evidence/webhook/README.md`](../../../step-37-get-paid/evidence/webhook/README.md) (pointer added 25 December 2026).
 
 ## Why Wrangler is still installed (written by Claude, 25 December 2026)

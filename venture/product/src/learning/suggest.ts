@@ -7,6 +7,7 @@ import { type Clean, errorKind } from "../privacy/clean";
 import type { Embedder } from "../search/embed";
 import { findLessons, standing, suggest, type Suggestion } from "./memory";
 import { readToday, type Today } from "./read-today";
+import type { ToolsInUse } from "./tools-in-use";
 import { lessonsForJob, sharedManifest } from "./releases";
 
 export interface LineWords { lineId: string; words: string }
@@ -21,12 +22,12 @@ const WAIT_MS = 5_000;
 export const suggestionSays = (s: Suggestion) =>
   `Suggestion from past months: the reviewer filed lines like this to ${s.account} in ${s.months.join(", ")}. It is only a suggestion, and nothing is filed until a reviewer approves it.`;
 
-export function suggesterOver(deps: { sql: LedgerSql; embedder(books: BooksRef): Embedder; clean: Clean; /** Today's privacy filter, on the lesson itself (read-today.ts); its answers may be shared between calls. */ today?: Today; waitMs?: number }): Suggester {
+export function suggesterOver(deps: { sql: LedgerSql; embedder(books: BooksRef): Embedder; clean: Clean; /** Today's privacy filter, on the lesson itself (read-today.ts); its answers may be shared between calls. */ today?: Today; /** What a release says is in use here. */ tools?: ToolsInUse; waitMs?: number }): Suggester {
   const today = deps.today ?? readToday(deps.clean);
   const lookUp = async (books: BooksRef, month: string, lines: readonly LineWords[], out: Map<string, string>, late: () => boolean) => {
     try {
       if (!lines.length) return;
-      const shared = await sharedManifest();
+      const shared = await sharedManifest(deps.tools);
       const all = await deps.sql.tx(books, async (q) => {
         // The job gets its release even where the client has no lessons, so a comparison counts it.
         const released = await lessonsForJob(q, books, month, shared);

@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { runDream } from "../../src/learning/dream";
 import { runGate, type GateDeps } from "../../src/learning/gate";
 import { lessonLines } from "../../src/learning/page";
+import { readToday } from "../../src/learning/read-today";
 import type { BooksRef } from "../../src/dsor/types";
 import { type Embedder, testEmbedder } from "../../src/search/embed";
 import { testClean } from "../privacy/kit";
@@ -75,7 +76,7 @@ describe("two checks of one lesson at the same moment", () => {
     go();
     expect(await finding).toMatchObject({ result: "rejected", hidden: ["name: private_person"] });
     expect(await tries(id)).toMatchObject([{ result: "passed" }, { result: "passed" }, { result: "rejected", hidden_why: ["name: private_person"] }]);
-    expect(JSON.stringify(await lessonLines(w.sql, books)).toLowerCase()).not.toContain("tolvane");
+    expect(JSON.stringify(await lessonLines(w.sql, books, readToday(testClean))).toLowerCase()).not.toContain("tolvane");
   });
   it("what the privacy filter found is kept beside a judge's no that was saved first", async () => {
     const { books, id } = await proposed();
@@ -88,7 +89,7 @@ describe("two checks of one lesson at the same moment", () => {
     go();
     expect(await finding).toMatchObject({ result: "rejected", hidden: ["name: private_person"] });
     expect((await tries(id)).at(-1)).toMatchObject({ result: "rejected", hidden_why: ["name: private_person"] });
-    expect(JSON.stringify(await lessonLines(w.sql, books)).toLowerCase()).not.toContain("tolvane");
+    expect(JSON.stringify(await lessonLines(w.sql, books, readToday(testClean))).toLowerCase()).not.toContain("tolvane");
   });
   it("two that both say yes leave one report", async () => {
     const { books, id } = await proposed();

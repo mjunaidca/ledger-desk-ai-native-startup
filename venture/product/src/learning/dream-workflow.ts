@@ -8,6 +8,7 @@ import { recordsOver } from "../db/records-connection";
 import { MODEL_REGISTRY } from "../platform/models";
 import { cleaner } from "../privacy/clean";
 import { filterFrom, hasFilter } from "../privacy/filter";
+import { countsFilings, toolsIn } from "./tools-in-use";
 import { learningBudget, mayDreamNow, somethingNew } from "./budget";
 import { runDream } from "./dream";
 import { runGate } from "./gate";
@@ -45,7 +46,7 @@ export class Dream extends WorkflowEntrypoint<Env, DreamWeek> {
       dream: async (clientId) => {
         const books = { firmId, clientId };
         if (may !== "yes" || !(await step.do(`anything new ${clientId}`, TRIES, () => withRecords((sql) => somethingNew(sql, books))))) return undefined;
-        return step.do(`dream ${clientId}`, TRIES, () => withRecords((sql) => runDream({ sql, ask: (p) => ask("dream", { ...books, correlationId }, p) }, books, { dreamId: `week-${week}`, now: new Date() })));
+        return step.do(`dream ${clientId}`, TRIES, () => withRecords((sql) => runDream({ sql, countTool: countsFilings(toolsIn(this.env)), ask: (p) => ask("dream", { ...books, correlationId }, p) }, books, { dreamId: `week-${week}`, now: new Date() })));
       },
       waiting: (clientId) => step.do(`waiting ${clientId}`, TRIES, () => withRecords((sql) => waitingForGate({ sql }, { firmId, clientId }))),
       gate: (clientId, id) => {

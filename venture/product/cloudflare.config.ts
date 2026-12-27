@@ -42,6 +42,13 @@ export default defineConfig(({ mode }) => {
   const live = mode === "staging" || production;
   const TARGET = production ? PRODUCTION : STAGING;
   const WORKER = live ? TARGET.worker : "ledger-desk-dev";
+  // 27 December 2026: a staging deploy may show a part that is off everywhere, for that deploy only:
+  //   LD_STAGING_ON="billing,count_filings" npx cf deploy --mode staging
+  // The next deploy without the word switches it off again. Production never takes one, and a name that isn't here stops the deploy.
+  const shown = (process.env.LD_STAGING_ON ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (shown.length && mode !== "staging") throw new Error("LD_STAGING_ON is for staging only. Nothing was deployed.");
+  if (shown.some((s) => s !== "billing" && s !== "count_filings")) throw new Error("LD_STAGING_ON takes billing and count_filings, with a comma between them. Nothing was deployed.");
+  const onFor = (part: "billing" | "count_filings") => bindings.text(shown.includes(part) ? "on" : "off");
   // Queue and Workflow names are the account's, not the Worker's: staging and production get their own.
   const suffix = production ? "-prod" : live ? "-staging" : "";
   const queue = `month-events${suffix}`;
@@ -108,7 +115,9 @@ export default defineConfig(({ mode }) => {
               // Step 29: every model call goes through this AI Gateway, with its copies of questions and answers off. The
               // gateway must exist before this is deployed: without it a real firm's call is refused, never sent around it.
               // Step 37: said out loud in every place. "on" also needs Stripe's two test secrets (docs/deploy.md).
-              BILLING: bindings.text("off"),
+              BILLING: onFor("billing"),
+              // Step 44: the learning's counting tool (src/learning/tools-in-use.ts). The founder left it off on 25 December 2026.
+              COUNT_FILINGS: onFor("count_filings"),
               // Step 45: moving a booked entry by chat, with no document. Built and tried, and off: rule D3.16 asks for evidence.
               CHAT_CORRECTION: bindings.text("off"),
               // Step 45: posts to webhook addresses, an AI app's (step 23) and a firm's own (steps 29 and 45). Off on

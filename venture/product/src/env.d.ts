@@ -76,6 +76,8 @@ interface LedgerDeskEnv {
   PRIVACY_FILTER_URL?: string;
   /** Step 37: "on" turns on the paid check, the daily bills and Stripe's messages. "off" or not set: nothing is charged or checked. Anything else is an error. */
   BILLING?: string;
+  /** Step 44: only the exact word "on" gives the learning its counting tool (src/learning/tools-in-use.ts). Off but for a showing on staging. */
+  COUNT_FILINGS?: string;
   /** Step 45: only the exact word "on" lets a person have a booked entry moved by chat with no document (src/dsor/correction.ts). It is off everywhere: a typed yes is not the evidence rule D3.16 asks for. */
   CHAT_CORRECTION?: string;
   /** Step 45: only the exact word "on" lets the product post to a webhook address or keep a new one (src/mcp/webhooks.ts). Off on staging and production until the founder signs it off (docs/deploy.md). */

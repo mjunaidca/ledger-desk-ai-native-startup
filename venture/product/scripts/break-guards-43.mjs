@@ -100,6 +100,7 @@ const BREAKS = [
   ["the ordinary road is no finding", /ordinary/i, [[L + "procedures.ts", "if (!apart(from) || apart(from - 1)) continue;", ""]]],
   ["a proposal's client wall", /neither the other client nor another firm reads one/i, [[FIX, "  USING (firm_id = current_setting('app.firm_id', true) AND client_id = current_setting('app.client_id', true))\n", "  USING (true)\n"]]],
   ["a proposal is never approved by us", /draft/i, [[L + "procedures.ts", "\nstatus: draft\n", "\nstatus: stable\n"]]],
+  ["nothing is proposed while learning is off", /learning is switched off/i, [[L + "procedures.ts", "if ((await q(\"SELECT learning_off() AS off\"))[0]!.off === true) return 0;", ""]]],
   ["a failed proposal leaves the other clients", /tried again the next week/i, [[L + "week.ts", 'try { await d.procedures(clientId); } catch (e) { d.failed("procedures", errorKind(e)); }', "await d.procedures(clientId);"]]],
   // The Promptfoo gate.
   ["both gates decide alike", /both gates say the same/i, [["evals/gate/candidates.ts", "baseline: [], cases: c.client.heldOut, read: lines.map((l) => l.words)", "baseline: [], cases: c.client.heldOut, read: []"]]],

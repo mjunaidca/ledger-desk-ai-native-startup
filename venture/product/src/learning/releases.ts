@@ -11,6 +11,7 @@ import { PLANTED_DETAILS, PLANTED_NOTE } from "../privacy/planted";
 import { admittedRules } from "../rules/admitted";
 import { sha256Hex } from "../search/hash";
 import { TYPED_TOOLS } from "../typed-tools/contract";
+import type { ToolsInUse } from "./tools-in-use";
 import { CHAT_INSTRUCTIONS, CLOSE_INSTRUCTIONS } from "../worker/instructions";
 import { type Lesson, standing, suggest } from "./memory";
 import { hiddenIn } from "./read-back";
@@ -20,14 +21,14 @@ type Sql = Pick<RecordsConnection, "tx">;
 type Query = Parameters<Parameters<RecordsConnection["tx"]>[1]>[0];
 
 /** The shared layer as it runs now: every version of ours a job depends on. It holds no lesson, because none may be shared. */
-export async function sharedManifest(): Promise<string> {
+export async function sharedManifest(tools: ToolsInUse = TYPED_TOOLS): Promise<string> {
   const worker = DEFINITIONS.at(-1)!;
   return JSON.stringify({
     worker: `${worker.worker}@${worker.version}`,
     instructions: await sha256Hex(CLOSE_INSTRUCTIONS + CHAT_INSTRUCTIONS),
     rulebook: admittedRules().version,
     models: MODEL_REGISTRY.filter((m) => m.status === "active").map((m) => `${m.id}: ${[...m.passed].sort().join(" ")}`).sort(),
-    typedTools: TYPED_TOOLS.map((t) => `${t.name}@${t.version}`).sort(),
+    typedTools: tools.map((t) => `${t.name}@${t.version}`).sort(),
   });
 }
 
@@ -42,8 +43,8 @@ export const releaseNow = (sql: Sql, firmId: string): Promise<ReleaseNow> =>
 
 /** `yes`, here and below: the ID of the person's sign-off (signoff.ts).
  *  Every lesson of the firm that is approved and still stands, as one numbered release. The same lessons twice are one release. */
-export async function makeRelease(sql: Sql, firmId: string, yes: string): Promise<number> {
-  const shared = await sharedManifest();
+export async function makeRelease(sql: Sql, firmId: string, yes: string, tools?: ToolsInUse): Promise<number> {
+  const shared = await sharedManifest(tools);
   return sql.tx<number>(firmId, async (q) => Number(await one(q, "SELECT release_make($1::uuid, $2) AS out", [yes, shared])));
 }
 
