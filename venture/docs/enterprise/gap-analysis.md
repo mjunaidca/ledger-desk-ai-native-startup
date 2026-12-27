@@ -37,11 +37,11 @@
 | 2 | Nothing posted without a person | must | must | must | **Have** | [Questionnaire, 13](../security/questionnaire.md) |
 | 3 | Single sign-on | nice | must | must | **Have, live since 26 December.** OpenID Connect and SAML, one provider and one email domain a firm. Tried with Keycloak that we ran ourselves ([record](../../../step-47-enterprise-ready/evidence/real-provider/README.md)), never with a firm's own provider | [`sso.ts`](../../product/src/auth/sso.ts), [tests](../../product/test/native/sso.node.ts) |
 | 4 | Multi-factor sign-in for everyone | must | must | must | **Part.** With single sign-on the firm's own provider can require it. The owner can then switch passwords off for everyone who has come in through it; owners, clients, people of two firms and members who haven't used it yet keep theirs, and the owner sees who. Without single sign-on, a password alone still signs a person in. Live since 26 December | [Questionnaire, 3](../security/questionnaire.md) |
-| 4a | Encryption held and in transit | must | must | must | **Part.** Our suppliers say so for what is held; what travels is expected, never tested and recorded | [Questionnaire, 9 and 10](../security/questionnaire.md) |
+| 4a | Encryption held and in transit | must | must | must | **Part.** Our suppliers say so for what is held; what travels between a person and our service is tested since 27 December 2026; the link to the database is not | [Questionnaire, 9 and 10](../security/questionnaire.md) |
 | 4b | A log of what people do | must | must | nice | **Part.** Built for the firm's people. Our own founder's access is **not** logged, and failed sign-ins aren't | [Questionnaire, 4 and 6](../security/questionnaire.md) |
 | 5 | Leavers lose access by themselves | – | must | nice | **Gap.** A leaver can't sign in again through the provider, but an open session lasts up to seven days and a password they have here still works unless the owner switched passwords off and they had come in through the firm, until the owner removes them | [Roles](../product/roles-and-permissions.md) |
 | 6 | A contract a lawyer has read: liability, confidentiality, data protection | must | must | must | **Gap.** Pilot terms and a privacy notice are drafts; no lawyer has read them | [Pilot terms](../pilot-terms.md) |
-| 7 | A SOC 2 report | nice | must | nice | **Gap.** Mapped by ourselves: 0 of 35 fully met, 7 gaps | [Framework review](../security/framework-review.md) |
+| 7 | A SOC 2 report | nice | must | nice | **Gap.** Mapped by ourselves: 0 of 35 fully met, 30 in part, 5 gaps *(27 December 2026; it was 7 gaps before the runbook was counted)* | [Framework review](../security/framework-review.md) |
 | 7a | An outside security test | nice | must | nice | **Gap.** Our own review and a second AI's only | [Questionnaire, 17](../security/questionnaire.md) |
 | 8 | Incident plan and how fast we tell them | must | must | must | **Part.** A runbook and one drill played by an AI. Our own rule is to tell a firm within one hour after we have seen a breach. How fast we see it is not promised, and no hours are agreed in a contract | [Support playbook](support-playbook.md) |
 | 9 | Service levels with a remedy | nice | must | nice | **Part.** What the measurements allow, which is little | [Service levels](service-levels.md) |
@@ -88,4 +88,5 @@ Then, by account:
 
 - Three accounts from the two buyers in `problem.md`, plus the README's own example (a forty-client firm wanting sign-on).
 - The Cornell copy of the Safeguards Rule is current; the government's own site refused our reader.
+- (27 December 2026) Rows 4a and 7 follow the questionnaire and the framework review as they stood that day.
 - AICPA's ethics rule on outside providers may also apply to A and B. Its current text was not opened, so it is not used here.

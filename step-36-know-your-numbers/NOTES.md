@@ -123,6 +123,15 @@ One Gilsdorf round by Claude: **8 out of 10**. One review by Codex, which gives 
 | NOTES in my own words, 1 | 0.5 | My guess and my fears are my words; the rest are picks from Claude's options |
 | **Total** | **8** | A pass at 7 |
 
+## How much of December has no worker's name
+
+*(Written on 27 December 2026, so that the plain account comes before the two older paragraphs below.)*
+
+- **46 of December's 58 calls on production carry no worker's name.** They are $0.153406 of $0.265009, or 57.9 percent of the cost ([rows](evidence/december-by-worker.md)). On 23 December it was the same 46, of 54.
+- **Why:** 14 are month closes of 19 and 20 December, before the name was kept. The other 32 are searches of 23 December, whose cost our code saved without a name until 27 December.
+- **What is repaired:** since the release of 27 December, 17:07 UTC, a search's cost is saved under the name `search`. Automatic tests show it; these files hold no reading of production's rows since then.
+- **What can't be repaired:** the 46 rows. Naming them afterwards would be a guess, so the split by worker is not complete for December.
+
 ## Added on 26 December 2026
 
 **Why December can't be split by worker, and from when a month can.** 46 of December's 54 calls carry no worker's name, because the name was not kept before step 29. Step 29's code has been on production since 22 December, with [step 30's release](../step-30-tenant-walls-and-deletion/NOTES.md). The rows before that can't be repaired: guessing a name afterwards would make evidence up. **January 2027 is the first whole month that can be split.** The report protects itself: it puts calls without a name on their own line and counts them, so a gap in a later month would show. No total changes, and neither does the grade.

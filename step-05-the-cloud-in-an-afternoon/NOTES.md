@@ -48,7 +48,7 @@ The three gaps stay true for step 5's own toolkit, whose database is deleted. Th
 - **Gap 2, `WITH CHECK` and writes.** The test "writing a row in firm B's name, with firm A set" tries the write as every role, in every table with a firm column, and expects a refusal.
 - **Gap 3, no company set.** The test "reading, with firm A set and with no firm set" reads as every role with no firm set. It does not name the NULL case and the empty-string case apart, and no test writes with no firm set, so that part is still open.
 
-The table of these gaps in [`venture/docs/learn-next-tracker.md`](../venture/docs/learn-next-tracker.md) ("Tests carried forward to step 20") still says "Not done yet" for all three.
+The table of these gaps in [`venture/docs/learn-next-tracker.md`](../venture/docs/learn-next-tracker.md) ("Tests carried forward to step 20") was brought up to date on 25 December 2026: gap 1 is not done as written but covered by step 30's suite, gap 2 is covered, and gap 3 only in part. *(Corrected on 27 December 2026: this line still said "Not done yet" for all three.)*
 
 ## Spend
 - Cloudflare: Workers Free plan, $0; budget alert at $5 never fired.

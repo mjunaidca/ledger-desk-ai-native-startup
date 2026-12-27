@@ -288,7 +288,7 @@ Claude's view, from this step's files and messages. Written on 11 December 2026.
 | | Before | After |
 | --- | --- | --- |
 | The prop | An idea: the owner adds an expense (my first pick) | The Monday cash note, built and tested on 7 December (22 tests), published as a claude.ai artifact; the step 13 "Would you approve it?" page also used |
-| Who tried it | Nobody | Five people from the step 12 talks on 10 December: a remodeling manager on the cash note, and four CAs (two of them CA interns) on the approve page. No HVAC owner |
+| Who tried it | Nobody | Five people from the step 12 talks on 10 December: a remodeling manager on the cash note, and four CAs (two of them CA interns) on the approve page. No HVAC owner. *(Corrected on 28 December 2026, Pakistan time: the four CAs saw their page on 11 December, not on the 10th.)* |
 | What they did | My prediction: excitement, then either stuck or end to end | The manager moved around the note easily and saw no value he would pay for; two CAs stopped at the first screen, one said it sounded like a quiz, one checks AI by comparing its work on sample data with his own |
 | The concept | Version 1: the Monday cash note for HVAC owners | Version 2: the accountant prop becomes a side-by-side comparison; the owner side parked until the Idea gate |
 | Who I lean toward | HVAC owners, the beachhead | Accounting firms, if no HVAC owner replies by step 15 (my words in the co-founder interview) |

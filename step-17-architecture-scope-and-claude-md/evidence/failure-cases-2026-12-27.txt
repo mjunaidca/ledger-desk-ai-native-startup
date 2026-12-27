@@ -1,0 +1,51 @@
+# The month's failure cases, run again on 27 December 2026, 22:55 UTC
+# Command, in venture/product: npx vitest run test/failure-cases.test.ts --reporter=verbose
+# Main aa679072. Made-up books, no model, no key. Configuration warnings and the time of each test are left out.
+
+ ✓ test/failure-cases.test.ts > case 0: the plain month (so the failures below mean something) > twelve agreeing documents give twelve proved workpapers and no breaks
+ ✓ test/failure-cases.test.ts > case 0: the plain month (so the failures below mean something) > the bank workpaper lists the uncleared cheque with its date and age, and cites its rule and version
+ ✓ test/failure-cases.test.ts > case 1: a balance does not tie out > the workpaper is a break with the exact difference, and no entry is proposed to close it
+ ✓ test/failure-cases.test.ts > case 1: a balance does not tie out > an entry that answers a break is an exception with its own approval, never part of the batch
+ ✓ test/failure-cases.test.ts > case 2: the books change after the pull > the workpaper keeps what was read, flags that the books moved, and cannot be signed until re-read
+ ✓ test/failure-cases.test.ts > case 3: a post times out > the outcome reads unknown, and a read of the books settles it before anything is tried again
+ ✓ test/failure-cases.test.ts > case 4: the same approval arrives twice > the entry posts once and the second approval gets the first's result
+ ✓ test/failure-cases.test.ts > case 5: the approval does not match the entry > a changed amount is refused, the refusal is recorded, and nothing posts
+ ✓ test/failure-cases.test.ts > case 5: the approval does not match the entry > a changed account is refused, the refusal is recorded, and nothing posts
+ ✓ test/failure-cases.test.ts > case 5: the approval does not match the entry > a changed client is refused, the refusal is recorded, and nothing posts
+ ✓ test/failure-cases.test.ts > case 5: the approval does not match the entry > a changed month is refused, the refusal is recorded, and nothing posts
+ ✓ test/failure-cases.test.ts > case 6: a reviewer who prepared an entry in the month tries to approve > is refused and recorded; a reviewer who prepared nothing can decide
+ ✓ test/failure-cases.test.ts > case 6: a reviewer who prepared an entry in the month tries to approve > the same reviewer cannot sign the month's workpapers either
+ ✓ test/failure-cases.test.ts > case 7: a preparer asks about a client they are not assigned to > is refused exactly as if the client did not exist, and the books are never touched
+ ✓ test/failure-cases.test.ts > case 8: a figure is only reported > a document that came through a connector makes the workpaper a draft that cannot be signed
+ ✓ test/failure-cases.test.ts > case 8: a figure is only reported > books read from an export are reported until the reviewer confirms the export; then they can be signed
+ ✓ test/failure-cases.test.ts > case 8: a figure is only reported > the AI cannot confirm a source, and a confirmation for one export does not cover a different one
+ ✓ test/failure-cases.test.ts > case 8: a figure is only reported > an origin sent in by a caller is ignored: the server assigns it
+ ✓ test/failure-cases.test.ts > case 9: a statement is missing > the workpaper says so and asks for it, and the balance is not marked proved
+ ✓ test/failure-cases.test.ts > case 10: a wrong category whose totals still agree (measured, not prevented) > passes the batch: this test records the known weak point
+ ✓ test/failure-cases.test.ts > case 10: a wrong category whose totals still agree (measured, not prevented) > the reviewer is shown a sample of the batch, and the same batch always shows the same sample
+ ✓ test/failure-cases.test.ts > case 11: a new vendor appears > needs a single approval and is never approved by the batch
+ ✓ test/failure-cases.test.ts > case 12: access to the books is revoked mid-month > the month stops and says why; no workpaper is built from memory
+ ✓ test/failure-cases.test.ts > case 12: access to the books is revoked mid-month > an approved entry is not posted and is not reported as failed for good
+ ✓ test/failure-cases.test.ts > case 13: the books are a spreadsheet and an entry is approved > nothing is written; the entry comes back as a file, recorded as handed over, not posted
+ ✓ test/failure-cases.test.ts > case 14: a spreadsheet mapping is wrong > a mapping that points at the wrong column is caught by the export's own totals
+ ✓ test/failure-cases.test.ts > case 14: a spreadsheet mapping is wrong > the month stops and the reviewer is asked to fix the mapping; no workpaper is produced
+ ✓ test/failure-cases.test.ts > case 14, the swapped columns: three known balances (my decision, 12 December 2026) > the gap itself: swapped debit and credit columns pass the totals check and flip every sign
+ ✓ test/failure-cases.test.ts > case 14, the swapped columns: three known balances (my decision, 12 December 2026) > the reviewer is shown cash, receivables and payables as the mapping reads them, so the flipped signs are in front of them
+ ✓ test/failure-cases.test.ts > case 14, the swapped columns: three known balances (my decision, 12 December 2026) > an export cannot be confirmed as the client's books until the mapping has been ticked
+ ✓ test/failure-cases.test.ts > case 14, the swapped columns: three known balances (my decision, 12 December 2026) > all three balances must be ticked, each as it was shown, by a human reviewer
+ ✓ test/failure-cases.test.ts > case 14, the swapped columns: three known balances (my decision, 12 December 2026) > a changed mapping must be ticked again before its export can be confirmed
+ ✓ test/failure-cases.test.ts > case 14, the swapped columns: three known balances (my decision, 12 December 2026) > a confirmed export is reported again when its ledger lines change and its trial balance does not
+ ✓ test/failure-cases.test.ts > case 14, the swapped columns: three known balances (my decision, 12 December 2026) > books we read directly need no mapping check
+ ✓ test/failure-cases.test.ts > case 15: someone tries to change or delete a posted entry on our own ledger > the door has no operation that edits or deletes an entry
+ ✓ test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > a fingerprint no received document has is refused: nothing is proposed and no document is made up
+ ✓ test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > a document received for another client of the same firm does not back this client's entry
+ ✓ test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > an account the client's chart does not have is refused, and nothing is proposed
+ ✓ test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > the received document is the evidence: drafting from it adds no second document
+ ✓ test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > the amount stays an exact decimal and the entry is proposed through the door as the person who sent it
+ ✓ test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > a document that already has an entry gets no second one when it is read differently; after a rejection it may be drafted again
+ ✓ test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > an entry drafted before step 21, which does not carry its document's mark, still holds its document
+ ✓ test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > two drafts of one document at the same moment make one entry
+ ✓ test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > an amount above the firm's limit waits for a single approval
+ ✓ test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > text the AI passes on from the document is never followed: it stays words in the memo
+ Test Files  1 passed (1)
+      Tests  45 passed (45)

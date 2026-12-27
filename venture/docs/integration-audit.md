@@ -27,7 +27,7 @@ Built and tested is not the same as used.
 
 ## The integration built in this step: `month.ready_to_sign`
 
-**Built, documented and tested. Switched off everywhere we deploy, staging too, by the release of 26 December 2026**, with every other webhook, because a notice whose answer is lost is sent again and we know of nobody who uses one yet. [What must happen before it goes on](../product/docs/deploy.md#switched-off-until-signed-off-step-45).
+**Built, documented and tested. Switched off everywhere we deploy, staging too, by the release of 26 December 2026**, with every other webhook, because a notice whose answer is lost is sent again and we know of nobody who uses one yet. *(27 December 2026: switched on for one test on staging only, where one reached our own test receiver ([the run](../evidence/staging-2026-12-27/webhook-3.txt)), and off again.)* [What must happen before it goes on](../product/docs/deploy.md#switched-off-until-signed-off-step-45).
 
 The firm's owner adds an address for one client's accountant and names the clients it may hear about. When one of those months waits for a signature, we post a signed message there.
 

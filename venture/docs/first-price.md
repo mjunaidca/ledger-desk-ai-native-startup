@@ -5,6 +5,18 @@
 > **Every price here is guessed.** Step 13 started with 0 of the 5 interviews its README asks for. No interviewee has said what they pay today, so there are no interview IDs to quote yet. The anchors below are public prices and job posts, labelled **quoted (public source)**. Figures worked out by the model are labelled **calculated**: they are only as good as the guessed inputs under them. Once five interview files exist, this page is revised with their IDs, and the price changes if they say so.
 >
 > *Added on 25 December 2026 (from the files):* five interview files exist since 11 December 2026 ([INT-01](../evidence/interviews/INT-01.md) to [INT-05](../evidence/interviews/INT-05.md)). None records what the person pays today to get their books done, or how many transactions the business has in a month, and [synthesis 1](../evidence/interviews/synthesis-1.md) says no test in `problem.md` has moved. So there is still **no interview behind any price on this page**, and no interview ID is quoted. **What would change a price:** an answer to the question under "The line that matters most" (last month's transaction count and the total paid to get them recorded) from an owner or a practice in the written profiles, written up the same day; a timed check of a real month for the review minutes; and the pilot for refunds, redone months and onboarding (the "Checked by" column of the last table).
+>
+> *Added on 28 December 2026, Pakistan time (from the files):* eleven interview files exist now, and still **none is behind a price here**. Five of the talks say something about money, and none of it is the cost of getting books done:
+>
+> | Interview | What it says about paying |
+> | --- | --- |
+> | [INT-07](../evidence/interviews/INT-07.md) | The last thing paid for was, they think, the QuickBooks renewal. They don't know the cost |
+> | [INT-08](../evidence/interviews/INT-08.md) | ChatGPT, $20 a month, on one login that everybody shares |
+> | [INT-09](../evidence/interviews/INT-09.md) | The yearly renewal of ERP support. The cost wasn't given |
+> | [INT-10](../evidence/interviews/INT-10.md) | The point-of-sale system, monthly. They don't know how much |
+> | [INT-05](../evidence/interviews/INT-05.md) | An outside accountant reviews the books once a year. Whether they are paid isn't in the notes |
+>
+> INT-08's $20 is the only amount anyone named. It is what one firm pays for a tool, not what a finished month is worth to it, so no price rests on it. Every price stays **guessed**.
 
 ## The price per result
 
@@ -173,3 +185,4 @@ Drafted by Claude from public sources on 7 December 2026. A US lawyer or CPA in 
 
 - (27 December 2026) Double's plan prices are those read on 10 December 2026; only the $500 was read again.
 - "None records what the person pays" comes from reading INT-01 to INT-05 and synthesis 1 as they are in the repo; the five people were not asked again.
+- (28 December 2026, Pakistan time) The table lists what the interview files say. Nobody was asked again.

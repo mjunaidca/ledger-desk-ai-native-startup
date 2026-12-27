@@ -105,8 +105,9 @@ Done when: Both workers run a 5 days simulations
 | --- | --- | --- |
 | The paid test of sorting messages | $0.0179 | [Its report](evidence/support-sort-haiku.json), counted from the tokens and the prices in `src/prices.ts`, not from a bill |
 | Sorting on staging, 26 December 2026 | Not recorded | A few messages through Haiku; the paid test cost $0.00015 an answer |
+| Sorting on production, 26 December 2026 | $0.0003 | Two calls, $0.000288, from production's own rows ([December by worker](../step-36-know-your-numbers/evidence/december-by-worker.md)). Row added on 27 December 2026 |
 | Other calls to AI models | $0.00 | None was made: the tests and the simulation use recorded answers ([test runs](evidence/test-runs.md)) |
-| **Recorded in all** | **$0.0179** | The sum of the rows above |
+| **Recorded in all** | **$0.0182** | The sum of the rows above |
 | Building with Claude, and Codex's review | Not recorded | Done inside my subscriptions |
 | Hosting, database and GitHub | Not recorded | Not split by step |
 

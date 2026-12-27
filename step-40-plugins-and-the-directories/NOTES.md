@@ -30,7 +30,8 @@
 | --- | --- |
 | Both directories' rules | Read by Claude on 24 December: [Claude](../venture/docs/listing/claude/rules.md), [ChatGPT](../venture/docs/listing/chatgpt/rules.md) |
 | Plugin | [First version](../venture/plugin/) with a `get-started` skill that walks a new person through one month, two commands and the connector. `claude plugin validate` passes. On 24 December it still named the privacy page as missing; checked on 25 December 2026, it no longer does: [`plugin.json`](../venture/plugin/.claude-plugin/plugin.json) gives the live privacy page's address. Tried on staging in Claude Code on 24 December, from a folder on this computer: it installs, and [both commands and the skill work](evidence/staging/plugin.md) for made-up firms |
-| Shared skill in the plugin | Step 39 is merged. Waits for the expert's approval |
+| Shared skill in the plugin | **Not in it.** Our expert approved the skill on 27 December 2026, as I reported ([step 39](../step-39-skills-over-mcp/NOTES.md)), and our own server gives it to AI apps. The plugin still holds only the setup skill. *(Corrected on 27 December 2026: this row still said that it waits for the approval.)* |
+| ChatGPT package | **Not built, so not tested.** The listing texts are drafted; the ZIP that OpenAI asks for doesn't exist yet ([what is missing](../venture/docs/listing/chatgpt/how-to-submit.md)). *(Row added on 27 December 2026.)* |
 | Paid check | Unpaid firms are refused by the server in both apps ([tests](../venture/product/test/api/billing.test.ts)). In ChatGPT the refusal carries no payment link, because its rules forbid one. The step asks for the link; Claude's app still gets it. [One test](../venture/product/test/billing/every-tool.node.ts) calls every tool ten times as an unpaid firm (no month started, nothing drafted) and once as the same firm after it paid (both work). It is a test with a made-up firm on this computer, not yet a try with the installed plugin |
 | Open sign-up, made-up client only | On for staging and production since 24 December ([first release](evidence/production-deploy.txt); [second release](evidence/production-deploy-2026-12-25.txt), 25 December, with steps 42 and 43; after it, [84 of 84 checks that one firm can't reach another's data](../venture/evidence/production/cross-tenant-2026-12-25.txt) held). Opening a new account was tried on staging only. [A stranger went from sign-up to a signed month](evidence/staging/stranger-one-month.txt), and [a second firm and real books were refused](evidence/staging/stranger-refused.txt) |
 | Public pages | Four [pages](../venture/product/web/public/), live on production. Support has a contact form, the founder's pick on 24 December instead of an email address; he reads its messages with `node scripts/support-inbox.mjs` |
@@ -102,6 +103,7 @@ We would read each directory's rules before writing the tool descriptions. We br
 
 ## Assumed by Claude
 
+- (27 December 2026) That the ChatGPT package isn't built is read from `how-to-submit.md` and from the files in the repository.
 - "1b c" means both B and C were chosen for question 1.
 - "approve all" (25 December) covers the five closing answers, the summary, `distribution.md`, `customer-setup.md` and the step 40 table in the founder journey.
 - The plugin's privacy line was checked on 25 December 2026 by searching `venture/plugin/` for the word "missing" and reading `plugin.json`; Claude did not open the address that day.

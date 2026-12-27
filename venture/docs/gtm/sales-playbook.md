@@ -2,6 +2,8 @@
 
 *Step 48, 24 and 25 December 2026. Drafted by Claude for a first salesperson. The founder hasn't approved it yet. The stages match the [weekly report](pipeline-report.md).*
 
+*(28 December 2026, Pakistan time: the line above is from 25 December and is out of date. The founder approved the wording on 26 December 2026, as the end of [messages.md](messages.md) and the [step's notes](../../../step-48-build-go-to-market/NOTES.md) record. That is not a yes to send anything.)*
+
 **Read this first: nobody has bought yet.** The first two stages come from [step 41's funnel](../funnel.md): 132 firms contacted, 0 replies. "Talk held" comes from 5 talks with people the founder knows. From "Tried a made-up month" on, everything is a plan taken from our pilot papers and rehearsals. No firm has been through those stages.
 
 ## What we sell, in four lines

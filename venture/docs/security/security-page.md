@@ -42,7 +42,7 @@
 
 - Our suppliers say they encrypt what they store for us: the database, the documents and the conversations ([their pages](subprocessors.md)). We add none of our own, except that we seal the secrets of sign-ins to other systems, a firm's own sign-in among them (from the release that follows 27 December 2026).
 - We have not checked this for our own backup files on the founder's computer.
-- We expect data to be encrypted while it travels, and have not tested and recorded it yet.
+- Between a person and our service, data is encrypted while it travels: since 27 December 2026 a page asked for without encryption is sent on to the encrypted address, and anything sent without it is refused ([what was tried](../../evidence/production/release-2026-12-27-b/http-https.txt)). Our public script and style files still answer without it; they hold no customer data. The link between our service and the database is not tested and recorded.
 
 ## Personal details
 
@@ -56,13 +56,13 @@ See [the companies we use](subprocessors.md).
 
 ## Is it working right now?
 
-Our status page says whether Ledger Desk is working, and carries our notices: <https://ledger-desk-staging-status.mr-junaid-ca.workers.dev>. **This one watches staging.** Production's own page and address come with step 35's production release, and replace this link.
+Our status page says whether the live service is working, and carries our notices: <https://ledger-desk-status.mr-junaid-ca.workers.dev>. It shares Cloudflare with the product, so a fault of all of Cloudflare would take both.
 
 ## What we don't have yet
 
 - A SOC 2 report ([where we stand](framework-review.md)), or a security test by an outside company
 - A second step at sign-in: a password alone signs a person in. A passkey is needed to approve, sign, or change who has access
-- A written plan for a security incident, with how fast we tell customers
+- A promise in a contract about a security incident. We have a written plan, tried by an AI and not yet by a person, and our own rule is to tell a firm within one hour after we have seen a wrong entry or a leak. We don't promise how fast we see it
 - An address to report a security problem to
 - A log of the founder's own access to the database
 - A button to export a firm's data. What the worker learned is not in the copy we promise a leaving firm either
@@ -72,4 +72,5 @@ Our status page says whether Ledger Desk is working, and carries our notices: <h
 
 - The wording, and the choice to publish the gaps on the same page as the controls.
 - "In the live service" for learning rests on the production release record of 25 December 2026, and for the stronger filter on version `def18ec2-428a-42fa-b50e-284081103e58`, released 26 December 2026. The score was measured on the founder's Mac and in Claude's container, not on the live service.
+- (27 December 2026) That the status page is up rests on one look that day, at 22:50 UTC. The incident lines follow [the service levels](../enterprise/service-levels.md) and the runbook.
 - The lines about the daily run rest on [rows read from the live database on 25 December 2026](../../../step-33-security-and-compliance-as-product/evidence/production/0300-runs-2026-12-24-and-25.txt); Claude did not open the database.

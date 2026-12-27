@@ -1,6 +1,6 @@
 # SOC 2: where Ledger Desk stands
 
-*Confirmed by the founder on 23 December 2026. The framework is the founder's pick. **This is preparation. It is not a SOC 2 report, not a certification and not a legal opinion.** Step 33's controls went into the live service later that day, with step 34's release; "built, not live" below was written before that. Nobody outside Ledger Desk has examined us, and we must not tell a buyer that we "have" SOC 2 or are "compliant".*
+*Confirmed by the founder on 23 December 2026. The framework is the founder's pick. **This is preparation. It is not a SOC 2 report, not a certification and not a legal opinion.** Step 33's controls went into the live service later that day, with step 34's release; *(27 December 2026: the rows that still said "built, not live", and the ones on alerts and incidents, were brought up to date.)* Nobody outside Ledger Desk has examined us, and we must not tell a buyer that we "have" SOC 2 or are "compliant".*
 
 ## What SOC 2 is
 
@@ -46,8 +46,8 @@
 | Criterion | About | Status | What we have, or what is missing |
 | --- | --- | --- | --- |
 | CC6.1 | Access to data | Part | Firm walls in the database: `src/dsor/records/schema.sql:220`. **A password alone signs a person in** (`src/auth/auth.ts:102`) |
-| CC6.2 | Adding and removing people | Part | Invitation only: `src/auth/invite-only.ts`; who asked for a change is built, not live: `src/auth/passkey-guard.ts` |
-| CC6.3 | Access by role, separated duties | Part | `src/auth/roles.ts:25`, `src/dsor/door.ts:316`, in use since before this step. The monthly access list is built: `src/controls/schema.sql:240` |
+| CC6.2 | Adding and removing people | Part | Invitation only: `src/auth/invite-only.ts`; who asked for a change is recorded, in the live service since 23 December 2026: `src/auth/passkey-guard.ts` |
+| CC6.3 | Access by role, separated duties | Part | `src/auth/roles.ts:25`, `src/dsor/door.ts:316`, in use since before this step. The monthly access list is live; its first lists were made on 24 December 2026, for made-up firms: `src/controls/schema.sql:240` |
 | CC6.4 | Physical access | Part | Servers belong to our suppliers (`subprocessors.md`). Nothing written about the founder's Mac, which holds backups |
 | CC6.5 | Disposing of equipment | Gap | Nothing written for the founder's Mac |
 | CC6.6 | Threats from outside | Part | Sign-in tries are limited: `src/auth/auth.ts:108`. No outside security test |
@@ -59,10 +59,10 @@
 | Criterion | About | Status | What we have, or what is missing |
 | --- | --- | --- | --- |
 | CC7.1 | Finding new weaknesses | Gap | No regular scan of the software we depend on |
-| CC7.2 | Watching for odd behaviour | Part | Worker logs (`cloudflare.config.ts:66`); the activity log is built. **Nothing alerts us** |
-| CC7.3 | Judging events | Gap | No written way to decide what is an incident |
-| CC7.4 | Responding to an incident | Gap | No plan, and no promise of how fast we tell a firm |
-| CC7.5 | Recovering | Part | Rollback and restore steps in `docs/deploy.md`; no incident rehearsal |
+| CC7.2 | Watching for odd behaviour | Part | Worker logs (`cloudflare.config.ts:66`); the activity log is live. An outside check asks both sites whether they work and fails when one doesn't (`.github/workflows/status-watch.yml`). It is set for every 15 minutes, but GitHub really ran it only four times on 27 December 2026, hours apart. **Nothing alerts us to odd behaviour** |
+| CC7.3 | Judging events | Part | The runbook names five incidents, how each is seen and what to do first (`docs/runbook.md`). No rule for anything outside those five |
+| CC7.4 | Responding to an incident | Part | A runbook, and our own rule to tell a firm within one hour after we have seen it. No contract holds the hour, and nobody stands in for the founder |
+| CC7.5 | Recovering | Part | Rollback and restore steps in `docs/deploy.md`; the incident rehearsals were played by an AI, one of them with the founder making the decisions on paper; no second person has taken part (`docs/incident-drill.md`) |
 | CC8.1 | Managing changes | Part | Tests, staging first, the founder approves: `docs/deploy.md`. One person both asks for and approves a change |
 | CC9.1 | Business disruption | Gap | No plan if the founder can't work; no insurance recorded |
 | CC9.2 | Suppliers | Part | `subprocessors.md`; Neon's terms not read, no yearly check |
@@ -72,9 +72,9 @@
 | Criterion | About | Status | What we have, or what is missing |
 | --- | --- | --- | --- |
 | C1.1 | Knowing and keeping it | Part | `docs/stores.md` lists the places we know of, with its own open gaps. The founder's own access is not logged |
-| C1.2 | Getting rid of it | Part | Deletion when a firm leaves is live: `docs/deletion.md`. Clean-up by age is built: `src/controls/schema.sql:290` |
+| C1.2 | Getting rid of it | Part | Deletion when a firm leaves is live: `docs/deletion.md`. Clean-up by age is live; it ran on 24 and 25 December 2026 and found nothing old enough to delete: `src/controls/schema.sql:290` |
 
-**Counted:** 35 criteria: 0 fully met, 28 in part, 7 gaps (CC1.2, CC1.4, CC6.5, CC7.1, CC7.3, CC7.4, CC9.1).
+**Counted on 27 December 2026:** 35 criteria: 0 fully met, 30 in part, 5 gaps (CC1.2, CC1.4, CC6.5, CC7.1, CC9.1). On 23 December it was 28 in part and 7 gaps; CC7.3 and CC7.4 moved, because the runbook exists since then.
 
 ## What to fix, in order
 
@@ -82,8 +82,8 @@ The order is Claude's proposal. The founder ranks it by deals lost, in the procu
 
 | Order | Gap | Why here | Cost |
 | --- | --- | --- | --- |
-| 1 | Put the activity log, access list and clean-up live (CC6.2, CC6.3, CC7.2, C1.2) | Already built | A release |
-| 2 | An incident plan, with a time for telling firms (CC7.3, CC7.4) | A buyer is likely to ask, and it is mostly writing | Writing, then a rehearsal |
+| 1 | Put the activity log, access list and clean-up live (CC6.2, CC6.3, CC7.2, C1.2) | **Done on 23 December 2026,** with step 34's release | Nothing more |
+| 2 | An incident plan, with a time for telling firms (CC7.3, CC7.4) | **Written, and rehearsed by an AI.** Left: the hour in a contract, and a rehearsal with a second person | A person's half hour, and a lawyer |
 | 3 | A second step at sign-in (CC6.1) | A stolen password is enough today. The founder's plan is email, later; email brings a new supplier | A feature |
 | 4 | Test and record encryption in transit to the database (CC6.7; the link to a person was done on 27 December 2026) | Small | A test |
 | 5 | Scan the software we depend on, and an alert when something looks wrong (CC7.1, CC7.2) | Turns logs into a warning | A CI job and an alert |
@@ -96,6 +96,7 @@ CC1.2, independent oversight, stays a gap while there is one founder.
 ## Assumed by Claude
 
 - Every status and the order of fixes are Claude's reading, not an examiner's. An examiner may mark some "Part" rows as gaps.
+- (27 December 2026) Moving CC7.3 and CC7.4 from "Gap" to "Part" is Claude's reading. An examiner may not accept a rehearsal played by an AI.
 - "Live" is read from the release records; the live service was not checked again today.
 - Mapping Confidentiality as well as Security is Claude's choice; the founder picked SOC 2 without naming categories.
 - That buyers will ask for SOC 2 is the founder's belief. None of our interviews mentions it.

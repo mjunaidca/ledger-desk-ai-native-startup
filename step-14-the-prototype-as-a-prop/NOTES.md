@@ -10,6 +10,8 @@ Done when five HVAC owners or their office managers have used the Monday cash no
 
 **Correction, 25 December 2026, later the same day** (my answer: "I sent the link and they told me afterwards"): this differs from what I said on 11 December ("just kept watching the screen and quit"), and from the sessions file's wording that the sessions were held "inside" the talks. The two accounts are not settled, by my choice. So no session is counted as watched live.
 
+**Date corrected.** Four of the five sessions, S-02 to S-05, were on 11 December and not on the evening of 10 December, as the paragraph above says: their page went online at 02:39 on the 11th ([correction](../venture/evidence/prototype-sessions.md#when-s-02-to-s-05-took-place-corrected-on-28-december-2026-pakistan-time)).
+
 **Final account, 27 December 2026.** Asked which is true for the sessions of 10 December, I chose "I saw them use the page". That settles it: all five were seen by me. The answer of 25 December stays above. Only S-01 used the page this step built; S-02 to S-05 were shown the "Would you approve it?" page and stopped at it. It rests on my word, because nothing was recorded ([the count, session by session](../venture/evidence/prototype-sessions.md#how-these-sessions-were-seen-my-final-account-27-december-2026)).
 
 ## Three things that could go wrong (my words, 7 December 2026, 11:03 UTC)
@@ -88,7 +90,7 @@ Codex reviewed an earlier version of the page. What it found and what we did:
 
 **The count today (27 December 2026): 6 sessions, all seen by me by my final account. 2 were on the Monday cash note this step built (S-01 and S-06), and 4 on another page. None was with an HVAC owner.** The text below was written on the dates it names.
 
-5 of 5, held on the evening of 10 December 2026 in the same informal talks as the step 12 interviews; written up together on 11 December 2026 in [`prototype-sessions.md`](../venture/evidence/prototype-sessions.md):
+5 of 5. **Date corrected on 28 December 2026 (Pakistan time):** S-01 was on the evening of 10 December; S-02 to S-05 were on 11 December, after 02:39, when their page went online. This line said 10 December for all five ([what the records show](../venture/evidence/prototype-sessions.md#when-s-02-to-s-05-took-place-corrected-on-28-december-2026-pakistan-time)). As first written: held on the evening of 10 December 2026 in the same informal talks as the step 12 interviews; written up together on 11 December 2026 in [`prototype-sessions.md`](../venture/evidence/prototype-sessions.md):
 
 - S-01, a remodeling manager (not an owner), on the Monday cash note: moved around it easily; saw no direct value he would pay for.
 - S-02 to S-05, four CAs (two of them CA interns, CA finalists) on the "Would you approve it?" page: two stopped at the first screen, one said it sounded like a quiz, one said he checks AI by comparing its work on sample data with his own.
@@ -217,6 +219,7 @@ Codex called the step a fail: S-02 and S-03 have no behaviour on the prop, so th
 
 ## Assumed by Claude (25 December 2026)
 
+- (28 December 2026, Pakistan time) That my answer "on 11 December, after 2:39 AM" holds for all four of S-02 to S-05: the question named the four together.
 - (27 December 2026) My final account covers all five sessions of 10 December; I was asked about them together.
 - (25 December 2026) Nothing is assumed about how the five sessions were held. The lines added that day say only what `prototype-sessions.md` says, and it doesn't say, for any session, whether it was in person, on a call or watched live. Claude did not ask me.
 - (Later on 25 December 2026) I was asked and answered "I sent the link and they told me afterwards". Neither that nor my words of 11 December is taken as the true account; counting no session as watched is the cautious reading. The new grades are Claude's and were not checked by Codex.

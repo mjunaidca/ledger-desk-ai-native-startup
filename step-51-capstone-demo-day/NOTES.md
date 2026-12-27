@@ -68,7 +68,7 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 
 **Not a pass yet.** The capstone passes at 14 of 20, and Defence 7 must be there.
 
-**Our one grade:** 13.75 out of 20 for the capstone, by Claude, on 26 December, 11:10 UTC, counting Defence 7 as done. It is the highest of three that day: two later readings, by a second Claude and by Codex, were lower. The reports are kept outside Git.
+**Our one grade:** 13.75 out of 20 for the capstone, by Claude, on 26 December, 11:10 UTC, counting Defence 7 as done. It is the highest of three that day: two later readings, by a second Claude and by Codex, were lower. Codex's two reviews are in Git since 28 December (Pakistan time), complete but for the scores: [24 December](evidence/codex-review-2026-12-24.md) and [26 December](evidence/codex-review-2026-12-26.md). The second Claude's report stays outside Git.
 
 **What Codex found missing on 26 December,** on main `fe0e04d3`. The first five lines are from the step's ten points:
 
@@ -87,7 +87,7 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 
 ## Codex's review, and what was done about it
 
-*24 December 2026.* Its report quotes step 49's finance figures from before 26 December. That day the founder said the finance pages may be public and corrected two sums, so three break-even figures in the gate moved by one: 17, 33 and 103.
+*24 December 2026* ([the review](evidence/codex-review-2026-12-24.md)). It quotes step 49's finance figures from before 26 December. That day the founder said the finance pages may be public and corrected two sums, so three break-even figures in the gate moved by one: 17, 33 and 103.
 
 | # | What it found | What was done |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 | | The sealed file, line 3 | **Not changed, and unresolved.** Codex gave no reason, because it was asked not to describe the file |
 | | One shared test that every path uses the door, and a drill that switches to a second model | **The first half was done on 26 December.** While the product's whole test suites ran, every call to a client's books was watched. From the product's own code, every one that could be traced was asked for by the door, and one could not be traced ([what was watched, and what it can't show](evidence/door-paths/README.md)). The drill that switches to a second model is **not done**. On 26 December a second model was tried on the main job, on a test branch only: not a stand-in today, 23 of 30 right, 27 needed ([result](../step-45-your-moat/evidence/second-model/second-try/README.md)). That is a test, not the drill |
 
-**Codex's second look, 26 December 2026,** on main `fe0e04d3`:
+**Codex's second look, 26 December 2026,** on main `fe0e04d3` ([the review](evidence/codex-review-2026-12-26.md)):
 
 | What it found | What was done |
 | --- | --- |

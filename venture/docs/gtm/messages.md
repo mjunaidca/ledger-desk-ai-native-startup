@@ -2,6 +2,8 @@
 
 *Step 48, 24 December 2026. Drafted by Claude in the [brand voice](brand-voice.md). **Not approved, and sent to nobody.** Every message to a real person needs the founder's yes first.*
 
+*(28 December 2026, Pakistan time: "Not approved" above is from 24 December and is out of date. "Sent to nobody" is still true. The founder approved the wording on 26 December 2026, as the end of this page and the [step's notes](../../../step-48-build-go-to-market/NOTES.md) record. That is not a yes to send anything.)*
+
 Segments are in alphabetical order, as in [segments.md](segments.md). `[...]` is filled in by hand for each person, by the founder, and never in a file here.
 
 **The User and Partner messages are for people the founder knows or was introduced to.** Sent to a stranger in the US, the ones that offer Ledger Desk or its sample month are advertisements, and [the rules](pipeline.md#the-rules-on-unsolicited-messages) apply: say so, a postal address, a way to stop.

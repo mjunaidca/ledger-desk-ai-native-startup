@@ -8,8 +8,8 @@
 
 | Day | What the records show I handled | Rows in the decision log | My commits and merges | First and last commit (Karachi) | Where | What the records miss (founder to add) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 10 Dec | Took over the expert's rulebook (143 rules) and removed the old rules; rewrote step 9's tests after two Codex reviews. Five prototype sessions were held with people | 57 | 4 and 6 | 07:37 to 20:08 | steps 8, 9, 14 | |
-| 11 Dec | Wrote up five interviews and stopped at five; chose the approve page for the price check; **the Idea gate: pivot to accounting firms** | 9 | 8 and 2 | 01:29 to 23:17 | steps 12, 13, 14, 15 | |
+| 10 Dec | Took over the expert's rulebook (143 rules) and removed the old rules; rewrote step 9's tests after two Codex reviews. One prototype session was held, in the evening *(corrected on 28 December; it said five, [why](../venture/evidence/prototype-sessions.md#when-s-02-to-s-05-took-place-corrected-on-28-december-2026-pakistan-time))* | 57 | 4 and 6 | 07:37 to 20:08 | steps 8, 9, 14 | |
+| 11 Dec | Four prototype sessions were held, after 02:39 *(moved here on 28 December from the row above)*; wrote up five interviews and stopped at five; chose the approve page for the price check; **the Idea gate: pivot to accounting firms** | 9 | 8 and 2 | 01:29 to 23:17 | steps 12, 13, 14, 15 | |
 | 12 Dec | Chose the first slice, two levels of company and approval by exception; replaced my own rule for adding features the same day; chose our own ledger | 22 | 11 and 1 | 03:35 to 20:58 | steps 16, 17, 18 | |
 | 13 Dec | Settled where each of the month's seventeen jobs runs, the AI budget per firm, and the worker's right to open an approval; wrote step 18's reflection | 17 | 6 and 1 | 02:44 to 23:40 | steps 18, 19 | |
 | 14 Dec | Chose what customers can do by chat, the five roles, and WhatsApp and Telegram; ran the set-up of passwords | 29 | 5 and 4 | 00:10 to 21:37 | steps 19, 20 | |
@@ -52,4 +52,4 @@ How they are sorted is in the [audit](../venture/docs/operations/founder-audit.m
 
 - The day's summary is Claude's short reading of that day's rows and commits, not the founder's words.
 - 10 to 23 December is the "two weeks": the last 14 full days before this was written.
-- The prototype sessions are placed on 10 December because the decision log says so.
+- The prototype sessions were all placed on 10 December because the decision log said so. That was wrong for four of the five: they were on 11 December, as the founder said on 28 December (Pakistan time) from memory and as the page's own records require ([correction](../venture/evidence/prototype-sessions.md#when-s-02-to-s-05-took-place-corrected-on-28-december-2026-pakistan-time)).

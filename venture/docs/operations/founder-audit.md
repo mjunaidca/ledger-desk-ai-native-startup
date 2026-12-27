@@ -47,9 +47,23 @@ Anything else waits for the founder. These always do, whatever the four answers 
 
 Writing and testing code. *(Picked by the founder, 24 December 2026.)*
 
+## Three days later: what still holds (28 December 2026, Pakistan time)
+
+*Added by Claude from the decision log, the Git history and the files linked. The sort above is unchanged: it was right on its own date, 24 December.*
+
+| What the page says | What the records show on 27 December |
+| --- | --- |
+| Small product choices go to Claude under "the rule for product choices" | **The rule has not been used.** No row of the decision log carries its mark, "Claude, under the audit's rule". 89 rows are dated 25 to 27 December, so choices still reach the founder |
+| One sitting a day for changes, not one after each piece | **Not shown.** Main changed 11 times on 25 December, 12 times on 26 December and 9 times on 27 December |
+| All 5 interviews came from people the founder knows | 11 talks are written up now ([interviews](../../evidence/interviews/synthesis-2.md)). Cold email still brought 0 replies |
+| One expert approval is still owed (step 39) | Given on 27 December, by the founder's report. The founder allowed that report to count for the shared guide ([founders](../founders.md)) |
+
+**What this means:** the audit's finding stands, and its main change has not been tested. The next review is the founder's, after 15 January 2027.
+
 ## Assumed by Claude
 
 - The 61 comes from a word search ("suggestion I accepted" and the like), so it is a floor, not a full count.
 - "Most choices could be undone in a day" is Claude's reading of the rows, not a count.
 - $5 is the cap the founder set for test runs in step 34, used again here.
+- (28 December 2026) A choice made under the rule would carry its mark. A row without the mark was not made under it. Changes are counted on main itself (merges and direct commits), by the date in Pakistan.
 - The expert is free to approve rules. Step 39 records that one approval is still owed.
