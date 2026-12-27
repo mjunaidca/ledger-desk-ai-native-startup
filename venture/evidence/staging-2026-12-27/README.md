@@ -43,7 +43,7 @@ The staging log kept during the second month has 295 events, no errors and one w
 - Not run live: a conversation's deleted files and the one answer in WhatsApp and Telegram. Both need a real phone, so they are held by tests only.
 - Not run live: a month that ended with "outcome unknown" and is carried on. A lost entry can't be made on staging on purpose; two tests of whole months hold it (`venture/product/test/month/resume-month.test.ts`).
 - The path of a temporary folder on the Mac was cut out of three text files. Nothing else in them was changed.
-- `staging-webhook-fix.diff` is the test script's repair that made the third webhook run possible. It goes into the product with its next release, because any change there starts two paid checks.
+- `staging-webhook-fix.diff` is the test script's repair that made the third webhook run possible. It is in the product's script since the next round of the same day.
 
 ## Assumed by Claude
 
