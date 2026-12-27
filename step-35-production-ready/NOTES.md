@@ -148,6 +148,12 @@ My answers:
 
 The service levels, load report, runbook and drill record were drafted by Claude and confirmed by me ("Yes all confirmed").
 
+## What we would do differently
+
+*Drafted by Claude, confirmed by Muhammad on 27 December 2026.*
+
+We would book a real person for the incident drill before starting the step. An AI helper showed that the steps work, but not that a stranger can follow them.
+
 ## Reflection
 
 *(23 December 2026. Picked by me.)*

@@ -29,6 +29,8 @@ The "Done when" asks for a receipt already sent to us to become a right draft in
 
 The same path still passes on made-up data in `venture/product/test/mcp/server.test.ts`.
 
+*Added 27 December 2026: shown in part.* On 26 December, on staging, a receipt became a draft from inside ChatGPT and from inside Claude, in two made-up firms: the paper was opened, the question was answered with it, and the draft names the paper it rests on. The times and IDs are in [the record](../step-23-long-work-in-the-chat/evidence/live-2026-12-27/README.md). The paper came with the sample client. A receipt that a person had just sent in is still not shown.
+
 ## What was done
 
 - Seven shared tools for our chat and for AI apps; none approves, posts or signs. Stateless `/mcp` with `createMcpHandler`, sign-in through Better Auth (public client documents only, one firm per connection, 15-minute tokens with renewal).

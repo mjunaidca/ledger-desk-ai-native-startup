@@ -175,6 +175,12 @@ Missed, all Domain 4:
 - "Nothing in this repository shows" means a search of the web app's source and of later steps' notes on 25 December 2026 found none; a fix written elsewhere would be missed.
 - The interview's first wording is Claude's, at my request; I called it cofounders' work on 23 December 2026.
 
+## What we would do differently
+
+*Drafted by Claude, confirmed by Muhammad on 27 December 2026.*
+
+We would put questions with no answer in the first test set, because the search kept quiet on only 3 of 7. We would ask an accountant to write some of them, not only an AI.
+
 ## Reflection
 
 *(23 December 2026. Lines 1 and 2 picked by me. Line 3 is mine.)*

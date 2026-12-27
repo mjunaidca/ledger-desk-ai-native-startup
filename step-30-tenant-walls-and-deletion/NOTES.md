@@ -154,9 +154,11 @@ After the tag (22 December 2026): production's Cloudflare part is done and shown
 
 The first run on pull request 7 failed in one test from step 24 (`test/long-work/start-confirm.test.ts`), not in step 30's code. The test checks that the reply holds no 8-character go-ahead code. The random fence around returned text came out as `returned-01421538`, all digits by chance, and the check matched the fence itself. All digits happens in about 2 runs in 100 ((10/16)^8). The test now takes the fence out before checking. A real code in the reply is still caught (checked by hand on 22 December 2026). [Failed run](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51018089799/job/157510864263?pr=7).
 
-## What I would do differently
+## What we would do differently
 
-*Not written yet.*
+*Drafted by Claude, confirmed by Muhammad on 27 December 2026.*
+
+We would list every place that holds a firm's data before building the delete. We would also test early with a person who belongs to two firms, because that case showed a false message as well.
 
 ## Assumed by Claude
 

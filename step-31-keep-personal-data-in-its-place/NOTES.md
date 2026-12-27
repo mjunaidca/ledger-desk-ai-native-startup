@@ -185,6 +185,12 @@ Missed: Domain 5 (5.3, question 2), Domain 4 (4.14, question 8)
 - The Workers Paid plan is taken as on because the container deployed; no billing page was opened.
 - The staging timing of 22 December 2026 is taken as the measurement the third reflection line planned; whether it counts is the founder's call.
 
+## What we would do differently
+
+*Drafted by Claude, confirmed by Muhammad on 27 December 2026.*
+
+We would write the test texts before the filter, in wording it had never seen. It found 40 of 43 details in the first texts but only 15 of 19 in new ones. We would also check from the start that it leaves amounts and account codes alone.
+
 ## Reflection
 
 *(22 December 2026. Lines 1 and 2 picked by me. The number and date in line 3 are mine.)*

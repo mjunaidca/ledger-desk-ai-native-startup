@@ -103,6 +103,12 @@ I asked Claude to "do all and draft to get approvals where needed". So Claude dr
 Practice: 10 of 11 (24 December 2026, scored by Claude from the answer key).
 Missed: question 10, Domain 4 (4.9 MCP Apps and Generative UI). I put the list of data queries first and the parts third; the key has parts, then data, then the dashboard, then the eval. Read again: Key concepts.
 
+## What we would do differently
+
+*Drafted by Claude, confirmed by Muhammad on 27 December 2026.*
+
+We would time the board as soon as it first worked, and fix the speed before adding more parts. We put that off, and it stayed slow until step 51.
+
 ## My three lines (mine to write)
 
 - What I learned: three kinds of screens (fixed, approved parts, open) and when each is safe, and how to let the model choose and arrange parts from an intent, while the server fetches the data.
