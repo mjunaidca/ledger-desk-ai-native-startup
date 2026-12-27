@@ -12,7 +12,7 @@ import { ALL, itemsOf, JUDGE_CASES, MONTHS } from "./made-up";
 const CAP = Number(process.env.DREAM_MAX_USD);
 if (!(CAP > 0)) throw new Error("Set DREAM_MAX_USD, the most this run may spend in dollars. Nothing was run.");
 const DRY = process.env.DREAM_DRY === "1";
-const MOST_OUT = 8000;
+export const MOST_OUT = 8000;
 /** The run's money is used up: nothing more is asked. */
 export class CapReached extends Error {}
 let spent = 0;

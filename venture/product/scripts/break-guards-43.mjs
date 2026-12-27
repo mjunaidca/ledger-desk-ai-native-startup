@@ -104,6 +104,7 @@ const BREAKS = [
   ["a failed proposal leaves the other clients", /tried again the next week/i, [[L + "week.ts", 'try { await d.procedures(clientId); } catch (e) { d.failed("procedures", errorKind(e)); }', "await d.procedures(clientId);"]]],
   // The Promptfoo gate.
   ["both gates decide alike", /both gates say the same/i, [["evals/gate/candidates.ts", "baseline: [], cases: c.client.heldOut, read: lines.map((l) => l.words)", "baseline: [], cases: c.client.heldOut, read: []"]]],
+  ["the paid gate run can finish under its cap", /a full run fits/i, [["evals/gate/run.sh", "DREAM_MAX_USD:-0.15", "DREAM_MAX_USD:-0.10"]]],
 ];
 
 function run(dir, file) {

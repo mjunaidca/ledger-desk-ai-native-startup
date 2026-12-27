@@ -1,12 +1,15 @@
 // Step 43: the Promptfoo gate (evals/gate/) and the Workflow's gate say the same about every made-up lesson. Here each goes the whole
 // way, through the dream, the database and runGate, and then through the eval's own path. Recorded answers only.
+import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { CANDIDATES, type GateCandidate, tryMadeUp } from "../../evals/gate/candidates";
 import cases from "../../evals/gate/cases";
 import { itemsOf, MONTHS } from "../../evals/dream/made-up";
 import { runDream } from "../../src/learning/dream";
 import { runGate } from "../../src/learning/gate";
+import { sizeOf } from "../../src/learning/converse";
 import type { Answer, Ask } from "../../src/learning/words";
+import { costUsd } from "../../src/prices";
 import { testClean } from "../privacy/kit";
 import { addCase, facts, keep, type World, world } from "./kit";
 import { newFirm } from "./release-kit";
@@ -45,5 +48,22 @@ it.each(CANDIDATES.map((c) => [c.match.join(" "), c.client.name, c] as const))("
   expect(checks[2]!.value(out(evaluated.result === "passed" ? "rejected" : "passed")).pass).toBe(false);
 });
 
+// The first paid run, on 27 December 2026, stopped after 21 of 27 answers: its cap of $0.10 left no room for what each call holds back.
+it("a full run fits under run.sh's cap, also when every answer costs twice what the first run's did", async () => {
+  const text = (file: string) => readFileSync(decodeURIComponent(new URL(`../../evals/gate/${file}`, import.meta.url).pathname), "utf8");
+  const cap = Number(/DREAM_MAX_USD:-([\d.]+)/.exec(text("run.sh"))![1]);
+  const model = /judge: ([\w-]+)/.exec(text("promptfooconfig.yaml"))![1]!;
+  const repeat = Number(/repeat: (\d+)/.exec(text("promptfooconfig.yaml"))![1]);
+  const asks: Ask[] = [];
+  for (const c of CANDIDATES) await tryMadeUp(c, { clean: testClean, judge: judge(c, asks) });
+  // $0.0165 for its 12 judge calls; the other nine answers came from the code checks and cost nothing.
+  const oneAnswer = 0.0165 / 12;
+  process.env.DREAM_MAX_USD ??= String(cap);
+  const { MOST_OUT } = await import("../../evals/dream/provider");
+  const held = Math.max(...asks.map((p) => costUsd(model, { input: sizeOf({ system: p.system, messages: [{ role: "user", content: p.user }] } as Parameters<typeof sizeOf>[0]), output: MOST_OUT })));
+  expect(asks.length * repeat * 2 * oneAnswer + held).toBeLessThanOrEqual(cap);
+  expect(cap).toBeLessThanOrEqual(0.15);
+});
+
 // Assumed by Claude:
-// - None.
+// - The first run asked the judge 12 times: 21 answers, less the nine that the code checks gave.
