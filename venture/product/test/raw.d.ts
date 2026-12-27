@@ -28,6 +28,11 @@ declare module "*.mjs?raw" {
   const text: string;
   export default text;
 }
+// 27 December 2026: test/platform/https-only.test.ts reads the headers that Cloudflare gives the screens' files.
+declare module "*/_headers?raw" {
+  const text: string;
+  export default text;
+}
 
 // Assumed by Claude:
 // - Step 30: a test reads coordinator.ts as text to list its public methods; nothing in src/ imports a file as text.

@@ -78,7 +78,8 @@ const LIST = [
   ["https: answers say to stay on https", "the API says to stay on https, for this address only", HTTPS, ONLY, "out.headers.set(\"strict-transport-security\", REMEMBER);", ""],
   ["https: only this address is bound", "a page says to stay on https, for this address only", HTTPS, ONLY, "\"max-age=15552000\"", "\"max-age=15552000; includeSubDomains; preload\""],
   ["https: local development stays as it is", "local development stays on http, with no header", HTTPS, ONLY, " && !THIS_COMPUTER.has(url.hostname)", ""],
-  ["https: the Worker is asked first", "a deploy asks the Worker first for every path, files too, or none of this would run for them", HTTPS, "cloudflare.config.ts", "runWorkerFirst: true,", "runWorkerFirst: [\"/api/*\"],"],
+  ["https: the Worker is asked first", "a deploy asks the Worker first for every path but /assets/, whose files say themselves to stay on https", HTTPS, "cloudflare.config.ts", "runWorkerFirst: [\"/*\", \"!/assets/*\"],", "runWorkerFirst: [\"/api/*\"],"],
+  ["https: scripts and styles say it themselves", "a deploy asks the Worker first for every path but /assets/, whose files say themselves to stay on https", HTTPS, "web/public/_headers", "  Strict-Transport-Security: max-age=15552000", ""],
   ["https: the screens never answer for the Worker", "the screens never answer for a path that is the Worker's", HTTPS, "src/index.ts", "(approve|resume)(\\/|$)", "(approve)(\\/|$)"],
   ["suggest: only a line that a lesson names is sent", "a line that no lesson names is sent nowhere, not even to the filter", SLOW, SAY, "lines.filter((l) => all.some((x) => matches(l.words, x.matchWords)))", "lines"],
   ["suggest: out of time is said", "when the time is up, what is ready is shown, and the other line is said to be not looked up, never to have no suggestion", SLOW, SAY, "for (const l of named) notReady.add(l.lineId);", ""],
@@ -102,6 +103,7 @@ async function one([name, test, file, from, to, all]) {
   const dir = join(mkdtempSync(join(tmpdir(), "break-27-")), "venture", "product");
   mkdirSync(dir, { recursive: true });
   for (const x of ["src", "test", "package.json", "tsconfig.json", "vitest.native.config.ts", "vitest.config.ts", "cloudflare.config.ts", "docs", "scripts"]) cpSync(join(root, x), join(dir, x), { recursive: true });
+  cpSync(join(root, "web/public"), join(dir, "web/public"), { recursive: true });
   symlinkSync(join(root, "node_modules"), join(dir, "node_modules"));
   symlinkSync(join(root, "..", "ksor"), join(dir, "..", "ksor"));
   if (file) {

@@ -1,4 +1,5 @@
-// Every address of ours answers over https only (27 December 2026). A page asked for over plain http is sent on to the same
+// Every page and API of ours answers over https only (27 December 2026). The one exception is /assets/, the public scripts and
+// styles, which never come here (cloudflare.config.ts); web/public/_headers gives them the same word to stay on https. A page asked for over plain http is sent on to the same
 // address with https. Anything that sends something, such as a sign-in, is refused and not sent on: a redirect would carry
 // the same body again, and the sender would never learn that it travelled unprotected.
 

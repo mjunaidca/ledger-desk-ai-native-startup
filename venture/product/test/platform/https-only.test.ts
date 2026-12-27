@@ -4,6 +4,7 @@ import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import config from "../../cloudflare.config.ts?raw";
 import worker from "../../src/index";
+import headers from "../../web/public/_headers?raw";
 
 const SITE = "https://ledger-desk-dev.example.workers.dev";
 const HTTP = SITE.replace("https:", "http:");
@@ -75,9 +76,10 @@ describe("on this computer", () => {
   });
 });
 
-it("a deploy asks the Worker first for every path, files too, or none of this would run for them", () => {
-  expect(config.match(/\brunWorkerFirst: .*/g)).toEqual(["runWorkerFirst: true,"]);
+it("a deploy asks the Worker first for every path but /assets/, whose files say themselves to stay on https", () => {
+  expect(config.match(/\brunWorkerFirst: .*/g)).toEqual(['runWorkerFirst: ["/*", "!/assets/*"],']);
   expect(config).toContain("ASSETS: bindings.assets(),");
+  expect(headers).toMatch(new RegExp(`^/assets/\\*\n  Strict-Transport-Security: ${YEAR_HALF}$`, "m"));
 });
 
 // Assumed by Claude:

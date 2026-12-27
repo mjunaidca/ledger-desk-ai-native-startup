@@ -77,13 +77,15 @@ export default defineConfig(({ mode }) => {
       entrypoint: "src/index.ts",
       observability: { enabled: true },
       // Staging serves the sign-in screens (web/dist, built by wrangler.config.ts). Since 27 December 2026 the Worker is asked first
-      // for every path, so that a page or a file is never given over plain http (src/platform/https-only.ts). It answers the paths it
+      // for every path but /assets/, so that a page is never given over plain http (src/platform/https-only.ts). The built scripts and
+      // styles under /assets/ are public and hold no customer's data. Cloudflare gives them out itself, near the visitor, because through
+      // the Worker's one region a script took 904 ms instead of 71. Asked for directly over http, they are answered over http. It answers the paths it
       // owns (OURS in src/index.ts), and any other path gets the screens' files or index.html, which picks the screen by its address.
       ...(live
         ? {
             assets: {
               notFoundHandling: "single-page-application" as const,
-              runWorkerFirst: true,
+              runWorkerFirst: ["/*", "!/assets/*"],
             },
             // Run near a US region: Telegram looks unreachable from Cloudflare's Karachi location (connect hung there, 14 December 2026).
             placement: { region: "aws:us-east-1" },
