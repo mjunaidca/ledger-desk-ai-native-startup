@@ -201,7 +201,7 @@ const BREAKS = [
   ["hidden: a mark over more than one part", /4: a mark that begins/, [[B, "if (!ours || !read) return", "if (!read) return []; if (!ours) return"]], BACK],
   ["hidden: a sentence that isn't ours", /6: a sentence that isn't ours/, [[B, "if (!ours || !read) return", "if (!ours) return []; if (!read) return"]], BACK],
   ["hidden: the filter is down", /8: with the filter down/, [[B, "if (!c.ok) throw new Error(c.say);", "if (!c.ok) return [];"]], BACK],
-  ["hidden: refused before the judge", /refused before a judge is paid/, [["src/learning/gate.ts", "codePasses(tried) && hidden.length === 0", "codePasses(tried)"]], L],
+  ["hidden: refused before the judge", /refused before a judge is paid/, [["src/learning/gate.ts", "!codePasses(tried) || hidden.length)", "!codePasses(tried))"]], L],
   ["hidden: the gate keeps where", /refused before a judge is paid/, [["src/learning/gate.ts", "0n), result, hidden]", "0n), result, []]"]], L],
   ["hidden: no word is kept", /takes no word as a reason/, [[Y, "CHECK (hidden_why <@ %L::text[])", "CHECK (true OR hidden_why <@ %L::text[])"]], L],
   ["hidden: no pass beside a reason", /takes no word as a reason/, [[Y, "cardinality(hidden_why) = 0 OR %s", "true OR %s"]], L],
