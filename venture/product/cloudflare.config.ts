@@ -43,12 +43,13 @@ export default defineConfig(({ mode }) => {
   const TARGET = production ? PRODUCTION : STAGING;
   const WORKER = live ? TARGET.worker : "ledger-desk-dev";
   // 27 December 2026: a staging deploy may show a part that is off everywhere, for that deploy only:
-  //   LD_STAGING_ON="billing,count_filings" npx cf deploy --mode staging
+  //   LD_STAGING_ON="billing,count_filings,webhooks" npx cf deploy --mode staging
   // The next deploy without the word switches it off again. Production never takes one, and a name that isn't here stops the deploy.
+  const MAY_SHOW = ["billing", "count_filings", "webhooks"] as const;
   const shown = (process.env.LD_STAGING_ON ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   if (shown.length && mode !== "staging") throw new Error("LD_STAGING_ON is for staging only. Nothing was deployed.");
-  if (shown.some((s) => s !== "billing" && s !== "count_filings")) throw new Error("LD_STAGING_ON takes billing and count_filings, with a comma between them. Nothing was deployed.");
-  const onFor = (part: "billing" | "count_filings") => bindings.text(shown.includes(part) ? "on" : "off");
+  if (shown.some((s) => !MAY_SHOW.some((m) => m === s))) throw new Error(`LD_STAGING_ON takes only these words, with a comma between them: ${MAY_SHOW.join(", ")}. Nothing was deployed.`);
+  const onFor = (part: (typeof MAY_SHOW)[number]) => bindings.text(shown.includes(part) ? "on" : "off");
   // Queue and Workflow names are the account's, not the Worker's: staging and production get their own.
   const suffix = production ? "-prod" : live ? "-staging" : "";
   const queue = `month-events${suffix}`;
@@ -121,8 +122,8 @@ export default defineConfig(({ mode }) => {
               // Step 45: moving a booked entry by chat, with no document. Built and tried, and off: rule D3.16 asks for evidence.
               CHAT_CORRECTION: bindings.text("off"),
               // Step 45: posts to webhook addresses, an AI app's (step 23) and a firm's own (steps 29 and 45). Off on
-              // staging and production until the founder signs it off by name (docs/deploy.md, "Switched off until signed off").
-              WEBHOOKS: bindings.text("off"),
+              // production, and on staging but for a showing, until the founder signs it off by name (docs/deploy.md, "Switched off until signed off").
+              WEBHOOKS: onFor("webhooks"),
               // Step 42: anywhere but production, the founder's weekly brief says that its firms are made up.
               BRIEF_FROM: bindings.text(production ? "production" : "staging"),
               // Step 40: "on" lets anyone open an account and one firm, for the made-up client only (src/auth/open-sign-up.ts).

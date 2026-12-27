@@ -145,7 +145,7 @@ Two settings in `cloudflare.config.ts`. For both, only the exact word `on` turns
 | Setting | Staging | Production | What it turns on |
 | --- | --- | --- | --- |
 | `CHAT_CORRECTION` | off | off | Moving a booked cost to another account on a preparer's typed yes, with no document |
-| `WEBHOOKS` | off | off | Every webhook we send: to an AI app (step 23), to a firm's own software (`close.ready`, step 29) and to one client's accountant (`month.ready_to_sign`, step 45). While off, adding an address is refused in words. It was on for staging until the release that carries this line |
+| `WEBHOOKS` | off, but for a showing named in the deploy (`LD_STAGING_ON`, "Billing's settings" below) | off | Every webhook we send: to an AI app (step 23), to a firm's own software (`close.ready`, step 29) and to one client's accountant (`month.ready_to_sign`, step 45). While off, adding an address is refused in words. It was on for staging until the release that carries this line |
 
 **Before `CHAT_CORRECTION` goes on.** The founder signs each line, with a date:
 
@@ -158,15 +158,15 @@ Two settings in `cloudflare.config.ts`. For both, only the exact word `on` turns
 **Before `WEBHOOKS` goes on, on staging or production.** Lines 1 and 4 are for production only. The founder signs each line, with a date:
 
 1. A named firm or app wants to use one.
-2. Its receiver has been seen to drop a repeat: the same message sent twice to it acts once.
-3. The founder has accepted in writing that a lost answer means the same notice is sent again with the same ID, and that one can still leave in the moment after its address is removed.
-4. Addresses kept from before are listed and wanted. There is no way to list them for all firms today: they sit in each firm's own storage, so that way is made first. **When it goes on, a firm's own kept address gets every notice it missed while it was off.** Remove an old one first if that isn't wanted.
+2. Its receiver has been seen to drop a repeat: the same message sent twice to it acts once. *For staging's own test receiver this is what the live run shows (`scripts/staging-webhook.mjs`); not done yet.*
+3. The founder has accepted in writing that a lost answer means the same notice is sent again with the same ID, and that one can still leave in the moment after its address is removed. **Accepted by Muhammad in the project chat on 27 December 2026:** the same notice may come again with the same ID, and one may still leave just after its address is removed.
+4. Addresses kept from before are listed and wanted. There is no way to list them for all firms today: they sit in each firm's own storage, so that way is made first. **When it goes on, a firm's own kept address gets every notice it missed while it was off.** Remove an old one first if that isn't wanted. Webhooks were on for staging before 26 December 2026, so an old address of a made-up firm there can get notices it missed.
 
 **To stop either:** set it to `off` and deploy. Nothing that was kept is lost, and an address can still be removed.
 
 ### Billing's settings (step 37)
 
-**Showing a part on staging (27 December 2026).** `LD_STAGING_ON="billing,count_filings" npx cf deploy --mode staging` switches billing, the learning's counting tool, or both on for that one deploy. The next deploy without the word switches them off. A production deploy that carries the word stops, and so does any other name. The build stamp stays the same, because the code does.
+**Showing a part on staging (27 December 2026).** `LD_STAGING_ON="billing,count_filings,webhooks" npx cf deploy --mode staging` switches billing, the learning's counting tool and webhooks on for that one deploy; name only the ones you want. The next deploy without the word switches them off. A production deploy that carries the word stops, and so does any other name. The build stamp stays the same, because the code does.
 
 `BILLING` is `on` or `off`; nothing set means off, and any other word is an error. `on` also needs two secrets, `STRIPE_SECRET_KEY` (a **test** key; a live one is refused) and `STRIPE_WEBHOOK_SECRET`. Without the key no new month starts. Billing is not switched on anywhere yet. The steps for getting Stripe's own test message to staging, not run yet, are in [`step-37-get-paid/evidence/webhook/README.md`](../../../step-37-get-paid/evidence/webhook/README.md) (pointer added 25 December 2026).
 

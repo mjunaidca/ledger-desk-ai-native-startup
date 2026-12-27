@@ -44,7 +44,7 @@ The month's model calls cost $0.033266 by the firm's own count. Nobody approved 
 
 ## Step 23, the webhook: not done yet
 
-Webhooks are switched off on staging and on production, so a subscription is refused. ChatGPT had only ever asked for the list of events when step 23 was last checked; its log was not read again today. What must be signed off before webhooks go on is in [`deploy.md`](../../../venture/product/docs/deploy.md), "Before `WEBHOOKS` goes on".
+Webhooks were switched off on staging and on production, so a subscription is refused. ChatGPT had only ever asked for the list of events when step 23 was last checked; its log was not read again today. What must be signed off before webhooks go on is in [`deploy.md`](../../../venture/product/docs/deploy.md), "Before `WEBHOOKS` goes on".
 
 ## Assumed by Claude
 

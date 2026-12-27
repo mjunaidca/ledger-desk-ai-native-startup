@@ -33,17 +33,15 @@ const deploy = async (mode: string, on?: string): Promise<Settings> => {
 };
 afterEach(() => { delete process.env.LD_STAGING_ON; });
 
-it("a deploy has billing and the counting tool off unless it is staging's and names them, and never in production", async () => {
-  for (const mode of ["staging", "production"]) {
-    const s = await deploy(mode);
-    expect([mode, s.BILLING!.value, s.COUNT_FILINGS!.value]).toEqual([mode, "off", "off"]);
-  }
-  const one = await deploy("staging", "count_filings");
-  expect([one.BILLING!.value, one.COUNT_FILINGS!.value]).toEqual(["off", "on"]);
-  const both = await deploy("staging", "billing, count_filings");
-  expect([both.BILLING!.value, both.COUNT_FILINGS!.value, both.WEBHOOKS!.value]).toEqual(["on", "on", "off"]);
-  await expect(deploy("production", "billing")).rejects.toThrow(/staging only/);
-  await expect(deploy("staging", "biling")).rejects.toThrow(/takes billing and count_filings/);
+it("a deploy has every such part off unless it is staging's and names it, and never in production", async () => {
+  const three = (s: Settings) => [s.BILLING!.value, s.COUNT_FILINGS!.value, s.WEBHOOKS!.value];
+  for (const mode of ["staging", "production"]) expect([mode, ...three(await deploy(mode))]).toEqual([mode, "off", "off", "off"]);
+  expect(three(await deploy("staging", "billing"))).toEqual(["on", "off", "off"]);
+  expect(three(await deploy("staging", "count_filings"))).toEqual(["off", "on", "off"]);
+  expect(three(await deploy("staging", "webhooks"))).toEqual(["off", "off", "on"]);
+  expect(three(await deploy("staging", "billing, count_filings,webhooks"))).toEqual(["on", "on", "on"]);
+  for (const part of ["billing", "count_filings", "webhooks"]) await expect(deploy("production", part)).rejects.toThrow(/staging only/);
+  await expect(deploy("staging", "biling")).rejects.toThrow(/takes only these words/);
 });
 
 // Assumed by Claude:

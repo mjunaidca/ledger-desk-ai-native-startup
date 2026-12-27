@@ -155,7 +155,7 @@ const GUARDS = [
   ["an AI app is told that webhooks are off", "src/mcp/server.ts", "if (c.webhooks !== true) throw", "if (false) throw", SWITCH],
   ["an AI app is not offered a webhook while they are off", "src/mcp/events.ts", 'delivery: webhooks ? ["poll", "webhook"] : ["poll"],', 'delivery: ["poll", "webhook"],', SWITCH],
   ["the owner is told that webhooks are off", COMPANY, "if (d.webhooks !== true) return refuse(409, WEBHOOKS_OFF);", "", OWNER],
-  ["nothing we deploy carries webhooks on, staging too", "cloudflare.config.ts", 'WEBHOOKS: bindings.text("off")', 'WEBHOOKS: bindings.text(production ? "off" : "on")', SWITCH],
+  ["nothing we deploy carries webhooks on unless a staging deploy names them", "cloudflare.config.ts", 'WEBHOOKS: onFor("webhooks")', 'WEBHOOKS: bindings.text(production ? "off" : "on")', SWITCH],
 ];
 const only = process.argv.slice(2).join(" ");
 const queue = GUARDS.filter(([what]) => what.includes(only)).map((g, i) => [i, g]);

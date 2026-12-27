@@ -216,6 +216,7 @@ const BREAKS = [
   ["count: not in use before the yes", /only when the list of tools/, [["src/learning/dream.ts", "TYPED_TOOLS.some((t) => t.name === countFilings.name)", "true"]], "test/learning/count-tool.node.ts"],
   ["count: only the exact word puts it in use", /only the exact word on/, [["src/learning/tools-in-use.ts", 'env.COUNT_FILINGS === "on"', "env.COUNT_FILINGS"]], "test/learning/tools-in-use.node.ts"],
   ["count: a release names it", /a release says so when the tool is in use/, [["src/learning/releases.ts", "typedTools: tools.map", "typedTools: TYPED_TOOLS.map"]], "test/learning/tools-in-use.node.ts"],
+  ["count: production never carries webhooks", /never in production/, [["cloudflare.config.ts", 'WEBHOOKS: onFor("webhooks")', 'WEBHOOKS: bindings.text(production ? "on" : "off")']], "test/learning/tools-in-use.node.ts"],
   ["count: shown on staging only", /never in production/, [["cloudflare.config.ts", 'if (shown.length && mode !== "staging") throw', 'if (false as boolean) throw']], "test/learning/tools-in-use.node.ts"],
   // A second reading, 25 December 2026: the page went on showing a lesson that today's filter had refused.
 ];
