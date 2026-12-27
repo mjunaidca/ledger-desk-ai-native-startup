@@ -11,7 +11,7 @@ Written by Claude on 26 December 2026, and rewritten twice the same day, after C
 | On production | Switched off on production |
 |---|---|
 | Months, approvals and signatures in our own books, for made-up firms | QuickBooks |
-| The chat on our own page, and the connector for Claude and ChatGPT | Learning: not active, because no firm has its numbers. It has no off switch once a firm has them. The counting tool is off |
+| The chat on our own page, and the connector for Claude and ChatGPT | Learning: not active, because no firm has its numbers. It has an off switch since 27 December 2026, in the code and not released yet. The counting tool is off |
 | Uploads, search and the privacy filter | Our own company's workers (`COMPANY_FIRM`): **on since 26 December 2026, 05:52 UTC** |
 | The support page, read by the founder | Telegram and WhatsApp for customers. The weekly brief: **on since 26 December 2026, 05:52 UTC** |
 | Open sign-up, for the made-up client only | Billing |
@@ -59,7 +59,7 @@ Codex's points are not new with this release. Claude read the code that producti
 | Feature | Open points | Sign-off |
 |---|---|---|
 | **QuickBooks** | Handing a company from one firm to another; an empty amount in a ledger cell reads as zero; one free sandbox run on the final version | Not given. Looked at again on 30 January 2027 |
-| **Learning** | It can't be switched off again, and a budget of 0 stops only the paid part; the lessons page and a job can use an old privacy pass before today's filter has read it; two gate runs at once can lose a privacy finding; a late answer can still pay for one needless call; more suppliers' names are hidden, so fewer lessons can be made | Not given. Before a first real firm |
+| **Learning** | *(Repaired on 27 December 2026, not released yet: it can be switched off; today's filter reads a lesson before it is shown or used; two gate runs at once; the needless call.)* Still open: the Worker's own login can fake an automatic way back; more suppliers' names are hidden, so fewer lessons can be made | Not given. Before a first real firm |
 | **Our own company's workers** | A serious message in words our list doesn't know can be filed as small, and the founder then hears it only in the daily line, up to a day later. That misses the one-hour deadline in the worker's contract. The founder chose to keep filing and to read each one ("1a ok", 26 December 2026); Codex advised no filing. Each filed message stays on the daily line until the founder says that it is read (repaired 26 December). Only the messages that were shown are marked, and one that was deleted unread is counted (repaired after the third reading). Also: an alert lost on the way is heard only with its reminder; the notice that the workers are off can be lost for a day, or repeated at each run if the file store is missing. The daily line arrived on staging on 26 December, by the founder's word | **Given by the founder on 26 December 2026, 05:27 UTC** ("Yes, switch on, then tag"), on a card that named the first point. On in production since 05:52 UTC |
 | **Webhooks** | The same notice is sent again, with the same ID, when the receiver's answer is lost; an address registered twice before the repair gets two; a message can still leave in the moment after an address is removed. By the rubric a side effect that can happen twice fails a step | Not given. [The list](../../../venture/product/docs/deploy.md#switched-off-until-signed-off-step-45) |
 | **Corrections by chat** | A typed yes shows who asked, not that the new account is right; two matching corrections approved at the same moment can cancel each other; no real AI has been shown to do it | Not given. The same list |
@@ -80,3 +80,4 @@ Codex called these partly repaired, and the rest of each is in the lists above: 
 - The two pieces of advice, the dates, and what counts as on and off, which was read from the settings in the code and not from production itself.
 - That no real firm joins before the filter is looked at again.
 - That Codex's third reading is the last one for this release. Its five points were repaired after it, or are named above, and Codex hasn't read those repairs.
+- (27 December 2026) The two gate runs and the needless call count as repaired by step 43's patch of the same day; the tests that show it are in that patch.

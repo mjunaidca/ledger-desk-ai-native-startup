@@ -1,12 +1,23 @@
 // Step 37, tests first: the paid check, disputes and Stripe's messages (the founder's pick, 23 December 2026).
 // A throwaway Postgres and a made-up Stripe. No key, no real money, no real firm.
 import { readdirSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { billingGate } from "../../src/billing/gate";
-import { mayBill, runBilling } from "../../src/billing/in-worker";
+import { forgetKeys, mayBill, runBilling } from "../../src/billing/in-worker";
 import { stripeWebhook } from "../../src/billing/webhook";
 import { startMonthIn } from "../../src/month/start";
 import { A, B, P, decide, world } from "./kit";
+
+/** What Stripe answers when a start asks whether the key works. */
+let answer: () => Response = () => Response.json({ object: "list", data: [], has_more: false });
+let asked = 0;
+beforeEach(() => {
+  forgetKeys();
+  asked = 0;
+  answer = () => Response.json({ object: "list", data: [], has_more: false });
+  vi.stubGlobal("fetch", async () => { asked += 1; return answer(); });
+});
+afterEach(() => vi.unstubAllGlobals());
 
 describe("the paid check", () => {
   /** A firm whose bill of 1 December was due on the 15th. */
@@ -69,6 +80,66 @@ describe("the paid check", () => {
     await expect(mayBill({ BILLING: "on" }, undefined, key)).rejects.toThrow(/STRIPE_SECRET_KEY/);
     await expect(runBilling({ BILLING: "on" } as Env)).rejects.toThrow(/no bill/);
     for (const env of [{}, { BILLING: "off" }]) expect(await mayBill(env, undefined, key)).toEqual({ ok: true });
+  });
+  describe("a key that can't make a bill", () => {
+    const key = { firmId: B, clientId: "client-1", month: "2026-11" };
+    async function ask(STRIPE_SECRET_KEY = "sk_test_made_up", w?: Awaited<ReturnType<typeof world>>) {
+      const own = w ?? await world();
+      return { w: own, said: await mayBill({ BILLING: "on", STRIPE_SECRET_KEY }, own.records, key) };
+    }
+    it("a well-formed key that Stripe refuses starts no month, and takes no free start", async () => {
+      vi.spyOn(console, "error").mockImplementation(() => undefined);
+      for (const status of [401, 403]) {
+        forgetKeys();
+        answer = () => Response.json({ error: { message: "Invalid API Key provided" } }, { status });
+        const { w, said } = await ask();
+        expect(said, String(status)).toEqual({ ok: false, reason: "cannot_bill" });
+        expect(await w.q("SELECT 1 FROM billing_free_start")).toEqual([]);
+      }
+    });
+    it("a key that is not a test key starts no month, and is never sent to Stripe", async () => {
+      vi.spyOn(console, "error").mockImplementation(() => undefined);
+      expect((await ask(`${"sk"}_live_made_up`)).said).toEqual({ ok: false, reason: "cannot_bill" });
+      expect(asked).toBe(0);
+    });
+    it("the refusal is logged without the key, and a key put right works at once", async () => {
+      const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+      answer = () => new Response("{}", { status: 401 });
+      const { w } = await ask();
+      expect(log.mock.calls.flat().join(" ")).toContain("stripe_key_refused");
+      expect(log.mock.calls.flat().join(" ")).not.toContain("sk_test");
+      // Refused once is not known from then on: the second month is refused too.
+      expect((await ask("sk_test_made_up", w)).said).toMatchObject({ ok: false, reason: "cannot_bill" });
+      answer = () => Response.json({ data: [] });
+      expect((await ask("sk_test_made_up", w)).said).toEqual({ ok: true });
+    });
+    it("Stripe being down is not a wrong key: the month starts and is billed later", async () => {
+      vi.spyOn(console, "warn").mockImplementation(() => undefined);
+      for (const down of [() => new Response("", { status: 503 }), () => new Response("", { status: 429 }), () => { throw new TypeError("network"); }]) {
+        forgetKeys();
+        answer = down;
+        expect((await ask()).said).toEqual({ ok: true });
+      }
+    });
+    it("a key that worked is not asked about again for ten minutes, another key is", async () => {
+      const { w } = await ask();
+      await ask("sk_test_made_up", w);
+      expect(asked).toBe(1);
+      await ask("sk_test_another", w);
+      expect(asked).toBe(2);
+      vi.useFakeTimers({ now: Date.now() + 10 * 60_000 + 1, toFake: ["Date"] });
+      try { await ask("sk_test_another", w); } finally { vi.useRealTimers(); }
+      expect(asked).toBe(3);
+    });
+    it("a month already started and a sample never depend on it", async () => {
+      vi.spyOn(console, "error").mockImplementation(() => undefined);
+      answer = () => new Response("{}", { status: 401 });
+      const w = await world();
+      await w.q("INSERT INTO matters (firm_id, client_id, month, matter_id, workflow_id, state, started_at) VALUES ($1, 'client-1', '2026-11', 'm-1', 'w-1', 'starting', now())", [B]);
+      expect((await ask("sk_test_made_up", w)).said).toEqual({ ok: true });
+      expect(await mayBill({ BILLING: "on", STRIPE_SECRET_KEY: "sk_test_made_up" }, w.records, { ...key, clientId: "mock_sample" })).toEqual({ ok: true });
+      expect(asked).toBe(0);
+    });
   });
   it("no other code makes a month's Workflow, and every way in calls the one start", () => {
     const src = new URL("../../src/", import.meta.url).pathname;

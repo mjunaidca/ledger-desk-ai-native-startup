@@ -37,7 +37,7 @@ async function byPhone(clean: Clean, over: { text?: string; kind?: "voice" | "do
   const deps: ChannelDeps = {
     store, members: w.store, clientOf: async () => CLIENT_1,
     fetchMedia: async () => ({ bytes: new TextEncoder().encode("made-up"), mimeType: over.kind === "voice" ? "audio/ogg" : "application/pdf" }),
-    keep: async (key) => void seen.kept.push(key),
+    keep: async (f) => void seen.kept.push(f.sha256),
     transcribe: async () => NOTE,
     chat: async (_c, _d, _n, input) => (seen.toAi.push(input.text), { status: "done", answer: "Noted." }),
     receive: async (_c, _i, doc) => (seen.onRecord.push(doc), { ok: true }),

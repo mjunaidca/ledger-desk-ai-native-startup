@@ -13,6 +13,7 @@ export interface TestLedger {
   sql: LedgerSql;
   load(seeds: BooksSeed[]): Promise<void>;
   connectionStringFor(user: string): string;
+  ownerUrl(): string;
   local: boolean;
   ownerPool: import("pg").Pool;
   records: RecordsSql & { owner: NonNullable<RecordsSql["owner"]> };

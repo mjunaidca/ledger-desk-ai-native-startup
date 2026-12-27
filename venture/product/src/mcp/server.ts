@@ -4,7 +4,7 @@
 // from a call. Nothing is kept between calls: a new server is made for each request.
 // Read 15 December 2026: developers.cloudflare.com/agents/model-context-protocol (createMcpHandler).
 import { approvalUrl } from "../approval/press-flow";
-import { billingPage, NOT_IN_PLAN, NOT_PAID } from "../billing/gate";
+import { billingPage, CANNOT_BILL, NOT_IN_PLAN, NOT_PAID } from "../billing/gate";
 import type { BillingAnswer } from "../billing/rules";
 import { openItemsOf, selfSignedOf, signedWith } from "../month/end-state";
 import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server";
@@ -416,11 +416,13 @@ async function confirmStart(c: Connection, sure: ReturnType<typeof confirmations
   // Step 37: said before "are you sure?", so nobody says yes to a month that will not start. No price is agreed and nothing
   // is paid in a chat: an app that can open an address for the person is asked to; every app gets the same address in words.
   const bill = (await c.billing?.(clientId, month)) ?? { ok: true as const };
-  if (!bill.ok && c.noPayPage) {
-    const s = shown(c, { text: NOT_IN_PLAN, facts: [{ kind: "stopped", say: NOT_IN_PLAN }] });
+  // Our own fault, or an app that may not send anyone to a page that sells: words alone.
+  const why = bill.ok ? null : bill.reason === "cannot_bill" ? CANNOT_BILL : c.noPayPage ? NOT_IN_PLAN : null;
+  if (why) {
+    const s = shown(c, { text: why, facts: [{ kind: "stopped", say: why }] });
     return { content: [{ type: "text" as const, text: asText(s) }], structuredContent: s };
   }
-  if (!bill.ok) {
+  if (!bill.ok && bill.reason !== "cannot_bill") {
     const url = billingPage(c.origin, c.person.firmId);
     const can = (ctx.mcpReq.envelope as Record<string, { elicitation?: { url?: unknown } }> | undefined)?.["io.modelcontextprotocol/clientCapabilities"]?.elicitation?.url;
     if (can && ctx.mcpReq.inputResponses?.billing === undefined) return inputRequired({ inputRequests: { billing: inputRequired.elicitUrl({ message: NOT_PAID[bill.reason], url }) } });

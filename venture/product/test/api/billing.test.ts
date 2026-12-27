@@ -108,6 +108,16 @@ describe("a month that may not start by the firm's bills, asked from an AI app",
     expect(JSON.stringify(r)).toContain("plan does not cover a new month");
     expect(JSON.stringify(r)).not.toMatch(/billing/i);
   });
+  for (const noPayPage of [false, true]) for (const [name, era, caps] of [["asks", NEW, FULL], ["can't ask", NEW, PLAIN], ["2025 revision", OLD, FULL]] as const) {
+    it(`our own fault (${noPayPage ? "ChatGPT" : "any other app"}, ${name}): said as ours, with no page to pay on, and nothing starts`, async () => {
+      const f = await longWorkFirm({ billing: async () => ({ ok: false, reason: "cannot_bill" }) });
+      const r = (await rpc({ ...f.connection(PREPARER), noPayPage }, "tools/call", { name: "start_month", arguments: M }, era, caps)).result;
+      expect(r.inputRequests).toBeUndefined();
+      expect(r.content[0].text).toContain("a fault on our side");
+      expect(JSON.stringify(r)).not.toMatch(/https?:|plan does not cover/i);
+      expect(f.months.started).toEqual([]);
+    });
+  }
   it("which app it is comes from the sign-in, and only ChatGPT's own documents count", () => {
     expect(["https://chatgpt.com/oauth/client.json", "https://chatgpt.com/oauth/abc/client.json"].every(isChatGpt)).toBe(true);
     expect(["https://claude.ai/oauth/mcp-oauth-client-metadata", "https://chatgpt.com.example.test/x", undefined].some(isChatGpt)).toBe(false);

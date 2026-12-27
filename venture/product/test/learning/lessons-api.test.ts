@@ -30,7 +30,7 @@ function page(o: { roles?: FirmRole[]; keys?: string[]; kind?: string; fails?: s
     signOff: async (_h, { act, ...x }) => (signed.push([act, x]), `yes-${signed.length}`),
     mask: async (t) => (o.mask ?? ((x) => x))(t), addCase: note("case"),
     lessons: async (b) => { did.push(["read", b.clientId]); return []; },
-    releases: async () => ({ active: 0, canary: null, trial: null, compared: null, all: [], canTry: false, needs: null, ...now }),
+    releases: async () => ({ active: 0, canary: null, trial: null, compared: null, all: [], canTry: false, off: false, needs: null, ...now }),
     approve: note("approve"), revoke: note("revoke"), start: note("try"), promote: note("promote"), back: note("back"), critical: note("critical"),
     release: async (f, yes) => { did.push(["release", f, yes]); return { no: 1, passed: true, hidden: [] }; },
   });

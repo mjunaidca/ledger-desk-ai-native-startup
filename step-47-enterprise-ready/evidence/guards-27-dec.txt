@@ -1,0 +1,59 @@
+Guards added on 27 December 2026, each broken on purpose: scripts/break-guards-27-dec.mjs, run 06:58 to 07:01 UTC in a cloud copy of the code.
+ok = the test written for that guard failed. Learning (step 44), files (step 30), billing (step 37), sign-in and channels (step 47).
+
+== Tests on a real Postgres ==
+ok     (nothing broken) test/native/conversation-files.node.ts: all tests pass
+ok     (nothing broken) test/billing/paid-check.node.ts: all tests pass
+ok     (nothing broken) test/learning/off-and-today.node.ts: all tests pass
+ok     billing: a refused key starts no month: the paid check > a key that can't make a bill > a well-formed key that Stripe refuses starts no month, and takes no free start (and 2 more)
+ok     billing: the key is asked about before the free start is taken: the paid check > a key that can't make a bill > a well-formed key that Stripe refuses starts no month, and takes no free start
+ok     billing: Stripe down is not a wrong key: the paid check > a key that can't make a bill > Stripe being down is not a wrong key: the month starts and is billed later
+ok     billing: only a key that worked is trusted: the paid check > a key that can't make a bill > the refusal is logged without the key, and a key put right works at once
+ok     billing: another key is asked about: the paid check > a key that can't make a bill > a key that worked is not asked about again for ten minutes, another key is
+ok     billing: for ten minutes, no longer: the paid check > a key that can't make a bill > a key that worked is not asked about again for ten minutes, another key is
+ok     billing: a started month never asks: the paid check > a key that can't make a bill > a month already started and a sample never depend on it
+ok     (nothing broken) test/native/sso.node.ts: all tests pass
+ok     sign-in: the secret is sealed: a firm's client secret is sealed in the database > no row holds it as typed, and the firm's own provider still gets it (and 3 more)
+ok     sign-in: the seal holds the rest of the settings: a firm's client secret is sealed in the database > with the token address changed in the table, or another firm's seal put in, the secret goes nowhere
+ok     sign-in: a row from before is sealed at the next sign-in: a firm's client secret is sealed in the database > a row from before the seal works, and the next sign-in at that firm seals it (and 1 more)
+ok     files: an entry keeps its file: the files of a deleted conversation > what a record of the firm leans on stays: an entry, a rejected one too, a question, a workpaper, the case file (and 1 more)
+ok     files: a question keeps its file: the files of a deleted conversation > what a record of the firm leans on stays: an entry, a rejected one too, a question, a workpaper, the case file
+ok     files: a workpaper keeps its file: the files of a deleted conversation > what a record of the firm leans on stays: an entry, a rejected one too, a question, a workpaper, the case file
+ok     files: the case file keeps its file: the files of a deleted conversation > what a record of the firm leans on stays: an entry, a rejected one too, a question, a workpaper, the case file
+ok     files: another conversation keeps it: the files of a deleted conversation > what somebody else sent too stays until their conversation goes as well
+ok     files: somebody else's sending keeps it: the files of a deleted conversation > what somebody else sent too stays until their conversation goes as well
+ok     files: the firm's wall: the files of a deleted conversation > another firm's file of the same bytes, and one that came in no conversation, are never touched
+ok     sign-in: the key before still opens it: a firm's client secret is sealed in the database > after a change of sign-in's secret the one before still opens it, once; without it the page says what to do
+ok     sign-in: a secret that doesn't open is said: a firm's client secret is sealed in the database > after a change of sign-in's secret the one before still opens it, once; without it the page says what to do (and 1 more)
+ok     files: a failed delete is not said to be done: the files of a deleted conversation > the store fails: nothing is said to be deleted, the run waits, and the next one finishes it once
+ok     files: a deleted file backs no new entry: the files of a deleted conversation > an entry drafted while the file is being deleted is refused, and one drafted just before keeps the file
+ok     files: an entry and a deletion wait for each other: the files of a deleted conversation > an entry drafted while the file is being deleted is refused, and one drafted just before keeps the file
+ok     files: a deleted file is not offered: the files of a deleted conversation > a file nothing needs goes, with a voice note's words; the product no longer offers it, and its record stays
+ok     files: a voice note's words go too: the files of a deleted conversation > a file nothing needs goes, with a voice note's words; the product no longer offers it, and its record stays
+ok     files: a leaving firm keeps nothing new: the files of a deleted conversation > a file that can't be stored is on no list, and a leaving firm's is refused and its list goes with it
+ok     learning: off, the firm has no numbers: a firm's learning is switched off > nothing is suggested, read, kept, dreamt, paid for or approved; switched on again it all works as before (and 2 more)
+ok     learning: off, nothing is collected: a firm's learning is switched off > nothing is suggested, read, kept, dreamt, paid for or approved; switched on again it all works as before (and 1 more)
+ok     learning: off, nothing is suggested: a firm's learning is switched off > nothing is suggested, read, kept, dreamt, paid for or approved; switched on again it all works as before
+ok     learning: off, no lesson is approved: a firm's learning is switched off > nothing is suggested, read, kept, dreamt, paid for or approved; switched on again it all works as before
+ok     learning: off, no release is made: a firm's learning is switched off > nothing is suggested, read, kept, dreamt, paid for or approved; switched on again it all works as before
+ok     learning: taking back works while off: a firm's learning is switched off > no trial starts and none is promoted, but taking back and reporting an error still work
+ok     learning: only the founder switches: a firm's learning is switched off > only the founder switches it, for that one firm, and new numbers don't switch it on by themselves
+ok     learning: on needs numbers: a firm's learning is switched off > only the founder switches it, for that one firm, and new numbers don't switch it on by themselves
+ok     learning: the switch waits its turn: a firm's learning is switched off > switched off twice at the same moment, it is one change; and a call that is asking for budget is before it or refused
+ok     learning: the page reads with today's filter: a lesson whose pass is from an older privacy filter > its words and the judge's are not on the page when today's filter finds something, is down, or is too slow
+ok     learning: the judge's words are read again too: a lesson whose pass is from an older privacy filter > its words and the judge's are not on the page when today's filter finds something, is down, or is too slow
+ok     learning: a suggestion is read with today's filter: a lesson whose pass is from an older privacy filter > no suggestion is made from it, nothing goes to the embeddings model, and the other lessons go on
+ok     learning: an answer is not kept for longer: a lesson whose pass is from an older privacy filter > an answer is used again for ten minutes, a filter that was down is asked again, and a finding is kept as one
+
+42 of 42 as they should be (4 of them with nothing broken). Build stamp of the code: 6cbdb973b4b28f835703bcf0f70ca23e
+
+== Tests in Cloudflare's own runtime ==
+ok     (nothing broken) test/channels/adapters.test.ts: all tests pass
+ok     (nothing broken) test/channels/channels.test.ts: all tests pass
+ok     channels: no second text after one that may have arrived: photos, PDFs and voice notes > a send whose outcome nobody knows is never followed by a second text > the answer itself (and 1 more)
+ok     channels: a refused text is followed by one that says so: photos, PDFs and voice notes > a send whose outcome nobody knows is never followed by a second text > a send the platform refused may be followed by one that says so (and 1 more)
+ok     channels: a timeout is not a refusal: a send that failed: refused, or nobody knows > WhatsApp: only the platform's own no counts as not sent (and 1 more)
+
+5 of 5 as they should be (2 of them with nothing broken). Build stamp of the code: 6cbdb973b4b28f835703bcf0f70ca23e
+
+Assumed by Claude: None.

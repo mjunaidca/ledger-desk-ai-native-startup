@@ -17,6 +17,16 @@ function binDir() {
   throw new Error("The ledger's tests need PostgreSQL 17 on this computer. Set PG_BIN to the folder that holds initdb and pg_ctl.");
 }
 
+/**
+ * Roles belong to the whole server, not to one test database. Two test files that both found one missing and both made it
+ * collided (16 December 2026), so they are made once here, before any test.
+ */
+const SHARED_ROLES = ["ledger_auth", "channel_router", "sample_maker", "import_maker", "usage_reporter", "api_key_finder", "firm_eraser"];
+async function sharedRoles(c) {
+  for (const role of SHARED_ROLES) await c.query(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role}') THEN CREATE ROLE ${role} NOLOGIN NOBYPASSRLS; END IF; END $$`);
+  await c.query("DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ledger_auth_login') THEN CREATE ROLE ledger_auth_login LOGIN NOINHERIT; END IF; END $$");
+}
+
 /** A connection string with another database name in it. */
 const withDatabase = (url, database) => { const u = new URL(url); u.pathname = `/${database}`; return u.toString(); };
 
@@ -44,6 +54,8 @@ async function remote(url) {
   await t.query(readFileSync(new URL("../../src/ssor/schema.sql", import.meta.url), "utf8"));
   // Here the owner is not a superuser, so it must be allowed to act as the app's role, as the Worker's connection is.
   await t.query("DO $$ BEGIN EXECUTE format('GRANT ledger_app TO %I WITH SET TRUE', current_user); END $$");
+  await sharedRoles(t);
+  for (const role of SHARED_ROLES) await t.query(`GRANT ${role} TO CURRENT_USER WITH SET TRUE`);
   if (process.env.LEDGER_TEST_BREAK) await t.query(process.env.LEDGER_TEST_BREAK);
   await t.end();
   process.env.LEDGER_TEST_PG = JSON.stringify({ url, run, template });
@@ -78,18 +90,7 @@ export default async function setup() {
   await template.query(readFileSync(new URL("../../src/dsor/records/questions.sql", import.meta.url), "utf8"));
   await template.query(readFileSync(new URL("../../src/dsor/records/document-sender.sql", import.meta.url), "utf8"));
   await template.query(readFileSync(new URL("../../src/ssor/schema.sql", import.meta.url), "utf8"));
-  // The sample client's role is shared by every test database on this server; made once here so parallel set-ups find it (step 22).
-  // Roles belong to the whole server, so two test files making the same one at the same moment collide (seen 16 December 2026).
-  // Step 30: firm_eraser too, made by src/deletion/schema.sql in every test database that sets up the parts.
-  for (const role of ["ledger_auth", "channel_router", "sample_maker", "firm_eraser"]) {
-    await template.query(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role}') THEN CREATE ROLE ${role} NOLOGIN NOBYPASSRLS; END IF; END $$`);
-  }
-  await template.query("DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ledger_auth_login') THEN CREATE ROLE ledger_auth_login LOGIN NOINHERIT; END IF; END $$");
-  // Step 32: roles belong to the whole server, not to one test database. Two test files setting up their databases at the
-  // same moment both found a role missing and both made it, and one failed. They are made here once, before any test.
-  for (const role of ["ledger_auth", "sample_maker", "channel_router", "import_maker", "usage_reporter", "api_key_finder", "firm_eraser"]) {
-    await template.query(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role}') THEN CREATE ROLE ${role} NOLOGIN NOBYPASSRLS; END IF; END $$`);
-  }
+  await sharedRoles(template);
   // For breaking a guard on purpose: extra SQL run after the schema, so its test can be shown failing.
   if (process.env.LEDGER_TEST_BREAK) await template.query(process.env.LEDGER_TEST_BREAK);
   await template.end();
@@ -106,3 +107,4 @@ export default async function setup() {
 
 // Assumed by Claude:
 // - Step 30: firm_eraser is made once here, like the other shared roles, so parallel test files never race to make it.
+// - 27 December 2026: on a running Postgres the owner may not be a superuser, so it is given each shared role, as a deploy's owner is.

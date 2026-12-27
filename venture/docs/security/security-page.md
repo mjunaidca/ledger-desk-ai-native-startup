@@ -40,7 +40,7 @@
 
 ## Encryption
 
-- Our suppliers say they encrypt what they store for us: the database, the documents and the conversations ([their pages](subprocessors.md)). We add none of our own.
+- Our suppliers say they encrypt what they store for us: the database, the documents and the conversations ([their pages](subprocessors.md)). We add none of our own, except that we seal the secrets of sign-ins to other systems, a firm's own sign-in among them (from the release that follows 27 December 2026).
 - We have not checked this for our own backup files on the founder's computer.
 - We expect data to be encrypted while it travels, and have not tested and recorded it yet.
 

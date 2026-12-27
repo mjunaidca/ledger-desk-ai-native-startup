@@ -3,7 +3,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { BooksRef } from "../../src/dsor/types";
 import { startRun } from "../../src/deletion/delete-firm";
-import { draftOf, drafts } from "../../src/learning/founder";
+import { draftOf, drafts, switchLearning } from "../../src/learning/founder";
 import { draftDocument, type Matter, pathOf, proposeProcedures, recurring, type Step } from "../../src/learning/procedures";
 import type { MatterState } from "../../src/month/contract";
 import { publishKnowledge } from "../../src/search/knowledge";
@@ -11,7 +11,7 @@ import { testEmbedder } from "../../src/search/embed";
 import { postgresCaseFile } from "../../src/ssor/postgres-case-file";
 import { allRules, fromLock } from "../../scripts/sync-rules.mjs";
 import { type World, world } from "./kit";
-import { newFirm } from "./release-kit";
+import { newFirm, settings } from "./release-kit";
 
 let w: World;
 beforeAll(async () => { w = await world(); }, 120_000);
@@ -59,6 +59,17 @@ describe("what counts as a way of working", () => {
 });
 
 describe("from the case file to a proposal", () => {
+  it("is not made while the firm's learning is switched off, and is once it is on again", async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id);
+    for (const m of ["2026-06", "2026-07", "2026-10"]) await month(f.one, m, DETOUR("C2.1"));
+    const turn = async (how: "on" | "off") => { const c = await w.d.ownerPool.connect(); try { return await switchLearning(c, f.id, how); } finally { c.release(); } };
+    await turn("off");
+    expect(await propose(f.one)).toBe(0);
+    expect(await kept(f.one)).toEqual([]);
+    await turn("on");
+    expect(await propose(f.one)).toBe(1);
+  });
   it("is kept once with its months as evidence, names no one, and a rejected or unfinished month is no evidence", async () => {
     const f = await newFirm(w);
     const ids = [await month(f.one, "2026-06", DETOUR("C2.1")), await month(f.one, "2026-07", DETOUR("C3.2"))];

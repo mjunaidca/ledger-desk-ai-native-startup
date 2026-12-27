@@ -23,7 +23,7 @@ export const DAYS_LATE = 14;
 /** A signed month can be disputed for this many days. */
 export const DAYS_TO_DISPUTE = 30;
 
-export type BillingAnswer = { ok: true } | { ok: false; reason: "unpaid" | "needs_plan" };
+export type BillingAnswer = { ok: true } | { ok: false; reason: "unpaid" | "needs_plan" | "cannot_bill" };
 
 export function cents(amount: string): bigint {
   const m = /^(\d+)\.(\d{2})$/.exec(amount);

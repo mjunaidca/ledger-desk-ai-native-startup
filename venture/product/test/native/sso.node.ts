@@ -15,7 +15,9 @@ import { resolveCaller } from "../../src/auth/tenant";
 import { setUpDatabase } from "../../src/db/dev-setup";
 import { runStage, startRun } from "../../src/deletion/delete-firm";
 import { postgresStore } from "../../src/dsor/records/postgres-store";
-import { type AuthBackend, BASE, PASSWORD } from "../tenant/auth-kit";
+import { createAuth } from "../../src/auth/auth";
+import { APP_ID } from "../mcp/connect";
+import { type AuthBackend, BASE, FIRM_OWNER, PASSWORD, SECRET } from "../tenant/auth-kit";
 import { type Firm, oidcSetup, ssoWorld, type SsoWorld } from "../tenant/sso-kit";
 import { freshLedger } from "./harness.mjs";
 
@@ -732,3 +734,89 @@ describe("the same with SAML", () => {
 // Assumed by Claude:
 // - One made-up signing key serves both SAML firms, which is harder on us than real life: the walls hold without the keys differing.
 // - Every name here is under .example, which can never be a real firm's domain.
+
+describe("a firm's client secret is sealed in the database", () => {
+  const kept = async (f: Firm) => String((await now.pool.query('SELECT "oidcConfig" AS c FROM "ssoProvider" WHERE "organizationId" = $1', [f.firmId])).rows[0]!.c);
+  const put = (f: Firm, c: string) => now.pool.query('UPDATE "ssoProvider" SET "oidcConfig" = $1 WHERE "organizationId" = $2', [c, f.firmId]);
+  const TYPED = "made-up-client-secret";
+  /** The same database under another sign-in secret, as after a change of it. */
+  const under = (w: SsoWorld, secret: string, secretBefore?: string): SsoWorld => {
+    const auth = createAuth({ database: now.pool as never, secret, secretBefore, baseURL: BASE, firmOwners: [FIRM_OWNER], knownApp: (id) => id === APP_ID });
+    return { ...w, a: { ...w.a, auth }, call: (who, path, body, extra = {}) => auth.handler(new Request(`${BASE}/api/auth${path}`, { method: "POST", headers: new Headers({ origin: BASE, "content-type": "application/json", "cf-connecting-ip": "198.51.100.7", ...(who?.get("cookie") ? { cookie: who.get("cookie")! } : {}), ...extra }), body: JSON.stringify(body) })) };
+  };
+  /** What the provider was sent when it was asked for the token. */
+  const sent = () => {
+    const seen: string[] = [];
+    const was = globalThis.fetch;
+    globalThis.fetch = (async (i: RequestInfo | URL, init?: RequestInit) => {
+      const at = String(i instanceof Request ? i.url : i);
+      if (at.endsWith("/token")) seen.push(`${at} ${Buffer.from((new Headers(init?.headers).get("authorization") ?? "").replace("Basic ", ""), "base64").toString()}`);
+      return was(i as RequestInfo, init);
+    }) as typeof fetch;
+    return { seen, stop: () => { globalThis.fetch = was; } };
+  };
+  const pat = { sub: "p1", email: "pat@alder.example" };
+
+  it("no row holds it as typed, and the firm's own provider still gets it", async () => {
+    const { w, alder } = await twoFirms();
+    await invite(w, alder, pat.email, "preparer");
+    expect(await kept(alder)).not.toContain(TYPED);
+    expect(await kept(alder)).toMatch(/"sealed":"v1\.[0-9a-f]{12}\./);
+    const out = sent();
+    try { expect((await signIn(w, pat.email, pat)).error).toBeNull(); } finally { out.stop(); }
+    expect(out.seen).toEqual([`https://login.alder.example/token ledger-desk-at-alder.example:${TYPED}`]);
+  });
+
+  it("with the token address changed in the table, or another firm's seal put in, the secret goes nowhere", async () => {
+    const { w, alder, birch } = await twoFirms();
+    await invite(w, alder, pat.email, "preparer");
+    const mine = await kept(alder);
+    const theirs = JSON.parse(await kept(birch)) as { sealed: string };
+    for (const c of [mine.replace("https://login.alder.example/token", "https://login.elsewhere.example/token"), JSON.stringify({ ...JSON.parse(mine), sealed: theirs.sealed })]) {
+      expect(c).not.toBe(mine);
+      await put(alder, c);
+      const out = sent();
+      try { expect((await signIn(w, pat.email, pat)).error).toBe("SET_UP_AGAIN"); } finally { out.stop(); }
+      expect(out.seen).toEqual([]);
+      // Nor is the row written again without its secret.
+      expect(await kept(alder)).toBe(c);
+    }
+    await put(alder, mine);
+    expect((await signIn(w, pat.email, pat)).error).toBeNull();
+  });
+
+  it("changed while the person is at the provider, it isn't sent to the new address either", async () => {
+    const { w, alder } = await twoFirms();
+    await invite(w, alder, pat.email, "preparer");
+    const mine = await kept(alder);
+    const out = sent();
+    try { await signIn(w, pat.email, pat, { meanwhile: async () => void (await put(alder, mine.replace("https://login.alder.example/token", "https://login.elsewhere.example/token"))) }); } finally { out.stop(); }
+    expect(out.seen.join()).not.toContain(TYPED);
+  });
+
+  it("a row from before the seal works, and the next sign-in at that firm seals it", async () => {
+    const { w, alder } = await twoFirms();
+    await invite(w, alder, pat.email, "preparer");
+    const { sealed: _s, ...rest } = JSON.parse(await kept(alder)) as Record<string, unknown>;
+    await put(alder, JSON.stringify({ ...rest, clientSecret: TYPED }));
+    // Two people at the same moment: both get in, and one sealed row is left.
+    await invite(w, alder, "kim@alder.example", "viewer");
+    const both = await Promise.all([signIn(w, pat.email, pat), signIn(w, "kim@alder.example", { sub: "k1", email: "kim@alder.example" })]);
+    expect(both.map((r) => r.error)).toEqual([null, null]);
+    expect(await kept(alder)).not.toContain(TYPED);
+    expect((await signIn(w, pat.email, pat)).error).toBeNull();
+  });
+
+  it("after a change of sign-in's secret the one before still opens it, once; without it the page says what to do", async () => {
+    const { w, alder } = await twoFirms();
+    await invite(w, alder, pat.email, "preparer");
+    const NEXT = `${SECRET}-the-next-one`;
+    const first = await kept(alder);
+    expect((await signIn(under(w, NEXT), pat.email, pat)).error).toBe("SET_UP_AGAIN");
+    expect(await kept(alder)).toBe(first);
+    expect((await signIn(under(w, NEXT, SECRET), pat.email, pat)).error).toBeNull();
+    expect(await kept(alder)).not.toBe(first);
+    // Sealed again with the new one, so the old one can go.
+    expect((await signIn(under(w, NEXT), pat.email, pat)).error).toBeNull();
+  });
+});

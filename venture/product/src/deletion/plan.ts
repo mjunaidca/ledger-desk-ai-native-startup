@@ -40,6 +40,7 @@ export const CONTENT_STAGE: Record<string, Action> = {
   door_keys: "delete",
   door_documents: "delete",
   door_document_uses: "delete",
+  conversation_files: "delete",
   door_questions: "delete",
   door_question_answers: "delete",
   door_imports: "delete",
@@ -97,6 +98,7 @@ export const CONTENT_STAGE: Record<string, Action> = {
   procedure_drafts: "delete",
   // Step 44: which lessons the firm's jobs got, how its releases went, and what its learning cost.
   learning_settings: "delete",
+  learning_switch: "delete",
   releases: "delete",
   release_lessons: "delete",
   release_checks: "delete",

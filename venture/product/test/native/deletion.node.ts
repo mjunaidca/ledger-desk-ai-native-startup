@@ -309,7 +309,7 @@ describe("a file on its way in when the firm's deletion is asked for (Codex)", (
     const bucket = { head: async () => null, get: async () => null, put: async (k: string) => { begun(); await storing; held.add(k); return {}; }, list: async ({ prefix = "" }: R2ListOptions) => ({ objects: [...held].filter((k) => k.startsWith(prefix)).map((key) => ({ key })), truncated: false }), delete: async (k: string[]) => { for (const x of k) held.delete(x); } } as unknown as R2Bucket;
     const files = filesOfStayingFirms(records, bucket);
     const none = { conversations: async () => [], dropConversation: async () => undefined, forget: async () => ({ left: 0 }) };
-    const clear = (waitMs = 60_000) => clearCloud(cloudStepsOver((fn) => clearing.noFirm(fn)), { oldSavesEnd: () => clearing.noFirm((x) => oldSavesEnd(x, waitMs)), evidence: bucket, workflow: { get: async () => { throw new Error("instance.not_found"); } }, coordinator: () => none, conversation: () => none });
+    const clear = (waitMs = 60_000) => clearCloud(cloudStepsOver((fn) => clearing.noFirm(fn)), { oldSavesEnd: () => clearing.noFirm((x) => oldSavesEnd(x, waitMs)), evidence: bucket, workflow: { get: async () => { throw new Error("instance.not_found"); } }, filesOf: async () => ({ sent: 0, kept: 0 }), coordinator: () => none, conversation: () => none });
     const ask = () => startRun(db, { firmId: A, stage: "content", askedBy: "founder", exportGivenAt: "2026-12-22T10:00:00Z" });
     return { q, db, files, held, land, started, clear, ask, close: async () => { await records.close(); await clearing.close(); } };
   }

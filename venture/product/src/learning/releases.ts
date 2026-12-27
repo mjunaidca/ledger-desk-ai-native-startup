@@ -142,9 +142,9 @@ export async function settleTonight(deps: { sql: Pick<RecordsConnection, "tx" | 
   return settleCanary(deps.sql, firmId);
 }
 
-/** The lessons this month's job may be shown: those of the release it got the first time it asked, for good. */
+/** The lessons this month's job may be shown: those of the release it got the first time it asked, for good. None while the firm's learning is off. */
 export async function lessonsForJob(q: Query, books: BooksRef, month: string, shared: string): Promise<string[]> {
-  const no = Number(await one(q, "SELECT release_of_job($1, $2) AS out", [matterIdFor({ ...books, month }), shared]));
+  const no = Number(await one(q, "SELECT CASE WHEN learning_off() THEN 0 ELSE release_of_job($1, $2) END AS out", [matterIdFor({ ...books, month }), shared]));
   if (no === 0) return [];
   return (await q("SELECT memory_id::text AS id FROM release_lessons WHERE firm_id = $1 AND client_id = $2 AND release_no = $3", [books.firmId, books.clientId, no])).map((r) => String(r.id));
 }

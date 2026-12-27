@@ -86,6 +86,8 @@ const keyOf = (steps: readonly Step[]) => steps.join(" ");
 /** One client's finished matters, read inside its walls. Returns how many new proposals were kept. Twice adds nothing. */
 export async function proposeProcedures(deps: { sql: Pick<RecordsConnection, "ledger"> }, books: BooksRef): Promise<number> {
   return deps.sql.ledger.tx(books, async (q) => {
+    // Switched off since this week's work began: nothing of the firm is proposed (off-switch.sql).
+    if ((await q("SELECT learning_off() AS off"))[0]!.off === true) return 0;
     const rows = await q(
       `SELECT r.matter_id, coalesce(r.body->>'action', r.body->>'step') AS said, r.rule_ids FROM case_records r JOIN matters m ON m.firm_id = r.firm_id AND m.matter_id = r.matter_id
        WHERE m.firm_id = $1 AND m.client_id = $2

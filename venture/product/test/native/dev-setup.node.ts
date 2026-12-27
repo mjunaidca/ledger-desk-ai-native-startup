@@ -97,6 +97,8 @@ describe("setting up a database for step 20", () => {
       "single sign-on's table (Better Auth, step 47): added",
       "the walls around single sign-on (step 47): added",
       "the sandbox firm (step 47): added",
+      "the files sent in a conversation (step 30): added",
+      "learning's off switch (step 44): added",
       "two checks at the same moment, and draft procedures (step 43): added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),

@@ -19,6 +19,8 @@ interface LedgerDeskEnv {
    */
   AUTH_DB?: { connectionString: string };
   BETTER_AUTH_SECRET?: string;
+  /** The one before it, only while it is being changed (docs/deploy.md): it still opens firms' sealed client secrets. */
+  BETTER_AUTH_SECRET_BEFORE?: string;
   LINK_SECRET?: string;
   /** The product's own https origin, such as https://ledger-desk-dev.<account>.workers.dev. Passkeys are bound to it. */
   APP_ORIGIN?: string;

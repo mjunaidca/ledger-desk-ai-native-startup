@@ -9,6 +9,7 @@ import { approveLesson, revokeLesson } from "./as-person";
 import { type Clean, cleaner } from "../../src/privacy/clean";
 import { findLessons, suggest } from "../../src/learning/memory";
 import { lessonLines } from "../../src/learning/page";
+import { readToday } from "../../src/learning/read-today";
 import { learnThisWeek, waitingForGate } from "../../src/learning/week";
 import { matches, wordsOf } from "../../src/learning/words";
 import { PLANTED, stoppedClean, testClean } from "../privacy/kit";
@@ -414,7 +415,7 @@ describe("memory: only what passed and a reviewer of that client approved", () =
     it("its pass still holds, and today's filter finds a name the older one missed", async () => {
       const { sent, approve } = watched();
       const id = await passed();
-      const line = async () => (await lessonLines(w.sql as never, A)).find((l) => l.candidateId === id)!;
+      const line = async () => (await lessonLines(w.sql as never, A, readToday(testClean))).find((l) => l.candidateId === id)!;
       expect((await line()).lesson).toContain("tolvane");
       await expect(approve(id, sees)).rejects.toThrow(/LESSON_UNCLEAN/);
       expect([sent, await count("memory")]).toEqual([[], 0]);
@@ -435,7 +436,7 @@ describe("memory: only what passed and a reviewer of that client approved", () =
         return c;
       };
       await expect(approve(id, once)).rejects.toThrow(/LESSON_UNCLEAN/);
-      expect((await lessonLines(w.sql as never, A)).find((l) => l.candidateId === id)).toMatchObject({ state: "rejected", lesson: null, gate: { result: "rejected", judgeWhy: null, hidden: ["name: private_person"] } });
+      expect((await lessonLines(w.sql as never, A, readToday(testClean))).find((l) => l.candidateId === id)).toMatchObject({ state: "rejected", lesson: null, gate: { result: "rejected", judgeWhy: null, hidden: ["name: private_person"] } });
       expect([sent, await count("memory")]).toEqual([[], 0]);
     });
     // Follow-ups 4: what the database would refuse anyway was found out only after the lesson had been sent.

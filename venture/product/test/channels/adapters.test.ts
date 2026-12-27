@@ -7,7 +7,8 @@
 // type "text", text.body); Telegram Bot API (getFile, 20 MB, https://api.telegram.org/file/bot<token>/<file_path>,
 // sendMessage chat_id + text); Cloudflare's Whisper tutorial (env.AI.run with { audio: base64 }, result .text).
 import { describe, expect, it } from "vitest";
-import { r2Keep, telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend, whisperTranscribe } from "../../src/dsor/adapters/channels/messaging";
+import { NotSent } from "../../src/channels/not-sent";
+import { telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend, whisperTranscribe } from "../../src/dsor/adapters/channels/messaging";
 
 const WA = { token: "test-only-wa-token", phoneNumberId: "pn-1", version: "v27.0" };
 const TG = { token: "123:test-only-tg-token" };
@@ -153,24 +154,27 @@ describe("Telegram", () => {
   });
 });
 
-describe("the file store and speech to text", () => {
-  it("R2 keeps a file once: a second put under the same key changes nothing", async () => {
-    const puts: Array<{ key: string; type?: string }> = [];
-    const objects = new Set<string>();
-    const bucket = {
-      head: async (key: string) => (objects.has(key) ? ({ key } as unknown as R2Object) : null),
-      put: async (key: string, _v: unknown, o?: R2PutOptions) => {
-        objects.add(key);
-        puts.push({ key, type: (o?.httpMetadata as { contentType?: string } | undefined)?.contentType });
-        return {} as R2Object;
-      },
-    } as unknown as R2Bucket;
-    const keep = r2Keep(bucket);
-    await keep("evidence/firm-a/whatsapp/abc", bytes("x"), "image/jpeg");
-    await keep("evidence/firm-a/whatsapp/abc", bytes("y"), "image/jpeg");
-    expect(puts).toEqual([{ key: "evidence/firm-a/whatsapp/abc", type: "image/jpeg" }]);
+describe("a send that failed: refused, or nobody knows", () => {
+  const sends = {
+    WhatsApp: (f: typeof fetch) => whatsappSend({ ...WA, fetch: f })("1555", "x"),
+    Telegram: (f: typeof fetch) => telegramSend({ ...TG, fetch: f })("4242", "x"),
+  };
+  const why = (run: Promise<void>) => run.then(() => "sent", (e: unknown) => (e instanceof NotSent ? "refused" : "unknown"));
+  for (const [name, send] of Object.entries(sends)) {
+    it(`${name}: only the platform's own no counts as not sent`, async () => {
+      const says = (status: number, body: unknown = { ok: false }) => (async () => Response.json(body, { status })) as unknown as typeof fetch;
+      for (const status of [400, 401, 403, 404, 429]) expect(await why(send(says(status))), String(status)).toBe("refused");
+      // The platform may have sent it before it failed, or before we stopped waiting.
+      for (const status of [408, 500, 502, 503, 504]) expect(await why(send(says(status))), String(status)).toBe("unknown");
+      expect(await why(send((async () => { throw new TypeError("network connection lost"); }) as unknown as typeof fetch))).toBe("unknown");
+    });
+  }
+  it("Telegram: a yes that can't be read is not a no", async () => {
+    expect(await why(sends.Telegram((async () => new Response("<html>")) as unknown as typeof fetch))).toBe("unknown");
   });
+});
 
+describe("the file store and speech to text", () => {
   it("Whisper is given the audio as base64 and its text is returned", async () => {
     const runs: Array<{ model: string; input: { audio: string } }> = [];
     const ai = { run: async (model: string, input: { audio: string }) => (runs.push({ model, input }), { text: " Fuel for the van. " }) } as unknown as Ai;

@@ -1,4 +1,4 @@
-// The founder's own commands, run as the database's owner: step 44's three (scripts/release.sh), which the Worker can't do, and
+// The founder's own commands, run as the database's owner: step 44's (scripts/release.sh), which the Worker can't do, and
 // step 43's two for draft procedures (scripts/procedure-draft.sh).
 import type { Draft, Step } from "./procedures";
 
@@ -33,13 +33,18 @@ export function setNumbers(c: Client, firmId: string, s: Settings): Promise<void
   });
 }
 
-export interface Status { active: number; canary: number | null; measures: unknown; events: Array<Record<string, unknown>> }
+/** Switches the firm's learning off, or on again. Off holds at once, also for what runs that night. The same command twice changes nothing. */
+export const switchLearning = (c: Client, firmId: string, learning: "on" | "off"): Promise<string> =>
+  inFirm(c, firmId, async () => String((await c.query("SELECT learning_switch_founder($1) AS said", [learning])).rows[0]!.said));
+
+export interface Status { /** Not set: the founder never gave the firm its numbers. */ learning: "on" | "off" | "not set"; active: number; canary: number | null; measures: unknown; events: Array<Record<string, unknown>> }
 export const releaseStatus = (c: Client, firmId: string): Promise<Status> =>
   inFirm(c, firmId, async () => {
     const now = (await c.query("SELECT active_no, canary_no FROM release_now()")).rows[0]!;
     const events = (await c.query("SELECT n, kind, release_no, active_no, canary_no, by_who, why, at FROM release_events WHERE firm_id = $1 ORDER BY n", [firmId])).rows;
+    const [has] = (await c.query("SELECT learning_off() AS off, EXISTS (SELECT 1 FROM learning_settings WHERE firm_id = $1) AS numbers", [firmId])).rows;
     const measures = now.canary_no === null ? null : (await c.query("SELECT release_measure($1) AS m", [now.canary_no])).rows[0]!.m;
-    return { active: Number(now.active_no), canary: now.canary_no === null ? null : Number(now.canary_no), measures, events };
+    return { learning: has!.off === true ? "off" : has!.numbers === true ? "on" : "not set", active: Number(now.active_no), canary: now.canary_no === null ? null : Number(now.canary_no), measures, events };
   });
 
 /** Leaves this release for the one before it. The same command twice goes back once. */

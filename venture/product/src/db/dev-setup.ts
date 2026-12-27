@@ -79,6 +79,10 @@ export const PARTS = [
   { name: "single sign-on's table (Better Auth, step 47)", file: "src/auth/sso-schema.generated.sql", marker: `SELECT to_regclass('public."ssoProvider"') IS NOT NULL AS there` },
   { name: "the walls around single sign-on (step 47)", file: "src/auth/sso.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'deletion_sign_in_before_sso') AS there" },
   { name: "the sandbox firm (step 47)", file: "src/sandbox/schema.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'sandbox_reset') AS there" },
+  // Step 30's last open part: after the deletion part, whose rules it carries itself. Its marker is its last grant.
+  { name: "the files sent in a conversation (step 30)", file: "src/deletion/conversation-files.sql", marker: "SELECT CASE WHEN to_regclass('public.conversation_files') IS NULL THEN false ELSE has_table_privilege('ledger_app', 'public.conversation_files', 'INSERT') END AS there" },
+  // Step 44's off switch. Its marker is its last grant.
+  { name: "learning's off switch (step 44)", file: "src/learning/off-switch.sql", marker: "SELECT CASE WHEN to_regprocedure('public.learning_off()') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.learning_off()', 'EXECUTE') END AS there" },
   // Step 43's repairs, last: it replaces a function of step 43's part and adds the draft procedures, which read the case file.
   { name: "two checks at the same moment, and draft procedures (step 43)", file: "src/learning/gate-fixes.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'procedure_drafts_evidence') AS there" },
 ] as const;

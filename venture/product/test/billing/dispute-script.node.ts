@@ -14,7 +14,7 @@ describe("scripts/billing-dispute.sh", () => {
     await w.signed(A, "client-2", "2026-10", "2026-11-28T10:00:00Z");
     await w.run(A, "2026-12-01T03:00:00Z");
     expect(await w.store.dispute(A, { clientId: "client-2", month: "2026-10", by: `own-${A}`, reason: "wrong account", at: "2026-12-02T00:00:00Z" })).toBe("raised");
-    const url = `postgresql://ledger_owner@${w.d.connectionStringFor("x").split("@")[1]}`;
+    const url = w.d.ownerUrl();
     expect(await run(url, "list")).toMatch(/client-2 {2}2026-10 {2}waiting for you\n +They said: wrong account/);
     expect(await run(url, "refuse", A, "client-2", "2026-10")).toMatch(/FAILED[\s\S]*Say why/);
     expect(await run(url, "uphold", A, "client-2", "2026-10", "You were right.")).toContain("Upheld. The credit is not made yet");

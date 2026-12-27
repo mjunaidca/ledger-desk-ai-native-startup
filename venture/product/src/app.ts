@@ -10,6 +10,7 @@
 // Each request gets its own connections, closed when it is answered. Nothing here decides who may do
 // what: the tenant module, the role table, the door and the coordinator do, as tested in their own files.
 import { holdingCheck } from "./prepare/reclassify";
+import { keepSentFile } from "./deletion/conversation-files";
 import { evidenceKey, evidenceKeyOrNull } from "./platform/evidence-key";
 import type { FirmCoordinator } from "./month/coordinator";
 import { addSampleClient, sampleMonth } from "./sample/add";
@@ -40,7 +41,7 @@ import { filesOfStayingFirms } from "./deletion/open-saves";
 import { withQuickbooks } from "./dsor/adapters/quickbooks/in-worker";
 import { chooseAdapter, nativeLedgerAdapter } from "./dsor/adapters";
 import { voiceToWords } from "./platform/gateway";
-import { r2Keep, telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend } from "./dsor/adapters/channels/messaging";
+import { telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend } from "./dsor/adapters/channels/messaging";
 import { createDoor } from "./dsor/door";
 import { touchedImports } from "./import/touched";
 import { challengeAnswer, mayBringBooks, openSignUpFrom } from "./auth/open-sign-up";
@@ -155,15 +156,17 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
   const authUrl = env.AUTH_DB.connectionString;
   const recordsUrl = env.RECORDS_DB.connectionString;
   const authSecret = env.BETTER_AUTH_SECRET;
+  const secretBefore = set(env.BETTER_AUTH_SECRET_BEFORE) ? env.BETTER_AUTH_SECRET_BEFORE : undefined;
   const linkSecret = env.LINK_SECRET;
   const on = channelsOn(env);
   // What the kept Better Auth was built with. Another secret, origin or owner list builds a new one.
   const openSignUp = openSignUpFrom(env, ownersFrom(env.FIRM_OWNERS));
-  const authSettings = JSON.stringify([origin, authSecret, env.FIRM_OWNERS ?? "", openSignUp.on]);
+  const authSettings = JSON.stringify([origin, authSecret, secretBefore ?? "", env.FIRM_OWNERS ?? "", openSignUp.on]);
   const buildAuth = (): LedgerAuth =>
     createAuth({
       database: requestPool(authScope, (s) => s.pool) as never,
       secret: authSecret,
+      secretBefore,
       baseURL: origin,
       firmOwners: ownersFrom(env.FIRM_OWNERS),
       openSignUp,
@@ -501,7 +504,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
                     if (channel === "telegram" && tg) return telegramMedia(tg)(ref);
                     throw off(channel);
                   },
-                  keep: r2Keep(evidence!),
+                  keep: keepSentFile(records, env.EVIDENCE!),
                   transcribe: voiceToWords(env),
                   chat,
                   clean: cleanForPhone,

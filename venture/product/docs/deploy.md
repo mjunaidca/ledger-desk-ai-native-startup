@@ -95,10 +95,21 @@ A rollback changes the code only. Database parts stay, which is why every part o
 | Name | What it is | How it gets there |
 | --- | --- | --- |
 | `BETTER_AUTH_SECRET`, `LINK_SECRET` | Random; sign sessions and approval links | `zsh scripts/prod-secrets.sh` writes them to the git-ignored `.prod-secrets.env` without showing them; the first deploy uploads them |
+| `BETTER_AUTH_SECRET_BEFORE` | Only while `BETTER_AUTH_SECRET` is being changed: the old value | See "Changing sign-in's secret" below |
 | `ANTHROPIC_API_KEY` | Claude, for months and chats | The founder, in their own terminal, after the first deploy: `npx cf workers secrets update ANTHROPIC_API_KEY --worker ledger-desk-prod`, pasting at its prompt |
 | `FIRM_OWNERS` | The emails that may open a firm (personal details) | The same way: `npx cf workers secrets update FIRM_OWNERS --worker ledger-desk-prod` |
 
 Production has no Telegram or WhatsApp for customers yet: without `TELEGRAM_SECRET` and WhatsApp's secrets those doors stay shut. It has the bot's token since 26 December 2026, only to write to the founder.
+
+### Changing sign-in's secret (27 December 2026)
+
+A firm's own sign-in (step 47) has a client secret, and we seal it with a key made from `BETTER_AUTH_SECRET`. If that secret is changed without the old one beside it, no sealed one opens, and each such firm has to enter its client secret again.
+
+1. Set `BETTER_AUTH_SECRET_BEFORE` to the value in use now, then `BETTER_AUTH_SECRET` to the new one. The founder types both in their own terminal, with `npx cf workers secrets update <NAME> --worker <worker>`. Everyone has to sign in again.
+2. The next sign-in at a firm seals its secret with the new key.
+3. Take `BETTER_AUTH_SECRET_BEFORE` away when every firm's row names the new key. Before that, a firm nobody has signed in to would lose its sign-in.
+
+A secret kept in the clear from before this release is sealed at that firm's next sign-in. **After a rollback** to a version from before it, a sealed secret can't be used, so that firm's own sign-in fails until we go forward again. No firm uses its own sign-in yet.
 
 ### The support page's messages (step 40)
 
@@ -168,3 +179,4 @@ The academy's rule is that a Worker is set up in `cloudflare.config.ts` and depl
 - `npx cf workers secrets update` asks for the value at a prompt when `--text` is not given; checked when the founder first runs it.
 - Production's two queues, its Workflow and its evidence bucket are made by the first deploy, or by one `cf` command each before it, as staging's were; the first production dry run shows which.
 - 25 December 2026: "Delegating to Wrangler" was read from one dry run in a cloud copy; nothing was deployed. Moving the product to the Vite plugin, which would let Wrangler go, was not tried.
+- (27 December 2026) `BETTER_AUTH_SECRET` has not been changed on staging or production with this; changing it is tested in `test/native/sso.node.ts` only.
