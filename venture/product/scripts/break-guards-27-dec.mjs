@@ -1,4 +1,4 @@
-// Steps 30, 37, 44 and 47, the open product faults closed on 27 December 2026, and later that day an account given by name and a refused account of our own, https only, a slow privacy filter and a client whose books moved: breaks each new guard on purpose, one at a time,
+// Steps 30, 37, 44 and 47, the open product faults closed on 27 December 2026, and later that day an account given by name and a refused account of our own, https only, a slow privacy filter, a client whose books moved, answers that fit their description and a tax balance that is not the tax owed: breaks each new guard on purpose, one at a time,
 // and checks that the test named for it fails. Each break is made in a throwaway copy, never in this folder.
 // node scripts/break-guards-27-dec.mjs, or with a word to break only the guards named with it, or native or workers. It needs the local Postgres
 // programs the native tests use, and a user who may start Postgres for those and one who may read the certificates for the rest.
@@ -86,6 +86,11 @@ const LIST = [
   ["suggest: an uncleared line goes no further", "a line the filter hasn't cleared goes no further: not when it is too slow, down, or hides what the lesson names", SLOW, SAY, "await deps.clean(\"names_too\", l.words)", "{ ok: true, text: l.words }"],
   ["screen: it is no suggestion to use", "the month screen says so in the question, and offers no suggestion to use", HOLD, "src/prepare/reclassify.ts", "{ notReady: NOT_READY_SAYS }", "{ suggestion: NOT_READY_SAYS }"],
   ["books: a changed system stops the month", "prepare-entries stops the month, says why, and leaves the entry as it is", MOVED, WORK, "if (ON_THE_SAME_BOOKS.has(step) && (await this.booksMovedHouse()))", "if (false)"],
+  ["answers: the month's next step is in the description", "what_needs_me, at every stage of a month, with and without an entry waiting, for every role", "test/mcp/answers-fit.test.ts", "src/mcp/server.ts", '    next: z.string().optional().describe("Who acts next and when, while entries wait"),\n', ""],
+  ["answers: a field nobody described is noticed in any tool", "every other tool, before and after the month is proved", "test/mcp/answers-fit.test.ts", "src/mcp/server.ts", "    status: failed(r) ? \"refused\" : \"ok\",\n    returned: r.text,", "    status: failed(r) ? \"refused\" : \"ok\",\n    ...(r.month ? {} : { extra: 1 }),\n    returned: r.text,"],
+  ["tax: an explained balance says it is not the tax owed", "explain_balance on the sales tax account says what the figure is, to the AI and as a line for the person", "test/tax-balance.test.ts", "src/prove/explain.ts", "...(tax ? [tax] : [])", ""],
+  ["tax: the list of accounts says it too", "every tool whose answer holds that balance carries the line too", "test/tax-balance.test.ts", "src/tools/index.ts", "${a.currency}`), ...taxLines(rows)]", "${a.currency}`)]"],
+  ["tax: known by name where the numbers are the client's own", "by the chart's number, or by name where the client has numbers of its own; a tax that is a cost is not one", "test/tax-balance.test.ts", "src/books/tax-account.ts", '/\\btax(es)?\\b/i.test(a.name ?? "")', "false"],
 ];
 const BREAKS = LIST.map(([name, , ...rest]) => [name, ...rest]);
 const EXPECTED = Object.fromEntries(LIST.map(([name, test]) => [name, test]));

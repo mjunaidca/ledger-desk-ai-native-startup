@@ -2,6 +2,7 @@
 // fits the difference exactly, names it, and stops there. Nothing that fits means "I don't know". It proposes
 // nothing: a difference is never closed with an amount made for it (rulebook D2.1.2).
 import { LIVE, party } from "../dsor/duplicates";
+import { taxLine } from "../books/tax-account";
 import { fromCents, sumCents, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
 import type { AccountBalance, Caller, Decimal, Door, LedgerLine, Proposal } from "../dsor/types";
@@ -93,7 +94,10 @@ export async function explainBalance(deps: { door: Door; store: DoorStore }, cal
     if (!found.length) return unknown(`${start} I don't know why. No line of the month, waiting entry or open item fits it. I see the document's closing balance and open items, not its own lines, so a payment the books never had would not show here. Please check the statement's lines against the books.`);
     return { ...base, known: found.length === 1, findings: found, say: [`${name}: ${start}`, ...(found.length > 1 ? ["More than one thing fits, so I can't say which it is:"] : []), ...found.map((f) => f.say), "It fits the amount exactly. A person still has to check it against the document."].join("\n") };
   });
-  return { ok: true, balances, say: balances.map((b) => b.say).join("\n\n") };
+  // Said once, after the balances: a tax account's balance is not the tax owed.
+  const names = chart.value.data as AccountBalance[];
+  const tax = taxLine(balances.map((b) => names.find((a) => a.account === b.account) ?? b));
+  return { ok: true, balances, say: [...balances.map((b) => b.say), ...(tax ? [tax] : [])].join("\n\n") };
 }
 
 // Assumed by Claude:

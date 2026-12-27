@@ -22,6 +22,7 @@ import { draftEntry } from "../draft/entry";
 import { openDocument } from "../draft/open";
 import { type Action, aRoleWords, hasRole, may, whoMay } from "../auth/roles";
 import { askBooks, type BooksFigure, QUESTIONS } from "../books/ask";
+import { taxLine } from "../books/tax-account";
 import { totalsOnly, withoutPay } from "../books/pay";
 import { readMonth } from "../needs/month-read";
 import { whatNeedsMe } from "../needs/needs";
@@ -200,8 +201,14 @@ const seesTotalsOnly = async (ctx: ToolContext, clientId: string) => {
   return !member || totalsOnly(member.roles);
 };
 
+/** The line a tax account's balance carries, or nothing. */
+const taxLines = (accounts: ReadonlyArray<{ account: string; name?: string }>) => [taxLine(accounts)].filter((l) => l !== null);
+
 /** One note for each balance that does not agree or has no document, so the reply always carries it. */
-const breakNotes = (workpapers: Workpaper[]): Fact[] => workpapers.filter((w) => w.status !== "proved").map((w) => ({ kind: "note", say: `Not agreed: ${paper(w)}.` }));
+const breakNotes = (workpapers: Workpaper[]): Fact[] => {
+  const open = workpapers.filter((w) => w.status !== "proved");
+  return [...open.map((w) => `Not agreed: ${paper(w)}.`), ...taxLines(open)].map((say) => ({ kind: "note", say }));
+};
 
 const has = (proposals: Proposal[], ...states: string[]) => proposals.some((p) => states.includes(p.state));
 
@@ -371,7 +378,7 @@ export const listBreaks = define({
     const view = await ctx.door.month(ctx.caller, args);
     if (!view.ok) return refused(view);
     const open = view.value.workpapers.filter((w) => w.status !== "proved");
-    return { text: open.length ? open.map(paper).join("\n") : view.value.workpapers.length ? "Every balance agrees." : "The month has not been proved yet.", facts: breakNotes(view.value.workpapers) };
+    return { text: open.length ? [...open.map(paper), ...taxLines(open)].join("\n") : view.value.workpapers.length ? "Every balance agrees." : "The month has not been proved yet.", facts: breakNotes(view.value.workpapers) };
   },
 });
 
@@ -388,7 +395,7 @@ export const listAccounts = define({
     if (!r.ok) return refused(r);
     const all = r.value.data as AccountBalance[];
     const rows = (await seesTotalsOnly(ctx, args.clientId)) ? withoutPay(all) : all;
-    return { text: rows.map((a) => `${a.account} ${a.name}: ${a.balance} ${a.currency}`).join("\n") || "This client's chart has no accounts.", facts: [] };
+    return { text: [...rows.map((a) => `${a.account} ${a.name}: ${a.balance} ${a.currency}`), ...taxLines(rows)].join("\n") || "This client's chart has no accounts.", facts: [] };
   },
 });
 
@@ -403,7 +410,7 @@ export const getWorkpaper = define({
     const w = view.value.workpapers.filter((x) => x.recon === args.recon).at(-1);
     if (!w) return { text: `There is no workpaper for ${args.recon} in ${args.month}.`, facts: [] };
     const items = (await seesTotalsOnly(ctx, args.clientId)) ? (w.reconcilingItems.length ? [`  ${w.reconcilingItems.length} in all. This role sees totals only.`] : []) : w.reconcilingItems.map((i) => `  ${i.date} ${i.amount} ${i.memo}, ${i.ageDays} days old`);
-    return { text: [`Workpaper ${w.id}. ${paper(w)}`, `Rules: ${w.ruleIds.join(", ")} (${w.rulebookVersion}). Prepared by ${w.preparedBy}.`, items.length ? "Reconciling items:" : "No reconciling items.", ...items].join("\n"), facts: [] };
+    return { text: [`Workpaper ${w.id}. ${paper(w)}`, `Rules: ${w.ruleIds.join(", ")} (${w.rulebookVersion}). Prepared by ${w.preparedBy}.`, items.length ? "Reconciling items:" : "No reconciling items.", ...items, ...taxLines([w])].join("\n"), facts: [] };
   },
 });
 
@@ -552,7 +559,7 @@ export const askMonth = define({
     if (!view.ok) return refused(view);
     const { proposals, workpapers } = view.value;
     if (!proposals.length && !workpapers.length) return { text: "There are no records for this month, so the question cannot be answered.", facts: [] };
-    return { text: ["Workpapers:", ...workpapers.map(paper), "Entries:", ...proposals.map(line)].join("\n"), facts: [] };
+    return { text: ["Workpapers:", ...workpapers.map(paper), ...taxLines(workpapers), "Entries:", ...proposals.map(line)].join("\n"), facts: [] };
   },
 });
 
