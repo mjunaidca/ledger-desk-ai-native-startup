@@ -1,8 +1,23 @@
 # Verification: what was checked on each production release
 
-Written by Claude, brought up to date on 26 December 2026. **Which version is on production, and what was tested on it, is in [step 51's notes](../../../step-51-capstone-demo-day/NOTES.md#tenant-isolation).** This file is released with the product, so it can't name the version it ships in: a version gets its number only when it goes live. Everything here was tried with made-up firms.
+Written by Claude, brought up to date on 27 December 2026. **Which version is on production, and what was tested on it, is in [step 51's notes](../../../step-51-capstone-demo-day/NOTES.md#tenant-isolation).** This file is released with the product, so it can't name the version it ships in: a version gets its number only when it goes live. Everything here was tried with made-up firms.
 
-## The last two releases, both of 26 December 2026
+## The release of 27 December 2026 (commit `398c0bc5`)
+
+It brought the repairs that a second AI's reading asked for in steps 23, 30, 37, 43, 44 and 47, and the pages for connecting QuickBooks. Billing, QuickBooks, corrections by chat and webhooks are off on production.
+
+| Level | What was checked |
+| --- | --- |
+| 1. Source code | Typecheck and architecture check, in [GitHub's run](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/52101915775/job/161104640535): pass |
+| 2. Automated tests | 3,380 tests in the Worker's own runtime and 1,348 on a real Postgres passed, 1 skipped (the same run) |
+| 2. Connector check, with a real model | 40 of 40 on its second try. Our own monthly spending limit cut the first one off ([step 34](../../../step-34-every-client-every-release/NOTES.md#live-checks-that-have-already-run-25-december-2026)) |
+| 2. One firm against another, on production | 84 checks, none wrong ([every check](../../../step-51-capstone-demo-day/evidence/production-cross-tenant-a06565d8.txt)) |
+| 3. The running product | On staging: two whole made-up months and most of the repairs, with what was not shown ([record](../../evidence/staging-2026-12-27/README.md)). On production: refusals without signing in, and one question ([record](../../evidence/production/release-2026-12-27/README.md)) |
+| 4. Right answers | **Not run again for this release** |
+
+What comes after it is in [step 51's record of the last release](../../../step-51-capstone-demo-day/evidence/last-release.md).
+
+## The two releases of 26 December 2026
 
 The first brought step 47 and the faster status board. The second repairs step 47's support form and makes one check of the production test stricter. Its column says only what has to happen, because this file was written before it.
 

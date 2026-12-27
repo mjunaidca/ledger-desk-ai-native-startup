@@ -63,7 +63,7 @@ What to do for an AI app that can't load skills. The book suggests a tool that r
 3. From the next request, firms get the new version. Until then they get the last approved one.
 4. The AI app sees that the fingerprints changed and may ask its user to agree again, so changes go out together, not one by one.
 
-## What the build touches (built 24 December 2026 with step 38 in, and on staging that day; not on production)
+## What the build touches (built 24 December 2026 with step 38 in, and on staging that day; on production since 25 December)
 
 | Place | Change |
 | --- | --- |
