@@ -38,7 +38,7 @@ This part is newer than everything below it. Where the sections of 11 December s
 [INT-11](../venture/evidence/interviews/INT-11.md) is a second talk with a CA I had already interviewed. **It adds no person, so the step stays at 8 of 10.** Which earlier file is theirs isn't recorded.
 
 - **Against a tool for monthly closes:** this practice doesn't really close its local clients every month. It files their sales tax returns, and matching the purchase invoices takes 2 days.
-- **The same as in synthesis 2:** in the last close, for another firm's contractor, the slowest part was waiting about a week for answers.
+- **The same as in synthesis 2:** in the last close, for another firm's contractor, the slowest part was waiting about a week for answers. They were the contractor's, and this person can't ask the contractor directly: each question goes through the firm and back. That is one person's last close, not proof that others have the problem.
 - **They already use ChatGPT and Claude,** and read the result before it goes out.
 - **Better than the earlier talks:** the answers were written up the day they reached the chat, and the yes to notes is recorded in the person's words. The day of the talk itself isn't stated.
 

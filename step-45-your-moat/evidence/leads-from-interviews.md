@@ -4,7 +4,7 @@
 
 **Seven real mistakes, none of them complete enough to test. The count stays: real cases from a working accountant, 0 of 20.** They are leads: places to ask again.
 
-*Added 27 December 2026:* three more came in a later talk, with what was right and what gave it away. They have [a page of their own](three-mistakes-from-a-ca.md). The count is still 0 of 20.
+*Added 27 December 2026:* three more came in a later talk, with what was right and what gave it away, and versions with made-up amounts were read back to the person. They have [a page of their own](three-mistakes-from-a-ca.md). The count is still 0 of 20.
 
 ## The bar
 
