@@ -1,21 +1,21 @@
 # Codex review of step 10, second run (10 December 2026, about 07:05 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for the other three steps. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for the other three steps. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-# Step 10 grade: 6.25/10. Fail.
+# Step 10 grade: [score removed]. Fail.
 
 The pass mark is 7. I graded the current working tree, including uncommitted edits, and made no changes. The uncommitted edits incur no deduction. Step 10 requires desk research, so the absence of customer interviews incurs no deduction.
 
 | Rubric part | Score | Basis |
 |---|---:|---|
-| Real evidence | 1.5/2 | Public counts, prices and reviews are traceable in several places. The buyer filters and obtainable share lack evidence, some rival claims go beyond their sources, and three newer rival links are missing from the check log. |
-| Builds what the step asks | 1.5/2 | All six sections exist, and the competitor cases and platform research are substantially more complete. The smallest defensible market headline, the chosen expansion path and the current verdict in the founder’s own words remain incomplete. |
-| Tested and measured | 0/2 | The arithmetic passes. The source test fails. The rubric says, “A failed test outweighs everything else in this row.” |
-| Honest reasoning | 0.5/1 | The founder’s initial choices, Claude’s challenge and the final choices are distinguishable. The revised sizing is more candid, but the file still carries unsupported fee claims and gives an ambiguous account of what the $10k target means. |
-| Safety, privacy and spend | 2/2 | I found no safety, privacy or spend violation in the reviewed material. |
-| NOTES | 0.75/1 | The founder supplied the setup, initial scale judgment, “what I would do differently” and reflection. The principal account of what was done is explicitly Claude’s, and one reflection ending was selected from a card. |
+| Real evidence | [score removed] | Public counts, prices and reviews are traceable in several places. The buyer filters and obtainable share lack evidence, some rival claims go beyond their sources, and three newer rival links are missing from the check log. |
+| Builds what the step asks | [score removed] | All six sections exist, and the competitor cases and platform research are substantially more complete. The smallest defensible market headline, the chosen expansion path and the current verdict in the founder’s own words remain incomplete. |
+| Tested and measured | [score removed] | The arithmetic passes. The source test fails. The rubric says, “A failed test outweighs everything else in this row.” |
+| Honest reasoning | [score removed] | The founder’s initial choices, Claude’s challenge and the final choices are distinguishable. The revised sizing is more candid, but the file still carries unsupported fee claims and gives an ambiguous account of what the $10k target means. |
+| Safety, privacy and spend | [score removed] | I found no safety, privacy or spend violation in the reviewed material. |
+| NOTES | [score removed] | The founder supplied the setup, initial scale judgment, “what I would do differently” and reflection. The principal account of what was done is explicitly Claude’s, and one reflection ending was selected from a card. |
 
 Grading basis: [Step 10 testing targets and checklist](step-10-market-and-competitors/README.md:118) · [SUBMITTING §9](SUBMITTING.md:119)
 

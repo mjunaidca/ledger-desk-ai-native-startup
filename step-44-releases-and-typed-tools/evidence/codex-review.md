@@ -1,8 +1,8 @@
 # The second AI review of step 44 (Codex)
 
-*Codex's report is unchanged down to the line. What Claude checked and did comes after it.*
+*Codex's report is unchanged down to the line, except that its scores are removed. What Claude checked and did comes after it.*
 
-**Stop the merge. Step 44 scores 4/10 now and 4.5/10 if the founder fills only the blanks.** A release can keep an old privacy pass after a fresh failure, the records login can influence an automatic rollback, and a rejected lesson’s text can still reach the reviewer’s screen.
+**Stop the merge. Step 44 scores [score removed] now and [score removed] if the founder fills only the blanks.** A release can keep an old privacy pass after a fresh failure, the records login can influence an automatic rollback, and a rejected lesson’s text can still reach the reviewer’s screen.
 
 ## Findings, worst first
 
@@ -40,14 +40,14 @@
 
 | Section 9 criterion | Points | Reason |
 | --- | ---: | --- |
-| Evidence | 1/2 | Two traceable staging attempts reached different gates. Neither showed an approved lesson working on a later month. The report has zero measured real assignments in all three columns. [Staging run 1](step-44-releases-and-typed-tools/evidence/staging/README.md:11) · [Staging run 2](step-44-releases-and-typed-tools/evidence/staging-second/README.md:7) · [Learning report](venture/product/docs/learning-report.md:5) |
-| Builds what is asked | 1/2 | The lesson manifests, routing, rollback command and model-free counting function exist. The worker’s tool list is empty, the shared layer is recorded but cannot be canaried or rolled back per job, and the before/after report is incomplete. [contract.ts](venture/product/src/typed-tools/contract.ts:29) · [releases.ts](venture/product/src/learning/releases.ts:162) |
-| Tested and measured | 1/2 | The code and saved results cover core paths and the standalone tool. The guard gaps, missing before/after measurements and absence of a successful staging run limit the credit. The evidence also says the initial database tests were written after the rules. [Evidence index](step-44-releases-and-typed-tools/evidence/README.md:37) |
-| Honest reasoning | 1/1 | The log names the founder’s choice, alternatives and who decided. It records the later decision to leave the tool off and why. [Decision log](venture/docs/decision-log.md:967) · [Decision log](venture/docs/decision-log.md:984) |
-| Safety and isolation | 0/2 | The records-role, stale-check, privacy and spending gaps are material. |
-| Founder’s notes | 0/1 | “What I would do differently” and all three reflection entries are blank. The account of the work is largely labelled as Claude’s writing. [NOTES.md](step-44-releases-and-typed-tools/NOTES.md:24) · [NOTES.md](step-44-releases-and-typed-tools/NOTES.md:138) |
+| Evidence | [score removed] | Two traceable staging attempts reached different gates. Neither showed an approved lesson working on a later month. The report has zero measured real assignments in all three columns. [Staging run 1](step-44-releases-and-typed-tools/evidence/staging/README.md:11) · [Staging run 2](step-44-releases-and-typed-tools/evidence/staging-second/README.md:7) · [Learning report](venture/product/docs/learning-report.md:5) |
+| Builds what is asked | [score removed] | The lesson manifests, routing, rollback command and model-free counting function exist. The worker’s tool list is empty, the shared layer is recorded but cannot be canaried or rolled back per job, and the before/after report is incomplete. [contract.ts](venture/product/src/typed-tools/contract.ts:29) · [releases.ts](venture/product/src/learning/releases.ts:162) |
+| Tested and measured | [score removed] | The code and saved results cover core paths and the standalone tool. The guard gaps, missing before/after measurements and absence of a successful staging run limit the credit. The evidence also says the initial database tests were written after the rules. [Evidence index](step-44-releases-and-typed-tools/evidence/README.md:37) |
+| Honest reasoning | [score removed] | The log names the founder’s choice, alternatives and who decided. It records the later decision to leave the tool off and why. [Decision log](venture/docs/decision-log.md:967) · [Decision log](venture/docs/decision-log.md:984) |
+| Safety and isolation | [score removed] | The records-role, stale-check, privacy and spending gaps are material. |
+| Founder’s notes | [score removed] | “What I would do differently” and all three reflection entries are blank. The account of the work is largely labelled as Claude’s writing. [NOTES.md](step-44-releases-and-typed-tools/NOTES.md:24) · [NOTES.md](step-44-releases-and-typed-tools/NOTES.md:138) |
 
-Filling only the blanks earns **0.5/1** for notes. The rest of the account would still need the founder’s own words for full credit. Both scores are below the 7/10 pass mark. Section 9 also treats cross-company data access as an automatic fail. [SUBMITTING.md](SUBMITTING.md:121)
+Filling only the blanks earns **[score removed]** for notes. The rest of the account would still need the founder’s own words for full credit. Both scores are below the 7/10 pass mark. Section 9 also treats cross-company data access as an automatic fail. [SUBMITTING.md](SUBMITTING.md:121)
 
 ## Three fixes before merge
 

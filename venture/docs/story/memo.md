@@ -1,8 +1,8 @@
 # Ledger Desk: memo for a first partner firm
 
-*Step 50, revised 26 December 2026. The founder has not approved it yet. Written for the partner of an accounting firm that could be the first to try Ledger Desk.*
+*Step 50, revised 27 December 2026. Read and approved by the founder the same day. Written for the partner of an accounting firm that could be the first to try Ledger Desk.*
 
-> **Not sent, and not approved by the founder yet.**
+> **Read and approved by the founder on 27 December 2026. Not sent.**
 
 **In short:** Ledger Desk is an AI worker that prepares a client's month-end for an accounting firm. A person approves every entry and signs. It runs today on made-up books. It has **no customers, no revenue and no signed pilot**. We ask one firm for 20 minutes, to watch one made-up month and tell us where it fails.
 

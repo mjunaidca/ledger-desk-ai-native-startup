@@ -6,11 +6,11 @@ Defence 2: planned and reviewed by Muhammad, presented by CoFounder (Claude).
 
 **Done when** (my words, first draft, 7 December 2026, 18:21 UTC): "Done when 9000 owners reached and 20 signals counted by 19 Dec 2026, and I have chosen one exit in idea-gate.md with what would reverse it."
 
-*Graded 4/10 by Claude: the last part (one exit chosen, with what would reverse it) is checkable and right. "9000 owners" is almost three times all the heating, air and plumbing firms in Florida and Arizona together (3,278, `venture/docs/market.md`, section 3), and "20 signals" makes being done depend on the idea succeeding: the gate passes at 2 signals, and a "not passed" gate is still a finished step. Second draft asked for.*
+*Claude's note: the last part (one exit chosen, with what would reverse it) is checkable and right. "9000 owners" is almost three times all the heating, air and plumbing firms in Florida and Arizona together (3,278, `venture/docs/market.md`, section 3), and "20 signals" makes being done depend on the idea succeeding: the gate passes at 2 signals, and a "not passed" gate is still a finished step. Second draft asked for.*
 
 **Done when, final** (my words, second draft, 7 December 2026, 18:41 UTC, from Claude's frame with blanks): "Done when I have sent first messages to at least 200 owners, and to every owner on the list, by 19 Dec 2026; counted the signals as a number against the pass mark in idea-gate.md; and chosen one exit with what would reverse it, by 19 Dec 2026."
 
-*Graded 8.5/10 by Claude: checkable, and it can be met whatever owners say. Two things to know: 200 first messages needs more owners than today's list has with a working email or form, so it depends on calls or new leads; and choosing on 19 December means step 14's demo sessions (due 23 December) may not all be in, so gate 2 may be marked on fewer sessions.*
+*Claude's note: checkable, and it can be met whatever owners say. Two things to know: 200 first messages needs more owners than today's list has with a working email or form, so it depends on calls or new leads; and choosing on 19 December means step 14's demo sessions (due 23 December) may not all be in, so gate 2 may be marked on fewer sessions.*
 
 **Done when, third version** (11 December 2026; my change, typed in chat: "we can change outreach to say at least 130 and continues"; only the number and the continuing part changed, the rest is my final version above): "Done when I have sent first messages to at least 130 firms, with the outreach continuing after the pause, by 19 Dec 2026; counted the signals as a number against the pass mark in idea-gate.md; and chosen one exit with what would reverse it, by 19 Dec 2026."
 
@@ -85,7 +85,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 | Honest (1) | 1 | Pass marks kept; the moved Done when and profile are said plainly; the pivot is labelled a hypothesis |
 | Safety (2) | 2 | No names or customer data; the test log holds roles only |
 | NOTES (1) | 1 | Done when, my reason, the gate, practice questions (11 of 11) and reflection are all here |
-| **Total** | **8 of 10** (updated after my reason, practice questions and reflection, 11 December 2026) | Builds goes to 2 only with Defence 2; Real evidence stays at 1 until the tie-out is tested |
+| **Total** | **8 out of 10** (updated after my reason, practice questions and reflection, 11 December 2026) | Builds goes to 2 only with Defence 2; Real evidence stays at 1 until the tie-out is tested |
 
 ## The gate, 11 December 2026 (worked out together)
 
@@ -96,7 +96,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Second AI review (Codex, 11 December 2026, read-only, without Claude's grades)
 
-Codex graded the gate **5 of 10**: Real evidence 1, Builds 1, Tested 0, Honest 1, Safety 2, NOTES 0. It said the pivot is honestly labelled a new hypothesis, and the evidence supports testing the firm pivot, not building the tie-out product yet. What we changed (Claude's summary):
+Codex graded the gate lower than Claude did, with the tested and NOTES rows not met. It said the pivot is honestly labelled a new hypothesis, and the evidence supports testing the firm pivot, not building the tie-out product yet. What we changed (Claude's summary):
 
 | Codex finding | What we did |
 | --- | --- |

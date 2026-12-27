@@ -96,7 +96,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 | Safety, isolation, privacy, spend (2) | 1.5 | Firm B refused in tests and live; an unassigned client refused live in Claude and ChatGPT; made-up data only; about $1.80 of the $3 limit. Open: the owner password I pasted in chat is not reset yet, and the made-up accounts' passwords appeared in Claude's session log and must be changed |
 | NOTES in my own words (1) | 1 | Reflection lines, what I would do differently and the practice score are mine |
 
-**9.5 out of 10 now.** What is still short: no receipt drafted live inside an AI app (moved to step 22), and the Inspector ran from its command line only. The Codex pass for this step is in `evidence/codex-review/`.
+**9.5 out of 10.** What is still short: no receipt drafted live inside an AI app (moved to step 22), and the Inspector ran from its command line only. The Codex pass for this step is in `evidence/codex-review/`.
 
 The architecture check still passes with one known exception: `src/tools/get-spend.ts` reaches the books without the door, allowed "until step 18" and now overdue.
 

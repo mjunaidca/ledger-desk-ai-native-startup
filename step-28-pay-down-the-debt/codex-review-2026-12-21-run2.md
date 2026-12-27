@@ -1,6 +1,6 @@
 Codex review, second run, headless and read-only, finished Mon Dec 21 06:59:11 UTC 2026. Diff cd79884..4d10e0c. Codex was told not to read the first review (codex-review-2026-12-21.md). Its full answer follows, unedited except that the home folder is shown as ~.
 
-**Step 28 grade: 6.5/10.** The audit, triage, workflow, and recorded eval are in place. The saved logs show 1,452 Workers tests and 657 ledger tests passing, and the live eval scored 19/20 at $0.2401 for the recorded run. I reviewed the saved outputs without rerunning the suites. The pending merge-block evidence and reflection lines are excluded from the grade as requested.
+**Step 28 grade: [score removed].** The audit, triage, workflow, and recorded eval are in place. The saved logs show 1,452 Workers tests and 657 ledger tests passing, and the live eval scored 19/20 at $0.2401 for the recorded run. I reviewed the saved outputs without rerunning the suites. The pending merge-block evidence and reflection lines are excluded from the grade as requested.
 
 1. **High — Queue retry logs can expose sensitive error text.** `venture/product/src/month/events.ts:125` logs `causeOf(e)`, and `:140` takes the first 160 characters of the exception message or stringified thrown value. Whitespace normalization and truncation leave sensitive values in that prefix. `venture/product/test/month/events-retry.test.ts:13` exercises a harmless synthetic message, so it proves the message reaches the log but gives no evidence that sensitive content stays out. **Costs safety/privacy points.** This is a potential disclosure path. The reviewed evidence shows no actual disclosure.
 
@@ -18,10 +18,10 @@ Files read: 53 unique, 2 referenced from memory.
 
 | Rubric line | Points | Reason |
 | --- | ---: | --- |
-| Real evidence | 2/2 | Saved red and green outputs and the paid live eval give traceable evidence. |
-| Builds what the step asks | 1/2 | The audit, plan, and workflow are present, with incomplete body-limit and migration-lock guarantees. |
-| Tested and measured | 1.5/2 | Local runs and the live score are recorded, with gaps in guard coverage and hosted cross-tenant verification. |
-| Honest reasoning | 1/1 | The decision log records the founder’s initial and final choice, the alternatives, and the co-founder’s challenge. |
-| Safety, isolation, privacy and spend | 1/2 | The spend was measured and within the recorded cap, while queue logging can expose exception content. |
-| NOTES | 0/1 | The Gilsdorf grades and evidence and the retrospective entry remain pending. |
-| **Total** | **6.5/10** | Below the academy’s 7/10 pass mark. |
+| Real evidence | [score removed] | Saved red and green outputs and the paid live eval give traceable evidence. |
+| Builds what the step asks | [score removed] | The audit, plan, and workflow are present, with incomplete body-limit and migration-lock guarantees. |
+| Tested and measured | [score removed] | Local runs and the live score are recorded, with gaps in guard coverage and hosted cross-tenant verification. |
+| Honest reasoning | [score removed] | The decision log records the founder’s initial and final choice, the alternatives, and the co-founder’s challenge. |
+| Safety, isolation, privacy and spend | [score removed] | The spend was measured and within the recorded cap, while queue logging can expose exception content. |
+| NOTES | [score removed] | The Gilsdorf grades and evidence and the retrospective entry remain pending. |
+| **Total** | **[score removed]** | Below the academy’s 7/10 pass mark. |

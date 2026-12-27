@@ -29,7 +29,7 @@ One entry per step, added at the end of the step before the commit. The table is
 | Who commits | Not decided | I let Claude commit after my approval, then reverted it the same day; both rows stay in the decision log |
 | Rules | None for the company | `venture/AGENTS.md` holds the rules and `venture/CLAUDE.md` imports it: my own deviation from the step, explained in NOTES |
 | The promise | "Keeps the books and closes them every month" | After the ten-question co-founder interview: "know what you made this week, without logging in to any software"; not a tax tool |
-| Founder bio | None | `venture/founder-bio.md` in four graded rounds (8 / 6.5 / 7 to 9 / 9 / 9): round 1 claimed the product existed; final has my name, checkable credentials, "self-funded, solo, no revenue yet", and no contact details |
+| Founder bio | None | `venture/founder-bio.md` in four rounds: round 1 claimed the product existed; final has my name, checkable credentials, "self-funded, solo, no revenue yet", and no contact details |
 | Biggest fear | Not written | A wrong number hurting a customer's taxes |
 
 **Not changed yet:** no customer evidence; "what they rarely have" in the bio is my observation from shops in Pakistan, not US evidence; no second review recorded for this step; practice questions 9 of 10 (a "choose two" answered with one letter).
@@ -47,9 +47,9 @@ One entry per step, added at the end of the step before the commit. The table is
 | Guards | Not tested | Five-turn and five-cent caps in code; the turn-cap test seen failing ("expected 6 to be 5") when I broke the cap, then passing |
 | Deciding | — | My main decision: check the cost cap after each call, not before, with the overshoot (about $0.001) written down as a known limit |
 | The six words | Two errors from step 0 | Rewritten from this run's trace; Claude joined my short answers with typo fixes only |
-| Grading | Claude's own rounds | A second review found what Claude's round 2 (9.5 / 9.5 / 9) missed: four of six words still generic, "What I learned" a plan |
+| Grading | Claude's own rounds | A second review found what Claude's round 2 missed: four of six words still generic, "What I learned" a plan |
 
-**Not changed yet:** the tiny worker has no memory, no crash survival, no reviewer and no cost per result; the five-question check was on cards (recognition, not recall); my first brief was graded 6 of 10.
+**Not changed yet:** the tiny worker has no memory, no crash survival, no reviewer and no cost per result; the five-question check was on cards (recognition, not recall); my first brief needed a second draft.
 
 **In one line (Claude):** spending got two hard limits before anything could spend, and the agent loop went from words to a trace I can read.
 
@@ -64,7 +64,7 @@ One entry per step, added at the end of the step before the commit. The table is
 | Review | Trust the green tests | My checklist caught Claude adding behaviour the spec never asked for (two splits answered `ambiguous`); the 30 February test failed first, then passed; test 14 caught the code breaking my rule 7 |
 | Reading code | Failed step 00 test 2 | Open line-reading check 1 of 3 (`>` against `>=`; the tool runs before the stop check): the same pattern as step 00 |
 | Briefs | 6 of 10 in step 2 | Three briefs raised from 6, 7 and 3 to 8, 8 and 8 |
-| Grading | Claude's grades trusted | Claude first graded round 3 at 9.5 / 9.5 / 9.5; an independent review said about 5.5 mid-step and about 7.25 at the end; I agreed Claude's grade was inflated |
+| Grading | Claude's grades trusted | An independent review graded lower than Claude; I agreed Claude's grade was inflated |
 
 **Not changed yet:** the tests were dictated, not typed by hand (deviation paragraph); open findings stay open (slow split search, case-sensitive references, duplicate ids); most of NOTES was drafted by Claude; practice question 6 was wrong when I was sure; the stray tag `step-3-done` is still there.
 
@@ -84,7 +84,7 @@ One entry per step, added at the end of the step before the commit. The table is
 | Spend | — | $66.14 API-equivalent over 212 runs on the Max plan (not charged); Claude's review called it heavy for the step |
 | Deciding | Four-column log | After the academy added "who decided", the decision log for steps 1 to 3 was backfilled in seven columns (a3f5772) and the tags kept |
 
-**Not changed yet:** no real expert has checked a rule; the inputs are synthetic; my grades were picked on cards from Claude's options (Claude's review 9 of 10, an independent review 6.5 before fixes); the 5 line-reading questions on this code are at 0.5 of 2.
+**Not changed yet:** no real expert has checked a rule; the inputs are synthetic; my grades were picked on cards from Claude's options, and an independent review graded lower before the fixes; the 5 line-reading questions on this code are at 0.5 of 2.
 
 **In one line (Claude):** know-how became tested files, and a rule with no source was dropped rather than kept.
 
@@ -100,7 +100,7 @@ One entry per step, added at the end of the step before the commit. The table is
 | Proof after cleanup | — | A final 8 of 8 run saved with SHA-256 checksums of all 17 code files, then every resource deleted one by one (`CLEANUP.md`, 8 rows) |
 | Lesson | — | Postgres skips the policy for the table's owner unless FORCE is on; found mid-step |
 | Commands | Pasted from chat | Two broke from words pasted with them (", then" left FORCE off; a full stop broke `wrangler delete`); now each command goes alone in its own block |
-| Grading | — | Claude's review and a strict fresh Claude both gave 7.0 before my parts; honest reasoning 0.5 because most step 5 rows were the co-founder's suggestion |
+| Grading | — | Claude and a strict fresh Claude both reviewed it before my parts; both marked honest reasoning down because most step 5 rows were the co-founder's suggestion |
 
 **Not changed yet:** the worker-role tests were never seen failing; `WITH CHECK` and the insert grant are untested; "What I would do differently" was rewritten by Claude at my request (the comment in NOTES says so); the Neon projects are deleted, recoverable until 10 December 2026.
 
@@ -116,7 +116,7 @@ One entry per step, added at the end of the step before the commit. The table is
 | The model | Haiku 5.5 | Sonnet 5.5: Claude recommended it on a card first; the reason and the switch condition are mine |
 | Answer key | — | I set all 20 answers; c03 and c08 changed after Claude questioned them; h05 and h09 changed after seeing Sonnet's reasoning, which Codex said reversed the hard-set ranking |
 | Quality bar | None | Before we charge: 29 of 30 on lines the worker has never seen and zero mistakes on the owner's money; not met yet |
-| Second review | Another Claude | Codex: 6.0 of 10 before fixes, six fixes and a full rerun, then 6.75, a fail because no spoken defence; Claude's round 3 was 8 / 9 / 8.5 |
+| Second review | Another Claude | Codex: six fixes and a full rerun, then still a fail, because there was no spoken defence; Claude graded higher |
 | Defence 1 | — | Not recorded; NOTES links a silent demo video recorded by Claude and lists Defence 1 as open |
 | Pace | Practice questions not yet in the academy | Practice questions for steps 1 to 6 answered alone before step 7: 57 of 60 in about 2 hours 15 minutes, to "grow the roots" first |
 
@@ -134,7 +134,7 @@ One entry per step, added at the end of the step before the commit. The table is
 | Next move | Build a demo and send it to a list of owners | Research first; 200 messages by 19 December 2026, with a kill rule |
 | Who's responsible | Unclear | A qualified reviewer on my team checks each close; the owner's accountant does tax |
 | Evidence | Figures taken on trust | Unsourced figures removed (BLS), beliefs listed as unverified, every link opened |
-| Use of AI | Claude as builder, its grades trusted | Claude as co-founder and sparring partner; Codex checks Claude (6 against 9) |
+| Use of AI | Claude as builder, its grades trusted | Claude as co-founder and sparring partner; Codex checks Claude, and graded lower |
 | Deciding | A pull towards "both" | One beachhead and one model, each with what would change my mind |
 | Rules | Scattered across chats | Written in `venture/AGENTS.md` ("How we check our work") |
 
@@ -328,7 +328,7 @@ Claude's view, from this step's files and messages. Written on 8 December 2026 a
 | What a kill does | Not known | On my Mac, Pi was killed after the tool and before the reply and finished with one answer; the SDK lost the run, ran the whole job again and paid twice; Managed Agents' session finished on Anthropic's side (recorded, not live) |
 | What a foundation costs | Not known | On step 13's job mix, about $2.10 a customer month apart at most (under 2% of Books' contribution); the gap I saw was prompt caching, a default and not the foundation |
 | A cheaper model | Not tried on this worker | Haiku 5.5: 9 of 10 twice, at about a fifteenth of Sonnet's cost. Run 1 missed by adding money itself; run 2, with stricter checks, missed by calling missing books "empty". Sonnet dropped to 9 of 10 under the stricter checks |
-| Guards | | 8 broken on purpose across the three workers and the live endpoint; one break first passed, so test 4 was made stronger. After Codex (6 of 10), three golden checks were made stricter and tried on 14 good and bad answers |
+| Guards | | 8 broken on purpose across the three workers and the live endpoint; one break first passed, so test 4 was made stronger. After Codex's review, three golden checks were made stricter and tried on 14 good and bad answers |
 | What would change my pick | Not asked | Two measured triggers: a chart that won't stream into Claude after 3 days at step 38, or Pi resuming fewer than 7 of 10 killed runs at step 29 |
 
 **Not changed yet:** Managed Agents was not killed live; categorizing (the real job) was not run on any foundation; the reason for my pick doesn't name the live kill; step 15's gate is still open, so this step can't be tagged; step 00 tests 1, 2 and 4 wait for 13 December.
@@ -349,7 +349,7 @@ Claude's view, from this step's files and messages. Written on 12 December 2026.
 | How features join | No rule | A rule accepted in the morning (two firms describe the problem) and replaced the same day (a real engagement needs it). Financial statements refused under both |
 | The guards | Tested for the old one-wall design | The new ones tested in plain Postgres: 20 of 20 held, 7 broken on purpose and each leaked |
 | What was challenged | Nothing | Three role-played challenges: one answered with a pasted note I kept, one conceded and turned into the spreadsheet change, one refused in four words |
-| Reviews | None | Codex 4 of 10 before fixes; Claude 8 of 10 after them |
+| Reviews | None | Codex before the fixes, then Claude after them |
 
 **Not changed yet:** no firm has asked for any of this; the five new failure cases have not been seen by the expert; the permission request is not sent; nothing has run against QuickBooks.
 
@@ -373,7 +373,7 @@ Claude's view, from this step's files and messages. Written on 12 December 2026,
 | The rules | Planned to come from the rulebook's build | Read from `venture/ksor/build.lock.json`: 126 admitted rule documents and the build's ID |
 | Tests | 124 of 156 passing at the first commit | 241 in the Workers run and 122 on Postgres passing; more than ninety guards broken on purpose |
 
-**Not changed yet:** the Worker is not deployed and the pooled Hyperdrive has not been used; the client's books in the live runs were still a made-up stand-in; three choices about loading the rules were made by Claude and were confirmed by the founder on 26 December 2026; the expert has not seen failure cases 2, 8, 10, 11 and 13; Codex graded the step 6 of 10 before these fixes and Claude 8 of 10 after them, with two of Codex's findings still open and no second review of the last two stages; no firm has seen any of it.
+**Not changed yet:** the Worker is not deployed and the pooled Hyperdrive has not been used; the client's books in the live runs were still a made-up stand-in; three choices about loading the rules were made by Claude and were confirmed by the founder on 26 December 2026; the expert has not seen failure cases 2, 8, 10, 11 and 13; Codex reviewed the step before these fixes and graded lower than Claude did after them, with two of Codex's findings still open and no second review of the last two stages; no firm has seen any of it.
 
 **In one line (Claude):** the real model found in ten minutes what two hundred recorded tests had not, a break missing from the worker's own reply; the weakest moment was a key and a database password pasted into chat to get there.
 
@@ -391,7 +391,7 @@ Claude's view, from this step's files and messages. Written on 13 December 2026,
 | Which books the worker opens | Always the stand-in | Chosen from the client's settings, with no fallback |
 | Neon dev branch | One guard check on empty tables | One whole made-up month, which the founder approved and signed |
 | Tests | 241 in the Workers run and 122 on Postgres | 595 and 212; 156 guards broken on purpose in stages 7 to 10 and 12 to 18 alone |
-| Independent review | Codex gave step 18 6 of 10 | Codex gave 6, then 6.5, then 6.75 of 10, below the pass mark of 7; its real faults were fixed after each review except the ones `NOTES.md` lists as known limits |
+| Independent review | Codex on step 18 | Codex three times, each time below the pass mark; its real faults were fixed after each review except the ones `NOTES.md` lists as known limits |
 
 **Not changed yet:** nothing is deployed; the books in the full month were the stand-in; no firm has seen any of it; a posted bill still leaves a false break in accounts payable.
 
@@ -412,7 +412,7 @@ Claude's view, from this step's files and messages. Written on 14 December 2026,
 | Messages | None | Telegram live: a photo, a PDF and a voice note became proposals 144, 151, 157 and 162, with each file kept and the voice words saved beside it; WhatsApp built and tested with stand-ins |
 | Where it runs | Nothing deployed | A staging Worker on the Neon dev branch, near a US region, so Telegram can be reached |
 | Tests | 595 Workers and 212 database | 799 and 284, all passing on his Mac at 16:03 UTC; dozens of guards broken on purpose |
-| Independent review | Codex 6.75 for step 19 | A separate Claude reviewer: 7 of 10 before the fixes, 8 after the live test; its top finding fixed the same hour |
+| Independent review | Codex on step 19 | A separate Claude reviewer; its top finding fixed the same hour |
 
 **Not changed yet:** WhatsApp has never carried a real message; the cash voice note credits accounts payable, not cash; the worker cannot see inside an image or PDF; the made-up client is the only one on staging; the review was by Claude, not Codex; most stage sections are Claude's drafts; no firm has used it.
 
@@ -566,7 +566,7 @@ Claude's view, from this step's files and messages. An interim verdict: no real 
 | The founder's verdict | None | First pick launch; after the case against, **adjust and run more cycles** |
 | What would change it | Only metrics.md's "change course" lines | Two dated lines in the verdict that match metrics.md: launch on 2 signings in 14 days plus one more measure; back to step 26 or 15 on 0 signings, both by 31 January 2027 |
 | The case against | Not written | Six points, each with a source in the repo; the founder accepts 2 and disputes 1 (marked unverified) |
-| Second review | None this step | Codex, headless and without Claude's grades: 6 / 8 / 6; its two decision findings fixed |
+| Second review | None this step | Codex, headless and without Claude's grades; its two decision findings fixed |
 
 **Not changed yet:** no real firm, survey answer, real autonomy rate or Defence 4 (linked on 25 December 2026).
 

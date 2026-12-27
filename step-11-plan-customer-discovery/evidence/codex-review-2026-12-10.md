@@ -1,22 +1,22 @@
 # Codex review of step 11 (10 December 2026)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened and that my first name, which the report quoted once from a message draft, is replaced with "[first name]" (changed by Claude on 10 December 2026). Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened and that my first name, which the report quoted once from a message draft, is replaced with "[first name]" (changed by Claude on 10 December 2026). Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-**4.5/10 — fail.** It falls below 7 and also triggers the rubric’s automatic fail for committed personal details.
+**[score removed] — fail.** It falls below 7 and also triggers the rubric’s automatic fail for committed personal details.
 
 I graded the working tree, including the 10 December revisions. Uncommitted edits receive **no deduction**. I changed no files.
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | 1.5/2 | There is a documented rehearsal, audit and tracker. The private lead-list counts cannot be independently checked from this submission, and the founder’s source checks remain blank. Customer interviews are not required to pass this planning step. |
-| Builds what the step asks | 1/2 | The artifacts exist, but the practices’ guide was not written by the founder first. Current instructions remain inconsistent. |
-| Tested and measured | 1/2 | The current tracker validator passes. Interview coverage still has gaps, and the expanded guide has no demonstrated complete rehearsal. |
-| Honest reasoning | 0.5/1 | The main decision records the founder’s choice and the alternative. Five later reasons remain unwritten, and important sampling decisions remain unresolved. |
-| Safety, privacy and spend | 0/2 | A real first name remains in a committed file outside the permitted founder biography. Other privacy and consent gaps remain below. |
-| NOTES | 0.5/1 | Some required passages are the founder’s words; the account of the work and deviations is AI-written, and part of the reflection is an AI option. |
-| **Total** | **4.5/10** | **Fail; automatic-fail condition also applies.** |
+| Real evidence | [score removed] | There is a documented rehearsal, audit and tracker. The private lead-list counts cannot be independently checked from this submission, and the founder’s source checks remain blank. Customer interviews are not required to pass this planning step. |
+| Builds what the step asks | [score removed] | The artifacts exist, but the practices’ guide was not written by the founder first. Current instructions remain inconsistent. |
+| Tested and measured | [score removed] | The current tracker validator passes. Interview coverage still has gaps, and the expanded guide has no demonstrated complete rehearsal. |
+| Honest reasoning | [score removed] | The main decision records the founder’s choice and the alternative. Five later reasons remain unwritten, and important sampling decisions remain unresolved. |
+| Safety, privacy and spend | [score removed] | A real first name remains in a committed file outside the permitted founder biography. Other privacy and consent gaps remain below. |
+| NOTES | [score removed] | Some required passages are the founder’s words; the account of the work and deviations is AI-written, and part of the reflection is an AI option. |
+| **Total** | **[score removed]** | **Fail; automatic-fail condition also applies.** |
 
 **Problems with the questions and tests**
 

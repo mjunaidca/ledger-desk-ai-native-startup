@@ -1,15 +1,15 @@
-Codex review (codex-cli 0.175.0, read-only), run in Terminal on the founder's Mac on 10 December 2026 at about 07:26 to 07:28 UTC (the run log's own timestamps); full run log not kept because it held local paths. Only the final verdict is kept below, with local paths shortened to ~.
+Codex review (codex-cli 0.175.0, read-only), run in Terminal on the founder's Mac on 10 December 2026 at about 07:26 to 07:28 UTC (the run log's own timestamps); full run log not kept because it held local paths. Only the final verdict is kept below, with its scores removed and local paths shortened to ~.
 
-**Step 8 v2 earns 6.5/10. The pass mark is 7.** I graded the current working tree and used the saved build output and matching lock ID for test evidence. I did not rerun the gate. I accepted the founder’s report of the expert’s approval as stipulated. The decision log, founders document, KSoR About page and sampled rules consistently identify that report as the source.
+**Step 8 v2 earns [score removed]. The pass mark is 7.** I graded the current working tree and used the saved build output and matching lock ID for test evidence. I did not rerun the gate. I accepted the founder’s report of the expert’s approval as stipulated. The decision log, founders document, KSoR About page and sampled rules consistently identify that report as the source.
 
 | Rubric | Score | Basis |
 |---|---:|---|
-| Real evidence | 2/2 | The expert’s rulebook is present, its SHA-256 matches, and the build output is traceable. |
-| Builds what the step asks | 0.75/2 | Ownership and KSoR are in place. The submission lacks twenty approved rules with worked examples and a contract signed by the current expert. |
-| Tested and measured | 1.5/2 | The saved run shows 143 admissions and nine passing checks. The guard-break control fails as expected. The tests do not establish exact section matching or authenticate the actor. |
-| Honest reasoning | 0.75/1 | The founder’s choices and alternatives are recorded. The v2 completion table gives credit for a historical signature. |
-| Safety, isolation, privacy and spend | 1/2 | The policy restricts approval to the expert role, but a workspace writer can assert that role. |
-| NOTES in own words | 0.5/1 | The founder’s Done when and baseline reflection are present. Claude wrote the v2 account, and the founder’s v2 reflection is pending. |
+| Real evidence | [score removed] | The expert’s rulebook is present, its SHA-256 matches, and the build output is traceable. |
+| Builds what the step asks | [score removed] | Ownership and KSoR are in place. The submission lacks twenty approved rules with worked examples and a contract signed by the current expert. |
+| Tested and measured | [score removed] | The saved run shows 143 admissions and nine passing checks. The guard-break control fails as expected. The tests do not establish exact section matching or authenticate the actor. |
+| Honest reasoning | [score removed] | The founder’s choices and alternatives are recorded. The v2 completion table gives credit for a historical signature. |
+| Safety, isolation, privacy and spend | [score removed] | The policy restricts approval to the expert role, but a workspace writer can assert that role. |
+| NOTES in own words | [score removed] | The founder’s Done when and baseline reflection are present. Claude wrote the v2 account, and the founder’s v2 reflection is pending. |
 
 **Automatic-fail risks.** The approval bypass below could let an unapproved rule reach a machine surface. I found no evidence that it was used on the submitted rulebook. I found no committed identifying details or customer data, unrotated secret, cross-tenant exposure, fabricated evidence of the types listed in the rubric, copied student work, or unapproved or duplicate customer action in the reviewed material. [SUBMITTING.md §9](~/…/learn-ai-native-startup/SUBMITTING.md:132)
 

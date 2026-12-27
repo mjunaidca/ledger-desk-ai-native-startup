@@ -26,15 +26,15 @@ One pass by Codex, read-only, on the corrected code (the code of commit f591e37,
 
 **Isolation and source checks.** I found no path in the current application for one firm or client to read another’s learning rows or suggestions. I found no direct path by which standalone document text, chat text, or a worker guess becomes a counted job. Finding 2 covers supplier text carried through an approved entry.
 
-## Section 9 grade — 5/10, below the 7/10 pass mark
+## Section 9 grade — [score removed], below the 7/10 pass mark
 
 | Criterion | Score | Evidence |
 |---|---:|---|
-| Real evidence | **2/2** | Run 4 records live model calls on the two required synthetic firms, six candidate passes, one rejection, unchanged memory during dreaming, and $0.0145 in measured model cost. |
-| Builds what the step asks | **1/2** | Experience, pgvector memory, the weekly Workflow, and a gate are present. Promptfoo qualifies models separately from the Workflow. The reviewer approval flow, the recurring-procedure KSoR draft path, and the final commit, tag, and push are **not done yet**. The rules-commit ordering was missed. |
-| Tested and measured | **2/2** | Saved evidence records 37 initial failures, 52 detected guard breaks, and the measured two-firm run. `NOTES.md` reports 2,909 cloud test passes. I did not rerun the suite. The coverage gaps above limit what those results prove. |
-| Honest reasoning | **0/1** | The log discloses who made the choices and when. The founder-first decision and the founder’s reasons for the lesson decisions are **not done yet**. |
-| Safety, isolation, privacy and spend | **0/2** | Tenant scoping and spend checks are present. The memory approval boundary accepts an asserted reviewer ID, paid calls can repeat, and judge output can be retained without masking. The approval defect hits §9’s automatic-fail rule for a side effect without the required approval. |
-| `NOTES.md` | **0/1** | The “Done when” and practice record are present. The three founder reflection lines are blank, and the founder’s own account of what they would do differently is **not done yet**. |
+| Real evidence | **[score removed]** | Run 4 records live model calls on the two required synthetic firms, six candidate passes, one rejection, unchanged memory during dreaming, and $0.0145 in measured model cost. |
+| Builds what the step asks | **[score removed]** | Experience, pgvector memory, the weekly Workflow, and a gate are present. Promptfoo qualifies models separately from the Workflow. The reviewer approval flow, the recurring-procedure KSoR draft path, and the final commit, tag, and push are **not done yet**. The rules-commit ordering was missed. |
+| Tested and measured | **[score removed]** | Saved evidence records 37 initial failures, 52 detected guard breaks, and the measured two-firm run. `NOTES.md` reports 2,909 cloud test passes. I did not rerun the suite. The coverage gaps above limit what those results prove. |
+| Honest reasoning | **[score removed]** | The log discloses who made the choices and when. The founder-first decision and the founder’s reasons for the lesson decisions are **not done yet**. |
+| Safety, isolation, privacy and spend | **[score removed]** | Tenant scoping and spend checks are present. The memory approval boundary accepts an asserted reviewer ID, paid calls can repeat, and judge output can be retained without masking. The approval defect hits §9’s automatic-fail rule for a side effect without the required approval. |
+| `NOTES.md` | **[score removed]** | The “Done when” and practice record are present. The three founder reflection lines are blank, and the founder’s own account of what they would do differently is **not done yet**. |
 
 No files changed. No tests or paid evals run. Files read: 69 unique review inputs, 0 referenced from prior-session memory.

@@ -1,6 +1,6 @@
-# Codex's answer (45, the release up to step 46), 26 December 2026, unchanged except that links to this Mac's folders became plain file names
+# Codex's answer (45, the release up to step 46), 26 December 2026, unchanged except that its scores are removed and links to this Mac's folders became plain file names
 
-**Hold the merge. Step 45 scores 4.5/10, or 5.5/10 with the missing founder-written lines filled in.** The chat can file a correction without evidence that the preparer asked for that move. A correction can also touch accounts the approved rule reserves for forms, and retrying a webhook registration can send the same event twice. QuickBooks has separate blockers and should stay off.
+**Hold the merge. Step 45 scores [score removed], or [score removed] with the missing founder-written lines filled in.** The chat can file a correction without evidence that the preparer asked for that move. A correction can also touch accounts the approved rule reserves for forms, and retrying a webhook registration can send the same event twice. QuickBooks has separate blockers and should stay off.
 
 I reviewed the requested commits offline and read-only. I checked the saved test output against the test code. The tests and services were not rerun. One search surfaced two lines from an excluded section. I did not use them in the review.
 
@@ -41,13 +41,13 @@ I reviewed the requested commits offline and read-only. I checked the saved test
 
 | Section 9 criterion | Points | Reason |
 | --- | ---: | --- |
-| Evidence | **1/2** | Traceable sandbox, staging and paid runs. Zero of twenty real expert cases and no customer using the integration. |
-| Builds what is asked | **1.25/2** | The CI suite and intake process, documented integration, scorecard, pivot measures, growth measures and mirror rule are present. Expert-approved updates for failed real cases, the full sandbox contract, a qualified model-provider rehearsal and a marketplace start date are missing. The platform rehearsal finished a month with open items after the client had already been added. |
-| Tested and measured | **1/2** | Substantial recorded tests, with defensible reporting of the paid comparisons. Four sandbox checks were skipped, the latest move-by-chat model path remains untried, and the latest evidence reports two database-suite script failures. |
-| Honest reasoning | **0.75/1** | The documents disclose the negative results and distinguish simulated evidence. The founder made an initial choice. The final choice, scores and thresholds were proposed by Claude and accepted, and the independent first scoring was skipped. |
-| Safety and isolation | **0.5/2** | Firm and client checks, individual human approval for chat corrections, and signed event scope are in place. The correction, duplicate-send and handover gaps remain. |
-| Founder’s own notes | **0/1** | Credit for the founder’s own account is still missing. The notes say the reflection lines were chosen from Claude’s options, and the review copy omits the grade lines. |
-| **Total** | **4.5/10** | **5.5/10** if the missing notes are supplied in the founder’s own words and everything else stays as reviewed. |
+| Evidence | **[score removed]** | Traceable sandbox, staging and paid runs. Zero of twenty real expert cases and no customer using the integration. |
+| Builds what is asked | **[score removed]** | The CI suite and intake process, documented integration, scorecard, pivot measures, growth measures and mirror rule are present. Expert-approved updates for failed real cases, the full sandbox contract, a qualified model-provider rehearsal and a marketplace start date are missing. The platform rehearsal finished a month with open items after the client had already been added. |
+| Tested and measured | **[score removed]** | Substantial recorded tests, with defensible reporting of the paid comparisons. Four sandbox checks were skipped, the latest move-by-chat model path remains untried, and the latest evidence reports two database-suite script failures. |
+| Honest reasoning | **[score removed]** | The documents disclose the negative results and distinguish simulated evidence. The founder made an initial choice. The final choice, scores and thresholds were proposed by Claude and accepted, and the independent first scoring was skipped. |
+| Safety and isolation | **[score removed]** | Firm and client checks, individual human approval for chat corrections, and signed event scope are in place. The correction, duplicate-send and handover gaps remain. |
+| Founder’s own notes | **[score removed]** | Credit for the founder’s own account is still missing. The notes say the reflection lines were chosen from Claude’s options, and the review copy omits the grade lines. |
+| **Total** | **[score removed]** | **[score removed]** if the missing notes are supplied in the founder’s own words and everything else stays as reviewed. |
 
 Both scores are below 7. The repeatable webhook side effect also meets the automatic-fail condition in the rubric. SUBMITTING.md:121 (`SUBMITTING.md:121`)
 

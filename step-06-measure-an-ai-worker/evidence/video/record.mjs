@@ -196,7 +196,7 @@ await overlay(p, "h05 (chargeback) and h09 (cash deposit): answer key changed fr
 await wait(14000); await smoothScroll(p, 1500, 16000); await wait(12000);
 
 await p.goto(codexPage);
-await overlay(p, "Codex's review, saved before the checker fix (provisional grade 6.0/10). The re-run's report adds a trajectory check, a judge-error column and a freeze record.");
+await overlay(p, "Codex's review, saved before the checker fix. The re-run's report adds a trajectory check, a judge-error column and a freeze record.");
 await wait(10000); await smoothScroll(p, 2200, 26000); await wait(4000);
 
 await p.goto(end); await overlay(p, ""); await wait(7000);

@@ -1,6 +1,6 @@
-# Codex's answer (46, the release up to step 46), 26 December 2026, unchanged except that links to this Mac's folders became plain file names
+# Codex's answer (46, the release up to step 46), 26 December 2026, unchanged except that its scores are removed and links to this Mac's folders became plain file names
 
-**Hold the Step 46 merge as submitted.** Haiku met all four marks on the saved test, but the live support path can still file a serious report without alerting anyone. The notification code can also send the same alert twice after an uncertain delivery, which section 9 treats as an automatic fail. The rubric score is **5/10 now, 6/10 if only the founder’s blank lines are filled in**. The real week away is still pending. Grading rubric (`SUBMITTING.md:121`)
+**Hold the Step 46 merge as submitted.** Haiku met all four marks on the saved test, but the live support path can still file a serious report without alerting anyone. The notification code can also send the same alert twice after an uncertain delivery, which section 9 treats as an automatic fail. The rubric score is **[score removed] now, [score removed] if only the founder’s blank lines are filled in**. The real week away is still pending. Grading rubric (`SUBMITTING.md:121`)
 
 ## Findings, worst first
 
@@ -35,13 +35,13 @@ The second review’s urgency repair is present. Over-cap urgent cases get a mes
 
 | Section 9 criterion | Now | Founder lines filled | Reason |
 |---|---:|---:|---|
-| Real evidence | 0.5/2 | 0.5/2 | The paid test is a traceable real model run. The workers are unreleased and the away-week log is empty. The calendar exception requires the rest to be ready and the week booked with a partner or helper. |
-| Builds what is asked | 1.5/2 | 1.5/2 | The bottleneck map, two workers, contracts, and escalation code exist. Live handoff and away-week preparation are incomplete. |
-| Tested and measured | 1.5/2 | 1.5/2 | The tests exercise both workers, and the four paid marks check out. Live delivery, simultaneous wake-ups, and the restart cases above remain unverified. |
-| Honest reasoning | 1/1 | 1/1 | The decision log records the founder’s first and final choices, the AI’s challenge, and what the solo run can show. |
-| Safety and isolation | 0.5/2 | 0.5/2 | Human authority checks and the case-text repair earn credit. Tenant binding, excess reads, and replay gaps remain. |
-| Founder’s notes | 0/1 | 1/1 | The founder’s reflection and other own-word evidence are incomplete. The second score assumes those entries are filled substantively. |
-| **Total** | **5/10** | **6/10** | **The duplicate-send automatic fail still applies.** |
+| Real evidence | [score removed] | [score removed] | The paid test is a traceable real model run. The workers are unreleased and the away-week log is empty. The calendar exception requires the rest to be ready and the week booked with a partner or helper. |
+| Builds what is asked | [score removed] | [score removed] | The bottleneck map, two workers, contracts, and escalation code exist. Live handoff and away-week preparation are incomplete. |
+| Tested and measured | [score removed] | [score removed] | The tests exercise both workers, and the four paid marks check out. Live delivery, simultaneous wake-ups, and the restart cases above remain unverified. |
+| Honest reasoning | [score removed] | [score removed] | The decision log records the founder’s first and final choices, the AI’s challenge, and what the solo run can show. |
+| Safety and isolation | [score removed] | [score removed] | Human authority checks and the case-text repair earn credit. Tenant binding, excess reads, and replay gaps remain. |
+| Founder’s notes | [score removed] | [score removed] | The founder’s reflection and other own-word evidence are incomplete. The second score assumes those entries are filled substantively. |
+| **Total** | **[score removed]** | **[score removed]** | **The duplicate-send automatic fail still applies.** |
 
 Decision log (`venture/docs/decision-log.md:1022`) · Founder notes (`step-46-the-company-runs-on-workers/NOTES.md:93`) · Week-away record (`venture/docs/operations/week-away.md:15`)
 

@@ -1,21 +1,21 @@
 # Codex review of step 10, fifth run (10 December 2026, finished at 09:09 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-# Step 10 grade — 6.5/10, fail
+# Step 10 grade — [score removed], fail
 
 The pass mark is **7/10**. I graded the working tree as it stands, including uncommitted changes, and edited no files. The uncommitted changes carry no deduction. Step 10 does not require customer interviews, and their absence carries no deduction.
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | **1.5/2** | The Census counts, advertised offers and individual complaints are traceable. The eligible buyer counts and obtainable shares remain assumptions. Several active rival descriptions still go beyond the evidence shown. |
-| Builds what the step asks | **1.75/2** | The six sections are present, and the expansion path now has three ordered markets after the beachhead. Charging and marketplace details remain incomplete. The current scale verdict is AI-written, and the source-check submission item is open. |
-| Tested and measured | **0/2** | The main calculations pass. The source test fails on both claim support and the founder’s own check. The rubric says, “A failed test outweighs everything else in this row.” |
-| Honest reasoning | **0.5/1** | The original rival decision records a founder-first choice and explicit acceptance after challenge. The revised scale choices were made by Claude under general delegation. That is disclosed, but the log also calls the choices closest to suggestions “I accepted” while saying the founder had yet to go through them. The expansion total also assumes distinct paying accounts without examining overlap. |
-| Safety, privacy and spend | **2/2** | I found no violation in the Step 10 material reviewed. |
-| NOTES | **0.75/1** | The founder supplied the opening brief, initial scale judgment, part of the activity account and reflections. Claude still wrote the main account of what was done and much of the account of the choices. |
+| Real evidence | **[score removed]** | The Census counts, advertised offers and individual complaints are traceable. The eligible buyer counts and obtainable shares remain assumptions. Several active rival descriptions still go beyond the evidence shown. |
+| Builds what the step asks | **[score removed]** | The six sections are present, and the expansion path now has three ordered markets after the beachhead. Charging and marketplace details remain incomplete. The current scale verdict is AI-written, and the source-check submission item is open. |
+| Tested and measured | **[score removed]** | The main calculations pass. The source test fails on both claim support and the founder’s own check. The rubric says, “A failed test outweighs everything else in this row.” |
+| Honest reasoning | **[score removed]** | The original rival decision records a founder-first choice and explicit acceptance after challenge. The revised scale choices were made by Claude under general delegation. That is disclosed, but the log also calls the choices closest to suggestions “I accepted” while saying the founder had yet to go through them. The expansion total also assumes distinct paying accounts without examining overlap. |
+| Safety, privacy and spend | **[score removed]** | I found no violation in the Step 10 material reviewed. |
+| NOTES | **[score removed]** | The founder supplied the opening brief, initial scale judgment, part of the activity account and reflections. Claude still wrote the main account of what was done and much of the account of the choices. |
 
 Rubric and file references below use the current working-tree line numbers. [SUBMITTING.md](SUBMITTING.md:121) · [Step README](step-10-market-and-competitors/README.md:252) · [market.md](venture/docs/market.md) · [link-check.md](step-10-market-and-competitors/link-check.md) · [NOTES.md](step-10-market-and-competitors/NOTES.md) · [decision-log.md](venture/docs/decision-log.md) · [founder-journey.md](venture/docs/founder-journey.md)
 

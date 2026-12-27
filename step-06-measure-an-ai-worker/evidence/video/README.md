@@ -18,7 +18,7 @@
 | 1:15 | `eval-report.md` summary tables | Category by code, reason by judge, cost per job, held-out kept separate |
 | 1:50 | c08 cost by hand | 1,653 × $2/M + 123 × $10/M = $0.004536 ≈ $0.00454 (the report's figure); first run was 1,653 / 111, $0.00442 |
 | 2:25 | h05 and h09 | Key changed 4000 → 6090 after the first run; in the re-run Haiku said 4000 on both, Sonnet said 6090 |
-| 3:10 | Codex review | Saved before the checker fix, provisional 6.0/10; the re-run's report adds the trajectory check, judge-error column and freeze record |
+| 3:10 | Codex review | Saved before the checker fix; the re-run's report adds the trajectory check, judge-error column and freeze record |
 | 4:00 | End card | Where every number came from; the honesty label again |
 
 Note: the brief asked for c08 at 1,653 in / 111 out. Those were the first run's numbers; the video uses the re-run's 1,653 / 123 and shows the first run's figures under the sum.

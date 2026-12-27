@@ -1,6 +1,6 @@
 codex-cli 0.174.0 (model gpt-6-astra, from ~/.codex/config.toml) · 2026-12-04 · run from the repo root: codex exec --sandbox read-only --color never -o <scratchpad>/codex-last.md "You are an independent, strict reviewer for step 6 of an academy (read AGENTS.md and step-06-measure-an-ai-worker/README.md, especially Testing targets and Submission checklist, and SUBMITTING.md section 9 rubric). Review the uncommitted work: run `git status` and `git diff`, and read venture/toolkit/tiny-worker/{golden/cases.jsonl,golden/hard.jsonl,golden/README.md,eval/provider.ts,eval/load-cases.ts,scripts/report.ts,src/prices.ts,src/worker.ts,promptfooconfig.yaml,eval-report.md}, venture/docs/decision-log.md (the step 6 rows at the end), and step-06-measure-an-ai-worker/NOTES.md (not finished yet). Do not run anything that calls a paid API. Report: (1) bugs or wrong numbers in the eval or report code, with file and line; (2) whether code checks are used wherever exact checking is possible and the judge only for the rest; (3) whether the held-out score is honest (held-out cases never used for tuning; answer-key changes after a run disclosed); (4) any secret, personal detail or real customer data in the diff; (5) what is missing against the step's checklist; (6) a grade out of 10 per rubric line, with evidence. Be specific and blunt; no praise padding."
 
-**Provisional grade: 6.0/10. Step 6 does not pass yet: Defence 1 is missing, and the evaluation has scoring defects.** The worker’s imperfect accuracy is not itself a step failure; inaccurate or incomplete measurement is.
+**Provisional grade: [score removed]. Step 6 does not pass yet: Defence 1 is missing, and the evaluation has scoring defects.** The worker’s imperfect accuracy is not itself a step failure; inaccurate or incomplete measurement is.
 
 I ran `git status`, `git diff`, `git diff --check`, and TypeScript checking. TypeScript and whitespace checks passed. No paid API calls or file changes were made.
 
@@ -82,12 +82,12 @@ Scores below distinguish each criterion’s **/10 assessment** from its official
 
 | Rubric line | Grade /10 | Weighted points | Evidence |
 |---|---:|---:|---|
-| Real evidence | 8 | 1.6/2 | Saved two-model results, token counts and pricing evidence; incomplete run provenance |
-| Builds what the step asks | 5 | 1.0/2 | Core artifacts exist; defence and substantial notes missing |
-| Tested and measured | 6 | 1.2/2 | Arithmetic and typecheck pass; scorer false positives and report error handling remain |
-| Honest reasoning | 6 | 0.6/1 | Relabeling disclosed; model preference depends on post-run adjudication, with overstrong “zero real misses” language |
-| Safety, isolation, privacy and spend | 7.5 | 1.5/2 | Synthetic inputs and bounded worker loop; spending threshold is incomplete and Console cap is asserted rather than evidenced here |
-| `NOTES.md` | 1 | 0.1/1 | Only “Done when” and a defence placeholder |
-| **Total** | | **6.0/10** | **Below 7; defence independently blocks passing** |
+| Real evidence | [score removed] | [score removed] | Saved two-model results, token counts and pricing evidence; incomplete run provenance |
+| Builds what the step asks | [score removed] | [score removed] | Core artifacts exist; defence and substantial notes missing |
+| Tested and measured | [score removed] | [score removed] | Arithmetic and typecheck pass; scorer false positives and report error handling remain |
+| Honest reasoning | [score removed] | [score removed] | Relabeling disclosed; model preference depends on post-run adjudication, with overstrong “zero real misses” language |
+| Safety, isolation, privacy and spend | [score removed] | [score removed] | Synthetic inputs and bounded worker loop; spending threshold is incomplete and Console cap is asserted rather than evidenced here |
+| `NOTES.md` | [score removed] | [score removed] | Only “Done when” and a defence placeholder |
+| **Total** | | **[score removed]** | **Below 7; defence independently blocks passing** |
 
 Files read: **28 unique**, including partial diff/result inspections; **14 referenced from memory**.

@@ -1,22 +1,22 @@
 # Codex review of step 13, second run (10 December 2026, about 07:05 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for the other three steps. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for the other three steps. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-**7/10. Passes the scoring threshold, but Step 13 is incomplete.** No customer interviews have happened. The step requires “at least five interviews in (you may start this step while waiting for the rest)” and a price set “from what interviewees spend today, with interview IDs.” Starting with zero was a deviation. The $149, $249 and $25 prices are planning guesses. [Step 13 README, line 61](step-13-price-it-before-you-build/README.md:61) · [Checklist, line 232](step-13-price-it-before-you-build/README.md:232)
+**[score removed]. Passes the scoring threshold, but Step 13 is incomplete.** No customer interviews have happened. The step requires “at least five interviews in (you may start this step while waiting for the rest)” and a price set “from what interviewees spend today, with interview IDs.” Starting with zero was a deviation. The $149, $249 and $25 prices are planning guesses. [Step 13 README, line 61](step-13-price-it-before-you-build/README.md:61) · [Checklist, line 232](step-13-price-it-before-you-build/README.md:232)
 
 I graded the working tree, including uncommitted edits, with no deduction for them. All 50 tests passed, TypeScript checking passed, and the report output matched the saved report body. The local `step-13-done` tag exists. Upstream sync and remote push remain unverified. I edited no files.
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | 1/2 | Measured categorization tokens and traceable public figures earn credit. Actual buyer spending and interview IDs are missing. Several pricing anchors remain unverified. |
-| Builds what the step asks | 1.5/2 | The latest report supplies full sensitivity for all three chosen plans, including token prices. The interview-based price and learner-written spec are still missing. |
-| Tested and measured | 1.5/2 | The suite passes, including negative contribution below cost. Most delivery inputs are guesses, and the new cost scenarios and report output have no automated checks. |
-| Honest reasoning | 0.5/1 | The founder’s pricing decision, alternatives and Claude’s challenge are documented. Some price comparisons and cost descriptions still go beyond their evidence. |
-| Safety, privacy and spend | 2/2 | The model and report run locally without paid calls or customer-facing actions. I found no secrets, personal details or customer data in the reviewed material. |
-| NOTES | 0.5/1 | The opening and reflection are attributed to the founder. The account of the work and the retrospective are Claude’s wording, and later updates come after the required closing reflection. |
-| **Total** | **7/10** | **Numerical pass. Interview prerequisite and price checklist item still open.** |
+| Real evidence | [score removed] | Measured categorization tokens and traceable public figures earn credit. Actual buyer spending and interview IDs are missing. Several pricing anchors remain unverified. |
+| Builds what the step asks | [score removed] | The latest report supplies full sensitivity for all three chosen plans, including token prices. The interview-based price and learner-written spec are still missing. |
+| Tested and measured | [score removed] | The suite passes, including negative contribution below cost. Most delivery inputs are guesses, and the new cost scenarios and report output have no automated checks. |
+| Honest reasoning | [score removed] | The founder’s pricing decision, alternatives and Claude’s challenge are documented. Some price comparisons and cost descriptions still go beyond their evidence. |
+| Safety, privacy and spend | [score removed] | The model and report run locally without paid calls or customer-facing actions. I found no secrets, personal details or customer data in the reviewed material. |
+| NOTES | [score removed] | The opening and reflection are attributed to the founder. The account of the work and the retrospective are Claude’s wording, and later updates come after the required closing reflection. |
+| **Total** | **[score removed]** | **Numerical pass. Interview prerequisite and price checklist item still open.** |
 
 ### Earlier review, finding by finding
 

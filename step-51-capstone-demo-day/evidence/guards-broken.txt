@@ -1,4 +1,4 @@
-Broken on purpose, 27 December 2026, on the release af88bb01 with the last pages of this step and Defence 7 linked.
+Broken on purpose, 27 December 2026, with the pages as corrected that evening. One break of the earlier 24 is gone, because the line it broke is gone.
 Command: node step-51-capstone-demo-day/evidence/break-capstone.mjs
 
 noticed: the $37 price becomes $370 (venture/docs/scale-gate.md: says "370", but venture/docs/pricing.md says "37" (^\| Price \| (\$\d+) a signed client month up to (\d+) transactions, (\)
@@ -16,7 +16,6 @@ noticed: production moved on, and the notes and the run didn't (step-51-capstone
 noticed: the notes name another build for production (step-51-capstone-demo-day/NOTES.md: says "ffffffff", but step-51-capstone-demo-day/evidence/last-release.md says "6a2b98c6" (^\| Production \| `(\w+)`)
 noticed: the isolation run was staging's (step-51-capstone-demo-day/evidence/production-cross-tenant-680dc900.txt: it doesn't say that it ran against production)
 noticed: the clean test run is gone (step-51-capstone-demo-day/NOTES.md: step-51-capstone-demo-day/evidence/tests-last-release.txt does not exist, and "The product's own tests, in full on)
-noticed: Codex's grade is raised on the gate's page (venture/docs/scale-gate.md: says "14.5", but step-51-capstone-demo-day/NOTES.md says "12.5" (after the fixes: ([\d.]+) out of 10 for the step and ([\d)
 noticed: a new figure with no source (venture/docs/scale-gate.md: "40%" has no source in this check, near "y until Part II is done.*** > It saves 40% of a reviewer's time.")
 noticed: a link that does not open (venture/docs/traction.md: link does not open: funnels.md)
 noticed: a link to a heading that isn't there (venture/docs/scale-gate.md: no such heading: ../../step-51-capstone-demo-day/NOTES.md#codexs-verdict)
@@ -25,7 +24,7 @@ noticed: the day for going back to Launch moves on one page only (venture/docs/s
 noticed: the day for asking 10 people moves on one page only (venture/docs/scale-gate.md: says "31 january", but venture/docs/gtm/pipeline.md says "15 february" (The first firm is asked by (\d+ January) and (\d+))
 noticed: an email address (venture/docs/evidence-trail.md: an email address)
 noticed: no list of assumptions (venture/docs/evidence-trail.md: no list of assumptions)
-24 of 24 noticed.
+23 of 23 noticed.
 right: with --filled, 0 open lines, 0 of them listed, exit 0.
 
 The production isolation suite, broken the same way on 26 December, on 1d921d89. Command, in venture/product: node scripts/break-guards-35.mjs "production suite"

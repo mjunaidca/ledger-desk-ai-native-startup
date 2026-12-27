@@ -1,26 +1,26 @@
 # Codex review of step 10, third run (10 December 2026, finished at 07:27 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for steps 10 and 11 or 9. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes, at the same time as the runs for steps 10 and 11 or 9. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-## Step 10 grade: 6.5/10 — Fail
+## Step 10 grade: [score removed] — Fail
 
 The pass mark is **7/10**. I graded the working tree, including uncommitted edits, and made no file changes. Uncommitted work and the absence of customer interviews incurred no deduction. The step requires desk research. The failed source test is the largest scoring issue. [Grading rubric](SUBMITTING.md:119)
 
 | Rubric part | Score | Basis |
 |---|---:|---|
-| Real evidence | **1.5/2** | Public counts, offers and complaints are traceable. The buyer filters, obtainable share, several rival details and actual buyer spend lack support. |
-| Builds what the step asks | **1.5/2** | All six sections and four rival tiers are present. The headline still foregrounds an unsupported obtainable-market figure, only one expansion market is chosen, and the current verdict is Claude’s wording. Some rival charging and marketplace information remains open. |
-| Tested and measured | **0/2** | The requested arithmetic passes. The source test still fails on claim support and on the required personal check. The rubric says, “A failed test outweighs everything else in this row.” |
-| Honest reasoning | **0.75/1** | The revisions identify who did the research, who chose the main rival, and where the assumptions are weak. Some conclusions still outrun their evidence, and the $10k target remains undefined. |
-| Safety, privacy and spend | **2/2** | I found no violation in the Step 10 material reviewed. |
-| NOTES | **0.75/1** | The founder supplied several required passages, and the reflection now ends the file. The main account of what was done is still explicitly Claude’s, and part of the difficulty reflection is wording selected on a card. |
-| **Total** | **6.5/10** | **Fail** |
+| Real evidence | **[score removed]** | Public counts, offers and complaints are traceable. The buyer filters, obtainable share, several rival details and actual buyer spend lack support. |
+| Builds what the step asks | **[score removed]** | All six sections and four rival tiers are present. The headline still foregrounds an unsupported obtainable-market figure, only one expansion market is chosen, and the current verdict is Claude’s wording. Some rival charging and marketplace information remains open. |
+| Tested and measured | **[score removed]** | The requested arithmetic passes. The source test still fails on claim support and on the required personal check. The rubric says, “A failed test outweighs everything else in this row.” |
+| Honest reasoning | **[score removed]** | The revisions identify who did the research, who chose the main rival, and where the assumptions are weak. Some conclusions still outrun their evidence, and the $10k target remains undefined. |
+| Safety, privacy and spend | **[score removed]** | I found no violation in the Step 10 material reviewed. |
+| NOTES | **[score removed]** | The founder supplied several required passages, and the reflection now ends the file. The main account of what was done is still explicitly Claude’s, and part of the difficulty reflection is wording selected on a card. |
+| **Total** | **[score removed]** | **Fail** |
 
 ## What happened to the earlier review’s findings
 
-The numbers follow the [6.25/10 rerun](step-10-market-and-competitors/evidence/codex-review-2026-12-10-rerun.md:22).
+The numbers follow the [[score removed] rerun](step-10-market-and-competitors/evidence/codex-review-2026-12-10-rerun.md:22).
 
 | # | Finding | Status now |
 |---|---|---|

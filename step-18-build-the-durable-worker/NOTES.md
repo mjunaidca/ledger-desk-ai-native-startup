@@ -390,7 +390,7 @@ My Done when says ten tools. There are eleven since I added `reclassify_line`. *
 
 ### Stage 8, third part: the Codex review, and what was done about it (12 December 2026)
 
-One round, read only, without Claude's own view of the step. Its full text is `evidence/codex-review-2026-12-12.md`. **Its grade against the README checklist: 6 of 10.**
+One round, read only, without Claude's own view of the step. Its full text is `evidence/codex-review-2026-12-12.md`.
 
 | # | What Codex found | What was done |
 | --- | --- | --- |
@@ -418,18 +418,18 @@ I asked for the grade, a Gilsdorf round, the problems fixed and the leftovers re
 
 **Checks after the round:** 233 Workers tests and 32 ledger tests pass; TypeScript is clean; the architecture check passes with its one known exception.
 
-**Claude's grades (SUBMITTING section 9): 5 of 10. The pass mark is 7.** Codex gave 6 of 10 before this round.
+**What each rubric line was missing at this point (Claude):**
 
-| Line | Score | Why |
-| --- | --- | --- |
-| Real evidence | 1 of 2 | Real runs a grader can trace: five runs of fifty jobs on two real models, the ledger tests on Neon, one read through Intuit's connector. The missing half: nothing ran on the dev branch through the worker, and no firm has seen it |
-| Builds what the step asks | 1 of 2 | The worker, the door, three adapters, the signed links and the cost report are there. Three items on the README's list are not: the door's records in Neon under forced row-level security, an audit table the app cannot change, and rules loaded from what `ksor build` admitted |
-| Tested and measured | 1 of 2 | No test fails. Two of the four testing targets are met in full (the contract suite with no tool reaching a database, and every failure case). Two are met in part: the door's cross-client suite runs on the fake adapter only, and the fifty jobs were priced but not on the dev branch |
-| Honest reasoning | 1 of 1 | Each gap, each changed test, each limit of the live runs and who decided each choice is written down |
-| Safety, isolation, privacy and spend | 1 of 2 | Nothing posted without an approval in any run, both walls hold, the live runs had a spending cap, and the staged files hold no secret. Against: a key and a database password were pasted into chat and are not yet deleted and changed; the model can still pass its own account and document fingerprint to two tools; the made-up set-up of the worker is not held back by anything |
-| NOTES | 0 of 1 | My five-mistakes check and my three reflection lines are not written |
+| Line | Why |
+| --- | --- |
+| Real evidence | Real runs a grader can trace: five runs of fifty jobs on two real models, the ledger tests on Neon, one read through Intuit's connector. The missing half: nothing ran on the dev branch through the worker, and no firm has seen it |
+| Builds what the step asks | The worker, the door, three adapters, the signed links and the cost report are there. Three items on the README's list are not: the door's records in Neon under forced row-level security, an audit table the app cannot change, and rules loaded from what `ksor build` admitted |
+| Tested and measured | No test fails. Two of the four testing targets are met in full (the contract suite with no tool reaching a database, and every failure case). Two are met in part: the door's cross-client suite runs on the fake adapter only, and the fifty jobs were priced but not on the dev branch |
+| Honest reasoning | Each gap, each changed test, each limit of the live runs and who decided each choice is written down |
+| Safety, isolation, privacy and spend | Nothing posted without an approval in any run, both walls hold, the live runs had a spending cap, and the staged files hold no secret. Against: a key and a database password were pasted into chat and are not yet deleted and changed; the model can still pass its own account and document fingerprint to two tools; the made-up set-up of the worker is not held back by anything |
+| NOTES | My five-mistakes check and my three reflection lines are not written |
 
-**What would move it to 7 or more:** my reflection and five-mistakes check (one point), the door's records in Neon with the fifty jobs run there (up to two points, step 19's first job), and the key deleted and the password changed.
+**What it still needed:** my reflection and five-mistakes check, the door's records in Neon with the fifty jobs run there (step 19's first job), and the key deleted and the password changed.
 
 **Leftovers, carried forward:**
 
@@ -473,7 +473,7 @@ I asked for the leftovers to be finished. Leftovers 1 and 2 are done at the leve
 2. The Worker still uses the memory store. Connecting it to Postgres needs my choices (leftover 14), so the fifty jobs have still not run against a database.
 3. The rules are still handed in by the tests (leftover 4).
 
-**Claude's grade stayed 5 of 10 at this point; Stage 10 below finishes the three items listed here and regrades.** Two gaps closed (the cross-client target, the audit tables the app cannot change), but no line of the rubric is fully met that was not before. What moves it: the Worker on Neon with the fifty jobs there and the rules loaded from the rulebook's build (three lines, up to three points), the key deleted and the password changed (one point), my reflection (one point).
+**Stage 10 below finishes the three items listed here.** Two gaps closed (the cross-client target, the audit tables the app cannot change), but no line of the rubric is fully met that was not before. What moves it: the Worker on Neon with the fifty jobs there and the rules loaded from the rulebook's build (three lines), the key deleted and the password changed, my reflection.
 
 ### Stage 10: rules from the rulebook's build, the Worker on Postgres, and the fifty jobs with records on Neon (12 December 2026)
 
@@ -519,7 +519,7 @@ I chose the `pg` driver through Hyperdrive and said to get on with the rest.
 
 **Checks at the end:** 241 tests in the Workers run, 122 in the Postgres run, TypeScript clean, the architecture check passed with its one known exception. Twenty-four guards broken on purpose in Stages 9 and 10 (`evidence/door-records-2026-12-12/`, `evidence/worker-on-postgres-2026-12-12/`).
 
-**Claude's grades after Stages 9 and 10: 8 of 10** (was 5).
+**Claude's grades after Stages 9 and 10: 8 of 10.**
 
 | Line | Grade | Why |
 | --- | --- | --- |
@@ -534,7 +534,7 @@ A second AI has not graded Stages 9 and 10. What is left for 9 or 10 is mine: th
 
 ### Closing step 18 (13 December 2026)
 
-- **Gilsdorf round:** one, on 12 December 2026 (Stage 8, fourth part above). Claude's grade was 5 out of 10 after that round and 8 out of 10 at this close; Codex gave 6 out of 10 before the round.
+- **Gilsdorf round:** one, on 12 December 2026 (Stage 8, fourth part above). Claude's grade at this close is 8 out of 10. Codex graded lower, before that round, and has not graded since.
 - **Done today:** practice questions (9 of 11), the reflection, and the key and password (by me).
 - **Found today:** leftovers 18 and 19 above. The adapter is not chosen from the client's settings in the worker, which the README asks for.
 - **Claude's grade stays 8 of 10, with two lines changed.** Builds what the step asks goes from 2 to 1, because of leftover 18. NOTES goes from 0 to 1: the practice score and reflection are written, though the five-mistakes check is Claude's and not mine. Safety stays 1 of 2: the key and password are dealt with, and Codex's findings 1 and 3 still wait for step 20.

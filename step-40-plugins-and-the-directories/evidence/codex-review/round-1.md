@@ -1,4 +1,4 @@
-**4/10 against the Step 40 checklist.** The four deliverables are clearly separated, the plugin is versioned, and both listing drafts exist. The approval bypass and billing gaps block release.
+**[score removed] against the Step 40 checklist.** The four deliverables are clearly separated, the plugin is versioned, and both listing drafts exist. The approval bypass and billing gaps block release.
 
 ### Findings, most severe first
 

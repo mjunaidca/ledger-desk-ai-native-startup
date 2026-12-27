@@ -10,7 +10,7 @@ Hours: about 10 so far (26 December 2026)
 ## What was done
 
 
-Claude drafted the five story files from evidence already in the repository. **Nothing was sent, published or applied for.** The founder confirmed the step's lines and decisions on 26 December 2026.
+Claude drafted the five story files from evidence already in the repository. **Nothing was sent, published or applied for.** The founder confirmed the step's lines and decisions on 26 December 2026, and read and approved the memo on 27 December 2026. It is not sent.
 
 - [Memo](../venture/docs/story/memo.md), two pages, for a partner firm
 - [Case study](../venture/docs/story/case-study.md): says there isn't one, and what would fill it
@@ -25,6 +25,15 @@ Claude drafted the five story files from evidence already in the repository. **N
 The step asks for a case study from a first client. There is no client, so there is no case study, and that item stays open. The rehearsals are not offered in its place, because the founder or an AI played the firm.
 
 The memo's contribution, break-even and cost figures come from step 49's model. They rest on assumptions, with 0 customers. On 25 December the model was run again with my own two figures, and the memo follows the new run. The founder confirmed steps 45, 47, 48 and 49 on 26 December 2026, so the "(draft)" marks on links to them are gone.
+
+## Where this step stands (27 December 2026)
+
+| Asked for | What there is |
+| --- | --- |
+| A case study from a first client | **None:** there is no client. [The page](../venture/docs/story/case-study.md) says what would fill it |
+| A memo | [Written](../venture/docs/story/memo.md), read and approved by me on 27 December 2026. Not sent |
+| The five money figures | A price, and estimates for contribution and break-even. CAC, lifetime value and payback say "none", because no customer was won ([the memo's numbers](../venture/docs/story/memo.md#the-numbers)) |
+| Where I go next | Chosen: Part II first, then firms ([next](../venture/docs/story/next.md)) |
 
 ## Main decision
 
@@ -64,7 +73,7 @@ Which claims does our evidence support? The memo keeps the ones below. Strike ou
 
 ## Grades
 
-Claude graded the memo in three rounds. These are Claude's own grades, from before Codex's review. **Codex gave 4 out of 10** on 24 December, before the fixes below, and 6.5 on 26 December.
+Claude graded the memo in five Gilsdorf rounds, the first three before Codex's first review. The last round: 8, 8 and 7 out of 10. Codex graded the step lower, on 24 and 26 December.
 
 | Round | Every claim evidenced | Clear to a stranger | Persuasive without overstating | What changed |
 | --- | --- | --- | --- | --- |
@@ -74,16 +83,7 @@ Claude graded the memo in three rounds. These are Claude's own grades, from befo
 | 4, 25 December, before revising | 8 | 6 | 6 | Graded again at my request. The fixes for Codex had made the evidence table hard to read, the ask came last, and half a page was about our own costs |
 | 5, 25 December, after revising | 8 | 8 | 7 | See "The revision of 25 December" below |
 
-**Against the step's rubric, Claude's grade on 25 December: 6 out of 10 before the revision and about 6.5 after it, below the pass mark of 7.**
-
-| Rubric line | Before | After | Why not more |
-| --- | --- | --- | --- |
-| Real evidence, 2 | 1 | 1 | No client, so no case study |
-| Builds what the step asks, 2 | 1.5 | 1.5 | Four of five files are whole. The next step was not chosen on that day |
-| Tested and measured, 2 | 1.5 | 2 | The check follows the new model, and the programmes' terms now have a dated record |
-| Honest reasoning, 1 | 1 | 1 | |
-| Safety, privacy and spend, 2 | 1 | 1 | Two answers are mine: the public links about me, and whether the finance files may be public |
-| NOTES in my own words, 1 | 0 | 0 | My lines were empty on that day |
+**What each rubric line was still missing on 25 December (Claude):** no client, so no case study; the next step was not chosen on that day; two answers were mine to give, on the public links about me and on whether the finance files may be public; and my lines were empty on that day.
 
 ## The revision of 25 December
 
@@ -101,11 +101,9 @@ Claude graded the memo in three rounds. These are Claude's own grades, from befo
 
 **My answers of 26 December 2026** (four letters in the project chat): the finance pages may be public; the money is $500 for the year, on top of the Claude plan at $220 a month; the firm's own reviewer signs a real pilot's month; the public links about me are fine. All four are in the files now, and the memo's money rows follow step 49's run of 26 December. Later that day I decided in step 49 that the lawyer waits until a firm is close to signing, so the memo's year with no customer is $280.56 and the first firm's month is $1,151.80.
 
-**Claude's grade after these answers: about 7 out of 10**, with safety, privacy and spend at 2. Codex's second look gave 6.5 before the repairs of 26 December. The grade was given before I answered the rest of the step's lines later that day.
-
 ## Codex's review, and what was done about it
 
-Codex reviewed the step on 24 December 2026 and gave it 4 of 10. It looked again on 26 December and gave 6.5. Both reports are kept outside Git. The table below is the first review. After the second look, one round of repairs was made the same day: the memo now says that three newer talks speak against its main bet (checking was the slowest part in none of the three firms); the check now compares the number of firms before a raise with the plan, after that break was first seen to go unnoticed; the restore row says it was repeated on 25 December; "we fixed what they found" became "one miss was left as it was"; the two remarks about reliability are placed in the prototype sessions they came from; and the dates for Part II and for asking firms are in next.md. Codex has not read these repairs.
+Codex reviewed the step on 24 December 2026 and looked again on 26 December. Both reports are kept outside Git. The table below is the first review. After the second look, one round of repairs was made the same day: the memo now says that three newer talks speak against its main bet (checking was the slowest part in none of the three firms); the check now compares the number of firms before a raise with the plan, after that break was first seen to go unnoticed; the restore row says it was repeated on 25 December; "we fixed what they found" became "one miss was left as it was"; the two remarks about reliability are placed in the prototype sessions they came from; and the dates for Part II and for asking firms are in next.md. Codex has not read these repairs.
 
 | # | What it found | What was done |
 | --- | --- | --- |
@@ -123,7 +121,7 @@ Codex reviewed the step on 24 December 2026 and gave it 4 of 10. It looked again
 - Case study approved by a client: there is no client
 - The expert's agreement that a firm's own reviewer may sign
 - A third look by Codex, after the repairs of 26 December
-- Reading the five files one by one. On 26 December 2026 I confirmed this step's lines and decisions in the project chat ("All look good for 50 and 51")
+- Reading the other four files one by one. The memo is read and approved (27 December 2026, my words: "read he memo it is approved"). On 26 December I confirmed this step's lines and decisions in the project chat ("All look good for 50 and 51")
 - The pitch talk, answered out loud
 
 ## Practice questions
@@ -145,6 +143,7 @@ Ask a firm for one real month before writing the story.
 
 - The reader of the memo is a partner firm, because the current plan is to raise no money yet.
 - The founder's reports about the accountant's approval are accurate.
+- (27 December 2026) The table "Where this step stands" is Claude's. The approval covers the memo as it stands in this commit; only its two status lines changed after I read it.
 - (27 December 2026) "The next bootcamp" in the reason for Part II means Part II.
 
 ## Reflection

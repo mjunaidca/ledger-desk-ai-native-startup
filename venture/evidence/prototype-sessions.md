@@ -2,6 +2,22 @@
 
 *Written up together on 11 December 2026 from what I reported in chat that day. The five sessions were part of the same informal talks as the step 12 interviews, on the evening of 10 December 2026, so the people and the privacy rules are the same as in those files. Consent for the sessions was verbal: each person agreed, in the talk, to be shown the prop and to my writing down what they did without names ("its verbal consent", my answer on 11 December 2026). No session was recorded, and my notes have no exact words, so the quotes below are my report of what was said. Both props use made-up data only.*
 
+## How these sessions were seen: my final account (27 December 2026)
+
+Asked which is true for the sessions of 10 December, I chose: **"I saw them use the page."** This is my final account. It replaces my answer of 25 December ("I sent the link and they told me afterwards"), which stays in full below.
+
+| Session | Page shown | Step 14's own prototype? | What the person did | Watched by me |
+| --- | --- | --- | --- | --- |
+| S-01 | Monday cash note | Yes | Moved around it easily | Yes, by the final account |
+| S-02 to S-05 | "Would you approve it?" | No, a page of the accountant check | Looked at it and stopped, without using it | Yes, by the final account |
+| S-06, 27 December | Monday cash note | Yes | Used it and approved both reminders while unsure | Yes, on a shared screen |
+
+**So the count is:** 6 sessions, all seen by me, 2 of them on the page step 14 built. None was with an HVAC owner or office manager.
+
+**What this rests on:** my word. No session was recorded and no summary line from the page was kept. The words "use the page" were in the answer I chose; what each person did is still what I reported on 11 December, and four of them stopped at the page. How I saw the sessions of 10 December, in the room or on a screen, isn't recorded.
+
+## The earlier answer of 25 December, kept as written
+
 **Correction, 25 December 2026** (my answer that day to "did you watch at least two of the five sessions live?": "I sent the link and they told me afterwards"; this paragraph was added by Claude, and everything written on 11 December is kept as it was). My two accounts of these sessions differ. On 11 December I said the CAs "just kept watching the screen and quit", which reads as seen. On 25 December I said "I sent the link and they told me afterwards". This is not settled, and I chose on 25 December to leave it so. Because it is not settled, no session is counted as watched live, and each "Did" line below may be what the person told me afterwards. My answer of 25 December named no session.
 
 **What in this file does not agree with the 25 December answer, left as written and not reconciled:**
@@ -12,8 +28,9 @@
 
 Which account holds for which session is not in my notes. No summary line pasted from the prop (what was tapped, and the seconds) is in this file for any session.
 
+## The six sessions
 
-**Added 27 December 2026:** a sixth session, [S-06](#s-06-the-monday-cash-note-a-ca-playing-the-owner-27-december-2026), is the first one counted as watched live. Everything above and below about "the five" is about S-01 to S-05 and stays as written.
+Below, "the five" means S-01 to S-05. [S-06](#s-06-the-monday-cash-note-a-ca-playing-the-owner-27-december-2026) came later, on 27 December 2026.
 
 What counts here is what each person **did**. What they said is kept apart, under "Said (opinion, not evidence)".
 
@@ -66,7 +83,7 @@ Two of the four people in S-02 to S-05 are CA interns (CA finalists), not qualif
 - **Who:** a CA, not an owner of a trades company. The page was made for owners. I had talked with this person before, so they are not a stranger.
 - **Consent, before the page was opened:** the words prepared for it say that notes are kept without a name, that they go in a public course project, and that the person can stop. Answer in my notes: "Yes, go ahead."
 - **Asked to do:** "You own a heating company with about 12 people", then to do what they'd really do. That is the task as it was prepared. To "Should I send it to both?" I answered "What would you do if I weren't here?"
-- **Watched live:** counted so, because my notes follow the person step by step and hold my answer to a question in the middle. Whether we were in the same room or on a shared screen is not recorded.
+- **Watched live:** yes, on a shared screen (my answer, 27 December 2026). My notes follow the person step by step and hold my answer to a question in the middle.
 
 **Did, in the order of my notes**
 
@@ -122,12 +139,12 @@ Step 14 asks for five sessions with people from the target profile, recorded as 
 
 **25 December 2026, after my answer "I sent the link and they told me afterwards":** my two accounts differ and are not settled (see the correction at the top), so "recorded as behaviour" can't be taken as behaviour I saw. My own decision of 7 December, at least 2 of the 5 watched live (decision log), is not shown as met: no session is counted as watched.
 
-**27 December 2026, with S-06:** one session is now counted as watched live. My decision of 7 December asked for at least 2, so it is still not met. S-06 is the second session on the Monday cash note, and still none is with an HVAC owner or office manager. The person fits the local accounting firm profile, not the owner profile.
+**27 December 2026, with my final account and S-06:** at least 2 of the 5 watched live, my decision of 7 December, is met by my final account. It rests on my word, not on a recording. S-06 is the second session on the Monday cash note, and still none is with an HVAC owner or office manager. The person fits the local accounting firm profile, not the owner profile.
 
 ## Assumed by Claude
 
-- (27 December 2026) S-06 was seen live. The notes read that way, and I didn't state it in so many words. If it wasn't, no session counts as watched.
+- (27 December 2026) The final account covers all five sessions of 10 December. I was asked about "the sessions of 10 December" together, not one by one.
 - (27 December 2026) "Pressed approve" means "Approve both reminders", the only approve button under the choice they tapped.
 - (27 December 2026) "The commercial one" is the job marked commercial, invoiced 18 days before.
-- (25 December 2026) Neither account is taken as the true one. Counting no session as watched is the cautious reading while the two differ.
+- (25 December 2026) On that day neither account was taken as the true one, so no session was counted as watched. My final account of 27 December settles it.
 - (25 December 2026) The three points listed as not agreeing are Claude's reading of the 11 December wording; I was not asked about each one.

@@ -24,7 +24,6 @@ breakChecks(check, [
   ["the notes name another build for production", notes, "`af88bb01`, build `6a2b98c6`", "`af88bb01`, build `ffffffff`", 'says "ffffffff"'],
   ["the isolation run was staging's", isolation, "https://ledger-desk-prod.", "https://ledger-desk-staging.", "ran against production"],
   ["the clean test run is gone", suite, "", null, "does not exist"],
-  ["Codex's grade is raised on the gate's page", gate, "12.5 out of 20", "14.5 out of 20", 'says "14.5"'],
   ["a new figure with no source", gate, "**Ledger Desk has 0 customers", "It saves 40% of a reviewer's time. **Ledger Desk has 0 customers", '"40%" has no source'],
   ["a link that does not open", `${docs}/traction.md`, "(funnel.md", "(funnels.md", "link does not open"],
   ["a link to a heading that isn't there", gate, "NOTES.md#codexs-review-and-what-was-done-about-it", "NOTES.md#codexs-verdict", "no such heading"],

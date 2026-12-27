@@ -1,8 +1,8 @@
-<!-- Second independent review by Codex (the other company's tool), 13 December 2026, read-only, on the staged version after Stages 12 to 15. Its words are unchanged; local folder paths are shortened. -->
+<!-- Second independent review by Codex (the other company's tool), 13 December 2026, read-only, on the staged version after Stages 12 to 15. Its words are unchanged; its scores are removed and local folder paths are shortened. -->
 
 ## 1. Submission checklist
 
-**Independent grade: 6.5/10.** The saved evidence shows a complete 15-step local Workflow using Neon dev records, synthetic books and recorded model answers. The staged code still has gaps in posting recovery, approval scope and event delivery. I reviewed the files and saved evidence without running tests, opening a network connection or changing files. Commit, tag and push are pending founder actions and carry no deduction.
+**Independent grade: [score removed].** The saved evidence shows a complete 15-step local Workflow using Neon dev records, synthetic books and recorded model answers. The staged code still has gaps in posting recovery, approval scope and event delivery. I reviewed the files and saved evidence without running tests, opening a network connection or changing files. Commit, tag and push are pending founder actions and carry no deduction.
 
 Paths beginning with `src/` or `test/` are relative to `venture/product/`. Checklist line numbers refer to [Step 19 README](step-19-workers-delegate-workflows-execute/README.md:251).
 
@@ -57,13 +57,13 @@ The saved evidence supports the local Neon-dev run and the reported Stage 15 tot
 
 | Rubric row | Score | Reason |
 |---|---:|---|
-| Real evidence | **2/2** | Traceable full local Workflow with Neon dev records, reviewer actions and saved step history. |
-| Builds what the step asks | **1/2** | The harness demonstrates the core. Normal setup, the owner-answer wait, report delivery and case-file provenance remain incomplete. |
-| Tested and measured | **1.5/2** | Saved local passes, failure-first evidence and measured step history. The final fixes lack a repeat Neon run, and important failure paths remain uncovered. |
-| Honest reasoning | **0.75/1** | The founder’s choices, the AI’s challenge and the two customer-loss discussions are recorded. The log says most placement reasons were worked out jointly and gives no separate founder reasoning for them. |
-| Safety, isolation, privacy and spend | **0.5/2** | The staged work has meaningful tenant and exact-payload checks. Approval can cross from a read-only export to a writable ledger, posting recovery can hide a failed entry, and duplicate costs remain possible with another writer. |
-| `NOTES.md` | **0.75/1** | Detailed, traceable notes with candid limits. The reflection’s wording is still shared work. |
-| **Total** | **6.5/10** | Below the 7-point pass mark. The posting-destination finding also implicates section 9’s automatic-fail rule for a side effect without the required approval. |
+| Real evidence | **[score removed]** | Traceable full local Workflow with Neon dev records, reviewer actions and saved step history. |
+| Builds what the step asks | **[score removed]** | The harness demonstrates the core. Normal setup, the owner-answer wait, report delivery and case-file provenance remain incomplete. |
+| Tested and measured | **[score removed]** | Saved local passes, failure-first evidence and measured step history. The final fixes lack a repeat Neon run, and important failure paths remain uncovered. |
+| Honest reasoning | **[score removed]** | The founder’s choices, the AI’s challenge and the two customer-loss discussions are recorded. The log says most placement reasons were worked out jointly and gives no separate founder reasoning for them. |
+| Safety, isolation, privacy and spend | **[score removed]** | The staged work has meaningful tenant and exact-payload checks. Approval can cross from a read-only export to a writable ledger, posting recovery can hide a failed entry, and duplicate costs remain possible with another writer. |
+| `NOTES.md` | **[score removed]** | Detailed, traceable notes with candid limits. The reflection’s wording is still shared work. |
+| **Total** | **[score removed]** | Below the 7-point pass mark. The posting-destination finding also implicates section 9’s automatic-fail rule for a side effect without the required approval. |
 
 [Grading rubric](SUBMITTING.md:119)
 

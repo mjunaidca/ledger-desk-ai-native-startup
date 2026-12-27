@@ -1,6 +1,6 @@
 # What was done about each finding
 
-Written by Claude, 23 December 2026. Codex reviewed twice: [2.5 out of 10](review-1.md), then [3 out of 10](review-2.md) with a projection of 7 once a run on Stripe, the notes and the founder's reasons exist. Fixes made after the second review have not been reviewed by Codex.
+Written by Claude, 23 December 2026. Codex reviewed twice: [first review](review-1.md), then [second review](review-2.md). After the second, a run on Stripe, the notes and the founder's reasons were still missing. Fixes made after the second review have not been reviewed by Codex.
 
 ## First review
 

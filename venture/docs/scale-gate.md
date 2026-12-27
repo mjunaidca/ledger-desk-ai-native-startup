@@ -108,9 +108,7 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 
 ## Second AI review
 
-Codex reviewed this page and the rest of the step on 24 December 2026, before the fixes listed in the [step's notes](../../step-51-capstone-demo-day/NOTES.md#codexs-review-and-what-was-done-about-it): 4.5 out of 10 for the step and 8.5 out of 20 for the capstone.
-
-It graded the whole step again on 26 December, after the fixes: 7 out of 10 for the step and 12.5 out of 20 for the capstone, still under the pass mark. Both reports are kept outside Git, so a reader can't check these figures here. Who else graded, and what, is in the [step's notes](../../step-51-capstone-demo-day/NOTES.md#grades).
+Codex reviewed this page and the rest of the step on 24 December 2026, before the fixes listed in the [step's notes](../../step-51-capstone-demo-day/NOTES.md#codexs-review-and-what-was-done-about-it). It read the whole step again on 26 December, after the fixes. Both times the capstone was under the pass mark. Both reports are kept outside Git. Our one grade is in the [step's notes](../../step-51-capstone-demo-day/NOTES.md#grades).
 
 ## Assumed by Claude
 

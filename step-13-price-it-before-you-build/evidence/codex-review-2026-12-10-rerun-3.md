@@ -1,22 +1,22 @@
 # Codex review of step 13, fourth run (10 December 2026, finished at 09:17 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-## Grade: 7/10. Passes the rubric. Step 13 is incomplete.
+## Grade: [score removed]. Passes the rubric. Step 13 is incomplete.
 
 Step 13 requires “at least five interviews in (you may start this step while waiting for the rest)” and a price “from what interviewees spend today, with interview IDs.” The founder started with zero interviews and still has zero. The $149, $249 and $25 prices are explicitly guesses. Public prices and job budgets cannot complete that checklist item. [Step README](step-13-price-it-before-you-build/README.md:61) · [Price checklist](step-13-price-it-before-you-build/README.md:232) · [Pricing memo](venture/docs/first-price.md:5)
 
 | Rubric part | Score | Basis |
 |---|---:|---|
-| Real evidence | 1/2 | Traceable public figures and recorded Step 6 token measurements. No interview IDs or actual buyer spending. Several market comparisons depend on pages or results that could not be recovered. |
-| Builds what the step asks | 1.5/2 | The model, contribution and sensitivity are present. The required interview-based price and learner-written spec are missing. |
-| Tested and measured | 1.5/2 | All 142 tests passed on this working tree, including negative contribution below cost. The type check passed and the live report body matched the saved report. Delivery time, workload and retention are still guesses. |
-| Honest reasoning | 0.5/1 | The founder made the original pricing choice and the log gives the options and challenge. The new assumptions are honestly attributed to Claude, but the founder has yet to decide whether to adopt them. The forecast still has a possible onboarding double count. |
-| Safety, privacy and spend | 2/2 | The reviewed model and report ran locally, with no paid calls or customer actions. I found no secrets, personal details or customer records in the reviewed Step 13 material. |
-| NOTES | 0.5/1 | The opening and closing reflection are the founder’s words. Claude wrote the main account of the work and the approved retrospective. |
-| **Total** | **7/10** | **Pass at 7. The interview-based submission remains incomplete.** |
+| Real evidence | [score removed] | Traceable public figures and recorded Step 6 token measurements. No interview IDs or actual buyer spending. Several market comparisons depend on pages or results that could not be recovered. |
+| Builds what the step asks | [score removed] | The model, contribution and sensitivity are present. The required interview-based price and learner-written spec are missing. |
+| Tested and measured | [score removed] | All 142 tests passed on this working tree, including negative contribution below cost. The type check passed and the live report body matched the saved report. Delivery time, workload and retention are still guesses. |
+| Honest reasoning | [score removed] | The founder made the original pricing choice and the log gives the options and challenge. The new assumptions are honestly attributed to Claude, but the founder has yet to decide whether to adopt them. The forecast still has a possible onboarding double count. |
+| Safety, privacy and spend | [score removed] | The reviewed model and report ran locally, with no paid calls or customer actions. I found no secrets, personal details or customer records in the reviewed Step 13 material. |
+| NOTES | [score removed] | The opening and closing reflection are the founder’s words. Claude wrote the main account of the work and the approved retrospective. |
+| **Total** | **[score removed]** | **Pass at 7. The interview-based submission remains incomplete.** |
 
 I graded the working tree, including uncommitted changes, with no deduction for them. The local `step-13-done` tag exists. The current edits cannot be part of that tagged snapshot. Fork sync and remote push are unverified. I edited no files. [Rubric](SUBMITTING.md:119)
 

@@ -1,10 +1,10 @@
 # Codex review of step 9, eighth run (10 December 2026, finished at 09:57 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-## Step 9 grade: 6.5/10 — fail
+## Step 9 grade: [score removed] — fail
 
 The pass mark is **7/10**. I graded the working tree, including uncommitted and untracked work, with no deduction for Git status. Step 9 requires a testable hypothesis and a plan for testing it. Customer interviews were not required and their absence cost no points. I edited no files.
 
@@ -12,13 +12,13 @@ The pass mark is **7/10**. I graded the working tree, including uncommitted and 
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | 1.5/2 | The borrowing illustration is traceable and the timing is a measurement of synthesized speech. The December 5 sources behind the early revisions are missing. The December 10 research was declined and cannot substantiate those revisions. |
-| Builds what the step asks | 1.5/2 | The versions, six risks across two buyers, stopping rules and case against are present. The first draft misses the prescribed four-sentence format, and the live lists still cannot reliably collect some decisive inputs. |
-| Tested and measured | 0.5/2 | The code, boundary tests and speech timing earn credit. Checks for record accuracy and several verdict-changing cases are missing, so the green suite does not establish that a stranger can run the proposed tests as written. |
-| Honest reasoning | 0.5/1 | The log discloses who chose and what is unknown. The founder made the earlier main choices, but Claude made subsequent decisions that can change whether a buyer route survives. Those decisions are still awaiting founder review. |
-| Safety, privacy and spend | 2/2 | The reviewed evidence uses synthetic IDs and contains no exposed secrets or customer records. The three commands required no key or paid model call. |
-| NOTES | 0.5/1 | The founder’s Done when, reflection and what they would do differently are present. The required account of what they did and chose is still largely Claude’s wording. |
-| **Total** | **6.5/10** | **Fail.** |
+| Real evidence | [score removed] | The borrowing illustration is traceable and the timing is a measurement of synthesized speech. The December 5 sources behind the early revisions are missing. The December 10 research was declined and cannot substantiate those revisions. |
+| Builds what the step asks | [score removed] | The versions, six risks across two buyers, stopping rules and case against are present. The first draft misses the prescribed four-sentence format, and the live lists still cannot reliably collect some decisive inputs. |
+| Tested and measured | [score removed] | The code, boundary tests and speech timing earn credit. Checks for record accuracy and several verdict-changing cases are missing, so the green suite does not establish that a stranger can run the proposed tests as written. |
+| Honest reasoning | [score removed] | The log discloses who chose and what is unknown. The founder made the earlier main choices, but Claude made subsequent decisions that can change whether a buyer route survives. Those decisions are still awaiting founder review. |
+| Safety, privacy and spend | [score removed] | The reviewed evidence uses synthetic IDs and contains no exposed secrets or customer records. The three commands required no key or paid model call. |
+| NOTES | [score removed] | The founder’s Done when, reflection and what they would do differently are present. The required account of what they did and chose is still largely Claude’s wording. |
+| **Total** | **[score removed]** | **Fail.** |
 
 [Rubric](SUBMITTING.md:119) · [Step 9 testing targets](step-09-a-problem-you-can-test/README.md:97)
 

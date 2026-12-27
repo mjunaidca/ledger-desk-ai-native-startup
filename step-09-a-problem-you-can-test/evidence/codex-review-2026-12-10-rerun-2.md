@@ -1,10 +1,10 @@
 # Codex review of step 9, fourth run (10 December 2026, after the third run's fixes)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Claude's instructions asked Codex to treat "not yet committed or tagged" as a note, not a deduction. Codex's report is below, unchanged except that local file paths are shortened. The "duplicate section 6" it found in the interview guide was Claude's editing mistake and was removed after this run.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Claude's instructions asked Codex to treat "not yet committed or tagged" as a note, not a deduction. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. The "duplicate section 6" it found in the interview guide was Claude's editing mistake and was removed after this run.
 
 ---
 
-**6.5/10 — does not pass.** The pass mark is 7. I graded the working-tree content, including today’s edits. No files were edited. Neither missing interviews nor uncommitted changes caused a deduction.
+**[score removed] — does not pass.** The pass mark is 7. I graded the working-tree content, including today’s edits. No files were edited. Neither missing interviews nor uncommitted changes caused a deduction.
 
 **1. The eight problems from the last review**
 
@@ -25,13 +25,13 @@ The rubric is [SUBMITTING.md:119](SUBMITTING.md:119).
 
 | Part | Score | Reason |
 |---|---:|---|
-| Real evidence | **1.5/2** | The calculation is traceable and customer numbers are labelled hypotheses. The claimed research behind substantive version changes remains untraceable. No deduction for having no interviews at this step. |
-| Builds what the step asks | **1.5/2** | Statements, versions, three risks per buyer and the counterargument are present. The required test-and-kill specifications are not yet a coherent deliverable: current instructions conflict and some rules test weaker claims. This deduction is for content, not commit status or the absence of a proven business model. |
-| Tested and measured | **0/2** | Counterexamples still defeat O1 and P4, P1’s interview instructions conflict, and O2 lacks a required observation. The rubric says a failed test outweighs everything else in this row. |
-| Honest reasoning | **0.5/1** | Uncertainty and AI involvement are disclosed. Several conclusions overreach, and consequential choices still lack adequate founder explanations. |
-| Safety, privacy and spend | **2/2** | No apparent secrets, identifying customer details or customer records in the reviewed material. This document-only step has no runtime side effects or spending to test. This is not a repository-wide security audit. |
-| NOTES | **1/1** | Required work record, choices, practice score, deviations and reflection are present. The missed conversation commitment is now explicitly acknowledged and rescheduled. |
-| **Total** | **6.5/10** | **Fail.** |
+| Real evidence | **[score removed]** | The calculation is traceable and customer numbers are labelled hypotheses. The claimed research behind substantive version changes remains untraceable. No deduction for having no interviews at this step. |
+| Builds what the step asks | **[score removed]** | Statements, versions, three risks per buyer and the counterargument are present. The required test-and-kill specifications are not yet a coherent deliverable: current instructions conflict and some rules test weaker claims. This deduction is for content, not commit status or the absence of a proven business model. |
+| Tested and measured | **[score removed]** | Counterexamples still defeat O1 and P4, P1’s interview instructions conflict, and O2 lacks a required observation. The rubric says a failed test outweighs everything else in this row. |
+| Honest reasoning | **[score removed]** | Uncertainty and AI involvement are disclosed. Several conclusions overreach, and consequential choices still lack adequate founder explanations. |
+| Safety, privacy and spend | **[score removed]** | No apparent secrets, identifying customer details or customer records in the reviewed material. This document-only step has no runtime side effects or spending to test. This is not a repository-wide security audit. |
+| NOTES | **[score removed]** | Required work record, choices, practice score, deviations and reflection are present. The missed conversation commitment is now explicitly acknowledged and rescheduled. |
+| **Total** | **[score removed]** | **Fail.** |
 
 **3. Problems introduced or left exposed by the latest changes**
 

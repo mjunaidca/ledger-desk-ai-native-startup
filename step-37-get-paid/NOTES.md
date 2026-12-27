@@ -82,7 +82,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 *25 December 2026 (Claude):* the grade is not changed by today's Stripe test. "Builds what the step asks" stays at 1.5: Stripe's own message has now reached staging, but billing is still switched off on staging and on production, and the bill and the months in the test were made from the Mac, not by the deployed product. "Real evidence" stays at 1: the firm is made up and the money is Stripe's test money.
 
-Codex's last grade was 3, with a projection of 7 once the Stripe run, these notes and my reasons exist. Codex has not reviewed the fixes made after it.
+Codex graded the step far below the pass mark, before the Stripe run, these notes and my reasons existed. Codex has not reviewed the fixes made after it.
 
 ## A customer disputes a bill
 

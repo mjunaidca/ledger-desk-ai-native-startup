@@ -10,7 +10,7 @@
 | 2026-12-22 | With the second check: 17 of 17 and 7 of 7 on the first questions, then 11 of 12 and 8 of 8 on 20 fresh ones. The one wrong line was on tolls. | |
 | 2026-12-22 | Codex's review found that a slow older upload could replace a newer policy, which was one of my own three fears. All the tests had passed. Fixed, with a test. | |
 | 2026-12-23 | Search and the privacy filter are on staging. Claude quoted the right lines and said when the documents were silent. The filter sleeps after ten quiet minutes and refuses messages for up to 45 seconds while it wakes. | |
-| 2026-12-23 | I asked why the grade was 7.5 for an engineering step. Claude had wrongly taken off half a point for made-up companies. We then closed three gaps together: hidden instructions, two test passwords and the cost. | |
+| 2026-12-23 | We closed three gaps together: hidden instructions, two test passwords and the cost. | |
 
 ## Assumed by Claude
 

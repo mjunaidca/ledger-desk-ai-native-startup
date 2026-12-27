@@ -1,4 +1,4 @@
-# Codex's answer (last, the release up to step 46), 26 December 2026, unchanged except that links to this Mac's folders became plain file names
+# Codex's answer (last, the release up to step 46), 26 December 2026, unchanged except that its scores are removed and links to this Mac's folders became plain file names
 
 **Holds production: Yes.**
 
@@ -44,13 +44,13 @@ The second score assumes only the founder’s blank lines are filled substantive
 
 | Criterion | Step 45 | Step 46 |
 |---|---|---|
-| Real evidence · 2 | **1.0.** Traceable sandbox and staging runs. Real expert cases and customer integration use are still missing. | **1.0.** Traceable model trial and synthetic rehearsal. Real handoff and week away remain open. |
-| Builds what was asked · 2 | **1.5.** The adapter and shared checks are built. Expert-approved updates, the second-model rehearsal and the marketplace start remain open. | **1.5.** Both workers and their contracts are built. The final handoff and week-away preparation remain open. |
-| Tested and measured · 2 | **1.25.** Saved failures distinguish the new guards. Two database-script failures remain, and the staging chat attempt gave no verdict. | **1.75.** Saved failures cover daily persistence and acknowledgment. The final staging delivery and the older-backlog case remain uncovered. |
-| Honest reasoning · 1 | **0.75.** The limits and failed runs are recorded. The decision log attributes the switch-off choice to Claude and leaves the founder’s decision open. | **1.0.** The notes record the founder’s filing decision, the missed-deadline risk and Claude’s choice of acknowledgment mechanism. |
-| Safety, isolation, privacy and spend · 2 | **1.0.** The switches reduce production exposure. Journal controls and repeat delivery when enabled still fall short. | **1.25.** Firm binding and ordinary read-back have evidence. Serious misclassification and skipped acknowledgment remain. |
-| Founder’s notes · 1 | **0 → 1** | **0 → 1** |
-| **Total** | **5.5 → 6.5 / 10** | **6.5 → 7.5 / 10** |
+| Real evidence · 2 | [score removed] Traceable sandbox and staging runs. Real expert cases and customer integration use are still missing. | [score removed] Traceable model trial and synthetic rehearsal. Real handoff and week away remain open. |
+| Builds what was asked · 2 | [score removed] The adapter and shared checks are built. Expert-approved updates, the second-model rehearsal and the marketplace start remain open. | [score removed] Both workers and their contracts are built. The final handoff and week-away preparation remain open. |
+| Tested and measured · 2 | [score removed] Saved failures distinguish the new guards. Two database-script failures remain, and the staging chat attempt gave no verdict. | [score removed] Saved failures cover daily persistence and acknowledgment. The final staging delivery and the older-backlog case remain uncovered. |
+| Honest reasoning · 1 | [score removed] The limits and failed runs are recorded. The decision log attributes the switch-off choice to Claude and leaves the founder’s decision open. | [score removed] The notes record the founder’s filing decision, the missed-deadline risk and Claude’s choice of acknowledgment mechanism. |
+| Safety, isolation, privacy and spend · 2 | [score removed] The switches reduce production exposure. Journal controls and repeat delivery when enabled still fall short. | [score removed] Firm binding and ordinary read-back have evidence. Serious misclassification and skipped acknowledgment remain. |
+| Founder’s notes · 1 | [score removed] | [score removed] |
+| **Total** | **[score removed]** | **[score removed]** |
 
 **Step 45 still meets the automatic-fail rule as submitted.** Staging webhooks are enabled, and a receiver that accepts a notice whose reply is lost can receive it twice. The stable ID lets a receiver deduplicate. The sender still performs the side effect twice, which is what Section 9 grades. With production webhooks off, that finding does not hold the enabled production deployment. Step 46’s hypothetical score clears seven, but the calendar exception still requires the rest of the handoff to be ready and the week booked with a partner or helper.
 

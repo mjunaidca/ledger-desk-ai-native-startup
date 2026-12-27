@@ -46,7 +46,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 Gilsdorf round 1: 6, 8 and 9 out of 10. Gilsdorf round 2: 9, 9 and 9 out of 10 (the same grades as the table, in one line).
 
-Second AI (Codex, run headless on 20 December 2026, without Claude's grades): correctness 6, safety and honesty 8, clarity 6 ([review](codex-review-2026-12-20.md)). Fixed after it: the launch line now keeps metrics.md's "within 14 days" and asks for one more measure; the "nobody signs" case now goes back to step 26 or 15; the activation row counts reviewers signing. Not fixed, because they need time or me: Defence 4 (linked on 25 December 2026), the survey (no firm has two months), the fork sync (after the tag, my rule).
+Second AI (Codex, run headless on 20 December 2026, without Claude's grades) graded lower ([review](codex-review-2026-12-20.md)). Fixed after it: the launch line now keeps metrics.md's "within 14 days" and asks for one more measure; the "nobody signs" case now goes back to step 26 or 15; the activation row counts reviewers signing. Not fixed, because they need time or me: Defence 4 (linked on 25 December 2026), the survey (no firm has two months), the fork sync (after the tag, my rule).
 
 ## What I would do differently
 

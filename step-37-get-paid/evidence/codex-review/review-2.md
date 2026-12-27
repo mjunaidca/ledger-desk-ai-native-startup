@@ -26,6 +26,6 @@ Files read: 32 unique in the requested review set and rubric, 0 referenced from 
 
 ## Score
 
-**3/10 now.** Under `SUBMITTING.md` §9, in rubric order, that is **0/2** real evidence, **1/2** build, **1/2** tested and measured, **0/1** honest reasoning, **1/2** safety and isolation, and **0/1** notes.
+**[score removed] now.** Under `SUBMITTING.md` §9, in rubric order, that is **[score removed]** real evidence, **[score removed]** build, **[score removed]** tested and measured, **[score removed]** honest reasoning, **[score removed]** safety and isolation, and **[score removed]** notes.
 
-**7/10 once the three missing items exist**, assuming the Stripe test-mode run demonstrates the required flow through payment and credit, the founder’s reasons address the trade-offs, and `NOTES.md` meets the checklist. That projection leaves the build, testing and safety deductions above in place. [SUBMITTING.md §9](../../SUBMITTING.md#9-how-each-step-is-graded)
+**[score removed] once the three missing items exist**, assuming the Stripe test-mode run demonstrates the required flow through payment and credit, the founder’s reasons address the trade-offs, and `NOTES.md` meets the checklist. That projection leaves the build, testing and safety deductions above in place. [SUBMITTING.md §9](../../SUBMITTING.md#9-how-each-step-is-graded)

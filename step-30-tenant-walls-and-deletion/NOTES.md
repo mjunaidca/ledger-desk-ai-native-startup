@@ -120,18 +120,18 @@ One round, 22 December 2026, against the rubric, after the Codex fixes, fix A an
 
 | Rubric line | Grade | Evidence |
 | --- | --- | --- |
-| Real evidence (2) | 1.5 | Staging: a made-up firm made, run for a month, then deleted with "nothing left". Production: database part deleted, both people still working in their other firm. (Production's Cloudflare part waits for the 12:00 UTC run, then 2) |
+| Real evidence (2) | 1.5 | Staging: a made-up firm made, run for a month, then deleted with "nothing left". Production: database part deleted, both people still working in their other firm. (Production's Cloudflare part waits for the 12:00 UTC run) |
 | Builds what the step asks (2) | 1.5 | Every checklist item is built. Deleting one conversation leaves its files, kept as the client's evidence until the firm leaves; written in `deletion.md`, not built |
-| Tested and measured (2) | 1.5 | Workers 1,620 and database 694 tests pass; 23 of 23 guards broken on purpose were caught; the new tests failed first. (The suite has not yet run in CI on this branch: the pull request will show it, then 2) |
+| Tested and measured (2) | 1.5 | Workers 1,620 and database 694 tests pass; 23 of 23 guards broken on purpose were caught; the new tests failed first. (The suite has not yet run in CI on this branch: the pull request will show it) |
 | Honest reasoning (1) | 1 | The copies we can't delete are listed with their providers' own pages; the false message found on production was fixed, not hidden; 1a's gap (no timer) is written down |
 | Safety, isolation, privacy, spend (2) | 2 | Made-up firms only; a cross-firm leak fails a test in every store; deletion on production only for a firm Claude made for it; about $0.04 of model calls |
 | NOTES in my own words (1) | 0.5 | Reflection written on 22 December 2026, chosen and combined from Claude's options, so 0.5, not 1. Interview answers drafted by Claude and confirmed. |
 
-Total now: **8/10** (pass is 7). With production's Cloudflare part and CI done: up to 9.5.
+Total now: **8/10** (pass is 7).
 
-After the tag (22 December 2026): production's Cloudflare part is done and shown above, so Real evidence would be 2. The rest of this table was not graded again.
+After the tag (22 December 2026): production's Cloudflare part is done and shown above. The rest of this table was not graded again.
 
-*Added 25 December 2026:* the other bracket is done too. GitHub ran the suite on pull request 7's last commit `14af9dc` on 22 December 2026 at 09:21 UTC and it passed ([run](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51019798419/job/157516638591)); the pull request was merged at 09:26 UTC as `e984a15`, the commit that `step-30-done` points to. By the table's own brackets the lines would be 2, 1.5, 2, 1, 2 and 0.5, which add up to 9/10, not the "up to 9.5" written above. No new grading round was run.
+*Added 25 December 2026:* the other bracket is done too. GitHub ran the suite on pull request 7's last commit `14af9dc` on 22 December 2026 at 09:21 UTC and it passed ([run](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51019798419/job/157516638591)); the pull request was merged at 09:26 UTC as `e984a15`, the commit that `step-30-done` points to. The grade above was not changed for it. No new grading round was run.
 
 ## Close interview
 

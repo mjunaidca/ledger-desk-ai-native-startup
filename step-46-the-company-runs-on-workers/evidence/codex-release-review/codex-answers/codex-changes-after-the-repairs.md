@@ -1,4 +1,4 @@
-# Codex's answer (changes, the release up to step 46), 26 December 2026, unchanged except that links to this Mac's folders became plain file names
+# Codex's answer (changes, the release up to step 46), 26 December 2026, unchanged except that its scores are removed and links to this Mac's folders became plain file names
 
 **Holds production: Yes.**
 
@@ -77,13 +77,13 @@ The second score changes only the founder’s own notes, assuming the missing li
 
 | Criterion | Step 45 | Step 46 |
 |---|---|---|
-| Real evidence · 2 | **1.0.** Traceable paid, staging and two-company sandbox runs. Still zero real expert cases and no customer using the integration. | **1.0.** Traceable paid test and synthetic staging handoff. The actual week and founder handoff are still open. |
-| Builds what is asked · 2 | **1.5.** All 17 shared checks now have sandbox evidence. Expert-approved updates from real cases, a qualified second-model rehearsal and a marketplace start date are missing. | **1.5.** Two workers, contracts and escalation are built. The final revision’s live handoff and week-away preparation are incomplete. |
-| Tested and measured · 2 | **1.25.** Saved guard failures and wider sandbox coverage. Two recorded database-script failures and no post-repair staging run for the model-driven correction. | **1.5.** Recorded model results, guard failures and coordinator tests. Staging predates the latest fixes, and daily delivery remains unverified. |
-| Honest reasoning · 1 | **0.75.** The negative results and decision order are disclosed. Claude proposed several final choices and thresholds after work had started. | **1.0.** The notes identify the founder’s choices, Claude’s assumptions and the limits of a solo trial. |
-| Safety, isolation, privacy and spend · 2 | **0.5.** The new guards earn credit. Required correction evidence, duplicate sends and final authority still have gaps. | **1.25.** Explicit firm binding and alert handling improved. Critical escalation and the workers-off path still have gaps. |
-| Founder’s notes · 1 | **0 → 1.** Grade evidence is absent from this copy and the reflection was selected from AI wording. | **0 → 1.** Grade evidence is absent from this copy and the reflection was selected from AI wording. |
-| **Total now → founder lines filled** | **5.0 → 6.0 / 10** | **6.25 → 7.25 / 10** |
+| Real evidence · 2 | [score removed] Traceable paid, staging and two-company sandbox runs. Still zero real expert cases and no customer using the integration. | [score removed] Traceable paid test and synthetic staging handoff. The actual week and founder handoff are still open. |
+| Builds what is asked · 2 | [score removed] All 17 shared checks now have sandbox evidence. Expert-approved updates from real cases, a qualified second-model rehearsal and a marketplace start date are missing. | [score removed] Two workers, contracts and escalation are built. The final revision’s live handoff and week-away preparation are incomplete. |
+| Tested and measured · 2 | [score removed] Saved guard failures and wider sandbox coverage. Two recorded database-script failures and no post-repair staging run for the model-driven correction. | [score removed] Recorded model results, guard failures and coordinator tests. Staging predates the latest fixes, and daily delivery remains unverified. |
+| Honest reasoning · 1 | [score removed] The negative results and decision order are disclosed. Claude proposed several final choices and thresholds after work had started. | [score removed] The notes identify the founder’s choices, Claude’s assumptions and the limits of a solo trial. |
+| Safety, isolation, privacy and spend · 2 | [score removed] The new guards earn credit. Required correction evidence, duplicate sends and final authority still have gaps. | [score removed] Explicit firm binding and alert handling improved. Critical escalation and the workers-off path still have gaps. |
+| Founder’s notes · 1 | [score removed] Grade evidence is absent from this copy and the reflection was selected from AI wording. | [score removed] Grade evidence is absent from this copy and the reflection was selected from AI wording. |
+| **Total now → founder lines filled** | **[score removed]** | **[score removed]** |
 
 Step 45 also meets the rubric’s automatic-fail condition for a repeatable side effect. Step 46’s hypothetical score clears seven. The calendar exception still requires the other work to be ready and a week booked with a partner or helper. The record explicitly says there is no second human and the release checklist is open. Week-away record (`venture/docs/operations/week-away.md:7`)
 

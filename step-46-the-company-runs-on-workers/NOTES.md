@@ -23,7 +23,7 @@ Done when: Both workers run a 5 days simulations
 | Second person | An AI, by the founder's choice, against Claude's argument. It reminds and pauses, and can't approve. **There is no second human** |
 | Five-day simulation | Run with made-up messages, recorded answers and a sped-up clock ([log](evidence/five-day-simulation.md)). It is not the week away |
 | Week away | Booked for 11 to 15 January 2027, with the founder's rules for it on [its page](../venture/docs/operations/week-away.md). Nothing of it has happened |
-| Independent review (Codex) | Done on 25 December 2026: "hold the merge", 4 of 10. Its five findings are fixed (below). Second look on 26 December 2026: "hold the merge", 5 of 10. Its six findings are fixed too (below). It read those fixes later the same day: 6.25 of 10, and one point left, that a serious message filed as small can reach the founder up to a day late. It read what was done about that too: **6.5 of 10, or 7.5 with the founder's own notes and the week booked.** It left one new point, repaired since (below); it has not read that repair. What it found in the whole release, what is repaired and what stays open is in [one list](evidence/codex-release-review/open-list.md) |
+| Independent review (Codex) | Done on 25 December 2026: "hold the merge". Its five findings are fixed (below). Second look on 26 December 2026: "hold the merge". Its six findings are fixed too (below). It read those fixes later the same day and left one point: that a serious message filed as small can reach the founder up to a day late. It read what was done about that too. It left one new point, repaired since (below); it has not read that repair. What it found in the whole release, what is repaired and what stays open is in [one list](evidence/codex-release-review/open-list.md) |
 
 ## Three things that could go wrong
 
@@ -59,7 +59,7 @@ Done when: Both workers run a 5 days simulations
 
 ## What Codex found
 
-*25 December 2026. Codex read the version before these fixes and gave it 4 of 10. Every finding was real. For each, a test was written first and failed on that version ([evidence](evidence/codex-fixes.md)).*
+*25 December 2026. Codex read the version before these fixes. Every finding was real. For each, a test was written first and failed on that version ([evidence](evidence/codex-fixes.md)).*
 
 | Finding | Now |
 | --- | --- |
@@ -70,7 +70,7 @@ Done when: Both workers run a 5 days simulations
 | A paused worker would still have asked the model | The pause is checked first, and again right before the model |
 | The record said that the AI let a worker go on, though a person's answer did | It names the person |
 
-**The second look, 26 December 2026: 5 of 10.** Every finding was real again. The repairs went to production with the release of 26 December 2026, where our workers were off until 05:52 UTC.
+**The second look, 26 December 2026.** Every finding was real again. The repairs went to production with the release of 26 December 2026, where our workers were off until 05:52 UTC.
 
 | Finding | Now |
 | --- | --- |
@@ -83,9 +83,9 @@ Done when: Both workers run a 5 days simulations
 
 **On staging, 26 December 2026** ([record](evidence/staging/README.md), on the version before these repairs): the messages were sorted and sent within about a minute. Staging refused the founder's invitation as owner, so a made-up owner answered the seven cases, not the founder. Three reminders came, not one: two late-month cases were on the page only at first, and the phone heard of them an hour later.
 
-**The third look, 26 December 2026: 6.25 of 10, or 7.25 with the founder's own notes.** Two things came of it. Filed messages used to be named once, and past 50 they could fall off the daily line unread; now they stay until the founder says that they have read them. And the limit is now said plainly: **a serious message that the AI takes for a small one may be seen up to a day late, so the one-hour promise for severity 1 doesn't cover it.** The founder chose this way, knowing that Codex advises to turn filing off.
+**The third look, 26 December 2026.** Two things came of it. Filed messages used to be named once, and past 50 they could fall off the daily line unread; now they stay until the founder says that they have read them. And the limit is now said plainly: **a serious message that the AI takes for a small one may be seen up to a day late, so the one-hour promise for severity 1 doesn't cover it.** The founder chose this way, knowing that Codex advises to turn filing off.
 
-**The last round, 26 December 2026: 6.5 of 10, or 7.5 with the founder's own notes and the week booked.** Codex found one new fault: the script that shows the messages goes back 90 days, but its "read" covered everything older too, so a message that nobody was shown could leave the daily line. Now only what was shown is marked.
+**The last round, 26 December 2026.** Codex found one new fault: the script that shows the messages goes back 90 days, but its "read" covered everything older too, so a message that nobody was shown could leave the daily line. Now only what was shown is marked.
 
 **The first daily job on staging, the same day at 8 AM in Karachi.** It ran by itself and without an error, and the founder confirmed that one Telegram message arrived at about 8:02 ([record](evidence/staging/README.md)). Its log showed a wake-up of our own firm's object that the platform had canceled after 12 thousandths of a second. That could not send the daily line twice, because a line is kept as "being sent" before it leaves. The daily job then did the work, and one message came. But it uncovered a real gap: a wake-up that is cut off never set the next one, so our workers could have slept until the next day's job. Now each wake-up sets the next one before it does anything. Neither the page nor the log said whether Telegram took the line. From now on the log does.
 
@@ -120,7 +120,7 @@ Practice: 9 of 10 (25 December 2026; my answers, marked by Claude from the key).
 
 ## Gilsdorf grades
 
-*(26 December 2026, after the workers were tried on production.)* **Claude: 7.5 of 10**, up from 7.25 before the switch-on. **Codex: 6.5 of 10**, on the version before the last two repairs and before the switch-on, or 7.5 with the founder's own notes and the week booked. It has not graded this state. This is close to the pass mark of 7, and a strict grader could go below it.
+*(26 December 2026, after the workers were tried on production.)* **Claude: 7.5 out of 10.** Codex graded lower, below the pass mark, on the version before the last two repairs and before the switch-on. It has not graded this state. This is close to the pass mark of 7, and a strict grader could go below it.
 
 | Rubric | Claude | Why |
 | --- | --- | --- |

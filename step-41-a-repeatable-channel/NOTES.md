@@ -14,6 +14,17 @@ We judged cold email on the December sends and sent nothing new to any firm: 117
 - Experiments [01](../venture/evidence/channel/experiment-01.md), [02](../venture/evidence/channel/experiment-02.md), [03](../venture/evidence/channel/experiment-03.md), and [04, three test emails to myself](../venture/evidence/channel/experiment-04.md)
 - [The funnel and cost per customer](../venture/docs/funnel.md)
 
+## Where this step stands (27 December 2026)
+
+| Asked for | What there is |
+| --- | --- |
+| Three experiments, each with a rule written before it ran | Four are written up. [02](../venture/evidence/channel/experiment-02.md), [03](../venture/evidence/channel/experiment-03.md) and [04](../venture/evidence/channel/experiment-04.md) had the rule first. [01](../venture/evidence/channel/experiment-01.md) didn't, for 39 of its 47 firms |
+| Full size | **No.** 47, 37 and 33 firms, with 50 planned for each. 04 was three emails to myself |
+| The follow-up after two working days | **Never sent,** in any of the three |
+| Replies | 0 of 117 owners, by my own count |
+| Cost per customer (CAC) | **No number.** About $25 of my time and 0 customers; tools and AI were not recorded ([funnel](../venture/docs/funnel.md#cost-per-customer-cac)) |
+| A repeatable channel | **Not found** |
+
 ## My view of this step
 
 *(My words, 24 December 2026.)* The step 41 README feels like an outreach funnel, and we already designed it earlier. So we did all the work that is asked here way before, and it was real outreach work.
@@ -44,17 +55,17 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Grades (24 December 2026)
 
-| Rubric line | Points | Claude | Codex ([its review](evidence/codex-review.md)) | Why, from Claude |
-| --- | --- | --- | --- | --- |
-| Real evidence | 2 | 1.5 | 2 | 132 real firms reached, with a tracker. The 0 replies is the founder's own count |
-| Builds what the step asks | 2 | 1.25 | 1 | Every page exists; follow-ups were never sent and the outreach is paused |
-| Tested and measured | 2 | 0.5 | 0 | Each test with a rule first is weak: two too small, one too easy |
-| Honest reasoning | 1 | 1 | 1 | The gaps are stated where the grader looks |
-| Safety, isolation, privacy and spend | 2 | 1.5 | 1 | Nothing private in Git. On 8 December the 15 practice emails went before a promised page check had finished |
-| NOTES in my own words | 1 | 0.5 | 0 | The reflection is my picks from Claude's wording |
-| **Total** | **10** | **6.25** | **5** | **Below the pass mark of 7** |
+| Rubric line | Points | Claude | Why |
+| --- | --- | --- | --- |
+| Real evidence | 2 | 1.5 | 132 real firms reached, with a tracker. The 0 replies is the founder's own count |
+| Builds what the step asks | 2 | 1.25 | Every page exists; follow-ups were never sent and the outreach is paused |
+| Tested and measured | 2 | 0.5 | Each test with a rule first is weak: two too small, one too easy |
+| Honest reasoning | 1 | 1 | The gaps are stated where the grader looks |
+| Safety, isolation, privacy and spend | 2 | 1.5 | Nothing private in Git. On 8 December the 15 practice emails went before a promised page check had finished |
+| NOTES in my own words | 1 | 0.5 | The reflection is my picks from Claude's wording |
+| **Total** | **10** | **6.25** | **Below the pass mark of 7** |
 
-Gilsdorf round 1 (Claude's column above, graded against the rubric on 24 December 2026): 6.25 out of 10. Codex: 5 out of 10.
+Gilsdorf round 1 (Claude's column above, graded against the rubric on 24 December 2026): 6.25 out of 10. Codex graded lower ([its review](evidence/codex-review.md)).
 
 **Codex and I disagree on one thing.** I say the step's work was already done. Codex says that is false, because the three experiments were not each planned first and run at full size.
 
@@ -88,6 +99,7 @@ I stopped the step here on 24 December 2026. **Its three-experiment test has not
 
 - The founder wants the step written up from what exists, with the gaps shown.
 - Claude's column in the grades table is the step's Gilsdorf round 1. The table didn't use that name.
+- (27 December 2026) The table "Where this step stands" is Claude's, from the pages it links.
 - (26 December 2026) "None came from this channel" rests on the founder's count of 0 replies on 24 December, and on outreach being paused since.
 
 ## Reflection

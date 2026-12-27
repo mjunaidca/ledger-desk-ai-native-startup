@@ -1,6 +1,6 @@
-<!-- Independent review by Codex (the other company's tool), 13 December 2026, read-only, before the fixes of Stage 12. Its words are unchanged; local folder paths are shortened. -->
+<!-- Independent review by Codex (the other company's tool), 13 December 2026, read-only, before the fixes of Stage 12. Its words are unchanged; its scores are removed and local folder paths are shortened. -->
 
-**Step 19 earns 6/10.** The saved run shows a full local Workflow with 15 completed steps, Neon dev records and simulated books. The most serious fault is in recovery after an interrupted post. The Workflow can record a failure while the original write is still in flight. I reviewed the working tree and saved evidence without running tests, opening a network connection or changing files. [Workflow history](step-19-workers-delegate-workflows-execute/workflow.png) · [Neon run record](step-19-workers-delegate-workflows-execute/evidence/month-on-neon-dev.txt:1)
+**Step 19 earns [score removed].** The saved run shows a full local Workflow with 15 completed steps, Neon dev records and simulated books. The most serious fault is in recovery after an interrupted post. The Workflow can record a failure while the original write is still in flight. I reviewed the working tree and saved evidence without running tests, opening a network connection or changing files. [Workflow history](step-19-workers-delegate-workflows-execute/workflow.png) · [Neon run record](step-19-workers-delegate-workflows-execute/evidence/month-on-neon-dev.txt:1)
 
 ## 1. Submission checklist
 
@@ -60,13 +60,13 @@ The Neon run itself is supported. The screenshots and record export agree on the
 
 | Criterion | Score | Reason |
 |---|---:|---|
-| Real evidence | 2/2 | Traceable full local Workflow with Neon dev records, synthetic books and a saved step history. |
-| Builds what the step asks | 1/2 | The core process runs in the harness. Fresh-worker recovery, owner-answer handling and the normal product path are incomplete. |
-| Tested and measured | 1.5/2 | Saved passing runs and measured step times. The current tree was not rerun, and the highest-risk failure paths remain uncovered. |
-| Honest reasoning | 0.5/1 | The founder’s choices and the AI’s alternative are recorded. The founder’s own reasons for the main choice and the final loss walkthrough are still open. |
-| Safety, isolation, privacy and spend | 0.5/2 | Firm and client isolation tests and exact-payload approval checks earn credit. Posting recovery can resolve prematurely, reviewer attribution is wrong, and model spending is unmetered in this path. |
-| NOTES.md | 0.5/1 | The notes trace the build and live evidence. The founder’s grades, what they would do differently and their reflection are missing. |
-| **Total** | **6/10** | |
+| Real evidence | [score removed] | Traceable full local Workflow with Neon dev records, synthetic books and a saved step history. |
+| Builds what the step asks | [score removed] | The core process runs in the harness. Fresh-worker recovery, owner-answer handling and the normal product path are incomplete. |
+| Tested and measured | [score removed] | Saved passing runs and measured step times. The current tree was not rerun, and the highest-risk failure paths remain uncovered. |
+| Honest reasoning | [score removed] | The founder’s choices and the AI’s alternative are recorded. The founder’s own reasons for the main choice and the final loss walkthrough are still open. |
+| Safety, isolation, privacy and spend | [score removed] | Firm and client isolation tests and exact-payload approval checks earn credit. Posting recovery can resolve prematurely, reviewer attribution is wrong, and model spending is unmetered in this path. |
+| NOTES.md | [score removed] | The notes trace the build and live evidence. The founder’s grades, what they would do differently and their reflection are missing. |
+| **Total** | **[score removed]** | |
 
 **The founder’s alone to finish:** Defend the mechanism choices and decide how an uncertain post may be settled and who should hear about an expired review. Complete the loss walkthrough, write the Gilsdorf grades and reflection in their own words, review the final diff, sync the fork, and personally commit, tag and push when the work is ready.
 

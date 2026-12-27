@@ -1,21 +1,21 @@
 # Codex review of step 10, fourth run (10 December 2026, finished 07:45 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-# Step 10 grade — 6.5/10, fail
+# Step 10 grade — [score removed], fail
 
 The pass mark is **7/10**. I graded the current working tree, including uncommitted changes, and edited no files. The latest edits fix several specific claims and bring the scale calculations up to date. The source test still fails, the expansion path still has only one chosen market after the beachhead, and the current verdict is in Claude’s words. There is no deduction for uncommitted work or for the absence of customer interviews. [SUBMITTING.md](SUBMITTING.md:119)
 
 | Rubric part | Score | Reason |
 |---|---:|---|
-| Real evidence | **1.5/2** | Public establishment counts, advertised offers and individual complaints are traceable. The eligible buyer counts, obtainable share and several claims about rivals remain weak or unsupported. |
-| Builds what the step asks | **1.5/2** | Six sections and four tiers are present. The headline is an unsupported obtainable-market scenario, the expansion order is incomplete, some rival charging and marketplace information is missing, and the updated verdict is AI-written. |
-| Tested and measured | **0/2** | The requested arithmetic checks out. Several sources fail to support the claim made from them, and the founder’s personal check is outstanding. The rubric says, “A failed test outweighs everything else in this row.” |
-| Honest reasoning | **0.75/1** | The log credits Claude for its work and preserves the founder’s earlier choices. The reach conclusion still overstates what the arithmetic proves, the summary still foregrounds profitability, and the $10k target is undefined. |
-| Safety, privacy and spend | **2/2** | I found no violation in the Step 10 material reviewed. |
-| NOTES | **0.75/1** | The founder supplied the starting brief, initial scale judgment and several reflections. The main activity account remains Claude’s, and part of the difficulty reflection was selected on a card. |
+| Real evidence | **[score removed]** | Public establishment counts, advertised offers and individual complaints are traceable. The eligible buyer counts, obtainable share and several claims about rivals remain weak or unsupported. |
+| Builds what the step asks | **[score removed]** | Six sections and four tiers are present. The headline is an unsupported obtainable-market scenario, the expansion order is incomplete, some rival charging and marketplace information is missing, and the updated verdict is AI-written. |
+| Tested and measured | **[score removed]** | The requested arithmetic checks out. Several sources fail to support the claim made from them, and the founder’s personal check is outstanding. The rubric says, “A failed test outweighs everything else in this row.” |
+| Honest reasoning | **[score removed]** | The log credits Claude for its work and preserves the founder’s earlier choices. The reach conclusion still overstates what the arithmetic proves, the summary still foregrounds profitability, and the $10k target is undefined. |
+| Safety, privacy and spend | **[score removed]** | I found no violation in the Step 10 material reviewed. |
+| NOTES | **[score removed]** | The founder supplied the starting brief, initial scale judgment and several reflections. The main activity account remains Claude’s, and part of the difficulty reflection was selected on a card. |
 
 ## Findings from the 07:27 review
 

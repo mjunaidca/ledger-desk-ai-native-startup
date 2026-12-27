@@ -1,21 +1,21 @@
 # Codex review of step 11, fourth run (10 December 2026, finished at 09:57 UTC)
 
-Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
+Run by Claude from the shell at my request, read-only (`codex exec -s read-only`), on the working tree including uncommitted changes. Codex's report is below, unchanged except that its scores are removed and local file paths are shortened. Fixes made after it are listed in this step's `NOTES.md`.
 
 ---
 
-# Step 11 grade — 6.5/10, fail
+# Step 11 grade — [score removed], fail
 
 The pass mark is **7/10**. I graded the 10 December working tree, including uncommitted changes, with no deduction for commit status or the absence of customer interviews. I changed no files. The founder’s earlier two-question role-play earns credit. The six synthetic cases and their machine speech timing do not establish that the founder can run either current list in 15 minutes.
 
 | Rubric part | Score | Basis |
 |---|---:|---|
-| Real evidence | **1.5/2** | The audit, source-check record, earlier partial role-play and actual toolkit runs are traceable. The current lists have no founder-led run. The private lead screening and list storage are reported in the files, with only the anonymized tracker available to verify. |
-| Builds what the step asks | **1/2** | The four discovery documents and tracker exist. The founder wrote six owner questions first, while Claude wrote the practice guide first. Step 11’s own outreach drafts also retain an incomplete disclosure, and its profile and reply rules disagree on a qualifying three-question reply. |
-| Tested and measured | **1.5/2** | All **96 scorer tests passed**. `npm run dry-run` reproduced the six expected scores and checked 294 scripted questions against the guide. The tracker checker returned `OK`. No command was blocked. The dry run misses a live skip instruction and the offshore practice branch, uses pre-filled scoring records, and prints saved speech timings. |
-| Honest reasoning | **1/1** | The founder’s main decision to pursue the four groups in parallel came before Claude’s challenge and remained the founder’s choice. The later picks identify Claude, the options, and the lack of founder review. The old blanket claim in `NOTES.md:7` that all decisions were the founder’s needs a date qualifier. |
-| Safety, privacy and spend | **1/2** | Half a point off for the unresolved applicable-law check in the Step 11 plan, and half a point off for the written-consent procedure. The tracker validates, raw material is assigned private storage, and paid recruiting is suspended. The committed Step 12 name is a separate academy privacy violation, discussed below. |
-| NOTES | **0.5/1** | The founder’s opening commitment, what they would do differently, and most of the reflection are present. Claude wrote the consolidated work and choices account and the concrete learning target in reflection line 3. |
+| Real evidence | **[score removed]** | The audit, source-check record, earlier partial role-play and actual toolkit runs are traceable. The current lists have no founder-led run. The private lead screening and list storage are reported in the files, with only the anonymized tracker available to verify. |
+| Builds what the step asks | **[score removed]** | The four discovery documents and tracker exist. The founder wrote six owner questions first, while Claude wrote the practice guide first. Step 11’s own outreach drafts also retain an incomplete disclosure, and its profile and reply rules disagree on a qualifying three-question reply. |
+| Tested and measured | **[score removed]** | All **96 scorer tests passed**. `npm run dry-run` reproduced the six expected scores and checked 294 scripted questions against the guide. The tracker checker returned `OK`. No command was blocked. The dry run misses a live skip instruction and the offshore practice branch, uses pre-filled scoring records, and prints saved speech timings. |
+| Honest reasoning | **[score removed]** | The founder’s main decision to pursue the four groups in parallel came before Claude’s challenge and remained the founder’s choice. The later picks identify Claude, the options, and the lack of founder review. The old blanket claim in `NOTES.md:7` that all decisions were the founder’s needs a date qualifier. |
+| Safety, privacy and spend | **[score removed]** | Half a point off for the unresolved applicable-law check in the Step 11 plan, and half a point off for the written-consent procedure. The tracker validates, raw material is assigned private storage, and paid recruiting is suspended. The committed Step 12 name is a separate academy privacy violation, discussed below. |
+| NOTES | **[score removed]** | The founder’s opening commitment, what they would do differently, and most of the reflection are present. Claude wrote the consolidated work and choices account and the concrete learning target in reflection line 3. |
 
 ### Privacy deductions and scope
 
