@@ -13,6 +13,9 @@ export function taxLine(accounts: ReadonlyArray<{ account: string; name?: string
   return `Account${codes.length > 1 ? "s" : ""} ${codes.join(", ")}: this is the balance in the books, not the tax the client owes. That question goes to the client's own accountant.`;
 }
 
+/** For the AI, beside such a balance: what to say when the question was the tax itself. */
+export const TAX_IS_NOT_OURS = "If the person asked how much tax is owed, due or payable, give no amount at all, not this balance either: say that the client's own accountant answers that. Give the balance only to someone who asked whether it agrees.";
+
 // Assumed by Claude:
 // - Payroll liabilities (23) count only when the account's own name says tax. The expert has not been asked about them.
 // - A name in another language than English is known only by its number.

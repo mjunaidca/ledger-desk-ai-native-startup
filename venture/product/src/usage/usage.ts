@@ -52,9 +52,12 @@ export interface CallIn {
   costMicros: string;
   currency: string;
   calledAt: string;
-  /** Step 29: which worker and version made it, for what kind of work, over what kind of data. Absent on older calls. */
-  worker?: string;
-  workerVersion?: number;
+  /**
+   * Step 29: which worker and version made it, for what kind of work, over what kind of data. The name and version are
+   * required since 27 December 2026: 32 of December's calls had none, because the search left them out and nothing noticed.
+   */
+  worker: string;
+  workerVersion: number;
   activity?: Activity;
   dataClass?: DataClass;
   /** The model that should have answered and why it did not, when this call was a fallback. */
@@ -63,7 +66,10 @@ export interface CallIn {
 }
 
 /** One model call as written: with the month the budget counted it in, and whether it was counted. */
-export interface CallRow extends Omit<CallIn, "costMicros"> {
+export interface CallRow extends Omit<CallIn, "costMicros" | "worker" | "workerVersion"> {
+  /** Absent on calls kept before 27 December 2026 that named none. They stay as they are. */
+  worker?: string;
+  workerVersion?: number;
   /** A decimal with six places, such as "0.004000". */
   cost: string;
   budgetMonth: string;
