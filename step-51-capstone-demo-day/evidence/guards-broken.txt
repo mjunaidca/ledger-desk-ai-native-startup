@@ -1,4 +1,4 @@
-Broken on purpose, 27 December 2026, with the pages as corrected that evening. One break of the earlier 24 is gone, because the line it broke is gone.
+Broken on purpose, 27 December 2026, with the pages as corrected that evening. One break of the earlier 24 is gone, because the line it broke is gone. Three breaks of the record of the two made-up months were added at 23:09 UTC.
 Command: node step-51-capstone-demo-day/evidence/break-capstone.mjs
 
 noticed: the $37 price becomes $370 (venture/docs/scale-gate.md: says "370", but venture/docs/pricing.md says "37" (^\| Price \| (\$\d+) a signed client month up to (\d+) transactions, (\)
@@ -22,9 +22,12 @@ noticed: a link to a heading that isn't there (venture/docs/scale-gate.md: no su
 noticed: the founder's line is gone (venture/docs/scale-gate.md: the founder's line is gone: **My final decision, and why:**)
 noticed: the day for going back to Launch moves on one page only (venture/docs/scale-gate.md: says "28 february", but venture/docs/launch-gate.md says "31 march" (the first of the two is now (\d+ February) 2027))
 noticed: the day for asking 10 people moves on one page only (venture/docs/scale-gate.md: says "31 january", but venture/docs/gtm/pipeline.md says "15 february" (The first firm is asked by (\d+ January) and (\d+))
+noticed: ChatGPT's month was never signed (venture/docs/universal-ai-application.md: the record of ChatGPT's month doesn't show "signed by the reviewer" in its place)
+noticed: another app can have answered in Claude's month (venture/docs/universal-ai-application.md: another app can have made a call in Claude's month)
+noticed: the record of the two months is gone (venture/docs/universal-ai-application.md: the record of ChatGPT's month doesn't show "the month is opened" in its place)
 noticed: an email address (venture/docs/evidence-trail.md: an email address)
 noticed: no list of assumptions (venture/docs/evidence-trail.md: no list of assumptions)
-23 of 23 noticed.
+26 of 26 noticed.
 right: with --filled, 0 open lines, 0 of them listed, exit 0.
 
 The production isolation suite, broken the same way on 26 December, on 1d921d89. Command, in venture/product: node scripts/break-guards-35.mjs "production suite"

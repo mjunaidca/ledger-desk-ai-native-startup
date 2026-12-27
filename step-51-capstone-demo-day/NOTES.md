@@ -93,7 +93,7 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 | --- | --- | --- |
 | 1 | The isolation evidence was told too strongly, and one check in the production suite could count a server error as an answer | **Wording and suite fixed.** The run itself stands: every one of those calls answered 200. It was run again on each of the two last releases of 26 December: 84 checks, none wrong |
 | 2 | The checker passed wrong claims | **Fixed.** Each claim is compared with the file linked beside it, a missing file is a problem, the isolation run's lines are counted against its summary, and `--filled` looks at all my empty lines |
-| 3 | Test 1 rested on pictures and tool choice | **Wording fixed,** now "shown in part". **Still open:** a record of one made-up month from start to signature in Claude, and one in ChatGPT |
+| 3 | Test 1 rested on pictures and tool choice | **Fixed.** The wording became "shown in part". On 27 December the database's record of one made-up month in each app, from start to signature, was added ([record](evidence/months-in-each-app/README.md)), so it now says "shown in our tests". No customer has done it |
 | 4 | The demo could stop in the middle | **Fixed in the plan:** a signing step, and one firm, client and place. The month to show is chosen the day before |
 | 5 | Two dates went past their source | **Fixed.** My words of 23 December are quoted, with where they come from. On 27 December I look at the speed again; the fix is live since step 47's release on 26 December. It is due before a firm with more than eight clients starts |
 | 6 | "132 firms" mixed two groups | **Fixed:** 117 trades owners and 15 accounting practices |

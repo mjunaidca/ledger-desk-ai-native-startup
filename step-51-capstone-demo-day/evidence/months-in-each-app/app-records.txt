@@ -1,0 +1,103 @@
+What staging's database keeps, read 2026-12-27 23:08:00 UTC. All times UTC. Made-up firms only.
+
+== Made-up ChatGPT Month
+Each time an app was given a new token for this firm:
+  2026-12-26 11:17:49  Claude Code, for someone else; exchanged for a new one: no; ended: no
+  2026-12-26 13:45:00  ChatGPT, for the person who signed the month; exchanged for a new one: 2026-12-26 13:50:35; ended: 2026-12-26 13:50:35
+  2026-12-26 13:50:35  ChatGPT, for the person who signed the month; exchanged for a new one: 2026-12-26 14:16:40; ended: 2026-12-26 14:16:40
+  2026-12-26 14:16:40  ChatGPT, for the person who signed the month; exchanged for a new one: no; ended: no
+Each call, and the apps that had a living token at that time:
+  2026-12-26 11:17:49  try_sample_client: Claude Code
+  2026-12-26 13:50:36  my_clients: ChatGPT
+  2026-12-26 13:51:40  start_month: ChatGPT
+  2026-12-26 13:54:05  what_needs_me: ChatGPT
+  2026-12-26 13:54:55  open_document: ChatGPT
+  2026-12-26 13:55:33  answer_question: ChatGPT
+  2026-12-26 14:16:41  what_needs_me: ChatGPT
+
+== Made-up Claude Month
+Each time an app was given a new token for this firm:
+  2026-12-26 11:18:05  Claude Code, for someone else; exchanged for a new one: no; ended: no
+  2026-12-26 14:31:36  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 14:45:44; ended: 2026-12-26 14:45:44
+  2026-12-26 14:45:44  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 14:59:46; ended: 2026-12-26 14:59:46
+  2026-12-26 14:59:46  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 15:14:02; ended: 2026-12-26 15:14:02
+  2026-12-26 15:14:02  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 15:28:14; ended: 2026-12-26 15:28:14
+  2026-12-26 15:28:14  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 15:42:29; ended: 2026-12-26 15:42:29
+  2026-12-26 15:42:29  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 16:18:00; ended: 2026-12-26 16:18:00
+  2026-12-26 16:18:00  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 16:32:18; ended: 2026-12-26 16:32:18
+  2026-12-26 16:32:18  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 16:46:38; ended: 2026-12-26 16:46:38
+  2026-12-26 16:46:38  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 17:03:23; ended: 2026-12-26 17:03:23
+  2026-12-26 17:03:23  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 17:23:48; ended: 2026-12-26 17:23:48
+  2026-12-26 17:23:48  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 20:31:20; ended: 2026-12-26 20:31:20
+  2026-12-26 20:31:20  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 20:47:06; ended: 2026-12-26 20:47:06
+  2026-12-26 20:47:06  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 22:19:51; ended: 2026-12-26 22:19:51
+  2026-12-26 22:19:51  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 22:34:11; ended: 2026-12-26 22:34:11
+  2026-12-26 22:34:11  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 22:48:19; ended: 2026-12-26 22:48:19
+  2026-12-26 22:48:19  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 23:02:30; ended: 2026-12-26 23:02:30
+  2026-12-26 23:02:30  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-26 23:46:29; ended: 2026-12-26 23:46:29
+  2026-12-26 23:46:29  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 01:17:22; ended: 2026-12-27 01:17:22
+  2026-12-27 01:17:22  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 03:15:30; ended: 2026-12-27 03:15:30
+  2026-12-27 03:15:30  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 03:31:34; ended: 2026-12-27 03:31:34
+  2026-12-27 03:31:34  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 03:49:04; ended: 2026-12-27 03:49:04
+  2026-12-27 03:49:04  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 04:03:36; ended: 2026-12-27 04:03:36
+  2026-12-27 04:03:36  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 04:17:55; ended: 2026-12-27 04:17:55
+  2026-12-27 04:17:55  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 04:58:46; ended: 2026-12-27 04:58:46
+  2026-12-27 04:58:46  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 05:52:41; ended: 2026-12-27 05:52:41
+  2026-12-27 05:52:41  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 06:06:45; ended: 2026-12-27 06:06:45
+  2026-12-27 06:06:45  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 06:20:57; ended: 2026-12-27 06:20:57
+  2026-12-27 06:20:57  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 06:43:39; ended: 2026-12-27 06:43:39
+  2026-12-27 06:43:39  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 07:00:54; ended: 2026-12-27 07:00:54
+  2026-12-27 07:00:54  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 07:19:27; ended: 2026-12-27 07:19:27
+  2026-12-27 07:19:27  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 07:33:28; ended: 2026-12-27 07:33:28
+  2026-12-27 07:33:28  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 07:47:41; ended: 2026-12-27 07:47:41
+  2026-12-27 07:47:41  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 08:03:27; ended: 2026-12-27 08:03:27
+  2026-12-27 08:03:27  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 08:17:51; ended: 2026-12-27 08:17:51
+  2026-12-27 08:17:51  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 09:01:20; ended: 2026-12-27 09:01:20
+  2026-12-27 09:01:20  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 09:43:36; ended: 2026-12-27 09:43:36
+  2026-12-27 09:43:36  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 10:01:50; ended: 2026-12-27 10:01:50
+  2026-12-27 10:01:50  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 10:34:28; ended: 2026-12-27 10:34:28
+  2026-12-27 10:34:28  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 10:51:49; ended: 2026-12-27 10:51:49
+  2026-12-27 10:51:49  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 11:16:05; ended: 2026-12-27 11:16:05
+  2026-12-27 11:16:05  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 11:30:06; ended: 2026-12-27 11:30:06
+  2026-12-27 11:30:06  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 11:51:31; ended: 2026-12-27 11:51:31
+  2026-12-27 11:51:31  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 12:10:10; ended: 2026-12-27 12:10:10
+  2026-12-27 12:10:10  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 12:37:30; ended: 2026-12-27 12:37:30
+  2026-12-27 12:37:30  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 12:57:47; ended: 2026-12-27 12:57:47
+  2026-12-27 12:57:47  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 13:27:46; ended: 2026-12-27 13:27:46
+  2026-12-27 13:27:46  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 13:41:53; ended: 2026-12-27 13:41:53
+  2026-12-27 13:41:53  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 13:56:11; ended: 2026-12-27 13:56:11
+  2026-12-27 13:56:11  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 14:10:24; ended: 2026-12-27 14:10:24
+  2026-12-27 14:10:24  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 14:29:33; ended: 2026-12-27 14:29:33
+  2026-12-27 14:29:33  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 14:44:46; ended: 2026-12-27 14:44:46
+  2026-12-27 14:44:46  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 14:59:10; ended: 2026-12-27 14:59:10
+  2026-12-27 14:59:10  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 15:13:11; ended: 2026-12-27 15:13:11
+  2026-12-27 15:13:11  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 15:30:51; ended: 2026-12-27 15:30:51
+  2026-12-27 15:30:51  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 15:45:26; ended: 2026-12-27 15:45:26
+  2026-12-27 15:45:26  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: 2026-12-27 15:59:39; ended: 2026-12-27 15:59:39
+  2026-12-27 15:59:39  Claude (web, desktop or phone), for the person who signed the month; exchanged for a new one: no; ended: no
+Each call, and the apps that had a living token at that time:
+  2026-12-26 11:18:05  try_sample_client: Claude Code
+  2026-12-26 14:31:53  my_clients: Claude (web, desktop or phone)
+  2026-12-26 14:36:52  what_needs_me: Claude (web, desktop or phone)
+  2026-12-26 14:37:45  my_clients: Claude (web, desktop or phone)
+  2026-12-26 14:43:41  start_month: Claude (web, desktop or phone)
+  2026-12-26 14:45:52  what_needs_me: Claude (web, desktop or phone)
+  2026-12-26 14:57:07  what_needs_me: Claude (web, desktop or phone)
+  2026-12-26 14:57:25  start_month: Claude (web, desktop or phone)
+  2026-12-26 14:59:28  what_needs_me: Claude (web, desktop or phone)
+  2026-12-26 14:59:40  what_needs_me: Claude (web, desktop or phone)
+  2026-12-26 15:00:43  start_month: Claude (web, desktop or phone)
+  2026-12-26 15:00:49  start_month: Claude (web, desktop or phone)
+  2026-12-26 15:01:09  what_needs_me: Claude (web, desktop or phone)
+  2026-12-26 15:01:34  what_needs_me: Claude (web, desktop or phone)
+  2026-12-26 15:02:20  open_document: Claude (web, desktop or phone)
+  2026-12-26 15:02:25  answer_question: Claude (web, desktop or phone)
+  2026-12-26 15:03:23  what_needs_me: Claude (web, desktop or phone)
+  2026-12-26 15:36:38  what_needs_me: Claude (web, desktop or phone)
+  2026-12-26 15:43:17  what_needs_me: Claude (web, desktop or phone)
+  2026-12-26 15:43:36  what_needs_me: Claude (web, desktop or phone)
+  2026-12-26 15:44:19  what_needs_me: Claude (web, desktop or phone)
+  2026-12-26 20:33:59  my_clients: Claude (web, desktop or phone)
+  2026-12-27 14:30:58  my_clients: Claude (web, desktop or phone)
+  2026-12-27 15:44:40  my_clients: Claude (web, desktop or phone)
+  2026-12-27 15:55:48  ask_books: Claude (web, desktop or phone)

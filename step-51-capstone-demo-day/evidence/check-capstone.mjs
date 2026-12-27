@@ -140,6 +140,18 @@ const live = (read(released) ?? "").match(/^\| Version on production \| `(\w{8})
 if (!live || !isolation.includes(live)) problems.push(`${isolation}: ${released} says version ${live}, so this run is for another one`);
 if (!/^Cross-tenant suite against production, https:\/\/ledger-desk-prod\./.test(run)) problems.push(`${isolation}: it doesn't say that it ran against production`);
 
+// Test 1 may say "shown" only while both records hold a whole month for each app, with no other app able to have made its calls.
+const [months, apps] = ["month", "app"].map((n) => read(`${step}/evidence/months-in-each-app/${n}-records.txt`) ?? "");
+const whole = ["the month is opened", "waiting_signature to waiting_approval", "becomes APPROVED, by a person", "becomes COMMITTED", "signed by the reviewer", "waiting_signature to finished"];
+if (/^\| 1\. It works where customers work \| \*\*Shown in our tests\*\*/m.test(read(tests) ?? "")) for (const [app, name] of [["ChatGPT", "ChatGPT"], ["Claude", "Claude (web, desktop or phone)"]]) {
+  const [month, calls] = [months, apps].map((t) => t.split("\n== ").find((part) => part.startsWith(`Made-up ${app} Month\n`)) ?? "");
+  let from = 0;
+  for (const words of whole) if ((from = month.indexOf(words, from)) < 0) { problems.push(`${tests}: the record of ${app}'s month doesn't show "${words}" in its place`); break; }
+  const made = calls.split("had a living token at that time:\n")[1]?.split("\n").filter((l) => l.startsWith("  ")).slice(1) ?? []; // the first call is the script's that made the firm
+  for (const tool of ["start_month", "answer_question", "what_needs_me"]) if (!made.some((l) => l.endsWith(`${tool}: ${name}`))) problems.push(`${tests}: no ${tool} by ${app} on record`);
+  if (made.some((l) => !l.endsWith(`: ${name}`))) problems.push(`${tests}: another app can have made a call in ${app}'s month`);
+}
+
 // The founder's lines: each must exist, and may be empty only until --filled.
 const OWN = [
   [notes, ["Done when:", "Hours:", "**My first pick, and why:**", "**My final pick:**", "1. **Runs without me:**", "2. **The moat holds:**", "3. **Earns more than it costs, and keeps improving:**", "**My paragraph:**", "Score:", "Domains missed:", "- **What I learned:**", "- **What was hard and how I got past it:**", "- **What I will learn next:**"]],

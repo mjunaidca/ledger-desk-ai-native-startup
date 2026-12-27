@@ -9,7 +9,7 @@
 | `scale-gate.md`, three parts, with a second AI's review | Drafted | [scale-gate](../../venture/docs/scale-gate.md) | Decided: park until Part II is done, by 10 January. Codex read it before the fixes and again on 26 December ([who graded what](../NOTES.md#grades)). Its reviews are here, without the scores: [24 December](codex-review-2026-12-24.md), [26 December](codex-review-2026-12-26.md) |
 | `evidence-trail.md`, step 9 to now | Drafted | [evidence-trail](../../venture/docs/evidence-trail.md) | Nothing |
 | `three-questions.md` | Drafted | [three-questions](../../venture/docs/three-questions.md) | Nothing. The founder confirmed the step's pages on 26 December |
-| `universal-ai-application.md`, five tests | Drafted | [five tests](../../venture/docs/universal-ai-application.md) | The founder confirmed it on 26 December. Still open: a record of one made-up month from start to signature in Claude, and one in ChatGPT |
+| `universal-ai-application.md`, five tests | Drafted | [five tests](../../venture/docs/universal-ai-application.md) | The founder confirmed it on 26 December. Since then, on 27 December, Claude added the [record](months-in-each-app/README.md) of one made-up month from start to signature in each app, and changed test 1 to "shown in our tests" |
 | `next-90-days.md` | Done, 26 December | [next 90 days](../../venture/docs/next-90-days.md) | Nothing |
 | `traction.md` | Drafted; zero is valid | [traction](../../venture/docs/traction.md) | Update on the day of the tag |
 | Scale exit test answered in NOTES | Done, 26 December: no, not shown, no | [NOTES](../NOTES.md) | Nothing |
