@@ -13,6 +13,8 @@
 Which account holds for which session is not in my notes. No summary line pasted from the prop (what was tapped, and the seconds) is in this file for any session.
 
 
+**Added 27 December 2026:** a sixth session, [S-06](#s-06-the-monday-cash-note-a-ca-playing-the-owner-27-december-2026), is the first one counted as watched live. Everything above and below about "the five" is about S-01 to S-05 and stays as written.
+
 What counts here is what each person **did**. What they said is kept apart, under "Said (opinion, not evidence)".
 
 | # | Who | Interview file | Prop shown | Date held |
@@ -22,6 +24,7 @@ What counts here is what each person **did**. What they said is kept apart, unde
 | S-03 | A second CA from the local firm talks | One of INT-01 to INT-04; which one is not in my notes | "Would you approve it?" page | 10 December 2026, evening |
 | S-04 | A third CA from the local firm talks | One of INT-01 to INT-04 | "Would you approve it?" page | 10 December 2026, evening |
 | S-05 | A fourth CA from the local firm talks | One of INT-01 to INT-04 | "Would you approve it?" page | 10 December 2026, evening |
+| S-06 | A CA I had interviewed before, playing an owner. Whether they are also one of S-02 to S-05 is not in my notes | [INT-11](interviews/INT-11.md) | Monday cash note | Not stated; my notes reached the chat on 27 December 2026, 18:54 UTC |
 
 Two of the four people in S-02 to S-05 are CA interns (CA finalists), not qualified CAs (my answer on 11 December 2026); which two is not in my notes.
 
@@ -56,6 +59,58 @@ Two of the four people in S-02 to S-05 are CA interns (CA finalists), not qualif
 - **Did:** each looked at the first screen and did not go on to any item.
 - **Said, as I reported it (opinion, not evidence):** "this was a waste of time to review in this detail".
 
+## S-06: the Monday cash note, a CA playing the owner (27 December 2026)
+
+*Written up by Claude on 27 December 2026 from the notes I pasted in the project chat at 18:54 UTC. Quotes are copied from those notes.*
+
+- **Who:** a CA, not an owner of a trades company. The page was made for owners. I had talked with this person before, so they are not a stranger.
+- **Consent, before the page was opened:** the words prepared for it say that notes are kept without a name, that they go in a public course project, and that the person can stop. Answer in my notes: "Yes, go ahead."
+- **Asked to do:** "You own a heating company with about 12 people", then to do what they'd really do. That is the task as it was prepared. To "Should I send it to both?" I answered "What would you do if I weren't here?"
+- **Watched live:** counted so, because my notes follow the person step by step and hold my answer to a question in the middle. Whether we were in the same room or on a shared screen is not recorded.
+
+**Did, in the order of my notes**
+
+1. Read the shortfall, then looked for who owes money.
+2. Opened "How did you get these numbers?"
+3. Tapped the choice to chase the unpaid invoices.
+4. Pressed approve. On this page that one button approves both reminders. It is a demo, so nothing was sent.
+
+**Asked while using it**
+
+- "OK, who owes me money?"
+- On the payroll figure, an average of the last 4 payrolls: "Is that with taxes or without?" The page doesn't say.
+- "Should I send it to both?"
+
+**Hesitated or got wrong:** at the invoices, on whether they were late. The page shows how many days ago each was invoiced (18 and 11), and no due date.
+
+**Tried that the prop didn't support:** nothing tapped. They said they'd rather call one customer, and the page has no such choice.
+
+**Said (kept apart from what they did)**
+
+- Asked what they'd do if I weren't there: "I'd call the commercial one. 18 days, maybe it's not even due yet."
+- What they thought was happening: "It's telling me I'll be short in 3 weeks, and writing the reminders for me."
+- A moment when they weren't sure: "The invoices. No due date, so I didn't know if they're late. I just pressed approve."
+
+**Not in my notes:** how many seconds anything took, whether they reached the end, the page's own summary line, and a guess written down before the session.
+
+### What S-06 shows (Claude's reading)
+
+- **Against us, and the main finding: the approve button didn't stop someone who was unsure.** They didn't know whether the invoices were late, said they'd call one customer, and approved both reminders. So a press on approve doesn't show that the person checked, or agreed.
+- **The page left out what the decision needed.** Without a due date nobody can tell whether a reminder is right.
+- **For us:** the person understood the warning without help, looked for who owes money, and opened the sources.
+- **What it can't show:** what an owner would do. An accountant asks about taxes and due dates by habit, the company was made up, and nobody's customer would have got a reminder.
+- **It says nothing about the approval in our product.** That is another page, with a passkey, and this person didn't see it. The same question should be asked there.
+
+### Open work from S-06 (nothing changed yet)
+
+The demo page is as it was. Whether to do any of these is my decision.
+
+1. Show each invoice's due date, and say "late" or "not due yet".
+2. Approve each reminder on its own, not both with one button.
+3. Say whether the payroll figure includes taxes.
+4. Offer "I'll call them" as a choice.
+5. In the product: check that each approval shows what a person needs to judge it, and watch someone who is unsure use it.
+
 ## What the sessions suggest changing (my reading, not their words)
 
 - The approve page reads as a test of the accountant ("a quiz", S-02), and two of four CAs stopped at its first screen (S-04, S-05): ten items to judge one by one asks too much of them. S-03's own way of checking AI is side by side: the AI does the work on sample books, and he compares it with his own. A prop built that way would match how he already works.
@@ -67,7 +122,12 @@ Step 14 asks for five sessions with people from the target profile, recorded as 
 
 **25 December 2026, after my answer "I sent the link and they told me afterwards":** my two accounts differ and are not settled (see the correction at the top), so "recorded as behaviour" can't be taken as behaviour I saw. My own decision of 7 December, at least 2 of the 5 watched live (decision log), is not shown as met: no session is counted as watched.
 
+**27 December 2026, with S-06:** one session is now counted as watched live. My decision of 7 December asked for at least 2, so it is still not met. S-06 is the second session on the Monday cash note, and still none is with an HVAC owner or office manager. The person fits the local accounting firm profile, not the owner profile.
+
 ## Assumed by Claude
 
+- (27 December 2026) S-06 was seen live. The notes read that way, and I didn't state it in so many words. If it wasn't, no session counts as watched.
+- (27 December 2026) "Pressed approve" means "Approve both reminders", the only approve button under the choice they tapped.
+- (27 December 2026) "The commercial one" is the job marked commercial, invoiced 18 days before.
 - (25 December 2026) Neither account is taken as the true one. Counting no session as watched is the cautious reading while the two differ.
 - (25 December 2026) The three points listed as not agreeing are Claude's reading of the 11 December wording; I was not asked about each one.

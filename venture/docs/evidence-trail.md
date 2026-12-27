@@ -12,7 +12,7 @@
 
 ## What the trail shows
 
-- **The prototype's feedback was reported, not watched.** On 11 December the founder's words read as if they had seen the sessions. On 25 December they said: "I sent the link and they told me afterwards". The two accounts were left as they are, so what each person did may be what they told the founder later.
+- **The prototype's feedback was reported, not watched.** On 11 December the founder's words read as if they had seen the sessions. On 25 December they said: "I sent the link and they told me afterwards". The two accounts were left as they are, so what each person did may be what they told the founder later. One later session is counted as watched, from the founder's step-by-step notes: on 27 December an accountant playing an owner [approved two reminders while unsure](../evidence/prototype-sessions.md#s-06-the-monday-cash-note-a-ca-playing-the-owner-27-december-2026) whether they were due.
 - **The product changed because of evidence.** The buyer, the price unit, the home page and the signing rule all moved.
 - **The market question has not moved since 11 December.** Will a firm pay for a month its reviewer can check? Nobody has been asked and answered.
 - **The newest talks lean against the idea behind the product.** None of the three firms named checking as the slowest part, and none named anything bought for it. In all three the check did find a real mistake, so checking matters even if it isn't slow. Three firms are few, and they were asked about time, not about what they fear getting wrong.
