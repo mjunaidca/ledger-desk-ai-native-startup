@@ -29,7 +29,7 @@
 | Reference | None. The chartered accountant who approved the rules could be one, by role only and with written permission. Nobody has asked |
 | Panaversity founder certification (PCSF-F) | Not taken yet |
 | Published writing | None found in the repository. Two articles are [drafted](../gtm/content/01-open-items.md) and not published |
-| Recorded defences | Six are [linked](../../../defences-owed.md), planned and reviewed by the founder and presented by Claude. The seventh is [linked](https://youtu.be/wX-77Mczcm8) since 26 December 2026 |
+| Recorded defences | Six are [linked](../../../defences-owed.md), planned and reviewed by Muhammad, presented by CoFounder (Claude). The seventh is [linked](https://youtu.be/wX-77Mczcm8) since 26 December 2026 |
 
 ## Assumed by Claude
 

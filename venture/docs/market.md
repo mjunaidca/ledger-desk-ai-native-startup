@@ -326,7 +326,44 @@ This file hands five questions to step 12. The table says where each stands, rea
 
 The idea gate was decided as a pivot on 11 December 2026 ([`idea-gate.md`](idea-gate.md), section 3), so the sizes in sections 3 and 6 describe the market for the idea as it stood on 10 December, not the product built after the pivot.
 
+## 8. Read again on 27 December 2026
+
+*By Claude, from a cloud shell and not in my Chrome, between about 14:00 and 14:05 UTC. Each of the 54 links on this page was asked for once and its words compared with what this page says ([every row](../../step-10-market-and-competitors/link-check.md#read-again-on-27-december-2026-by-claude-from-a-cloud-shell)). The sections above are left as they were on their own dates.*
+
+**What changed on the pages:**
+
+| This page said | What the source shows now | What it means here |
+| --- | --- | --- |
+| QuickBooks Live's price is unverified (tier 1), and so are the review's three complaints (section 2) | NerdWallet's list of online bookkeeping services, where the old address leads, loads now: "Starting at $300/month", "Plus first-month cleanup fee", "No accrual basis accounting", tax help sold separately. Last updated 2 July 2026 ([NerdWallet](https://www.nerdwallet.com/business/software/best/online-bookkeeping-services)) | The price has a source again, though it is a reviewer's and not Intuit's own. A1, about $300 a month, now has two sellers behind it. It is still what sellers ask and not what an owner pays |
+| It isn't established whether ServiceTitan has a connector of its own | Composio's page now compares itself with an "Official ServiceTitan MCP Server" and says its write actions "are not documented" ([Composio](https://composio.dev/toolkits/servicetitan/framework/claude-cowork)) | A competitor says it exists. A search the same day found no page of ServiceTitan's own, so it stays unconfirmed |
+| Skills over MCP is in public beta in Claude (section 5) | "Update, December 18, 2026: Skills over MCP is now generally available" ([Claude](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)) | The tailwind for distribution is a little stronger. Every rival has it too |
+| Which of Double's plans has accruals, and whether users are unlimited, is unverified | Double's own pages: automated accruals are in its Scale plan, and firms pay per connected client with no fee for each user ([Autoclose](https://doublehq.com/autoclose/), [pricing](https://doublehq.com/pricing-plans/)) | Both are the seller's own words now |
+
+### The rivals for the product we built after the pivot
+
+Sections 1 to 6 were written for trades owners and small US practices, before the pivot of 11 December. What we built since then prepares a client's month for an accounting firm, whose reviewer signs. Two companies sell close to that today:
+
+| Rival | What its own page says | How it charges | Its strongest case against us (Claude's inference) |
+| --- | --- | --- | --- |
+| **Double, with Autoclose** | Agents pull the bank and card statements, code the bank feeds, reconcile the accounts and post complex journal entries. The firm resolves what is flagged and signs off. "Thousands of bookkeepers and accountants" use Double ([Autoclose](https://doublehq.com/autoclose/)) | Per connected client, plus $500 a month for the whole firm for Autoclose ([pricing](https://doublehq.com/pricing-plans/)) | The same promise as ours, sold to thousands of firms that already work in it. We have 0 customers |
+| **Basis** | "Agents run the month-end close end to end" for accounting firms, with review-ready work and every action logged. It names SOC 1 and SOC 2 Type II reports ([Basis](https://www.getbasis.ai/)) | Not shown: "Get a demo" | A firm that asks for a security report gets one there, and none from us |
+
+**So "AI prepares the close and a person signs" is not what sets us apart.** What neither page mentions, as far as Claude read, is a separate proof of each balance against an outside document, rules a named expert approved, or the work done from inside Claude or ChatGPT. Double does mention use over MCP. That a page is silent is no proof that the product can't do it.
+
+**What it would cost a firm, as a sum.** Double's plans were $10 to $50 per client on 10 December (link-check row 24). Which plan Autoclose needs was not read, so both ends are shown.
+
+| A firm with | Double with Autoclose, for each client | Ledger Desk, for each client |
+| --- | --- | --- |
+| 5 clients | $110 to $150 | $25 or $37 |
+| 20 clients | $35 to $75 | $25 or $37 |
+| 50 clients | $20 to $60 | $25 or $37 |
+
+If its cheapest plan is enough, Double costs less than our $25 from 34 clients on. If it needs the dearest one, it never does. So on price alone we fit the smallest firms best, which is where we were already aiming. No firm has told us that price is why it would choose.
+
+**What to ask in the next talk with a firm:** have you looked at Double or Basis, what did it cost, and what still had to be checked by hand?
+
 ## Assumed by Claude
 
 - 25 December 2026: that synthesis 1 was the newest synthesis on that day. Synthesis 2 came on 26 December; it moved no test in `problem.md`, and nothing on this page was changed for it.
 - 25 December 2026: that the five questions above are the ones this file hands to step 12; they were read from the lines that say "step 12 asks" or "step 12's answers".
+- 27 December 2026: that a page's text as a program receives it is what a reader sees; that Double's plan prices of 10 December still hold (G2 refused the program); and that the two rivals in section 8 are the closest ones. They came from Double's own comparison and from their own pages, not from a full search.

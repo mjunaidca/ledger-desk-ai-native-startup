@@ -1,0 +1,14 @@
+Cross-tenant suite against production, https://ledger-desk-prod.mr-junaid-ca.workers.dev, 2026-12-27T14:02:26.122Z
+Rehearsal with an AI-played client, not a pilot. Two rehearsal firms, made-up @example.test people only.
+
+file://venture/product/scripts/staging-people.mjs:155
+    throw new Error(`${p.email}: could not sign in or make the account. The page says: ${(await p.page.locator("[role=alert], .text-destructive").allInnerTexts()).join(" ") || "nothing"}`);
+          ^
+
+Error: ld-rehearsal-firm1-owner@example.test: could not sign in or make the account. The page says: User already exists. Use another email.
+    at signInOrUp (file://venture/product/scripts/staging-people.mjs:155:11)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9)
+    at async file://venture/product/scripts/prod-cross-tenant.mjs:70:5
+
+Node.js v24.24.0

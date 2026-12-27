@@ -4,7 +4,7 @@
 
 **Defence 1:** https://youtu.be/zfKGUKQvGEc
 
-Defence 1: planned and reviewed by Muhammad, presented by Claude.
+Defence 1: planned and reviewed by Muhammad, presented by CoFounder (Claude).
 
 Earlier silent footage recorded by Claude on 4 December 2026 (not Defence 1): https://www.youtube.com/watch?v=RN3fLmrVex0&feature=youtu.be
 

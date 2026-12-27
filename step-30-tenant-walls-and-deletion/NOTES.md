@@ -104,7 +104,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 ## Built on 27 December 2026: a conversation's files
 
-*(In the code and its tests; not on staging or production yet.)*
+*(In the code and its tests, and on staging since 27 December 2026. On production since the same day too ([record](../venture/evidence/production/release-2026-12-27/README.md)). Deleting a conversation's files [was not tried live](../venture/evidence/staging-2026-12-27/README.md): it needs a real phone on Telegram.)*
 
 - Deleting one conversation now deletes the files it sent, unless something needs them: an entry, a question, a workpaper or the case file names the file, or somebody else sent it too. So the evidence for the books stays, and a photo that backs nothing goes. The rule is in [`deletion.md`](../venture/product/docs/deletion.md#one-conversation).
 - Nothing new can lean on a file that went, also when both happen at the same moment.

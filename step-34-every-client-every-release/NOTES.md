@@ -85,6 +85,16 @@ Each row is one run of the 40 questions through Claude Sonnet 5.5 against the li
 | 25 Dec, 05:39 | pull request | 40 of 40 | may go | $0.52 | [51733464610](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51733464610) |
 | 25 Dec, 06:05 | push to `main` | 40 of 40 | may go | $0.51 | [51736751670](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51736751670) |
 
+**The three runs of 27 December 2026, on the version with the last repairs** (the runs between 25 and 27 December are in [the workflow's run list](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/workflows/connector-eval.yml)):
+
+| When | Started by | Score | Release | Cost | Run |
+| --- | --- | --- | --- | --- | --- |
+| 27 Dec, 11:17 | pull request | 40 of 40 | may go | $0.47 | [52100426626](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/52100426626) |
+| 27 Dec, 11:30 | push to `main` | 19 of 40 | blocked | $0.30 | [52101915835](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/52101915835), first try |
+| 27 Dec, 13:38 | the same run, repeated once by hand | 40 of 40 | may go | $0.50 | [52101915835](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/52101915835), second try |
+
+The blocked one was not the connector's fault. Our workspace at Anthropic reached its monthly spending limit in the middle of the run. From then on every request was refused, and staging's own search too, because it asks Claude to check a passage before it answers. The product made nothing up: it said that it could not search. But it also said "try again in a few minutes", and that is not true for a monthly limit. I raised the limit, and the check was repeated once with nothing else changed. **Still open:** a message that is true for a spent limit, and a warning before the limit is reached.
+
 **Addresses:** staging `https://ledger-desk-staging.mr-junaid-ca.workers.dev`, production `https://ledger-desk-prod.mr-junaid-ca.workers.dev` (from [`deploy.md`](../venture/product/docs/deploy.md)).
 
 ## Scores

@@ -117,7 +117,7 @@ Codex's marks of 26 December, line by line. The first six lines are the step's t
 | Two test totals that don't match, and versions mixed together | **Fixed** under "Tenant isolation": one sentence, a clean run, and one row for each version |
 | Grades quoted without a report, and a table that still waited for my reading | **Fixed:** who graded what is above, with where the reports are. I confirmed this step's pages on 26 December |
 | The prototype sessions read as if I had watched them | **Fixed** in the [trail](../venture/docs/evidence-trail.md) and in [traction](../venture/docs/traction.md): it is feedback I reported, not sessions I watched |
-| In the production test, an empty answer or an error passes the check "holds nothing of the other firm" | **Fixed in the last release.** Three breaks on purpose are each noticed, and the test ran again on production. See below |
+| In the production test, an empty answer or an error passes the check "holds nothing of the other firm" | **Fixed in the release of 26 December.** Three breaks on purpose are each noticed, and the test ran again on production. See below |
 | One post the watch couldn't trace, and direct reads of the database | **Not fixed, on the [open list](../step-46-the-company-runs-on-workers/evidence/codex-release-review/open-list.md#on-may-stay-open)** |
 | The demo started in the middle of a job | **Fixed in the [plan](evidence/demo-plan.md):** two whole months, one in each app |
 | The check didn't look at version numbers, and its record named an older run | **Fixed:** it compares the versions below with their release records, and was broken on purpose again |
@@ -128,19 +128,21 @@ Codex's marks of 26 December, line by line. The first six lines are the step's t
 
 | Where | Version | Commit and build | What was tested on it |
 | --- | --- | --- | --- |
-| Staging | `e736dc19` | `3be5bc6f`, build `e23dd574` | The support form: the same message twice is kept once ([record](evidence/last-release.md)) |
-| Production | `13aab63e` | `1d921d89`, build `e23dd574` | One firm against another, 84 checks ([record](evidence/last-release.md)) |
+| Staging | `9b1a4ca6` | `e0f1ccbd`, build `44e004d2` | A whole month, and most of the repairs of 27 December ([record](evidence/last-release.md), [what staging showed](../venture/evidence/staging-2026-12-27/README.md)) |
+| Production | `a06565d8` | `398c0bc5`, build `44e004d2` | One firm against another, 84 checks ([record](evidence/last-release.md)) |
+| Staging, on 26 December from 16:19 UTC | `e736dc19` | `3be5bc6f`, build `e23dd574` | The support form: the same message twice is kept once ([record](evidence/release-26-dec.md)) |
+| Production, from 26 December, 16:47 UTC | `13aab63e` | `1d921d89`, build `e23dd574` | One firm against another, 84 checks ([record](evidence/release-26-dec.md)) |
 | Staging, until 16:18 UTC on 26 December | `667f0eaf` | `15bae52d`, build `e2b036c3` | Looks at the pages, and the status board's time ([record](../step-47-enterprise-ready/evidence/staging-26-dec.md)) |
-| Production, before | `eed0394b` | `510d970c`, build `e2b036c3` | The first run of the 84 checks ([release](../step-47-enterprise-ready/evidence/production-26-dec.md)) |
-| The final tag | the commit this page is read at | the last merge, documents only | The product's files must be the same as on `1d921d89` |
+| Production, before that | `eed0394b` | `510d970c`, build `e2b036c3` | The first run of the 84 checks ([release](../step-47-enterprise-ready/evidence/production-26-dec.md)) |
+| The final tag | the commit this page is read at | the last merge, documents only | The product's files must be the same as on `398c0bc5` |
 
-The last release changed one file of the running product, the support form. The product's [verification page](../venture/product/docs/VERIFICATION.md) was released with it. It says what had to be checked; the results are here.
+The last release, of 27 December, brought the repairs of that day; new parts such as billing, QuickBooks and webhooks stay off. The one before it changed one file, the support form. The product's [verification page](../venture/product/docs/VERIFICATION.md) was released with that one. It says what had to be checked; the results are here.
 
-**The product's own tests, in full on `1d921d89`:** 3,335 tests passed, none failed and none were skipped in the Worker's own runtime; on a real Postgres 1,280 passed and 1 was skipped ([run](evidence/tests-last-release.txt)). On the release before it, 3,315 and 1,280 passed ([clean run](evidence/tests-fe0e04d3.txt)). The third total on file, 3,312, is from the run with the watch on: one test failed there because it reads the watch's own printed lines ("every log line of the month carries the month's correlation ID", in `usage-rows.test.ts`), and the 2 tests of `worker-without-lessons.test.ts` could not start, which makes 3,315 ([record](evidence/door-paths/README.md)).
+**The product's own tests, in full on `398c0bc5`:** 3,380 tests passed, none failed and none were skipped in the Worker's own runtime; on a real Postgres 1,348 passed and 1 was skipped ([run](evidence/tests-last-release.txt)). On the release of 26 December, 3,335 and 1,280 passed, and on the one before that 3,315 and 1,280 ([clean run](evidence/tests-fe0e04d3.txt)). The third total on file, 3,312, is from the run with the watch on: one test failed there because it reads the watch's own printed lines ("every log line of the month carries the month's correlation ID", in `usage-rows.test.ts`), and the 2 tests of `worker-without-lessons.test.ts` could not start, which makes 3,315 ([record](evidence/door-paths/README.md)).
 
-The test of one firm against another passed on 26 December, 16:48 to 16:50 UTC, on the version now on production (`13aab63e`): 84 checks, none wrong ([run](evidence/production-cross-tenant-13aab63e.txt)). This step changes documents only, so the tagged commit has the same product. The test browser on the Mac was limited to TLS 1.2 without QUIC, as a precaution. Nobody checked whether it was still needed. The demo shows made-up firms only.
+The test of one firm against another passed on 27 December, 14:04 to 14:06 UTC, on the version now on production (`a06565d8`): 84 checks, none wrong ([run](evidence/production-cross-tenant-a06565d8.txt)). It passed on the version before too ([run of 26 December](evidence/production-cross-tenant-13aab63e.txt)). This step changes documents only, so the tagged commit has the same product. The demo shows made-up firms only.
 
-**A weakness Codex found in that test, repaired in this release.** The check "and holds nothing of the other firm" only looked for the other firm's ID, so an empty page or an error would have passed too. Now the answer has to be the month itself, with the person's own firm, client and month on it. **What it still doesn't prove:** that the figures are the right firm's, because both firms have the same made-up sample.
+**A weakness Codex found in that test, repaired in the release of 26 December.** The check "and holds nothing of the other firm" only looked for the other firm's ID, so an empty page or an error would have passed too. Now the answer has to be the month itself, with the person's own firm, client and month on it. **What it still doesn't prove:** that the figures are the right firm's, because both firms have the same made-up sample.
 
 ## Practice questions
 
@@ -158,7 +160,7 @@ Talk to people I know in the first week, and send fewer cold emails.
 - The step's file names follow its README.
 - The founder's route is "On my own", as in earlier notes.
 - Watching the tests counts as "one shared test that every path uses the door" for the paths the tests walk, and not for others.
-- The tests ran on `1d921d89`, on GitHub, not on the final tag, which came after this was written.
+- The tests ran on `398c0bc5`, on GitHub, not on the final tag, which came after this was written.
 - Claude's own two grades of 26 December, and Codex's, are copied from reports outside Git.
 
 ## Reflection

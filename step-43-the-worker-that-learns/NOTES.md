@@ -27,7 +27,7 @@ My first draft: "When we have first part of self improvement platform live."
 - **The month screen never got the suggestion at first.** Claude wired it into the words only, so the screen's own data said there was none, and the tests read only the words. Found on 25 December in the third run's saved answer. Fixed in step 44, and the suggestion was on the screen in my own try-out.
 - **Fixed and on production since step 44's release:** a supplier's name that a bank shortens is now read as the same supplier. The value test found that fault.
 - **Also on production since then:** [version 2](../venture/product/docs/learning-rules.md) of my rules. One wrong answer by a reviewer no longer blocks a supplier's lesson for good; it may return after three newer months agree. The gain was 3 points where the mark asked for 4, so it counts as unclear; by month 9 it was 7 points.
-- Codex read the code again on 26 December and found three points in it. They were [repaired on 27 December](#self-grade-against-the-rubric), not yet on staging or production.
+- Codex read the code again on 26 December and found three points in it. They were [repaired on 27 December](#self-grade-against-the-rubric), and are on staging since that day. On production since the same day too ([record](../venture/evidence/production/release-2026-12-27/README.md)), where learning stays off.
 - **The live privacy page tells about learning** ([the page](https://ledger-desk-prod.mr-junaid-ca.workers.dev/privacy), opened 26 December 2026). On 25 December it did not yet.
 - Decided with step 44: a firm that leaves gets a copy of its approved lessons, and a lesson that comes back needs one reviewer's yes.
 - **Left after step 44:** counting is built as a tool for the AI, and I decided to leave it off, unmeasured. The reviewer's page can't correct a test case when a supplier moves account, so such a supplier's new lesson is never offered. Codex named three more points in step 44's releases that must be fixed before a real firm's numbers are set on production ([step 44's notes](../step-44-releases-and-typed-tools/NOTES.md)).
@@ -150,7 +150,7 @@ One more florist proposal was refused by our code before the gate. The dream lef
 | Reflection in my own words | Picked by me from Claude's options |
 | Tag | `step-43-done`, then `step-43-done-v2` |
 
-**A way of working, drafted for the expert** *(built 27 December, not yet on staging or production)*. After each weekly run, plain code compares the steps in a client's case files. When three finished months left the ordinary road and went on the same way, it keeps a proposal. A command writes that as a draft document into the rulebook's record. ksor's own build took a made-up one, listed it as a draft and admitted it nowhere, so it reaches neither the worker nor the search. Only the expert can approve it. No real one exists: every month so far is made up ([a made-up example](evidence/repairs-27-dec/made-up-draft-procedure.md)).
+**A way of working, drafted for the expert** *(built 27 December, on staging since that day. On production since the same day too ([record](../venture/evidence/production/release-2026-12-27/README.md)), where learning stays off.)*. After each weekly run, plain code compares the steps in a client's case files. When three finished months left the ordinary road and went on the same way, it keeps a proposal. A command writes that as a draft document into the rulebook's record. ksor's own build took a made-up one, listed it as a draft and admitted it nowhere, so it reaches neither the worker nor the search. Only the expert can approve it. No real one exists: every month so far is made up ([a made-up example](evidence/repairs-27-dec/made-up-draft-procedure.md)).
 
 ## What this step cost
 
@@ -183,11 +183,13 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 Codex gave 5 of 10 on the code before its fixes. On 26 December it graded the step again, on commit `e76f8b1`: **7 of 10, no automatic fail.** That was before the replay above.
 
-**Repaired on 27 December, from Codex's reading of 26 December.** In the code, with tests that failed first; not yet on staging or production.
+**Repaired on 27 December, from Codex's reading of 26 December.** In the code, with tests that failed first, and on staging since that day. On production since the same day too ([record](../venture/evidence/production/release-2026-12-27/README.md)), where learning stays off.
 
 1. **A "no" can no longer get lost.** Two checks of one lesson now save one after the other, and a no stands whichever came first. What the privacy filter found is kept beside a judge's no too.
 2. **One approval pays once.** The second person to say yes waits for the first one's lesson and gets the same one. If the first try fails, the next can start at once.
 3. **A changed number is no new test case.** At least one case must differ from the old lines in a word. This reverses what I left as it was on 24 December (finding 9 above). It costs something: the page doesn't yet tell a reviewer why a lesson failed for this reason.
+
+**One paid learning run on staging, the same day:** $0.004278 on a made-up firm. The worker proposed "fuel stop" for account 62100. The code checks passed, and the judge refused it, because those two words could fit other suppliers. So this version has not yet shown a lesson that passes live and then its suggestion in an open month. The run was not repeated ([record](../venture/evidence/staging-2026-12-27/README.md)). Step 44's try-out of 25 December, on the version before, is where that was last seen.
 
 The grade above is from before these repairs and has not been changed.
 

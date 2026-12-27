@@ -2,7 +2,7 @@
 
 **Defence 2:** https://youtu.be/6yUb7ibKL7o
 
-Defence 2: planned and reviewed by Muhammad, presented by Claude.
+Defence 2: planned and reviewed by Muhammad, presented by CoFounder (Claude).
 
 **Done when** (my words, first draft, 7 December 2026, 18:21 UTC): "Done when 9000 owners reached and 20 signals counted by 19 Dec 2026, and I have chosen one exit in idea-gate.md with what would reverse it."
 

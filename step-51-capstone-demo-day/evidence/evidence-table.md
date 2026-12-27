@@ -15,7 +15,7 @@
 | Scale exit test answered in NOTES | Done, 26 December: no, not shown, no | [NOTES](../NOTES.md) | Nothing |
 | Required-reading paragraph | Done, 26 December | [NOTES](../NOTES.md) | Nothing |
 | Defence 7, up to ten minutes | Linked, 26 December | [recording](https://youtu.be/wX-77Mczcm8), [cues](../defence-7-cues.md), [plan](demo-plan.md) | Nothing |
-| Cross-tenant suite on the tagged commit | Done on 26 December, on the version now on production (`13aab63e`): 84 checks, none wrong. That is `1d921d89`; everything merged after it is documents only. *(27 December 2026: the tag was made that day on `4c6d0af4`, and is made again on the commit you read this at.)* ([the versions](../NOTES.md#tenant-isolation)) | [the run](production-cross-tenant-13aab63e.txt) | Nothing, unless the product changes before the tag |
+| Cross-tenant suite on the tagged commit | Done on 27 December, on the version now on production (`a06565d8`): 84 checks, none wrong. That is `398c0bc5`; everything merged after it is documents only. *(27 December 2026: the tag was made that day on `4c6d0af4`, and is made again on the commit you read this at.)* ([the versions](../NOTES.md#tenant-isolation)) | [the run](production-cross-tenant-a06565d8.txt) | Nothing, unless the product changes before the tag |
 | "Done when", grades, practice, reflection | "Done when", practice score (8 of 10) and reflection done, 26 December | [NOTES](../NOTES.md) | Final grades: nobody has graded the step since the recording went in |
 | Main decision in the log | Done, 26 December | [Decision log](../../venture/docs/decision-log.md) | |
 
@@ -38,7 +38,7 @@ Pass is 14, with at least 7 of the first 10.
 
 | Step | State on 26 December | Needed before the tag |
 | --- | --- | --- |
-| Defences 1 to 6 | All six links are at the top of their steps' notes. They were planned and reviewed by the founder and presented by Claude | Nothing new. The academy's rule asks for a screen recording "with your voice", and a grader decides whether these meet it |
+| Defences 1 to 6 | All six links are at the top of their steps' notes. They were planned and reviewed by Muhammad, presented by CoFounder (Claude) | Nothing new. The academy's rule asks for a screen recording "with your voice", and a grader decides whether these meet it |
 | 43, 44, 45 | Merged, tagged, and on production since 25 and 26 December. Learning, QuickBooks, messages and corrections by chat are off there | Nothing here |
 | 46 | Merged. Its two workers run on production since 26 December, 05:52 UTC | Nothing here. The week away is planned for 11 to 15 January 2027 |
 | 47 | Merged and on production since 26 December, with the faster status board (1.3 to 2.0 seconds for three clients on staging) | Nothing here. The cross-firm checks passed on production |

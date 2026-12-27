@@ -1,0 +1,3 @@
+2 events
+2026-12-27T14:03:16.931Z warn {"level":"warn","message":"2026-12-27T14:03:16.931Z WARN [Better Auth]: Invalid password"}
+2026-12-27T14:02:31.371Z warn {"level":"warn","message":"2026-12-27T14:02:31.371Z WARN [Better Auth]: Invalid password"}

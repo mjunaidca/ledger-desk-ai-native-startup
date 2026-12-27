@@ -28,6 +28,8 @@ The pictures show Karachi time, five hours ahead.
 
 **After the last release of the day (16:47 UTC, version `13aab63e`, the repaired support form)** the same 7 secrets and 28 settings were there, and a customer's owner still got 404 from our workers' page at 16:50 UTC ([names and check](../../../step-51-capstone-demo-day/evidence/production-settings-13aab63e.txt)). The log was not read after it, and no test message was sent.
 
+**After the release of 27 December (14:00 UTC, version `a06565d8`)** a customer's owner still got 404 from our workers' page at 14:06 UTC. The names of the settings were not compared again ([record](../../../venture/evidence/production/release-2026-12-27/README.md)).
+
 ## Not seen, and left so
 
 **Nobody saw the URGENT message of production on the founder's phone.** Telegram accepted it once, at 06:28 UTC, 11:28 AM in Karachi, by our own record. The founder's pictures of 07:54 UTC show staging's messages only. The one at the end of the chat was taken while Telegram said "Connecting...", and it lacks the daily line of that morning, which the founder had confirmed, so it isn't the whole chat. The founder decided on 26 December 2026 to send no more pictures.

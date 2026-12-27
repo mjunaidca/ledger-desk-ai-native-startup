@@ -4,7 +4,7 @@
 
 **Defence 4:** https://youtu.be/tImO8WUiw6s
 
-Defence 4: planned and reviewed by Muhammad, presented by Claude.
+Defence 4: planned and reviewed by Muhammad, presented by CoFounder (Claude).
 
 **We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.**
 

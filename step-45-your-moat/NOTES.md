@@ -15,7 +15,7 @@
 
 The step's code went to production at 05:20 UTC (10:20 AM in Pakistan), with commit `e6e1fa42`, version `def18ec2`. After that deploy the cross-tenant suite held on all 84 checks ([record](../step-46-the-company-runs-on-workers/evidence/release/README.md)).
 
-Since 10:46 UTC the same day production runs step 47's release, which holds this step's code: commit `510d970c`, version `eed0394b`. Its [build stamp](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) starts `e2b036c3`. The 84 checks passed on that version too ([record](../step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt)). A last release at 16:47 UTC, version `13aab63e`, repaired the public support form only; this step's code is the same in it ([record](../step-51-capstone-demo-day/evidence/last-release.md)). The table below was written before that release, and the switches were not read again for this page.
+Since 10:46 UTC the same day production runs step 47's release, which holds this step's code: commit `510d970c`, version `eed0394b`. Its [build stamp](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) starts `e2b036c3`. The 84 checks passed on that version too ([record](../step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt)). A last release at 16:47 UTC, version `13aab63e`, repaired the public support form only; this step's code is the same in it ([record](../step-51-capstone-demo-day/evidence/release-26-dec.md)). Since 27 December, 14:00 UTC, production runs version `a06565d8`, with the pages for connecting QuickBooks in it, switched off: their addresses answer 404 ([record](../venture/evidence/production/release-2026-12-27/README.md)). The table below was written before that release, and the switches were not read again for this page.
 
 | Part | On production |
 | --- | --- |
@@ -109,7 +109,7 @@ The step says to build the adapter against the vendor's sandbox. There was no In
 | 20 real cases, and our worker compared with a plain model on them | Working accountants. The comparison is done on the 56 AI-written cases only. The five talks of 26 December 2026 gave [seven real mistakes](evidence/leads-from-interviews.md), and none has enough detail to be a case |
 | Rules or skills added for each case we fail | Those cases, then the expert's approval |
 | One made-up client connected to a practice company | The try on staging. The pages are built (27 December 2026) |
-| The shared checks at Intuit once more, with the adapter's newest version | One free run on the Mac, before QuickBooks is switched on |
+| The shared checks at Intuit once more, with the adapter's newest version | **Done 27 December 2026:** all 17 pass against two of Intuit's practice companies ([output](../venture/evidence/staging-2026-12-27/quickbooks-17-checks.txt)) |
 | A real company on QuickBooks | The open numbers of the list below, and Intuit's review. The page takes practice companies only |
 | Intuit's production review | Date set: ask Intuit by 5 January 2027 whether a founder in my country may apply. If yes, start by 30 January 2027 |
 | A second model that may do our main work | A model that passes. The way to give it our papers' words is built on a test branch only, and photos still can't be read. [The second try](evidence/second-model/second-try/README.md) |
