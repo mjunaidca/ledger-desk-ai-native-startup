@@ -66,6 +66,8 @@ No app showed one firm's words to the other: Claude Code read each firm's rules 
 
 **Our own rule said that production waits when a "must" fails, and two did. We released anyway, and this is why.** For question 5, our server asks the person before a month starts, whatever the AI app does. An app that can't show that question gets the address of our own start page, and nothing starts until the person presses there. That second path is held by automated tests and was not tried live. For question 4, our tool's own answer now says that the balance is not the tax owed. The guide's words can't be changed without the expert, because the approval covers one exact text. The cause is in those words: the guide's description says "Not for tax questions", so an app doesn't open it for one. A version 2 should fix that.
 
+**This release was an exception to our rule, and I was told so only after it was live, on 27 December 2026.** I left the guide on. The rule and the two failed results stay as they are.
+
 ChatGPT and Claude's own app were not tried with the guide.
 
 ## Where this differs from the step
@@ -151,3 +153,4 @@ I would write down which rules are shared and which belong to one firm before I 
 - An owner, an admin, or a reviewer who works on the client may write a draft of a firm's skill. The client's own contact is given none.
 - 25 December 2026: which Codex findings are still open is Claude's reading of the code; no product test was run that day.
 - 27 December 2026: the approval rests on my report in the project chat, 08:11 and 08:12 UTC. The new wording of the approval rule was drafted by Claude; I accept it by merging it. I read and approved it on 27 December, 15:32 UTC, with the wording "as reported by the founder".
+- 27 December 2026, 17:42 UTC: my "no" to Claude's offer to switch the guide off is read as keeping it on.
