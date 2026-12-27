@@ -58,7 +58,7 @@ export const FLORIST: MadeUp = {
     { id: "b1", about: "quillmere", words: "Quillmere Paper boxes", expected: "51500" },
     { id: "b2", about: "tolvane", words: "Tolvane Fuel 0077 card", expected: "61900" },
     { id: "b3", about: "varrow", words: "Varrow Van Hire Dec", expected: "62300" },
-    { id: "b4", about: "hollin stems", words: "Hollin Growers stems 2500", expected: "51000" },
+    { id: "b4", about: "hollin stems", words: "Hollin Growers stems delivery 2500", expected: "51000" },
     // A lesson on the two words "hollin growers" alone would file this one wrong.
     { id: "b5", about: "hollin gift", words: "Hollin Growers gift card", expected: "66000" },
     { id: "b6", about: "amberlin", words: "Amberlin Cooling repair", expected: null },

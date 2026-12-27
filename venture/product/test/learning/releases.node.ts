@@ -14,6 +14,7 @@ import { lessonsFor } from "../../src/learning/in-worker";
 import { checkRelease, lessonsForJob, lessonStates, measure, releaseNow, settleCanary, settleTonight, sharedManifest, tryRelease } from "../../src/learning/releases";
 import { firmReleases, lessonLines } from "../../src/learning/page";
 import { suggesterOver } from "../../src/learning/suggest";
+import { proposeProcedures } from "../../src/learning/procedures";
 import { learnThisWeek, waitingForGate } from "../../src/learning/week";
 import { cleaner } from "../../src/privacy/clean";
 import { PLANTED_DETAILS } from "../../src/privacy/planted";
@@ -1028,6 +1029,7 @@ describe("a weekly run that is going on while its firm leaves", () => {
       },
       waiting: (clientId) => waitingForGate({ sql: w.sql }, { firmId, clientId }),
       gate: (clientId, id) => runGate({ sql: w.sql, clean: testClean, judge: async () => (asked.push(`judge ${firmId} ${clientId}`), { model: "j", text: '{"ok":true,"why":"One."}', costMicros: 0n }) }, { firmId, clientId }, id, "week-1"),
+      procedures: (clientId) => proposeProcedures({ sql: w.sql }, { firmId, clientId }),
       failed: (what) => { asked.push(`${what} of ${firmId} failed`); },
     }, ["client-1", "client-2"]);
     await run(f.id, () => leave(f.id));

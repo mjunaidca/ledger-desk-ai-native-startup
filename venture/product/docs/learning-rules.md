@@ -45,6 +45,16 @@ Only the client it came from. Not the firm's other clients, and not another firm
 5. The privacy filter reads the lesson's sentence before the judge is asked *(added by Claude on 25 December 2026, not confirmed yet)*. If it would hide any of it, the lesson is refused. One thing doesn't count: our own account code, four or five digits, when the filter takes it for a bank account number. Any other kind of mark on it, such as a password, still refuses the lesson. The page then doesn't show the lesson's sentence to anyone, only where the filter stopped and what kind. A supplier whose name reads like a person's therefore gets no lesson.
 6. Passing makes a lesson ready to be read by a person, never active. A reviewer of that client approves it before the worker uses it.
 
+## When a test case counts as new
+
+*(Added 27 December 2026, from Codex's reading of 26 December. The pass bar above is unchanged; fewer cases can meet it.)*
+
+A test case proves something only if the dream could not have read it. Everything that holds a digit is left out of that comparison, so "Tolvane Fuel stop 9921" is the old line "Tolvane Fuel stop 2207" again. It can still show that a lesson breaks something. At least one case about the supplier must differ in a word. **A client whose test cases differ from old lines only in a number gets no new lesson until one is added.**
+
+A month's name is a word, so "van Dec" beside "van Nov" still counts as new.
+
+When two checks of one lesson end at the same moment and one says no, the answer is no.
+
 ## What changed in version 2
 
 I chose "No, until 3 newer months agree" on 25 December 2026, from three options with Claude's pick marked. The reason is what the value test showed: one slip by a reviewer lost that supplier's suggestions for good, about 6 to 7 lines in 100, and a supplier that moved to another account could never be learned again.

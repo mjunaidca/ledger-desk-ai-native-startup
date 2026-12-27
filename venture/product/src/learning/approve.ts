@@ -5,9 +5,11 @@ import type { BooksRef } from "../dsor/types";
 import type { Clean } from "../privacy/clean";
 import { type Embedder, vectorText } from "../search/embed";
 import { sha256Hex } from "../search/hash";
+import { takeTurn } from "./ask-once";
 import { runGate } from "./gate";
 
-export interface ApproveDeps { sql: Pick<RecordsConnection, "ledger" | "learning">; embedder: Embedder; clean: Clean }
+export interface ApproveDeps { sql: Pick<RecordsConnection, "ledger" | "learning">; embedder: Embedder; clean: Clean; /** How often, and how long, one approval looks for the lesson another is keeping. */ waits?: { everyMs: number; forMs: number } }
+const WAITS = { everyMs: 500, forMs: 10_000 };
 
 /** The database checks the person, the pass and that the pass still holds. The same lesson approved twice is one lesson. */
 export async function approveLesson(deps: ApproveDeps, books: BooksRef, o: { candidateId: string; yes: string }): Promise<string> {
@@ -20,13 +22,35 @@ export async function approveLesson(deps: ApproveDeps, books: BooksRef, o: { can
   // Asked first without a vector, so the database gives every refusal it has before the lesson goes to the embeddings model. It
   // names a lesson it has already. One it would keep it can't keep without a vector, and that alone sends the lesson on; the yes is
   // then unused, because the whole transaction went back. The second call checks everything again.
-  try {
-    return await save(null, null, null);
-  } catch (e) {
-    if (!onlyTheVectorIsMissing(e)) throw e;
+  const known = async () => {
+    try {
+      return await save(null, null, null);
+    } catch (e) {
+      if (!onlyTheVectorIsMissing(e)) throw e;
+      return null;
+    }
+  };
+  // Two people may say yes at the same moment. Only the one whose turn it is pays; the other waits for that lesson.
+  const { everyMs, forMs } = deps.waits ?? WAITS;
+  for (let waited = 0; ; waited += everyMs) {
+    const had = await known();
+    if (had) return had;
+    const turn = await takeTurn(deps.sql, "lesson_gate", books, `embed:${o.candidateId}`);
+    if (turn) {
+      try {
+        // Looked at again right before it is paid for: since the first look the other person may have kept it, or a reviewer answered the opposite.
+        const now = await known();
+        if (now) return now;
+        const [v] = await deps.embedder.embed([lesson]);
+        return await save(vectorText(v!), deps.embedder.model, await sha256Hex(lesson));
+      } finally {
+        // Also after a failure, so the person can try again at once. A turn that can't be given back ends by itself.
+        await turn.over().catch(() => undefined);
+      }
+    }
+    if (waited >= forMs) throw new Error("LESSON_BEING_APPROVED: another yes to this lesson is still being kept");
+    await new Promise((r) => setTimeout(r, everyMs));
   }
-  const [v] = await deps.embedder.embed([lesson]);
-  return save(vectorText(v!), deps.embedder.model, await sha256Hex(lesson));
 }
 /** Postgres: a value that may not be empty is empty, and it is the lesson's vector. */
 const onlyTheVectorIsMissing = (e: unknown) => {

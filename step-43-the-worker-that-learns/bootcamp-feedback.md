@@ -17,6 +17,9 @@
 | 2026-12-25 | The same run found a fault that 959 database tests and two reviews had missed: a name the bank cuts short keeps an old lesson alive. | |
 | 2026-12-25 | The value test gave every supplier an invented name, so it could not show that a supplier called Sample Fuel Stop would fail. Staging showed it on the first try. | |
 | 2026-12-25 | The suggestion was tested in the words the AI app gets and never in the data the screen gets. 2,059 Worker tests passed while the screen said "no suggestion". | |
+| 2026-12-27 | Two checks at the same moment were safe for the database and wrong for the person: the second answer was dropped without a word, and it could be the "no". Every "save, or skip if it is there" needs the question: what if the skipped one matters more? | |
+| 2026-12-27 | The first draft procedure passed all our tests and ksor's own build refused it: it keeps the type "Procedure" for knowledge that has sources. Only the real tool could show that. | |
+| 2026-12-27 | The Promptfoo gate and the Workflow's gate now call one function. Two copies of a rule would have drifted apart. | |
 
 ## Assumed by Claude
 
