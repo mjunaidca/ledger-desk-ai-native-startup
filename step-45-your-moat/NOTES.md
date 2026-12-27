@@ -108,9 +108,9 @@ The step says to build the adapter against the vendor's sandbox. There was no In
 | --- | --- |
 | 20 real cases, and our worker compared with a plain model on them | Working accountants. The comparison is done on the 56 AI-written cases only. The five talks of 26 December 2026 gave [seven real mistakes](evidence/leads-from-interviews.md), and none has enough detail to be a case |
 | Rules or skills added for each case we fail | Those cases, then the expert's approval |
-| One made-up company switched to QuickBooks | The connect page, and the list below |
+| One made-up client connected to a practice company | The try on staging. The pages are built (27 December 2026) |
 | The shared checks at Intuit once more, with the adapter's newest version | One free run on the Mac, before QuickBooks is switched on |
-| The page where an owner connects a company | Not built. Nobody can connect QuickBooks today |
+| A real company on QuickBooks | The open numbers of the list below, and Intuit's review. The page takes practice companies only |
 | Intuit's production review | Date set: ask Intuit by 5 January 2027 whether a founder in my country may apply. If yes, start by 30 January 2027 |
 | A second model that may do our main work | A model that passes. The way to give it our papers' words is built on a test branch only, and photos still can't be read. [The second try](evidence/second-model/second-try/README.md) |
 | Corrections feeding the learning loop | Step 43 |
@@ -231,21 +231,23 @@ What it costs, and what it does not cover:
 - An old firm that won't disconnect can only be passed by someone at the client removing Ledger Desk inside QuickBooks. We notice that only when the old firm next calls QuickBooks through us. If it makes no call, the new firm waits until we free the company by hand. No page or script for that exists yet.
 - It stops two firms that both use Ledger Desk. It can't stop another firm, or the client, typing into QuickBooks directly.
 - An entry already on its way when the old firm disconnects still lands, once.
-- No page calls any of this yet, and the adapter is still switched off.
+- *(Until 27 December 2026 no page called any of this. Both pages are built now, for staging and Intuit's practice companies; the adapter is still off in production.)*
 
 **Before QuickBooks is switched on** (1 to 7 from a second Claude reading, 25 December 2026; 8 to 11 from Codex, 26 December 2026. Each was checked in the code by Claude, and none can happen while the adapter is off):
 
 1. Look at the connection and at who holds the company as the very last step before an entry is sent. Today there is a moment between that look and the sending.
-2. Stop, or warn about, a disconnect while entries are approved, on their way or with an unknown outcome. Today an entry with an unknown outcome is left behind. It stays unknown until a reviewer has looked in QuickBooks.
+2. Stop, or warn about, a disconnect while entries are approved, on their way or with an unknown outcome. Today an entry with an unknown outcome is left behind. It stays unknown until a reviewer has looked in QuickBooks. **Done 27 December 2026:** the page stops, says how many, and goes on only after a second press.
 3. Compare the company again when a person signs, not only its number in the settings, and cancel old approvals when a firm disconnects.
 4. Keep a lasting record of which firm held a company, and when.
 5. Give us a way to free a company by hand, also when the firm itself is leaving.
-6. End our permission at Intuit when a client's company is replaced by another one.
+6. End our permission at Intuit when a client's company is replaced by another one. **Done 27 December 2026;** when Intuit doesn't confirm it, the page says so.
 7. Say on the approval page which company an entry goes to.
 8. Stop the old firm's last call at a handover. A call that already holds the old sign-in can still send after the firm has let the company go (`api.ts`, `connection.ts`).
 9. Free a company whose access was ended inside QuickBooks, also when the old firm never calls again. Today the new firm would wait for ever.
 10. Look at how Intuit writes a voided line, then decide what an empty amount in the ledger report means. Today it counts as zero, and only a report that no longer balances is refused.
 11. Close the moment between our last look at a booked entry and the sending of its correction. Someone could change it in QuickBooks in between.
+
+**The two pages, 27 December 2026.** `/connect/quickbooks`, where the owner connects a client, and `/unsettled`, where the reviewer says what became of an entry we lost sight of. How they work: [architecture](../venture/product/docs/architecture.md#how-a-client-is-connected-27-december-2026). Building the second one showed a hole: a month that had ended with "outcome unknown" could not be carried on by anyone, on any books. It can now, and it reads the books again before anything else. Numbers 1, 3, 4, 5 and 7 to 11 are still open, so this is for practice companies only. Neither page has met Intuit yet: every test ran against our own fake. [38 guards were taken out on purpose](evidence/break-guards-pages.txt), and a test failed each time.
 
 *(26 December 2026: the step is released. This is what had to come first.)* **Before this step is released**, one new part must be run on the database: `venture/product/src/dsor/one-firm.sql`, by the usual set-up script. It adds one table and changes no old one.
 

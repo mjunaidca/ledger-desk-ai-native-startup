@@ -939,7 +939,7 @@ Claude's view, from this step's files and messages; confirmed by me on 26 Decemb
 | How we know we beat a general assistant | We believed it | Measured on AI-written cases, and we didn't win. 56 hard cases written by an AI playing a CA, checked by a separate AI, and run against plain Claude. Real cases from a working accountant: 0 of 20. |
 | What our moat is | An open question since step 4 | The evidence is laid out for and against. We scored it 3 of 15 and say plainly that we have no moat today |
 
-**Not changed yet:** 0 customers, no page to connect a QuickBooks company, and no real case.
+**Not changed yet:** 0 customers, no page to connect a QuickBooks company *(built on 27 December 2026, for staging and practice companies only)*, and no real case.
 
 **In one line (Claude):** what a rival can't copy is not in the code yet; it is in cases and customers we don't have.
 

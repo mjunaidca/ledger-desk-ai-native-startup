@@ -96,6 +96,9 @@ export const CAN = {
   // Typing a draft. A reviewer does so only for the clients they work on (src/skills/schema.sql checks it).
   write_skill: ["owner", "admin", "reviewer"],
   manage_skills: ["owner"],
+  // Step 45: signing in to a client's QuickBooks for the firm, and ending that. Then what became of an entry that can't be found there.
+  connect_books: ["owner"],
+  settle_by_hand: ["reviewer"],
   // Step 44: approving what the worker may suggest, and which release of it the firm's jobs get. As approving an entry.
   review_lessons: ["reviewer"],
 } as const satisfies Record<string, readonly FirmRole[]>;

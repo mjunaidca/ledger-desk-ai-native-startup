@@ -15,6 +15,8 @@ const SIGN = T("test/cross-tenant/ready-to-sign.test.ts"), OWNER = T("test/api/c
 const KIT = "test/edge-cases/kit.ts", EDGE = T("test/edge-cases");
 const DOOR = "src/dsor/door.ts", CORR = "src/dsor/correction.ts", CHAT = "src/worker/close-worker.ts", FOR = T("test/quickbooks/approved-for.test.ts");
 const SWITCH = T("test/long-work/webhook-switch.test.ts"), IN = "src/mcp/deliver-in.ts", SAVED = T("--config", "vitest.native.config.ts", "test/native/webhook-switch.node.ts");
+const PAGE = T("test/quickbooks/connect-page.test.ts"), LOST = T("test/quickbooks/unsettled.test.ts"), IN_PG = T("--config", "vitest.native.config.ts", "test/native/quickbooks-connect.node.ts");
+const DO = "src/dsor/adapters/quickbooks/connecting.ts", QAPI = "src/api/quickbooks.ts", UAPI = "src/api/unsettled.ts", OPEN = "src/dsor/adapters/quickbooks/in-worker.ts", RESUME = T("test/month/resume-month.test.ts");
 const GUARDS = [
   ["an approved entry goes only to the books it was approved for", DOOR, "const port = deps.adapterFor(b, p.books);", "const port = deps.adapterFor(b, client.adapter);", T("test/dsor/approval-books.test.ts")],
   ["the month's worker can still draft on the stand-in books", "src/worker/dev-world.ts", "whichBooks: undefined, ", "", T("test/month/chat-expense.test.ts", "-t", "same message again")],
@@ -156,6 +158,45 @@ const GUARDS = [
   ["an AI app is not offered a webhook while they are off", "src/mcp/events.ts", 'delivery: webhooks ? ["poll", "webhook"] : ["poll"],', 'delivery: ["poll", "webhook"],', SWITCH],
   ["the owner is told that webhooks are off", COMPANY, "if (d.webhooks !== true) return refuse(409, WEBHOOKS_OFF);", "", OWNER],
   ["nothing we deploy carries webhooks on unless a staging deploy names them", "cloudflare.config.ts", 'WEBHOOKS: onFor("webhooks")', 'WEBHOOKS: bindings.text(production ? "off" : "on")', SWITCH],
+  // 27 December 2026: the two pages.
+  ["pages: only the owner may connect", QAPI, 'if (kind !== "human" || !may(roles, "connect_books"))', "if (false)", PAGE],
+  ["pages: an admin is not the owner", "src/auth/roles.ts", 'connect_books: ["owner"]', 'connect_books: ["owner", "admin"]', PAGE],
+  ["pages: only a client on QuickBooks, of this firm", QAPI, 'typeof body.clientId === "string" && mine.includes(body.clientId) ? body.clientId : null', 'typeof body.clientId === "string" ? body.clientId : null', PAGE],
+  ["pages: a press from another website is refused", QAPI, 'if (act && request.headers.get("origin") !== d.origin)', "if (false)", PAGE],
+  ["pages: a page opened in another firm changes nothing here", QAPI, "if (body?.firmId !== firmId)", "if (!body)", PAGE],
+  ["pages: the return counts once", DO, "if ((await d.once.take(await onceKey(state)))?.challenge !== who.userId)", "if (false)", PAGE],
+  ["pages: another person's or firm's return is refused", CON, "return until > now && firmId === signedIn.firmId && userId === signedIn.userId ?", "return until > now ?", PAGE],
+  ["pages: a return after ten minutes is refused", CON, "return until > now && firmId", "return firmId", PAGE],
+  ["pages: the company's number is checked with the new sign-in", DO, 'if (!seen.company?.name) return { said: "no_company", clientId };', "seen.company ??= { realmId, name: realmId, createdAt: null } as never;", PAGE],
+  ["pages: a sign-in that could not be kept is not called one", DO, 'return { said: "not_kept", clientId };', "", PAGE],
+  ["pages: the yes needs a passkey", QAPI, "if (!(await d.stepUp.finish(userId, purpose, body.touch)).ok)", "if (false)", PAGE],
+  ["pages: the touch names the client and the sign-in", QAPI, "JSON.stringify([firmId, clientId, holdId])", "JSON.stringify([firmId])", PAGE],
+  ["pages: the yes is to the company that was shown", DO, "if (hold?.id !== id)", "if (!hold)", PAGE],
+  ["pages: a yes after ten minutes connects nothing", DO, "&& h.until > d.now() ? h : null", "? h : null", PAGE],
+  ["pages: one owner's sign-in is not another's to confirm", DO, "h.v === 1 && h.userId === userId &&", "h.v === 1 &&", PAGE],
+  ["pages: a sign-in nobody confirmed is not left behind", DO, "if (!hold) await this.forgetOld(books);", "", PAGE],
+  ["pages: a company that was only shown is never ended at Intuit", DO, "if (await held(HERE(who), who.userId, store)) await store.remove", "const h = await held(HERE(who), who.userId, store); if (h) await endAtIntuit(d, h as never), await store.remove", PAGE],
+  ["pages: the old company's access is ended", DO, "oldEnded: done.old ? await endAtIntuit(d, done.old) : null", "oldEnded: null", PAGE],
+  ["pages: disconnecting stops for entries that would be left", QAPI, "return stop ?? json(200, await part.disconnect({ firmId, clientId }));", "return json(200, await part.disconnect({ firmId, clientId }));", PAGE],
+  ["pages: so does replacing the company", QAPI, "if (stop) return stop;", "", PAGE],
+  ["pages: nothing of Intuit's stays in the address", QAPI, "`/connect/quickbooks?said=${said}", "`/connect/quickbooks?said=${said}&code=made-up", PAGE],
+  ["pages: off means there is no such address", QAPI, "if (!part || !(back || get || act)) return null;", "if (!(back || get || act)) return null; if (!part) return refuse(503, OWNER_ONLY);", PAGE],
+  ["pages: Intuit's practice companies only", OPEN, "d && d.baseUrl === SANDBOX && env.LINK_SECRET", "d && env.LINK_SECRET", T("test/quickbooks/in-worker.test.ts")],
+  ["pages: the switch takes one exact word", OPEN, 'env.QUICKBOOKS === "on"', "!!env.QUICKBOOKS", T("test/quickbooks/in-worker.test.ts")],
+  ["pages: production has no QuickBooks", "cloudflare.config.ts", "...(production ? {} : { QUICKBOOKS_ENVIRONMENT:", "...(false ? {} : { QUICKBOOKS_ENVIRONMENT:", T("--config", "vitest.native.config.ts", "test/learning/tools-in-use.node.ts")],
+  ["pages, database: two yeses at once connect once", DO, "const done = await d.turns.inTurn(HERE(who), async (store, claims) => {\n        const hold = await held(HERE(who), who.userId, store);", "const early = await held(HERE(who), who.userId);\n      const done = await d.turns.inTurn(HERE(who), async (store, claims) => {\n        const hold = early;", IN_PG],
+  ["pages, database: the end of the wait is part of the yes", DO, "await store.remove(who.firmId, who.clientId, ON_HOLD);\n        return r.ok", "void d.turns.store.remove(who.firmId, who.clientId, ON_HOLD).catch(() => undefined);\n        return r.ok", IN_PG],
+  ["pages, database: only entries that wait or are lost", "src/dsor/unfinished.ts", "AND t.to_state IN ('APPROVED', 'EXECUTING', 'OUTCOME_UNKNOWN')", "", IN_PG],
+  ["lost entry: only a reviewer", UAPI, 'if (caller.kind !== "human" || !may(caller.roles, "settle_by_hand"))', "if (false)", LOST],
+  ["lost entry: a press from another website is refused", UAPI, 'if (act && request.headers.get("origin") !== d.origin)', "if (false)", LOST],
+  ["lost entry: needs a passkey", UAPI, "if (!(await d.stepUp.finish(userId, purpose, body.touch, keys)).ok)", "if (false)", LOST],
+  ["lost entry: the touch names the entry and the answer", UAPI, "JSON.stringify([firmId, proposalId, a.is, a.is === \"posted\" ? a.entryId : [...(a.notOurs ?? [])].sort()])", "firmId", LOST],
+  ["lost entry: the owner confirmed the reviewer's passkey", UAPI, "if (!keys.length)", "if (false)", LOST],
+  ["lost entry: the numbers typed are numbers", UAPI, "NUMBER.test(a.entryId)", "true", LOST],
+  ["lost entry: off means there is no such page", UAPI, "if (!d.on || !(", "if (!(", LOST],
+  ["lost entry: the books are looked at before a person's word counts", DOOR, "if (left.length) throw new Refusal", "if (false) throw new Refusal", LOST],
+  ["a month that lost sight of an entry can be carried on", "src/month/coordinator.ts", 'matter.state !== "stopped" && matter.state !== "outcome_unknown"', 'matter.state !== "stopped"', RESUME],
+  ["the month does not take a person's word for its own finding", "src/month/work.ts", 'by: unsure(p) ? SETTLING : "the door\'s records"', "by: SETTLING", RESUME],
 ];
 const only = process.argv.slice(2).join(" ");
 const queue = GUARDS.filter(([what]) => what.includes(only)).map((g, i) => [i, g]);

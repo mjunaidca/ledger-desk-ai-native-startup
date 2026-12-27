@@ -91,6 +91,8 @@ export interface DevClient {
   books: BooksSeed;
   statements: SourceDocument[];
   knownVendors: string[];
+  /** Step 45: the client's books are in QuickBooks. It gets no books here, and none until the firm's owner connects one of Intuit's practice companies. */
+  quickbooks?: boolean;
 }
 
 /** Runs inside one transaction the caller opens (BEGIN) and closes (COMMIT, or ROLLBACK on a throw). */
@@ -116,9 +118,9 @@ export async function addMadeUpClient(q: Q, c: DevClient): Promise<string[]> {
   const preparer = c.preparerEmail ? await memberWith(c.preparerEmail, "preparer") : undefined;
 
   const statements = c.statements.map((d) => ({ ...d }));
-  const settings = { adapter: "native-postgres", knownVendors: c.knownVendors, madeUpStatements: statements };
+  const settings = { adapter: c.quickbooks ? "quickbooks-online" : "native-postgres", knownVendors: c.knownVendors, madeUpStatements: statements };
   await q("INSERT INTO door_clients (firm_id, client_id, settings) VALUES ($1, $2, $3::jsonb)", [firmId, clientId, JSON.stringify(settings)]);
-  report.push(`client ${clientId}: added, on our own ledger, with ${statements.length} made-up statements`);
+  report.push(`client ${clientId}: added, ${c.quickbooks ? "on QuickBooks and not connected yet" : "on our own ledger"}, with ${statements.length} made-up statements`);
   await q(
     "INSERT INTO door_members (firm_id, user_id, roles, kind, position) VALUES ($1, $2, ARRAY['preparer'], 'ai', (SELECT coalesce(max(position), 0) + 1 FROM door_members WHERE firm_id = $1))",
     [firmId, aiId],
@@ -129,6 +131,8 @@ export async function addMadeUpClient(q: Q, c: DevClient): Promise<string[]> {
     await q("INSERT INTO door_assignments (firm_id, user_id, client_id) VALUES ($1, $2, $3)", [firmId, userId, clientId]);
   }
   report.push(`assigned: the AI preparer, the reviewer${preparer ? ", the preparer" : ""}`);
+
+  if (c.quickbooks) return report;
 
   // The books: last month closed with opening balances, this month open with the made-up activity.
   const seed = c.books;

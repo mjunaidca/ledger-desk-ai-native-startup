@@ -14,7 +14,7 @@ const REVOKE_URL = "https://developer.api.intuit.com/v2/oauth2/tokens/revoke";
 const SCOPE = "com.intuit.quickbooks.accounting";
 /** Refreshed this long before it runs out, so it does not run out on the way. */
 const EARLY_MS = 5 * 60_000;
-const STATE_TTL_MS = 10 * 60_000;
+export const STATE_TTL_MS = 10 * 60_000;
 
 /** What is sealed. `company` is what the firm's owner saw and confirmed; every call checks it again. */
 export interface Company { realmId: string; name: string; createdAt: string }
@@ -177,17 +177,28 @@ const TAKEN = {
  * firm is never named.
  */
 export async function keepConnection(d: ConnectionDeps, who: Connecting, kept: Kept): Promise<{ ok: true } | { ok: false; why: string }> {
-  // The client's own turn is held, so a refresh of its old connection that is under way cannot be kept over this one.
-  return d.turns.inTurn({ firmId: who.firmId, clientId: who.clientId }, async (store, claims) => {
-    const company = await companyKey(d.baseUrl, kept.company.realmId);
-    const taken = await claims.take(who.firmId, who.clientId, company, who.userId);
-    if (taken !== "ours") return { ok: false as const, why: TAKEN[taken] };
-    // The company this client had before is free again.
-    await claims.giveBack(who.firmId, who.clientId, PROVIDER, company);
-    await store.save(await sealConnection(await d.key, who.firmId, who.clientId, PROVIDER, JSON.stringify(kept)), who.userId);
-    return { ok: true as const };
-  });
+  return d.turns.inTurn({ firmId: who.firmId, clientId: who.clientId }, (store, claims) => keepInside(d, who, kept, store, claims));
 }
+
+/** The same, for a caller who holds the client's own turn already, so a refresh of its old connection that is under way cannot be kept over this one. */
+export async function keepInside(d: Pick<ConnectionDeps, "baseUrl" | "key">, who: Connecting, kept: Kept, store: ConnectionStore, claims: CompanyClaims): Promise<{ ok: true } | { ok: false; why: string }> {
+  const company = await companyKey(d.baseUrl, kept.company.realmId);
+  const taken = await claims.take(who.firmId, who.clientId, company, who.userId);
+  if (taken !== "ours") return { ok: false, why: TAKEN[taken] };
+  // The company this client had before is free again.
+  await claims.giveBack(who.firmId, who.clientId, PROVIDER, company);
+  await store.save(await sealConnection(await d.key, who.firmId, who.clientId, PROVIDER, JSON.stringify(kept)), who.userId);
+  return { ok: true };
+}
+
+/** Asks Intuit to end one sign-in. False when Intuit did not say that it did. */
+export const endAtIntuit = (d: Pick<ConnectionDeps, "app" | "fetch">, kept: Kept): Promise<boolean> =>
+  d.fetch(REVOKE_URL, {
+    method: "POST",
+    headers: { authorization: `Basic ${btoa(`${d.app.clientId}:${d.app.clientSecret}`)}`, accept: "application/json", "content-type": "application/json" },
+    body: JSON.stringify({ token: kept.tokens.refreshToken }),
+    signal: AbortSignal.timeout(30_000),
+  }).then((res) => res.ok, () => false);
 
 /**
  * Disconnects a client's company: our copy of the sign-in is removed and the company is free for another firm, whatever
@@ -197,12 +208,7 @@ export async function keepConnection(d: ConnectionDeps, who: Connecting, kept: K
 export async function disconnect(d: ConnectionDeps, books: BooksRef): Promise<{ endedAtIntuit: boolean }> {
   return d.turns.inTurn(books, async (store, claims) => {
     const kept = await openConnection(d, store, books).catch(() => null);
-    const endedAtIntuit = kept !== null && (await d.fetch(REVOKE_URL, {
-      method: "POST",
-      headers: { authorization: `Basic ${btoa(`${d.app.clientId}:${d.app.clientSecret}`)}`, accept: "application/json", "content-type": "application/json" },
-      body: JSON.stringify({ token: kept.tokens.refreshToken }),
-      signal: AbortSignal.timeout(30_000),
-    }).then((res) => res.ok, () => false));
+    const endedAtIntuit = kept !== null && (await endAtIntuit(d, kept));
     await store.remove(books.firmId, books.clientId, PROVIDER);
     await claims.giveBack(books.firmId, books.clientId, PROVIDER);
     return { endedAtIntuit };
@@ -213,6 +219,6 @@ export async function disconnect(d: ConnectionDeps, books: BooksRef): Promise<{ 
 // - The addresses, the scope and the token shapes are from Intuit's OAuth 2.0 page, read on 24 December 2026. None of this has met Intuit's own servers yet.
 // - Refreshing inside a database transaction holds one connection for as long as Intuit takes, 30 seconds at most. It is what makes "one at a time" true across Workers.
 // - If the save fails after Intuit gave new tokens, the old refresh token is tried next time. Intuit says its value changes about once a day, so it often still works; when it does not, the owner connects again.
-// - The state is signed and short-lived, and not kept as used: Intuit's code itself works once.
+// - The state is signed and short-lived. That it counts once is kept by src/dsor/adapters/quickbooks/connecting.ts.
 // - A post already on its way when the firm disconnects is not called back. It was approved, it lands once, and its answer is recorded as usual.
 // - A company removed inside QuickBooks is given back only when this firm next calls QuickBooks and is refused. Until then the new firm is refused here.

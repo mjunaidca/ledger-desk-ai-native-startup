@@ -96,6 +96,15 @@ describe("adding one made-up client on the dev branch", () => {
     expect(sum?.total).toBe("0.00");
   });
 
+  it("step 45: a client on QuickBooks gets its reviewer and its settings, and no books, papers or connection of ours", async () => {
+    const { q, add } = await signedUpFirm();
+    const r = await add({ quickbooks: true, statements: [] });
+    expect(r.ok && r.out[0]).toBe(`client ${DEV_CLIENT_ID}: added, on QuickBooks and not connected yet, with 0 made-up statements`);
+    expect(await q("SELECT settings ->> 'adapter' AS adapter FROM door_clients WHERE firm_id = $1", [FIRM])).toEqual([{ adapter: "quickbooks-online" }]);
+    expect(await q("SELECT user_id FROM door_assignments WHERE firm_id = $1 AND user_id = 'u-rev'", [FIRM])).toHaveLength(1);
+    expect(await q("SELECT (SELECT count(*)::int FROM ledger_accounts) AS accounts, (SELECT count(*)::int FROM ledger_lines) AS lines, (SELECT count(*)::int FROM door_client_connections) AS connections")).toEqual([{ accounts: 0, lines: 0, connections: 0 }]);
+  });
+
   it("refuses a reviewer who is not a reviewer in the firm, and changes nothing", async () => {
     const { q, add } = await signedUpFirm();
     expect(await add({ reviewerEmail: "preparer@example.test" })).toEqual({ ok: false, error: "preparer@example.test is a preparer in this firm, not a reviewer. Change their role first." });

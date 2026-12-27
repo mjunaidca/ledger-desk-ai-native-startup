@@ -38,7 +38,8 @@ import { channelRoutes } from "./channels/routes";
 import { type AuthPool, authPoolOver } from "./db/auth-connection";
 import { type Meter, recordsOver } from "./db/records-connection";
 import { filesOfStayingFirms } from "./deletion/open-saves";
-import { withQuickbooks } from "./dsor/adapters/quickbooks/in-worker";
+import { quickbooksPages, withQuickbooks } from "./dsor/adapters/quickbooks/in-worker";
+import { clientsOn, unfinishedEntries } from "./dsor/unfinished";
 import { chooseAdapter, nativeLedgerAdapter } from "./dsor/adapters";
 import { voiceToWords } from "./platform/gateway";
 import { telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend } from "./dsor/adapters/channels/messaging";
@@ -58,6 +59,8 @@ import { olderWork, receiveDocument, startIngest } from "./search/upload";
 import type { AccountBalance, Caller } from "./dsor/types";
 import { billingApi } from "./api/billing";
 import { lessonsApi } from "./api/lessons";
+import { quickbooksApi } from "./api/quickbooks";
+import { unsettledApi } from "./api/unsettled";
 import { skillsApi } from "./api/skills";
 import { operationsApi } from "./api/operations";
 import { isOurFirm } from "./operations/in-worker";
@@ -476,7 +479,18 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           if (!session) throw new Error("SIGNOFF_NOBODY: there is no session.");
           return signOff((text, params) => authDb.query(text, params), { sessionId: session, ...o });
         }, ...lessonsFor(env, records, (firmId) => coordinator(firmId)) });
-        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? (await billing.handle(request)) ?? (await skills.handle(request)) ?? (await lessonsPage.handle(request)) ?? (await operations.handle(request)) ?? api.handle(request) };
+        // Step 45: a client's own QuickBooks, connected by the owner, and the entries we lost sight of there, answered by the reviewer.
+        const connect = quickbooksPages(env, records, betterAuthChallenges(auth));
+        const unfinished = (firmId: string, clientIds: string[]) => unfinishedEntries(records, firmId, clientIds);
+        const quickbooks = quickbooksApi({ origin, caller, part: connect, clients: (firmId) => clientsOn(records, firmId, "quickbooks-online"), unfinished, stepUp });
+        const unsettled = unsettledApi({
+          origin, on: connect !== null, caller, unfinished, confirmedKeys: (firmId, userId) => confirmedPasskeys(auth, firmId, userId), stepUp, door,
+          clients: async (firmId, userId) => {
+            const [mine, there] = await Promise.all([clientsWhere(store, { firmId, userId }, "settle_by_hand"), clientsOn(records, firmId, "quickbooks-online")]);
+            return mine.filter((c) => there.includes(c));
+          },
+        });
+        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? (await billing.handle(request)) ?? (await skills.handle(request)) ?? (await lessonsPage.handle(request)) ?? (await operations.handle(request)) ?? (await quickbooks.handle(request)) ?? (await unsettled.handle(request)) ?? api.handle(request) };
 
         let routes: Handler | undefined;
         if (on.whatsapp || on.telegram) {

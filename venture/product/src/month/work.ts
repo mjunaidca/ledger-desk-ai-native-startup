@@ -208,7 +208,7 @@ export class MonthDesk {
     if (!matter) return halt("stopped", "There is no case file for this month.");
     if (FINAL.includes(matter.state)) return { over: true };
     // The start that created this Workflow may have died before it could write this.
-    if (matter.state === "starting" || matter.state === "stopped") await this.d.caseFile.setState(this.key, "started", this.at(), matter.state);
+    if (matter.state === "starting" || matter.state === "stopped" || matter.state === "outcome_unknown") await this.d.caseFile.setState(this.key, "started", this.at(), matter.state);
     const records = await this.records();
     return {
       run: records.filter((r) => r.body.action === "stopped" || r.body.action === "outcome_unknown").length,
@@ -465,7 +465,7 @@ export class MonthDesk {
         [state, decisionId] = [r.value.state, r.decisionId];
       }
       const landed = state === "COMMITTED";
-      await this.note(`settled:${p.id}`, { kind: "episode", source: "door", body: { action: "settled-by-reconciliation", proposalId: p.id, landed, by: SETTLING }, evidence: [decisionId] });
+      await this.note(`settled:${p.id}`, { kind: "episode", source: "door", body: { action: "settled-by-reconciliation", proposalId: p.id, landed, by: unsure(p) ? SETTLING : "the door's records" }, evidence: [decisionId] });
       if (landed) await this.notePosted(p.id, decisionId, false);
     }
     // Nothing was found, and it may still arrive. Nothing is concluded: the month looks again later.

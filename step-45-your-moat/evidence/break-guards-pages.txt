@@ -1,0 +1,82 @@
+Step 45, the two QuickBooks pages, 27 December 2026. Each guard was taken out on purpose with break-guards.mjs, and a test failed.
+38 of 38 caught. On the first run 2 were not: the tests for "lost entry: a press from another website" and "a person's word" were too weak.
+Both were made stronger and the guards taken out again. The runs were made in parts (the database ones under a user of their own), put together here.
+
+caught  pages: only the owner may connect
+        by: only the firm's owner: an admin can see nothing, begin nothing and finish nothing
+caught  pages: an admin is not the owner
+        by: only the firm's owner: an admin can see nothing, begin nothing and finish nothing
+caught  pages: only a client on QuickBooks, of this firm
+        by: a client that is not on QuickBooks, or another firm's, or a press from another website: refused, all the same way
+caught  pages: a press from another website is refused
+        by: a client that is not on QuickBooks, or another firm's, or a press from another website: refused, all the same way
+caught  pages: a page opened in another firm changes nothing here
+        by: a client that is not on QuickBooks, or another firm's, or a press from another website: refused, all the same way
+caught  pages: the return counts once
+        by: the same return twice, also at the same moment: the code is used once and one company waits
+caught  pages: another person's or firm's return is refused
+        by: another firm's return, one that was changed, or one with none: nothing is asked of Intuit and nothing is kept
+caught  pages: a return after ten minutes is refused
+        by: more than ten minutes later: refused
+caught  pages: the company's number is checked with the new sign-in
+        by: a company number in the address that the sign-in does not open: nothing waits
+caught  pages: a sign-in that could not be kept is not called one
+        by: Intuit's code ran out, Intuit is silent, or our own save fails: nothing is connected and nothing is kept
+caught  pages: the yes needs a passkey
+        by: needs a touch for this client and this sign-in, and counts once
+caught  pages: the touch names the client and the sign-in
+        by: needs a touch for this client and this sign-in, and counts once
+caught  pages: the yes is to the company that was shown
+        by: a second sign-in for another company replaced the first: the yes to the first connects neither
+caught  pages: a yes after ten minutes connects nothing
+        by: a yes after ten minutes connects nothing, and the sign-in is deleted when the page is opened
+caught  pages: one owner's sign-in is not another's to confirm
+        by: another owner of the firm is not shown it, can't confirm it, and does not delete it by looking
+caught  pages: a sign-in nobody confirmed is not left behind
+        by: a yes after ten minutes connects nothing, and the sign-in is deleted when the page is opened
+caught  pages: a company that was only shown is never ended at Intuit
+        by: not this company: the sign-in is deleted, and Intuit is not told to end it
+caught  pages: the old company's access is ended
+        by: connecting another company says whose place it takes, and ends our access to the old one
+caught  pages: disconnecting stops for entries that would be left
+        by: APPROVED: disconnecting, and connecting another company, stop and ask first
+caught  pages: so does replacing the company
+        by: APPROVED: disconnecting, and connecting another company, stop and ask first
+caught  pages: nothing of Intuit's stays in the address
+        by: the owner signs in, sees the company's own name, and it is connected only after their yes
+caught  pages: off means there is no such address
+        by: switched off, none of it is there: not the way back, not the page's reads, not one press
+caught  pages: Intuit's practice companies only
+        by: the connect page is there with every setting, and for Intuit's practice companies only
+caught  pages: the switch takes one exact word
+        by: is refused when the switch is anything but the exact word on
+caught  lost entry: only a reviewer
+        by: only the client's own reviewer, with a passkey the owner confirmed, touched for exactly this answer
+caught  lost entry: needs a passkey
+        by: only the client's own reviewer, with a passkey the owner confirmed, touched for exactly this answer
+caught  lost entry: the touch names the entry and the answer
+        by: only the client's own reviewer, with a passkey the owner confirmed, touched for exactly this answer
+caught  lost entry: the owner confirmed the reviewer's passkey
+        by: only the client's own reviewer, with a passkey the owner confirmed, touched for exactly this answer
+caught  lost entry: the numbers typed are numbers
+        by: only the client's own reviewer, with a passkey the owner confirmed, touched for exactly this answer
+caught  lost entry: off means there is no such page
+        by: switched off, there is no such page
+caught  lost entry: the books are looked at before a person's word counts
+        by: an entry that is there can't be called missing, nor a number that isn't there called ours
+caught  a month that lost sight of an entry can be carried on
+        by: the books answer again: carried on, it finds the entry there, sends it no second time, and posts the rest
+caught  pages: production has no QuickBooks
+        by: a deploy has every such part off unless it is staging's and names it, and never in production
+caught  pages, database: two yeses at once connect once
+        by: two yeses at the same moment connect once, and the wait is over
+caught  pages, database: the end of the wait is part of the yes
+        by: two yeses at the same moment connect once, and the wait is over
+caught  pages, database: only entries that wait or are lost
+        by: the lists show one firm's QuickBooks clients, and only entries that are approved or lost from sight
+caught  lost entry: a press from another website is refused
+        by: only the client's own reviewer, with a passkey the owner confirmed, touched for exactly this answer
+caught  the month does not take a person's word for its own finding
+        by: a reviewer said it is not there: the month doesn't call that its own finding, never sends it, names it, and can then go on
+
+Assumed by Claude: None.

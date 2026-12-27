@@ -43,9 +43,9 @@ export default defineConfig(({ mode }) => {
   const TARGET = production ? PRODUCTION : STAGING;
   const WORKER = live ? TARGET.worker : "ledger-desk-dev";
   // 27 December 2026: a staging deploy may show a part that is off everywhere, for that deploy only:
-  //   LD_STAGING_ON="billing,count_filings,webhooks" npx cf deploy --mode staging
+  //   LD_STAGING_ON="billing,count_filings,quickbooks,webhooks" npx cf deploy --mode staging
   // The next deploy without the word switches it off again. Production never takes one, and a name that isn't here stops the deploy.
-  const MAY_SHOW = ["billing", "count_filings", "webhooks"] as const;
+  const MAY_SHOW = ["billing", "count_filings", "quickbooks", "webhooks"] as const;
   const shown = (process.env.LD_STAGING_ON ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   if (shown.length && mode !== "staging") throw new Error("LD_STAGING_ON is for staging only. Nothing was deployed.");
   if (shown.some((s) => !MAY_SHOW.some((m) => m === s))) throw new Error(`LD_STAGING_ON takes only these words, with a comma between them: ${MAY_SHOW.join(", ")}. Nothing was deployed.`);
@@ -82,7 +82,7 @@ export default defineConfig(({ mode }) => {
         ? {
             assets: {
               notFoundHandling: "single-page-application" as const,
-              runWorkerFirst: ["/api/*", "/mcp", "/.well-known/*", "/approve", "/approve/*", "/resume", "/resume/*", "/channels/*", "/events/*", "/live/*", "/contact"],
+              runWorkerFirst: ["/api/*", "/mcp", "/.well-known/*", "/approve", "/approve/*", "/resume", "/resume/*", "/channels/*", "/events/*", "/live/*", "/contact", "/connect/quickbooks/back"],
             },
             // Run near a US region: Telegram looks unreachable from Cloudflare's Karachi location (connect hung there, 14 December 2026).
             placement: { region: "aws:us-east-1" },
@@ -119,6 +119,10 @@ export default defineConfig(({ mode }) => {
               BILLING: onFor("billing"),
               // Step 44: the learning's counting tool (src/learning/tools-in-use.ts). The founder left it off on 25 December 2026.
               COUNT_FILINGS: onFor("count_filings"),
+              // Step 45: QuickBooks and its two pages (src/dsor/adapters/quickbooks/in-worker.ts). It also needs three secrets. Staging
+              // reaches Intuit's practice companies only, and production has no word for where Intuit is, so it could not open one either.
+              QUICKBOOKS: onFor("quickbooks"),
+              ...(production ? {} : { QUICKBOOKS_ENVIRONMENT: bindings.text("sandbox") }),
               // Step 45: moving a booked entry by chat, with no document. Built and tried, and off: rule D3.16 asks for evidence.
               CHAT_CORRECTION: bindings.text("off"),
               // Step 45: posts to webhook addresses, an AI app's (step 23) and a firm's own (steps 29 and 45). Off on

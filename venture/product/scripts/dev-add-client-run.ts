@@ -15,6 +15,8 @@ const flag = (name: string) => {
 const clientId = flag("--client") ?? DEV_CLIENT_ID;
 // --cost-twice (step 21): the books hold one parts payment twice, so the bank does not agree.
 const twice = flag("--cost-twice") !== undefined;
+// --quickbooks (step 45): a client whose books are in QuickBooks, not connected yet, with no books and no statements of ours.
+const quickbooks = flag("--quickbooks") !== undefined;
 const cardBreak = flag("--card-break") !== undefined;
 // --month YYYY-MM (step 20, Telegram): the same made-up books, moved to that month.
 const month = flag("--month");
@@ -22,7 +24,7 @@ const moved = <T,>(x: T): T => (month ? inMonth(x, MONTH, month) : x);
 if (args.some((a) => a.startsWith("--"))) throw new Error(`Unknown option ${args.find((a) => a.startsWith("--"))}. Nothing was run.`);
 const [firmId, reviewerEmail, preparerEmail] = args;
 const url = process.env.SETUP_URL;
-if (!url || !firmId || !reviewerEmail) throw new Error("Usage: zsh scripts/dev-add-client.sh <firm ID> <reviewer email> [preparer email] [--client madeup-hvac-<n>] [--card-break] [--cost-twice] [--month YYYY-MM]. Nothing was run.");
+if (!url || !firmId || !reviewerEmail) throw new Error("Usage: zsh scripts/dev-add-client.sh <firm ID> <reviewer email> [preparer email] [--client madeup-hvac-<n>] [--card-break] [--cost-twice] [--month YYYY-MM] [--quickbooks]. Nothing was run.");
 const client = new pg.Client({ connectionString: url });
 await client.connect();
 try {
@@ -37,8 +39,9 @@ try {
       reviewerEmail,
       ...(preparerEmail ? { preparerEmail } : {}),
       books: moved(twice ? costTwice(booksSeed({ firmId, clientId })) : booksSeed({ firmId, clientId })),
-      statements: moved(cardBreak ? oneCardBreak(agreeingDocuments()) : agreeingDocuments()),
+      statements: quickbooks ? [] : moved(cardBreak ? oneCardBreak(agreeingDocuments()) : agreeingDocuments()),
       knownVendors: ["Sample Supply Co", "Sample Fuel Stop"],
+      ...(quickbooks ? { quickbooks } : {}),
     });
     await client.query("COMMIT");
     for (const line of report) console.log(`- ${line}`);

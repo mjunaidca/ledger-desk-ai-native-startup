@@ -166,9 +166,17 @@ Two settings in `cloudflare.config.ts`. For both, only the exact word `on` turns
 
 ### Billing's settings (step 37)
 
-**Showing a part on staging (27 December 2026).** `LD_STAGING_ON="billing,count_filings,webhooks" npx cf deploy --mode staging` switches billing, the learning's counting tool and webhooks on for that one deploy; name only the ones you want. The next deploy without the word switches them off. A production deploy that carries the word stops, and so does any other name. The build stamp stays the same, because the code does.
+**Showing a part on staging (27 December 2026).** `LD_STAGING_ON="billing,count_filings,quickbooks,webhooks" npx cf deploy --mode staging` switches billing, the learning's counting tool, QuickBooks and webhooks on for that one deploy; name only the ones you want. The next deploy without the word switches them off. A production deploy that carries the word stops, and so does any other name. The build stamp stays the same, because the code does.
 
 `BILLING` is `on` or `off`; nothing set means off, and any other word is an error. `on` also needs two secrets, `STRIPE_SECRET_KEY` (a **test** key; a live one is refused) and `STRIPE_WEBHOOK_SECRET`. Without the key no new month starts. Billing is not switched on anywhere yet. The steps for getting Stripe's own test message to staging, not run yet, are in [`step-37-get-paid/evidence/webhook/README.md`](../../../step-37-get-paid/evidence/webhook/README.md) (pointer added 25 December 2026).
+
+### QuickBooks' settings (step 45, 27 December 2026)
+
+Off everywhere. It opens only when all of these are there: `QUICKBOOKS` is exactly `on` (the word `quickbooks` in `LD_STAGING_ON`), `QUICKBOOKS_ENVIRONMENT` is `sandbox` (in `cloudflare.config.ts`, for staging only), and three secrets: `QUICKBOOKS_CLIENT_ID`, `QUICKBOOKS_CLIENT_SECRET` (Intuit's **development** keys) and `CONNECTIONS_KEY` (32 random bytes in base64; it seals the sign-ins, so changing it means connecting every client again). The return address, given to Intuit once, is the site's own address followed by `/connect/quickbooks/back`.
+
+Production has no `QUICKBOOKS_ENVIRONMENT`, and a production deploy that carries the word stops. A client on QuickBooks is made for a try-out with `scripts/dev-add-client.sh ... --quickbooks`.
+
+**To stop it:** deploy staging without the word. Both pages and the return address are gone, and nothing is read from or sent to QuickBooks. The sealed sign-ins stay until the owner disconnects, so disconnect first if they should go.
 
 ## Why Wrangler is still installed (written by Claude, 25 December 2026)
 

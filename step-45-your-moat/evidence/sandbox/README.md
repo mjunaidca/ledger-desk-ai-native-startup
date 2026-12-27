@@ -13,7 +13,7 @@
 
 **Proven in Intuit's sandbox:** sign-in; a trial balance and a month's lines that agree; an unknown account refused; the same entry sent again, also by a later run, making only one; the entry read back as it was sent; the entry taken back by a second one; and the lists of who owes (20 rows) and who is owed (5 rows), each adding up to its account.
 
-**Not proven there:** the check added to the adapter after run 4 (below), a company handed from one firm to another, a lost answer or a slow QuickBooks, a sign-in lasting for days, and a real company. There is no connect page, and QuickBooks stays switched off.
+**Not proven there:** the check added to the adapter after run 4 (below), a company handed from one firm to another, a lost answer or a slow QuickBooks, a sign-in lasting for days, and a real company. There was no connect page on 26 December; one was built on 27 December 2026 and is not in these runs. QuickBooks stays switched off in production.
 
 ## The fault in run 1
 

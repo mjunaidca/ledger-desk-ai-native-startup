@@ -123,9 +123,9 @@ The records login has no right to read these tables. There is no row-level rule 
 
 ## 7. A client's own connections
 
-- **The books:** a client is read through the adapter its own settings name: our own ledger, or a spreadsheet export. Since step 45 the QuickBooks adapter can hold a client's sign-in, sealed as below. It is switched off, and no real company is connected.
+- **The books:** a client is read through the adapter its own settings name: our own ledger, or a spreadsheet export. Since step 45 the QuickBooks adapter can hold a client's sign-in, sealed as below. It is off in production, and no real company is connected. On staging it can be switched on for Intuit's practice companies (27 December 2026).
 - **Sign-ins to outside systems (step 30, ready before they are needed):** the table `door_client_connections`, one row per firm, client and system, under the firm's wall. The secret is sealed with the Worker's key `CONNECTIONS_KEY`, and the seal names the firm, client and system, so a sealed secret copied into another row does not open (`src/dsor/connections.ts`). A worker finds it only from its assignment. No row exists yet.
-- **Who holds an outside company (step 45, `src/dsor/one-firm.sql`, on staging and production since 26 December 2026; empty, because the QuickBooks adapter is off):** the table `door_company_claims`, one row per connected company: a fingerprint of the company, the firm, the client, who connected it and when. Behind the firm's wall. Its key has no firm in it, so a second firm is refused without seeing the first. Freed when the firm disconnects, and in the deletion plan.
+- **Who holds an outside company (step 45, `src/dsor/one-firm.sql`, on staging and production since 26 December 2026; empty when it was released, because the QuickBooks adapter was off):** the table `door_company_claims`, one row per connected company: a fingerprint of the company, the firm, the client, who connected it and when. Behind the firm's wall. Its key has no firm in it, so a second firm is refused without seeing the first. Freed when the firm disconnects, and in the deletion plan.
 - **Messaging:** one Telegram bot for everyone; the linked number says which firm. This is ours, not a client's connection.
 - **Webhooks:** each firm has its own address and signing secret, in its own coordinator.
 
@@ -135,7 +135,7 @@ The records login has no right to read these tables. There is no row-level rule 
 2. Sign-in's person tables: keyed by person, so a leaving firm must not delete a person who also works for another firm.
 3. Worker logs and the AI Gateway log: no deletion by firm.
 4. Backup files: every firm in one file, with no end date.
-5. A client's own sign-in to an outside system: none exists yet. Step 45's cross-tenant tests use made-up companies in our own fake of QuickBooks. The runs in Intuit's sandbox use one company, so they don't test one client against another.
+5. A client's own sign-in to an outside system: none of a real client exists. A sign-in that its owner has not confirmed yet is a row of its own in `door_client_connections` (`quickbooks-online-on-hold`), sealed the same way and in the deletion plan with the rest; it is removed when it is confirmed, cancelled, or found older than ten minutes. Step 45's cross-tenant tests use made-up companies in our own fake of QuickBooks. The runs in Intuit's sandbox use one company, so they don't test one client against another.
 
 ## 9. Which test covers each store (step 30)
 

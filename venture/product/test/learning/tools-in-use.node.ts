@@ -34,13 +34,19 @@ const deploy = async (mode: string, on?: string): Promise<Settings> => {
 afterEach(() => { delete process.env.LD_STAGING_ON; });
 
 it("a deploy has every such part off unless it is staging's and names it, and never in production", async () => {
-  const three = (s: Settings) => [s.BILLING!.value, s.COUNT_FILINGS!.value, s.WEBHOOKS!.value];
-  for (const mode of ["staging", "production"]) expect([mode, ...three(await deploy(mode))]).toEqual([mode, "off", "off", "off"]);
-  expect(three(await deploy("staging", "billing"))).toEqual(["on", "off", "off"]);
-  expect(three(await deploy("staging", "count_filings"))).toEqual(["off", "on", "off"]);
-  expect(three(await deploy("staging", "webhooks"))).toEqual(["off", "off", "on"]);
-  expect(three(await deploy("staging", "billing, count_filings,webhooks"))).toEqual(["on", "on", "on"]);
-  for (const part of ["billing", "count_filings", "webhooks"]) await expect(deploy("production", part)).rejects.toThrow(/staging only/);
+  const each = (s: Settings) => [s.BILLING!.value, s.COUNT_FILINGS!.value, s.QUICKBOOKS!.value, s.WEBHOOKS!.value];
+  for (const mode of ["staging", "production"]) {
+    const s = await deploy(mode);
+    expect([mode, ...each(s)]).toEqual([mode, "off", "off", "off", "off"]);
+    // Production says nowhere where Intuit is, so its QuickBooks could not open even with the word.
+    expect(s.QUICKBOOKS_ENVIRONMENT?.value).toBe(mode === "staging" ? "sandbox" : undefined);
+  }
+  expect(each(await deploy("staging", "billing"))).toEqual(["on", "off", "off", "off"]);
+  expect(each(await deploy("staging", "count_filings"))).toEqual(["off", "on", "off", "off"]);
+  expect(each(await deploy("staging", "quickbooks"))).toEqual(["off", "off", "on", "off"]);
+  expect(each(await deploy("staging", "webhooks"))).toEqual(["off", "off", "off", "on"]);
+  expect(each(await deploy("staging", "billing, count_filings,quickbooks,webhooks"))).toEqual(["on", "on", "on", "on"]);
+  for (const part of ["billing", "count_filings", "quickbooks", "webhooks"]) await expect(deploy("production", part)).rejects.toThrow(/staging only/);
   await expect(deploy("staging", "biling")).rejects.toThrow(/takes only these words/);
 });
 

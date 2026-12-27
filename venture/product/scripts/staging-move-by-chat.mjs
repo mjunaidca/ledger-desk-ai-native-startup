@@ -54,7 +54,8 @@ try {
     const page = json(await reviewer.api(`${path}/approval-links`)).pages?.find((x) => x.decision === "approve")?.page;
     if (!page) return null;
     await reviewer.page.goto(page);
-    await reviewer.page.locator("#go").waitFor({ timeout: 20000 });
+    // Since the design of 26 December 2026 the page hides its button once the item is decided, so being there is enough.
+    await reviewer.page.locator("#go").waitFor({ state: "attached", timeout: 20000 });
     await wait(4000);
     const said = (await reviewer.page.locator("body").innerText()).replace(/\s+/g, " ");
     if (!only(said) || (await reviewer.page.locator("#go").isDisabled())) return said;
