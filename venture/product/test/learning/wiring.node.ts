@@ -148,6 +148,11 @@ it("the question about a line carries the suggestion for this client only, and n
   expect([embedded, read]).toEqual([0, 0]); // A client with no lessons costs nothing: no search, and the filter isn't woken.
   // The filter stopped, or the database gone: the question is asked as before.
   expect((await ask("learn-a", suggester(stoppedClean))).questions).toHaveLength(2);
+  // It says so for the line that a lesson names, and only there. The month screen gets it in the question, never as a suggestion to use.
+  const down = await ask("learn-a", suggester(stoppedClean));
+  expect(down.questions[0]).toContain("which document shows it? Past months may say where this line goes, but that could not be looked up this time. Ask again in a minute.");
+  expect(down.questions[1]).not.toContain("Past months");
+  expect(down.lines[0]!.suggestion).toBeUndefined();
   const broken = suggesterOver({ sql: { tx: async () => { throw new Error("down"); } } as never, clean: testClean, embedder: () => testEmbedder() });
   expect((await ask("learn-a", broken)).questions[0]).toMatch(/which document shows it\?/);
   // A filter that never answers holds the question up only for the wait, and one that is down is asked once, not once a line.

@@ -24,6 +24,8 @@ interface LedgerDeskEnv {
   LINK_SECRET?: string;
   /** The product's own https origin, such as https://ledger-desk-dev.<account>.workers.dev. Passkeys are bound to it. */
   APP_ORIGIN?: string;
+  /** The screens' files (web/dist). Only staging and production serve them. */
+  ASSETS?: Pick<Fetcher, "fetch">;
   /** Step 24: emails that may open an account and a firm with no invitation, with commas between. A Worker secret: they are personal details. */
   FIRM_OWNERS?: string;
   /** Step 40: "on" lets anyone open an account and one firm, for the made-up client only. Anything else is closed. */

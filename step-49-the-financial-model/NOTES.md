@@ -69,10 +69,10 @@ To print the model again, in `venture/product`: `bash scripts/financial-model.sh
 | 5 | The tables that turn files into firms disagreed | **Fixed.** Every table uses three small files and two bigger ones: 22 firms to pay everyone, and 216, 861 and 2,582. Earning back a firm counts its set-up |
 | 6 | The raising milestone had no cost | **Fixed in part.** $1,021.38 plus a seller nobody has priced, so the page now says the milestone does not pass its own test |
 | 7 | The reference worker page said more than its evidence | **Wording fixed.** One demo to follow from start to end is not built |
-| 8 | A wrong cash sum could pass the tests | **Fixed in part.** A real bill is followed from the work to the bank by hand, and dropping the fees fails a test. Codex's second look still got two wrong sums past the tests: a training session's cost, and the lawyer moved back to month 1. Both fail a test now. Still open: six printed assumptions are typed by hand, the three rounds among them |
+| 8 | A wrong cash sum could pass the tests | **Fixed in part.** A real bill is followed from the work to the bank by hand, and dropping the fees fails a test. Codex's second look still got two wrong sums past the tests: a training session's cost, and the lawyer moved back to month 1. Both fail a test now. *(27 December 2026: the three rounds, the option pool and the value of a company are now printed from the numbers the model uses, and typing in another figure fails a test, [3 of 3](evidence/guards-broken.txt). Nothing in the printed plan changed.)* |
 | 9 | Price and rent comparisons used narrow examples | **Fixed.** The 200-transaction file is in the table, 800 transactions count ten support minutes, and the rent gap says what it rests on |
 | 10 | Odd inputs gave odd answers | **Fixed.** They are refused |
-| 11 | Two runs of the check script could delete each other's files | **Fixed** for the check script. The report script still writes one shared file, and only one person runs it |
+| 11 | Two runs of the check script could delete each other's files | **Fixed** for the check script. *(27 December 2026: fixed for the report script too. It no longer writes a file, and two runs at once print the same report.)* |
 
 ## Grades
 
@@ -92,8 +92,8 @@ Claude's own grade, on the drafts only, before my part and before Codex's review
 
 - The ten-run kill test, which I set for 15 January 2027
 - A way to pay about $1,150 in the month a first real firm starts, or real quotes and an adviser's word that bring it down
-- Six assumptions typed by hand in the printed list, the three rounds among them, which no test ties to the numbers the model uses
-- Codex's findings 2, 4, 6, 7 and 11, open or partly open: no local scenario, the $0.50 and $0.30 counted for each file, the seller's cost, one assembled demo, and the report script writing one shared file
+- Three lines of the printed list are still typed by hand: 0 customers today, one free month, and $0 for the founder's time selling. A test names them, so a fourth can't come in unseen
+- Codex's findings 2, 4, 6 and 7, open or partly open: no local scenario, the $0.50 and $0.30 counted for each file, the seller's cost, and one assembled demo
 - A lawyer's real quote, asked for once a firm is close to signing. Step 48's date of 10 January no longer holds
 - In the interview below: for how many months the expert and I can each go on unpaid. Not answered yet
 

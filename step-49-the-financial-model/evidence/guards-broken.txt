@@ -42,4 +42,11 @@ noticed: a round may leave the owners nothing (refuses a round that leaves the o
 noticed: a cost is missing from the list of assumptions (every fixed cost and one-off cost is in the list)
 39 of 39 noticed.
 
+--- Added 27 December 2026: the last assumptions the model uses that were typed by hand in the list ---
+Each was typed back in with another figure than the model's, one at a time, and put right again.
+noticed: a round in the list says $10 million before the money, the model uses 12 (prints the numbers the model uses)
+noticed: the pool in the list says 15 percent, the model uses 10 (prints the numbers the model uses)
+noticed: a company's value in the list says 3 times a year's revenue, the model uses 2.6 (prints the numbers the model uses)
+3 of 3 noticed. Whole and right: 44 of 44 tests in this file pass.
+
 Assumed by Claude: None

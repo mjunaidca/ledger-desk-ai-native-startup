@@ -140,6 +140,7 @@ const Output = z.object({
     clientId: z.string(),
     month: z.string(),
     stage: z.string(),
+    next: z.string().optional().describe("Who acts next and when, while entries wait"),
     land: z.enum(["progress", "tasks", "review"]),
     roles: z.array(z.string()),
     totalsOnly: z.boolean(),
@@ -611,7 +612,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
         }).then(({ failed: _f, ...rest }) => rest),
     );
   };
-  read("accounts", "Chart of accounts", "One client's accounts, with each balance in the month.", "list_accounts", [listAccounts] as ToolDef[]);
+  read("accounts", "Chart of accounts", "One client's accounts, with each balance in the month. A tax account's balance is what the books say, not the tax the client owes.", "list_accounts", [listAccounts] as ToolDef[]);
   read("report", "Month's report", "Where one client's month stands, what waits for a person, and each balance that does not agree.", "what_needs_me", [whatNeedsMeTool, listBreaks] as ToolDef[]);
 
   if (allows(c, "draft_entry")) {

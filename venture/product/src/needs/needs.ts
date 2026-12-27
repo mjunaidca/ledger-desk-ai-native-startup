@@ -60,7 +60,7 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?
     ...part("Not known whether these reached the books (it is being checked; do not post them again):", unsure.map(entry)),
     ...part("Questions to answer:", [
       ...open.filter((q) => !q.answer).map((q) => `${q.id}: ${q.ask} Read from the document: ${q.seen}${q.suggestion ? ` Suggested: ${q.suggestion}` : ""}`),
-      ...misfiled.lines.filter((l) => !moving.has(l.lineId)).map((l) => `line:${l.lineId}: the line of ${l.date} for ${l.amount} ("${l.memo}") sits in holding account ${l.account}, which must be empty before the month can close. Which account does it belong to, and which document shows it?${l.suggestion ? ` ${l.suggestion}` : ""}`),
+      ...misfiled.lines.filter((l) => !moving.has(l.lineId)).map((l) => `line:${l.lineId}: the line of ${l.date} for ${l.amount} ("${l.memo}") sits in holding account ${l.account}, which must be empty before the month can close. Which account does it belong to, and which document shows it?${l.suggestion || l.notReady ? ` ${l.suggestion ?? l.notReady}` : ""}`),
       ...unchecked,
     ]),
     ...part("Answered, but not drafted yet:", open.filter((q) => q.answer).map((q) => `${q.id}: ${q.ask} Answer${q.answer?.viaApp ? ", as written down by an AI app" : ""}: "${q.answer?.text}". The document's sha256 is ${q.sha256}.`)),
@@ -77,7 +77,7 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?
   // The same month as fields, for a screen. A reader who may see totals only gets the counts and nothing else.
   const asked = [
     ...open.filter((q) => !q.answer).map((q) => ({ id: q.id, ask: q.ask, seen: q.seen, suggestion: q.suggestion })),
-    ...misfiled.lines.filter((l) => !moving.has(l.lineId)).map((l) => ({ id: `line:${l.lineId}`, ask: `The line of ${l.date} for ${l.amount} sits in holding account ${l.account}. Which account does it belong to?`, seen: l.memo, suggestion: l.suggestion?.replace(/^Suggestion from past months: /, "") ?? null })),
+    ...misfiled.lines.filter((l) => !moving.has(l.lineId)).map((l) => ({ id: `line:${l.lineId}`, ask: `The line of ${l.date} for ${l.amount} sits in holding account ${l.account}. Which account does it belong to?${l.notReady ? ` ${l.notReady}` : ""}`, seen: l.memo, suggestion: l.suggestion?.replace(/^Suggestion from past months: /, "") ?? null })),
     // No answer is taken to this one ("line:").
     ...unchecked.map((ask) => ({ id: "line:not-read", ask, seen: "", suggestion: null })),
   ];

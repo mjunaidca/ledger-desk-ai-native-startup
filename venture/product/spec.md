@@ -43,6 +43,40 @@ No tool takes a firm as input. A client is named by an ID that the door checks a
 - **Nobody approves their own work.** The worker prepared it, so a person approves it. The reviewer of a month prepared no entry in that month (rulebook 0.3.1). Whether a firm's own reviewer may be the rulebook's reviewer is question A for the expert, not settled.
 - **Never in chat text.** Approval is given on the approval screen or a signed link.
 
+## Where authority comes from
+
+*Added 27 December 2026 by Claude, from the code as it stands that day. The parts were built in steps 18 to 29; this section puts them in one place. `test/spec-authority.test.ts` fails when a test named here is renamed or gone.*
+
+**Four rules hold at every door:**
+
+1. **The firm is never taken from input.** It comes from the sign-in, a link we signed, a key we made, or our own records. A web event names a firm only so that we know whose secret must have signed it.
+2. **A client is only ever named, never granted.** Its ID is checked against that person's assignments in the database on each call. "Not yours" and "does not exist" get the same answer.
+3. **The role is read from the database on each call**, not from the message, the token or the model.
+4. **Only a person decides.** Approving, rejecting and signing need a reviewer of the firm, on Ledger Desk's own page. The AI can do none of them.
+
+| Door | Who is acting, and what proves it | What it can reach | The most it can do | The test that shows it |
+| --- | --- | --- | --- | --- |
+| **Our own chat and pages** | The signed-in person. In a chat the worker runs as the client's AI preparer, and both are checked | The session's active firm, and the clients assigned to that person | Read, draft, answer a question, start a month | `test/tenant/speaker.test.ts`: "a speaker not assigned to the client named is refused" |
+| **The connector** (Claude, ChatGPT) | The person who pressed Allow, by a token for one firm | The firm on the Allow screen, also after they change firm elsewhere, and the clients assigned to them | As our chat, but it can't move a booked entry | `test/mcp/sign-in.test.ts`: "changing firm afterwards does not move a connection; connecting again asks again". `test/mcp/server.test.ts`: "no tool for anyone takes a firm or a user, or approves, posts or signs" |
+| **WhatsApp or Telegram** | A number linked to one member by a one-time code typed in while signed in | That member's firm, and their one client. With several clients they are sent to the web chat | As the chat. A reply never approves | `test/channels/channels.test.ts`: "a message that names another firm still runs only as the member, in the member's own firm" and "a chat reply can never give an approval or a signature" |
+| **A signed link** | The reviewer it was made for. The link alone is not enough: they must be signed in and touch their own passkey | One firm, client and month, and one item: a batch, an exception or the workpapers, by the fingerprint of what was shown | Approve, reject or sign that item, once, before it runs out | `test/approval/page.test.ts`: "no touch, or a touch the key did not make, decides nothing" and "another reviewer of the same firm cannot use a link made for Ana". `test/dsor/door.test.ts`: "a signed link approves only for the reviewer it names" |
+| **The scheduled run** | Nobody is signed in. The month runs as the client's AI preparer, found in the assignment records. With none, or with two, it doesn't start | The one firm, client and month on our own queue's message, checked again in the database | Read, prepare, prove, ask for approval, and post what a reviewer already approved | `test/native/real-firm.node.ts`: "cannot reach another firm's client: the wall hides it" and "refuses a client with two AI preparers, rather than pick one" |
+| **A web event** ("a new export arrived") | The firm's own secret, over the exact text | A client of that firm | Record that it arrived, and start the month as the scheduled run does | `test/month/web-event.test.ts`: "firm A's secret cannot sign an event that names firm B" |
+| **A company key** (the firm's own software) | The key, made by the firm's owner. Only its hash is kept | The key's firm, and the clients named when it was made | As its scope, viewer or preparer. It gets no approval link and can't answer as a person | `test/platform/public-api.test.ts`: "the same key gets nothing of another firm, whatever the call names" and "no key reaches a tool that approves, signs, hands out approval links or answers as a person" |
+
+**Every approval is checked against four things in the door, whatever page it came from:**
+
+- The link names this reviewer, firm, client, month and item, and has not run out.
+- The fingerprint is that of the entry as stored. A changed amount or account is another entry: `test/dsor/door.test.ts`: "DSOR-APR-09: an approval whose hash differs from the stored proposal's is refused with APPROVAL_MISMATCH".
+- The reviewer prepared no entry in the whole month, not only not this one (rulebook 0.3.1): `test/failure-cases.test.ts`, case 6.
+- The rule it stands on is still admitted, and is checked again just before the entry is posted.
+
+The door also has a name for an approval given on a screen without a link (`kind: "screen"`). No page or tool of ours sends one today, and the last three checks would still hold for it.
+
+**When a person is removed or a role changes, it counts on their next call.** A link already sent stops working too: `test/approval/page.test.ts`: "a reviewer whose role changed since the link was made is refused". Work the worker has begun is checked again before its next tool: `test/platform/governed-worker.test.ts`: "removed from the firm while the AI works on it: the AI's next tool is refused, and the refusal is kept".
+
+**One name belongs to nobody:** `system:reconciliation` settles a post whose outcome is unknown, by reading the books. It can do nothing else, and no member can have it.
+
 ## Outputs
 
 - Twelve workpapers, each showing: the account, the balance per the books at the month's last day, the document compared with and the date it was pulled, its balance, each reconciling item with date, amount and age, and the difference (D2.1.1). Proposed additions, not rules until the expert approves them: the open items carried from last month, a preparer field and a reviewer field.
@@ -84,9 +118,9 @@ Writing to a client's spreadsheet. Financial statements, the other fifteen balan
 - Under 0.3.1, does reporting a fact count as preparing the entry? (Asked 18 December 2026 for a one-person firm; decision log.)
 - At close, is a suspense amount with an open client question handed over as an open item rather than signed? (Asked 18 December 2026; Ledger Desk does this now, as the founder decided; decision log.)
 - Which of the twelve reconciliations work from a spreadsheet export (question G).
-- Where authority comes from for a signed link and for the scheduled run, to be written here before step 18 (`docs/architecture.md`, open question 0). *26 December 2026: both are built and tested since steps 19 and 20, and both are described outside this spec, in [step 19](../../step-19-workers-delegate-workflows-execute/NOTES.md) and [step 20](../../step-20-the-customer-door/NOTES.md). What is still open is only that this spec has no section of its own on them.*
 
 ## Assumed by Claude
 
 - 25 December 2026: that the tool names in `src/tools/` and the descriptions in `src/mcp/listed.ts` are what the deployed product serves; Claude read the code and did not call staging or production.
 - 25 December 2026: that `draft_entry` is where a told expense goes now. The expense code is still in `src/expense/`; the name `record_expense` appears in no tool definition.
+- 27 December 2026: that the section "Where authority comes from" describes every door that can reach a client's month. Claude read the code and its tests and tried none of it on staging or production that day. Our own support page and public contact form reach no client's books and are left out.

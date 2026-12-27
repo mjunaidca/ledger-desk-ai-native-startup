@@ -2,7 +2,8 @@
 // expert's approval of each version. Run it after either changes:  npm run skills:sync
 // A Worker cannot read a file at run time, so the text is generated into the source and a test holds the two equal.
 // An approved version is a folder that is never edited again: a new version is a new folder and a new line in shared.json.
-// Nobody but the expert's own words may fill `approved` there (venture/docs/founders.md).
+// Only the expert's approval may fill `approved` there: typed by the expert, or reported by the founder, and then `by` says so
+// (venture/docs/founders.md, 27 December 2026). A founder's own opinion and an AI's note never count.
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

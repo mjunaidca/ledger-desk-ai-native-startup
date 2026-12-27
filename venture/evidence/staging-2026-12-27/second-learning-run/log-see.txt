@@ -1,0 +1,48 @@
+50
+14:15:55.602 info {"level":"info","message":"POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/lessons/try"}
+14:15:56.176 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:15:58.874 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:15:58.945 info {"level":"info","message":"POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/auth/sign-in/email"}
+14:15:59.424 info {"level":"info","message":"GET https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/auth/get-session"}
+14:15:59.642 info {"level":"info","message":"GET https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/auth/organization/list"}
+14:15:59.695 info {"level":"info","message":"GET https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/operations"}
+14:16:00.670 info {"level":"info","message":"GET https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/auth/organization/list"}
+14:16:01.016 info {"level":"info","message":"POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/auth/organization/set-active"}
+14:16:01.448 info {"level":"info","message":"GET https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/auth/get-session"}
+14:16:02.664 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:02.806 info {"level":"info","message":"GET https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/lessons"}
+14:16:03.003 undefined {"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","elicitation":"no","tasks":0,"events":0}
+14:16:04.152 undefined {"event":"mcp-client","method":"notifications/cancelled","protocol":"2026-07-28","client":"claude-code 2.1.359-ccs.sha865cb","elicitation":"form+url","tasks":1,"events":0}
+14:16:04.187 info {"level":"info","message":"POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/mcp"}
+14:16:04.605 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:05.643 undefined {"event":"mcp-client","method":"subscriptions/listen","protocol":"2026-07-28","client":"claude-code 2.1.359-ccs.sha865cb","elicitation":"form+url","tasks":1,"events":0}
+14:16:05.955 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:07.501 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:08.946 info {"level":"info","message":"FirmCoordinator.jsrpc"}
+14:16:08.999 info {"level":"info","message":"POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/mcp"}
+14:16:08.999 undefined {"event":"span","correlation":"4f017ba1-54dc-45c7-8bf8-2f8629547a6f","trace_id":"4f017ba154dc45c78bf82f8629547a6f","span_id":"305757cd26d39036","part":"mcp","name":"mcp_call","status":"ok","attributes":{"firm":"l6WV2vycvPiXoAPtFtv
+14:16:08.999 undefined {"event":"mcp_call","firm":"l6WV2vycvPiXoAPtFtvQV1LvoOZWu7Jt","tool":"what_needs_me","correlation":"4f017ba1-54dc-45c7-8bf8-2f8629547a6f","outcome":"ok","ms":5974}
+14:16:09.076 info {"level":"info","message":"FirmCoordinator.jsrpc"}
+14:16:09.443 undefined {"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","elicitation":"no","tasks":0,"events":0}
+14:16:10.267 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:11.313 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:12.669 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:14.192 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:15.607 info {"level":"info","message":"FirmCoordinator.jsrpc"}
+14:16:15.663 info {"level":"info","message":"POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/mcp"}
+14:16:15.663 undefined {"event":"span","correlation":"4e041828-876e-4ad8-9265-9b1da1a8dd2b","trace_id":"4e041828876e4ad892659b1da1a8dd2b","span_id":"e2d5c0ef25c33aaa","part":"mcp","name":"mcp_call","status":"ok","attributes":{"firm":"l6WV2vycvPiXoAPtFtv
+14:16:15.663 undefined {"event":"mcp_call","firm":"l6WV2vycvPiXoAPtFtvQV1LvoOZWu7Jt","tool":"what_needs_me","correlation":"4e041828-876e-4ad8-9265-9b1da1a8dd2b","outcome":"ok","ms":6183}
+14:16:15.800 info {"level":"info","message":"FirmCoordinator.jsrpc"}
+14:16:16.160 undefined {"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","elicitation":"no","tasks":0,"events":0}
+14:16:16.882 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:17.870 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:19.280 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:20.784 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:21.989 info {"level":"info","message":"FirmCoordinator.jsrpc"}
+14:16:22.044 info {"level":"info","message":"POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/mcp"}
+14:16:22.044 undefined {"event":"span","correlation":"745dacc1-921d-4262-adc6-6a04be2db5cd","trace_id":"745dacc1921d4262adc66a04be2db5cd","span_id":"002a2db860494e24","part":"mcp","name":"mcp_call","status":"ok","attributes":{"firm":"l6WV2vycvPiXoAPtFtv
+14:16:22.044 undefined {"event":"mcp_call","firm":"l6WV2vycvPiXoAPtFtvQV1LvoOZWu7Jt","tool":"what_needs_me","correlation":"745dacc1-921d-4262-adc6-6a04be2db5cd","outcome":"ok","ms":5856}
+14:16:22.134 info {"level":"info","message":"FirmCoordinator.jsrpc"}
+14:16:23.575 info {"level":"info","message":"POST http://privacy-filter/detect"}
+14:16:35.681 undefined {"event":"mcp-client","method":"notifications/cancelled","protocol":"2026-07-28","client":"claude-code 2.1.359-ccs.sha865cb","elicitation":"form+url","tasks":1,"events":0}
+14:16:35.704 info {"level":"info","message":"POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/mcp"}

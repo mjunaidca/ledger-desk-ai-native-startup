@@ -16,7 +16,7 @@ A skill is not secret. Whoever is allowed to load it can read all of it and keep
 | A client's own rules make a skill for **that client**, given only to people assigned to it | Staff are already walled to their clients. One skill for the whole firm would leak a client's rules to colleagues who may not see that client |
 | Every answer is marked private | A shared cache could hand one firm's answer to another |
 | Only an approved version is served; an approval covers the exact files and ends when one changes | The step asks for it, and AI apps check files by fingerprint too |
-| Our expert approves the shared skill. The firm's owner approves the firm's skills. A firm's approvals, and refusals by role or because the text changed, are in its owner's log. The shared skill's approval is a line in `venture/skills/shared.json`, in Git | The step asks for it. No AI and no founder approval counts for the shared one (`venture/docs/founders.md`) |
+| Our expert approves the shared skill. The firm's owner approves the firm's skills. A firm's approvals, and refusals by role or because the text changed, are in its owner's log. The shared skill's approval is a line in `venture/skills/shared.json`, in Git | The step asks for it. No AI's approval and no founder's own approval counts for the shared one. Since 27 December 2026 the founder's report that the expert approved it does, and the line says that it is a report (`venture/docs/founders.md`) |
 | Each line that states a bookkeeping rule names its rule number | Rules live in our rulebook (KSoR). When a rule changes, we can find the skills it touches |
 | The firm's owner decides who may connect an AI app, checked at sign-in and on every call | Like a removed member, a changed rule must count at once |
 | No skill grants permission to do anything | The tools and the door check every call as before, whether or not a skill was loaded |
@@ -63,7 +63,7 @@ What to do for an AI app that can't load skills. The book suggests a tool that r
 3. From the next request, firms get the new version. Until then they get the last approved one.
 4. The AI app sees that the fingerprints changed and may ask its user to agree again, so changes go out together, not one by one.
 
-## What the build touches (built 24 December 2026 with step 38 in, and on staging that day; not on production)
+## What the build touches (built 24 December 2026 with step 38 in, and on staging that day; on production since 25 December)
 
 | Place | Change |
 | --- | --- |
@@ -79,5 +79,6 @@ What to do for an AI app that can't load skills. The book suggests a tool that r
 ## Assumed by Claude
 
 - "Company" in this step is the accounting firm, as everywhere in the product.
-- Approving one version by the fingerprint of its files is how the shared skill's approval is kept too; the expert still types the approval themselves.
+- Approving one version by the fingerprint of its files is how the shared skill's approval is kept too; the expert types the approval, or the founder reports it and the line says so (changed on 27 December 2026).
+- 27 December 2026: version 1 of the guide is approved in the repo. It reaches firms with the first release that holds this change, and that release waits for [the try on staging](../../../step-39-skills-over-mcp/evidence/staging/try-the-guide.md).
 - The Skills extension was read through its pages on 24 December 2026. It is in beta, so names may change.

@@ -56,6 +56,10 @@ Every question is about something that happened, never "would you". Fill in the 
 | "How do I know it's reliable?" | Yes, INT-01 to INT-03 | "Don't take my word for it. In three rehearsals on made-up books it found the 3 mistakes we had planted each time. We planted them ourselves, so it's a small test. Try to break it." | A test somebody else sets |
 | "A correct close matters, not an automated one." | Yes, S-03 | "I agree. You sign, not the AI, and it shows you what it couldn't prove." | |
 | "I already use Claude or ChatGPT with my own prompts." | Yes, INT-01 to INT-03 | "Then you know what they are good at. The difference is what happens around the AI: it can't post or sign, each figure shows where it came from, and your clients are kept apart. If you don't need that, you don't need us." | A side-by-side comparison. We don't have one |
+| "We don't let AI near client data." *(added 27 December 2026)* | Yes, as a firm's policy, INT-07 | "That's a sensible rule. Who in your firm decides when a tool is allowed? You can look at a made-up client meanwhile, so no client's data is involved." | Nobody has told us how such a rule gets changed. If the answer is "it doesn't", close the firm |
+| "I gave Claude a month and it got things wrong." *(added 27 December 2026)* | Yes, INT-08: two transfers in income | "What did you check after that? Ours will get things wrong too. It compares balances with the statements and lists what doesn't agree, so you know where to look." | On 26 hard made-up cases ours did worse than plain Claude, so never say it makes fewer mistakes |
+| "My clients are the slow part, not the books." *(added 27 December 2026)* | Yes, INT-06 to INT-08 | "We don't fix that today. It lists what is missing, so you can ask for all of it at once." | One firm dropped a receipt app because clients uploaded nothing. Don't promise fewer days |
+| "Double or Basis already does this." *(added 27 December 2026)* | Not yet; we expect it | "They may be the better choice for you, and they have customers. We are small and work from inside Claude or ChatGPT. What did it cost you, and what did you still check by hand?" | [What their own pages say](../market.md#8-read-again-on-27-december-2026). Never compared side by side |
 | "QuickBooks already has AI, and it's in Claude for free." | Not yet; we expect it | "For a firm that lives in QuickBooks, it may be enough. We don't connect to QuickBooks today. What do you do when its answer is wrong?" | The honest answer may lose the sale. Record it when it does |
 | "It's too expensive" or "Why so cheap?" | Not yet; we expect it | "The first month is free, and you pay only for a month you sign. What does a client month cost you now?" | Nobody has reacted to the price |
 | "Where does my client's data go?" | Not yet; we expect it | "Here is the [security page](../security/security-page.md). It says what we do and what we don't have, such as an outside audit. Today we take only made-up books." | The lawyer's reading |
@@ -82,6 +86,7 @@ Every question is about something that happened, never "would you". Fill in the 
 
 ## Assumed by Claude
 
+- (27 December 2026) The four objections added that day are worded by Claude from the talks' notes and from the rivals' own pages. Nobody said them in these words, and the answers are tried on nobody.
 - One follow-up before closing a firm comes from the December plan.
 - "Answer within a day" and the first-week plan are Claude's suggestions.
 - "No next step dated in any of them" means that none is recorded in the tracker or the interview files.

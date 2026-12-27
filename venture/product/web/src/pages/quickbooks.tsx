@@ -11,7 +11,7 @@ const TITLE = "Your clients' QuickBooks";
 
 /** What the way back from Intuit came to. The address carries one of these words, and a word that isn't here says nothing. */
 const SAID: Record<string, { text: string; tone: "info" | "error" }> = {
-  confirm: { text: "You are back from QuickBooks. Nothing is connected yet. Check the company's name below, then say yes.", tone: "info" },
+  confirm: { text: "You are back from QuickBooks. Nothing has changed yet: what is connected now stands below. Check the new sign-in's company there too, then say yes or no.", tone: "info" },
   refused: { text: "You did not allow Ledger Desk in QuickBooks, so nothing was connected.", tone: "error" },
   intuit_error: { text: "QuickBooks sent you back without a sign-in. Nothing was connected. Try again.", tone: "error" },
   not_yours: { text: "This sign-in was begun in another firm, by another person, or more than ten minutes ago. Nothing was connected.", tone: "error" },
@@ -35,10 +35,16 @@ export function QuickbooksPage() {
   /** The client whose next press would leave entries behind, once the server has said so. */
   const [sure, setSure] = useState<{ clientId: string; act: "confirm" | "disconnect" } | null>(null);
 
-  async function load() {
-    const r = await api<Got>("/api/v1/quickbooks");
-    if (!r.ok) return setGot(null), setNote({ text: r.status === 404 ? "QuickBooks is not switched on here." : r.error, tone: "error" });
+  /** `said`, what the last press came to, is shown together with the list it changed, so the two never disagree. */
+  async function load(said?: { text: string; tone: "info" | "error" }) {
+    const r = await api<Got>("/api/v1/quickbooks").catch(() => null);
+    if (!r?.ok) {
+      const why = !r ? "We could not load this page again. Reload it to see what is saved." : r.status === 404 ? "QuickBooks is not switched on here." : r.error;
+      if (r) setGot(null);
+      return setNote({ text: said ? `${said.text} ${why}` : why, tone: "error" });
+    }
     setGot(r.data);
+    if (said) setNote(said);
   }
   useEffect(() => {
     if (session.isPending) return;
@@ -51,6 +57,7 @@ export function QuickbooksPage() {
     setNote(null);
     const anyway = sure?.clientId === c.clientId && sure.act === act;
     setSure(null);
+    let said: { text: string; tone: "info" | "error" };
     const send = <T,>(path: string, body: object) => api<T>(`/api/v1/quickbooks/${path}`, { method: "POST", body: { firmId, clientId: c.clientId, ...body } }).catch(() => null);
     try {
       if (act === "start") {
@@ -68,11 +75,11 @@ export function QuickbooksPage() {
           if (c.hold!.replaces && c.unfinished) setSure({ clientId: c.clientId, act });
           throw new Error(r.error);
         }
-        setNote({ text: `Connected to ${r.data.company}.${r.data.oldEnded === false ? ` QuickBooks did not confirm that our access to ${c.company} has ended. Remove Ledger Desk there too.` : ""}`, tone: "info" });
+        said = { text: `Connected to ${r.data.company}.${r.data.oldEnded === false ? ` QuickBooks did not confirm that our access to ${c.company} has ended. Remove Ledger Desk there too.` : ""}`, tone: "info" };
       } else if (act === "cancel") {
         const r = await send("cancel", {});
         if (!r?.ok) throw new Error(r?.error ?? "We could not tell whether that worked. This page shows how it stands now.");
-        setNote({ text: `Not connected. We deleted the sign-in you had just given. QuickBooks may still list Ledger Desk under that company's apps, and you can remove it there.`, tone: "info" });
+        said = { text: `Nothing was changed. We deleted the sign-in you had just given.${c.hold?.company === c.company ? "" : " QuickBooks may still list Ledger Desk under that company's apps, and you can remove it there."}`, tone: "info" };
       } else {
         const r = await send<{ endedAtIntuit: boolean }>("disconnect", { anyway });
         if (!r) throw new Error("We could not tell whether that worked. This page shows how it stands now.");
@@ -80,12 +87,12 @@ export function QuickbooksPage() {
           if (c.unfinished) setSure({ clientId: c.clientId, act });
           throw new Error(r.error);
         }
-        setNote({ text: r.data.endedAtIntuit ? "Disconnected, here and in QuickBooks." : "Disconnected here. QuickBooks did not confirm it, so remove Ledger Desk from that company's apps in QuickBooks too.", tone: "info" });
+        said = { text: r.data.endedAtIntuit ? "Disconnected, here and in QuickBooks." : "Disconnected here. QuickBooks did not confirm it, so remove Ledger Desk from that company's apps in QuickBooks too.", tone: "info" };
       }
     } catch (e) {
-      setNote({ text: (e as Error).message, tone: "error" });
+      said = { text: (e as Error).message, tone: "error" };
     }
-    await load().catch(() => setNote({ text: "We could not load this page again. Reload it to see what is saved.", tone: "error" }));
+    await load(said);
     setBusy(false);
   }
 

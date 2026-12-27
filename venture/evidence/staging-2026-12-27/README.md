@@ -26,7 +26,7 @@ The stamp of `e0f1ccbd` read `44e004d2e7eb21f4ab6215030b04c1e5` both times. A fi
 | Billing: free month, wrong key, right key | passed | `billing.txt` |
 | One paid learning run | ran for $0.004278, but its lesson was **rejected** | below |
 
-**The learning run.** The worker proposed "fuel stop" to account 62100. The code checks passed (1 of 1 about this supplier right). The judge refused it, because the two words could fit other suppliers and "Sample" was missing. So a suggestion of 62100 in an open month was not shown, and the run was not repeated.
+**The learning run.** The worker proposed "fuel stop" to account 62100. The code checks passed (1 of 1 about this supplier right). The judge refused it, because the two words could fit other suppliers and "Sample" was missing. So a suggestion of 62100 in an open month was not shown. A second run, on another made-up firm at 14:13 UTC, gave a lesson that passed and was approved, but its suggestion did not show either: [record](second-learning-run/README.md).
 
 ## Not shown
 
@@ -43,7 +43,7 @@ The staging log kept during the second month has 295 events, no errors and one w
 - Not run live: a conversation's deleted files and the one answer in WhatsApp and Telegram. Both need a real phone, so they are held by tests only.
 - Not run live: a month that ended with "outcome unknown" and is carried on. A lost entry can't be made on staging on purpose; two tests of whole months hold it (`venture/product/test/month/resume-month.test.ts`).
 - The path of a temporary folder on the Mac was cut out of three text files. Nothing else in them was changed.
-- `staging-webhook-fix.diff` is the test script's repair that made the third webhook run possible. It goes into the product with its next release, because any change there starts two paid checks.
+- `staging-webhook-fix.diff` is the test script's repair that made the third webhook run possible. It is in the product's script since the next round of the same day.
 
 ## Assumed by Claude
 

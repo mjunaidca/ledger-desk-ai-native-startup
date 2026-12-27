@@ -110,8 +110,14 @@ export function quickbooksOnlineAdapter(d: QuickbooksDeps): LedgerPort {
       const entryId = cell("txn_type")?.id;
       if (!entryId && /^beginning balance$/i.test(date)) continue;
       if (!entryId || date < from || date > to || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw bad("its ledger report has a row we cannot place");
-      const account = numbered(c, [...under].reverse().find((id) => id !== ""));
+      const heading = [...under].reverse().find((id) => id !== "");
       const shown = cell("subt_nat_amount")?.value;
+      if (!heading) {
+        // QuickBooks lists its own link between a credit and a charge with no account and 0.00 (seen 27 December 2026). It moves no money.
+        if (centsThere(shown, "a line of its ledger report") !== 0n) throw bad("a line of its ledger report has an amount and no account");
+        continue;
+      }
+      const account = numbered(c, heading);
       if (shown === undefined) throw bad("a line of its ledger report has no amount");
       const natural = cents(shown);
       if (!["Asset", "Expense", "Liability", "Equity", "Revenue"].includes(account.Classification ?? "")) throw bad(`the account "${account.Name}" is of a kind we do not know`);

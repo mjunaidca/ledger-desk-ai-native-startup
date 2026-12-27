@@ -5,6 +5,7 @@ import { LIVE } from "../dsor/duplicates";
 import { fromCents, isDecimal, sumCents, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
 import type { AccountBalance, Caller, Decimal, Door, EntryInput, Proposal } from "../dsor/types";
+import { linesOn } from "./chart";
 
 export interface DraftRequest {
   clientId: string;
@@ -62,10 +63,11 @@ export async function draftEntry(deps: DraftDeps, caller: Caller, r: DraftReques
   if (!r.costs.length || [r.total, ...r.costs.map((c) => c.amount)].some((a) => !isDecimal(a) || toCents(a) <= 0n)) return no("Every cost and the total must be an exact amount of more than zero.");
   const sum = sumCents(r.costs.map((c) => c.amount));
   if (sum !== toCents(r.total)) return no(`The costs add up to ${fromCents(sum)} and the total given is ${r.total}. Read the document again; if they still differ, ask.`);
-  for (const account of [...r.costs.map((c) => c.account), r.paidFrom]) {
-    if (!chart.some((a) => a.account === account)) return no(`Account ${account} is not on this client's chart. Use one that is, or ask.`);
-  }
-  if (r.costs.some((c) => c.account === r.paidFrom)) return no(`Account ${r.paidFrom} is on both sides of the entry.`);
+  const named = linesOn(chart, [...r.costs.map(({ account, amount }) => ({ account, amount })), { account: r.paidFrom, amount: `-${r.total}` }]);
+  if (!named.ok) return no(`${named.say}${named.known ? "" : " Use one that is, or ask."}`);
+  const { lines } = named;
+  const paidFrom = lines.at(-1)!.account;
+  if (lines.slice(0, -1).some((l) => l.account === paidFrom)) return no(`Account ${paidFrom} is on both sides of the entry.`);
   const needed = (await deps.store.client(caller.firmId, r.clientId))?.rulebookSettings?.S18 ?? DEFAULT_CONFIDENCE;
   if (!(r.confidence >= Number(needed))) return no(`Your confidence is ${r.confidence}, below the ${needed} the rulebook asks for (A2.6). Do not draft it: ask a person, with the answer you would suggest.`);
 
@@ -78,7 +80,7 @@ export async function draftEntry(deps: DraftDeps, caller: Caller, r: DraftReques
       date: r.date,
       memo: `${r.vendor}: ${r.reason}${r.openQuestion ? ` Open question: ${r.openQuestion}` : ""}`,
       currency: r.currency,
-      lines: [...r.costs.map(({ account, amount }) => ({ account, amount })), { account: r.paidFrom, amount: `-${r.total}` }],
+      lines,
       ruleId: r.ruleId,
       rulebookVersion: deps.rulebookVersion,
       vendor: r.vendor,

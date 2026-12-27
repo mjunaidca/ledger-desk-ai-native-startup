@@ -4,7 +4,13 @@ The one codebase Ledger Desk runs: one Cloudflare Worker with two faces (the sta
 
 ## The slice
 
-For an accounting firm, one client company and one month: the worker prepares the month in the client's QuickBooks, proves twelve balances and hands over the workpapers and the breaks. Nothing posts until the firm's reviewer approves, by exception. The reviewer signs. For books kept in a spreadsheet it reads an export, prepares and proves only, and returns the approved entries as a file. Chosen by me on 12 December 2026 (`../docs/decision-log.md`). Made-up data only: Intuit's sandbox and a made-up client.
+For an accounting firm, one client company and one month: the worker prepares the month, proves twelve balances and hands over the workpapers and the breaks. Nothing posts until the firm's reviewer approves, by exception. The reviewer signs. Chosen by me on 12 December 2026 (`../docs/decision-log.md`). Made-up data only.
+
+Where the books are, as built (written by Claude, 27 December 2026; the choice of 12 December named the client's QuickBooks first):
+
+- **Our own ledger**, for a client with no books system: approved entries are posted there.
+- **An export** from QuickBooks or a spreadsheet: read and prove only. The approved entries come back as a file.
+- **The client's QuickBooks itself**: built and tried in Intuit's sandbox (step 45), switched off, and never on a real company.
 
 ## Pinned versions (checked 8 December 2026; move them only on a branch, with the tests passing)
 
@@ -36,10 +42,10 @@ For an accounting firm, one client company and one month: the worker prepares th
 
 - **One core, two faces, one Worker.** Both faces call the same tools in `src/tools/`; a tool is defined once (description, Zod schema, role, code). No face decides anything. Why: a copy in one face drifts. One exception (step 40): the connector shows its own descriptions, from `src/mcp/listed.ts`, because Claude's directory allows no instructions in them; a test fails if a listed tool has none or breaks that rule.
 - **Two levels of company.** The firm is the company (the session's active organization), for sign-in and billing. Each client is walled inside it by a second database rule, and staff are assigned to clients. Why: mixing two clients' books inside one firm is the failure a firm would not forgive.
-- **The firm comes from the signed-in session, never from input.** A signed link carries the firm, client, month and fingerprint signed by us and is checked again in the database; the scheduled run acts as the client's service identity, created from an assignment record. A client is named only by an ID the door checks against the person's assignments in the database, on every call.
+- **The firm comes from the signed-in session, never from input.** A signed link carries the firm, client, month and fingerprint signed by us and is checked again in the database; the scheduled run acts as the client's service identity, created from an assignment record. Every door, with the test that shows it: `spec.md`, "Where authority comes from". A client is named only by an ID the door checks against the person's assignments in the database, on every call.
 - **Roles: `admin`, `reviewer`, `preparer`** in the firm; the AI acts as a service identity for one client, never as a person. The reviewer of a month prepared no entry in that month (rulebook 0.3.1), and the AI is always the preparer of what it proposes.
 - **The client's books stay where the client keeps them** (QuickBooks, or a spreadsheet we only read an export of). We never hold the master copy, except for a client kept on our own ledger. Why: the client owns them, and the rulebook was written for QuickBooks.
-- **DSoR: the door** in `src/dsor/` is the only way to a client's books: read, pull a document, propose, post approved entries, approve or reject, sign. Adapters: `fake`, `native-postgres` (our own ledger, for a client with no books system; added by my step 18 Done when), and `spreadsheet-export` (reads an export of a client's spreadsheet books; read and prove only; it refuses to post and returns the approved entries as a file). One contract suite in `test/contract/` holds them to the same behaviour: the same made-up client through `spreadsheet-export` and the sandbox gives the same twelve results. Our own `quickbooks-online` adapter is written (step 45) but switched off and not proven in Intuit's sandbox; until it is, QuickBooks figures arrive through Intuit's connector or an export and are reported until the reviewer confirms the source.
+- **DSoR: the door** in `src/dsor/` is the only way to a client's books: read, pull a document, propose, post approved entries, approve or reject, sign. Adapters: `fake`, `native-postgres` (our own ledger, for a client with no books system; added by my step 18 Done when), and `spreadsheet-export` (reads an export of a client's spreadsheet books; read and prove only; it refuses to post and returns the approved entries as a file). One contract suite in `test/contract/` holds them to the same behaviour: the same made-up client through `spreadsheet-export` and the sandbox gives the same twelve results. Our own `quickbooks-online` adapter is written and passed all 17 shared checks in Intuit's sandbox (step 45, December 2026; one check added since was not run there), but is switched off; until it is on, QuickBooks figures arrive through Intuit's connector or an export and are reported until the reviewer confirms the source.
 - **Every command runs DSoR section 21 in order**; the decision is recorded before any answer, refusals too; an intent before any side effect; `OUTCOME_UNKNOWN` is settled by a reconciliation read, never by the AI and never by a blind retry.
 - **Nothing posts without a recorded approval that matches the exact entry.** Approval is by exception: one batch approval for entries that follow an approved rule and tie out; a single approval for each break, each new vendor and each entry above the firm's limit. Approvals are given by signed link or the approval screen, never by typing in a chat.
 - **KSoR is the only source of rules.** Only documents `ksor build` admitted reach the worker; every proposed entry and workpaper cites the rule ID and version. The AI never posts a balancing amount (D2.1.2).
@@ -58,7 +64,7 @@ For an accounting firm, one client company and one month: the worker prepares th
 
 ## Trade-offs I accept
 
-- QuickBooks first, not our own ledger: Intuit's approval sits on the path to real writes, in exchange for books the client already keeps and owns. The sandbox needs no approval.
+- QuickBooks first, not our own ledger: Intuit's approval sits on the path to real writes, in exchange for books the client already keeps and owns. The sandbox needs no approval. *(27 December 2026: as built, our own ledger and exports came first and QuickBooks third.)*
 - Two walls from the start: more to build and test, in exchange for never mixing two clients' books.
 - We hold copies of what we read: a permission and deletion duty, in exchange for workpapers that can be reproduced.
 - A month cannot finish without a reviewer who did not prepare it.
@@ -82,6 +88,7 @@ Each session starts from `docs/sessions/template.md` and adds one entry to `docs
 ## Assumed by Claude
 
 - The role names `admin`, `reviewer` and `preparer` are Claude's; step 20 names three roles for a different product.
-- QuickBooks' API can do what the door's operations need. Intuit's documentation read for five operations (`docs/architecture.md`); nothing run against a sandbox yet.
+- QuickBooks' API can do what the door's operations need. Intuit's documentation read for five operations (`docs/architecture.md`). Reads, a post and its reversal worked in Intuit's sandbox on 25 December 2026, on Intuit's sample books; no real company's.
+- (27 December 2026) "The slice" was brought up to date by Claude from the spec and step 45's records. The choice itself is unchanged.
 - "Never commit, tag or push: I do that myself" replaces "in GitHub Desktop", because I now commit from my own terminal.
 - (Step 28, 20 December 2026) The two Never lists were merged into one, keeping every rule either list had; the stale step 16 and step 18 lines and the golden-set eval command, whose code was removed on 15 December, were taken out.

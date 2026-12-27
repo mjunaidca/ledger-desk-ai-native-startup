@@ -2,9 +2,11 @@
 
 > Drafted by Claude on 24 December 2026. I read it and send it myself, with the text of the skill; Claude contacts nobody.
 >
-> 25 December 2026, Claude: the table now quotes the rulebook, names the exact text by its fingerprint, and adds rows 10 and 11. **Not sent and not approved.** `venture/skills/shared.json` still says `"approved": null`, so no firm is served this skill.
+> 25 December 2026, Claude: the table now quotes the rulebook, names the exact text by its fingerprint, and adds rows 10 and 11. **Not sent and not approved** *(how it was that day)*.
 >
-> **27 December 2026: approved as it is, on the founder's report.** Asked whether the expert read this page themselves, the founder answered "Yes, today". The approval is for version 1, the exact text named below; its fingerprint was worked out again that day and is the same. **The typed words that "How to answer" asks for are not on file,** so a reader can't check the approval here. The product doesn't serve the skill yet: `venture/skills/shared.json` still says `"approved": null`, because filling it in changes the product, and that waits for the next release.
+> **27 December 2026: approved as it is, on the founder's report.** Asked whether the expert read this page themselves, the founder answered "Yes, today". The approval is for version 1, the exact text named below; its fingerprint was worked out again that day and is the same. **The expert's typed words are not on file,** so a reader can't check the approval here.
+>
+> **The same day, later: the rule in "How to answer" was changed, and the approval was recorded.** Until then only the expert's own typed words counted. Now the founder's report of the approval counts too, and the record says that it is a report. Reason: the expert has read this page and approved it, their typed words were not kept, and Rulebook v1's approval already rests on the founder's report. The change makes the evidence weaker, not the approval different. `venture/skills/shared.json` now holds it: "the committed expert, as reported by the founder", 2026-12-27, for the exact text below. Firms get the guide with the next release, after [it has been tried in an AI app on staging](evidence/staging/try-the-guide.md).
 
 ## What this is
 
@@ -42,7 +44,7 @@ The middle column quotes your rulebook where one sentence carries the rule, and 
 
 ## How to answer
 
-In your own typed words: approved, approved with these changes, or not approved. A note written by an AI assistant counts as a comment, not an approval. The approval is for this exact text; if one word changes later, we ask again.
+Best in your own typed words: approved, approved with these changes, or not approved. If you tell the founder instead, the approval is recorded as the founder's report (changed on 27 December 2026; before, only typed words counted). A note written by an AI assistant counts as a comment, not an approval. The approval is for this exact text; if one word changes later, we ask again.
 
 ## Assumed by Claude
 
@@ -50,3 +52,4 @@ In your own typed words: approved, approved with these changes, or not approved.
 - 15 minutes is a guess from the length of the page.
 - The quotes are copied from `venture/ksor/knowledge/rules/`, which holds Rulebook v1 as approved. [`evidence/expert-sheet-check.mjs`](evidence/expert-sheet-check.mjs) checks that every quote and rule number is there.
 - Rows 3 and 4 are marked as loose by Claude's reading; the expert may see a closer rule.
+- 27 December 2026: "Approved as it is" covers the whole page, rows 3 and 4 included; no answer to the three questions came with it.

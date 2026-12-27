@@ -76,13 +76,16 @@ export default defineConfig(({ mode }) => {
       compatibilityFlags: ["nodejs_compat", "global_fetch_strictly_public"],
       entrypoint: "src/index.ts",
       observability: { enabled: true },
-      // Staging serves the sign-in screens (web/dist, built by wrangler.config.ts). The Worker answers first on every
-      // path it owns, and any other path gets the screens' index.html, which picks the screen by its address.
+      // Staging serves the sign-in screens (web/dist, built by wrangler.config.ts). Since 27 December 2026 the Worker is asked first
+      // for every path but /assets/, so that a page is never given over plain http (src/platform/https-only.ts). The built scripts and
+      // styles under /assets/ are public and hold no customer's data. Cloudflare gives them out itself, near the visitor, because through
+      // the Worker's one region a script took 904 ms instead of 71. Asked for directly over http, they are answered over http. It answers the paths it
+      // owns (OURS in src/index.ts), and any other path gets the screens' files or index.html, which picks the screen by its address.
       ...(live
         ? {
             assets: {
               notFoundHandling: "single-page-application" as const,
-              runWorkerFirst: ["/api/*", "/mcp", "/.well-known/*", "/approve", "/approve/*", "/resume", "/resume/*", "/channels/*", "/events/*", "/live/*", "/contact", "/connect/quickbooks/back"],
+              runWorkerFirst: ["/*", "!/assets/*"],
             },
             // Run near a US region: Telegram looks unreachable from Cloudflare's Karachi location (connect hung there, 14 December 2026).
             placement: { region: "aws:us-east-1" },
@@ -103,6 +106,7 @@ export default defineConfig(({ mode }) => {
               RECORDS_DB: bindings.hyperdrive({ id: TARGET.records }),
               AUTH_DB: bindings.hyperdrive({ id: TARGET.auth }),
               APP_ORIGIN: bindings.text(TARGET.origin),
+              ASSETS: bindings.assets(),
               // A real firm's month and chat use Claude, capped at $1.00 a firm a month (the founder's pick F, 04:34 UTC).
               // Nothing is spent until the founder sets ANTHROPIC_API_KEY as a secret.
               MONTH_MODEL: bindings.text("live"),

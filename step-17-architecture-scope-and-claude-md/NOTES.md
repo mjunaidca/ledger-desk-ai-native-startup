@@ -42,6 +42,8 @@ How we work on it (my words, 12 December 2026): "For each section you share fact
 | Tests against QuickBooks itself | Done in step 45, in Intuit's sandbox: the adapter exists since then, and it is switched off on production. *(Corrected 26 December 2026. This row said that no adapter existed.)* No real company's QuickBooks has been touched | `venture/product/spec.md`, "The job, in one line" |
 | Five failure cases need the expert (2, 8, 10, 11, 13); the sheet is not sent | Not done yet. Two more questions were added for the expert on 18 December 2026 | `venture/product/spec.md`, "Still open" |
 | No permission request sent | Not done yet: the register in `venture/docs/data-permission.md` has no row | That file, "Requests sent and replies" |
+| Codex's finding that no page says where authority comes from at each entry point | Written on 27 December 2026 (Claude, from the code): seven doors, what each can reach and the most it can do. Every door names the test that shows it, and a test fails when a named one is gone. It should have been on the page before step 18 began | `venture/product/spec.md`, "Where authority comes from" |
+| "The slice" in `AGENTS.md` said the worker works in the client's QuickBooks | Brought up to date on 27 December 2026 (Claude): our own ledger or an export, with the QuickBooks adapter built, tried in Intuit's sandbox and switched off. The choice of 12 December is kept beside it | `venture/product/AGENTS.md` |
 | The deletion path "of step 30" is a gate before real data | Built and tested in step 30, and run on production on 22 December: a made-up firm's records were deleted and every store checked. The last stage, 30 days later, has not run yet | [Step 30 NOTES](../step-30-tenant-walls-and-deletion/NOTES.md) |
 | `approve_batch` and `decide_exception` in the spec's tool table | Removed from the chat in step 20; only the month's Workflow writes to the books | [Step 20 NOTES](../step-20-the-customer-door/NOTES.md); decision log, 14 December 2026 |
 | Spreadsheet question checked "in my three interviews by 31 December 2026" | Not due yet | `venture/evidence/interviews/` |
@@ -237,6 +239,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 - 25 December 2026: that a line is "not done yet" when Claude finds no file showing it done; I was not asked whether I have since confirmed the drafts, sent the expert's sheet or sent a permission request.
 - 25 December 2026: that step 18's and step 30's notes describe what the code does today; Claude read the notes and the adapter folder and ran no test.
 - (26 December 2026) The two corrected rows and Codex's second grade were written in by Claude, from steps 30 and 45 and Codex's report.
+- (27 December 2026) That the authority section belongs in the spec now, though steps 18 to 29 built the doors first. It describes what was built and is not a plan made before the build.
 
 ## What I would do differently (my words, 12 December 2026)
 

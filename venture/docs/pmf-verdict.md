@@ -51,6 +51,13 @@ No real rate yet. The baseline from step 25 comes from 100 made-up jobs: 8 of th
 5. **The pilot window hits audit season.** The pilot ends on 31 January, in firms' busiest weeks. Even a willing firm may not start, and Day 30 can't be met unless a first month is signed early in January.
 6. **Rehearsals prove skill, not demand.** The three cycles show the month runs end to end and that each change moved its number, but cycles 2 and 3 were heard only from an AI that had read our own records (`../evidence/pilots/iteration-log.md`). Nothing in them says a firm wants this.
 
+*Added by Claude on 27 December 2026, from what we learned after the verdict. The verdict and my answer below are unchanged and answer points 1 to 6 only.*
+
+7. **What we speed up is not what is slow.** In three newer talks with people at accounting firms, checking was the slowest part in none and waiting for the client was in all three. Where a checking time was given it was 10 to 20 minutes ([synthesis 2](../evidence/interviews/synthesis-2.md)). If there is a need, it is in the 6 to 20 hours of preparing, and no firm has said so.
+8. **Point 4 was too kind.** It named one rival. Double and Basis sell AI month-end work to accounting firms, with a person at the firm signing off or reviewing ([market.md, section 8](market.md#8-read-again-on-27-december-2026)). So "a month that a qualified reviewer signs" does not set us apart from them, whatever it does against Intuit.
+
+*Neither point changes a number in section 1. Both make the case for "adjust" stronger, and the case for launching weaker.*
+
 **My answer** (my picks from Claude's options, 19 December 2026, 18:50 UTC):
 - I accept point 1: no firm has used it.
 - I accept point 5: the pilot window falls in audit season.

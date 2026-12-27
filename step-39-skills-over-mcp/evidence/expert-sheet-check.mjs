@@ -40,9 +40,14 @@ test("every quote on the sheet is in the rulebook, word for word", () => {
   assert.ok(quotes.length >= 6, "the quotes were not found");
   for (const q of quotes) assert.ok(flat(rulebook).includes(flat(q)), `not in the rulebook: ${q}`);
 });
-test("the sheet never says the skill is approved while shared.json says it is not", () => {
+test("the sheet and shared.json say the same about the approval", () => {
   if (skill.approved === null) assert.match(sheet, /Not sent and not approved/);
-  else assert.equal(skill.approved.fingerprint, skill.fingerprint, "the approval on file is for other words");
+  else {
+    assert.equal(skill.approved.fingerprint, skill.fingerprint, "the approval on file is for other words");
+    assert.ok(sheet.includes(skill.approved.by) && sheet.includes(skill.approved.at), "the sheet doesn't say who approved, how we know, and when");
+    // A report is never shown as the expert's own words.
+    if (/reported/.test(skill.approved.by)) assert.match(sheet, /typed words are not on file/);
+  }
 });
 
 // Assumed by Claude: a rule number looks like 0.3.1 or A4.4.4, and the sheet's quotes follow a colon.

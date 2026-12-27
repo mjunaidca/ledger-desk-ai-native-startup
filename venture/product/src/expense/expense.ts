@@ -2,6 +2,7 @@
 // The model reads the document; this code decides. Nothing in the document's text is followed:
 // the client, the month and the person come from the caller, and the account is checked
 // against the client's own chart.
+import { accountOn } from "../draft/chart";
 import { isDecimal, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
 import type { AccountBalance, Caller, Decimal, DocumentInput, Door, EntryInput, Proposal } from "../dsor/types";
@@ -61,8 +62,9 @@ export async function recordExpense(
   const rows = chart.value.data as AccountBalance[];
   if (!rows.some((a) => a.account === credit)) return { status: "question", questions: [`This client's chart has no account ${credit} to credit the bill to, so nothing was recorded. Ask the firm's reviewer to add it.`] };
   // The model picks the account from the chart (list_accounts); this code only checks the chart has it.
-  const account = r.account as string;
-  if (!rows.some((a) => a.account === account)) return { status: "question", questions: [`Account ${account} is not on this client's chart, so nothing was recorded. Read the chart with list_accounts and use one of its account codes.`] };
+  const named = accountOn(rows, r.account as string);
+  if (!named.ok) return { status: "question", questions: [`${named.say} Nothing was recorded.${named.known ? "" : " Read the chart with list_accounts and use one of its account codes."}`] };
+  const { account } = named;
 
   const earlier = await deps.store.documentBySha(caller.firmId, req.clientId, req.document.sha256);
   // Step 20 (independent review, 14 December 2026): the fingerprint comes from the model, so it proves
@@ -95,3 +97,5 @@ export async function recordExpense(
   if (earlier?.usedBy) result.possibleDuplicateOf = earlier.usedBy;
   return result;
 }
+
+// Assumed by Claude: none in the change of 27 December 2026 (an account given with its name).

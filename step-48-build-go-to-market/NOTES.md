@@ -76,7 +76,9 @@ The step wants the founder to choose the segments and their order before the AI 
 - The report's first scheduled run (the first Monday after the push)
 - The co-founder talk ([questions ready](evidence/first-salesperson-questions.md))
 - The brand voice skill in the founder's own session and in Codex, and whether it loads unasked. Its three tests passed on 26 December in new cloud sessions that were told to read it ([record](evidence/brand-voice-tests-2026-12-26.md))
-- The wording of claim C5, which one of those tests showed can be misread
+- The wording of claim C5, which one of those tests showed can be misread. *(27 December 2026: Claude put a rule beside it, "say who signed in the same sentence". The approved text is unchanged.)*
+
+*(27 December 2026, added by Claude.)* The three newer talks with accounting firms had not reached these pages. They have now: [what they say about the first segment](../venture/docs/gtm/segments.md#what-three-newer-talks-say-about-segment-1-added-by-claude-27-december-2026), and four more objections in the [playbook](../venture/docs/gtm/sales-playbook.md#objections), three of them heard. The main point goes against our pitch: checking was the slowest part in none of the three firms.
 
 ## Codex's review, and what was done about it
 

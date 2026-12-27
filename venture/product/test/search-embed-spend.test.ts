@@ -20,7 +20,7 @@ it("asks whether the firm may spend, counts the cost, then calls", async () => {
   expect(await s.e.embed(["a".repeat(200_000)])).toEqual([[1]]);
   expect(s.order).toEqual(["may", "count", "call"]);
   // 100,000 tokens at $0.012 per million: 1,200 millionths of a dollar.
-  expect(s.kept[0]!.calls).toEqual([expect.objectContaining({ correlationId: "doc-1", jobKind: "document_ingest", clientId: "client-1", model: "@cf/baai/bge-m3", tokensIn: 100_000, costMicros: "1200", activity: "embed" })]);
+  expect(s.kept[0]!.calls).toEqual([expect.objectContaining({ correlationId: "doc-1", worker: "search", workerVersion: 1, jobKind: "document_ingest", clientId: "client-1", model: "@cf/baai/bge-m3", tokensIn: 100_000, costMicros: "1200", activity: "embed" })]);
 });
 it("the smallest question still costs something", async () => {
   const s = setUp();

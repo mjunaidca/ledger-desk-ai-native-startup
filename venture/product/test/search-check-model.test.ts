@@ -31,7 +31,7 @@ describe("the second check's model", () => {
     expect(s.sent[0]!.headers.get("cf-aig-collect-log-payload")).toBe("false");
     expect(await s.sent[0]!.json()).toMatchObject({ model: "claude-haiku-5-5" });
     // 300 tokens at $0.10 and 100 at $0.50 per million: 80 millionths of a dollar.
-    expect(s.kept[0]!.calls).toEqual([expect.objectContaining({ callId: "search:msg_1", correlationId: "job-1", jobKind: "mcp_call", clientId: "client-1", costMicros: "80", activity: "check_answer", dataClass: "personal" })]);
+    expect(s.kept[0]!.calls).toEqual([expect.objectContaining({ callId: "search:msg_1", worker: "search", workerVersion: 1, correlationId: "job-1", jobKind: "mcp_call", clientId: "client-1", costMicros: "80", activity: "check_answer", dataClass: "personal" })]);
   });
   it("neither the firm nor the client is named to the model or the gateway", async () => {
     const s = setUp();

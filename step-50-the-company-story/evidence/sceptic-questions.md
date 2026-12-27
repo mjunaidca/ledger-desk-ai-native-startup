@@ -8,6 +8,13 @@
 | 2 | QuickBooks is already inside Claude. What will a firm pay you for that it can't get there? | | [Your answer of 20 December](../../venture/docs/pmf-verdict.md), marked unverified. Never compared side by side |
 | 3 | Your AI found mistakes you planted. What happens with a real client's messy month? | | [Three rehearsals](../../venture/evidence/pilots/week-01.md) on made-up books. No real case has been collected |
 
+*(Added by Claude, 27 December 2026.)* **Two more, from what we learned since:**
+
+| # | Question | Your answer | What the evidence can carry |
+| --- | --- | --- | --- |
+| 4 | Double and Basis sell this to accounting firms today. Why would a firm pick you? | | [Their own pages](../../venture/docs/market.md#8-read-again-on-27-december-2026). On price alone we fit the smallest firms best. Never compared side by side |
+| 5 | The firms you talked with check a month in 10 to 20 minutes. What is left for you to save? | | [Synthesis 2](../../venture/evidence/interviews/synthesis-2.md): the hours are in preparing and the days in waiting for the client. [The sums](../../venture/docs/unit-economics.md#what-three-firms-people-told-us-since-added-by-claude-27-december-2026). Nobody has measured what we take away |
+
 ## Claims that would run ahead of the evidence
 
 None of these is in the memo. Watch for them when speaking.

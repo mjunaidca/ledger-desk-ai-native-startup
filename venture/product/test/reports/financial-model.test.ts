@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { nano, usd } from "../../reports/contribution";
 import source from "../../reports/financial-assumptions.ts?raw";
-import { ASSUMPTIONS, BIGGEST, BIGGEST_UNIT, FILES, FIXED, LIMIT, NOBODY, ONE_OFF, RECURRING_FROM_MONTH, SCENARIOS, TOP_OF_SMALL, TRAINING, UNIT } from "../../reports/financial-assumptions";
+import { ASSUMPTIONS, BIGGEST, BIGGEST_UNIT, FILES, FIXED, LIMIT, NOBODY, ONE_OFF, RECURRING_FROM_MONTH, REVENUE_MULTIPLE, ROUNDS, SCENARIOS, TOP_OF_SMALL, TRAINING, UNIT } from "../../reports/financial-assumptions";
 import { breakEven, change, fileMonth, firmOf, fixedPerMonth, fleet, passes, payback, pct, POOL, round, run, runway, type Holder, type Model, type Scenario } from "../../reports/financial-model";
 
 const $ = (v: bigint) => usd(v);
@@ -289,9 +289,15 @@ describe("the assumptions", () => {
     for (const c of ONE_OFF) expect(value(c.name), c.name).toBe(`$${c.amount} once, ${c.when === "start" ? "in month 1" : "when the first firm starts"}`);
     expect([value("Model calls, 100 transactions"), value("Model calls, 200 transactions"), value("Model calls, 400 transactions")]).toEqual([FILES.small, TOP_OF_SMALL, FILES.bigger].map((f) => `$${usd(nano(f.models))}`));
     expect(value("Firms that start each month")).toBe(`${SCENARIOS.map((s) => `${s.name} ${s.firmsStarting.reduce((a, b) => a + b)}`).join(", ")} in the year`);
+    // The rounds: every amount, valuation and pool that the ownership table is worked out from is in the printed line.
+    const plain = (v: string) => Number(v.replace(/[$,]/g, "").replace(/ million/, "")) * (v.includes("million") ? 1_000_000 : 1);
+    const printed = [...value("The three rounds")!.matchAll(/(\$[\d,.]+(?: million)?) at (\$[\d,.]+(?: million)?)/g)].map((m) => [plain(m[1]!), plain(m[2]!)]);
+    expect(printed).toEqual(ROUNDS.map((r) => [Number(r.raised), Number(r.preMoney)]));
+    expect(ROUNDS.map((r) => `${r.poolPercent} percent after each round`)).toEqual(ROUNDS.map(() => value("Option pool")));
+    expect(value("A company's value")).toBe(`${REVENUE_MULTIPLE} times a year's revenue`);
     // Written out nowhere: every value with a digit that is ours to change comes from the code above the list.
     const typed = [...source.matchAll(/what: "([^"]+)", value: "([^"]*\d[^"]*)"/g)].map((m) => m[1]);
-    expect(typed).toEqual(["Customers today", "A firm's first signed month is free", "The founder's time selling", "The three rounds", "Option pool", "A company's value"]);
+    expect(typed).toEqual(["Customers today", "A firm's first signed month is free", "The founder's time selling"]);
   });
   it("three scenarios of twelve months, and fast is never behind slow", () => {
     expect(SCENARIOS.map((s) => s.name)).toEqual(["slow", "expected", "fast"]);

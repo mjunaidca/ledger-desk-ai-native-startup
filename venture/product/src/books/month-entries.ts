@@ -1,5 +1,6 @@
 // Step 45: the month's booked entries as our worker sees them, so it can tell what a document adds, repeats or corrects.
 // Until now it could only ask for totals. Read through the door, for one client, and never more than fits.
+import { accountOn } from "../draft/chart";
 import type { AccountBalance, Caller, Door, LedgerLine } from "../dsor/types";
 
 export interface EntriesAsked {
@@ -19,7 +20,11 @@ export async function monthEntries(door: Door, caller: Caller, q: EntriesAsked):
   const [read, chart] = [await door.read(caller, { clientId: q.clientId, month: q.month, what: "ledger_lines" }), await door.read(caller, { clientId: q.clientId, month: q.month, what: "trial_balance" })];
   if (!read.ok) return { ok: false, say: read.message };
   if (!chart.ok) return { ok: false, say: chart.message };
-  const name = new Map((chart.value.data as AccountBalance[]).map((a) => [a.account, a.name]));
+  const accounts = chart.value.data as AccountBalance[];
+  const name = new Map(accounts.map((a) => [a.account, a.name]));
+  // An account that isn't on the chart is said to be so: "none matches" would read as a search of an account that exists.
+  const only = q.account ? accountOn(accounts, q.account) : null;
+  if (only && !only.ok) return { ok: false, say: only.say };
   const entries = new Map<string, LedgerLine[]>();
   for (const l of read.value.data as LedgerLine[]) {
     // Books that don't say which entry a line is in: its lines share a day, words and a name.
@@ -29,7 +34,7 @@ export async function monthEntries(door: Door, caller: Caller, q: EntriesAsked):
   const words = q.words?.toLowerCase().split(/\s+/).filter(Boolean) ?? [];
   const found = [...entries.values()].filter(
     (lines) =>
-      (!q.account || lines.some((l) => l.account === q.account)) &&
+      (!only || lines.some((l) => l.account === only.account)) &&
       (!q.amount || lines.some((l) => l.amount.replace(/^-/, "") === q.amount)) &&
       words.every((w) => lines.some((l) => `${l.memo} ${l.vendor ?? ""}`.toLowerCase().includes(w))),
   );

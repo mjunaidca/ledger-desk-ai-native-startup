@@ -1,4 +1,4 @@
 {
-  "about": "The skills every firm's AI app is served, once our expert has approved the exact files. `approved` stays null until the expert approves in their own words; then it holds { by, at, fingerprint }. See venture/product/docs/skills-over-mcp.md. Assumed by Claude: this file's layout.",
-  "skills": [{ "name": "ledger-desk-month-close", "version": 1, "folder": "ledger-desk-month-close", "approved": null }]
+  "about": "The skills every firm's AI app is served, once our expert has approved the exact files. `approved` stays null until the expert approves; then it holds { by, at, fingerprint }, and `by` says how we know: typed by the expert, or reported by the founder. To take a skill back, set it to null again, run npm run skills:sync and release. See venture/product/docs/skills-over-mcp.md. Assumed by Claude: this file's layout.",
+  "skills": [{ "name": "ledger-desk-month-close", "version": 1, "folder": "ledger-desk-month-close", "approved": { "by": "the committed expert, as reported by the founder", "at": "2026-12-27", "fingerprint": "65809a3875df4997887dbc59f7949bf4630b6928897d463c354b67845c19ff57" } }]
 }

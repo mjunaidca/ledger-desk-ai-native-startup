@@ -22,6 +22,11 @@
 | [CPA Practice Advisor, 27 February 2025](https://www.cpapracticeadvisor.com/2025/02/27/5-security-questions-cpa-firms-should-ask-tax-automation-vendors/156676/) | Five questions for a software supplier. It says suppliers handling client data "must be SOC 2-compliant". An article's advice, not a rule | A and B |
 | [Georgetown University's requirements for online software](https://security.georgetown.edu/it-vendor-security/saas-guidelines/) | SAML sign-in, accounts and groups managed by the buyer's systems, a status page, notice of outages and incidents, defined support levels, an exit route, an outside audit of disaster recovery on request | A public example of a formal buyer. Closest to B |
 
+### Two later signs, neither from a larger buyer (added by Claude, 27 December 2026)
+
+- **A rule against AI can come before every item below.** One person at a local accounting firm said: "AI no, not on client data. Policy hai" ("there is a policy") ([INT-07](../../evidence/interviews/INT-07.md)). None of the 18 rows asks about it. Ask it first: "Does a rule in your firm stop AI from touching client data, and who can allow an exception?"
+- **A rival already answers rows 7 and 4b.** Basis, which sells month-end agents to accounting firms, names SOC 1 and SOC 2 Type II reports and says that every action is logged ([its page](https://www.getbasis.ai/), read 27 December 2026). A buyer that compares us with it will see the gap at once.
+
 ## What we have, and what is missing
 
 **Have:** in the code and tested. **Part:** some of it. **Gap:** we would have to say no. **"Not released"** means it is not in the live service.

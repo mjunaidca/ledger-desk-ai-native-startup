@@ -68,3 +68,17 @@ describe("Codex finding 4: the month screen does not count a held balance as wai
     expect(b.say).toMatch(/Not signed while holding account 14100 is not settled[^]*R05, account 14100/);
   });
 });
+
+describe("a line that a lesson names, whose look-up ran out of time (27 December 2026)", () => {
+  it("the month screen says so in the question, and offers no suggestion to use", async () => {
+    const w = await world({ holding: ["14100"], lines: [L9] });
+    const suggest = async () => Object.assign(new Map<string, string>(), { notReady: new Set(["L9"]) });
+    const r = await whatNeedsMe({ ...w.deps, suggest }, AI, M);
+    if (!r.ok) throw new Error("the month screen could not be read");
+    const q = r.view.questions.find((x) => x.id === "line:L9");
+    expect(q).toMatchObject({ suggestion: null, ask: expect.stringContaining("Which account does it belong to? Past months may say where this line goes, but that could not be looked up this time. Ask again in a minute.") });
+    expect(r.say).toContain("could not be looked up this time");
+    const plain = await whatNeedsMe({ ...w.deps, suggest: async () => new Map<string, string>() }, AI, M);
+    expect(plain.ok && plain.say).not.toContain("Past months");
+  });
+});

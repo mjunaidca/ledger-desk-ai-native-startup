@@ -66,7 +66,7 @@ On 30 other cases written by an AI [the result was unclear](../../../step-45-you
 
 **We have none proven yet.** We are building three things a rival would have to copy: [143 rule documents](../founders.md) approved by a qualified chartered accountant (as the founder reported), a record of each month's proposals, approvals and signatures, and tests for the hard cases. That last list has [0 of the 20 real cases](../moat.md) it needs.
 
-The main threat is Intuit, which put [QuickBooks inside Claude](../pmf-verdict.md) this month. Our bet is that a firm will pay for a month a reviewer can check and sign. No firm has told us so.
+The main threat is Intuit, which put [QuickBooks inside Claude](../pmf-verdict.md) this month. Our bet is that a firm will pay for a month a reviewer can check and sign. No firm has told us so. Two companies already sell AI month-end work to accounting firms, [Double and Basis](../market.md#8-read-again-on-27-december-2026), one with thousands of users by its own account, the other with outside security reports. That the AI prepares and a person signs does not set us apart from them.
 
 ## The team
 

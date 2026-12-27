@@ -28,11 +28,15 @@ try {
   tunnel = spawn("cloudflared", ["tunnel", "--no-autoupdate", "--url", `http://127.0.0.1:${r.server.address().port}`], { stdio: ["ignore", "ignore", "pipe"] });
   const host = await new Promise((ok, no) => {
     let text = "";
-    tunnel.stderr.on("data", (d) => { text += d; const m = /https:\/\/([a-z0-9-]+\.trycloudflare\.com)/.exec(text); if (m) ok(m[1]); });
+    tunnel.stderr.on("data", (d) => { text += d; const m = /https:\/\/((?!api\.)[a-z0-9-]+\.trycloudflare\.com)/.exec(text); if (m) ok(m[1]); });
     tunnel.on("error", no);
     setTimeout(() => no(new Error("No public address in 40 seconds.")), 40000).unref();
   });
-  for (let i = 0; i < 30; i++) { if ((await fetch(`https://${host}/in`, { method: "POST", body: "{}" }).catch(() => null))?.status === 401) break; await wait(2); }
+  // Asked for too early, "no such name" is remembered for minutes, here and at Cloudflare. So the name gets time first, and an address nobody can reach stops the run.
+  await wait(25);
+  let up = false;
+  for (let i = 0; i < 20 && !up; i++) { const a = await fetch(`https://${host}/in`, { method: "POST", body: "{}" }).then((x) => x.status, (e) => e.cause?.code ?? e.message); up = a === 401; if (!up) { log(`not reachable yet: ${a}`); await wait(5); } }
+  if (!up) throw new Error("The temporary address can't be reached, so nothing was asked of staging.");
   log(`the receiver stands at a temporary public address (*.trycloudflare.com)`);
   const reviewer = await person(PEOPLE.reviewer);
   const preparer = await person(PEOPLE.preparer);

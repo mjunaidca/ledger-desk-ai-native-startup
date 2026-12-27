@@ -37,6 +37,7 @@ import { type Action, authorize } from "../platform/contract";
 import { DEFINITIONS } from "../platform/definitions";
 import { fitMessages, tokensOf } from "../platform/context";
 import { throughGateway } from "../platform/gateway";
+import { type AccountFault, sayAccountFault } from "../platform/refusal";
 import { MODEL_REGISTRY } from "../platform/models";
 import { route } from "../platform/router";
 import type { Activity, Assignment, DataClass, ModelRow, Place } from "../platform/types";
@@ -111,7 +112,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       // Step 29: a real firm's calls go through AI Gateway and no other way. Without the gateway there is no provider,
       // so the worker says no model is available. Only the founder's own live runs, on made-up data, go direct.
       if (key && this.env.AI && this.env.AI_GATEWAY) {
-        models.setProvider(throughGateway({ ai: this.env.AI, gateway: this.env.AI_GATEWAY, about: () => ({ job: this.jobNow ?? "unknown", worker: "close" }) }));
+        models.setProvider(throughGateway({ ai: this.env.AI, gateway: this.env.AI_GATEWAY, about: () => ({ job: this.jobNow ?? "unknown", worker: "close" }), refused: (f) => { this.lastFault = f; } }));
       } else if (key && onOwnComputer) models.setProvider(anthropicProvider());
       return Harness.open(storage, instrument({ models, registry: this.registry }), context);
     },
@@ -548,6 +549,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
 
   private async askNow(input: { text: string; requestId: string }): Promise<Told> {
     this.tooLarge = false;
+    this.ourFault = undefined;
     const r = await this.answered(input);
     if (this.tooLarge) {
       const before = (await this.factsOf(input.requestId)).map((f) => f.say);
@@ -555,8 +557,10 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     }
     if (!r) {
       const before = (await this.factsOf(input.requestId)).map((f) => f.say);
-      const none = "No AI model that may see this client's data is answering just now, so nothing was done. Try again in a few minutes.";
-      return { status: "stopped", answer: before.length ? [...before, "Then the AI model stopped answering, so the rest was not done."].join("\n") : none, notDone: true };
+      const ours = this.ourFault;
+      const none = ours ? sayAccountFault(ours, "nothing was done") : "No AI model that may see this client's data is answering just now, so nothing was done. Try again in a few minutes.";
+      const rest = ours ? sayAccountFault(ours, "the rest was not done") : "Then the AI model stopped answering, so the rest was not done.";
+      return { status: "stopped", answer: before.length ? [...before, rest].join("\n") : none, notDone: true };
     }
     const facts = await this.factsOf(input.requestId);
     const worst = (kind: Fact["kind"]) => facts.find((f) => f.kind === kind);
@@ -752,6 +756,10 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   providerOf = (m: ModelRow): string => (m.host === "anthropic" ? "anthropic" : "cloudflare-workers-ai");
   contextBudget = (): number => DEFINITIONS.at(-1)!.places[this.place()]!.contextTokens;
 
+  /** What the model's maker said to the newest call, when it was about our own account with them (src/platform/refusal.ts). */
+  private lastFault: AccountFault | undefined;
+  /** Set when that is why no model answered this request: every model we asked refused our account, so trying again won't help. */
+  private ourFault: AccountFault | undefined;
   /** True once the request being answered needed more than its budget. */
   private tooLarge = false;
   /** Leaves out what earlier requests' tools returned when a request would pass the assignment's budget. */
@@ -783,6 +791,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const activity: Activity = this.isMonthsOwn() ? "prepare_month" : "chat";
     const tokens = Math.min(this.contextBudget(), tokensOf(await this.harness.messages()) + tokensOf(input.text)) + ANSWER_TOKENS;
     const down: string[] = [];
+    const faults: Array<AccountFault | undefined> = [];
     let failed: { model: string; reason: string } | undefined;
     for (;;) {
       const r = named ? { kind: "route" as const, models: down.length ? [] : [live] } : route({ activity, dataClass: WORK_DATA, tokens, down }, this.registryRows);
@@ -790,6 +799,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       if (!id) {
         const a = this.setting<Assignment>("assignment");
         const why = `${r.kind === "wait" ? r.reason : "the model did not answer"}${failed ? ` (${failed.model}: ${failed.reason})` : ""}`;
+        this.ourFault = faults.every((f) => f) ? faults.at(-1) : undefined;
         if (a) await this.coordinatorOf({ firmId: a.firmId, clientId: "", month: "" }).refuseAction(a, "model", why);
         return undefined;
       }
@@ -797,6 +807,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       await root.session.setModel({ provider: named || !row ? "anthropic" : this.providerOf(row), id });
       // Kept before the call, so its usage row names the hand-over even if this object restarts in between.
       if (failed) this.ctx.storage.kv.put(`handover:${input.requestId}:${id}`, failed);
+      this.lastFault = undefined;
       let out = await send();
       if (out.status !== "done" && MODEL_FAILED.has(out.reason ?? "")) {
         // The request was tried already (just now by another model, or earlier when none was up): go on from where it is.
@@ -811,7 +822,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       }
       if (this.tooLarge || out.status === "done" || !MODEL_FAILED.has(out.reason ?? "")) return out;
       down.push(id);
-      failed = { model: id, reason: out.reason === "no_model" ? "not available" : "did not answer" };
+      faults.push(this.lastFault);
+      failed = { model: id, reason: out.reason === "no_model" ? "not available" : this.lastFault ? "refused our own account" : "did not answer" };
     }
   }
   /** Tokens of every model call in this conversation, as Pi stored them. */

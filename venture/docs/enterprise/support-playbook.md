@@ -9,7 +9,7 @@
 | The form on the [support page](../../product/web/public/support.html) | Anything | Live. Since 26 December 2026 our support worker reads each message and sends a serious one to the founder's Telegram. **That was tried once,** with a made-up message: Telegram accepted it after about 28 minutes, and nobody saw it arrive on the phone ([record](../../../step-46-the-company-runs-on-workers/evidence/production/README.md)). The founder also looks with `node scripts/support-inbox.mjs` |
 | "Send Ledger Desk feedback: …" in Claude or ChatGPT | Wishes, confusion, small faults | Works; read once a week. Not for anything urgent |
 | The founder's phone number, in each larger firm's contract | Severity 1 and 2 | Not given to anyone yet. It never goes in Git |
-| The status page | "Is it only me?" | On our test service; production's own page is not deployed |
+| The status page | "Is it only me?" | [For the live service](https://ledger-desk-status.mr-junaid-ca.workers.dev), open to anyone (this row said "not deployed" until 27 December 2026) |
 
 A larger firm gets one named contact. Today that can only be the founder.
 

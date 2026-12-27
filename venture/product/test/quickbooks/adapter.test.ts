@@ -232,6 +232,29 @@ describe("a report that cannot be trusted is refused whole", () => {
     expect(await failed(port.ledgerLines(BOOKS_1, MONTH))).toMatchObject({ code: "MAPPING_MISMATCH", message: expect.stringContaining("no amount") });
   });
 
+  // As Intuit's practice company answered for November on 27 December 2026: a last section with no account, holding a credit's link to a charge.
+  const linked = (amount: string | undefined) => (b: any) => {
+    const like = structuredClone(b.Rows.Row[0].Rows.Row.find((r: any) => r.ColData[1].id));
+    like.ColData[1] = { id: "9001", value: "Payment" };
+    like.ColData[3] = { value: "Created by QB Online to link credits to charges." };
+    like.ColData[5] = amount === undefined ? {} : { value: amount };
+    b.Rows.Row.push({ type: "Section", Header: { ColData: [{ value: "Not Specified" }] }, Rows: { Row: [like] } });
+  };
+  it("QuickBooks' own link between a credit and a charge, with no account and 0.00, is left out, and the month is read", async () => {
+    const w = await world();
+    const plain = (await w.port.ledgerLines(BOOKS_1, MONTH)).data;
+    for (const zero of [".00", "0.00", "-.00"]) expect((await changed(w, "GeneralLedger", linked(zero)).ledgerLines(BOOKS_1, MONTH)).data, zero).toEqual(plain);
+  });
+  it("a line with an amount and no account is refused, and says so", async () => {
+    const w = await world();
+    for (const some of [".01", "-61.50"]) expect(await failed(changed(w, "GeneralLedger", linked(some)).ledgerLines(BOOKS_1, MONTH)), some).toMatchObject({ code: "MAPPING_MISMATCH", message: expect.stringContaining("an amount and no account") });
+  });
+  it("a line with no account whose amount is missing or can't be read is refused, never taken for 0.00", async () => {
+    const w = await world();
+    for (const [odd, why] of [[undefined, "no amount"], ["", "no amount"], ["0,00", "not an amount"], ["-", "not an amount"]] as const)
+      expect(await failed(changed(w, "GeneralLedger", linked(odd)).ledgerLines(BOOKS_1, MONTH)), String(odd)).toMatchObject({ code: "MAPPING_MISMATCH", message: expect.stringContaining(why) });
+  });
+
   it("a used account without a number, two with the same number, and two currencies are refused, as declared", async () => {
     for (const change of [(a: any[]) => delete a[0].AcctNum, (a: any[]) => (a[1].AcctNum = "10100"), (a: any[]) => (a[3].CurrencyRef = { value: "EUR" })]) {
       const w = await world();

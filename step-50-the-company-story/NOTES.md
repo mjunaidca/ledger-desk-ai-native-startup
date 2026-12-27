@@ -71,7 +71,6 @@ Claude graded the memo in three rounds. These are Claude's own grades, from befo
 | 1 | 6 | 7 | 7 | "Finished" became "reached the reviewer's turn" for the ten months, because no person had signed them |
 | 2 | 8 | 7 | 7 | The 4 checks that failed on 23 December are explained, and the memo was cut to two pages |
 | 3 | 8 | 8 | 8 | The connector score now says it took three tries and just passed |
-
 | 4, 25 December, before revising | 8 | 6 | 6 | Graded again at my request. The fixes for Codex had made the evidence table hard to read, the ask came last, and half a page was about our own costs |
 | 5, 25 December, after revising | 8 | 8 | 7 | See "The revision of 25 December" below |
 
@@ -136,6 +135,8 @@ Practice: 9 of 10 on 26 December 2026. Answered by me alone and sent as letters;
 ## What I would do differently
 
 Ask a firm for one real month before writing the story.
+
+*(27 December 2026, added by Claude.)* The memo named only Intuit as a threat. It now names the two closest rivals, Double and Basis, and says that our main sentence doesn't set us apart from them. The [sceptic's questions](evidence/sceptic-questions.md) have two more, on those rivals and on how little time checking takes. My answers to all five are still empty.
 
 ## Assumed by Claude
 

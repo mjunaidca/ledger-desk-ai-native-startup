@@ -22,6 +22,7 @@ It runs on made-up data (Intuit's sandbox and a made-up client) until a firm giv
 *Checked against the product on 25 December 2026 (Claude; the list above is kept as written on 12 December):*
 
 - **Item 1 and "Intuit's sandbox":** the product does not read QuickBooks itself. Since step 18 the books are our own ledger or an export file from QuickBooks or a spreadsheet; our own QuickBooks adapter is not built (`venture/product/spec.md`, "The job, in one line"; `venture/product/src/dsor/adapters/`).
+- *(27 December 2026, Claude: the QuickBooks adapter exists since step 45. It passed in Intuit's sandbox, is switched off, and has never read a real company's books. So the product still reads our own ledger or an export file.)*
 - **The deletion path of step 30** is built and tested ([step 30 NOTES](../../step-30-tenant-walls-and-deletion/NOTES.md)). Written permission from a firm is still missing, so the data is still made up.
 - **The "WhatsApp" row is out of date:** chat channels were built in step 20 by my Done when for that step ([step 20 NOTES](../../step-20-the-customer-door/NOTES.md), decisions table, 13 December 2026), without a row here showing they passed the rule below.
 

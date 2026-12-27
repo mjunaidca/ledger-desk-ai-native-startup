@@ -648,7 +648,9 @@ The notes above are left as they were on 13 December 2026. Since then:
 | The signed link had no web route, and a stopped month could not be resumed | Both are in step 20's scope list, and the signing page was used with a passkey on staging | `step-20-the-customer-door/NOTES.md`, `step-20-the-customer-door/evidence/stage-08k-signing-page/` |
 | The product's own settings had no database | People, clients, books and statements load from Postgres | `step-20-the-customer-door/NOTES.md` Stage 8b to 8i |
 
-Still open: changing a client's adapter in the middle of a month has no guard of its own. An entry whose outcome is unknown is looked for in the books its intent names (`venture/product/src/dsor/door.ts`, the settle path), and nothing in the product changes the setting.
+*(27 December 2026, in the code and not on staging or production yet: if a client's books system is changed after the month was read and before its entries are drafted, the month now stops and says why (`venture/product/test/month/books-moved.test.ts`). An entry already drafted had its guard since the second review: it is posted nowhere else, and the reviewer is asked again for the new books (`venture/product/test/month/second-review.test.ts`, finding 1). Not covered by the month's own stop: another company inside the same system.)*
+
+As written on 25 December: changing a client's adapter in the middle of a month has no guard of its own. An entry whose outcome is unknown is looked for in the books its intent names (`venture/product/src/dsor/door.ts`, the settle path), and nothing in the product changes the setting.
 
 ## Assumed by Claude (25 December 2026)
 

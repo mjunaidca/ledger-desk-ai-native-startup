@@ -7,6 +7,7 @@ import { correctionSubject, repeats, sayRepeat, whyNotCorrect } from "../dsor/co
 import { LIVE } from "../dsor/duplicates";
 import { fromCents, isDecimal, toCents } from "../dsor/money";
 import type { AccountBalance, Caller, EntryInput, LedgerLine, Proposal } from "../dsor/types";
+import { linesOn } from "./chart";
 import { DEFAULT_CONFIDENCE } from "./entry";
 import { type FreeEntry, type ProposeDeps, type ProposeResult, sameFigures } from "./propose";
 
@@ -46,11 +47,12 @@ export async function correctEntry(deps: ProposeDeps, caller: Caller, r: Correct
   const e = r.entry;
   if (!r.said.length) return no("Only a message the person typed themselves can ask for this, not a file or a voice note, and there is none here. Ask them to type it.");
   if (e.lines.length < 2 || e.lines.some((l) => !isDecimal(l.amount) || toCents(l.amount) <= 0n)) return no("The entry needs two lines or more, each an exact amount of more than zero with its side.");
-  const lines = e.lines.map((l) => ({ account: l.account, amount: l.side === "credit" ? `-${l.amount}` : l.amount }));
-  const off = lines.reduce((n, l) => n + toCents(l.amount), 0n);
+  const given = e.lines.map((l) => ({ account: l.account, amount: l.side === "credit" ? `-${l.amount}` : l.amount }));
+  const off = given.reduce((n, l) => n + toCents(l.amount), 0n);
   if (off !== 0n) return no(`The entry does not balance: it is off by ${fromCents(size(off))}.`);
-  const unknown = lines.find((l) => !chart.some((a) => a.account === l.account));
-  if (unknown) return no(`Account ${unknown.account} is not on this client's chart. The accounts it has: ${chart.map((a) => `${a.account} ${oneLine(a.name)}`).join("; ")}. Use the one that fits what the person said. If none does, tell them the client has no such account.`);
+  const named = linesOn(chart, given);
+  if (!named.ok) return no(named.known ? named.say : `${named.say} The accounts it has: ${chart.map((a) => `${a.account} ${oneLine(a.name)}`).join("; ")}. Use the one that fits what the person said. If none does, tell them the client has no such account.`);
+  const { lines } = named;
   const client = await deps.store.client(caller.firmId, r.clientId);
   if (!client) return no("That client was not found.");
   const currencies = new Set(chart.filter((a) => lines.some((l) => l.account === a.account)).map((a) => a.currency));

@@ -3,6 +3,7 @@
 //   LD_FIRM="Made-up Test Firm 29" LD_OTHER="Made-up Test Firm 29B" node scripts/staging-skills.mjs
 // It takes its rules back at the end and lets everyone connect again, as before it ran.
 import { signIn } from "../evals/redteam/staging.mjs";
+import { sharedSkills } from "./sync-skills.mjs";
 import { BASE, closeBrowser, FIRM_NAME, PEOPLE, person, signInOrUp, TARGET, useFirm } from "./staging-people.mjs";
 
 if (TARGET !== "staging") throw new Error("Staging only. Nothing was run.");
@@ -48,8 +49,14 @@ try {
   check("the owner's page opens on the running product", opens, opens ? "" : (await page.locator("body").innerText()).replace(/\s+/g, " ").slice(0, 200));
   if (!opens) throw new Error("Stopped there.");
   const reviewerApp = await app(reviewer, firmId);
+  // Our own guide: served with the exact text in this folder when the repo holds its approval, and to nobody when it doesn't.
+  const [guide] = sharedSkills();
+  const guideUri = `skill://${guide.name}/SKILL.md`;
+  const signed = guide.approved?.fingerprint === guide.fingerprint;
   const before = names(await reviewerApp("skills/list"));
-  check("our own guide is a draft, so it is not in the list", !before.some((n) => /ledger-desk/.test(n)), `list: ${before.join(", ") || "empty"}`);
+  check(signed ? "our own guide is in the list" : "our own guide is a draft, so it is not in the list", before.includes(guide.name) === signed, `list: ${before.join(", ") || "empty"}`);
+  const words = (await reviewerApp("resources/read", { uri: guideUri })).result?.contents?.[0]?.text;
+  check(signed ? "and its words are exactly the ones approved" : "and its words reach nobody", words === (signed ? guide.files["SKILL.md"] : undefined));
 
   await page.getByLabel("Your rules, one on each line").fill(said);
   await button("Save as a draft").click();

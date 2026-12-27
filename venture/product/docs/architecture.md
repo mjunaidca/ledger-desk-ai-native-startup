@@ -65,6 +65,8 @@ Five lines or boxes and arrows: my channels, what each face does, the core, wher
 
 ## The slice this serves
 
+*27 December 2026 (Claude): the paragraph below is the choice of 12 December and says QuickBooks. As built, the books are our own ledger or an export; the QuickBooks adapter exists since step 45 and is switched off. `../AGENTS.md`, "The slice", has today's version.*
+
 **For an accounting firm, one client company and one month.** The worker prepares the month in the client's QuickBooks, proves twelve balances and hands over the workpapers and the breaks. Nothing posts until the firm's reviewer approves, by exception. The reviewer signs. For a client whose books are a spreadsheet, it reads an export, prepares and proves only, and returns the approved entries as a file; it never writes to the spreadsheet. All data is made up (Intuit's sandbox and a made-up client) until a firm gives written permission and the deletion path of step 30 is built and tested (`venture/docs/data-permission.md`).
 
 The slice is the first rungs of a longer ladder. The architecture is drawn for the whole ladder; only the first three rungs are built in the MVP.
@@ -450,7 +452,7 @@ The expensive part of growing is approved rules and golden cases, not code.
 
 ## Open questions
 
-0. Where authority comes from at each entry point, to be written into the spec before step 18: a chat call (the session), a signed link (the firm, client, month and fingerprint signed by us, checked again in the database), and the scheduled run (the client's service identity, created from an assignment record, never from input). *25 December 2026 (Claude): step 18 has passed and the spec still has no such section (`../spec.md`, "Still open"); the entry points themselves were built in steps 19 and 20. Still open.*
+0. *Closed on 27 December 2026:* where authority comes from at each entry point is written in the spec, for all seven doors, each with the test that shows it (`../spec.md`, "Where authority comes from"). Step 18 began on 12 December without that page; steps 18 to 29 built the entry points first.
 1. Does Intuit let one firm sign-in cover many client companies, or must each client connect its own? Not found on 12 December 2026.
 2. Intuit's terms for real writes: its app assessment questionnaire, to start early.
 3. Do the firms I can reach have clients on QuickBooks? Unverified; my interviews ask.

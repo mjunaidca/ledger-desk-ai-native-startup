@@ -88,6 +88,7 @@ Each line is one piece of work: how long after the start, how long it took, `ok`
 **Stop.** Nothing to stop: a month that is not prepared has posted nothing.
 
 **Fix.**
+- **Our own account is refused** (a `model_refused` line whose message names usage limits or the credit balance, or whose type is `authentication_error`): waiting doesn't help before the date in that line. Raise the limit in the Claude Console, for the workspace and the organization, or replace the key, and then a reviewer carries the month on. Since 27 December 2026 people are told that it is ours to fix. Nothing warns us before a limit is reached.
 - Claude is down: wait. Do not press "carry on" again and again, because each try costs the firm part of its budget. Once Claude is back, a reviewer carries the month on.
 - The reason says the budget is used up, the work is paused, or the stop switch is on: that is the firm's own setting, not a fault. Tell them which.
 - Anything else: keep the job number and give it to the founder.
@@ -246,3 +247,4 @@ The founder writes what happened, when each thing was noticed, and one change to
 - 25 December 2026: the third text and the words for the other firm were drafted by Claude; no lawyer has read them.
 - 25 December 2026: that rejecting a month's first entries ends it was read from `src/month/monthly-close.ts`, not tried.
 - 25 December 2026: what the stop does to an entry was read from the code and from three tests in `test/month/workflow-edges.test.ts`, not tried on staging. That rejecting works as approving does while a firm is stopped was read from the code only.
+- 27 December 2026: the line on our own refused account was added after the workspace's monthly limit was spent that day; that a raised limit counts at once was seen once.
