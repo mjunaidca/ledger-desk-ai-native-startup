@@ -1,6 +1,6 @@
 # INT-11: a second talk with someone interviewed before
 
-*Written up by Claude with the interview-debrief skill on 27 December 2026, from the answers I pasted in the project chat that day at 17:39 UTC. At 15:37 UTC I had written that a CA was available. Quotes are copied from the pasted answers; whether they are the person's exact words or my notes of them isn't stated. The city was in the notes and is left out here. Nothing in the notes records a guess made before the talk.*
+*Written up by Claude with the interview-debrief skill on 27 December 2026, from the answers I pasted in the project chat that day at 17:39 UTC. At 15:37 UTC I had written that a CA was available. The later answers, marked so, came at 18:13 UTC. Quotes are copied from the pasted answers; whether they are the person's exact words or my notes of them isn't stated. The city was in the notes and is left out here. Nothing in the notes records a guess made before the talk.*
 
 | Tracker ID | Role | Segment | State | Size band | Date held | Channel | Group (variant) | Said they set up the guide | Consent: notes / recording |
 |---|---|---|---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@
 
 ## Challenged
 - [No assumption ID: a tool for closing each month] Local clients aren't closed every month. "For local clients we don't really close monthly." (last month-end)
-- [The month-end review direction, `venture/docs/discovery/interview-guide.md`, section 5, no pass mark] The slowest part of the last close was waiting, not checking. "Waiting for their answers, about a week." (what took the longest) Whose answers isn't clear: the US firm's or the contractor's.
+- [The month-end review direction, `venture/docs/discovery/interview-guide.md`, section 5, no pass mark] The slowest part of the last close was waiting, not checking. "Waiting for their answers, about a week." (what took the longest) Asked later the same day whose answers: "The contractor's. But I can't ask him directly." The question goes to the firm, the firm asks the contractor, and the answer comes back the same way.
 
 ## Surprised
 - For local clients the regular job is the sales tax return, and the slow part is work, not waiting: "matching the purchase invoices takes 2 days." (last month-end)
@@ -21,6 +21,7 @@
 - They already use AI: ChatGPT for emails, Claude for audit reports, and "some local ias implementations" to make and check statements. "I read them before sending." (AI)
 - Three mistakes, each with what was right and what gave it away. They are written up [for step 45](../../../step-45-your-moat/evidence/three-mistakes-from-a-ca.md). (the last time an entry was wrong)
 - Asked for a fourth: "Can't remember one properly." (the same question)
+- Read back with made-up amounts, all three mistakes were right, and the person added a condition to each. [The answers](../../../step-45-your-moat/evidence/three-mistakes-from-a-ca.md#read-back-with-made-up-amounts-and-corrected-27-december-2026). (read back, 27 December 2026)
 
 ## Compliments and opinions (not evidence)
 - None in the notes.
@@ -36,7 +37,7 @@
 | P1, P3, P5 | No | Does not apply | They are about US practices. This person does back-office work for one, and nobody asked why that firm sends it out |
 
 ## Ask next time
-"Whose answers were you waiting for, and what did you do meanwhile?", because the notes don't say whether the firm or its client was slow.
+"When the answer came back through the firm, what was missing from it?", because the wait went through two people, and one talk can't say whether the distance or the contractor caused it.
 
 ## Assumed by Claude
 - "b) someone you already" means option b as it was asked: someone already interviewed.
