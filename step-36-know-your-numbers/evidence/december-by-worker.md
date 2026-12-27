@@ -29,7 +29,7 @@
 
 The notes said that all 46 lack a name because names were not kept before step 29, whose code went live on 22 December. **That is true of 14 of them. The other 32 are from 23 December, after it.** They are the search's calls. In the code, search tells the gateway its name but leaves the name out of the row it saves (`src/search/check-model.ts` and `src/search/embed-spend.ts`, read on 27 December 2026).
 
-So a later month would still have search calls without a name, until that is repaired. *(Repaired in the code later on 27 December 2026: from the next release on they are saved as `search`. Rows already saved stay as they are.)* They cost $0.003443 in December, a little over 1 percent.
+So a later month would still have search calls without a name, until that is repaired. *(Repaired in the code later on 27 December 2026: from the release of 17:07 UTC that day on they are saved as `search`. Rows already saved stay as they are.)* They cost $0.003443 in December, a little over 1 percent.
 
 ## Assumed by Claude
 

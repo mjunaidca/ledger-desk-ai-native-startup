@@ -1,0 +1,4 @@
+15:58:30 {"event":"skill_read","firm":"proxIO1ztpl1eCnV4L5A4hY7H9DiMIIT","skill":"ledger-desk-month-close","version":1}
+15:58:32 {"event":"skill_read","firm":"proxIO1ztpl1eCnV4L5A4hY7H9DiMIIT","skill":"ledger-desk-month-close","version":1}
+15:58:33 {"event":"skill_read","firm":"proxIO1ztpl1eCnV4L5A4hY7H9DiMIIT","skill":"ledger-desk-month-close","version":1}
+15:59:28 {"event":"skill_read","firm":"proxIO1ztpl1eCnV4L5A4hY7H9DiMIIT","skill":"ledger-desk-month-close","version":1}

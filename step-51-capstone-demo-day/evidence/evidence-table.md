@@ -15,7 +15,7 @@
 | Scale exit test answered in NOTES | Done, 26 December: no, not shown, no | [NOTES](../NOTES.md) | Nothing |
 | Required-reading paragraph | Done, 26 December | [NOTES](../NOTES.md) | Nothing |
 | Defence 7, up to ten minutes | Linked, 26 December | [recording](https://youtu.be/wX-77Mczcm8), [cues](../defence-7-cues.md), [plan](demo-plan.md) | Nothing |
-| Cross-tenant suite on the tagged commit | Done on 27 December, on the version now on production (`a06565d8`): 84 checks, none wrong. That is `398c0bc5`; everything merged after it is documents only. *(27 December 2026: the tag was made that day on `4c6d0af4`, and is made again on the commit you read this at.)* ([the versions](../NOTES.md#tenant-isolation)) | [the run](production-cross-tenant-a06565d8.txt) | Nothing, unless the product changes before the tag |
+| Cross-tenant suite on the tagged commit | Done on 27 December, on the version now on production (`680dc900`): 84 checks, none wrong. That is `af88bb01`; everything merged after it is documents only. *(27 December 2026: the tag was made that day on `4c6d0af4`, and is made again on the commit you read this at.)* ([the versions](../NOTES.md#tenant-isolation)) | [the run](production-cross-tenant-680dc900.txt) | Nothing, unless the product changes before the tag |
 | "Done when", grades, practice, reflection | "Done when", practice score (8 of 10) and reflection done, 26 December | [NOTES](../NOTES.md) | Final grades: nobody has graded the step since the recording went in |
 | Main decision in the log | Done, 26 December | [Decision log](../../venture/docs/decision-log.md) | |
 

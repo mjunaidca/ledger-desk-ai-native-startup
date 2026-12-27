@@ -51,7 +51,7 @@
 | CC6.4 | Physical access | Part | Servers belong to our suppliers (`subprocessors.md`). Nothing written about the founder's Mac, which holds backups |
 | CC6.5 | Disposing of equipment | Gap | Nothing written for the founder's Mac |
 | CC6.6 | Threats from outside | Part | Sign-in tries are limited: `src/auth/auth.ts:108`. No outside security test |
-| CC6.7 | Data on the move | Gap | Encryption in transit is expected but not tested and recorded |
+| CC6.7 | Data on the move | Part | Since 27 December 2026 the link to a person is tested and recorded ([record](../../evidence/production/release-2026-12-27-b/http-https.txt)). The link to the database is not |
 | CC6.8 | Harmful software | Part | Uploaded files are never run: `src/approval/page.ts`. Files are not scanned |
 
 ### Running it day to day
@@ -74,7 +74,7 @@
 | C1.1 | Knowing and keeping it | Part | `docs/stores.md` lists the places we know of, with its own open gaps. The founder's own access is not logged |
 | C1.2 | Getting rid of it | Part | Deletion when a firm leaves is live: `docs/deletion.md`. Clean-up by age is built: `src/controls/schema.sql:290` |
 
-**Counted:** 35 criteria: 0 fully met, 27 in part, 8 gaps (CC1.2, CC1.4, CC6.5, CC6.7, CC7.1, CC7.3, CC7.4, CC9.1).
+**Counted:** 35 criteria: 0 fully met, 28 in part, 7 gaps (CC1.2, CC1.4, CC6.5, CC7.1, CC7.3, CC7.4, CC9.1).
 
 ## What to fix, in order
 
@@ -85,7 +85,7 @@ The order is Claude's proposal. The founder ranks it by deals lost, in the procu
 | 1 | Put the activity log, access list and clean-up live (CC6.2, CC6.3, CC7.2, C1.2) | Already built | A release |
 | 2 | An incident plan, with a time for telling firms (CC7.3, CC7.4) | A buyer is likely to ask, and it is mostly writing | Writing, then a rehearsal |
 | 3 | A second step at sign-in (CC6.1) | A stolen password is enough today. The founder's plan is email, later; email brings a new supplier | A feature |
-| 4 | Test and record encryption in transit (CC6.7) | Small | A test |
+| 4 | Test and record encryption in transit to the database (CC6.7; the link to a person was done on 27 December 2026) | Small | A test |
 | 5 | Scan the software we depend on, and an alert when something looks wrong (CC7.1, CC7.2) | Turns logs into a warning | A CI job and an alert |
 | 6 | Log the founder's own access (C1.1) | A careful buyer asks who watches us | A feature |
 | 7 | Policies, equipment, a stand-in for the founder, insurance (CC1.4, CC6.5, CC9.1) | Needed before an examination, not before a first pilot | Writing, and money |

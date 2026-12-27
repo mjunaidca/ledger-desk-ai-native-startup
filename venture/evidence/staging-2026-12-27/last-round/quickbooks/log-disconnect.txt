@@ -1,0 +1,4 @@
+16:32:53 {"event":"mcp_call","firm":"<the made-up firm>","tool":"ask_books","correlation":"75b18259-5a59-40d1-9d4a-a719500f651f","outcome":"ok","ms":5106}
+16:32:54 {"level":"info","message":"POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/quickbooks/disconnect"}
+16:32:54 {"level":"info","message":"GET https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/quickbooks"}
+16:33:16 {"event":"mcp_call","firm":"<the made-up firm>","tool":"ask_books","correlation":"06d8510f-9a95-46a7-a2e7-c079f9e4ed8b","outcome":"ok","ms":458}

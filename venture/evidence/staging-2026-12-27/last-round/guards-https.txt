@@ -1,0 +1,8 @@
+ok     (nothing broken) test/platform/https-only.test.ts: all tests pass
+ok     https: answers say to stay on https: over https > the API says to stay on https, for this address only (and 4 more)
+ok     https: local development stays as it is: on this computer > local development stays on http, with no header
+ok     https: only this address is bound: over https > a page says to stay on https, for this address only (and 4 more)
+ok     https: plain http is sent on: over plain http > /sign-in is sent on to the same address with https, and nothing is served (and 18 more)
+ok     https: the Worker is asked first: a deploy asks the Worker first for every path, files too, or none of this would run for them
+ok     https: the screens never answer for the Worker: over https > the screens never answer for a path that is the Worker's
+ok     https: what is sent over http is refused: over plain http > something sent to /api/auth/sign-in/email is refused, never sent on, and the answer says what to do (and 7 more)

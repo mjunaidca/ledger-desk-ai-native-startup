@@ -8,7 +8,7 @@
 | 2. It works on its own | **Shown on made-up books** | A month runs, waits for a person and reaches the signature |
 | 3. One core | **Shown** | One codebase and one set of tools behind every face |
 | 4. You own it | **Shown, with a gap** | Accounts, records and rules are ours; no second model can do the main work yet |
-| 5. Safe for every company, in every channel | **Shown in our tests** | No firm has reached another's data. The run on production covers the web pages and the connector, as last released on 26 December; the other channels are covered by [our own tests](../product/test/cross-tenant/). Later releases are not covered, and no outsider has tested it |
+| 5. Safe for every company, in every channel | **Shown in our tests** | No firm has reached another's data. The run on production covers the web pages and the connector, as last released on 27 December; the other channels are covered by [our own tests](../product/test/cross-tenant/). Later releases are not covered, and no outsider has tested it |
 
 ## 1. It works where customers work
 
@@ -36,7 +36,7 @@
 
 ## 5. Safe for every company, in every channel
 
-- **For:** after the last production release of 27 December, 84 checks were made and 0 went wrong ([run](../../step-51-capstone-demo-day/evidence/production-cross-tenant-a06565d8.txt)). Many are attempts by one firm to reach another's data. The others are a firm's normal requests for its own, which show that a refusal means something. The same kind of test runs in our automatic checks when the product changes.
+- **For:** after the last production release of 27 December, 84 checks were made and 0 went wrong ([run](../../step-51-capstone-demo-day/evidence/production-cross-tenant-680dc900.txt)). Many are attempts by one firm to reach another's data. The others are a firm's normal requests for its own, which show that a refusal means something. The same kind of test runs in our automatic checks when the product changes.
 - **Against:** the run covers the web pages and the connector, on production as it was then. **Nothing released later is covered.** The test browser on the Mac was limited to TLS 1.2 without QUIC, as a precaution. Nobody checked whether it was still needed. Both firms in it are made up, and we wrote the test ourselves. Both hold the same made-up sample, so the figures can't show whose they are ([what it doesn't prove](../../step-51-capstone-demo-day/NOTES.md#tenant-isolation)). No outsider has tested our security ([security page](security/security-page.md)). A run on 23 December marked 4 of 84 as failed; step 34 traced them to an out-of-date check, and the other firm's data never appeared ([notes](../../step-34-every-client-every-release/NOTES.md)).
 - **To close the gap:** run it again after each later production release. Then a security test by an outsider.
 

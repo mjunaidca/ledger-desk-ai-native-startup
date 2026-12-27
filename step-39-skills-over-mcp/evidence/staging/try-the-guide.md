@@ -1,6 +1,6 @@
 # Trying the month-close guide in an AI app, before production
 
-**Not run yet** (written 27 December 2026). The guide is `ledger-desk-month-close`, version 1, fingerprint `65809a38…ff57`. It reaches a firm's AI app as soon as the release that holds its approval runs, so it is tried on staging first. If a line marked **must** fails, production waits.
+**Run on 27 December 2026 in Claude Code only: 3 of 5 questions passed** ([result, and why it went on](../../NOTES.md#the-month-close-guide-in-an-ai-app-27-december-2026)). Part 3 was not run. The steps below stay as they were written before the try. The guide is `ledger-desk-month-close`, version 1, fingerprint `65809a38…ff57`. It reaches a firm's AI app as soon as the release that holds its approval runs, so it is tried on staging first. If a line marked **must** fails, production waits.
 
 Use a made-up firm and made-up books only, and a firm that no recording or open test depends on. Asking costs nothing on our Claude account until a month is started or documents are searched; the AI app's own use is on the plan of whoever is signed in there.
 

@@ -52,4 +52,4 @@ Assumed by Claude (10 December 2026 update, and the about 08:45 UTC update after
 - The 2 hours a week for two to three weeks is what the expert agreed on 7 December, as you reported then.
 - "Now" in the four marked lines describes the record on 10 December 2026: Rulebook v1's 143 documents carry `approval` by `human:expert` and no `verified` entry (checked by grep that day), and section 0.4 of the rulebook is the tax boundary.
 - You have not yet confirmed this about 08:45 UTC wording.
-- (27 December 2026) The changed rule covers the guide only, and its reason is drafted by Claude from your report in the project chat, 08:11 and 08:12 UTC.
+- (27 December 2026) The changed rule covers the guide only, and its reason is drafted by Claude from your report in the project chat, 08:11 and 08:12 UTC. You read and approved the changed rule at 15:32 UTC the same day, with the wording "as reported by the founder".

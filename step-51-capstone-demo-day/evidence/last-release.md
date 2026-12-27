@@ -2,28 +2,28 @@
 
 *Written by Claude from the reports of the release.*
 
-**What changed in the product:** the repairs found on 26 December in steps 23, 30, 37, 43, 44 and 47, and the pages for connecting QuickBooks (step 45). Billing, filing counts, QuickBooks, corrections by chat and webhooks are off on production.
+**What changed in the product:** repairs only. QuickBooks' reader accepts a line of 0.00 that names no account. The "What needs me?" answer reaches Claude Code again. A balance of sales tax is no longer given without a warning. A suggestion comes in time, or the question says that it didn't. Untrue messages were corrected in several places. **One thing is new for firms:** their AI app can load our approved month-close guide ([step 39](../../step-39-skills-over-mcp/NOTES.md#the-month-close-guide-in-an-ai-app-27-december-2026)). Pages and the API now answer over https only: a read over plain http is sent on, and anything sent over plain http is refused. Before this release both sites also answered over plain http. The public script and style files under `/assets/` still do; they hold no customer data ([what was tried](../../venture/evidence/staging-2026-12-27/last-round/https.txt)). Billing, filing counts, QuickBooks, corrections by chat and webhooks are off on production.
 
 | What | Result |
 | --- | --- |
-| Commit and build stamp | `398c0bc5` (pull request 51), `44e004d2e7eb21f4ab6215030b04c1e5` |
-| Version on production | `a06565d8-e6ba-42b1-bdca-95831cbd8566`, live since 14:00:56 UTC. Way back: `13aab63e-f802-4de1-a31a-3234de2fb90f` |
-| Version on staging | `9b1a4ca6-c8f8-4d33-8ed9-4097f8eb2da2`, since about 11:15 UTC, from commit `e0f1ccbd`, the same build |
-| Database | Three parts added by the founder's own command, after a rehearsal and a backup proven by restoring it (114 of 114 tables) |
-| What staging showed, and what it didn't | [Record](../../venture/evidence/staging-2026-12-27/README.md) |
+| Commit and build stamp | `af88bb01` (pull request 53), `6a2b98c66c8bdcb329cd2e0de6671481` |
+| Version on production | `680dc900-7a38-4aff-b3c6-881520161ab1`, live since 17:07:33 UTC. Way back: `a06565d8-e6ba-42b1-bdca-95831cbd8566` |
+| Version on staging | `2a80e1df-9167-4722-b551-870c7aed5094`, since about 16:35 UTC, from commit `12ebb293`, the same build |
+| Database | Nothing to add |
+| What staging showed, and what it didn't | [Record](../../venture/evidence/staging-2026-12-27/last-round/README.md) |
 | Automatic tests | [Both suites, on the merged commit](tests-last-release.txt) |
-| Connector check, with a real model | 40 of 40 on GitHub, on its second try. The first was cut off by our own monthly spending limit ([step 34](../../step-34-every-client-every-release/NOTES.md#live-checks-that-have-already-run-25-december-2026)) |
+| Connector check, with a real model | 40 of 40 on GitHub, on the pull request and again on the merged commit |
 
-**One firm can't reach another's data: 84 checks on this version, 14:04 to 14:06 UTC, none wrong:** [every check](production-cross-tenant-a06565d8.txt). It was the second try. The first stopped at sign-in at 14:02, before any check, because the release folder on the Mac had no file with the made-up accounts. Nothing was changed by it.
+**One firm can't reach another's data: 84 checks on this version, 17:07 to 17:10 UTC, none wrong:** [every check](production-cross-tenant-680dc900.txt).
 
-**Also on production:** the QuickBooks addresses answer 404, a customer's owner can't open our workers' page, and one ordinary question about a made-up client was answered for $0.034. That shows that the key works, not that answers are right ([record, with its limits](../../venture/evidence/production/release-2026-12-27/README.md)).
+**What else was looked at on production:** [the record, with its limits](../../venture/evidence/production/release-2026-12-27-b/README.md).
 
-**What the checks of this release cost at the Claude API: $1.41.** Three connector checks on GitHub $1.2634, two whole months on staging $0.0695, two runs of step 43's gate check $0.0409, one question on production $0.0342 and one learning run $0.0043. A first month on staging that our own script stopped is not in the sum, because its cost was not reported.
+**What the checks of this release cost at the Claude API: $1.06.** Two connector checks on GitHub $0.9572, one whole month on staging $0.0333, and two questions to the QuickBooks books $0.0695, neither of which gave a figure. The later questions that did were asked through Claude, and their model use is on the plan of the person asking.
 
 **Defence 7 was recorded on 26 December, on an earlier build.** It doesn't show this one.
 
-**The release before it:** [26 December, the support form](release-26-dec.md).
+**The releases before it:** [the first of 27 December](release-27-dec-first.md), and [26 December, the support form](release-26-dec.md).
 
 ## Assumed by Claude
 
-- None
+- "The same build" rests on the stamp, which covers the product's code and settings, not its documents.

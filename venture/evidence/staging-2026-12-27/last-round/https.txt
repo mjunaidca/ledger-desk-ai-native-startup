@@ -1,0 +1,24 @@
+Https on staging, version 2a80e1df, commit 12ebb293, 27 December 2026. Kept out of Git until production had it.
+== ledger-desk-staging.mr-junaid-ca.workers.dev 2026-12-27T16:35:35Z build 6a2b98c66c8bdcb329cd2e0de6671481
+http GET / 308 https://ledger-desk-staging.mr-junaid-ca.workers.dev/ 0.729560
+http GET /sign-in 308 https://ledger-desk-staging.mr-junaid-ca.workers.dev/sign-in 0.257912
+http GET /build.txt 308 https://ledger-desk-staging.mr-junaid-ca.workers.dev/build.txt 0.230454
+http GET /api/build 308 https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/build 0.235981
+http GET /assets/index-BusageOr.js 200  0.068874
+http GET /assets/index-BeTodeyV.css 200  0.031364
+http POST 403 0.233384
+http POST 403 0.243313
+http POST 403 0.238420
+http POST 403 0.257674
+http POST 403 0.234642
+HTTP/2 200 
+strict-transport-security: max-age=15552000
+content-security-policy: frame-ancestors 'none'
+x-content-type-options: nosniff
+x-frame-options: DENY
+HTTP/2 200 
+content-type: text/javascript
+strict-transport-security: max-age=15552000
+x-content-type-options: nosniff
+
+Assumed by Claude: None

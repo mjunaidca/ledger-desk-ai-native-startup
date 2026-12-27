@@ -191,6 +191,12 @@ My list, sent from the live test. Each fix: a test seen failing first, the fix, 
 - **My reading to confirm:** "code, account" on the signing table shows both the balance's code (R01) and the account's number and name (10100 Operating bank account).
 - **Not checked by Claude:** how Claude and ChatGPT word the signing request now (the host chooses its words), and the new signing page by eye in a browser.
 
+## Found and repaired on 27 December 2026: both sites also answered over plain http
+
+*(Written by Claude.)* This step's review did not find it, and no later one did. Until that day a page, the API and even a sign-in asked for over plain http were answered there, so somebody on the same network could have read them. A browser that starts on https was not affected. No real firm has used the service.
+
+Since 17:07 UTC on 27 December, production sends pages and the API on to https, refuses anything sent over plain http, and tells the browser to stay on https for half a year. The public files under `/assets/` still answer over plain http, on purpose: they hold no customer data, and serving them through our program was over ten times slower. Seven guards were taken out one at a time and a test noticed each ([list](../venture/evidence/staging-2026-12-27/last-round/guards-https.txt)). Tried on [staging](../venture/evidence/staging-2026-12-27/last-round/https.txt) and on [production](../venture/evidence/production/release-2026-12-27-b/README.md). The status page's own small program has no such rule yet.
+
 ## Defence markers
 
 Defences 1, 2 and 3 were linked on 25 December 2026, each at the top of its step's `NOTES.md`. The markers (questions to answer out loud, what to show and where each fact is, not a script) are in `defence-markers.md`.
