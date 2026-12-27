@@ -11,10 +11,10 @@ One directory serves ChatGPT and Codex. You submit on **platform.openai.com**, O
 | An OpenAI Platform organization you own | Founder | Not checked |
 | Your identity (or a company) verified under [organization settings](https://platform.openai.com/settings/organization/general). The directory shows that name | Founder | Not done, as far as we know |
 | Whether a free ChatGPT plan is enough | | **Not known.** The guide names the Platform organization and its verification, not a ChatGPT plan. Trying our connector in ChatGPT beforehand may need a paid plan |
-| The four public pages live, with a way to reach us | Claude deploys on the founder's yes | On staging, with a contact form |
-| Open sign-up on, on production | Claude, on the founder's yes | Off |
-| A reviewer account with an email and password only, with made-up data | Claude prepares it, founder keeps the password | Not made |
-| The ZIP: listing details, our server's address and its sign-in settings, icons, eight tests | Claude | Not built |
+| The four public pages live, with a way to reach us | Claude deploys on the founder's yes | Live on production, with a contact form (looked at on 27 December 2026) |
+| Open sign-up on, on production | Claude, on the founder's yes | On since 24 December 2026 |
+| A reviewer account with an email and password only, with made-up data | Claude prepares it, founder keeps the password | Not made. [Steps](reviewer-account.md) |
+| The ZIP: listing details, our server's address and its sign-in settings, icons, eight tests | Claude | Built and checked against OpenAI's written limits: [the package](../../../plugin-chatgpt/README.md). It still needs the video's address and the countries |
 | A short video of the tests, at a web address | Founder, or footage by Claude labelled as such | Not made |
 
 ## The steps

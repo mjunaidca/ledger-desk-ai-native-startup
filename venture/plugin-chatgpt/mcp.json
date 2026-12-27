@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "ledger-desk": {
+      "type": "streamable-http",
+      "url": "https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://ledger-desk-prod.mr-junaid-ca.workers.dev/api/auth/oauth2/authorize",
+            "tokenUrl": "https://ledger-desk-prod.mr-junaid-ca.workers.dev/api/auth/oauth2/token",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
+    }
+  }
+}
