@@ -1,7 +1,8 @@
 // What the approval page shows before a passkey is touched (step 20, stage 8k, 14 December 2026).
 // Found in the first live month on staging: the signing page asked a reviewer to sign without showing the
 // balances, the break left out or what the AI preparer said. Pure: the app reads the month, this words it.
-import { handOverItems, itemsToAnswer, type OpenQuestion } from "../month/end-state";
+import { handOverItems, type OpenQuestion } from "../month/end-state";
+import { allToAnswer, type PaperQuestion } from "../month/paper-questions";
 import { describeDuplicates } from "../dsor/duplicates";
 import type { Proposal } from "../dsor/types";
 import { describeChange } from "../dsor/category";
@@ -29,6 +30,8 @@ export interface MonthRead {
   documents?: Array<EntryDocument & { documentId: string }>;
   /** Holding-account lines nobody has placed yet (the founder's decision, 18 December 2026). Their accounts are not signed. */
   openQuestions?: OpenQuestion[];
+  /** Questions about papers that are still open (28 December 2026). */
+  papers?: PaperQuestion[];
   /** Every holding account not signed now, from the same check as the month (Codex's second review). */
   held?: string[];
   /** Holding accounts with an amount left from an earlier month. */
@@ -171,7 +174,8 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
     const out = papers.filter((w) => !w.signedBy && !ready.includes(w));
     const drafted = m.proposals.filter((p) => p.clientId === c.clientId && p.month === c.month);
     const draftedLine = drafted.length ? `Entries drafted this month: ${drafted.length} (${drafted.map((p) => `${p.id} ${p.state}`).join(", ")}).` : "Entries drafted this month: none.";
-    const questionLines = questions.map((q) => `Holding account ${q.account}, ${q.amount}: ${q.question}`);
+    const asked = m.papers ?? [];
+    const questionLines = [...questions.map((q) => `Holding account ${q.account}, ${q.amount}: ${q.question}`), ...asked.map((q) => `About a paper (${q.id}): ${q.ask}${q.answered ? " Answered, and nothing is drafted from the answer yet." : ""}`)];
     const notes = [
       ...(m.notEmpty ?? []).map((a) => `Holding account ${a.account} is not empty (${a.balance}), with no line of this month to ask about: an amount left from an earlier month. Handed over as an open item.`),
       ...(m.holdingNotChecked ? [`${m.holdingNotChecked}. Their balances are not part of this signature.`] : []),
@@ -183,7 +187,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
         ready.length === 1 ? "You sign 1 balance that agrees with its document:" : `You sign ${ready.length} balances that agree with their documents:`,
         ...ready.map(paperLine),
         ...(out.length ? ["Not part of this signature, handed over as they are:", ...out.map(paperLine)] : []),
-        ...(questions.length ? ["Open questions, handed over with the month as open items:", ...questionLines] : []),
+        ...(questionLines.length ? ["Open questions, handed over with the month as open items:", ...questionLines] : []),
         ...notes,
         ...(signed.length ? [`Already signed: ${signed.map((w) => w.recon).join(", ")}.`] : []),
         saidLine(m.said),
@@ -194,10 +198,11 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
         toSign: ready.map((w) => row(w, m, null)),
         // A balance that is out but has nothing wrong in its workpaper is out because its holding account is held.
         handedOver: { balances: out.map((w) => row(w, m, agrees(w) ? LATER : (notSignable(w) ?? HELD))), questions: questionLines, notes },
-        openItems: itemsToAnswer({
+        openItems: allToAnswer({
           open: handOverItems(out.map((w) => ({ recon: w.recon, account: w.account, difference: w.difference, status: w.status })), { questions, notEmpty: m.notEmpty ?? [] }),
           notPosted: drafted.filter((p) => p.state === "FAILED").map((p) => p.id),
           unanswered: drafted.filter((p) => p.state === "PENDING_APPROVAL").map((p) => p.id),
+          ...(asked.length ? { papers: asked } : {}),
           ...(m.holdingNotChecked ? { holdingNotChecked: m.holdingNotChecked } : {}),
         }, m.accounts),
         alreadySigned: signed.map((w) => w.recon),

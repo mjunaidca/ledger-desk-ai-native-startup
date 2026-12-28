@@ -2,9 +2,10 @@
 // Each line comes from a record. Nothing is summed up by the model and nothing is decided here.
 import { signable } from "../approval/describe";
 import { describeDuplicates } from "../dsor/duplicates";
-import type { DoorStore, SavedQuestion } from "../dsor/store";
+import type { DoorStore } from "../dsor/store";
 import type { Caller, Door, DoorErr, Proposal } from "../dsor/types";
 import type { Suggester } from "../learning/suggest";
+import { openQuestions } from "../month/paper-questions";
 import { holdingCheck } from "../prepare/reclassify";
 import { otherMonth, type Workpaper } from "../prove/types";
 import { type MonthRead, monthOnce } from "./month-read";
@@ -12,12 +13,6 @@ import { entryItem, type MonthView } from "./view";
 
 const many = (n: number, one: string, more: string) => `${n} ${n === 1 ? one : more}`;
 const entry = (p: Proposal) => `${p.id}: ${p.entry.date}, ${p.entry.memo}, ${p.entry.lines.map((l) => `${l.account} ${l.amount}`).join(" / ")} ${p.entry.currency}`;
-
-/** For each document, its newest question, unless an entry was drafted from it or a person said there is nothing to book. */
-function openQuestions(questions: SavedQuestion[], used: Set<string>): SavedQuestion[] {
-  const newest = new Map(questions.map((q) => [q.sha256, q]));
-  return [...newest.values()].filter((q) => !used.has(q.sha256) && !q.answer?.nothingToBook);
-}
 
 export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?: Suggester }, caller: Caller, on: { clientId: string; month: string }, countsOnly = false, read?: MonthRead): Promise<{ ok: true; say: string; view: Omit<MonthView, "view" | "clientId" | "month" | "stage" | "land" | "roles" | "totalsOnly" | "asOf" | "links"> } | DoorErr> {
   // The door first: nothing is looked up for a client the caller may not see.
