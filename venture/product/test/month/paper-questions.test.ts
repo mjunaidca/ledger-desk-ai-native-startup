@@ -90,6 +90,20 @@ describe("a question about a paper holds the month's signature", () => {
     expect(await m.co.followLink(link, "sign", { outcomes, seen })).toEqual({ ok: true });
   }, 30_000);
 
+  // Added when a guard broken on purpose was not noticed: words are for the question as it stood on the page.
+  it("words written while it had no answer are not taken once it was answered", async () => {
+    const m = await atSignature();
+    const q = await m.ask();
+    const link = await m.toSignature();
+    const claims = { reviewerId: REVIEWER.userId, firmId: m.key.firmId, clientId: CLIENT_1, month: MONTH, target: { kind: "workpapers" as const }, payloadHash: "x", expiresAt: 0 };
+    const [workpapers, proposals] = [await m.store<Workpaper[]>("workpapersFor", m.key.firmId, CLIENT_1, MONTH), await m.store<Proposal[]>("proposalsFor", m.key.firmId, CLIENT_1, MONTH)];
+    const marks = (answered: boolean) => Object.fromEntries(describeLink(claims, { workpapers, proposals, papers: [{ id: q.id, ask: TORN, answered }] }).signing!.openItems.map((i) => [i.key, i.mark]));
+    const outcomes = { ...R11, [q.id]: "The client looks for it." };
+    await m.answer(q.id, false);
+    expect(await m.co.followLink(link, "sign", { outcomes, seen: marks(false) })).toEqual({ ok: false, reason: "open_item_changed" });
+    expect(await m.co.followLink(link, "sign", { outcomes, seen: marks(true) })).toEqual({ ok: true });
+  }, 30_000);
+
   // Without this the month would refuse the signature and the page would not show what to write: a month nobody can sign.
   it("the Worker gives the page the same read of the papers as the month makes", () => {
     expect(app).toContain("const papers = await papersFor(store, { firmId, clientId: c.clientId, month: c.month });");
