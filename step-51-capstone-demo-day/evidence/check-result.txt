@@ -1,5 +1,5 @@
 $ node step-51-capstone-demo-day/evidence/check-capstone.mjs
-Run on 27 December 2026, 23:09 UTC, with the record of the two made-up months added.
+Run on 28 December 2026, 03:08 UTC, with the last release of that day.
 
 15 pages. 61 claims compared with the file each one comes from. 0 of the founder's lines, or things to finish, are open.
 No problems found.

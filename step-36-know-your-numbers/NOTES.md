@@ -130,7 +130,7 @@ One Gilsdorf round by Claude: **8 out of 10**. One review by Codex, which gives 
 - **46 of December's 58 calls on production carry no worker's name.** They are $0.153406 of $0.265009, or 57.9 percent of the cost ([rows](evidence/december-by-worker.md)). On 23 December it was the same 46, of 54.
 - **Why:** 14 are month closes of 19 and 20 December, before the name was kept. The other 32 are searches of 23 December, whose cost our code saved without a name until 27 December.
 - **What is repaired:** since the release of 27 December, 17:07 UTC, a search's cost is saved under the name `search`. Automatic tests show it; these files hold no reading of production's rows since then.
-- **The weekly learning had the same fault,** found on 28 December (Pakistan time). It had made no call on production, so no row shows it. Since the release of @@DATE_TIME_UTC@@, its calls are saved as `learning`, and code that leaves the name out no longer compiles. Tests show it; no learning run was paid for to see it live.
+- **The weekly learning had the same fault,** found on 28 December (Pakistan time). It had made no call on production, so no row shows it. Since the release of 28 December 2026, 00:35 UTC, its calls are saved as `learning`, and code that leaves the name out no longer compiles. Tests show it; no learning run was paid for to see it live.
 - **Still missing:** turning a voice note into text makes no usage row at all, so its cost is in no report. Customers can't send one on production today, because the chat channels are off there.
 - **What can't be repaired:** the 46 rows. Naming them afterwards would be a guess, so the split by worker is not complete for December.
 

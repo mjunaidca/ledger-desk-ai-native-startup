@@ -2,7 +2,7 @@
 
 *Written by Claude from the reports of the release.*
 
-**The release after it, of 27 December, is on [its own page](last-release.md).** Where this page says "on production" or "on staging", it is about 26 December.
+**The releases after it, of 27 December, are on [their](release-27-dec-first.md) [own pages](release-27-dec-second.md).** Where this page says "on production" or "on staging", it is about 26 December.
 
 **What changed in the product:** one file, the public support form. Codex found that the same message could be kept twice and alert twice. The month, the books, the screens and the sign-in are the same as in the release before it.
 

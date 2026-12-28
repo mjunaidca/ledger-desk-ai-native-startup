@@ -35,7 +35,7 @@ Every message uses only the first two groups. A claim in the third group stays o
 **Three notes on the table (added by Claude, 27 December 2026).** The approved messages below are unchanged.
 
 - **C5 can be misread.** "A reviewer signed" sounds like a firm's reviewer. Whoever uses it says who signed in the same sentence: "signed by us, or by a person an AI played". One of the brand voice tests of 26 December showed the problem.
-- **C3 has a newer run:** 84 checks on production on 27 December 2026, on the version that is live, none wrong ([every check](../../../step-51-capstone-demo-day/evidence/production-cross-tenant-680dc900.txt)). Some of the 84 are a firm's own normal requests, so say "checks", not "attempts".
+- **C3 has a newer run:** 84 checks on production on 28 December 2026, on the version that is live, none wrong ([every check](../../../step-51-capstone-demo-day/evidence/production-cross-tenant-709df63d.txt)). Some of the 84 are a firm's own normal requests, so say "checks", not "attempts".
 - **One more thing we can't say, X9: "AI prepares and a person signs, and nobody else does that."** Two companies sell close to it already ([market.md, section 8](../market.md#8-read-again-on-27-december-2026)).
 
 **About the quotes.** No interview has anyone's exact words. Lines marked "as reported" are the founder's report of what was said.

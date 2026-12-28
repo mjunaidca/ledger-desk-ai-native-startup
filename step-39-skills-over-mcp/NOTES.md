@@ -68,7 +68,7 @@ No app showed one firm's words to the other: Claude Code read each firm's rules 
 
 **This release was an exception to our rule, and I was told so only after it was live, on 27 December 2026.** I left the guide on. The rule and the two failed results stay as they are.
 
-**Two repairs on our side, 28 December 2026, Pakistan time. One worked and one didn't.** The guide's words can't change without the expert, so the two answers of our own tools changed instead. Beside a tax account's balance, our tool now tells the app to give no amount and to name the client's own accountant. For a month nobody has started, it now tells the app to ask in the chat first. Live on production since @@DATE_TIME_UTC@@.
+**Two repairs on our side, 28 December 2026, Pakistan time. One worked and one didn't.** The guide's words can't change without the expert, so the two answers of our own tools changed instead. Beside a tax account's balance, our tool now tells the app to give no amount and to name the client's own accountant. For a month nobody has started, it now tells the app to ask in the chat first. Live on production since 28 December 2026, 00:35 UTC.
 
 | Asked again on staging, one try each ([record](../venture/evidence/staging-2026-12-27/a71b28ae/README.md)) | Result |
 | --- | --- |
