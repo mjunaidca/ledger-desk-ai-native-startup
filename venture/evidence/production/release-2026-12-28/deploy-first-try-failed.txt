@@ -1,0 +1,100 @@
+start 2026-12-28T00:15:50Z
+├  Build
+│  Delegating to Wrangler
+All checks passed on e24e422.
+[custom build] Running: npm --prefix web run build && node scripts/build-stamp.mjs web/dist/build.txt
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 2468 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.41 kB │ gzip:   0.27 kB
+[custom build] dist/assets/index-BeTodeyV.css   36.40 kB │ gzip:   7.70 kB
+[custom build] dist/assets/index-BusageOr.js   448.83 kB │ gzip: 136.40 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 590ms
+[custom build] 
+All checks passed on e24e422.
+◆  Build complete
+│
+├  Deploy
+├ Preparing filter for Cloudflare Containers
+│   registry.cloudflare.com/<account>/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856
+│
+├ filter is ready to run
+│   registry.cloudflare.com/<account>/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856
+│
+│  🌀 Building list of assets...
+│  ✨ Read 11 files from the assets directory <scratch>/rel27/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  🌀 Found 1 new or modified static asset to upload. Proceeding with upload...
+│  + /build.txt
+│  Uploaded 1 of 1 asset
+│  ✨ Success! Uploaded 1 file (8 already uploaded) (1.08 sec)
+│
+│  Total Upload: 11660.26 KiB / gzip: 2510.90 KiB
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-prod)                      Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-prod)                   Durable Object            
+│  env.PRIVACY_FILTER_CONTAINER (PrivacyFilter, defined in ledger-desk-prod)        Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-prod))                   Workflow                  
+│  env.DOCUMENT_INGEST (DocumentIngest (defined in ledger-desk-prod))               Workflow                  
+│  env.DREAM (Dream (defined in ledger-desk-prod))                                  Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                     Queue                     
+│  env.RECORDS_DB (9c56ede873c346be8cc09d6fcbb0b055)                                Hyperdrive Config         
+│  env.AUTH_DB (a716f3d00a1c4bb8b4176566c7d936bb)                                   Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-prod-evidence)                                         R2 Bucket                 
+│  env.AI                                                                           AI                        
+│  env.ASSETS                                                                       Assets                    
+│  env.APP_ORIGIN ("https://ledger-desk-prod.mr-junaid-ca...")                      Environment Variable      
+│  env.MONTH_MODEL ("live")                                                         Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable      
+│  env.BILLING ("off")                                                              Environment Variable      
+│  env.COUNT_FILINGS ("off")                                                        Environment Variable      
+│  env.QUICKBOOKS ("off")                                                           Environment Variable      
+│  env.CHAT_CORRECTION ("off")                                                      Environment Variable      
+│  env.WEBHOOKS ("off")                                                             Environment Variable      
+│  env.BRIEF_FROM ("production")                                                    Environment Variable      
+│  env.OPEN_SIGN_UP ("on")                                                          Environment Variable      
+│  env.AI_GATEWAY ("ledger-desk-prod")                                              Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                              Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                     Secret                    
+│  env.FIRM_OWNERS ("(hidden)")                                                     Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                               Secret                    
+│
+│  The following containers are available:
+│  - PrivacyFilter (durable_object)
+│
+■  Your Worker failed validation because it exceeded startup limits.
+│
+│  A request to the Cloudflare API (/accounts/<account>/workers/scripts/ledger-desk-prod) failed.
+│   - Error: Script startup exceeded CPU time limit.
+│   [code: 10021]
+│  To learn more about this error, visit: https://developers.cloudflare.com/workers/observability/errors/#validation-errors-10021
+│
+│  To ensure fast responses, there are constraints on Worker startup, such as how much CPU it can use, or how long it can take. Your Worker has hit one of these startup limits. Try reducing the amount of work done during startup (outside the event handler), either by removing code or relocating it inside the event handler.
+│
+│  Refer to https://developers.cloudflare.com/workers/platform/limits/#worker-startup-time for more details
+│  A CPU Profile of your Worker's startup phase has been written to .wrangler/tmp/startup-profile-yweJuA/worker.cpuprofile - load it into the Chrome DevTools profiler (or directly in VSCode) to view a flamegraph.
+
+┌ APIError
+│ [10021] Error: Script startup exceeded CPU time limit.
+│  [code: 10021]
+│ To learn more about this error, visit: https://developers.cloudflare.com/workers/observability/errors/#validation-errors-10021
+│ 400 Bad Request
+└
+exit 1
+end 2026-12-28T00:16:25Z

@@ -1,0 +1,71 @@
+What staging's database keeps, read 2026-12-27 23:04:15 UTC. All times UTC. Made-up firms only.
+
+== Made-up ChatGPT Month
+Made 2026-12-26 11:14:50
+AI apps a person has allowed for this firm, and still connected:
+  2026-12-26 11:17:48  Claude Code
+  2026-12-26 13:44:58  ChatGPT
+Month 2026-11 of mock_sample_2
+  2026-12-26 13:52:43  the month is opened
+  2026-12-26 13:52:43  the month moves from starting to started
+  2026-12-26 13:53:13  the month moves from started to waiting_signature
+  2026-12-26 13:56:08  the month moves from waiting_signature to waiting_approval
+  2026-12-26 14:02:32  an entry becomes APPROVED, by a person
+  2026-12-26 14:02:36  an entry becomes EXECUTING, by the AI
+  2026-12-26 14:02:36  an entry becomes COMMITTED, by the product
+  2026-12-26 14:02:40  the month moves from waiting_approval to waiting_signature
+  2026-12-26 14:15:33  10 balances signed by the reviewer
+  2026-12-26 14:15:38  the month moves from waiting_signature to finished
+What was asked through an AI app or our own chat:
+  2026-12-26 11:17:49  connector: try_sample_client
+  2026-12-26 13:50:36  connector: my_clients
+  2026-12-26 13:51:40  connector: start_month
+  2026-12-26 13:54:05  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 13:54:55  connector: open_document, mock_sample_2 2026-11
+  2026-12-26 13:55:33  connector: answer_question, mock_sample_2 2026-11
+  2026-12-26 14:16:41  connector: what_needs_me, mock_sample_2 2026-11
+Calls to an AI model by the product: 4
+
+== Made-up Claude Month
+Made 2026-12-26 11:15:21
+AI apps a person has allowed for this firm, and still connected:
+  2026-12-26 11:18:04  Claude Code
+  2026-12-26 14:31:33  Claude (web, desktop or phone)
+Month 2026-11 of mock_sample_2
+  2026-12-26 15:00:49  the month is opened
+  2026-12-26 15:00:50  the month moves from starting to started
+  2026-12-26 15:01:38  the month moves from started to waiting_signature
+  2026-12-26 15:03:13  the month moves from waiting_signature to waiting_approval
+  2026-12-26 15:36:31  an entry becomes APPROVED, by a person
+  2026-12-26 15:36:37  an entry becomes EXECUTING, by the AI
+  2026-12-26 15:36:38  an entry becomes COMMITTED, by the product
+  2026-12-26 15:36:50  the month moves from waiting_approval to waiting_signature
+  2026-12-26 15:43:06  10 balances signed by the reviewer
+  2026-12-26 15:43:17  the month moves from waiting_signature to finished
+What was asked through an AI app or our own chat:
+  2026-12-26 11:18:05  connector: try_sample_client
+  2026-12-26 14:31:53  connector: my_clients
+  2026-12-26 14:36:52  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 14:37:45  connector: my_clients
+  2026-12-26 14:43:41  connector: start_month
+  2026-12-26 14:45:52  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 14:57:07  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 14:57:25  connector: start_month
+  2026-12-26 14:59:28  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 14:59:40  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 15:00:43  connector: start_month
+  2026-12-26 15:00:49  connector: start_month, mock_sample_2 2026-11
+  2026-12-26 15:01:09  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 15:01:34  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 15:02:20  connector: open_document, mock_sample_2 2026-11
+  2026-12-26 15:02:25  connector: answer_question, mock_sample_2 2026-11
+  2026-12-26 15:03:23  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 15:36:38  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 15:43:17  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 15:43:36  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 15:44:19  connector: what_needs_me, mock_sample_2 2026-11
+  2026-12-26 20:33:59  connector: my_clients
+  2026-12-27 14:30:58  connector: my_clients
+  2026-12-27 15:44:40  connector: my_clients
+  2026-12-27 15:55:48  connector: ask_books
+Calls to an AI model by the product: 3

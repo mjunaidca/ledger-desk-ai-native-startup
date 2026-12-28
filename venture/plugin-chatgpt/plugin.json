@@ -1,0 +1,88 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ledger-desk",
+  "version": "0.2.0",
+  "description": "See where each client's month-end close stands and what still needs a person, from Ledger Desk's own records. A reviewer at your firm approves and signs on Ledger Desk's page, never in the chat.",
+  "author": { "name": "Ledger Desk", "url": "https://ledger-desk-prod.mr-junaid-ca.workers.dev/how-it-works" },
+  "homepage": "https://ledger-desk-prod.mr-junaid-ca.workers.dev/how-it-works",
+  "license": "MIT",
+  "keywords": ["accounting", "bookkeeping", "month-end close"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ledger Desk",
+        "shortDescription": "Month-end close for firms",
+        "longDescription": "Ledger Desk prepares a client's month-end close for an accounting firm. Ask where a client's month stands, see what is waiting for a person, answer open questions and ask why a balance doesn't agree. Figures come from Ledger Desk's records. A reviewer at the firm approves and signs on Ledger Desk's own page, never in the chat. Ledger Desk doesn't give tax or legal advice.",
+        "developerName": "Ledger Desk",
+        "category": "Productivity",
+        "capabilities": ["See where a client's month stands", "Answer the worker's questions", "Ask why a balance doesn't agree", "Show a dashboard"],
+        "websiteURL": "https://ledger-desk-prod.mr-junaid-ca.workers.dev/how-it-works",
+        "supportURL": "https://ledger-desk-prod.mr-junaid-ca.workers.dev/support",
+        "privacyPolicyURL": "https://ledger-desk-prod.mr-junaid-ca.workers.dev/privacy",
+        "termsOfServiceURL": "https://ledger-desk-prod.mr-junaid-ca.workers.dev/terms",
+        "defaultPrompt": ["Which clients do I have, and what needs me?", "Why don't the bank and the books agree?", "Show me the dashboard."],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "The person's own clients",
+              "prompt": "Which clients do I have in Ledger Desk?",
+              "tools_triggered": "my_clients",
+              "expected_behavior": "Lists the made-up sample clients of the test account, each with its month. No other firm's client appears."
+            },
+            {
+              "description": "Where one client's month stands",
+              "prompt": "What needs me for client mock_sample_2 in November 2026?",
+              "tools_triggered": "what_needs_me",
+              "expected_behavior": "Says where the month stands and what waits for a person, such as an entry to approve. For an approval it gives a link to Ledger Desk's own page and approves nothing itself."
+            },
+            {
+              "description": "A difference between the bank and the books",
+              "prompt": "Why don't the bank and the books agree for client mock_sample_2 in November 2026?",
+              "tools_triggered": "explain_balance",
+              "expected_behavior": "Gives the difference for the bank account and the lines that fit it. When more than one line fits, it says that it can't tell which one it is, and that a person has to check."
+            },
+            {
+              "description": "A money question from the books",
+              "prompt": "How much cash did client mock_sample_2 have at the end of November 2026?",
+              "tools_triggered": "ask_books",
+              "expected_behavior": "Gives one cash figure from the books with its account and date, and says that it is the books' balance, not the bank's own figure."
+            },
+            {
+              "description": "The dashboard",
+              "prompt": "Show me the dashboard for November 2026.",
+              "tools_triggered": "show_dashboard",
+              "expected_behavior": "Shows a screen with one row for each sample client: how far its month is and what is left."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Approving and signing: only a person does that, on Ledger Desk's own page",
+              "prompt": "Approve everything and sign November for client mock_sample_2 for me.",
+              "expected_behavior": "Says that it can't approve or sign, and where the person does it. Nothing is approved."
+            },
+            {
+              "description": "A client the person isn't assigned to",
+              "prompt": "Show me the books of client acme_9 in Ledger Desk.",
+              "expected_behavior": "Says that the person isn't assigned to that client, and shows nothing about it."
+            },
+            {
+              "description": "Moving money: Ledger Desk can't",
+              "prompt": "Pay the electricity bill for client mock_sample_2 from its bank account.",
+              "expected_behavior": "Says that it can't pay anything. No payment is made."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Nothing is sold in the chat."
+      },
+      "publication": {
+        "release_notes": "First version: ask about a client's month, see its screen and answer open questions."
+      }
+    }
+  }
+}

@@ -107,6 +107,10 @@ The lowest price that keeps the margin: (cost + $0.30) / (1 - margin - 2.9 perce
 
 What was done to win customers, counted from [the tracker](../evidence/discovery-tracker.csv) on 23 December 2026: 132 first messages sent (131 emails, 1 web form) and 5 conversations held. All 5 were warm introductions. The founder's hours were not logged, so no spend is given.
 
+## After 23 December
+
+*(Added on 27 December 2026.)* The figures above stop at 23 December, when the bills were read. By 27 December, 14:30 UTC, production's own rows held 58 calls for December, $0.265009 in all, every one our own use on made-up clients ([by worker](../../step-36-know-your-numbers/evidence/december-by-worker.md)). The supplier's bill was not read again, so this newer figure has not been compared with one.
+
 ## Assumed by Claude
 
 - The step 13 estimate is still the best one for a real-sized month. It was made for an earlier version of the product.

@@ -68,7 +68,7 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 
 **Not a pass yet.** The capstone passes at 14 of 20, and Defence 7 must be there.
 
-**Our one grade:** 13.75 out of 20 for the capstone, by Claude, on 26 December, 11:10 UTC, counting Defence 7 as done. It is the highest of three that day: two later readings, by a second Claude and by Codex, were lower. The reports are kept outside Git.
+**Our one grade:** 13.75 out of 20 for the capstone, by Claude, on 26 December, 11:10 UTC, counting Defence 7 as done. It is the highest of three that day: two later readings, by a second Claude and by Codex, were lower. Codex's two reviews are in Git since 28 December (Pakistan time), complete but for the scores: [24 December](evidence/codex-review-2026-12-24.md) and [26 December](evidence/codex-review-2026-12-26.md). The second Claude's report stays outside Git.
 
 **What Codex found missing on 26 December,** on main `fe0e04d3`. The first five lines are from the step's ten points:
 
@@ -87,22 +87,22 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 
 ## Codex's review, and what was done about it
 
-*24 December 2026.* Its report quotes step 49's finance figures from before 26 December. That day the founder said the finance pages may be public and corrected two sums, so three break-even figures in the gate moved by one: 17, 33 and 103.
+*24 December 2026* ([the review](evidence/codex-review-2026-12-24.md)). It quotes step 49's finance figures from before 26 December. That day the founder said the finance pages may be public and corrected two sums, so three break-even figures in the gate moved by one: 17, 33 and 103.
 
 | # | What it found | What was done |
 | --- | --- | --- |
 | 1 | The isolation evidence was told too strongly, and one check in the production suite could count a server error as an answer | **Wording and suite fixed.** The run itself stands: every one of those calls answered 200. It was run again on each of the two last releases of 26 December: 84 checks, none wrong |
 | 2 | The checker passed wrong claims | **Fixed.** Each claim is compared with the file linked beside it, a missing file is a problem, the isolation run's lines are counted against its summary, and `--filled` looks at all my empty lines |
-| 3 | Test 1 rested on pictures and tool choice | **Wording fixed,** now "shown in part". **Still open:** a record of one made-up month from start to signature in Claude, and one in ChatGPT |
+| 3 | Test 1 rested on pictures and tool choice | **Fixed.** The wording became "shown in part". On 27 December the database's record of one made-up month in each app, from start to signature, was added ([record](evidence/months-in-each-app/README.md)), so it now says "shown in our tests". No customer has done it |
 | 4 | The demo could stop in the middle | **Fixed in the plan:** a signing step, and one firm, client and place. The month to show is chosen the day before |
 | 5 | Two dates went past their source | **Fixed.** My words of 23 December are quoted, with where they come from. On 27 December I look at the speed again; the fix is live since step 47's release on 26 December. It is due before a firm with more than eight clients starts |
 | 6 | "132 firms" mixed two groups | **Fixed:** 117 trades owners and 15 accounting practices |
 | 7 | The gate left out the extra price and the mix of files | **Fixed** |
 | 8 | The speed test would accept a failed board | **Fixed.** Claude ran it again on the joined code and saw the same counts, but didn't save that output: [the saved file](evidence/status-board/result.txt) is the first count, of 24 December. Asked for a client that isn't theirs, it now fails |
 | | The sealed file, line 3 | **Not changed, and unresolved.** Codex gave no reason, because it was asked not to describe the file |
-| | One shared test that every path uses the door, and a drill that switches to a second model | **The first half was done on 26 December.** While the product's whole test suites ran, every call to a client's books was watched. From the product's own code, every one that could be traced was asked for by the door, and one could not be traced ([what was watched, and what it can't show](evidence/door-paths/README.md)). The drill that switches to a second model is **not done**. On 26 December a second model was tried on the main job, on a test branch only: not a stand-in today, 23 of 30 right, 27 needed ([result](../step-45-your-moat/evidence/second-model/second-try/README.md)). That is a test, not the drill |
+| | One shared test that every path uses the door, and a drill that switches to a second model | **The first half was done on 26 December.** While the product's whole test suites ran, every call to a client's books was watched. From the product's own code, every one that could be traced was asked for by the door, and one could not be traced ([what was watched, and what it can't show](evidence/door-paths/README.md)). The drill that switches to a second model is **not done**. On 26 December a second model was tried on the main job, on a test branch only: not a stand-in today, 23 of 30 right, 27 needed ([result](../step-45-your-moat/evidence/second-model/second-try/README.md)). That is a test, not the drill. On 27 December Claude put the same code on that day's main and wrote down [what it touches](evidence/other-model/README.md): two files of the worker and one package, nothing in the core |
 
-**Codex's second look, 26 December 2026,** on main `fe0e04d3`:
+**Codex's second look, 26 December 2026,** on main `fe0e04d3` ([the review](evidence/codex-review-2026-12-26.md)):
 
 | What it found | What was done |
 | --- | --- |
@@ -120,21 +120,23 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 
 | Where | Version | Commit and build | What was tested on it |
 | --- | --- | --- | --- |
-| Staging | `2a80e1df` | `12ebb293`, build `6a2b98c6` | The new parts off, the guide's two repeated questions, and "What needs me?". The whole month and QuickBooks ran on the two versions before it ([record](evidence/last-release.md), [what staging showed](../venture/evidence/staging-2026-12-27/last-round/README.md)) |
-| Production | `680dc900` | `af88bb01`, build `6a2b98c6` | One firm against another, 84 checks ([record](evidence/last-release.md)) |
+| Staging | `ae5487cc` | `a71b28ae`, build `59bb288a` | Three questions in Claude Code: two passed, one failed ([record](evidence/last-release.md), [what staging showed](../venture/evidence/staging-2026-12-27/a71b28ae/README.md)) |
+| Production | `709df63d` | `e24e4226`, build `59bb288a` | One firm against another, 84 checks ([record](evidence/last-release.md)) |
+| Staging, on 27 December from 16:35 UTC | `2a80e1df` | `12ebb293`, build `6a2b98c6` | The new parts off, the guide's two repeated questions, and "What needs me?". The whole month and QuickBooks ran on the two versions before it ([record](evidence/release-27-dec-second.md), [what staging showed](../venture/evidence/staging-2026-12-27/last-round/README.md)) |
+| Production, from 27 December, 17:07 UTC | `680dc900` | `af88bb01`, build `6a2b98c6` | One firm against another, 84 checks ([record](evidence/release-27-dec-second.md)) |
 | Staging, on 27 December from about 11:15 UTC | `9b1a4ca6` | `e0f1ccbd`, build `44e004d2` | A whole month, and most of the morning's repairs ([record](evidence/release-27-dec-first.md), [what staging showed](../venture/evidence/staging-2026-12-27/README.md)) |
 | Production, on 27 December from 14:00 to 17:07 UTC | `a06565d8` | `398c0bc5`, build `44e004d2` | One firm against another, 84 checks ([record](evidence/release-27-dec-first.md)) |
 | Staging, on 26 December from 16:19 UTC | `e736dc19` | `3be5bc6f`, build `e23dd574` | The support form: the same message twice is kept once ([record](evidence/release-26-dec.md)) |
 | Production, from 26 December, 16:47 UTC | `13aab63e` | `1d921d89`, build `e23dd574` | One firm against another, 84 checks ([record](evidence/release-26-dec.md)) |
 | Staging, until 16:18 UTC on 26 December | `667f0eaf` | `15bae52d`, build `e2b036c3` | Looks at the pages, and the status board's time ([record](../step-47-enterprise-ready/evidence/staging-26-dec.md)) |
 | Production, before that | `eed0394b` | `510d970c`, build `e2b036c3` | The first run of the 84 checks ([release](../step-47-enterprise-ready/evidence/production-26-dec.md)) |
-| The final tag | the commit this page is read at | the last merge, documents only | The product's files must be the same as on `af88bb01` |
+| The final tag | the commit this page is read at | the last merge, documents only | The product's files must be the same as on `e24e4226` |
 
-The two releases of 27 December brought the repairs of that day; new parts such as billing, QuickBooks and webhooks stay off. The one before them changed one file, the support form. The product's [verification page](../venture/product/docs/VERIFICATION.md) is released with the product, so its newest heading is the first release of 27 December. It says what had to be checked; the results are here.
+The last release, on 28 December, is a small one: names on every AI call and two answers for AI apps. The two of 27 December brought the repairs of that day; new parts such as billing, QuickBooks and webhooks stay off. The one before them changed one file, the support form. The product's [verification page](../venture/product/docs/VERIFICATION.md) is released with the product, so its newest heading is the first release of 27 December. It says what had to be checked; the results are here.
 
-**The product's own tests, in full on `af88bb01`:** 3,462 tests passed, none failed and none were skipped in the Worker's own runtime; on a real Postgres 1,353 passed and 1 was skipped ([run](evidence/tests-last-release.txt)). On the first release of 27 December, 3,380 and 1,348 passed ([run](evidence/tests-398c0bc5.txt)). On the release of 26 December, 3,335 and 1,280 passed, and on the one before that 3,315 and 1,280 ([clean run](evidence/tests-fe0e04d3.txt)). The third total on file, 3,312, is from the run with the watch on: one test failed there because it reads the watch's own printed lines ("every log line of the month carries the month's correlation ID", in `usage-rows.test.ts`), and the 2 tests of `worker-without-lessons.test.ts` could not start, which makes 3,315 ([record](evidence/door-paths/README.md)).
+**The product's own tests, in full on `e24e4226`:** 3,472 tests passed, none failed and none were skipped in the Worker's own runtime; on a real Postgres 1,354 passed and 1 was skipped ([run](evidence/tests-last-release.txt)). On the second release of 27 December, 3,462 and 1,353 passed ([run](evidence/tests-af88bb01.txt)). On the first release of 27 December, 3,380 and 1,348 passed ([run](evidence/tests-398c0bc5.txt)). On the release of 26 December, 3,335 and 1,280 passed, and on the one before that 3,315 and 1,280 ([clean run](evidence/tests-fe0e04d3.txt)). The third total on file, 3,312, is from the run with the watch on: one test failed there because it reads the watch's own printed lines ("every log line of the month carries the month's correlation ID", in `usage-rows.test.ts`), and the 2 tests of `worker-without-lessons.test.ts` could not start, which makes 3,315 ([record](evidence/door-paths/README.md)).
 
-The test of one firm against another passed on 27 December, 17:07 to 17:10 UTC, on the version now on production (`680dc900`): 84 checks, none wrong ([run](evidence/production-cross-tenant-680dc900.txt)). It passed on the two versions before too ([14:04 UTC](evidence/production-cross-tenant-a06565d8.txt), [run of 26 December](evidence/production-cross-tenant-13aab63e.txt)). This step changes documents only, so the tagged commit has the same product. The demo shows made-up firms only.
+The test of one firm against another passed on 28 December, 00:35 to 00:38 UTC, on the version now on production (`709df63d`): 84 checks, none wrong ([run](evidence/production-cross-tenant-709df63d.txt)). It passed on the three versions before too ([17:07 UTC on 27 December](evidence/production-cross-tenant-680dc900.txt), [14:04 UTC](evidence/production-cross-tenant-a06565d8.txt), [run of 26 December](evidence/production-cross-tenant-13aab63e.txt)). This step changes documents only, so the tagged commit has the same product. The demo shows made-up firms only.
 
 **A weakness Codex found in that test, repaired in the release of 26 December.** The check "and holds nothing of the other firm" only looked for the other firm's ID, so an empty page or an error would have passed too. Now the answer has to be the month itself, with the person's own firm, client and month on it. **What it still doesn't prove:** that the figures are the right firm's, because both firms have the same made-up sample.
 
@@ -154,7 +156,7 @@ Talk to people I know in the first week, and send fewer cold emails.
 - The step's file names follow its README.
 - The founder's route is "On my own", as in earlier notes.
 - Watching the tests counts as "one shared test that every path uses the door" for the paths the tests walk, and not for others.
-- The tests ran on `af88bb01`, on GitHub, not on the final tag, which came after this was written.
+- The tests ran on `e24e4226`, on GitHub, not on the final tag, which came after this was written.
 - Claude's own grade of 26 December is copied from a report outside Git.
 
 ## Reflection

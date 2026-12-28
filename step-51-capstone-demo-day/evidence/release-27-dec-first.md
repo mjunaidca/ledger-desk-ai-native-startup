@@ -1,6 +1,6 @@
 # The first release of 27 December 2026
 
-*A second one followed the same day: [the last release](last-release.md).*
+*A second one followed the same day: [its record](release-27-dec-second.md).*
 
 *Written by Claude from the reports of the release.*
 

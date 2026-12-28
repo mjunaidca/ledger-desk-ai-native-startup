@@ -1,6 +1,18 @@
 # Prototype sessions (step 14)
 
-*Written up together on 11 December 2026 from what I reported in chat that day. The five sessions were part of the same informal talks as the step 12 interviews, on the evening of 10 December 2026, so the people and the privacy rules are the same as in those files. Consent for the sessions was verbal: each person agreed, in the talk, to be shown the prop and to my writing down what they did without names ("its verbal consent", my answer on 11 December 2026). No session was recorded, and my notes have no exact words, so the quotes below are my report of what was said. Both props use made-up data only.*
+*Written up together on 11 December 2026 from what I reported in chat that day. **The date of S-02 to S-05 in the next sentence was wrong: they were on 11 December ([correction](#when-s-02-to-s-05-took-place-corrected-on-28-december-2026-pakistan-time)).** The five sessions were part of the same informal talks as the step 12 interviews, on the evening of 10 December 2026, so the people and the privacy rules are the same as in those files. Consent for the sessions was verbal: each person agreed, in the talk, to be shown the prop and to my writing down what they did without names ("its verbal consent", my answer on 11 December 2026). No session was recorded, and my notes have no exact words, so the quotes below are my report of what was said. Both props use made-up data only.*
+
+## When S-02 to S-05 took place: corrected on 28 December 2026 (Pakistan time)
+
+- **What this file said until then:** the four sessions on the "Would you approve it?" page were on the evening of 10 December 2026, in the same talks as the interviews.
+- **What the page's records show:** the page did not exist yet that evening. It went online at 02:39 on 11 December, Pakistan time (21:39 UTC on 10 December), and its tests still failed at 01:45 that night because it wasn't built ([its record](../toolkit/accountant-check/README.md)). The two pages before it, "How would you book it?" and "Would you sign November?", went online at 22:37 on 10 December.
+- **My answer, from memory,** when asked which page they saw and when: "Would you approve it?", on 11 December, after 2:39 AM (27 December 2026, 22:54 UTC). The sessions were in Git by 19:15 on 11 December, so they fall between those two times.
+- **What stays as it was:** S-01, on the evening of 10 December. Its page, the Monday cash note, was online since 7 December.
+- **What is still open:**
+  - The paragraph at the top puts all five sessions inside the interview talks. The interview files date those talks 9 December ([INT-04](interviews/INT-04.md)) and 10 December (INT-01 to INT-03), so S-02 to S-05 came after them. How the four people were met again on 11 December isn't recorded.
+  - I haven't said whether they saw the page on my own screen or through a link. The page was private when it went online, so a link would have opened only if I had shared it. My step 15 page says that all five sessions were in person ([its list of beliefs](../docs/idea-gate.md#unverified-beliefs-that-drive-this-gate-and-where-they-get-checked)); my answer of 25 December said a link.
+
+Below, words written before this correction still say "the sessions of 10 December" for all five. They are kept as written.
 
 ## How these sessions were seen: my final account (27 December 2026)
 
@@ -37,10 +49,10 @@ What counts here is what each person **did**. What they said is kept apart, unde
 | # | Who | Interview file | Prop shown | Date held |
 | --- | --- | --- | --- | --- |
 | S-01 | A manager, not the owner, of a small US construction and remodeling company | [INT-05](interviews/INT-05.md) | Monday cash note (`venture/prototype/`) | 10 December 2026, evening |
-| S-02 | A CA from the local firm talks | One of [INT-01](interviews/INT-01.md) to [INT-04](interviews/INT-04.md); which one is not in my notes | "Would you approve it?" page (`venture/toolkit/accountant-check/`) | 10 December 2026, evening |
-| S-03 | A second CA from the local firm talks | One of INT-01 to INT-04; which one is not in my notes | "Would you approve it?" page | 10 December 2026, evening |
-| S-04 | A third CA from the local firm talks | One of INT-01 to INT-04 | "Would you approve it?" page | 10 December 2026, evening |
-| S-05 | A fourth CA from the local firm talks | One of INT-01 to INT-04 | "Would you approve it?" page | 10 December 2026, evening |
+| S-02 | A CA from the local firm talks | One of [INT-01](interviews/INT-01.md) to [INT-04](interviews/INT-04.md); which one is not in my notes | "Would you approve it?" page (`venture/toolkit/accountant-check/`) | 11 December 2026, after 02:39 and before 19:15, from memory *(corrected; it said 10 December, evening)* |
+| S-03 | A second CA from the local firm talks | One of INT-01 to INT-04; which one is not in my notes | "Would you approve it?" page | 11 December 2026, after 02:39 and before 19:15, from memory *(corrected; it said 10 December, evening)* |
+| S-04 | A third CA from the local firm talks | One of INT-01 to INT-04 | "Would you approve it?" page | 11 December 2026, after 02:39 and before 19:15, from memory *(corrected; it said 10 December, evening)* |
+| S-05 | A fourth CA from the local firm talks | One of INT-01 to INT-04 | "Would you approve it?" page | 11 December 2026, after 02:39 and before 19:15, from memory *(corrected; it said 10 December, evening)* |
 | S-06 | A CA I had interviewed before, playing an owner. Whether they are also one of S-02 to S-05 is not in my notes | [INT-11](interviews/INT-11.md) | Monday cash note | Not stated; my notes reached the chat on 27 December 2026, 18:54 UTC |
 
 Two of the four people in S-02 to S-05 are CA interns (CA finalists), not qualified CAs (my answer on 11 December 2026); which two is not in my notes.
@@ -143,6 +155,8 @@ Step 14 asks for five sessions with people from the target profile, recorded as 
 
 ## Assumed by Claude
 
+- (28 December 2026, Pakistan time) "After 2:39 AM" comes from the page's record and the founder's answer. The upper limit, 19:15, is the time of the commit that wrote the sessions down. No exact time is known.
+- (28 December 2026, Pakistan time) The founder's answer names the page and the day for the four sessions together, not one by one.
 - (27 December 2026) The final account covers all five sessions of 10 December. I was asked about "the sessions of 10 December" together, not one by one.
 - (27 December 2026) "Pressed approve" means "Approve both reminders", the only approve button under the choice they tapped.
 - (27 December 2026) "The commercial one" is the job marked commercial, invoiced 18 days before.

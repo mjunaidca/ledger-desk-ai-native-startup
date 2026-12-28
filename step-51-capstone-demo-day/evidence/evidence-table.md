@@ -6,16 +6,16 @@
 
 | The step asks for | State | Evidence | What is missing, and who does it |
 | --- | --- | --- | --- |
-| `scale-gate.md`, three parts, with a second AI's review | Drafted | [scale-gate](../../venture/docs/scale-gate.md) | Decided: park until Part II is done, by 10 January. Codex read it before the fixes and again on 26 December ([who graded what](../NOTES.md#grades)). Its reports are kept outside Git |
+| `scale-gate.md`, three parts, with a second AI's review | Drafted | [scale-gate](../../venture/docs/scale-gate.md) | Decided: park until Part II is done, by 10 January. Codex read it before the fixes and again on 26 December ([who graded what](../NOTES.md#grades)). Its reviews are here, without the scores: [24 December](codex-review-2026-12-24.md), [26 December](codex-review-2026-12-26.md) |
 | `evidence-trail.md`, step 9 to now | Drafted | [evidence-trail](../../venture/docs/evidence-trail.md) | Nothing |
 | `three-questions.md` | Drafted | [three-questions](../../venture/docs/three-questions.md) | Nothing. The founder confirmed the step's pages on 26 December |
-| `universal-ai-application.md`, five tests | Drafted | [five tests](../../venture/docs/universal-ai-application.md) | The founder confirmed it on 26 December. Still open: a record of one made-up month from start to signature in Claude, and one in ChatGPT |
+| `universal-ai-application.md`, five tests | Drafted | [five tests](../../venture/docs/universal-ai-application.md) | The founder confirmed it on 26 December. Since then, on 27 December, Claude added the [record](months-in-each-app/README.md) of one made-up month from start to signature in each app, and changed test 1 to "shown in our tests" |
 | `next-90-days.md` | Done, 26 December | [next 90 days](../../venture/docs/next-90-days.md) | Nothing |
 | `traction.md` | Drafted; zero is valid | [traction](../../venture/docs/traction.md) | Update on the day of the tag |
 | Scale exit test answered in NOTES | Done, 26 December: no, not shown, no | [NOTES](../NOTES.md) | Nothing |
 | Required-reading paragraph | Done, 26 December | [NOTES](../NOTES.md) | Nothing |
 | Defence 7, up to ten minutes | Linked, 26 December | [recording](https://youtu.be/wX-77Mczcm8), [cues](../defence-7-cues.md), [plan](demo-plan.md) | Nothing |
-| Cross-tenant suite on the tagged commit | Done on 27 December, on the version now on production (`680dc900`): 84 checks, none wrong. That is `af88bb01`; everything merged after it is documents only. *(27 December 2026: the tag was made that day on `4c6d0af4`, and is made again on the commit you read this at.)* ([the versions](../NOTES.md#tenant-isolation)) | [the run](production-cross-tenant-680dc900.txt) | Nothing, unless the product changes before the tag |
+| Cross-tenant suite on the tagged commit | Done on 28 December, on the version now on production (`709df63d`): 84 checks, none wrong. That is `e24e4226`; everything merged after it is documents only. *(27 December 2026: the tag was made that day on `4c6d0af4`, and is made again on the commit you read this at.)* ([the versions](../NOTES.md#tenant-isolation)) | [the run](production-cross-tenant-709df63d.txt) | Nothing, unless the product changes before the tag |
 | "Done when", grades, practice, reflection | "Done when", practice score (8 of 10) and reflection done, 26 December | [NOTES](../NOTES.md) | Final grades: nobody has graded the step since the recording went in |
 | Main decision in the log | Done, 26 December | [Decision log](../../venture/docs/decision-log.md) | |
 

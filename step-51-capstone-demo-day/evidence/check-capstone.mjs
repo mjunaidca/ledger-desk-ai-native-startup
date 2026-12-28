@@ -15,7 +15,7 @@ const pages = [
 const gate = `${docs}/scale-gate.md`, trail = `${docs}/evidence-trail.md`, traction = `${docs}/traction.md`, tests = `${docs}/universal-ai-application.md`;
 const questions = `${docs}/three-questions.md`, ninety = `${docs}/next-90-days.md`, notes = `${step}/NOTES.md`, plan = `${step}/status-board-speed-plan.md`, demo = `${step}/evidence/demo-plan.md`;
 const funnel = `${docs}/funnel.md`, fleet = `${docs}/finance/fleet-and-price.md`, pricing = `${docs}/pricing.md`, costs = `${docs}/unit-economics.md`, launch = `${docs}/launch-gate.md`;
-const pilots = "venture/evidence/pilots/week-01.md", isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-680dc900.txt";
+const pilots = "venture/evidence/pilots/week-01.md", isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-709df63d.txt";
 const released = `${step}/evidence/last-release.md`, suite = `${step}/evidence/tests-last-release.txt`;
 const rehearsal = "step-29-the-worker-platform/evidence/staging/month-2026-12-21.txt", counted = `${step}/evidence/status-board/result.txt`;
 
@@ -83,7 +83,7 @@ const claims = {
     { says: /counts (\$[\d.]+) a month for all bills while no firm has started/, from: `${docs}/finance/model-output.md`, has: /^\| Bills, apart from the Claude plan \| (\$[\d.]+) \|/ },
   ],
   [notes]: [
-    { says: /^\| Production \| `(\w+)` \| `(\w+)`, build `(\w+)` \| One firm against another, (\d+) checks/, from: released, has: /^\| Commit and build stamp \| `(\w+)` \(pull request 53\), `(\w{8})\w+`[\s\S]*?^\| Version on production \| `(\w{8})-[\s\S]*?: (\d+) checks on this version/, read: ([commit, build, version, checks]) => [version, commit, build, checks] },
+    { says: /^\| Production \| `(\w+)` \| `(\w+)`, build `(\w+)` \| One firm against another, (\d+) checks/, from: released, has: /^\| Commit and build stamp \| `(\w+)` \(pull request 60\), `(\w{8})\w+`[\s\S]*?^\| Version on production \| `(\w{8})-[\s\S]*?: (\d+) checks on this version/, read: ([commit, build, version, checks]) => [version, commit, build, checks] },
     { says: /^\| Staging \| `(\w+)` \| `(\w+)`, build `\w+` \|/, from: released, has: /^\| Version on staging \| `(\w{8})-\S+, since [^|]* from commit `(\w+)`/ },
     { says: /^\| Staging, until [^|]*\| `(\w+)` \| `(\w+)`, build `(\w+)` \|/, from: "step-47-enterprise-ready/evidence/staging-26-dec.md", has: /^Version `(\w+)`, commit `(\w+)`, build stamp `(\w{8})\w+`/ },
     { says: /The product's own tests, in full on `(\w+)`/, from: suite, has: /^Commit (\w+)/ },
@@ -139,6 +139,18 @@ if (`${held + other} checks, ${other} not` !== run.match(/^\d+ checks, \d+ not/m
 const live = (read(released) ?? "").match(/^\| Version on production \| `(\w{8})-/m)?.[1];
 if (!live || !isolation.includes(live)) problems.push(`${isolation}: ${released} says version ${live}, so this run is for another one`);
 if (!/^Cross-tenant suite against production, https:\/\/ledger-desk-prod\./.test(run)) problems.push(`${isolation}: it doesn't say that it ran against production`);
+
+// Test 1 may say "shown" only while both records hold a whole month for each app, with no other app able to have made its calls.
+const [months, apps] = ["month", "app"].map((n) => read(`${step}/evidence/months-in-each-app/${n}-records.txt`) ?? "");
+const whole = ["the month is opened", "waiting_signature to waiting_approval", "becomes APPROVED, by a person", "becomes COMMITTED", "signed by the reviewer", "waiting_signature to finished"];
+if (/^\| 1\. It works where customers work \| \*\*Shown in our tests\*\*/m.test(read(tests) ?? "")) for (const [app, name] of [["ChatGPT", "ChatGPT"], ["Claude", "Claude (web, desktop or phone)"]]) {
+  const [month, calls] = [months, apps].map((t) => t.split("\n== ").find((part) => part.startsWith(`Made-up ${app} Month\n`)) ?? "");
+  let from = 0;
+  for (const words of whole) if ((from = month.indexOf(words, from)) < 0) { problems.push(`${tests}: the record of ${app}'s month doesn't show "${words}" in its place`); break; }
+  const made = calls.split("had a living token at that time:\n")[1]?.split("\n").filter((l) => l.startsWith("  ")).slice(1) ?? []; // the first call is the script's that made the firm
+  for (const tool of ["start_month", "answer_question", "what_needs_me"]) if (!made.some((l) => l.endsWith(`${tool}: ${name}`))) problems.push(`${tests}: no ${tool} by ${app} on record`);
+  if (made.some((l) => !l.endsWith(`: ${name}`))) problems.push(`${tests}: another app can have made a call in ${app}'s month`);
+}
 
 // The founder's lines: each must exist, and may be empty only until --filled.
 const OWN = [

@@ -2,6 +2,8 @@
 
 *Step 48, 24 December 2026. Drafted by Claude from the founder's corrections to our December emails, the [security page](../security/security-page.md) and the listing texts. The founder has not approved it yet. Claude follows the same rules through the [skill](../../skills/brand-voice/SKILL.md): change both together.*
 
+*(28 December 2026, Pakistan time: the line above is from 24 December and is out of date. The founder approved the wording on 26 December 2026, as the end of [messages.md](messages.md) and the [step's notes](../../../step-48-build-go-to-market/NOTES.md) record. That is not a yes to send anything.)*
+
 **In one line:** we sound like a careful accountant asking for help: polite, exact, and first to say what we don't know.
 
 ## The rules

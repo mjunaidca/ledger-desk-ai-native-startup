@@ -1,0 +1,4 @@
+2026-12-28T00:15:00Z to 2026-12-28T02:06:13Z events 704 { 'canceled POST /mcp': 190 } canceled wall ms: min 6008930 middle 6009970 max 6010019 { 'Claude-User': 190 } 
+other warnings, errors, 5xx: 0 []
+2026-12-27T20:00:00Z to 2026-12-28T00:15:00Z events 2000 { 'canceled POST /mcp': 173, 'canceled ': 1 } canceled wall ms: min 529216 middle 6009969 max 6010018 { 'Claude-User': 173, unknown: 1 } 
+other warnings, errors, 5xx: 0 []

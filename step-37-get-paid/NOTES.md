@@ -127,7 +127,7 @@ From files already in the repository. The lines above are as they were on 23 Dec
 
 - **Gilsdorf round:** the self-grade table above is the one Gilsdorf round for this step, by Claude: **7.5 out of 10**.
 - **Payments evidence:** [`venture/evidence/payments/`](../venture/evidence/payments/README.md) now exists. It holds no invoice, because no customer has paid and no firm has agreed to a price. It lists the test payments of 23 December 2026, each labelled as a test.
-- **Stripe's own message:** still not tried. The steps for the Mac are written in [`evidence/webhook/`](evidence/webhook/README.md), with a script that takes each of Stripe's two test secrets from the clipboard into a git-ignored file and refuses a live key. The script's test passes 13 of 13 and fails when each of four guards is taken out ([`guards-broken.txt`](evidence/webhook/guards-broken.txt)). It has not been run on a Mac.
+- **Stripe's own message, before 25 December 2026** (out of date, see the next line)**:** still not tried. The steps for the Mac are written in [`evidence/webhook/`](evidence/webhook/README.md), with a script that takes each of Stripe's two test secrets from the clipboard into a git-ignored file and refuses a live key. The script's test passes 13 of 13 and fails when each of four guards is taken out ([`guards-broken.txt`](evidence/webhook/guards-broken.txt)). It has not been run on a Mac.
 - **Stripe's own message, 25 December 2026:** tried, on staging in test mode, six deliveries in all ([record](evidence/webhook/stripe-own-message-2026-12-25.txt), [Stripe's list of the deliveries](evidence/webhook/stripe-deliveries-2026-12-25.jpg)). The line above is kept as it stood before.
 
 ## Added on 26 December 2026

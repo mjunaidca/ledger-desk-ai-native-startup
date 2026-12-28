@@ -74,6 +74,16 @@ To print the model again, in `venture/product`: `bash scripts/financial-model.sh
 | 10 | Odd inputs gave odd answers | **Fixed.** They are refused |
 | 11 | Two runs of the check script could delete each other's files | **Fixed** for the check script. *(27 December 2026: fixed for the report script too. It no longer writes a file, and two runs at once print the same report.)* |
 
+## What this step cost
+
+*(Added on 27 December 2026, only from what this step's files say. US dollars.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models by the product | None | The step changed no product code, and its tests call no model |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
 ## Grades
 
 Claude's own grade, on the drafts only, before my part and before Codex's review. Codex reviewed the step on 24 December, before the fixes above, and again on 26 December. Its second look found three numbers that disagreed and two wrong sums the tests let through. Those are repaired, and nobody has graded it since. Its reports quote our figures and stay outside Git.

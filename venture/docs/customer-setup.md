@@ -23,13 +23,13 @@ Our own steps for a pilot firm (contract, permission, first month) are in [onboa
 
 ## 3. Each person connects
 
-1. In the app's list of connectors, find Ledger Desk and press **Connect**.
+1. In the app's list of connectors, find Ledger Desk and press **Connect**. *(It is there once the administrator has added it, step 2. On your own Claude plan, add it yourself first: a custom connector with the address in step 2. Ledger Desk is not in Claude's public directory yet.)*
 2. Sign in on Ledger Desk's page, check the firm's name and press **Allow**.
 3. Ask: "Which clients do I have, and what needs me?"
 
 To leave, press the disconnect button on Ledger Desk's home page.
 
-## 4. The plugin (optional: a setup guide and two ready-made commands)
+## 4. The plugin (optional: a setup guide, a month-close guide and two ready-made commands)
 
 In Claude Code: `/plugin install ledger-desk --marketplace <owner>/<repository>`. The public repository doesn't exist yet, so this can't be done today.
 
@@ -40,7 +40,7 @@ Then say "help me set up Ledger Desk". The `get-started` skill takes the person 
 | What changed | What the firm does |
 | --- | --- |
 | Our server: tools, screens, rules | Nothing. The next question uses it. A new tool may ask for permission again |
-| The plugin's commands | Claude Code updates it by itself only if auto-update is on for that marketplace. For other people's marketplaces it is off by default: open `/plugin`, choose **Installed**, then update |
+| The plugin's commands and guides | Claude Code updates it by itself only if auto-update is on for that marketplace. For other people's marketplaces it is off by default: open `/plugin`, choose **Installed**, then update |
 | The ChatGPT listing | We send a new version for review first |
 
 Each plugin version is in its [changelog](../plugin/CHANGELOG.md).
@@ -61,5 +61,6 @@ First on staging, 24 December 2026, by scripts and Claude Code with made-up firm
 
 ## Assumed by Claude
 
+- (28 December 2026) Ledger Desk is taken as not listed yet, because no record here shows that Claude's directory accepted it.
 - "A new tool may ask for permission again" is how these apps usually behave; not checked.
 - The walk-through uses Claude first, because ChatGPT needs the listing.

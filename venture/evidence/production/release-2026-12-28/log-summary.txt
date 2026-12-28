@@ -1,0 +1,43 @@
+events read: 704 from 2026-12-28T00:15:26.546Z to 2026-12-28T02:06:12.988Z
+{
+  info: 596,
+  'http 200': 277,
+  'mcp-client': 76,
+  'http 202': 19,
+  'http 404': 10,
+  'http 308': 4,
+  'http 403': 46,
+  span: 16,
+  mcp_call: 16
+}
+warnings, errors, 5xx, or runs that did not end ok: 190
+00:29:07 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:29:18 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:29:39 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:29:50 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:30:13 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:30:24 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:32:25 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:32:57 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:33:05 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:33:22 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:33:31 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:33:37 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:33:41 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:33:54 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:34:11 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:34:13 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:34:47 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:35:26 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:35:58 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:36:25 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:36:57 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:37:31 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:38:03 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:38:36 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:39:11 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:39:59 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:40:31 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:41:17 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:41:17 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}
+00:41:49 info canceled  {"level":"info","message":"POST https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"}

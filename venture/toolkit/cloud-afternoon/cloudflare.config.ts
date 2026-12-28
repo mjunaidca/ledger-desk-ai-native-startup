@@ -8,6 +8,8 @@ export default defineConfig({
 	worker: {
 		name: "ledger-desk-toolkit",
 		compatibilityDate: "2026-12-03",
+		// Lets the Worker use Node's own functions. Not needed: from the date 2026-08-04 Cloudflare switches them on by itself.
+		// Kept because this is the code that was deployed (step 5 NOTES, 28 December 2026).
 		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "src/index.ts",
 		env: {

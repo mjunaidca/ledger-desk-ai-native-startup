@@ -10,8 +10,8 @@ Sources, opened that day: [plugin guidelines](https://developers.openai.com/apps
 | The listing says nothing about price, free trials or offers (1.3) | [Drafted](listing.md) without any | Meets, as drafted |
 | No trial or demo plugins (1.2) | No real firm uses the product yet, and production takes no real client data until a lawyer has read the privacy notice | **Risk** |
 | Published by a verified person or business (2.1) | Founder to confirm | Ask |
-| Published privacy policy with data types, purposes, recipients, how long kept, and choices (4) | Written for the made-up client; not live. The founder chose no lawyer until real books | Waits for the release |
-| Public website, support, privacy and terms addresses | All four written, on staging; not on production. Support has a contact form | **Gap** |
+| Published privacy policy with data types, purposes, recipients, how long kept, and choices (4) | Live on [production](https://ledger-desk-prod.mr-junaid-ca.workers.dev/privacy) (opened 27 December 2026), written for the made-up client. The founder chose no lawyer until real books | Live, not read by a lawyer |
+| Public website, support, privacy and terms addresses | On production: [support](https://ledger-desk-prod.mr-junaid-ca.workers.dev/support), with a contact form, [privacy](https://ledger-desk-prod.mr-junaid-ca.workers.dev/privacy) and [terms](https://ledger-desk-prod.mr-junaid-ca.workers.dev/terms) answered on 27 December 2026 | Met, as far as Claude can see |
 | Reviewer account that works at once, with sample data and no code, email link or second step | Sign-in is by password, so this is possible. Approving needs a passkey, which a reviewer won't have; no tool approves, so it should not block them | To make and try |
 | Proof that we control the server's address | The server can answer with OpenAI's word; the word comes at submission | Built |
 | Read-only, destructive and open-world marks set on every tool (6.3) | All three are set. Whether each is right is still to be checked | Check |
@@ -26,4 +26,5 @@ The step's README asks that an unpaid firm's call "returns the payment link". Cl
 ## Assumed by Claude
 
 - Our billing page counts as a page that starts a purchase, because the owner agrees to the price there.
-- "None of the four is published" comes from searching our web pages' code, not from looking for pages elsewhere.
+- (27 December 2026) The pages were opened, and found to answer; their words were not read again against OpenAI's rules that day.
+- "None of the four is published", which this page said on 24 December and no longer does, came from searching our web pages' code, not from looking for pages elsewhere.

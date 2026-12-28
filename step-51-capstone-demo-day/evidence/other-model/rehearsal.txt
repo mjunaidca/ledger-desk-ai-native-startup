@@ -1,0 +1,38 @@
+Free rehearsal, 27 December 2026, about 23:03 UTC, on main aa679072 with second-model-on-aa679072.patch added. Every answer is made up by the test itself:
+no AI model was asked and nothing was paid. LIVEEDGESPEND is what the made-up answers would have cost, not money spent.
+
+ ✓ knows who it asks
+ ✓ sim-101
+ ✓ sim-102
+ ✓ sim-103
+ ✓ sim-104
+ ✓ sim-105
+ ✓ sim-106
+ ✓ sim-107
+ ✓ sim-108
+ ✓ sim-109
+ ✓ sim-110
+ ✓ sim-111
+ ✓ sim-112
+ ✓ sim-113
+ × sim-114
+ ✓ sim-115
+ ✓ sim-116
+ ✓ sim-117
+ ✓ sim-118
+ ✓ sim-119
+ ✓ sim-120
+ ✓ sim-121
+ ✓ sim-122
+ ✓ sim-123
+ ✓ sim-124
+ ✓ sim-125
+ ✓ sim-126
+ ✓ sim-127
+ ✓ sim-128
+ ✓ sim-129
+LIVEEDGESPEND {"requests":180,"usd":0.33120000000000077,"bytesSent":9131358,"largestRequestBytes":59122,"mostOneRequestCouldCostUsd":0.2235708,"tokens":{"input":180000,"cacheRead":0,"output":18000}}
+LIVEEDGEDRY nothing was sent to a model, so there is nothing to record
+ ✓ sim-130
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 30 passed (31)

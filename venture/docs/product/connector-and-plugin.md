@@ -24,7 +24,7 @@ It never approves, posts, signs or moves money. If you ask, it gives you the lin
 
 ## The plugin
 
-For Claude Code: the connector, a setup guide and two commands, `/ledger-desk:close-status` and `/ledger-desk:open-questions`. It holds no key and no client data. *Its public repository doesn't exist yet, so it can't be installed today, and Ledger Desk is not in Claude's or ChatGPT's directory.*
+For Claude Code: the connector, a setup guide, a month-close guide and two commands, `/ledger-desk:close-status` and `/ledger-desk:open-questions`. It holds no key and no client data. *Its public repository doesn't exist yet, so it can't be installed today, and Ledger Desk is not in Claude's or ChatGPT's directory.*
 
 ## Assumed by Claude
 

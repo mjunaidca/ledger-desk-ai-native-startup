@@ -548,7 +548,8 @@ A second AI has not graded Stages 9 and 10. What is left for 9 or 10 is mine: th
 | What | Cost | Source |
 | --- | --- | --- |
 | Tests | No model call: recorded answers only | this step's `NOTES.md` |
-| Other calls to AI models and paid services | Not recorded | Nothing in this step's files gives a figure |
+| The fifty jobs on real models: seven full runs and four small trials, 12 December 2026 | About $2.18, at list prices | [The cost report](../venture/product/docs/cost-report.md). *(Corrected on 27 December 2026: this row said that no file gives a figure. The "about 1.65" further up is the first five runs only.)* |
+| Other calls to AI models and paid services | Not recorded | No other figure was found in this step's files |
 | Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
 | Hosting, database and GitHub | Not recorded | Not split by step |
 

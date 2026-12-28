@@ -6,7 +6,8 @@ import { breakChecks } from "../../step-50-the-company-story/evidence/break-chec
 
 const check = "step-51-capstone-demo-day/evidence/check-capstone.mjs", docs = "venture/docs";
 const gate = `${docs}/scale-gate.md`, trail = `${docs}/evidence-trail.md`, tests = `${docs}/universal-ai-application.md`;
-const isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-680dc900.txt", demo = "step-51-capstone-demo-day/evidence/demo-plan.md";
+const isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-709df63d.txt", demo = "step-51-capstone-demo-day/evidence/demo-plan.md";
+const apps = "step-51-capstone-demo-day/evidence/months-in-each-app";
 const notes = "step-51-capstone-demo-day/NOTES.md", released = "step-51-capstone-demo-day/evidence/last-release.md", suite = "step-51-capstone-demo-day/evidence/tests-last-release.txt";
 breakChecks(check, [
   ["the $37 price becomes $370", gate, "$37 above", "$370 above", 'says "'],
@@ -21,7 +22,7 @@ breakChecks(check, [
   ["the demo names another firm", demo, "Made-up Test Firm 29", "Made-up Test Firm 30", "firm 30"],
   ["the demo's client is not the one that ran", demo, /^\| Client \| `\w+`/m, "| Client | `nobody`", 'says "nobody"'],
   ["production moved on, and the notes and the run didn't", released, /^\| Version on production \| `\w{8}/m, "| Version on production | `0123abcd", "so this run is for another one"],
-  ["the notes name another build for production", notes, "`af88bb01`, build `6a2b98c6`", "`af88bb01`, build `ffffffff`", 'says "ffffffff"'],
+  ["the notes name another build for production", notes, "`e24e4226`, build `59bb288a`", "`e24e4226`, build `ffffffff`", 'says "ffffffff"'],
   ["the isolation run was staging's", isolation, "https://ledger-desk-prod.", "https://ledger-desk-staging.", "ran against production"],
   ["the clean test run is gone", suite, "", null, "does not exist"],
   ["a new figure with no source", gate, "**Ledger Desk has 0 customers", "It saves 40% of a reviewer's time. **Ledger Desk has 0 customers", '"40%" has no source'],
@@ -30,6 +31,9 @@ breakChecks(check, [
   ["the founder's line is gone", gate, "**My final decision, and why:**", "**The decision:**", "the founder's line is gone"],
   ["the day for going back to Launch moves on one page only", `${docs}/launch-gate.md`, "the day is now **28 February 2027**", "the day is now **31 March 2027**", 'says "31 march"'],
   ["the day for asking 10 people moves on one page only", `${docs}/gtm/pipeline.md`, "and 10 people by 31 January (10 January before)", "and 10 people by 15 February (10 January before)", 'says "15 february"'],
+  ["ChatGPT's month was never signed", `${apps}/month-records.txt`, "10 balances signed by the reviewer", "nothing signed", "the record of ChatGPT's month doesn't show"],
+  ["another app can have answered in Claude's month", `${apps}/app-records.txt`, "answer_question: Claude (web, desktop or phone)", "answer_question: Claude Code or Claude (web, desktop or phone)", "another app can have made a call in Claude's month"],
+  ["the record of the two months is gone", `${apps}/month-records.txt`, "", null, "doesn't show"],
   ["an email address", trail, "## Assumed by Claude", `${["someone", "example.test"].join("@")}\n\n## Assumed by Claude`, "an email address"],
   ["no list of assumptions", trail, "## Assumed by Claude", "## Notes", "no list of assumptions"],
 ]);

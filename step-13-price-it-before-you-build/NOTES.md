@@ -86,6 +86,8 @@ This step started on 7 December 2026 with none of the five interviews its README
 
 "I'd talk to five real owners before I set a price, and I'd test each page on one real person before I build more."
 
+*Added on 28 December 2026, Pakistan time:* eleven interview files exist now. None gives a price for a month of books, so the prices still quote no interview. What five of the talks do say about paying is listed, with links, at the top of [first-price.md](../venture/docs/first-price.md).
+
 ## Assumed by Claude (25 December 2026)
 
 - "Practice: 9 of 10" is the same score that this section recorded as "Score: 9 of 10".

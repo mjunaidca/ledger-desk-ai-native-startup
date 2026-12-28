@@ -112,6 +112,8 @@ The Idea stage's exit criteria in [*The Founder's Playbook*](https://claude.com/
 
 ## 3. The decision
 
+*(Note added on 27 December 2026; the decision and its date are unchanged.)* **This gate was decided before the time I had given its evidence was up.** My first plan was to choose on 19 December, when the count of replies would end, and gate 3 left room for signals until 23 December. On 11 December, 132 firms had a first message, 89 of them heating and air firms out of the 200 that the step 7 rule asks for, and the outreach was paused. So "not passed" for gate 3 means no signal in the first four days after the first message, not after the full time. Nothing was counted after that day. The four CAs' sessions, which the gate uses, were on the same day as the decision ([dates corrected](../evidence/prototype-sessions.md#when-s-02-to-s-05-took-place-corrected-on-28-december-2026-pakistan-time)).
+
 **Decided by me on 11 December 2026: pivot.** Before deciding I asked Claude for its view on each exit; it recommended a service first. The decision below is mine, and it is not the one Claude recommended.
 
 - **Decision (my words, 11 December 2026):** "A tie-out layer that sits on top of a client's books. Every month it proves each balance-sheet account against an outside document and shows the reviewer only the balances that don't agree.

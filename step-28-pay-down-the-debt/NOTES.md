@@ -53,6 +53,12 @@ On 21 December 2026, after pull request #2 was merged, commit `88dacd2` was depl
 - **Production:** `/mcp` without sign-in answers 401 ([`prod-smoke.txt`](../venture/evidence/production/deploy-2026-12-21-step-28/prod-smoke.txt)); cross-tenant suite 84 checks, 0 not as they should be ([`cross-tenant-2026-12-21.txt`](../venture/evidence/production/cross-tenant-2026-12-21.txt)); no errors in the 408 log entries read ([`prod-logs.txt`](../venture/evidence/production/deploy-2026-12-21-step-28/prod-logs.txt)).
 - **Not done on production:** no month was run and the 413 was not tried signed in; both were checked on staging only.
 
+## What became of sprints 2 and 3 (added 28 December 2026, Pakistan time)
+
+- **The other `catch` lines** (sprint 2): Claude read all of them on 25 December, 69 by then, and repaired 14 that hid an error, each with a test that failed first ([the list](../venture/product/docs/catch-lines-review.md)). Another 14 still don't name the kind of error, and the list says why. My own reading, the last line of these notes, is still to do.
+- **The cross-tenant suite from CI after each deploy** (sprint 3): not done. It is still run by hand after a release; on 27 December it passed, 84 checks with none wrong.
+- **CI has eight boundary checks today** (B1 to B8), and the rule that `main` takes nothing without the green check was still active on GitHub on 28 December.
+
 ## Practice questions
 
 Answered alone on 21 December 2026, before opening the answers.
@@ -107,6 +113,7 @@ Run the tests on a clean machine earlier, since GitHub found a test tied to my M
 
 ## Assumed by Claude
 
+- (28 December 2026, Pakistan time) The 69, the 14 and the 14 are the counts in `catch-lines-review.md`; the lines were not counted again.
 - An error's name and code never hold customer data.
 - Every SQL file locked on the base branch has already run in production.
 - "Ten times the load" is about ten firms; no load test was run.

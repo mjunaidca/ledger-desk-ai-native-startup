@@ -117,6 +117,17 @@ Cloudflare made `cf` 1.0 its recommended CLI on 8 December 2026, and the academy
   - It is still live. To delete it, run `npx cf workers delete ledger-desk-dev` from `venture/product`; that is my call to make.
 - **Local state moved.** `cf dev` keeps its local Durable Object state in `.cloudflare/state`, not `.wrangler/state`, so conversations stored locally on 8 December under Wrangler are not seen by `cf dev`. They are still in `.wrangler/state`, which nothing deletes.
 
+## What became of my two triggers (added 28 December 2026, Pakistan time)
+
+My choice of Pi Durable came with two things that would change it. Neither has been tested in the form I wrote.
+
+| Trigger | What there is | Result |
+| --- | --- | --- |
+| Pi resumes fewer than 7 of 10 killed runs at step 29 | No file of step 29 records ten killed runs. Killing was tested elsewhere: a kill after an entry was posted ([step 18](../step-18-build-the-durable-worker/NOTES.md)), and a post cut off in three ways ([step 19](../step-19-workers-delegate-workflows-execute/NOTES.md)). In each the entry was in the books once or not at all | **Not measured.** No count out of ten exists |
+| A Pi tool can't stream a chart into Claude after 3 days at step 38 | The screens and charts of [step 38](../step-38-generative-ui/NOTES.md) opened in Claude and ChatGPT. They are MCP Apps screens that the app draws from a finished answer | **The question changed.** No chart was streamed, and nobody tried to |
+
+So Pi stays because nothing has spoken against it, not because it passed the ten kills. The `ledger-desk-dev` Worker from the port is still there and still answers 404 on every address tried.
+
 ## What this step cost
 
 *(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
@@ -163,6 +174,7 @@ Answered on my own, without AI. Score: 10 out of 10. Misses: none (all ten are D
 
 ## Assumed by Claude
 
+- (28 December 2026, Pakistan time) "No file records it" comes from searching the notes and evidence of steps 18, 19, 29, 35 and 38 for the words, not from running anything.
 - 25 December 2026: that "no staging or production Worker yet" was true on 12 December and is settled by step 20's two Workers; Claude read the addresses in step 20's notes and did not call them today.
 - 25 December 2026: that the learn-next tracker is current for the step 00 retake and the effort-level test. I was not asked whether either has been done since.
 
