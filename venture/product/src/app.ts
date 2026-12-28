@@ -12,6 +12,7 @@
 import { holdingCheck } from "./prepare/reclassify";
 import { keepSentFile } from "./deletion/conversation-files";
 import { evidenceKey, evidenceKeyOrNull } from "./platform/evidence-key";
+import { papersFor } from "./month/paper-questions";
 import type { FirmCoordinator } from "./month/coordinator";
 import { addSampleClient, sampleMonth } from "./sample/add";
 import { apiV1 } from "./api/v1";
@@ -337,9 +338,11 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             // The founder's decision (18 December 2026): a holding account with an open question is not signed; the page shows the questions.
             const check = await holdingCheck({ door, store, ...(lessons ? { suggest: lessons } : {}) }, { userId: c.reviewerId, firmId, roles: ["reviewer"], kind: "human" }, { clientId: c.clientId, month: c.month });
             const holding = { openQuestions: check.questions, held: [...check.held], notEmpty: check.notEmpty, ...(check.notChecked ? { holdingNotChecked: check.notChecked } : {}) };
+            // 28 December 2026: the same read as the month makes before it takes a signature.
+            const papers = await papersFor(store, { firmId, clientId: c.clientId, month: c.month });
             // Codex, 25 December 2026, finding 2: the page lists what this very link was made for, never all that waits now.
             const linked = (await coordinator(firmId).linkItems(token)) ?? {};
-            return describeLink(c, { linked, workpapers, proposals, accounts, ...holding, reporters, documents: kept.map((d) => ({ documentId: d.documentId, name: d.name, sha256: d.sha256, from: d.sentBy ? senders.get(d.sentBy)! : null })), ...(said !== undefined ? { said } : {}) });
+            return describeLink(c, { linked, workpapers, proposals, accounts, ...holding, papers, reporters, documents: kept.map((d) => ({ documentId: d.documentId, name: d.name, sha256: d.sha256, from: d.sentBy ? senders.get(d.sentBy)! : null })), ...(said !== undefined ? { said } : {}) });
           },
         });
 
