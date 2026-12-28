@@ -6,7 +6,7 @@ import { breakChecks } from "../../step-50-the-company-story/evidence/break-chec
 
 const check = "step-51-capstone-demo-day/evidence/check-capstone.mjs", docs = "venture/docs";
 const gate = `${docs}/scale-gate.md`, trail = `${docs}/evidence-trail.md`, tests = `${docs}/universal-ai-application.md`;
-const isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-709df63d.txt", demo = "step-51-capstone-demo-day/evidence/demo-plan.md";
+const isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-63575f48.txt", demo = "step-51-capstone-demo-day/evidence/demo-plan.md";
 const apps = "step-51-capstone-demo-day/evidence/months-in-each-app";
 const notes = "step-51-capstone-demo-day/NOTES.md", released = "step-51-capstone-demo-day/evidence/last-release.md", suite = "step-51-capstone-demo-day/evidence/tests-last-release.txt";
 breakChecks(check, [
@@ -22,7 +22,7 @@ breakChecks(check, [
   ["the demo names another firm", demo, "Made-up Test Firm 29", "Made-up Test Firm 30", "firm 30"],
   ["the demo's client is not the one that ran", demo, /^\| Client \| `\w+`/m, "| Client | `nobody`", 'says "nobody"'],
   ["production moved on, and the notes and the run didn't", released, /^\| Version on production \| `\w{8}/m, "| Version on production | `0123abcd", "so this run is for another one"],
-  ["the notes name another build for production", notes, "`e24e4226`, build `59bb288a`", "`e24e4226`, build `ffffffff`", 'says "ffffffff"'],
+  ["the notes name another build for production", notes, "`17fd8bd2`, build `594d2393`", "`17fd8bd2`, build `ffffffff`", 'says "ffffffff"'],
   ["the isolation run was staging's", isolation, "https://ledger-desk-prod.", "https://ledger-desk-staging.", "ran against production"],
   ["the clean test run is gone", suite, "", null, "does not exist"],
   ["a new figure with no source", gate, "**Ledger Desk has 0 customers", "It saves 40% of a reviewer's time. **Ledger Desk has 0 customers", '"40%" has no source'],

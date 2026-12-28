@@ -1,0 +1,21 @@
+== ledger-desk-prod.mr-junaid-ca.workers.dev 2026-12-28T06:14:26Z build 594d23935847eb6526ed1f501a888d3a
+http GET / 308 https://ledger-desk-prod.mr-junaid-ca.workers.dev/ 0.697540
+http GET /sign-in 308 https://ledger-desk-prod.mr-junaid-ca.workers.dev/sign-in 0.675029
+http GET /build.txt 308 https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt 0.898837
+http GET /api/build 308 https://ledger-desk-prod.mr-junaid-ca.workers.dev/api/build 0.317960
+http GET /assets/index-BusageOr.js 200  0.082182
+http GET /assets/index-BeTodeyV.css 200  0.040684
+http POST 403 0.873742
+http POST 403 0.234606
+http POST 403 0.233735
+http POST 403 0.614920
+http POST 403 0.226956
+HTTP/2 200 
+strict-transport-security: max-age=15552000
+content-security-policy: frame-ancestors 'none'
+x-content-type-options: nosniff
+x-frame-options: DENY
+HTTP/2 200 
+content-type: text/javascript
+strict-transport-security: max-age=15552000
+x-content-type-options: nosniff

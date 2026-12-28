@@ -64,7 +64,7 @@ For the next release: a question about a paper holds the signature until it is a
 
 ## Repaired on 28 December 2026: the first of the two
 
-An open question about a paper now holds the signature until the reviewer writes what happens to it ([on staging](signature-repair/README.md)). The free run on made-up answers now gives **5 of 5 months and 58 of 58 checks**; on `e24e4226` it gave 4 of 5 and 56 of 58 ([output](dry-run-2026-12-28.txt)). That shows the product's part. The paid run with the real model was not repeated, so its score stays 4 of 5, not a pass.
+An open question about a paper now holds the signature until the reviewer writes what happens to it ([on staging](signature-repair/README.md)). It is live on production since 06:14 UTC. The free run on made-up answers now gives **5 of 5 months and 58 of 58 checks**; on `e24e4226` it gave 4 of 5 and 56 of 58 ([output](dry-run-2026-12-28.txt)). Those answers are written by hand, so it shows our code and not the AI. **The set's result stays the paid one, 4 of 5, not a pass**: the run with the real model was not repeated.
 
 The second is still open: a paper that is already in the books can still bring a question. It now holds the signature until the reviewer closes it or writes a few words. A first version let the AI close such a paper when our code found an entry of the same date and amount. It was left out, because a real second purchase can match too.
 
