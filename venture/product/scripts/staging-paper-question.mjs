@@ -50,7 +50,7 @@ try {
   if (made.status !== 200) throw new Error(`The firm was not made: ${made.status}`);
   await useFirm(owner, FIRM);
   await addPasskey(owner);
-  await owner.page.goto(`${BASE}/`);
+  await owner.page.goto(`${BASE}/?view=settings`);
   await owner.page.getByRole("button", { name: "I also review and sign (touch your passkey)" }).click();
   await owner.page.waitForLoadState("load");
   await wait(4000);
