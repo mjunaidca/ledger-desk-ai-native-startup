@@ -1,4 +1,6 @@
-# The last production release, 28 December 2026
+# The first production release of 28 December 2026
+
+*A second one followed the same day: [its record](../release-2026-12-28-signature/README.md).*
 
 Written by Claude from the Mac's report. All people, firms and clients here are made up. Times are UTC.
 
@@ -26,7 +28,7 @@ From 00:15:50 to 00:16:25 Cloudflare refused the deploy with "Script startup exc
 
 - Not tried on production: the three questions in Claude Code. They were asked [on staging](../../staging-2026-12-27/a71b28ae/README.md), with the same files.
 - The 84 checks call no model and use two rehearsal firms.
-- A month can still be signed while a question about a paper has no answer ([open list](../../../../step-46-the-company-runs-on-workers/evidence/codex-release-review/open-list.md)).
+- On this version a month can be signed while a question about a paper has no answer. The [release after it](../release-2026-12-28-signature/README.md) repairs that ([open list](../../../../step-46-the-company-runs-on-workers/evidence/codex-release-review/open-list.md)).
 
 ## Assumed by Claude
 

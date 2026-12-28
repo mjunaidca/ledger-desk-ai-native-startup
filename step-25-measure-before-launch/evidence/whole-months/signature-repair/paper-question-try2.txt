@@ -1,0 +1,4 @@
++   0s staging https://ledger-desk-staging.mr-junaid-ca.workers.dev, build 594d23935847eb6526ed1f501a888d3a, firm "Made-up Paper Question Firm 2", client mock_sample_2, month 2026-11
++  17s FAIL a question about the made-up receipt is kept (null)
++  17s STOPPED: No question, so there is nothing to show.
++  17s STOPPED before the end, 2 FAILED until then

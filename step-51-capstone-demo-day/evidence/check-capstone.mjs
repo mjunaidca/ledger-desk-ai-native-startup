@@ -15,7 +15,7 @@ const pages = [
 const gate = `${docs}/scale-gate.md`, trail = `${docs}/evidence-trail.md`, traction = `${docs}/traction.md`, tests = `${docs}/universal-ai-application.md`;
 const questions = `${docs}/three-questions.md`, ninety = `${docs}/next-90-days.md`, notes = `${step}/NOTES.md`, plan = `${step}/status-board-speed-plan.md`, demo = `${step}/evidence/demo-plan.md`;
 const funnel = `${docs}/funnel.md`, fleet = `${docs}/finance/fleet-and-price.md`, pricing = `${docs}/pricing.md`, costs = `${docs}/unit-economics.md`, launch = `${docs}/launch-gate.md`;
-const pilots = "venture/evidence/pilots/week-01.md", isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-709df63d.txt";
+const pilots = "venture/evidence/pilots/week-01.md", isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-63575f48.txt";
 const released = `${step}/evidence/last-release.md`, suite = `${step}/evidence/tests-last-release.txt`;
 const rehearsal = "step-29-the-worker-platform/evidence/staging/month-2026-12-21.txt", counted = `${step}/evidence/status-board/result.txt`;
 
@@ -83,7 +83,7 @@ const claims = {
     { says: /counts (\$[\d.]+) a month for all bills while no firm has started/, from: `${docs}/finance/model-output.md`, has: /^\| Bills, apart from the Claude plan \| (\$[\d.]+) \|/ },
   ],
   [notes]: [
-    { says: /^\| Production \| `(\w+)` \| `(\w+)`, build `(\w+)` \| One firm against another, (\d+) checks/, from: released, has: /^\| Commit and build stamp \| `(\w+)` \(pull request 60\), `(\w{8})\w+`[\s\S]*?^\| Version on production \| `(\w{8})-[\s\S]*?: (\d+) checks on this version/, read: ([commit, build, version, checks]) => [version, commit, build, checks] },
+    { says: /^\| Production \| `(\w+)` \| `(\w+)`, build `(\w+)` \| One firm against another, (\d+) checks/, from: released, has: /^\| Commit and build stamp \| `(\w+)` \(pull request 62\), `(\w{8})\w+`[\s\S]*?^\| Version on production \| `(\w{8})-[\s\S]*?: (\d+) checks on this version/, read: ([commit, build, version, checks]) => [version, commit, build, checks] },
     { says: /^\| Staging \| `(\w+)` \| `(\w+)`, build `\w+` \|/, from: released, has: /^\| Version on staging \| `(\w{8})-\S+, since [^|]* from commit `(\w+)`/ },
     { says: /^\| Staging, until [^|]*\| `(\w+)` \| `(\w+)`, build `(\w+)` \|/, from: "step-47-enterprise-ready/evidence/staging-26-dec.md", has: /^Version `(\w+)`, commit `(\w+)`, build stamp `(\w{8})\w+`/ },
     { says: /The product's own tests, in full on `(\w+)`/, from: suite, has: /^Commit (\w+)/ },

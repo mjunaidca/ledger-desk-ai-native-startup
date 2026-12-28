@@ -62,6 +62,12 @@ One paid run on the release commit `e24e4226`, 27 December 2026, 23:49 UTC, Clau
 
 For the next release: a question about a paper holds the signature until it is answered, and a paper that needs no entry is closed without asking anyone. The first without the second would stop month 2 for nothing.
 
+## Repaired on 28 December 2026: the first of the two
+
+An open question about a paper now holds the signature until the reviewer writes what happens to it ([on staging](signature-repair/README.md)). It is live on production since 06:14 UTC. The free run on made-up answers now gives **5 of 5 months and 58 of 58 checks**; on `e24e4226` it gave 4 of 5 and 56 of 58 ([output](dry-run-2026-12-28.txt)). Claude wrote those answers in advance, so it shows our code and not the AI. **The set's result stays the paid one, 4 of 5, not a pass**: the run with the real model was not repeated.
+
+The second is still open: a paper that is already in the books can still bring a question. It now holds the signature until the reviewer closes it or writes a few words. A first version let the AI close such a paper when our code found an entry of the same date and amount. It was left out, because a real second purchase can match too.
+
 ## What this doesn't show
 
 - Five months are a small set, and they are ones Claude thought of. Real papers are messier.

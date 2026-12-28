@@ -1,6 +1,6 @@
 # The second release of 27 December 2026
 
-*A newer one is live now: [the last release](last-release.md).*
+*Newer ones followed: [the first of 28 December](release-28-dec-first.md) and [the last release](last-release.md).*
 
 *Written by Claude from the reports of the release.*
 

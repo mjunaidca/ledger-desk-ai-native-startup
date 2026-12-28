@@ -111,12 +111,15 @@ From the cloud thread. My first answers as I wrote them, then my final picks (mi
 
 ## What this step cost
 
-*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+*(25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today. The rows of 27 and 28 December were added on 28 December.)*
 
 | What | Cost | Source |
 | --- | --- | --- |
 | One real month with live Claude, Made-up Test Firm 7 | $0.031783 | this step's `NOTES.md`: checked by hand call by call against the firm's own spending figure |
-| **Recorded in all** | **$0.031783** | The row above |
+| Five whole months, one paid run, 27 December 2026 | $0.5049 | `evidence/whole-months/README.md` |
+| Two months on staging for the signature repair, 28 December 2026 | $0.063799 | `evidence/whole-months/signature-repair/README.md`: the firms' own count, at list price |
+| Three connector checks on GitHub for that release | $1.4422 | `step-51-capstone-demo-day/evidence/last-release.md` |
+| **Recorded in all** | **$2.042682** | The rows above |
 | Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
 | Hosting, database and GitHub | Not recorded | Not split by step |
 
@@ -142,7 +145,7 @@ Gilsdorf rounds (Claude's, 19 December 2026): 9 out of 10 in round 1, then 10 ou
 
 **Round 2 (Claude's, 19 December 2026, after my two items):** Builds what the step asks 2 (I read the survey and OK'd it; my "what I would do differently" line is in). NOTES in my own words 1 (that line is mine). **Total 10.** Still open, and not a checklist item: a chat turn has not run live on staging (in the learn-next tracker).
 
-**Whole months, 27 December 2026:** five made-up months from the papers to ready for signature, with the answers and the pass mark fixed before the run: `evidence/whole-months/README.md`. Claude wrote the cases; no expert has checked them. One paid run ($0.5049): 4 of 5 months right, 56 of 58 checks, and **not a pass** by that mark. Month 5 missed: a month can be signed while a question about a paper has no answer, a fault in the product for the next release. Month 2 counted as right, but the worker asked a question it didn't need to.
+**Whole months, 27 December 2026:** five made-up months from the papers to ready for signature, with the answers and the pass mark fixed before the run: `evidence/whole-months/README.md`. Claude wrote the cases; no expert has checked them. One paid run ($0.5049): 4 of 5 months right, 56 of 58 checks, and **not a pass** by that mark. Month 5 missed: a month can be signed while a question about a paper has no answer, a fault in the product for the next release. Month 2 counted as right, but the worker asked a question it didn't need to. **Repaired on 28 December:** an open question about a paper holds the signature until the reviewer writes what happens to it. It passed on staging and is live on production since 06:14 UTC that day: `evidence/whole-months/signature-repair/README.md`. **The set's result stays 4 of 5, not a pass.** Beside it, a free run without a model, on answers Claude wrote in advance, now gives 5 of 5: that shows our code, not the AI. The paid run with the real model was not repeated.
 
 ## Assumed by Claude
 

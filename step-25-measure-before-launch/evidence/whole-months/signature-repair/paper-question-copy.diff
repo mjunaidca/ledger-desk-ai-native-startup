@@ -1,0 +1,13 @@
+diff --git a/venture/product/scripts/staging-paper-question.mjs b/venture/product/scripts/staging-paper-question.mjs
+index 49d5ce1..c9a6477 100644
+--- a/venture/product/scripts/staging-paper-question.mjs
++++ b/venture/product/scripts/staging-paper-question.mjs
+@@ -50,7 +50,7 @@ try {
+   if (made.status !== 200) throw new Error(`The firm was not made: ${made.status}`);
+   await useFirm(owner, FIRM);
+   await addPasskey(owner);
+-  await owner.page.goto(`${BASE}/`);
++  await owner.page.goto(`${BASE}/?view=settings`);
+   await owner.page.getByRole("button", { name: "I also review and sign (touch your passkey)" }).click();
+   await owner.page.waitForLoadState("load");
+   await wait(4000);
