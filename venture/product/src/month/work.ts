@@ -11,7 +11,8 @@ import type { Approval, DoorStore } from "../dsor/store";
 import type { Caller, Door, DoorErr, EntryInput, LedgerLine, Proposal } from "../dsor/types";
 import { findMisfiled, type HoldingCheck, holdingCheck } from "../prepare/reclassify";
 import { isWritten, unanswered as unansweredItems } from "../approval/outcomes";
-import { countOpen, handOverItems, itemsToAnswer, openKey } from "./end-state";
+import { handOverItems, openKey } from "./end-state";
+import { allToAnswer, countAll, type PaperQuestion, papersFor } from "./paper-questions";
 import { proveMonth, recheckWorkpaper } from "../prove/prove";
 import type { SourceDocument, Workpaper } from "../prove/types";
 import { FINAL } from "../ssor/case-file";
@@ -536,7 +537,7 @@ export class MonthDesk {
    * What the month leaves open when the balances in `signing` are signed. One list for the signature, which needs a
    * written outcome for each (step 26), and for the hand-over, which counts them.
    */
-  private leftOpen(view: { workpapers: Workpaper[]; proposals: Proposal[] }, check: HoldingCheck, signing: ReadonlySet<string> = new Set()) {
+  private leftOpen(view: { workpapers: Workpaper[]; proposals: Proposal[] }, check: HoldingCheck, asked: PaperQuestion[], signing: ReadonlySet<string> = new Set()) {
     const of = (state: Proposal["state"]) => view.proposals.filter((p) => p.state === state).map((p) => p.id);
     const papers = newest(view.workpapers).filter((w) => !w.signedBy && !signing.has(w.id));
     return {
@@ -546,6 +547,8 @@ export class MonthDesk {
       notPosted: of("FAILED"),
       // Arrived in the moment of signing. It was never asked about and is not in the books.
       unanswered: of("PENDING_APPROVAL"),
+      // The worker asked about a paper, and nothing is booked from it.
+      ...(asked.length ? { papers: asked } : {}),
       // The holding accounts could not be checked: said, never taken as "nothing open".
       ...(check.notChecked ? { holdingNotChecked: check.notChecked } : {}),
     };
@@ -559,7 +562,7 @@ export class MonthDesk {
     // question and the amount. It joins its account's balance when that balance has a workpaper.
     // An amount left in a holding account from an earlier month goes over too (Codex's second review).
     const check = await holdingCheck(this.d, this.d.ai, this.scope);
-    const left = this.leftOpen(view, check);
+    const left = this.leftOpen(view, check, (await papersFor(this.d.store, this.key)).open);
     const records = await this.records();
     // Step 26: what the reviewer wrote for each item before signing stands beside it. One that came up after the
     // signature has no words, and the count says so.
@@ -568,8 +571,8 @@ export class MonthDesk {
     const open = left.open.map((o) => (said.has(openKey(o)) ? { ...o, outcome: said.get(openKey(o)) } : o));
     // Words for an entry, or for holding accounts that could not be read, have no line in `open` to stand beside (Codex finding 5).
     const beside = new Set(left.open.map(openKey));
-    const otherOutcomes = itemsToAnswer(left).flatMap((i) => (!beside.has(i.key) && said.has(i.key) ? [{ key: i.key, outcome: said.get(i.key) }] : []));
-    const withoutOutcome = itemsToAnswer(left).filter((i) => !said.has(i.key)).length;
+    const otherOutcomes = allToAnswer(left).flatMap((i) => (!beside.has(i.key) && said.has(i.key) ? [{ key: i.key, outcome: said.get(i.key) }] : []));
+    const withoutOutcome = allToAnswer(left).filter((i) => !said.has(i.key)).length;
     // Step 24 (founder's decision, 18 December 2026): a month signed by a self-confirmed reviewer says so wherever its end is told.
     const selfSigned = records.some((r) => r.body.action === "signed" && r.body.selfConfirmed === true);
     await this.note("hand-over", {
@@ -580,7 +583,7 @@ export class MonthDesk {
         ...left,
         open,
         posted: of("COMMITTED"), asFiles: of("HANDED_OVER"), rejected: of("REJECTED"),
-        openItems: countOpen(left),
+        openItems: countAll(left),
         withoutOutcome,
         ...(otherOutcomes.length ? { otherOutcomes } : {}),
         ...(selfSigned ? { signedBySelfConfirmed: true } : {}),
@@ -656,7 +659,7 @@ export class MonthDesk {
       // happens to it. The page asks; the month checks for itself, on what is open now.
       // A month the door has signed already, whose record was lost, keeps the words it was signed with (Codex finding 4).
       const signedAlready = now_.workpapers.some((w) => w.signedBy && workpaperIds.includes(w.id));
-      const items = signedAlready ? [] : itemsToAnswer(this.leftOpen(now_, holding, new Set(workpaperIds)));
+      const items = signedAlready ? [] : allToAnswer(this.leftOpen(now_, holding, (await papersFor(this.d.store, this.key)).open, new Set(workpaperIds)));
       if (unansweredItems(items, marks?.outcomes).length) return { ok: false, reason: "open_item_unanswered" };
       if (unansweredItems(items, marks?.outcomes, marks?.seen).length) return { ok: false, reason: "open_item_changed" };
       // Kept before the door decides, like who pressed: a signature is never on record with its reasons lost.

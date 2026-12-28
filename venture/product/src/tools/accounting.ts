@@ -12,7 +12,8 @@ import { ALL_RULES } from "../rules/all-rules.generated";
 import { REFUSE_ALL } from "../privacy/clean";
 import { documentReporter, toldMonth } from "./drafting";
 import { keepQuestion, Question } from "./question";
-import type { ToolDef, ToolResult } from "./index";
+import type { LedgerLine } from "../dsor/types";
+import type { ToolContext, ToolDef, ToolResult } from "./index";
 
 const MonthInput = z.object({
   clientId: z.string().min(1).describe("The client's ID, as the firm assigned it"),
@@ -73,19 +74,46 @@ const ProposeInput = MonthInput.extend({
     .max(10)
     .nullable(),
   question: Question.nullable(),
+  alreadyBooked: z
+    .object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), amount: Amount.describe("The amount of one of its lines, without a sign") })
+    .nullable()
+    .optional()
+    .describe("Only when month_entries shows that this same document is already booked in full, so there is nothing to draft and nothing to ask: the booked entry's date and amount. It closes the document without asking anyone, and the reviewer is told. Otherwise null"),
 });
+/**
+ * A paper that is already in the books is closed without a question to anyone (28 December 2026). The AI says which entry;
+ * our code looks it up in the client's books, and the reviewer sees it on the signing page and in what_needs_me.
+ */
+async function closeBooked(ctx: ToolContext, on: { clientId: string; month: string; sha256: string }, booked: { date: string; amount: string }, notDrafted: (why: string) => ToolResult): Promise<ToolResult> {
+  const read = await ctx.door.read(ctx.caller, { clientId: on.clientId, month: on.month, what: "ledger_lines" });
+  if (!read.ok) return notDrafted(read.message);
+  if (!(await ctx.store.receivedDocument(ctx.caller.firmId, on.clientId, on.sha256))) return notDrafted("No document with that fingerprint was received for this client.");
+  const line = (read.value.data as LedgerLine[]).find((l) => l.date === booked.date && l.amount.replace(/^-/, "") === booked.amount);
+  if (!line) return notDrafted(`No entry of ${booked.date} for ${booked.amount} is in the books of ${on.month}, so the document was not closed. Look again with month_entries; if it isn't booked, draft it or ask.`);
+  const used = (await ctx.store.documentBySha(ctx.caller.firmId, on.clientId, on.sha256))?.usedBy;
+  if (used) return notDrafted(`This document already has an entry of its own (${used}), so there is nothing to close.`);
+  const ask = `A paper was closed with no new entry: our AI says it is already booked, as the entry of ${booked.date} for ${booked.amount}. Check it if you expected another entry.`;
+  const at = ctx.now().toISOString();
+  const kept = await ctx.store.saveQuestion(ctx.caller.firmId, { clientId: on.clientId, month: on.month, sha256: on.sha256, ask, seen: `Entry of ${booked.date} for ${booked.amount}`, suggestion: null, askedBy: ctx.caller.userId, at });
+  // If this second write fails, the paper stays an open question: the reviewer answers for it, and nothing is lost.
+  await ctx.store.answerQuestion(ctx.caller.firmId, kept.id, { text: "Already in the books: nothing to book.", by: ctx.caller.userId, at, nothingToBook: true });
+  const say = `Nothing to record: this paper is already in the books, as the entry of ${booked.date} for ${booked.amount}. It is closed, and the reviewer sees that before signing.`;
+  return { text: say, facts: [{ kind: "note", say }] };
+}
+
 const OFF = " A booked entry is moved only when a document shows the right account: a person's request alone can't be filed, so leave corrects null.";
 const ON =
   " When a person at the firm asks you to move a booked cost to another cost account and sent no document, give that entry's ID in corrects and one entry that moves the amount: same day, rule D3.16. The first call files nothing: our code asks the person whether they want exactly that move. When their next message is yes, make the same call again, and it goes to the reviewer, who is told that no paper shows the change. Never use it for a move that you think of yourself.";
 export const proposeEntriesTool: ToolDef<typeof ProposeInput> = {
   name: "propose_entries",
   description:
-    "Finish a document: give either its entries or one question, never both. You do the accounting. Any balanced entry is allowed: a purchase, a sale, a payment, a refund, a loan, payroll, an accrual, a correction of something booked wrongly, with as many debits and credits as it takes. Give every entry the document calls for in one call, because a document is finished once. To correct a booked entry, give the entry that moves the books from what they say to what they should say. Each one waits for the firm's reviewer, who sees your reason and working, so don't ask a person to confirm what the document, the books or the rules already show. A booked entry is moved only when a document shows the right account: a person's request alone can't be filed, so leave corrects null. Give a question only when a fact is missing that a person must supply, or when nothing should be recorded, and then say why. It refuses only what can't be an entry: lines that don't balance, an account the client doesn't have, a day outside the month, a rule that doesn't exist, or a document already finished.",
+    "Finish a document: give either its entries or one question, never both; or alreadyBooked alone when the books already have it. You do the accounting. Any balanced entry is allowed: a purchase, a sale, a payment, a refund, a loan, payroll, an accrual, a correction of something booked wrongly, with as many debits and credits as it takes. Give every entry the document calls for in one call, because a document is finished once. To correct a booked entry, give the entry that moves the books from what they say to what they should say. Each one waits for the firm's reviewer, who sees your reason and working, so don't ask a person to confirm what the document, the books or the rules already show. A booked entry is moved only when a document shows the right account: a person's request alone can't be filed, so leave corrects null. Give a question only when a fact is missing that a person must supply, or when nothing should be recorded, and then say why. It refuses only what can't be an entry: lines that don't balance, an account the client doesn't have, a day outside the month, a rule that doesn't exist, or a document already finished.",
   input: ProposeInput,
   readOnly: false,
   async run(ctx, args) {
     const notDrafted = (why: string): ToolResult => ({ text: `Not drafted: ${why}`, facts: [{ kind: "question", say: `Not drafted: ${why}`, unlessLater: true }] });
-    const { entries, question } = args;
+    const { entries, question, alreadyBooked } = args;
+    if (alreadyBooked) return entries || question || args.corrects || !args.sha256 ? notDrafted("alreadyBooked goes with the document's sha256 and nothing else.") : closeBooked(ctx, { ...args, sha256: args.sha256 }, alreadyBooked, notDrafted);
     if (entries && question) return notDrafted("give either entries or a question, and leave the other null.");
     if (args.sha256 && args.corrects) return notDrafted("give one of the two, not both: the document's sha256, or the booked entry it corrects.");
     if (question) return args.sha256 ? keepQuestion(ctx, { ...args, sha256: args.sha256 }, question, notDrafted) : { text: "Nothing was drafted. There is no document to keep a question with, so ask it in your reply, in plain words.", facts: [] };
@@ -151,3 +179,5 @@ export const proposeEntriesWithCorrections: typeof proposeEntriesTool = {
 // Assumed by Claude:
 // - Ten entries of forty lines are enough for one document. A payroll register in the suite needs fewer.
 // - The working goes to the reviewer and not into the client's books, because a memo there is read by others.
+// - Our code checks that an entry of that date and amount is booked. That it is the same document is the AI's word, so the
+//   reviewer is told of every document closed this way (28 December 2026).
