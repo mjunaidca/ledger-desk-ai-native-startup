@@ -1,0 +1,31 @@
+05:05:48 owner: signed in
+05:05:51 firm: made (a further firm, by the page's own call)
+05:05:52 owner passkey: kept
+venture/product/scripts/staging-test-firm.mjs:10
+const fail = (why) => { throw new Error(why); };
+                              ^
+
+Error: No invitation link for the reviewer. The page says: Signed in as ld-test-owner@example.test
+Working as owner at Made-up Signature Hold Month 1.
+Back to your clients
+
+Your firms
+
+Made-up Test Firm
+switch
+Made-up Test Firm 2
+switch
+Made-up Test Firm 3
+switch
+Made-up Test Firm 4
+switch
+Made-up Test Firm 5
+switch
+Made-up Test Firm 6
+switch
+Made-up Solo F
+    at fail (venture/product/scripts/staging-test-firm.mjs:10:31)
+    at venture/product/scripts/staging-test-firm.mjs:52:64
+    at async venture/product/scripts/staging-test-firm.mjs:52:7
+
+Node.js v24.24.0
